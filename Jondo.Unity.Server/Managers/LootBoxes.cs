@@ -26,8 +26,11 @@ namespace Jondo.Unity.Server.Managers
 
         public sealed record DropItem(int ItemId, double Weight, int MinQuantity, int MaxQuantity);
 
+        public sealed record Replacement(int OwnedItem, int Minimum, int ReplaceItem, int RewardItem, int RewardCount);
+
         public sealed record Group(int Id, bool DisplayChances, IReadOnlyList<DropItem> Items,
-                                   IReadOnlyList<DropItem>? Guaranteed = null, int? MinDraws = null, int? MaxDraws = null)
+                                   IReadOnlyList<DropItem>? Guaranteed = null, int? MinDraws = null, int? MaxDraws = null,
+                                   IReadOnlyList<Replacement>? Replacements = null)
         {
             /// <summary>Whether it gives everything it lists rather than drawing among it.</summary>
             public bool GivesAll => Items.Count > 0 && Items.All(i => i.Weight < 0);
@@ -97,7 +100,7 @@ namespace Jondo.Unity.Server.Managers
         }
 
         /// <summary>What one box gives: every item for a group that gives all, else a draw by weight per draw.</summary>
-        public static List<(int ItemId, int Quantity)> Open(Group group, int draws, Random dice)
+        public static List<(int ItemId, int Quantity)> Open(Group group, int draws, Random dice, Func<int, int>? owned = null)
         {
             var given = new List<(int, int)>();
             if (group == null) return given;
@@ -108,7 +111,14 @@ namespace Jondo.Unity.Server.Managers
             // Authored tables can distinguish fixed rewards from a random pool; extracted tables
             // retain their original semantics. The daily hunt draws one or two cosmetics.
             foreach (var item in group.Guaranteed ?? Array.Empty<DropItem>())
-                given.Add((item.ItemId, QuantityOf(item)));
+            {
+                var replacement = group.Replacements?.FirstOrDefault(r => r.ReplaceItem == item.ItemId
+                    && owned != null && owned(r.OwnedItem) >= r.Minimum);
+                if (replacement != null)
+                    given.Add((replacement.RewardItem, replacement.RewardCount));
+                else
+                    given.Add((item.ItemId, QuantityOf(item)));
+            }
             if (group.Items.Count == 0) return given;
             if (group.MinDraws is int min && group.MaxDraws is int max && min >= 0 && max >= min)
                 draws = min == max ? min : dice.Next(min, max + 1);

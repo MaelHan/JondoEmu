@@ -14770,6 +14770,9 @@
   {"objective": 8917, "quest": 1559, "kind": "use", "afterObjectives": [8916], "requires": [{"item": 15629, "count": 1}, {"item": 15630, "count": 1}, {"item": 15631, "count": 1}, {"item": 15632, "count": 1}], "spends": true, "why": "DPLN Courir apres des ombres: the dark rock combines the four masks; client 15633 criteria and effects 192/209."},
   {"objective": 12922, "quest": 1895, "kind": "use", "afterObjectives": [12921], "requires": [{"item": 19134, "count": 1}], "spends": true, "why": "Client 10530 effects 30/192/209: combine Sutol flower and sacred cereal juice (19134) into 19135."},
   {"objective": 12945, "quest": 1896, "kind": "use", "afterObjectives": [12944], "requires": [{"item": 19134, "count": 1}], "spends": true, "why": "Client 10530 effects 30/192/209: combine Sutol flower and sacred cereal juice (19134) into 19135."},
-  {"objective": 14660, "quest": 2049, "kind": "use", "afterObjectives": [14659], "requires": [{"item": 20224, "count": 1}, {"item": 20225, "count": 1}, {"item": 20226, "count": 1}], "spends": true, "why": "DPLN S armer contre le destin: three ingredients from item 20383 criterion, consumed to create third eye 20222."}
+  {"objective": 14660, "quest": 2049, "kind": "use", "afterObjectives": [14659], "requires": [{"item": 20224, "count": 1}, {"item": 20225, "count": 1}, {"item": 20226, "count": 1}], "spends": true, "why": "DPLN S armer contre le destin: three ingredients from item 20383 criterion, consumed to create third eye 20222."},
+  {"objective": 14919, "quest": 2070, "kind": "gather", "item": 20828, "why": "Rare wheat obtained from harvesting wheat in the Ingalsse fields; DPLN Et paf ca fait un Shokipik."},
+  {"objective": 14920, "quest": 2070, "kind": "use", "map": 196871178, "afterObjectives": [14919], "showsNpc": 4881, "why": "Client item 20828 validates objective 14920 and calls NPC 4881; Pw?k [0,-2]."},
+  {"objective": 8410, "quest": 1495, "kind": "gather", "item": 15292, "why": "DPLN Un morceau de roi: defeat King Nidas for his nose hair. Client monster 3648 drop 3353 already awards 15292 at 100% while quest 1495 is active. No extra item grant."}
   ]
 }

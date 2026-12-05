@@ -12644,6 +12644,7 @@
   {"map": 173540352, "npc": 3603, "cell": 299, "orientation": 1, "criterion": "Qa=1813&Qo>11857&Qo<11937", "why": "Cactana anciano at [15,-65] (1813). Dofus pour les noobs («Taper ou parler, il faut choisir») INFERRED cell."},
   {"map": 173539844, "npc": 3604, "cell": 301, "orientation": 1, "criterion": "Qa=1813&Qo>11937&Qo<11939", "why": "Pampactus joven at [14,-61] (1813). Dofus pour les noobs («Taper ou parler, il faut choisir») INFERRED cell."},
   {"map": 173540352, "npc": 3568, "cell": 285, "orientation": 1, "criterion": "Qf=1806&Qf=1811&Qa!1807&Qf!1807", "why": "Laury Hion at the cavern entrance [15,-65], giver of 1807. Dofus pour les noobs («Le monde entier est un cactus») INFERRED cell."},
-  {"map": 174071808, "npc": 3568, "cell": 298, "orientation": 1, "criterion": "Qa=1807&Qo>11963&Qo<11964", "why": "Laury Hion in the cavern's last room after El Piko (1807, 11964). Dofus pour les noobs («Le monde entier est un cactus») INFERRED cell."}
+  {"map": 174071808, "npc": 3568, "cell": 298, "orientation": 1, "criterion": "Qa=1807&Qo>11963&Qo<11964", "why": "Laury Hion in the cavern's last room after El Piko (1807, 11964). Dofus pour les noobs («Le monde entier est un cactus») INFERRED cell."},
+  {"map": 196871178, "npc": 4881, "cell": 268, "orientation": 1, "criterion": "Qa=2070&Qo=14921", "why": "Shokipik revealed by rare wheat in Pw?k [0,-2]. Cell 268 is walkable; exact official cell is not extracted (inferred)."}
   ]
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Sockets;
@@ -98,6 +98,9 @@ namespace Jondo.Unity.Server.Managers
                     ConnectionProtocol.Push(Op.Lqn, ConnectionProtocol.BuildSystemMessage(
                         InfoMessages.ItemGained, drop.Count.ToString(System.Globalization.CultureInfo.InvariantCulture),
                         drop.Item.ToString(System.Globalization.CultureInfo.InvariantCulture))));
+                // A rare quest resource is a gathering reward too. Its objective must receive
+                // the actual extra item, not just the ordinary resource that triggered it.
+                await Quests.OnGatheredAsync(SessionContext.Current, drop.Item, mapId, drop.Count);
                 Console.WriteLine($"[Jobs] Gathering {resource} on {mapId} also gives {drop.Count}x{drop.Item}.");
             }
         }

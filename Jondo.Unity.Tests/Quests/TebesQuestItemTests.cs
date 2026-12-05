@@ -9,6 +9,7 @@ using Jondo.Unity.Server.Handlers;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.Tests.Economy;
+using Jondo.Unity.World.Fights;
 using Microsoft.Data.Sqlite;
 using Xunit;
 using QuestEngine = Jondo.Unity.Server.Managers.Quests;
@@ -123,6 +124,98 @@ namespace Jondo.Unity.Tests.Quests
             Assert.NotNull(binding);
             Assert.Equal(npc, binding!.ShowsNpc);
             Assert.Equal(map, binding.MapId);
+        }
+
+        [Fact]
+        public void Milivar_replaces_points_with_medal_at_four()
+        {
+            var box = LootBoxes.BoxOf(32384);
+            Assert.NotNull(box);
+            var low = LootBoxes.Open(box.Value.Group, box.Value.Draws, new Random(2), _ => 3);
+            var high = LootBoxes.Open(box.Value.Group, box.Value.Draws, new Random(2), id => id == 29637 ? 4 : 0);
+            Assert.Contains((29637, 2), low);
+            Assert.DoesNotContain(high, i => i.ItemId == 29637);
+            Assert.Contains((32390, 1), high);
+            Assert.Contains((32387, 1), high);
+        }
+
+        [Fact]
+        public async Task Shokipik_from_wheat_to_chocolate_handover()
+        {
+            const int quest = 2070, stepId = 2723, harvest = 14919, use = 14920, beat = 14921, handover = 14922;
+            const int wheat = 20828, chocolate = 20948;
+            const long field = 88082705, river = 196871178, giver = 196870156;
+            QuestEngine.Load();
+            QuestEngine.ReloadContent();
+            DatabaseManager.EnsureProgressionTables();
+            Npcs.Initialize();
+            Clean();
+            await using var pipe = await ClientPipe.OpenAsync(Character, Character, field);
+            try
+            {
+                using var context = SessionContext.Push(pipe.Session);
+                pipe.Session.State.CharacterLevel = 60;
+                QuestEngine.LoadFrom(Character);
+                var log = QuestEngine.Log!;
+                // Start after acceptance, independently of the seasonal opening date.
+                var run = log.Restore(quest, stepId, null, false);
+                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, river);
+                Assert.Equal(0, Equipment.HowMany(wheat));
+                Assert.False(log.ObjectiveDone(harvest));
+                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, field);
+                Assert.Equal(1, Equipment.HowMany(wheat));
+                Assert.True(log.ObjectiveDone(harvest));
+                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, field);
+                Assert.Equal(1, Equipment.HowMany(wheat));
+                var uid = Equipment.All.Single(i => i.Template == wheat).Uid;
+                await Use(pipe, uid); // Wrong map: cannot summon.
+                Assert.False(log.ObjectiveDone(use));
+                Assert.Equal(1, Equipment.HowMany(wheat));
+                pipe.Session.State.MapId = river;
+                await Use(pipe, uid);
+                Assert.True(log.ObjectiveDone(use));
+                Assert.Equal(0, Equipment.HowMany(wheat));
+                Assert.Contains(Npcs.OnMap(river), n => n.NpcId == 4881);
+                var encounter = Assert.IsType<NpcFights.Fight>(NpcFights.For(4881, river, 43361));
+                var fight = new FightInstance(Character, river, encounter.ArenaMapId);
+                fight.AddPlayer(new Fighter { Id = Character, Level = 60, MaxHP = 100, CurrentHP = 100 });
+                fight.AddMonster(new Fighter { Id = -1, MonsterId = 5729, GradeIndex = 0, IsMonster = true, MaxHP = 30, CurrentHP = 0, Level = 60 });
+                Assert.True(await FightHandler.CheckFightOverAsync(pipe.ToClient, fight));
+                Assert.True(log.ObjectiveDone(beat));
+                Assert.Equal(1, Equipment.HowMany(chocolate));
+                pipe.Session.State.MapId = giver;
+                pipe.Session.State.OpenDialogueNpcId = 4880;
+                pipe.Session.State.OpenDialogueMapId = giver;
+                pipe.Session.State.OpenDialogueMessage = 34447;
+                await NpcHandler.ReplyAsync(pipe.Session, new(43385));
+                Assert.True(log.ObjectiveDone(handover));
+                Assert.True(log.Run(quest)!.Finished);
+                Assert.Equal(0, Equipment.HowMany(chocolate));
+            }
+            finally { Clean(); }
+        }
+
+        [Fact]
+        public async Task Nidas_hair_drop_unlocks_handover_without_duplicate_item()
+        {
+            const int quest = 1495, stepId = 2115, item = 15292;
+            QuestEngine.Load();
+            QuestEngine.ReloadContent();
+            DatabaseManager.EnsureProgressionTables();
+            Clean();
+            await using var pipe = await ClientPipe.OpenAsync(Character, Character, 129500160);
+            try
+            {
+                using var context = SessionContext.Push(pipe.Session);
+                QuestEngine.LoadFrom(Character);
+                var log = QuestEngine.Log!;
+                log.Restore(quest, stepId, null, false);
+                Add(item);
+                await QuestEngine.OnGatheredAsync(pipe.Session, item, 129500160);
+                Assert.True(log.ObjectiveDone(8410));
+                Assert.Equal(1, Equipment.HowMany(item));
+            }
+            finally { Clean(); }
         }
 
         private static long Add(int template)

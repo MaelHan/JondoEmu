@@ -252,7 +252,7 @@ namespace Jondo.Unity.Server.Handlers
 
             long character = SessionContext.State.CharacterId;
             if (!await CriterionHoldsAsync(stream, item)) return;
-            var given = LootBoxes.Open(opened.Group, opened.Draws, Random.Shared);
+            var given = LootBoxes.Open(opened.Group, opened.Draws, Random.Shared, Equipment.HowMany);
             if (given.Count == 0) return; // Never destroy a chest when its loot table is empty.
             if (!await SpendOneAsync(session, uid)) return;
             // Direct gains on a mixed loot/quest item are separate from its random group.

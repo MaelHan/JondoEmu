@@ -51,6 +51,7 @@
    "item": 21196,
    "criterion": "Qa=2081&Qo=15028&PO<21196,20",
    "why": "Anemona de sangre: one for every quisnoa gathered in the depths of Cocuzko's lake while the twenty for Chaklaplok's well are not all carried (Dofus pour les noobs, «La Nuit-qui-rugit»: «s'obtiennent automatiquement pour chaque Salikrone ou Quisnoa coupé ou fauché»). Area not restricted: INFERRED."
-  }
+  },
+  {"resource": 289, "item": 20828, "criterion": "Qa=2070&Qo=14919&PB=3&PO!20828", "why": "DPLN Et paf ca fait un Shokipik: obtain one rare wheat ear by reaping wheat in the Ingalsse fields, subarea 3. Exact drop chance unknown; first qualifying harvest is used."}
   ]
 }
