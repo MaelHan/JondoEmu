@@ -127,13 +127,29 @@ namespace Jondo.Unity.Server.Handlers
             var objectiveEffects = itemEffects
                 .Where(e => e.EffectId == ReadingItemHandler.ObjectiveEffect && e.Value != 0).ToList();
 
+            // A quest chest is both a loot container and a quest objective. Opening it must grant
+            // its contents before advancing the quest, not enter the consumable-only branch.
+            bool opensLootGroup = itemEffects.Any(e => e.EffectId == LootBoxes.OpensIntoEffect);
+            if (opensLootGroup && objectiveEffects.Count > 0 && LootBoxes.BoxOf(item.Template) == null)
+            {
+                if (!itemEffects.Any(e => e.EffectId is BonusItemHandler.GainItem or BonusItemHandler.GainItems))
+                {
+                    Console.WriteLine($"[Items] Quest chest {item.Template}: missing loot group; kept intact.");
+                    return;
+                }
+                // A few older quest containers have a known direct quest reward but no extracted
+                // random group. Keep their original quest progression until the full group is known.
+                Console.WriteLine($"[Items] Quest chest {item.Template}: only its known direct reward is available.");
+                opensLootGroup = false;
+            }
+
             // One that also sets an alteration does both there, the alteration first: the flux switch
             // of Dofzzbz's laboratory (31559) opens the thermoprobe (HA=782) on every use, its
             // objective long ticked.
-            if (objectiveEffects.Count > 0 && BonusItemHandler.GivesAlterations(itemEffects, item.Template)
+            if (!opensLootGroup && objectiveEffects.Count > 0 && BonusItemHandler.GivesAlterations(itemEffects, item.Template)
                 && await BonusItemHandler.TryUseAsync(stream, item)) return;
 
-            if (objectiveEffects.Count > 0)
+            if (!opensLootGroup && objectiveEffects.Count > 0)
             {
                 // Its own condition first: Nistracolamus' holy waters of «Eterno descanso» call
                 // their spirit out only on its map («Qo=14181&Pm=190842368»).
@@ -201,7 +217,7 @@ namespace Jondo.Unity.Server.Handlers
             if (await ExperienceItemHandler.TryUseAsync(session, item)) return;
 
             // A candy, a dragobone, an elixir: an alteration, or a boost food in its slot.
-            if (await BonusItemHandler.TryUseAsync(stream, item)) return;
+            if (!(opensLootGroup && objectiveEffects.Count > 0) && await BonusItemHandler.TryUseAsync(stream, item)) return;
 
             // A spell scroll: a special spell learnt.
             if (await SpellItemHandler.TryUseAsync(stream, item)) return;
@@ -235,9 +251,17 @@ namespace Jondo.Unity.Server.Handlers
             }
 
             long character = SessionContext.State.CharacterId;
-            if (!await SpendOneAsync(session, uid)) return;
-
+            if (!await CriterionHoldsAsync(stream, item)) return;
             var given = LootBoxes.Open(opened.Group, opened.Draws, Random.Shared);
+            if (given.Count == 0) return; // Never destroy a chest when its loot table is empty.
+            if (!await SpendOneAsync(session, uid)) return;
+            // Direct gains on a mixed loot/quest item are separate from its random group.
+            if (objectives.Count > 0)
+                given.AddRange(itemEffects
+                    .Where(e => e.EffectId is BonusItemHandler.GainItem or BonusItemHandler.GainItems)
+                    .Select(e => (ItemId: e.EffectId == BonusItemHandler.GainItem ? e.DiceNum : e.Value,
+                                  Quantity: Math.Max(1, e.DiceSide)))
+                    .Where(g => g.ItemId > 0 && g.ItemId != item.Template));
             foreach (var (gid, quantity) in given)
             {
                 if (!await WorkshopHandler.GiveAsync(stream, gid, quantity)) continue;
@@ -303,8 +327,7 @@ namespace Jondo.Unity.Server.Handlers
                 var objective = book.Objective(id);
                 var step = objective == null ? null : book.Step(objective.StepId);
                 if (step == null || !log.Active(step.QuestId) || log.Run(step.QuestId)?.StepId != step.Id) continue;
-                await Quests.TickAsync(session, step.QuestId, id);
-                ticked = true;
+                ticked |= await Quests.CompleteByReplyAsync(session, step.QuestId, id);
             }
             return ticked;
         }

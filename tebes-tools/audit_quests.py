@@ -3,7 +3,7 @@
 Absence from the two scanned files is not proof of a broken quest: general server
 handlers can complete objectives without an authored binding. Never mutate the game.
 """
-import argparse, csv, json
+import argparse, csv, json, sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -77,8 +77,28 @@ def inventory(server, out):
                     if oid in objectives:
                         by_dialogue[oid].append((row.get("npc"),row.get("map"),choice.get("reply")))
                     else: issue("dialogue_unknown_objective",row.get("npc"),oid,"Explicit completion refers to absent objective")
+    # Effect 30 is an explicit client-side completion reference. Cataloguing it avoids
+    # treating item-triggered objectives as unimplemented merely because no script names them.
+    by_item=defaultdict(list)
+    missing_groups=[]
+    dbpath=server/"bases"/"world.db"
+    if dbpath.is_file():
+        groups=set()
+        for path in [server/"datos"/"random_drop_groups_3.6.10.11.json",server/"content"/"quests"/"loot_groups.json"]:
+            if path.is_file():
+                groups.update(g["id"] for g in load(path)["groups"])
+        with sqlite3.connect(dbpath.as_uri()+"?mode=ro",uri=True) as db:
+            effects={r[0]:(r[1],r[2]) for r in db.execute("SELECT Rid,EffectId,Value FROM ItemEffects WHERE EffectId IN (30,222)")}
+            for item,raw in db.execute("SELECT Id,Data FROM ItemTemplates"):
+                data=json.loads(raw)
+                refs=[effects[e["rid"]] for e in data.get("possibleEffects",{}).get("Array",[]) if e.get("rid") in effects]
+                for typ,value in refs:
+                    if typ==30 and value in objectives:
+                        by_item[value].append(item)
+                    elif typ==222 and value not in groups:
+                        missing_groups.append(dict(item=item,group=value,quest_objectives=";".join(str(v) for t,v in refs if t==30)))
     free={o for o,v in objectives.items() if not v.get("type")}
-    unclassified=set(free)-set(by_binding)-set(by_dialogue)
+    unclassified=set(free)-set(by_binding)-set(by_dialogue)-set(by_item)
     quest_rows=[]
     missing_rows=[]
     for qid,q in sorted(quests.items()):
@@ -86,16 +106,18 @@ def inventory(server, out):
         oids=list(dict.fromkeys(o for s in sids for o in steps.get(s,{}).get("objectives",[]) if o in objectives))
         f=[o for o in oids if o in free]
         missing=[o for o in f if o in unclassified]
-        quest_rows.append(dict(quest=qid,name_key=q.get("name"),category=q.get("category"),level=q.get("levelMin",0),steps=len(sids),objectives=len(oids),free_text=len(f),explicitly_bound=sum(o in by_binding for o in f),explicit_dialogue=sum(o in by_dialogue for o in f),free_text_without_scanned_reference=len(missing),explicit_start=qid in starts))
+        quest_rows.append(dict(quest=qid,name_key=q.get("name"),category=q.get("category"),level=q.get("levelMin",0),steps=len(sids),objectives=len(oids),free_text=len(f),explicitly_bound=sum(o in by_binding for o in f),explicit_dialogue=sum(o in by_dialogue for o in f),item_effect_reference=sum(o in by_item for o in f),free_text_without_scanned_reference=len(missing),explicit_start=qid in starts))
         for oid in missing:
             obj=objectives[oid]
             missing_rows.append(dict(quest=qid,step=obj.get("step"),objective=oid,category=q.get("category"),level=q.get("levelMin",0),objective_data=json.dumps(obj,ensure_ascii=False,separators=(",",":"))))
-    summary=dict(quests=len(quests),steps=len(steps),objectives=len(objectives),rewards=len(rewards),categories=len(d["categories"]),binding_rows=len(bindings),unique_bound_objectives=len(by_binding),dialogue_rows=len(dialogues),unique_dialogue_completions=len(by_dialogue),explicit_quest_starts=len(starts),synthetic_start_triggers=len(synthetic_starts),free_text_objectives=len(free),free_text_with_scanned_reference=len(free)-len(unclassified),free_text_without_scanned_reference=len(unclassified),quests_with_unclassified_free_text=sum(r["free_text_without_scanned_reference"]>0 for r in quest_rows),reference_issues=len(issues),issue_types=dict(Counter(i["kind"] for i in issues)),limitation="No scanned reference does not mean broken. Generic handlers, other content files and full gameplay have not been evaluated by this audit.")
+    summary=dict(quests=len(quests),steps=len(steps),objectives=len(objectives),rewards=len(rewards),categories=len(d["categories"]),binding_rows=len(bindings),unique_bound_objectives=len(by_binding),dialogue_rows=len(dialogues),unique_dialogue_completions=len(by_dialogue),explicit_quest_starts=len(starts),synthetic_start_triggers=len(synthetic_starts),free_text_objectives=len(free),free_text_with_scanned_reference=len(free)-len(unclassified),free_text_without_scanned_reference=len(unclassified),quests_with_unclassified_free_text=sum(r["free_text_without_scanned_reference"]>0 for r in quest_rows),item_effect_objectives=len(by_item),missing_loot_group_items=len(missing_groups),reference_issues=len(issues),issue_types=dict(Counter(i["kind"] for i in issues)),limitation="No scanned reference does not mean broken. Generic handlers, other content files and full gameplay have not been evaluated by this audit.")
     out.mkdir(parents=True,exist_ok=True)
     (out/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
     write_csv(out/"quests.csv",quest_rows,list(quest_rows[0]))
     write_csv(out/"free-text-to-investigate.csv",missing_rows,["quest","step","objective","category","level","objective_data"])
     write_csv(out/"reference-issues.csv",issues,["kind","id","reference","detail"])
+    write_csv(out/"item-objective-references.csv",[dict(objective=o,items=";".join(map(str,items))) for o,items in sorted(by_item.items())],["objective","items"])
+    write_csv(out/"missing-loot-groups.csv",missing_groups,["item","group","quest_objectives"])
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

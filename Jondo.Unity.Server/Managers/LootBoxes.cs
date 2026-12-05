@@ -26,7 +26,8 @@ namespace Jondo.Unity.Server.Managers
 
         public sealed record DropItem(int ItemId, double Weight, int MinQuantity, int MaxQuantity);
 
-        public sealed record Group(int Id, bool DisplayChances, IReadOnlyList<DropItem> Items)
+        public sealed record Group(int Id, bool DisplayChances, IReadOnlyList<DropItem> Items,
+                                   IReadOnlyList<DropItem>? Guaranteed = null, int? MinDraws = null, int? MaxDraws = null)
         {
             /// <summary>Whether it gives everything it lists rather than drawing among it.</summary>
             public bool GivesAll => Items.Count > 0 && Items.All(i => i.Weight < 0);
@@ -99,11 +100,18 @@ namespace Jondo.Unity.Server.Managers
         public static List<(int ItemId, int Quantity)> Open(Group group, int draws, Random dice)
         {
             var given = new List<(int, int)>();
-            if (group == null || group.Items.Count == 0) return given;
+            if (group == null) return given;
 
             int QuantityOf(DropItem item)
                 => item.MaxQuantity > item.MinQuantity ? dice.Next(item.MinQuantity, item.MaxQuantity + 1) : Math.Max(1, item.MinQuantity);
 
+            // Authored tables can distinguish fixed rewards from a random pool; extracted tables
+            // retain their original semantics. The daily hunt draws one or two cosmetics.
+            foreach (var item in group.Guaranteed ?? Array.Empty<DropItem>())
+                given.Add((item.ItemId, QuantityOf(item)));
+            if (group.Items.Count == 0) return given;
+            if (group.MinDraws is int min && group.MaxDraws is int max && min >= 0 && max >= min)
+                draws = min == max ? min : dice.Next(min, max + 1);
             if (group.GivesAll)
             {
                 foreach (var item in group.Items) given.Add((item.ItemId, QuantityOf(item)));
