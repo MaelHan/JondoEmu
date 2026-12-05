@@ -8,6 +8,13 @@ public static class UserDirectories
 
     private static string Folder(Environment.SpecialFolder folder)
     {
+        // DOFUS Infinite: keep the portable installation's profile separate from other Jondo installs.
+        string? profile = Environment.GetEnvironmentVariable("MMOPP_JONDO_PROFILE");
+        if (!string.IsNullOrWhiteSpace(profile))
+        {
+            if (!Path.IsPathFullyQualified(profile)) throw new InvalidOperationException("The portable profile must be an absolute path.");
+            return Path.Combine(profile, folder == Environment.SpecialFolder.ApplicationData ? "Roaming" : "Local");
+        }
         string path = Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
         if (!Path.IsPathFullyQualified(path))
             throw new InvalidOperationException("Cannot locate the user's profile directory; configure HOME/XDG_CONFIG_HOME/XDG_DATA_HOME.");
