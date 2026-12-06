@@ -238,6 +238,28 @@ namespace Jondo.Unity.Tests.World
             if(npc!=0) Assert.Equal(outside,DungeonHandler.ExitForReply(npc,exit,leave));
         }
 
+        [Fact]
+        public async Task Sunflower_exit_is_offered_despite_the_guardians_generic_written_tree()
+        {
+            Load();
+            Npcs.Initialize();
+            const long room = 190318594, outside = 192937992, reply = 15920;
+            var npc = Assert.Single(Npcs.OnMap(room), n => n.NpcId == 780);
+            Assert.Contains(reply, Npcs.TemplateOf(npc.NpcId)!.Replies);
+            await using var pipe = await ClientPipe.OpenAsync(8_923_000_039, 8_923_100_039, room);
+            using (SessionContext.Push(pipe.Session))
+            {
+                await NpcHandler.InteractAsync(pipe.Session, new(Npcs.Talk, room, checked((int)npc.ContextualId)));
+                await pipe.Next(Op.Ioc);
+                var question = await pipe.Next(Op.Ios);
+                Assert.Contains(ProtoMessage.Parse(question).Fields, f => f.FieldNumber == 2
+                    && Number(f.BytesValue, 1) == reply);
+                await NpcHandler.ReplyAsync(pipe.Session, new(checked((int)reply)));
+                Assert.Equal(outside, pipe.Session.State.MapId);
+                Assert.False(NpcHandler.IsDialogueOpen);
+            }
+        }
+
         private static long Number(byte[] body, int field)
             => ProtoMessage.Parse(body).Fields.FirstOrDefault(f => f.FieldNumber == field && f.WireType == 0)?.VarIntValue ?? 0;
     }
