@@ -14524,13 +14524,22 @@
   {"objective": 11705, "quest": 1794, "onlyGives": true, "afterObjectives": [11704], "gives": [{"item": 18323, "count": 1}], "elements": [{"map": 173277701, "element": 509397}], "why": "The Fishticky (18323) from the crate behind the fisherman at [14,-55]; Ave Centura takes it (30061). INFERRED element. Dofus pour les noobs («L'allégorie de la taverne»)."},
   {"objective": 11706, "quest": 1794, "afterObjectives": [11705], "showsNpc": 3525, "elements": [{"map": 173939200, "element": 509371}, {"map": 173939200, "element": 509372}], "why": "«Place the potion» (699719): the potion on the big bone (25232) lures the White Shadow. INFERRED elements. Dofus pour les noobs («L'allégorie de la taverne»)."},
   {
-   "objective": 12358,
-   "quest": 1858,
-   "kind": "beat",
-   "monsters": [4888, 4889, 4890, 4891],
-   "afterObjectives": [12357],
-   "why": "«Defeat the Chafer killjoys» (725614): the four trouble-making chafers (lancero, arquero, de élite, draugr: monsters 4888-4891) beaten after the priest's briefing (DPLN)."
-  },
+      "objective": 12358,
+      "quest": 1858,
+      "kind": "beat",
+      "monsters": [
+        4888,
+        4889,
+        4890,
+        4891
+      ],
+      "afterObjectives": [
+        12357
+      ],
+      "why": "«Defeat the Chafer killjoys» (725614): the four trouble-making chafers (lancero, arquero, de élite, draugr: monsters 4888-4891) beaten after the priest's briefing (DPLN).",
+      "map": 171445763,
+      "allMonsters": true
+    },
   {
    "objective": 12365,
    "quest": 1858,
@@ -14551,13 +14560,22 @@
    "why": "«Interroga a la tribu de los pániels» (725839): Pikardee's answer about the matas' camp (33087) after the remembered conversation (DPLN: Pikar at the camp [-20,24])."
   },
   {
-   "objective": 12383,
-   "quest": 1860,
-   "kind": "beat",
-   "monsters": [4894, 4895, 4896, 4897],
-   "afterObjectives": [12382],
-   "why": "«Vence a los agresores» (725903): the four ruffians that jump the player on entering the matas' camp (DPLN: «un combat se lance contre 4 classes», alone)."
-  },
+      "objective": 12383,
+      "quest": 1860,
+      "kind": "beat",
+      "monsters": [
+        4894,
+        4895,
+        4896,
+        4897
+      ],
+      "afterObjectives": [
+        12382
+      ],
+      "why": "«Vence a los agresores» (725903): the four ruffians that jump the player on entering the matas' camp (DPLN: «un combat se lance contre 4 classes», alone).",
+      "map": 173016068,
+      "allMonsters": true
+    },
   {
    "objective": 12493,
    "quest": 1870,
@@ -14567,13 +14585,20 @@
    "why": "«Encuentra al fabricante de caramelos» (725340): reaching Walter Whyte's caravan [-27,14] (DPLN)."
   },
   {
-   "objective": 12496,
-   "quest": 1870,
-   "kind": "beat",
-   "monsters": [4911, 4912],
-   "afterObjectives": [12495],
-   "why": "«Vence a los esbirros de Gradibus» (725347): the two guards beaten after the first talk to Tangfatic (DPLN)."
-  },
+      "objective": 12496,
+      "quest": 1870,
+      "kind": "beat",
+      "monsters": [
+        4911,
+        4912
+      ],
+      "afterObjectives": [
+        12495
+      ],
+      "why": "«Vence a los esbirros de Gradibus» (725347): the two guards beaten after the first talk to Tangfatic (DPLN).",
+      "map": 171969554,
+      "allMonsters": true
+    },
   {
    "objective": 12500,
    "quest": 1870,
@@ -14612,13 +14637,25 @@
   {"objective": 11810, "quest": 1796, "afterObjectives": [11809], "elements": [{"map": 173539331, "element": 509356}], "why": "The sand heap of map 173539331 (sniffer trail, in order). INFERRED element from the heap graphic. Dofus pour les noobs («Filouterie épicée»)"},
   {"objective": 11811, "quest": 1796, "afterObjectives": [11810], "elements": [{"map": 173542403, "element": 509357}], "why": "The sand heap of map 173542403 (sniffer trail, in order). INFERRED element from the heap graphic. Dofus pour les noobs («Filouterie épicée»)"},
   {
-   "objective": 12369,
-   "quest": 1859,
-   "kind": "click",
-   "elements": [{"map": 171442694, "element": 510458}, {"map": 171443718, "element": 510459}],
-   "afterObjectives": [12368],
-   "why": "«Busca pistas que indiquen la presencia de fantasmas en el cementerio» (747467): the glowing skull of [-16,41] (510458) or the black tofu on a grave of [-14,41] (510459) (Dofus pour les noobs, «Faire le mort»: only one of them works for the real quest and nobody knows how it is chosen). INFERRED: either element counts here."
-  },
+      "objective": 12369,
+      "quest": 1859,
+      "kind": "click",
+      "elements": [
+        {
+          "map": 171442694,
+          "element": 510458
+        },
+        {
+          "map": 171443718,
+          "element": 510459
+        }
+      ],
+      "afterObjectives": [
+        12368
+      ],
+      "why": "«Busca pistas que indiquen la presencia de fantasmas en el cementerio» (747467): the glowing skull of [-16,41] (510458) or the black tofu on a grave of [-14,41] (510459) (Dofus pour les noobs, «Faire le mort»: only one of them works for the real quest and nobody knows how it is chosen). INFERRED: either element counts here.",
+      "showsNpc": 3863
+    },
   {
    "objective": 12390,
    "quest": 1861,
@@ -14905,17 +14942,17 @@
    "afterObjectives": [16072],
    "why": "«Encuentra a Juliero»: reaching the map of his cage in Servitude's Galley. Dofus pour les noobs («Veilleur sous surveillance»)."
   },
-    {"quest": 1871, "objective": 12513, "kind": "reply", "replies": [33550], "afterObjectives": [12512]},
-    {"quest": 1871, "objective": 12517, "kind": "reply", "replies": [33558], "afterObjectives": [12516]},
-    {"quest": 1871, "objective": 12506, "kind": "reply", "replies": [33579]},
+
+
+
     {"quest": 1871, "objective": 12509, "kind": "reply", "replies": [33599], "afterObjectives": [12508]},
     {"quest": 1871, "objective": 12510, "kind": "reply", "replies": [33586], "afterObjectives": [12509]},
     {"quest": 1871, "objective": 12511, "kind": "beat", "monster": 4915, "map": 171704841, "afterObjectives": [12510]},
     {"quest": 1871, "objective": 12512, "kind": "reply", "replies": [33589], "afterObjectives": [12511]},
-    {"quest": 1871, "objective": 12514, "kind": "reply", "replies": [33594], "afterObjectives": [12513]},
+
     {"quest": 1871, "objective": 12515, "kind": "reply", "replies": [33602, 33604, 33606], "afterObjectives": [12514]},
     {"quest": 1871, "objective": 12516, "kind": "reply", "replies": [33567], "afterObjectives": [12515]},
-    {"quest": 1872, "objective": 12518, "kind": "reply", "replies": [33568]},
+
     {"quest": 1872, "objective": 12519, "kind": "gather", "item": 18865, "anyOrder": true, "afterObjectives": [12518]},
     {"quest": 1872, "objective": 12520, "kind": "gather", "item": 18866, "anyOrder": true, "afterObjectives": [12518]},
     {"quest": 1872, "objective": 12523, "kind": "gather", "item": 18869, "anyOrder": true, "afterObjectives": [12518]},
@@ -14923,8 +14960,8 @@
     {"quest": 1872, "objective": 12522, "kind": "click", "elements": [{"map": 180618242, "element": 510907}], "gives": [{"item": 18870, "count": 1}], "anyOrder": true, "afterObjectives": [12518]},
     {"quest": 1872, "objective": 12524, "kind": "gather", "item": 18868, "anyOrder": true, "afterObjectives": [12518]},
     {"quest": 1872, "objective": 12525, "kind": "reply", "replies": [33576], "afterObjectives": [12519, 12520, 12521, 12522, 12523, 12524]},
-    {"quest": 1872, "objective": 12532, "kind": "reply", "replies": [33577], "afterObjectives": [12526, 12527, 12528, 12529, 12530, 12531]},
-    {"quest": 1872, "objective": 12533, "kind": "reply", "replies": [33563], "afterObjectives": [12532]},
+
+
     {"quest": 1872, "objective": 12526, "kind": "click", "elements": [{"map": 171704840, "element": 510908}], "requires": [{"item": 18865, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
     {"quest": 1872, "objective": 12527, "kind": "click", "elements": [{"map": 171704840, "element": 510909}], "requires": [{"item": 18866, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
     {"quest": 1872, "objective": 12528, "kind": "click", "elements": [{"map": 171704840, "element": 510910}], "requires": [{"item": 18867, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
@@ -14940,13 +14977,12 @@
     {"quest": 1874, "objective": 12567, "kind": "reply", "replies": [33451], "afterObjectives": [12560, 12562, 12563, 12564, 12565, 12566]},
     {"quest": 1874, "objective": 12568, "kind": "enter", "map": 179178764, "afterObjectives": [12567], "why": "Native rope passage into the cult cave, WorldGraph element 510193."},
     {"quest": 1874, "objective": 12569, "kind": "beat", "monster": 4921, "map": 179178764, "afterObjectives": [12568], "why": "The cultists' native quest fight; Page illisible is on monster 4921's own drop table."},
-    {"quest": 1874, "objective": 12574, "kind": "reply", "replies": [33473], "afterObjectives": [12569]},
+
     {"quest": 1874, "objective": 12575, "kind": "enter", "map": 172754442, "requires": [{"item": 18882, "count": 1}], "afterObjectives": [12574], "why": "Escort the real follower back to Vanelle's camp."},
-    {"quest": 1874, "objective": 12576, "kind": "reply", "replies": [33455], "afterObjectives": [12575]},
+
     {"quest": 1882, "objective": 12652, "kind": "order", "anyOrder": true, "why": "Independent ten-kill counters, as in the native catalogue."},
     {"quest": 1882, "objective": 12653, "kind": "order", "anyOrder": true, "why": "Independent ten-kill counters, as in the native catalogue."},
     {"quest": 1882, "objective": 12654, "kind": "order", "anyOrder": true, "why": "Independent ten-kill counters, as in the native catalogue."},
-    {"quest": 1882, "objective": 12655, "kind": "order", "anyOrder": true, "why": "Independent ten-kill counters, as in the native catalogue."},
-    {"quest": 1882, "objective": 12656, "kind": "reply", "replies": [33440], "afterObjectives": [12652, 12653, 12654, 12655]}
+    {"quest": 1882, "objective": 12655, "kind": "order", "anyOrder": true, "why": "Independent ten-kill counters, as in the native catalogue."}
   ]
 }
