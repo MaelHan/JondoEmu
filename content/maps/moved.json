@@ -20,6 +20,9 @@
   {"from": 13631488, "to": 216530944, "measured": "1422 objective 7900: the native quest giver is in current Brakmar militia map 216530944; the original return map is absent."},
     {"from": 88213275, "to": 185862149, "measured": "Quest 827 objectives 5251, 5252, 5253, 7858 and quest 1444 objective 8004 all name NPC 119, whose current placement is Amakna [-2,-4], map 185862149 (official NPC capture, authored spawn and quest 827 giver)."},
     {"from": 7884290, "to": 207884290, "measured": "Quest 2155 objectives 16507-16509: Hanshi, Shihan and Ten Rowa converse in the post-boss room 207884290 of the Wind Dojo. The type 6 dungeon-only fight credits boss 6212 from the dungeon fight, independently of the dialogue map."},
-    {"from": 172493319, "to": 172755456, "measured": "Quest 1862 objective 12542 names Bwork mercenary 3878. The authored quest-gated spawn and dialogue place this encounter at [-14,22], map 172755456."}
+    {"from": 172493319, "to": 172755456, "measured": "Quest 1862 objective 12542 names Bwork mercenary 3878. The authored quest-gated spawn and dialogue place this encounter at [-14,22], map 172755456."},
+    {"from": 29894, "to": 179307011, "measured": "Quest 1936 objective 13444: native click binding on 179307011/509881; DPLN Le jour des assassins [-66,31]."},
+    {"from": 147724, "to": 167379464, "measured": "Quest 1659 objective 10043: Terre d Amakna NPC 2986 and fight 26156 at [-32,-12], DPLN Il etait une foi dans l Ouest."},
+    {"from": 1195299340, "to": 195299340, "measured": "Quest 2055 objectives 14780/14781: Groocse party house interior [-31,-85], same native map as objectives 14779/14782/14787/14788, DPLN Groocse vous souhaite un Joyeux Nowel."}
   ]
 }

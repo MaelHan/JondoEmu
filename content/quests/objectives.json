@@ -14790,6 +14790,8 @@
   {"objective": 8415, "quest": 1496, "kind": "beat", "anyOrder": true, "monster": 3681, "map": 129368578, "afterObjectives": [8413], "why": "Paperus must be defeated; not merely greeted."},
   {"objective": 8338, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."},
   {"objective": 8339, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."},
-  {"objective": 8340, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."}
+  {"objective": 8340, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."},
+    {"objective": 14779, "quest": 2055, "kind": "enter", "map": 195299340, "afterObjectives": [14778], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"objective": 14787, "quest": 2055, "kind": "reply", "map": 195299340, "replies": [40662, 40686, 40658, 40678, 40674, 40682, 40655, 40665, 40670], "afterObjectives": [14782], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred. Only the ninth distinct gift reply is offered by the NPC trees."}
   ]
 }

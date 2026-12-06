@@ -48164,30 +48164,99 @@
       "map": 0,
       "opening": 8706,
       "openings": [
-        { "quest": 871, "message": 10494 },
-        { "criterion": "Qf=871&Qa!872&Qf!872&Qa=878", "message": 10494 }
+        {
+          "quest": 871,
+          "message": 10494
+        },
+        {
+          "criterion": "Qf=871&Qa!872&Qf!872&Qa=878",
+          "message": 10494
+        }
       ],
       "lines": [
         {
           "message": 8706,
           "choices": [
-            { "reply": 11524, "startsQuest": 871, "params": [[34, 871]], "next": 10494, "criterion": "PL>19&Qa=878&Qa!871&Qf!871" }
+            {
+              "reply": 11524,
+              "startsQuest": 871,
+              "params": [
+                [
+                  34,
+                  871
+                ]
+              ],
+              "next": 10494,
+              "criterion": "PL>19&Qa=878&Qa!871&Qf!871"
+            },
+            {
+              "reply": 40414,
+              "quest": 2055,
+              "next": 33226,
+              "beforeObjective": 14775
+            }
           ]
         },
         {
           "message": 10494,
           "choices": [
-            { "reply": 11525, "quest": 871, "gives": 12931, "criterion": "PO!12931&Qo<5345" },
-            { "reply": 11526, "startsQuest": 872, "params": [[34, 872]], "next": 10495, "criterion": "PL>19&Qa=878&Qa!872&Qf!872" },
-            { "reply": 11526, "next": 10495 }
+            {
+              "reply": 11525,
+              "quest": 871,
+              "gives": 12931,
+              "criterion": "PO!12931&Qo<5345"
+            },
+            {
+              "reply": 11526,
+              "startsQuest": 872,
+              "params": [
+                [
+                  34,
+                  872
+                ]
+              ],
+              "next": 10495,
+              "criterion": "PL>19&Qa=878&Qa!872&Qf!872"
+            },
+            {
+              "reply": 11526,
+              "next": 10495
+            }
           ]
         },
         {
           "message": 10495,
           "choices": []
+        },
+        {
+          "message": 33226,
+          "choices": [
+            {
+              "reply": 40413,
+              "quest": 2055,
+              "next": 33227,
+              "beforeObjective": 14775
+            }
+          ]
+        },
+        {
+          "message": 33227,
+          "choices": [
+            {
+              "reply": 40412,
+              "quest": 2055,
+              "completes": 14775,
+              "params": [
+                [
+                  30,
+                  14775
+                ]
+              ]
+            }
+          ]
         }
       ],
-      "why": "«Los Weyes Magos en apuros» (871): «¿Tienes problemas?» (11524) hands the quest out; Gas Paw tells of M.O. Elmen Delsako's escape (10494) and «Vale.» (11525) hands over the broken cañóngüino's box (12931); «Comme les Was Mages ont galéré»: «Gas Pawd ... vous envoie le faire réparer par Glutilitayr». «La estrella de los Weyes Magos» (872) shares 871's step line 10494: «¿Qué puedes contarme de la estrella de los Weyes Magos?» (11526) starts it and leads to the star's story (10495). The broken box (11525) is given only until it has been handed to Glutilitayr (Qo<5345). INFERRED: 11526 as 872's start. FIX: «¿Tienes problemas?» (11524) is offered only while 871 is neither open nor finished, and 872's start (11526) only while 872 is neither open nor finished; 11526 is also on the opening line so 872 can be asked after 871 is done (its step line 10494 was only reachable through 871). The star trade replies (8738-8741) and 40412-40414 are not in this tree. FIX: 872's start (11526) is no longer an entry: its only objective 5344 (type 0, free text 886554) is closed by the star trade replies 8738-8741 / 40412-40414, which are not in this tree, so a started 872 could never be finished. 11526 stays as plain talk on the shared line 10494. 872 «La estrella de los Weyes Magos» starts on its step line 10494 with «¿Qué puedes contarme de la estrella de los Weyes Magos?» (11526 -> 10495); 10494 is also his greeting once 871 is done and until 872 is taken. Its only objective (5344) closes on beating M.O. Elmen Delsako (3221, quest 880), and its reward is the star 12865, «por haber ayudado a los Weyes Magos»."
+      "why": "\u00abLos Weyes Magos en apuros\u00bb (871): \u00ab\u00bfTienes problemas?\u00bb (11524) hands the quest out; Gas Paw tells of M.O. Elmen Delsako's escape (10494) and \u00abVale.\u00bb (11525) hands over the broken ca\u00f1\u00f3ng\u00fcino's box (12931); \u00abComme les Was Mages ont gal\u00e9r\u00e9\u00bb: \u00abGas Pawd ... vous envoie le faire r\u00e9parer par Glutilitayr\u00bb. \u00abLa estrella de los Weyes Magos\u00bb (872) shares 871's step line 10494: \u00ab\u00bfQu\u00e9 puedes contarme de la estrella de los Weyes Magos?\u00bb (11526) starts it and leads to the star's story (10495). The broken box (11525) is given only until it has been handed to Glutilitayr (Qo<5345). INFERRED: 11526 as 872's start. FIX: \u00ab\u00bfTienes problemas?\u00bb (11524) is offered only while 871 is neither open nor finished, and 872's start (11526) only while 872 is neither open nor finished; 11526 is also on the opening line so 872 can be asked after 871 is done (its step line 10494 was only reachable through 871). The star trade replies (8738-8741) and 40412-40414 are not in this tree. FIX: 872's start (11526) is no longer an entry: its only objective 5344 (type 0, free text 886554) is closed by the star trade replies 8738-8741 / 40412-40414, which are not in this tree, so a started 872 could never be finished. 11526 stays as plain talk on the shared line 10494. 872 \u00abLa estrella de los Weyes Magos\u00bb starts on its step line 10494 with \u00ab\u00bfQu\u00e9 puedes contarme de la estrella de los Weyes Magos?\u00bb (11526 -> 10495); 10494 is also his greeting once 871 is done and until 872 is taken. Its only objective (5344) closes on beating M.O. Elmen Delsako (3221, quest 880), and its reward is the star 12865, \u00abpor haber ayudado a los Weyes Magos\u00bb."
     },
   {
       "npc": 1531,
@@ -48369,113 +48438,467 @@
         {
           "message": 8699,
           "choices": [
-            { "reply": 11459, "next": 10452, "criterion": "PL>19&PL<81&(Qa=878|Qf=878)" },
-            { "reply": 11466, "next": 10456, "criterion": "PL>80&PL<111&(Qa=878|Qf=878)" },
-            { "reply": 11471, "next": 10460, "criterion": "PL>110&PL<141&(Qa=878|Qf=878)" },
-            { "reply": 11479, "next": 10469, "criterion": "PL>140&(Qa=878|Qf=878)" },
-            { "reply": 11497, "next": 10480, "criterion": "PO>12901,6", "completes": 5340, "params": [[30, 5340]], "quest": 853 },
-            { "reply": 11497, "next": 10480, "criterion": "PO>12903,6", "completes": 5341, "params": [[30, 5341]], "quest": 854 },
-            { "reply": 11497, "next": 10480, "criterion": "PO>12905,6", "completes": 5342, "params": [[30, 5342]], "quest": 855 },
-            { "reply": 11497, "next": 10480, "criterion": "PO>12906,6", "completes": 5343, "params": [[30, 5343]], "quest": 856 },
-            { "reply": 11500, "startsQuest": 877, "params": [[34, 877]], "next": 10482, "criterion": "Qa=878&Qa!877" },
-            { "reply": 11499, "quest": 877, "next": 10479, "criterion": "PO>12901,6&PO>12903,6&PO>12905,6&PO>12906,6", "completesAll": [5336, 5337, 5338, 5339], "params": [[30, 5339]] }
+            {
+              "reply": 11459,
+              "next": 10452,
+              "criterion": "PL>19&PL<81&(Qa=878|Qf=878)"
+            },
+            {
+              "reply": 11466,
+              "next": 10456,
+              "criterion": "PL>80&PL<111&(Qa=878|Qf=878)"
+            },
+            {
+              "reply": 11471,
+              "next": 10460,
+              "criterion": "PL>110&PL<141&(Qa=878|Qf=878)"
+            },
+            {
+              "reply": 11479,
+              "next": 10469,
+              "criterion": "PL>140&(Qa=878|Qf=878)"
+            },
+            {
+              "reply": 11497,
+              "next": 10480,
+              "criterion": "PO>12901,6",
+              "completes": 5340,
+              "params": [
+                [
+                  30,
+                  5340
+                ]
+              ],
+              "quest": 853
+            },
+            {
+              "reply": 11497,
+              "next": 10480,
+              "criterion": "PO>12903,6",
+              "completes": 5341,
+              "params": [
+                [
+                  30,
+                  5341
+                ]
+              ],
+              "quest": 854
+            },
+            {
+              "reply": 11497,
+              "next": 10480,
+              "criterion": "PO>12905,6",
+              "completes": 5342,
+              "params": [
+                [
+                  30,
+                  5342
+                ]
+              ],
+              "quest": 855
+            },
+            {
+              "reply": 11497,
+              "next": 10480,
+              "criterion": "PO>12906,6",
+              "completes": 5343,
+              "params": [
+                [
+                  30,
+                  5343
+                ]
+              ],
+              "quest": 856
+            },
+            {
+              "reply": 11500,
+              "startsQuest": 877,
+              "params": [
+                [
+                  34,
+                  877
+                ]
+              ],
+              "next": 10482,
+              "criterion": "Qa=878&Qa!877"
+            },
+            {
+              "reply": 11499,
+              "quest": 877,
+              "next": 10479,
+              "criterion": "PO>12901,6&PO>12903,6&PO>12905,6&PO>12906,6",
+              "completesAll": [
+                5336,
+                5337,
+                5338,
+                5339
+              ],
+              "params": [
+                [
+                  30,
+                  5339
+                ]
+              ]
+            },
+            {
+              "reply": 40532,
+              "next": 33311,
+              "beforeQuest": 2055,
+              "criterion": "Qf=2054&Sc=90001"
+            },
+            {
+              "reply": 40535,
+              "quest": 2055,
+              "next": 33313,
+              "afterObjectives": [
+                14774,
+                14775,
+                14776
+              ],
+              "completes": 14777,
+              "params": [
+                [
+                  30,
+                  14777
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 10452,
           "choices": [
-            { "reply": 11458, "next": 10453 },
-            { "reply": 11487 }
+            {
+              "reply": 11458,
+              "next": 10453
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10453,
           "choices": [
-            { "reply": 11457, "startsQuest": 849, "params": [[34, 849]], "next": 10470, "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849" },
-            { "reply": 11487 }
+            {
+              "reply": 11457,
+              "startsQuest": 849,
+              "params": [
+                [
+                  34,
+                  849
+                ]
+              ],
+              "next": 10470,
+              "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10456,
           "choices": [
-            { "reply": 11463, "startsQuest": 849, "params": [[34, 849]], "next": 10470, "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849" },
-            { "reply": 11460, "startsQuest": 850, "params": [[34, 850]], "next": 10471, "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850" },
-            { "reply": 11487 }
+            {
+              "reply": 11463,
+              "startsQuest": 849,
+              "params": [
+                [
+                  34,
+                  849
+                ]
+              ],
+              "next": 10470,
+              "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849"
+            },
+            {
+              "reply": 11460,
+              "startsQuest": 850,
+              "params": [
+                [
+                  34,
+                  850
+                ]
+              ],
+              "next": 10471,
+              "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10460,
           "choices": [
-            { "reply": 11473, "startsQuest": 849, "params": [[34, 849]], "next": 10470, "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849" },
-            { "reply": 11475, "startsQuest": 850, "params": [[34, 850]], "next": 10471, "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850" },
-            { "reply": 11467, "startsQuest": 851, "params": [[34, 851]], "next": 10472, "criterion": "PL>110&(Qa=878|Qf=878)&Qa!851" },
-            { "reply": 11487 }
+            {
+              "reply": 11473,
+              "startsQuest": 849,
+              "params": [
+                [
+                  34,
+                  849
+                ]
+              ],
+              "next": 10470,
+              "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849"
+            },
+            {
+              "reply": 11475,
+              "startsQuest": 850,
+              "params": [
+                [
+                  34,
+                  850
+                ]
+              ],
+              "next": 10471,
+              "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850"
+            },
+            {
+              "reply": 11467,
+              "startsQuest": 851,
+              "params": [
+                [
+                  34,
+                  851
+                ]
+              ],
+              "next": 10472,
+              "criterion": "PL>110&(Qa=878|Qf=878)&Qa!851"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10469,
           "choices": [
-            { "reply": 11481, "startsQuest": 849, "params": [[34, 849]], "next": 10470, "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849" },
-            { "reply": 11483, "startsQuest": 850, "params": [[34, 850]], "next": 10471, "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850" },
-            { "reply": 11485, "startsQuest": 851, "params": [[34, 851]], "next": 10472, "criterion": "PL>110&(Qa=878|Qf=878)&Qa!851" },
-            { "reply": 11495, "startsQuest": 852, "params": [[34, 852]], "next": 10473, "criterion": "PL>140&(Qa=878|Qf=878)&Qa!852" },
-            { "reply": 11487 }
+            {
+              "reply": 11481,
+              "startsQuest": 849,
+              "params": [
+                [
+                  34,
+                  849
+                ]
+              ],
+              "next": 10470,
+              "criterion": "PL>19&(Qa=878|Qf=878)&Qa!849"
+            },
+            {
+              "reply": 11483,
+              "startsQuest": 850,
+              "params": [
+                [
+                  34,
+                  850
+                ]
+              ],
+              "next": 10471,
+              "criterion": "PL>80&(Qa=878|Qf=878)&Qa!850"
+            },
+            {
+              "reply": 11485,
+              "startsQuest": 851,
+              "params": [
+                [
+                  34,
+                  851
+                ]
+              ],
+              "next": 10472,
+              "criterion": "PL>110&(Qa=878|Qf=878)&Qa!851"
+            },
+            {
+              "reply": 11495,
+              "startsQuest": 852,
+              "params": [
+                [
+                  34,
+                  852
+                ]
+              ],
+              "next": 10473,
+              "criterion": "PL>140&(Qa=878|Qf=878)&Qa!852"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10470,
           "choices": [
-            { "reply": 11501, "startsQuest": 853, "params": [[34, 853]], "next": 10484, "criterion": "PL>19&(Qa=878|Qf=878)&Qa!853&Qf!853" },
-            { "reply": 11487 }
+            {
+              "reply": 11501,
+              "startsQuest": 853,
+              "params": [
+                [
+                  34,
+                  853
+                ]
+              ],
+              "next": 10484,
+              "criterion": "PL>19&(Qa=878|Qf=878)&Qa!853&Qf!853"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10471,
           "choices": [
-            { "reply": 11501, "startsQuest": 854, "params": [[34, 854]], "next": 10484, "criterion": "PL>80&(Qa=878|Qf=878)&Qa!854&Qf!854" },
-            { "reply": 11487 }
+            {
+              "reply": 11501,
+              "startsQuest": 854,
+              "params": [
+                [
+                  34,
+                  854
+                ]
+              ],
+              "next": 10484,
+              "criterion": "PL>80&(Qa=878|Qf=878)&Qa!854&Qf!854"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10472,
           "choices": [
-            { "reply": 11501, "startsQuest": 855, "params": [[34, 855]], "next": 10484, "criterion": "PL>110&(Qa=878|Qf=878)&Qa!855&Qf!855" },
-            { "reply": 11487 }
+            {
+              "reply": 11501,
+              "startsQuest": 855,
+              "params": [
+                [
+                  34,
+                  855
+                ]
+              ],
+              "next": 10484,
+              "criterion": "PL>110&(Qa=878|Qf=878)&Qa!855&Qf!855"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10473,
           "choices": [
-            { "reply": 11501, "startsQuest": 856, "params": [[34, 856]], "next": 10484, "criterion": "PL>140&(Qa=878|Qf=878)&Qa!856&Qf!856" },
-            { "reply": 11487 }
+            {
+              "reply": 11501,
+              "startsQuest": 856,
+              "params": [
+                [
+                  34,
+                  856
+                ]
+              ],
+              "next": 10484,
+              "criterion": "PL>140&(Qa=878|Qf=878)&Qa!856&Qf!856"
+            },
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10484,
           "choices": [
-            { "reply": 11498 }
+            {
+              "reply": 11498
+            }
           ]
         },
         {
           "message": 10482,
           "choices": [
-            { "reply": 11487 }
+            {
+              "reply": 11487
+            }
           ]
         },
         {
           "message": 10480,
           "choices": [
-            { "reply": 11502 }
+            {
+              "reply": 11502
+            }
           ]
         },
         {
           "message": 10479,
           "choices": [
-            { "reply": 11498 }
+            {
+              "reply": 11498
+            }
+          ]
+        },
+        {
+          "message": 33311,
+          "choices": [
+            {
+              "reply": 40533,
+              "startsQuest": 2055,
+              "params": [
+                [
+                  34,
+                  2055
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 33312,
+          "choices": [
+            {
+              "reply": 40535,
+              "quest": 2055,
+              "next": 33313,
+              "afterObjectives": [
+                14774,
+                14775,
+                14776
+              ],
+              "completes": 14777,
+              "params": [
+                [
+                  30,
+                  14777
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 33313,
+          "choices": [
+            {
+              "reply": 40534,
+              "quest": 2055,
+              "afterObjective": 14777
+            }
           ]
         }
       ],
-      "why": "Scooger (Groocse in Dofus pour les noobs «Glugubrr est un vilain grincheux», «Glugubrr a un mauvais fond», «L'Étoile des Grincheux»). The grumbler quests 849-852 are asked here, one grumbler per choice: «Eres un viejo gruñón» (11459) leads to his rant (10452) and «¿Necesitas que te ayude?» (11458) to the first assignment (10453), whose «Voy a ir a decirle un par de palabras a Duendebre» (11457) starts 849 and gives its step line (10470); once the character is above level 80, 110 and 140 the client's longer menus (10456, 10460, 10469, reached by 11466, 11471, 11479) list the grumblers available at his level and each choice starts its own quest: Duendebre 849 (11463, 11473, 11481, 11457), Renodolfo 850 (11460, 11475, 11483; step 10471), Keprinus 851 (11467, 11485; step 10472), Oogly Betugy 852 (11495; step 10473), each with its own level criterion (PL>19, >80, >110, >140). The loot quests 853-856 start one at a time, right after the character has chosen that grumbler's fight: «¿Qué puedes contarme sobre los sets de los gruñones?» (11501) on his step line starts only that grumbler's loot quest (853 Duendebre, 854 Renodolfo, 855 Keprinus, 856 Oogly Betugy) and says «Tráeme lo que han robado» (10484, their shared step line). «He terminado mi trabajo.» (11497) hands in the seven sacks of one grumbler (the engine's own bring objective: the reply is offered only with the items carried and takes them) and Scooger gives the set pieces back (10480, closing reply 11502). The star quest 877 is asked with 11500 (10482) and paid with «*Agarrar la estrella*» (11499), whose line is the trade of the star (10479). INFERRED: which menu line each client reply belongs to (the client keeps one text per reply, the branch is not in the data); the daily wait lines 10475-10478 (they carry a #1 hour count) and the lines of 866 and 2052-2055 are not in this tree. FIX: the star's payment (11499) names its four objectives only in completesAll (a «completes» on the last one hid the reply: the engine waits for the first objective of the list, and the last stays behind the other three)."
+      "why": "Scooger (Groocse in Dofus pour les noobs \u00abGlugubrr est un vilain grincheux\u00bb, \u00abGlugubrr a un mauvais fond\u00bb, \u00abL'\u00c9toile des Grincheux\u00bb). The grumbler quests 849-852 are asked here, one grumbler per choice: \u00abEres un viejo gru\u00f1\u00f3n\u00bb (11459) leads to his rant (10452) and \u00ab\u00bfNecesitas que te ayude?\u00bb (11458) to the first assignment (10453), whose \u00abVoy a ir a decirle un par de palabras a Duendebre\u00bb (11457) starts 849 and gives its step line (10470); once the character is above level 80, 110 and 140 the client's longer menus (10456, 10460, 10469, reached by 11466, 11471, 11479) list the grumblers available at his level and each choice starts its own quest: Duendebre 849 (11463, 11473, 11481, 11457), Renodolfo 850 (11460, 11475, 11483; step 10471), Keprinus 851 (11467, 11485; step 10472), Oogly Betugy 852 (11495; step 10473), each with its own level criterion (PL>19, >80, >110, >140). The loot quests 853-856 start one at a time, right after the character has chosen that grumbler's fight: \u00ab\u00bfQu\u00e9 puedes contarme sobre los sets de los gru\u00f1ones?\u00bb (11501) on his step line starts only that grumbler's loot quest (853 Duendebre, 854 Renodolfo, 855 Keprinus, 856 Oogly Betugy) and says \u00abTr\u00e1eme lo que han robado\u00bb (10484, their shared step line). \u00abHe terminado mi trabajo.\u00bb (11497) hands in the seven sacks of one grumbler (the engine's own bring objective: the reply is offered only with the items carried and takes them) and Scooger gives the set pieces back (10480, closing reply 11502). The star quest 877 is asked with 11500 (10482) and paid with \u00ab*Agarrar la estrella*\u00bb (11499), whose line is the trade of the star (10479). INFERRED: which menu line each client reply belongs to (the client keeps one text per reply, the branch is not in the data); the daily wait lines 10475-10478 (they carry a #1 hour count) and the lines of 866 and 2052-2055 are not in this tree. FIX: the star's payment (11499) names its four objectives only in completesAll (a \u00abcompletes\u00bb on the last one hid the reply: the engine waits for the first objective of the list, and the last stays behind the other three).",
+      "openings": [
+        {
+          "quest": 2055,
+          "objective": 14776,
+          "pending": 14777,
+          "criterion": "Qo>14774&Qo>14775",
+          "message": 33312
+        }
+      ]
     },
   {
       "npc": 795,
@@ -113722,6 +114145,20 @@
   {"npc": 2158, "map": 216530944, "opening": 16057, "openings": [{"quest": 1422, "message": 16062}, {"canStart": 1422, "message": 16058}], "lines": [{"message": 16057, "choices": []}, {"message": 16058, "choices": [{"reply": 18996, "next": 16059}, {"reply": 18995}]}, {"message": 16059, "choices": [{"reply": 18994, "startsQuest": 1422, "next": 16060}, {"reply": 18995}]}, {"message": 16060, "choices": [{"reply": 18993}]}, {"message": 16062, "choices": [{"reply": 18999, "quest": 1422, "criterion": "Qo>7897&Qo>7898&Qo>7899&Qo<7900", "completes": 7900, "next": 16061}, {"reply": 19001}]}, {"message": 16061, "choices": [{"reply": 19002, "startsQuest": 1422, "next": 16060}, {"reply": 19001}]}], "_byHand": true, "why": "September 12 aligned city troublemakers; native client dialog ids. Complete only after three real victories, repeat on the event day."},
   {"npc": 2162, "map": 212864005, "opening": 16054, "lines": [{"message": 16054, "choices": [{"reply": 19003, "quest": 1422, "criterion": "Qo<7897"}, {"reply": 19004}]}], "_byHand": true, "why": "Native troublemaker attack dialogue."},
   {"npc": 2163, "map": 212860931, "opening": 16055, "lines": [{"message": 16055, "choices": [{"reply": 19005, "quest": 1422, "criterion": "Qo<7898"}, {"reply": 19006}]}], "_byHand": true, "why": "Native troublemaker attack dialogue."},
-  {"npc": 2164, "map": 212861697, "opening": 16056, "lines": [{"message": 16056, "choices": [{"reply": 19007, "quest": 1422, "criterion": "Qo<7899"}, {"reply": 19008}]}], "_byHand": true, "why": "Native troublemaker attack dialogue."}
+  {"npc": 2164, "map": 212861697, "opening": 16056, "lines": [{"message": 16056, "choices": [{"reply": 19007, "quest": 1422, "criterion": "Qo<7899"}, {"reply": 19008}]}], "_byHand": true, "why": "Native troublemaker attack dialogue."},
+    {"npc": 1415, "map": 85986816, "opening": 8698, "lines": [{"message": 8698, "choices": [{"reply": 40410, "quest": 2055, "next": 33223, "beforeObjective": 14774}]}, {"message": 33223, "choices": [{"reply": 40409, "quest": 2055, "next": 33224, "beforeObjective": 14774}]}, {"message": 33224, "choices": [{"reply": 40408, "quest": 2055, "completes": 14774, "params": [[30, 14774]]}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 1522, "map": 85986816, "opening": 10442, "lines": [{"message": 10442, "choices": [{"reply": 40417, "quest": 2055, "next": 33228, "beforeObjective": 14776}]}, {"message": 33228, "choices": [{"reply": 40416, "quest": 2055, "next": 33229, "beforeObjective": 14776}]}, {"message": 33229, "choices": [{"reply": 40415, "quest": 2055, "completes": 14776, "params": [[30, 14776]]}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4733, "map": 66061314, "opening": 33247, "lines": [{"message": 33247, "choices": [{"reply": 40440, "quest": 2055, "next": 33249, "afterObjective": 14777, "beforeObjective": 14778}]}, {"message": 33249, "choices": [{"reply": 40439, "quest": 2055, "completes": 14778, "params": [[30, 14778]]}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4734, "map": 195299340, "opening": 33220, "openings": [{"quest": 2055, "objective": 14780, "message": 33221, "pending": 14781}], "lines": [{"message": 33220, "choices": [{"reply": 40405, "quest": 2055, "next": 33221, "afterObjective": 14779, "completes": 14780, "params": [[30, 14780]]}]}, {"message": 33221, "choices": [{"reply": 40404, "quest": 2055, "afterObjective": 14780, "beforeObjective": 14781}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4768, "map": 195299340, "opening": 33323, "openings": [{"quest": 2055, "objective": 14787, "message": 33446, "pending": 14788}, {"quest": 2055, "objective": 14781, "message": 33324, "pending": 14782}], "lines": [{"message": 33323, "choices": [{"reply": 40536, "quest": 2055, "afterObjective": 14779, "beforeObjective": 14781}]}, {"message": 33324, "choices": [{"reply": 40537, "quest": 2055, "next": 33325, "afterObjective": 14781, "beforeObjective": 14782}]}, {"message": 33325, "choices": [{"reply": 40538, "quest": 2055, "afterObjective": 14781, "completes": 14782, "params": [[30, 14782]], "gives": 20694, "givesCount": 9}]}, {"message": 33446, "choices": [{"reply": 40689, "quest": 2055, "next": 33447, "afterObjective": 14787, "beforeObjective": 14788, "holds": 20695}]}, {"message": 33447, "choices": [{"reply": 40688, "quest": 2055, "next": 33448, "afterObjective": 14787, "beforeObjective": 14788, "holds": 20695}]}, {"message": 33448, "choices": [{"reply": 40687, "quest": 2055, "afterObjective": 14787, "completes": 14788, "params": [[30, 14788]], "takes": 20695}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4759, "map": 195299340, "opening": 33314, "lines": [{"message": 33314, "choices": [{"reply": 40660, "quest": 2055, "next": 33432, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055001, "marks": -2055001, "takes": 20694}, {"reply": 40662, "quest": 2055, "next": 33433, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055001, "marks": -2055001, "takes": 20694}]}, {"message": 33432, "choices": [{"reply": 40659}]}, {"message": 33433, "choices": [{"reply": 40661}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4760, "map": 195299340, "opening": 33315, "lines": [{"message": 33315, "choices": [{"reply": 40684, "quest": 2055, "next": 33444, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055002, "marks": -2055002, "takes": 20694}, {"reply": 40686, "quest": 2055, "next": 33445, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055002, "marks": -2055002, "takes": 20694}]}, {"message": 33444, "choices": [{"reply": 40683}]}, {"message": 33445, "choices": [{"reply": 40685}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4761, "map": 195299340, "opening": 33316, "lines": [{"message": 33316, "choices": [{"reply": 40656, "quest": 2055, "next": 33430, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055003, "marks": -2055003, "takes": 20694}, {"reply": 40658, "quest": 2055, "next": 33431, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055003, "marks": -2055003, "takes": 20694}]}, {"message": 33430, "choices": [{"reply": 40981}]}, {"message": 33431, "choices": [{"reply": 40657}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4762, "map": 195299340, "opening": 33317, "lines": [{"message": 33317, "choices": [{"reply": 40676, "quest": 2055, "next": 33440, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055004, "marks": -2055004, "takes": 20694}, {"reply": 40678, "quest": 2055, "next": 33441, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055004, "marks": -2055004, "takes": 20694}]}, {"message": 33440, "choices": [{"reply": 40675}]}, {"message": 33441, "choices": [{"reply": 40677}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4763, "map": 195299340, "opening": 33318, "lines": [{"message": 33318, "choices": [{"reply": 40672, "quest": 2055, "next": 33438, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055005, "marks": -2055005, "takes": 20694}, {"reply": 40674, "quest": 2055, "next": 33439, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055005, "marks": -2055005, "takes": 20694}]}, {"message": 33438, "choices": [{"reply": 40671}]}, {"message": 33439, "choices": [{"reply": 40673}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4764, "map": 195299340, "opening": 33319, "lines": [{"message": 33319, "choices": [{"reply": 40680, "quest": 2055, "next": 33442, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055006, "marks": -2055006, "takes": 20694}, {"reply": 40682, "quest": 2055, "next": 33443, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055006, "marks": -2055006, "takes": 20694}]}, {"message": 33442, "choices": [{"reply": 40679}]}, {"message": 33443, "choices": [{"reply": 40681}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4765, "map": 195299340, "opening": 33320, "lines": [{"message": 33320, "choices": [{"reply": 40653, "quest": 2055, "next": 33428, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055007, "marks": -2055007, "takes": 20694}, {"reply": 40655, "quest": 2055, "next": 33429, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055007, "marks": -2055007, "takes": 20694}]}, {"message": 33428, "choices": [{"reply": 40652}]}, {"message": 33429, "choices": [{"reply": 40654}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4766, "map": 195299340, "opening": 33321, "lines": [{"message": 33321, "choices": [{"reply": 40664, "quest": 2055, "next": 33434, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055008, "marks": -2055008, "takes": 20694}, {"reply": 40665, "quest": 2055, "next": 33435, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055008, "marks": -2055008, "takes": 20694}]}, {"message": 33434, "choices": [{"reply": 40663}]}, {"message": 33435, "choices": [{"reply": 40666}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."},
+    {"npc": 4767, "map": 195299340, "opening": 33322, "lines": [{"message": 33322, "choices": [{"reply": 40668, "quest": 2055, "next": 33436, "marksBelow": [-2055009, -2055001, 8], "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055009, "marks": -2055009, "takes": 20694}, {"reply": 40670, "quest": 2055, "next": 33437, "marksReached": [-2055009, -2055001, 8], "completes": 14787, "params": [[30, 14787]], "gives": 20695, "afterObjective": 14782, "beforeObjective": 14787, "beforeElement": -2055009, "marks": -2055009, "takes": 20694}]}, {"message": 33436, "choices": [{"reply": 40667}]}, {"message": 33437, "choices": [{"reply": 40669}]}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred."}
   ]
 }
