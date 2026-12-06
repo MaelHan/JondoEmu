@@ -12789,6 +12789,16 @@
       "orientation": 1,
       "criterion": "Qa=2133&Qo>16080&Qo<16081",
       "why": "Entropix waits to be thanked (2133, 16081). INFERRED cell; Dofus pour les noobs («Veilleur sous surveillance»): «Allez en [2,1] (zaap -2,0) dans le temps présent et parlez à Entropix pour le remercier»."
-    }
+    },
+    {"map": 171705350, "npc": 3906, "cell": 286, "orientation": 1, "criterion": "((PL>79)|Qa=1871|Qf=1871|Qa=1872|Qf=1872|Qa=1868|Qf=1868)&(Qa!1871|Qo<12513|Qo>12516)", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171705350, "npc": 3985, "cell": 286, "orientation": 3, "criterion": "Qa=1871&Qo>12513&Qo<12516", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171705350, "npc": 3935, "cell": 298, "orientation": 3, "criterion": "Qa=1871&Qo>12513&Qo<12516", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171704841, "npc": 3935, "cell": 286, "orientation": 3, "criterion": "Qa=1871&(Qo<12508|(Qo>12509&Qo<12510)|(Qo>12511&Qo<12512))", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171704841, "npc": 3936, "cell": 286, "orientation": 3, "criterion": "Qa=1871&Qo>12508&Qo<12509", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171704841, "npc": 3937, "cell": 286, "orientation": 3, "criterion": "Qa=1871&Qo>12510&Qo<12511", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171707907, "npc": 3938, "cell": 286, "orientation": 3, "criterion": "Qa=1871&Qo>12514&Qo<12515", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171707908, "npc": 3940, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12519", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171705864, "npc": 3941, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12520", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
+    {"map": 171706889, "npc": 3942, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12523", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."}
   ]
 }
