@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -204,12 +204,24 @@ namespace Jondo.Unity.Tests.World
 
         [Theory]
         [InlineData(152833024, BossRoom)] // Kardorim's fourth room still leads to the boss.
-        [InlineData(121374211, 120063489)] // Royal Gobball still leads outside after its boss.
+        // The Royal Gobball now has a genuine post-boss room (quest 2006).
         [InlineData(Outside, 0)]
         public void Other_victory_routes_keep_their_destination_and_default_cell(long room, long expected)
         {
             Load();
             Assert.Equal((expected, TeleportHandler.MapCentre), DungeonHandler.AfterAWinIn(room));
+        }
+
+        [Fact]
+        public void Royal_Gobball_victory_reaches_the_native_quest_exit_then_outside()
+        {
+            Load();
+            const long boss = 121374211, exit = 121375235, outside = 120063489;
+            Assert.Equal((exit, 315), DungeonHandler.AfterAWinIn(boss));
+            var postBoss = Assert.IsType<DungeonExitRooms.ExitRoom>(DungeonExitRooms.At(exit));
+            Assert.Equal(boss, postBoss.BossRoom);
+            Assert.Equal(outside, DungeonManager.WayOut(DungeonManager.Get(1)!));
+            Assert.Equal(outside, DungeonHandler.ExitForReply(173, exit, 10533));
         }
 
         private static long Number(byte[] body, int field)
