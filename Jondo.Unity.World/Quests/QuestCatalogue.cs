@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -684,6 +684,15 @@ namespace Jondo.Unity.World.Quests
                         if (numbers.Count >= 2) givers.Add(new QuestGiver((int)numbers[0], numbers[1]));
                     }
                 }
+
+                // Three stale giver entries name the next guide instead of the actual one.
+                // Native offer lines 55946/55952 belong to Alain Deix (1578), and 55970 to Yoko (1579).
+                // The dialogue templates and the corresponding walkthroughs agree on their maps.
+                // Keep the client extraction intact and correct only these exact mismatched records.
+                if (id is 906 or 907 && givers.Count == 1 && givers[0].NpcId == 1579 && givers[0].MapId == 73400321)
+                    givers[0] = new QuestGiver(1578, 99091977);
+                if (id == 2508 && givers.Count == 1 && givers[0].NpcId == 1580 && givers[0].MapId == 154131)
+                    givers[0] = new QuestGiver(1579, 73400321);
 
                 // In the order the quest declares, which is the order they are played.
                 var steps = new List<QuestStep>();

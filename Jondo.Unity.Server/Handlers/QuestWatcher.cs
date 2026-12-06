@@ -220,6 +220,7 @@ namespace Jondo.Unity.Server.Handlers
                     if (binding == null || binding.Kind != QuestBindingKind.Beat || binding.Lost
                         || (objective.DungeonOnly && !inDungeon)) continue;
                     if (!binding.NamesOneOf(beaten.ContainsKey)) continue;
+                    if (binding.FightMaps.Count > 0 && (!inDungeon || !binding.FightMaps.Contains(mapId))) continue;
                     if (binding.MapId != 0 && binding.MapId != mapId &&
                         !SameDungeonRoom(binding.MapId, mapId))
                         continue;

@@ -120,6 +120,9 @@ namespace Jondo.Unity.World.Quests
         /// <summary>The map to arrive on, for <see cref="QuestBindingKind.Enter"/>.</summary>
         public long MapId { get; init; }
 
+        /// <summary>Exact native dungeon combat maps for a multi-room beat objective.</summary>
+        public IReadOnlyList<long> FightMaps { get; init; } = Array.Empty<long>();
+
         /// <summary>The monster to beat, for <see cref="QuestBindingKind.Beat"/>.</summary>
         public int MonsterId { get; init; }
 
@@ -850,6 +853,9 @@ namespace Jondo.Unity.World.Quests
                 Kind = Kind(row),
                 NpcId = Int(row, "npc"),
                 MapId = Long(row, "map"),
+                FightMaps = row.TryGetProperty("fightMaps", out var fightMaps) && fightMaps.ValueKind == JsonValueKind.Array
+                    ? fightMaps.EnumerateArray().Where(v => v.TryGetInt64(out _)).Select(v => v.GetInt64()).ToArray()
+                    : Array.Empty<long>(),
                 MonsterId = Int(row, "monster"),
                 AnyOfMonsters = row.TryGetProperty("monsters", out var anyOf) && anyOf.ValueKind == JsonValueKind.Array
                     ? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(
