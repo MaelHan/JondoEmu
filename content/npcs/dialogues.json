@@ -87849,42 +87849,266 @@
         {
           "message": 27868,
           "choices": [
-            { "reply": 35257, "next": 29381, "quest": 1913, "afterObjective": 13145, "beforeObjective": 13146 },
-            { "reply": 35261, "next": 29385, "quest": 1913, "afterObjective": 13152, "beforeObjective": 13153 }
+            {
+              "reply": 35257,
+              "next": 29381,
+              "quest": 1913,
+              "afterObjective": 13145,
+              "beforeObjective": 13146
+            },
+            {
+              "reply": 35261,
+              "next": 29385,
+              "quest": 1913,
+              "afterObjective": 13152,
+              "beforeObjective": 13153
+            },
+            {
+              "reply": 33448,
+              "beforeQuest": 1874,
+              "next": 27869
+            },
+            {
+              "reply": 33451,
+              "quest": 1874,
+              "beforeObjective": 12567,
+              "completes": 12567,
+              "params": [
+                [
+                  30,
+                  12567
+                ]
+              ],
+              "afterObjectives": [
+                12560,
+                12562,
+                12563,
+                12564,
+                12565,
+                12566
+              ],
+              "criterion": "PO=18877&PO=18878&PO=18879&PO=18880",
+              "next": 27873
+            }
           ]
         },
         {
           "message": 29381,
           "choices": [
-            { "reply": 35259, "next": 29383, "quest": 1913 }
+            {
+              "reply": 35259,
+              "next": 29383,
+              "quest": 1913
+            }
           ]
         },
         {
           "message": 29383,
           "choices": [
-            { "reply": 35260, "next": 29384, "quest": 1913 }
+            {
+              "reply": 35260,
+              "next": 29384,
+              "quest": 1913
+            }
           ]
         },
         {
           "message": 29384,
           "choices": [
-            { "reply": 35256, "next": 29382, "quest": 1913 }
+            {
+              "reply": 35256,
+              "next": 29382,
+              "quest": 1913
+            }
           ]
         },
         {
           "message": 29382,
           "choices": [
-            { "reply": 35258, "quest": 1913, "completes": 13146, "params": [[30, 13146]] }
+            {
+              "reply": 35258,
+              "quest": 1913,
+              "completes": 13146,
+              "params": [
+                [
+                  30,
+                  13146
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 29385,
           "choices": [
-            { "reply": 35255, "quest": 1913, "completes": 13153, "params": [[30, 13153]] }
+            {
+              "reply": 35255,
+              "quest": 1913,
+              "completes": 13153,
+              "params": [
+                [
+                  30,
+                  13153
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 27869,
+          "choices": [
+            {
+              "reply": 33447,
+              "beforeQuest": 1874,
+              "next": 27870
+            }
+          ]
+        },
+        {
+          "message": 27870,
+          "choices": [
+            {
+              "reply": 33446,
+              "beforeQuest": 1874,
+              "next": 27871
+            }
+          ]
+        },
+        {
+          "message": 27871,
+          "choices": [
+            {
+              "reply": 33444,
+              "startsQuest": 1874,
+              "params": [
+                [
+                  34,
+                  1874
+                ]
+              ],
+              "next": 27872
+            },
+            {
+              "reply": 33445
+            }
+          ]
+        },
+        {
+          "message": 27872,
+          "choices": [
+            {
+              "reply": 33443,
+              "quest": 1874
+            }
+          ]
+        },
+        {
+          "message": 27873,
+          "choices": [
+            {
+              "reply": 33450,
+              "quest": 1874,
+              "afterObjective": 12567,
+              "next": 27874
+            }
+          ]
+        },
+        {
+          "message": 27874,
+          "choices": [
+            {
+              "reply": 33449,
+              "quest": 1874,
+              "afterObjective": 12567
+            }
+          ]
+        },
+        {
+          "message": 27875,
+          "choices": [
+            {
+              "reply": 33459,
+              "quest": 1874,
+              "afterObjective": 12575,
+              "beforeObjective": 12576,
+              "holds": 18882,
+              "next": 27876
+            }
+          ]
+        },
+        {
+          "message": 27876,
+          "choices": [
+            {
+              "reply": 33458,
+              "quest": 1874,
+              "afterObjective": 12575,
+              "beforeObjective": 12576,
+              "next": 27877
+            }
+          ]
+        },
+        {
+          "message": 27877,
+          "choices": [
+            {
+              "reply": 33457,
+              "quest": 1874,
+              "afterObjective": 12575,
+              "beforeObjective": 12576,
+              "next": 27878
+            }
+          ]
+        },
+        {
+          "message": 27878,
+          "choices": [
+            {
+              "reply": 33456,
+              "quest": 1874,
+              "afterObjective": 12575,
+              "beforeObjective": 12576,
+              "next": 27879
+            }
+          ]
+        },
+        {
+          "message": 27879,
+          "choices": [
+            {
+              "reply": 33455,
+              "quest": 1874,
+              "beforeObjective": 12576,
+              "completes": 12576,
+              "params": [
+                [
+                  30,
+                  12576
+                ]
+              ],
+              "afterObjectives": [
+                12575
+              ],
+              "takes": 18882
+            }
           ]
         }
       ],
-      "why": "Vanjel Sings (Vanelle in the guide) at [-16,32] (1913): the three ways to destroy a vampire (13146, 29381-29382) and the news that Anerice can reduce them to ashes (13153, 29385). Dofus pour les noobs (Le mort dans l'ame). INFERRED: the order of the replies inside the talk (the walkthrough names no ids)."
+      "why": "Vanjel Sings (Vanelle in the guide) at [-16,32] (1913): the three ways to destroy a vampire (13146, 29381-29382) and the news that Anerice can reduce them to ashes (13153, 29385). Dofus pour les noobs (Le mort dans l'ame). INFERRED: the order of the replies inside the talk (the walkthrough names no ids).; Le trou du culte (Dofus pour les noobs, https://www.dofuspourlesnoobs.com/le-trou-du-culte.html); native text IDs; dialogue pairing inferred.",
+      "openings": [
+        {
+          "quest": 1874,
+          "objective": 12575,
+          "pending": 12576,
+          "message": 27875
+        },
+        {
+          "quest": 1874,
+          "objective": 12567,
+          "pending": 12568,
+          "message": 27874
+        }
+      ]
     },
     {
       "npc": 3963,
@@ -115127,6 +115351,10 @@
     {"npc": 3985, "map": 171705350, "opening": 27682, "lines": [{"message": 27682, "choices": [{"reply": 33567, "quest": 1871, "completes": 12516, "beforeObjective": 12516, "params": [[30, 12516]], "takes": 18862, "leaves": true, "showsNpc": 3906, "alsoLeaves": [3935], "afterObjectives": [12515]}]}], "why": "Dofus pour les noobs, La bete interieure (https://www.dofuspourlesnoobs.com/la-bete-interieure.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."},
     {"npc": 3940, "map": 171707908, "opening": 27930, "lines": [{"message": 27930, "choices": [{"reply": 33610, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12519, "next": 28019}]}, {"message": 28019, "choices": [{"reply": 33609, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12519}]}], "why": "Dofus pour les noobs, Allumer le feu (https://www.dofuspourlesnoobs.com/allumer-le-feu.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."},
     {"npc": 3941, "map": 171705864, "opening": 27929, "lines": [{"message": 27929, "choices": [{"reply": 33612, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12520, "next": 28020}]}, {"message": 28020, "choices": [{"reply": 33611, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12520}]}], "why": "Dofus pour les noobs, Allumer le feu (https://www.dofuspourlesnoobs.com/allumer-le-feu.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."},
-    {"npc": 3942, "map": 171706889, "opening": 28021, "lines": [{"message": 28021, "choices": [{"reply": 33614, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12523, "next": 28022}]}, {"message": 28022, "choices": [{"reply": 33613, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12523}]}], "why": "Dofus pour les noobs, Allumer le feu (https://www.dofuspourlesnoobs.com/allumer-le-feu.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."}
+    {"npc": 3942, "map": 171706889, "opening": 28021, "lines": [{"message": 28021, "choices": [{"reply": 33614, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12523, "next": 28022}]}, {"message": 28022, "choices": [{"reply": 33613, "quest": 1872, "afterObjective": 12518, "beforeObjective": 12523}]}], "why": "Dofus pour les noobs, Allumer le feu (https://www.dofuspourlesnoobs.com/allumer-le-feu.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."},
+    {"npc": 3915, "map": 179178764, "opening": 27890, "lines": [{"message": 27890, "choices": [{"reply": 33472, "quest": 1874, "afterObjective": 12568, "beforeObjective": 12569}]}, {"message": 27891, "choices": [{"reply": 33475, "quest": 1874, "afterObjective": 12569, "beforeObjective": 12574, "next": 27892}]}, {"message": 27892, "choices": [{"reply": 33474, "quest": 1874, "afterObjective": 12569, "beforeObjective": 12574, "next": 27893}]}, {"message": 27893, "choices": [{"reply": 33473, "quest": 1874, "beforeObjective": 12574, "completes": 12574, "params": [[30, 12574]], "afterObjectives": [12569], "gives": 18882, "leaves": true}]}], "why": "Le trou du culte (Dofus pour les noobs, https://www.dofuspourlesnoobs.com/le-trou-du-culte.html); native text IDs; dialogue pairing inferred.", "openings": [{"quest": 1874, "objective": 12569, "pending": 12574, "message": 27891}]},
+    {"npc": 3954, "map": 179178764, "opening": 27894, "lines": [{"message": 27894, "choices": [{"reply": 33476, "quest": 1874, "afterObjective": 12568, "beforeObjective": 12569}]}], "why": "Le trou du culte (Dofus pour les noobs, https://www.dofuspourlesnoobs.com/le-trou-du-culte.html); native text IDs; dialogue pairing inferred."},
+    {"npc": 3955, "map": 179178764, "opening": 27895, "lines": [{"message": 27895, "choices": [{"reply": 33477, "quest": 1874, "afterObjective": 12568, "beforeObjective": 12569}]}], "why": "Le trou du culte (Dofus pour les noobs, https://www.dofuspourlesnoobs.com/le-trou-du-culte.html); native text IDs; dialogue pairing inferred."},
+    {"npc": 3988, "map": 0, "opening": 27864, "lines": [{"message": 27864, "choices": [{"reply": 33439, "beforeQuest": 1882, "next": 27865}, {"reply": 33442}, {"reply": 33441, "quest": 1882, "beforeObjective": 12656, "afterObjectives": [12652, 12653, 12654, 12655], "next": 27866}]}, {"message": 27865, "choices": [{"reply": 33437, "startsQuest": 1882, "params": [[34, 1882]]}, {"reply": 33438}]}, {"message": 27866, "choices": [{"reply": 33440, "quest": 1882, "beforeObjective": 12656, "completes": 12656, "params": [[30, 12656]], "afterObjectives": [12652, 12653, 12654, 12655]}]}], "why": "Les goules a zero (Dofus pour les noobs, https://www.dofuspourlesnoobs.com/les-goules-a-zero.html); native text IDs and cumulative catalogue objectives."}
   ]
 }
