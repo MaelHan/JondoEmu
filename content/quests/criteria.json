@@ -63,8 +63,10 @@
       "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454",
       "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
     },
-    {"quest": 2055, "criterion": "Qf=2054&Sc=90001", "why": "Native season and prior Petit Repas de Nowel required."}
-  ],
+    {"quest": 2055, "criterion": "Qf=2054&Sc=90001", "why": "Native season and prior Petit Repas de Nowel required."},
+  {"quest": 2053, "criterion": "Qf=2052&Sc=90001", "why": "Season and native previous quest."},
+  {"quest": 2054, "criterion": "Qf=2053&Sc=90001", "why": "Season and native previous quest."}
+ ],
   "objectives": [
     {
       "objective": 13880,

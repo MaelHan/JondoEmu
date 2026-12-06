@@ -209,6 +209,10 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public bool AllMaps { get; init; }
 
+        /// <summary>Every distinct (map, element) must be used. The quest's saved counted field
+        /// carries a bit mask, in stable map/element order, so reconnecting does not duplicate progress.</summary>
+        public bool AllElements { get; init; }
+
         /// <summary>Items the click puts in the bag, if any: template and how many.</summary>
         public IReadOnlyList<(int Item, int Count)> Gives { get; init; }
             = Array.Empty<(int, int)>();
@@ -901,6 +905,7 @@ namespace Jondo.Unity.World.Quests
                 MapCleared = row.TryGetProperty("mapCleared", out var cleared) && cleared.ValueKind == JsonValueKind.True,
                 GivesEach = row.TryGetProperty("givesEach", out var each) && each.ValueKind == JsonValueKind.True,
                 AllMaps = row.TryGetProperty("all", out var allMaps) && allMaps.ValueKind == JsonValueKind.True,
+                AllElements = row.TryGetProperty("allElements", out var allElements) && allElements.ValueKind == JsonValueKind.True,
                 OverridesMap = row.TryGetProperty("overridesMap", out var overrides)
                                && overrides.ValueKind == JsonValueKind.True,
                 ItemId = Int(row, "item"),
