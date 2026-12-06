@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Jondo.Unity.Server;
@@ -49,6 +49,7 @@ namespace Jondo.Unity.Tests.Quests
                 Assert.False(log.ObjectiveDone(killObjective));
                 await QuestWatcher.FightEndedAsync(pipe.Session,Fight(boss,bossMap,false),true);
                 Assert.True(log.ObjectiveDone(killObjective));
+                Assert.Equal(exit,DungeonHandler.AfterAWinIn(bossMap).Map);
                 pipe.Session.State.MapId=exit;
                 await QuestEngine.OnMapEnteredAsync(pipe.Session,exit,0);
                 Assert.True(log.ObjectiveDone(exitObjective));

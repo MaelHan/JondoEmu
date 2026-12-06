@@ -224,6 +224,20 @@ namespace Jondo.Unity.Tests.World
             Assert.Equal(outside, DungeonHandler.ExitForReply(173, exit, 10533));
         }
 
+        [Theory]
+        [InlineData(8,190318592L,190318594L,192937992L,780,15920L)]
+        [InlineData(19,193729536L,193730560L,190056961L,0,0L)]
+        public void First_dungeon_missions_reach_the_native_post_boss_room(
+            int id,long boss,long exit,long outside,int npc,long leave)
+        {
+            Load();
+            Assert.Equal((exit,315),DungeonHandler.AfterAWinIn(boss));
+            var room=Assert.IsType<DungeonExitRooms.ExitRoom>(DungeonExitRooms.At(exit));
+            Assert.Equal(id,room.Dungeon);
+            Assert.Equal(outside,DungeonManager.WayOut(DungeonManager.Get(id)!));
+            if(npc!=0) Assert.Equal(outside,DungeonHandler.ExitForReply(npc,exit,leave));
+        }
+
         private static long Number(byte[] body, int field)
             => ProtoMessage.Parse(body).Fields.FirstOrDefault(f => f.FieldNumber == field && f.WireType == 0)?.VarIntValue ?? 0;
     }

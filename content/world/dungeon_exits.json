@@ -703,6 +703,8 @@
     {"dungeon": 51, "bossRoom": 89392130, "room": 89393154, "cell": 314, "npc": 0, "replies": [], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
     {"dungeon": 44, "bossRoom": 102760963, "room": 102761987, "cell": 315, "npc": 0, "replies": [], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
     {"dungeon": 28, "bossRoom": 21497858, "room": 21498882, "cell": 315, "npc": 0, "replies": [], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
-    {"dungeon": 22, "bossRoom": 182192129, "room": 182193153, "cell": 314, "npc": 0, "replies": [], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."}
+    {"dungeon": 22, "bossRoom": 182192129, "room": 182193153, "cell": 314, "npc": 0, "replies": [], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
+    {"dungeon": 8, "bossRoom": 190318592, "room": 190318594, "cell": 315, "npc": 780, "replies": [15920], "why": "Real client QA: defeating boss 799 returned straight to the entrance and left objective 13796 of quest 2005 pending. Native exit map 190318594 and native NPC 780 reply 15920 (Salir); landing cell inferred from walkable cells."},
+    {"dungeon": 19, "bossRoom": 193729536, "room": 193730560, "cell": 315, "npc": 0, "replies": [], "why": "Quest 896 objective 5525 names the native Sandy Castle exit map 193730560. Native boss 928 is on 193729536. Use the existing dungeon panel to leave; landing cell inferred from walkable cells."}
   ]
 }
