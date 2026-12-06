@@ -1,11 +1,10 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using MelonLoader;
@@ -62,7 +61,6 @@ namespace JondoFix
         private static ushort _clickCount;
         private static float _lastPress;
         private static readonly HashSet<int> _keysDown = new HashSet<int>();
-        private static IntPtr _buffer;
 
         public static bool Active => _port > 0;
 
@@ -74,7 +72,6 @@ namespace JondoFix
                 _port = 0;
                 return;
             }
-            _buffer = Marshal.AllocHGlobal(256);
             var thread = new Thread(Listen) { IsBackground = true, Name = "JondoTestInput" };
             thread.Start();
             log.Msg($"[JondoFix] Test input listening on 127.0.0.1:{_port}");
@@ -153,7 +150,7 @@ namespace JondoFix
             // The person brought this client forward to use it: their mouse and keyboard work in
             // it at once, and go off again when they leave it, so that what they type elsewhere
             // does not land here. The harness never activates a client, so focus is theirs.
-            bool focused = Application.isFocused;
+            bool focused = Application.isFocused && Environment.GetEnvironmentVariable("JONDO_TEST_EXCLUSIVE_INPUT") != "1";
             bool focusChanged = focused != _wasFocused;
             _wasFocused = focused;
             if (_mouse != null && !focusChanged && Time.unscaledTime < _nextDeviceCheck) return;
@@ -215,6 +212,23 @@ namespace JondoFix
                         {
                             request.Reply = $"ok {Screen.width} {Screen.height} focused={Application.isFocused} frame={Time.frameCount}"
                                             + $" mouse={(Mouse.current != null && _mouse != null && Mouse.current.deviceId == _mouse.deviceId)}";
+                            request.Done.Set();
+                        });
+                        return;
+                    case "uiclick":
+                    case "uisubmit":
+                        Then(() =>
+                        {
+                            try { request.Reply = "ok " + Interface.Press(Int(1), Int(2), verb == "uisubmit"); }
+                            catch (Exception ex) { request.Reply = "error: " + ex.Message; }
+                            request.Done.Set();
+                        });
+                        return;
+                    case "inputstate":
+                        Then(() =>
+                        {
+                            var position = _mouse.position.ReadValue();
+                            request.Reply = $"ok x={position.x} y={position.y} left={_mouse.leftButton.isPressed} device={_mouse.deviceId} lastUpdate={_mouse.lastUpdateTime} currentTime={InputState.currentTime} current={Mouse.current?.deviceId}";
                             request.Done.Set();
                         });
                         return;
@@ -411,24 +425,6 @@ namespace JondoFix
             }
         }
 
-        // Unity's FourCCs: four characters packed big end first.
-        private static int FourCC(string s) => (s[0] << 24) | (s[1] << 16) | (s[2] << 8) | s[3];
-
-        /// <summary>
-        /// The event header the native side would write: type, size, device and time (the
-        /// layout of NativeInputEvent in this Unity: type 0, size 4, device 6, time 8, id 16).
-        /// </summary>
-        private static void Header(string type, int size, int deviceId)
-        {
-            for (int i = 0; i < size; i++) Marshal.WriteByte(_buffer, i, 0);
-            Marshal.WriteInt32(_buffer, 0, FourCC(type));
-            Marshal.WriteInt16(_buffer, 4, (short)size);
-            Marshal.WriteInt16(_buffer, 6, (short)deviceId);
-            Marshal.WriteInt64(_buffer, 8, BitConverter.DoubleToInt64Bits(InputState.currentTime));
-        }
-
-        private static unsafe void Queue() => InputSystem.QueueEvent(new InputEventPtr((InputEvent*)_buffer));
-
         /// <summary>A MouseState sent as a state event: position (bottom-left origin), delta, scroll, buttons, clicks.</summary>
         private static void Pointer(int x, int y, ushort buttons, bool press = false, float scroll = 0f)
         {
@@ -439,19 +435,16 @@ namespace JondoFix
                 _clickCount = (ushort)(Time.unscaledTime - _lastPress < 0.4f ? _clickCount + 1 : 1);
                 _lastPress = Time.unscaledTime;
             }
-            const int stateSize = 30, size = 24 + stateSize;
-            Header("STAT", size, _mouse.deviceId);
-            Marshal.WriteInt32(_buffer, 20, FourCC("MOUS"));
-            WriteFloat(24, position.x);
-            WriteFloat(28, position.y);
-            WriteFloat(32, position.x - _position.x);
-            WriteFloat(36, position.y - _position.y);
-            WriteFloat(40, 0f);
-            WriteFloat(44, scroll);
-            Marshal.WriteInt16(_buffer, 48, (short)buttons);
-            Marshal.WriteInt16(_buffer, 50, 0);
-            Marshal.WriteInt16(_buffer, 52, (short)_clickCount);
-            Queue();
+            _mouse.MakeCurrent();
+            InputSystem.QueueStateEvent(_mouse, new MouseState
+            {
+                position = position,
+                delta = position - _position,
+                scroll = new Vector2(0f, scroll),
+                buttons = buttons,
+                displayIndex = 0,
+                clickCount = _clickCount
+            }, -1);
             _position = position;
             _buttons = buttons;
         }
@@ -460,18 +453,10 @@ namespace JondoFix
         private static void Keys()
         {
             if (_keyboard == null) return;
-            int bytes = KeyboardState.kSizeInBytes, size = 24 + bytes;
-            Header("STAT", size, _keyboard.deviceId);
-            Marshal.WriteInt32(_buffer, 20, FourCC("KEYS"));
-            foreach (int key in _keysDown)
-            {
-                int at = 24 + key / 8;
-                if (at < size) Marshal.WriteByte(_buffer, at, (byte)(Marshal.ReadByte(_buffer, at) | (1 << (key % 8))));
-            }
-            Queue();
+            _keyboard.MakeCurrent();
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(_keysDown, k => (Key)k))), -1);
         }
 
-        private static void WriteFloat(int offset, float value) => Marshal.WriteInt32(_buffer, offset, BitConverter.SingleToInt32Bits(value));
 
         /// <summary>"enter", "esc", "ctrl", "a", "1", "f5" or any name of Unity's Key.</summary>
         private static int KeyOf(string name)

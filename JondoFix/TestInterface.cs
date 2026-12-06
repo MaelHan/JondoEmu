@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -241,6 +241,46 @@ namespace JondoFix
                 if (found.Count > 0) break;
             }
             return JsonSerializer.Serialize(found, Quiet);
+        }
+
+        /// <summary>Send normal UI Toolkit input to the visible, enabled element at a window point.
+        /// This test-only path never touches the host's mouse. It handles menus that listen
+        /// to Unity's native UI input provider rather than the virtual InputSystem device.</summary>
+        public static string Press(int x, int y, bool submit)
+        {
+            foreach (var root in Roots())
+            {
+                var panel = root.panel;
+                var point = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(x, y));
+                var target = panel.Pick(point);
+                if (target == null || !ShownAll(target) || !target.enabledInHierarchy) continue;
+                if (target == root || target == panel.visualTree) continue;
+                if (submit)
+                {
+                    var e = NavigationSubmitEvent.GetPooled();
+                    e.target = target.Cast<IEventHandler>();
+                    target.SendEvent(e);
+                    e.Dispose();
+                }
+                else
+                {
+                    var system = new Event { type = EventType.MouseDown, mousePosition = point, button = 0, clickCount = 1 };
+                    var down = PointerDownEvent.GetPooled(system);
+                    down.target = target.Cast<IEventHandler>();
+                    target.SendEvent(down);
+                    down.Dispose();
+                    if (target.panel == panel)
+                    {
+                        system.type = EventType.MouseUp;
+                        var up = PointerUpEvent.GetPooled(system);
+                        up.target = target.Cast<IEventHandler>();
+                        target.SendEvent(up);
+                        up.Dispose();
+                    }
+                }
+                return target.name + " (" + target.GetIl2CppType().Name + ")";
+            }
+            throw new InvalidOperationException("No visible enabled UI target");
         }
 
         private const string Accented = "áàâäãåéèêëíìîïóòôöõúùûüñçý";
