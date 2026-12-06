@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Jondo.Unity.Launcher.Network;
@@ -475,7 +475,10 @@ namespace Jondo.Unity.Launcher
                 return false;
 
             start.Environment["JONDO_INPUT_PORT"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            start.WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized;
+            // Unity must enumerate a real display before CachedDataService loads the screen options.
+            // Starting minimized can leave DisplayConfiguration without a valid monitor index.
+            // QA still skips the normal maximize/foreground path below.
+            start.WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal;
             return true;
         }
 

@@ -24,7 +24,7 @@ public sealed class BackgroundQaLaunchTests
         if(allowed)
         {
             Assert.Equal("52807",start.Environment["JONDO_INPUT_PORT"]);
-            Assert.Equal(ProcessWindowStyle.Minimized,start.WindowStyle);
+            Assert.Equal(ProcessWindowStyle.Normal,start.WindowStyle);
         }
         else
         {
