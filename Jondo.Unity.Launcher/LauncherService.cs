@@ -407,6 +407,14 @@ namespace Jondo.Unity.Launcher
                         SetClientAccountEnvironment(startInfo, modPlan, accountRole, token);
                     }
 
+                    // Only the explicitly selected local QA account gets synthetic input.
+                    // Ordinary client launches must keep their actual mouse and keyboard.
+                    bool backgroundQa = ConfigureQaInput(startInfo, accountId,
+                        UI.LauncherPreferences.ServerHost, OperatingSystem.IsWindows() && installation.HasMelonLoader
+                        && modPlan != null && modPlan.BundledOnly,
+                        Environment.GetEnvironmentVariable("JONDO_QA_ACCOUNT_ID"),
+                        Environment.GetEnvironmentVariable("JONDO_QA_INPUT_PORT"));
+
                     var client = System.Diagnostics.Process.Start(startInfo);
 
                     if (client == null)
@@ -425,7 +433,7 @@ namespace Jondo.Unity.Launcher
                         release();
                         return new Result { Success = false, Message = UI.LauncherPreferences.Textos.ClientStartFailed };
                     }
-                    MaximizeWhenReady(client);
+                    if (!backgroundQa) MaximizeWhenReady(client);
                     Console.WriteLine($"[Launcher] Client {instanceId} launched for account {accountId} (PID {client.Id}).");
                     return new Result { Success = true };
                 }
@@ -455,6 +463,22 @@ namespace Jondo.Unity.Launcher
             start.Environment["JONDO_PLAYER_TOKEN"] = token;
         }
 
+        /// <summary>Developer opt-in for one authenticated local QA account, never all clients.</summary>
+        internal static bool ConfigureQaInput(System.Diagnostics.ProcessStartInfo start, long accountId,
+            string serverHost, bool trustedWindowsMods, string? qaAccount, string? qaPort)
+        {
+            start.Environment.Remove("JONDO_INPUT_PORT");
+            if (!trustedWindowsMods ||
+                !(serverHost == "127.0.0.1" || serverHost == "localhost" || serverHost == "::1") ||
+                !long.TryParse(qaAccount, out long selected) || selected <= 0 || selected != accountId ||
+                !int.TryParse(qaPort, out int port) || port < 1024 || port > 65535)
+                return false;
+
+            start.Environment["JONDO_INPUT_PORT"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            start.WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized;
+            return true;
+        }
+
         /// <summary>The Dofus client's process settings and platform-specific arguments.</summary>
         /// <param name="packFlags">From <see cref="Packs.TexturePackService.LaunchFlags"/>; may be empty.</param>
         internal static System.Diagnostics.ProcessStartInfo ClientStartInfo(string executable, int width,
@@ -476,6 +500,10 @@ namespace Jondo.Unity.Launcher
             start.Environment.Remove("JONDO_CONTROL_TOKEN");
             start.Environment.Remove("JONDO_ACCOUNT_ROLE");
             start.Environment.Remove("JONDO_PLAYER_TOKEN");
+            // Never inherit a test harness input port into an ordinary launcher session.
+            start.Environment.Remove("JONDO_INPUT_PORT");
+            start.Environment.Remove("JONDO_QA_ACCOUNT_ID");
+            start.Environment.Remove("JONDO_QA_INPUT_PORT");
             start.Environment.Remove(ClientModManifest.LaunchManifestEnvironmentVariable);
             // The mods find the emulator's data here: an installed client is not beside the
             // emulator's folder, where JondoFix used to look for it.
