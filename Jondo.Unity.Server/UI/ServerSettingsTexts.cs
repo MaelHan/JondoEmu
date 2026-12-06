@@ -1,4 +1,4 @@
-using Jondo.Unity.Launcher.UI;
+﻿using Jondo.Unity.Launcher.UI;
 
 namespace Jondo.Unity.Server.UI;
 
@@ -42,6 +42,8 @@ internal static class ServerSettingsTexts
         ["StartingScrollStatsHint"] = ("Aplica esta cantidad de puntos de pergamino a cada característica", "Apply this amount of scrolled points into each characteristic", "Appliquer cette quantité de points de parchemin à chaque caractéristique"),
         ["StartingAdventurerSet"] = ("Set del aventurero", "Adventurer's Set", "Panoplie de l'aventurier"),
         ["StartingAdventurerSetHint"] = ("Dale a cada jugador un Set del aventurero para comenzar", "Give each player an Adventurer's Set to start", "Donner à chaque joueur une Panoplie de l'aventurier pour commencer"),
+        ["StartingKeyring"] = ("Manojo de llaves inicial", "Starting dungeon keyring", "Trousseau de clefs initial"),
+        ["StartingKeyringHint"] = ("Regalo opcional; normalmente se obtiene con el logro 8520.", "Optional bonus; normally earned through tutorial achievement 8520.", "Bonus facultatif ; normalement obtenu avec le succès 8520 du tutoriel."),
         ["Loot"] = ("BOTÍN ALEATORIO", "RANDOM LOOT", "BUTIN ALÉATOIRE"),
         ["RandomLoot"] = ("Botín aleatorio", "Random loot", "Butin aléatoire"),
         ["RandomLootHint"] = ("Cada monstruo puede soltar de 2 a 5 objetos al azar además de su tabla.", "Each monster can drop 2 to 5 random items besides its table.", "Chaque monstre peut lâcher 2 à 5 objets au hasard en plus de sa table."),

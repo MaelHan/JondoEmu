@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Jondo.Unity.Server.Network;
@@ -108,38 +108,12 @@ namespace Jondo.Unity.Server.Handlers
 
             Program.LogDebug($"[Stats Init] Stats loaded from database for {Jondo.Unity.Server.Network.SessionContext.State.CharacterName} (capital: {Jondo.Unity.Server.Network.SessionContext.State.CharacterRemainingPoints}).");
 
+            // An empty bag is a valid saved inventory, including for a new character.
+            // Never fabricate tutorial rewards or miscellaneous items on selection.
+            // The configured starter gifts are persisted during character creation.
             var dbInventory = DatabaseManager.LoadInventory(characterIdToLoad);
-            if (dbInventory.Count == 0)
-            {
-                Program.LogDebug("[Inventory Seed] Database inventory is empty! Seeding starting inventory...");
-                var defaultItemsGids = new[] { 10784, 10785, 10794, 10799, 10800, 10801, 10798, 10797, 19622, 23, 43, 44, 45, 52, 69, 73, 74 };
-                var defaultItems = new List<PlayerItem>();
-                long baseUid = 10699035;
-                
-                var rnd = new Random();
-                foreach (var gid in defaultItemsGids)
-                {
-                    var item = new PlayerItem { Uid = baseUid++, ItemId = gid, Quantity = 1, Position = 63, Effects = new Dictionary<int, int>() };
-                    var rids = DatabaseManager.GetItemTemplatePossibleEffects(gid);
-                    var effectsData = DatabaseManager.GetItemEffectsData(rids);
-                    
-                    foreach (var effect in effectsData)
-                    {
-                        int statId = StatIdByEffectActionId.TryGetValue(effect.EffectId, out int mapped) ? mapped : effect.EffectId;
-                        int val = effect.DiceSide > effect.DiceNum ? rnd.Next(effect.DiceNum, effect.DiceSide + 1) : effect.DiceNum;
-                        item.Effects[statId] = val;
-                    }
-                    defaultItems.Add(item);
-                }
-
-                SessionContext.State.SetInventory(defaultItems);
-                DatabaseManager.SeedInventory(characterIdToLoad, defaultItems);
-            }
-            else
-            {
-                Program.LogDebug($"[Inventory Load] Loaded {dbInventory.Count} items from database. Setting as active inventory.");
-                SessionContext.State.SetInventory(dbInventory);
-            }
+            Program.LogDebug($"[Inventory Load] Loaded {dbInventory.Count} items from database. Setting as active inventory.");
+            SessionContext.State.SetInventory(dbInventory);
 
             RestoreEquippedItems();
             return true;

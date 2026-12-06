@@ -1,4 +1,4 @@
-using Jondo.Unity.Launcher;
+﻿using Jondo.Unity.Launcher;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -674,13 +674,10 @@ namespace Jondo.Unity.Server
                 // The guilds and their members. The base of everything about the guild; see GuildStore.
                 Managers.GuildStore.EnsureTables(worldConnection);
 
-                // The keyring for everybody who already had a character. New ones receive it with the
-                // adventurer's set -- see CharacterCreationHandler --, but those already there would be
-                // left without it, and without the keyring one gets into none of the 107 dungeons that
-                // accept it except by crafting their key.
-                //
-                // It is checked before giving, so starting twice does not hand out two.
-                DarElManojoALosQueYaEstaban(worldConnection);
+                // Do not hand out an achievement reward simply because the server restarts.
+                // Legacy sandbox operators may explicitly opt into the old gift.
+                if (ServerSettings.Current.StartingKeyring)
+                    DarElManojoALosQueYaEstaban(worldConnection);
 
                 // And which bar slot each spell was put in, for the same reason.
                 var createSpellBar = worldConnection.CreateCommand();

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -120,13 +120,16 @@ namespace Jondo.Unity.Server
         public int CharacterSlots { get; set; } = 8;
 
         /// <summary>How many scrolled stats a player starts with.</summary>
-        public int StartingScrollStats { get; set; } = Handlers.CharacterCreationHandler.ScrolledStat;
+        public int StartingScrollStats { get; set; }
 
         /// <summary>How many kamas a player starts with.</summary>
-        public long StartingKamas { get; set; } = 1_000_000L;
+        public long StartingKamas { get; set; }
 
         /// <summary>Give each new character an Adventurer's Set.</summary>
-        public bool StartingAdventurerSet { get; set; } = true;
+        public bool StartingAdventurerSet { get; set; }
+
+        /// <summary>Optional sandbox bonus. Normally the tutorial achievement 8520 grants the keyring.</summary>
+        public bool StartingKeyring { get; set; }
 
         /// <summary>Require characters to visit ordinary zaaps before travelling to them. Set in the file.</summary>
         public bool RequireZaapDiscovery { get; set; } = true;

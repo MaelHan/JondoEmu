@@ -82,26 +82,21 @@ namespace Jondo.Unity.Server.Handlers
             (2474, Managers.Equipment.Bag),    // sombrero, nivel 9
             (2473, Managers.Equipment.Bag),    // capa, nivel 8
 
-            // And the keyring, in the BAG and not worn. In the real game the tutorial gives it -- line
-            // 1111691, «Take this magic keyring: it will open the doors of the dungeons for you» -- and
-            // here it is given from the start, which is what was asked for.
-            //
-            // It is not spent when used: it opens the 107 dungeons that accept it, one free entry
-            // per dungeon and week. See DungeonHandler and DungeonKeyring.
-            (Keyring, Managers.Equipment.Bag),
-        };
-
-        private static readonly (int Gid, int Slot)[] JustKeyring = {
-            (Keyring, Managers.Equipment.Bag)
         };
 
         /// <summary>The dungeon keyring, item 10207.</summary>
         private const int Keyring = DungeonHandler.Keyring;
 
         /// <summary>What a new character comes out with. For the tests, and to be able to look at it.</summary>
-        public static IReadOnlyList<(int Gid, int Slot)> StarterItems => ServerSettings.Current.StartingAdventurerSet
-        ? AdventurerSet
-        : JustKeyring;
+        public static IReadOnlyList<(int Gid, int Slot)> StarterItems => StarterItemsFor(ServerSettings.Current);
+
+        internal static IReadOnlyList<(int Gid, int Slot)> StarterItemsFor(ServerSettings settings)
+        {
+            var items = new List<(int Gid, int Slot)>();
+            if (settings.StartingAdventurerSet) items.AddRange(AdventurerSet);
+            if (settings.StartingKeyring) items.Add((Keyring, Managers.Equipment.Bag));
+            return items;
+        }
 
         /// <summary>
         /// The client asks for a random name (kwd) and expects a kvk with one inside.

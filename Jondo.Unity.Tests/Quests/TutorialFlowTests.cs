@@ -1,4 +1,4 @@
-using Jondo.Unity.Protocol.Game;
+﻿using Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Protocol.Game.Wire;
 using Jondo.Unity.Server;
 using Jondo.Unity.Server.Handlers;
@@ -78,6 +78,13 @@ public sealed class TutorialFlowTests
             Assert.Contains(new CharacterCreationResultEvent(NameCompliance.NameOk, CharacterCreationResult.CreateOk), created);
             await Act(new CharacterFirstSelectionRequest(true, character));
             Assert.Equal(Island, session.MapId);
+            // With the ordinary creation defaults, selecting an empty new inventory
+            // must not seed the old 17-item fallback or grant tutorial rewards.
+            if (CharacterCreationHandler.StarterItems.Count == 0)
+            {
+                Assert.Empty(DatabaseManager.LoadInventory(character));
+                Assert.Empty(Equipment.All);
+            }
             Assert.Contains(new MapCurrentEvent(Island), await Act(new SequenceNumberRequest(1)));
             Assert.Contains(await Act(new MapInformationRequest(Island)), e => e is MapComplementaryInformationEvent { MapId: Island });
             Assert.IsType<FriendListEvent>(Assert.Single(await Act(new FriendListRequest())));

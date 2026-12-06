@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Linq;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.Server;
@@ -57,13 +57,13 @@ namespace Jondo.Unity.Tests.World
             // and a new character is level 1, so giving it worn wrote the character into the
             // database dressed in things this very check would refuse -- and the first time they
             // took a piece off, they could not put it back.
-            int highest = CharacterCreationHandler.StarterItems
+            int highest = CharacterCreationHandler.StarterItemsFor(new ServerSettings { StartingAdventurerSet = true, StartingKeyring = true })
                                                   .Select(i => DatabaseManager.ItemLevelRequirement(i.Gid))
                                                   .Max();
 
             Assert.Equal(9, highest);
             Assert.True(highest > CharacterCreationHandler.StartingLevel);
-            Assert.All(CharacterCreationHandler.StarterItems,
+            Assert.All(CharacterCreationHandler.StarterItemsFor(new ServerSettings { StartingAdventurerSet = true, StartingKeyring = true }),
                        item => Assert.Equal(Equipment.Bag, item.Slot));
         }
 
