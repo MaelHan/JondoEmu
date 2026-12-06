@@ -113401,7 +113401,7 @@
         {
           "message": 27385,
           "choices": [
-            { "reply": 32878, "quest": 1859, "completes": 12367, "params": [[30, 12367]] }
+            { "reply": 32878, "quest": 1859, "beforeObjective": 12367, "completes": 12367, "params": [[30, 12367]], "gives": 18837 }
           ]
         }
       ],

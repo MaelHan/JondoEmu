@@ -191,6 +191,16 @@
       "from": 203688196,
       "cell": 70,
       "measured": "the movement capture of the Sanctuary of Last Hope: crossing the right border of Martalo's room (walk ending on 419) loads the library, and the next walk starts on 70"
+    },
+    {
+      "map": 216663046,
+      "from": 216530950,
+      "cell": 333,
+      "orientation": 4,
+      "measured": "Inferred from native QA, 2026-12-06: crossing west from the mechanism room mirrored to 489, nearest fallback 487 landed inside the disconnected southeast cage. Cell 333 is on the main walkable component, connected to the east walkway. Not an official packet capture."
     }
+  ],
+  "recoveries": [
+    {"map": 216663046, "cells": [473, 487], "cell": 333, "why": "Known disconnected cage reached by the old mirrored arrival; recover saved visitors on this map without changing map, quest progress or any active jail sentence."}
   ]
 }
