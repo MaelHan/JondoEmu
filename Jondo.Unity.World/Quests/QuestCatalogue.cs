@@ -717,7 +717,8 @@ namespace Jondo.Unity.World.Quests
                     Dungeon = Long(row, "dungeon") != 0,
                     Party = Long(row, "party") != 0,
                     Event = Long(row, "event") != 0,
-                    Repeatable = id == 496 || Long(row, "repeatLimit") > 1 || Long(row, "repeatType") > 0,
+                    // City troublemaker quests are repeatable on their Almanax event day.
+                    Repeatable = id is 496 or 1421 or 1422 || Long(row, "repeatLimit") > 1 || Long(row, "repeatType") > 0,
                     // The client has one inconsistent Joyeux Nowel variant (496); all 34 are daily.
                     RepeatType = id == 496 ? 1 : (int)Long(row, "repeatType"),
                     Criterion = criterion,

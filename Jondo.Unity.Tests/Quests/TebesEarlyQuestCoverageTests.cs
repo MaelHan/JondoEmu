@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Jondo.Unity.Server;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
@@ -10,6 +10,20 @@ namespace Jondo.Unity.Tests.Quests;
 [Collection("MapManager")]
 public sealed class TebesEarlyQuestCoverageTests
 {
+    [Fact]
+    public void Every_catalogue_objective_through_level_twenty_names_an_existing_map()
+    {
+        var catalogue = new QuestCatalogue();
+        Assert.True(catalogue.Ready);
+        MapManager.Initialize();
+        var quests = catalogue.All().Where(q => q.LevelMin <= 20).ToArray();
+        Assert.True(quests.Length >= 570);
+        var missing = quests.SelectMany(q => q.Steps.SelectMany(s => s.Objectives)
+            .Where(o => o.MapId > 0 && MapManager.GetMapInfo(o.MapId) == null)
+            .Select(o => $"{q.Id}/{o.Id}: {o.MapId}")).ToArray();
+        Assert.True(missing.Length == 0, string.Join(Environment.NewLine, missing));
+    }
+
     [Fact]
     public void Early_world_quest_givers_and_objective_npcs_exist_on_their_catalogue_maps()
     {

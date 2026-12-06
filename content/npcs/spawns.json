@@ -12656,6 +12656,13 @@
   {"map": 192937992, "npc": 4370, "cell": 340, "orientation": 1, "criterion": "PL>14&Qa!2005&Qf!2005", "why": "Metag Robill quest 2005 starts at this exact client giver map. Cell inferred from walkable cells; moves to tavern once quest begins. DPLN Le tour du monde."},
   {"map": 128452097, "npc": 2346, "cell": 386, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."},
   {"map": 128452097, "npc": 2347, "cell": 369, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."},
-  {"map": 128452097, "npc": 2348, "cell": 397, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."}
+  {"map": 128452097, "npc": 2348, "cell": 397, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."},
+  {"map": 212601349, "npc": 2159, "cell": 314, "orientation": 3, "criterion": "Qa=1421&Qo<7893", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."},
+  {"map": 212599296, "npc": 2160, "cell": 315, "orientation": 3, "criterion": "Qa=1421&Qo<7894", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."},
+  {"map": 212598789, "npc": 2161, "cell": 315, "orientation": 3, "criterion": "Qa=1421&Qo<7895", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."},
+  {"map": 216530944, "npc": 2158, "cell": 314, "orientation": 3, "criterion": "(PL>19&Ad=123&Ps=2)|Qa=1422", "why": "Native quest giver map; walkable unoccupied cell inferred; seasonal condition."},
+  {"map": 212864005, "npc": 2162, "cell": 315, "orientation": 3, "criterion": "Qa=1422&Qo<7897", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."},
+  {"map": 212860931, "npc": 2163, "cell": 315, "orientation": 3, "criterion": "Qa=1422&Qo<7898", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."},
+  {"map": 212861697, "npc": 2164, "cell": 315, "orientation": 3, "criterion": "Qa=1422&Qo<7899", "why": "Native objective map and attack reply; walkable unoccupied cell inferred."}
   ]
 }

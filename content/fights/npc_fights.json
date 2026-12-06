@@ -2869,6 +2869,12 @@
   {"npc": 2366, "map": 131859969, "reply": 21390, "monsters": [{"monster": 3703, "grade": 0}, {"monster": 3675, "grade": 0}, {"monster": 3673, "grade": 0}], "criterion": "Qa=1493&Qo>8396&Qo>8397&Qo>8398&Qo<8401", "why": "Three bank robbers."},
   {"npc": 2367, "map": 131859969, "reply": 21392, "monsters": [{"monster": 3703, "grade": 0}, {"monster": 3675, "grade": 0}, {"monster": 3673, "grade": 0}], "criterion": "Qa=1493&Qo>8396&Qo>8397&Qo>8398&Qo<8401", "why": "Three bank robbers."},
   {"npc": 2371, "map": 129368578, "reply": 21488, "monsters": [{"monster": 3681, "grade": 0}], "criterion": "Qa=1496&Qo>8413&Qo<8415", "why": "Paperus attacks the king's envoy."},
-  {"map": 129761538, "element": 485019, "monsters": [{"monster": 3676, "grade": 0}, {"monster": 3677, "grade": 0}, {"monster": 3678, "grade": 0}], "criterion": "Qa=1494&Qo<8408&PO=15289", "why": "Guaranteed provisional ambush while checking the barrel; native counterfeit-kama drop, exact official odds unknown."}
+  {"map": 129761538, "element": 485019, "monsters": [{"monster": 3676, "grade": 0}, {"monster": 3677, "grade": 0}, {"monster": 3678, "grade": 0}], "criterion": "Qa=1494&Qo<8408&PO=15289", "why": "Guaranteed provisional ambush while checking the barrel; native counterfeit-kama drop, exact official odds unknown."},
+  {"npc": 2159, "map": 212601349, "reply": 18987, "monsters": [{"monster": 3491, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1421&Qo<7893", "why": "One native scaled opponent; objective awarded only on victory."},
+  {"npc": 2160, "map": 212599296, "reply": 18989, "monsters": [{"monster": 3490, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1421&Qo<7894", "why": "One native scaled opponent; objective awarded only on victory."},
+  {"npc": 2161, "map": 212598789, "reply": 18991, "monsters": [{"monster": 3489, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1421&Qo<7895", "why": "One native scaled opponent; objective awarded only on victory."},
+  {"npc": 2162, "map": 212864005, "reply": 19003, "monsters": [{"monster": 3494, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7897", "why": "One native scaled opponent; objective awarded only on victory."},
+  {"npc": 2163, "map": 212860931, "reply": 19005, "monsters": [{"monster": 3493, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7898", "why": "One native scaled opponent; objective awarded only on victory."},
+  {"npc": 2164, "map": 212861697, "reply": 19007, "monsters": [{"monster": 3492, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7899", "why": "One native scaled opponent; objective awarded only on victory."}
   ]
 }
