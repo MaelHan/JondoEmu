@@ -10,9 +10,12 @@ repository's official completion totals.
 | 1871 - La bete interieure | Complete: acceptance, ten collected resources, transformations, encounter, payment and final report. |
 | 1874 - Le trou du culte | Complete: six clues, four pages, native cave entrance, cultist victory, page drop, follower escort, final report and both rewards. |
 | 1882 - Les goules a zero | Complete: acceptance, all four ten-kill counters, final report and both reward items. |
-| 1872 - Allumer le feu | Partial: five of six bones obtained. Meulou dungeon and final tomb placements remain unverified in the native client. |
+| 1872 - Allumer le feu | Complete in native client: all six bones (including Meulou fight and loot), Hyrini handover, six separate tomb interactions, final Cronan dialogue and three of reward item 440. |
 | 1858 - Le mort dort | Complete: all 11 objectives, ceremony victory, native tavern purchase, prison dialogues, mechanism and final report. Reward item 13491 increased by five. |
 | 1859 - Faire le mort | Started: native acceptance, militant dialogue and receipt of formula 18837. Potion application and expiry validated in integration tests; remaining native objectives not yet complete. |
+| 1870 - Le casse-bonbon | Complete after deploying the source quest content: Liwi offer, full Walter and Gradibus dialogues, real guard pair 4911+4912 victory, native dragoturkey 4913 hair x1, three consumed balloons, sentinel 4914 fight and victory mark, final reports and four reward items (+1 of 1610, 1614, 1611 and 2316). |
+| 1860 - Les souvenirs | Complete: all 12 native objectives, cafe return, Drenba/Irene reports, document item exchange and five of reward item 2301. |
+| 1861 - Les morts vivants | Complete: all 13 native objectives, laboratory interactive elements, actual Maciens and Nelween combat victories, three later samples, final NPC reports and three of reward item 2321. |
 
 ## Quest 1882: observed cumulative progress
 
@@ -44,9 +47,11 @@ re-entering the cave. The revised condition was then deployed and tested
 with the automated first-arrival regression. A fresh native walkthrough
 of that first entrance is still desirable.
 
-The bone-to-tomb mapping in 1872 is inferred; compare against an official
-capture before declaring exact parity. The current results do not justify
-changing the upstream README completion totals.
+The bone-to-tomb mapping in quest 1872 remains **inferred** from the client
+geometry and quest guide. All six interactions were performed and the quest
+completed in the real client on 6 December 2026. Compare against an official
+packet capture before claiming exact parity. The **fork-only** tally in our
+README adds verified native completions without changing the upstream tally.
 
 ## Brakmar cemetery and prison: native validation
 
@@ -74,3 +79,90 @@ The full server build with the first prison correction passed 7,811 tests
 eastbound data-only correction added eight regression cases; 17 targeted
 tests passed, including the cemetery quests and exact arrival recovery.
 Both corrections were deployed and tested on the primary local server.
+
+
+## 6 December 2026: native completion and rewards (latest session)
+
+The QA client was the isolated character Tebesvalidation (character 13825569,
+account 188940906). Its virtual input receiver rejected foreground ownership
+(focused=False) and never used the user's mouse or keyboard. The client
+performed actual dialogue replies, fights, gathering and inventory consumption.
+The persisted CharacterQuests journal and CharacterItems inventory were
+checked **read-only** before and after each chain. No direct quest-state writes,
+item grants or forced-quest completion occurred.
+
+- **1860 (Les souvenirs):** resumed at 12386 after the camp, walked fifteen
+  native map transitions to the cafe, completed objective 12386, Drenba
+  replies 32921/32920 (12387), then Irene replies
+  32927/32926/32925/32923/32924 (12388). The journal became finished
+  and the balance of item **2301 increased by five**.
+- **1861 (Les morts vivants):** accepted at Penny Sanfleur (3875) after
+  re-entering the cafe to refresh dynamic NPC visibility. Cleared room
+  interactives 12390-12392, an actual Maciens group fight (12393),
+  potions (12394), the real Nelween boss fight (12395), notes (12396),
+  sample report (12397), the three regional sample clicks (12398-12400)
+  and final handoff (12401). The journal became finished and **three
+  additional item 2321** were received. The tiny first- and third-room
+  prop hitboxes required calibrated native clicks. The first fight needed
+  a controlled restart of **only the dedicated QA client** after an AFK
+  turn loop; victory was checked in the real game, not simulated.
+- **1872 (Allumer le feu):** resumed with five of the six special bones.
+  The real Meulou group on map **155718656** was defeated, giving item
+  **18868** and completing objective 12524. Dialogue with Hyrini
+  completed 12525; all six tomb interactives on map 171704840
+  (cells **187, 191, 348, 513, 496, 312**) individually completed
+  12526-12531 and consumed their required bones. Hyrini reply 33577
+  completed 12532, and Cronan reply 33563 closed the journal. The
+  balance of item **440 increased by three**.
+
+On quests 1861 and 1872, movement between validated objective locations
+sometimes used the real client's moderator chat travel command for QA speed.
+Consequently, this proves the **objective, combat and reward chain**, not
+a complete unassisted journey across every intermediate map. The associated
+native scripts and full event log are in the local Maintenance/QA folder
+outside the version-controlled repository. These are fork QA results; they
+do not modify the upstream maintainers' reported validation counts.
+
+
+## 6 December 2026: primary server candy balloon hotfix and verified replay
+
+Native QA of quest **1870** exposed that the **primary server's content**
+was older than the contribution-branch source: Walter completed the
+hair handover without giving any balloons, and the dragoturkey dropped
+**two** quest hairs instead of one. This was a deployment mismatch, not a
+reason to fake inventory or mark objectives complete.
+
+A targeted, reversible hotfix synchronized **17 exact quest-content
+entries** from the source into the active, **single primary server**:
+ten NPC dialogue reply records, four obsolete reply-only objective
+bindings removed, the sentinel fight's persistent victory mark and
+criterion, one duplicate dragoturkey drop removed and the third
+sentinel's missing post-balloon opening restored. Four content files
+were backed up at Maintenance/Backups/sidimote-1870-pre-hotfix-20261206,
+and the final opening had its own additional backup. Other content
+entries and every normal player's saved state were preserved.
+The built-in content reload command applied both batches live
+(1,689 ms and 1,146 ms), without stopping the main server.
+
+For a fresh native replay, **only** the dedicated QA character's
+unfinished quest 1870 was forgotten with the normal administrative
+quest command. One leftover quest hair from the old double-drop
+was removed from the offline QA-only item stack, with the exact
+original row saved in a dedicated JSON backup. The real quest
+was then accepted again and followed from Liwi to Walter, Gradibus,
+the fight against the two guards, the dragoturkey, each of the
+three balloon sentinels, the victorious final sentinel fight,
+Gradibus' balloon handover and Walter's concluding report.
+
+The client actually awarded **exactly one hair (18856)**,
+the three balloons were earned and consumed at the correct moments,
+the final fight set its victory mark and the quest was persisted
+as finished. All four final reward item balances
+(1610, 1614, 1611, 2316) increased **by exactly one**.
+
+All input used the dedicated native QA client through its virtual
+background receiver, which rejects input if it owns the foreground.
+QA travel shortcuts were used between quest locations; this verifies
+the actual objective/combat/reward chain, not every connecting map.
+The primary server's live content was reloaded without forcing an
+application rebuild or creating a second server.

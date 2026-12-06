@@ -175,6 +175,49 @@ public sealed class TebesSidimoteChainTests
         finally{Clean();}
     }
 
+    [Fact]
+    public async Task Meulou_iron_bone_comes_from_a_real_dungeon_victory_and_cannot_be_farmed_twice()
+    {
+        Prepare();
+        // A dungeon fight must be recognisable as such to the monster's
+        // Mt=1 quest-loot condition. Other non-dungeon quest tests do not
+        // need to initialise these mappings.
+        DungeonManager.Initialize();
+        try
+        {
+            await using var pipe = await ClientPipe.OpenAsync(Character, Character, Camp);
+            using var scope = SessionContext.Push(pipe.Session);
+            pipe.Session.State.CharacterLevel = 200;
+            QuestEngine.LoadFrom(Character);
+            var log = QuestEngine.Log!;
+            // Earlier quest has a complete end-to-end test; do not modify the live account.
+            log.Restore(1871, 2511, null, true);
+            await Talk(pipe, 3906, Camp, 27677);
+            await Choose(pipe, 33557);
+            await Choose(pipe, 33556);
+            Assert.True(log.Active(1872));
+            await Talk(pipe, 3907, Hyrini, 27990);
+            foreach (var reply in new[] {33574,33573,33572,33571,33570,33568})
+                await Choose(pipe, reply);
+            Assert.True(log.ObjectiveDone(12518));
+            Assert.False(log.ObjectiveDone(12524));
+            Assert.Equal(0, Equipment.HowMany(18868));
+
+            // The Meulou monster (232) is in the sixth dungeon room 155718656.
+            // Do not use Add(item) or set quest objective flags: the normal
+            // fight-end and monster loot handlers must provide the bone.
+            await Win(pipe, 155718656, 232);
+            Assert.True(log.ObjectiveDone(12524));
+            Assert.Equal(1, Equipment.HowMany(18868));
+            await Win(pipe, 155718656, 232);
+            Assert.Equal(1, Equipment.HowMany(18868));
+            Assert.False(log.Finished(1872));
+            QuestEngine.LoadFrom(Character);
+            Assert.True(QuestEngine.Log!.ObjectiveDone(12524));
+        }
+        finally { Clean(); }
+    }
+
     private static async Task Talk(ClientPipe pipe,int npc,long map,long opening)
     {
         pipe.Session.State.MapId=map;
