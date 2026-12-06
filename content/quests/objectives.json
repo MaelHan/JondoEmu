@@ -14599,38 +14599,6 @@
       "map": 171969554,
       "allMonsters": true
     },
-  {
-   "objective": 12500,
-   "quest": 1870,
-   "kind": "reply",
-   "replies": [33677],
-   "afterObjectives": [12499],
-   "why": "«Coloca el globo divertido» (725356): the reply that places the first balloon beside the sentinel of [-25,14] (DPLN)."
-  },
-  {
-   "objective": 12501,
-   "quest": 1870,
-   "kind": "reply",
-   "replies": [33679],
-   "afterObjectives": [12500],
-   "why": "«Coloca el globo gracioso» (725357): the reply that places the second balloon beside the sentinel of [-25,8] (DPLN)."
-  },
-  {
-   "objective": 12502,
-   "quest": 1870,
-   "kind": "reply",
-   "replies": [33681],
-   "afterObjectives": [12501],
-   "why": "«Coloca el globo hilarante» (725358): the reply that places the third balloon beside the sentinel of [-27,4] (DPLN)."
-  },
-  {
-   "objective": 12504,
-   "quest": 1870,
-   "kind": "reply",
-   "replies": [33668],
-   "afterObjectives": [12503],
-   "why": "«Dale el globo gracioso a Gradibus» (726919): the high five that hands the balloon over (33668, DPLN)."
-  },
   {"objective": 11807, "quest": 1796, "afterObjectives": [11721], "elements": [{"map": 173278211, "element": 509348}], "why": "The sand heap of map 173278211 (sniffer trail, in order). INFERRED element from the heap graphic. Dofus pour les noobs («Filouterie épicée»)"},
   {"objective": 11808, "quest": 1796, "afterObjectives": [11807], "elements": [{"map": 173278208, "element": 509349}], "why": "The sand heap of map 173278208 (sniffer trail, in order). INFERRED element from the heap graphic. Dofus pour les noobs («Filouterie épicée»)"},
   {"objective": 11809, "quest": 1796, "afterObjectives": [11808], "elements": [{"map": 173277184, "element": 509347}], "why": "The sand heap of map 173277184 (sniffer trail, in order). INFERRED element from the heap graphic. Dofus pour les noobs («Filouterie épicée»)"},
