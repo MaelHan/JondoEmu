@@ -2924,6 +2924,9 @@
     {"npc": 5467, "map": 204212224, "reply": 52104, "solo": true, "byLevel": true, "criterion": "Qa=2135&Qo>16142&Qo<16143", "monsters": [{"monster": 6124, "grade": 0}], "why": "«Make fin soup of it» (52104): the Deseccan Shark (6124) alone. Dofus pour les noobs («La source de tous les maux»): «un combat se lance, il s'effectue seul»."},
     {"npc": 5477, "map": 204212224, "reply": 52142, "solo": true, "byLevel": true, "criterion": "Qa=2135&Qo>16144&Qo<16145", "monsters": [{"monster": 6117, "grade": 0}], "allies": [{"monster": 6118, "grade": 0}], "why": "«Attack the corrupted guardian with Juliero's help» (52142): the Corrupted Guardian (6117) with Juliero (6118) as an ally. Dofus pour les noobs («La source de tous les maux»): «seul mais vous êtes accompagné de Joullier»."},
     { "npc": 3708, "map": 174588929, "reply": 32014,
-      "monsters": [ { "monster": 4771, "grade": 0 } ] }
+      "monsters": [ { "monster": 4771, "grade": 0 } ] },
+    {"npc": 3915, "map": 179178764, "reply": 33472, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."},
+    {"npc": 3954, "map": 179178764, "reply": 33476, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."},
+    {"npc": 3955, "map": 179178764, "reply": 33477, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."}
   ]
 }
