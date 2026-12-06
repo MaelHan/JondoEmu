@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -150,7 +150,7 @@ namespace JondoFix
             // The person brought this client forward to use it: their mouse and keyboard work in
             // it at once, and go off again when they leave it, so that what they type elsewhere
             // does not land here. The harness never activates a client, so focus is theirs.
-            bool focused = Application.isFocused && Environment.GetEnvironmentVariable("JONDO_TEST_EXCLUSIVE_INPUT") != "1";
+            bool focused = QaFocusState.IsFocused(Application.isFocused) && Environment.GetEnvironmentVariable("JONDO_TEST_EXCLUSIVE_INPUT") != "1";
             bool focusChanged = focused != _wasFocused;
             _wasFocused = focused;
             if (_mouse != null && !focusChanged && Time.unscaledTime < _nextDeviceCheck) return;
@@ -203,6 +203,14 @@ namespace JondoFix
             string verb = words[0].ToLowerInvariant();
             int Int(int index, int otherwise = 0) => index < words.Length && int.TryParse(words[index], out int v) ? v : otherwise;
             bool right = Array.Exists(words, w => w.Equals("right", StringComparison.OrdinalIgnoreCase));
+            if (verb != "ping" && verb != "ui" && verb != "find" && verb != "pick" && verb != "shot" && verb != "inputstate"
+                && Environment.GetEnvironmentVariable("JONDO_TEST_EXCLUSIVE_INPUT") != "1"
+                && QaFocusState.IsFocused(Application.isFocused))
+            {
+                request.Reply = "error: QA client is foreground or its focus is unknown; no input sent";
+                request.Done.Set();
+                return;
+            }
             try
             {
                 switch (verb)
@@ -210,7 +218,7 @@ namespace JondoFix
                     case "ping":
                         Then(() =>
                         {
-                            request.Reply = $"ok {Screen.width} {Screen.height} focused={Application.isFocused} frame={Time.frameCount}"
+                            request.Reply = $"ok {Screen.width} {Screen.height} focused={QaFocusState.IsFocused(Application.isFocused)} frame={Time.frameCount}"
                                             + $" mouse={(Mouse.current != null && _mouse != null && Mouse.current.deviceId == _mouse.deviceId)}";
                             request.Done.Set();
                         });
