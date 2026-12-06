@@ -88,7 +88,7 @@
       "why": "PortailIncarnam.pcapng, frames 106-125: click portal actor -20001 (template 4398); question 30637, reply 36979; question 30638, reply 36977 closes the dialogue and loads Astrub 192416776. The destination cell remains configured in interactives/teleports.json. Whoever is on «Destino Astrub» and has seen Master Anemó gets the portal's other opening, 30636, with «Sí, quiero ir a Astrub.» (36980) through the same passage."
     },
   {"npc": 2180, "map": 118229250, "opening": 16342, "lines": [{"message": 16342, "choices": [{"reply": 19439, "next": 16343}]}, {"message": 16343, "choices": [{"reply": 19438, "next": 16344}]}, {"message": 16344, "choices": [{"reply": 19437, "next": 16345}]}, {"message": 16345, "choices": [{"reply": 19436, "next": 16346}]}, {"message": 16346, "choices": [{"reply": 19435, "next": 16347}]}, {"message": 16347, "choices": [{"reply": 19434, "teachesEmote": 29, "next": 16348}]}, {"message": 16348, "choices": []}], "_byHand": true, "why": "Shaca backstage at Dramak's Theatre: each line has the one reply the client ships for it, in the order the text follows (her question, the dagger, her story, the new hand, the poor show, the lesson); following her instructions teaches the Juggle emote, 29."},
-  {"npc": 2345, "map": 0, "opening": 59923, "lines": [{"message": 59923, "choices": [{"reply": 82197, "startsQuest": 2539, "next": 59925}, {"reply": 82220, "startsQuest": 2538, "next": 59937}, {"reply": 82222, "startsQuest": 2540, "next": 59938}, {"reply": 82224, "startsQuest": 2541, "next": 59939}, {"reply": 82226, "startsQuest": 2542, "next": 59940}, {"reply": 82228, "startsQuest": 2543, "next": 59941}, {"reply": 82203, "next": 59928}, {"reply": 82212, "next": 59927}, {"reply": 82206, "next": 59930}, {"reply": 82207, "next": 59931}, {"reply": 82199}]}, {"message": 59925, "choices": [{"reply": 82196}]}, {"message": 59937, "choices": [{"reply": 82219}]}, {"message": 59938, "choices": [{"reply": 82221}]}, {"message": 59939, "choices": [{"reply": 82223}]}, {"message": 59940, "choices": [{"reply": 82225}]}, {"message": 59941, "choices": [{"reply": 82227}]}, {"message": 59928, "choices": [{"reply": 82201, "next": 59929}, {"reply": 82205}]}, {"message": 59927, "choices": [{"reply": 82209, "next": 59929}, {"reply": 82210}]}, {"message": 59929, "choices": [{"reply": 82200}, {"reply": 82202}]}, {"message": 59930, "choices": [{"reply": 82216}]}, {"message": 59931, "choices": [{"reply": 82218}]}], "_byHand": true},
+  {"npc": 2345, "map": 0, "opening": 59923, "lines": [{"message": 59923, "choices": [{"reply": 82197, "startsQuest": 2539, "next": 59925}, {"reply": 82220, "startsQuest": 2538, "next": 59937}, {"reply": 82222, "startsQuest": 2540, "next": 59938}, {"reply": 82224, "startsQuest": 2541, "next": 59939}, {"reply": 82226, "startsQuest": 2542, "next": 59940}, {"reply": 82228, "startsQuest": 2543, "next": 59941}, {"reply": 82203, "next": 59928}, {"reply": 82212, "next": 59927}, {"reply": 82206, "next": 59930, "quest": 1483, "afterObjectives": [8338, 8339, 8340], "beforeObjective": 8341, "completes": 8341, "params": [[30, 8341]]}, {"reply": 82207, "next": 59931}, {"reply": 82199}]}, {"message": 59925, "choices": [{"reply": 82196}]}, {"message": 59937, "choices": [{"reply": 82219}]}, {"message": 59938, "choices": [{"reply": 82221}]}, {"message": 59939, "choices": [{"reply": 82223}]}, {"message": 59940, "choices": [{"reply": 82225}]}, {"message": 59941, "choices": [{"reply": 82227}]}, {"message": 59928, "choices": [{"reply": 82201, "next": 59929}, {"reply": 82205}]}, {"message": 59927, "choices": [{"reply": 82209, "next": 59929}, {"reply": 82210}]}, {"message": 59929, "choices": [{"reply": 82202}, {"reply": 82200, "startsQuest": 1483, "params": [[34, 1483]]}, {"reply": 82208, "startsQuest": 1483, "params": [[34, 1483]]}]}, {"message": 59930, "choices": [{"reply": 82216}]}, {"message": 59931, "choices": [{"reply": 82218}]}], "_byHand": true, "openings": [{"quest": 1483, "objective": 8338, "criterion": "Qo>8338&Qo>8339&Qo>8340&Qo<8341", "message": 59923}]},
   {
       "npc": 4355,
       "map": 0,
@@ -44020,67 +44020,7 @@
       ],
       "why": "The Minotot in the antechamber, for «El tesoro de Totankama»: «Mira, la máscara de Totankama» (21925) with the mask, «¡La máscara esculpida por mi ilustre ancestro!... te llevaré a la sala secreta que guarda el huevo del dragón de fuego» (18303) and «Toma la máscara» (21924) hands it over (8672, a hand-over objective: it takes the mask itself, so the reply takes nothing, or the objective would find it gone) and takes the character to the Dofus room (136316416, 8699); Dofus pour les noobs: «Montrez alors le Masque au Minotot et confiez-le lui afin qu'il vous mène au Dofus Pourpre». «Quiero volver a la sala del dofus Púrpura» (22120) takes one back there until the quest is over."
     },
-  {
-      "npc": 2348,
-      "map": 128452097,
-      "opening": 17513,
-      "lines": [
-        {
-          "message": 17513,
-          "choices": [
-            { "reply": 21923, "next": 18302, "quest": 1523, "afterObjective": 8635, "beforeObjective": 8670, "criterion": "PO=15391" },
-            { "reply": 20976, "next": 17514 },
-            { "reply": 20977 },
-            { "reply": 23653, "next": 19742, "criterion": "Qf=1573&Qa!1608&Qf!1608" },
-            { "reply": 23737, "next": 19802, "criterion": "Qa=1608", "quest": 1608, "completes": 9416, "params": [[30, 9416]] }
-          ]
-        },
-        {
-          "message": 18302,
-          "choices": [
-            { "reply": 21922, "quest": 1523, "completes": 8670, "params": [[30, 8670]] }
-          ]
-        },
-        {
-          "message": 17514,
-          "choices": [
-            { "reply": 20975 }
-          ]
-        },
-        {
-          "message": 19742,
-          "choices": [
-            { "reply": 23652, "next": 19743 }
-          ]
-        },
-        {
-          "message": 19743,
-          "choices": [
-            { "reply": 23651, "next": 19744 }
-          ]
-        },
-        {
-          "message": 19744,
-          "choices": [
-            { "reply": 23651, "next": 19745 }
-          ]
-        },
-        {
-          "message": 19745,
-          "choices": [
-            { "reply": 23649, "startsQuest": 1608, "params": [[34, 1608]] },
-            { "reply": 23650 }
-          ]
-        },
-        {
-          "message": 19802,
-          "choices": [
-            { "reply": 23736 }
-          ]
-        }
-      ],
-      "why": "Papolvo (Tatine): her greeting (17513), «¿Cuál es tu papel en la familia Terra?» (20976, 17514, «Despedirte antes de irte» 20975) and «Despedirte antes de irte» (20977). For «El tesoro de Totankama», «Enseñarle la tabla de Totankama» (21923) with the tablet carried: «Si descifras las indicaciones grabadas en esta tabla...» (18302) and «Irte» (21922) is 8670; Dofus pour les noobs: «Une fois la tablette assemblée, il vous faut la montrer à Tatine». Her other lines (Vardo, the statuettes of Sumens, Araknas's stones, the temporal assimilator) belong to other quests. «El desaparecido de Sufokia» (1608; Dofus pour les noobs («Le disparu de Sufokia»)): «A los arqueólogos les interesa más el saber...» (23653) opens her worry about Vardo (19742-19744) and 19745 «Si quieres, puedo ir a buscar a Vardo» (23649) starts the quest; the letter (23737, 9416) closes it (19802). INFERRED order of the replies: the client carries sentences and answers but not which go together."
-    },
+  {"npc": 2348, "map": 128452097, "opening": 17513, "lines": [{"message": 17513, "choices": [{"reply": 21923, "next": 18302, "quest": 1523, "afterObjective": 8635, "beforeObjective": 8670, "criterion": "PO=15391"}, {"reply": 20976, "next": 17514}, {"reply": 20977}, {"reply": 23653, "next": 19742, "criterion": "Qf=1573&Qa!1608&Qf!1608"}, {"reply": 23737, "next": 19802, "criterion": "Qa=1608", "quest": 1608, "completes": 9416, "params": [[30, 9416]]}]}, {"message": 18302, "choices": [{"reply": 21922, "quest": 1523, "completes": 8670, "params": [[30, 8670]]}]}, {"message": 17514, "choices": [{"reply": 20975, "quest": 1483, "beforeObjective": 8340, "completes": 8340, "params": [[30, 8340]]}, {"reply": 20975}]}, {"message": 19742, "choices": [{"reply": 23652, "next": 19743}]}, {"message": 19743, "choices": [{"reply": 23651, "next": 19744}]}, {"message": 19744, "choices": [{"reply": 23651, "next": 19745}]}, {"message": 19745, "choices": [{"reply": 23649, "startsQuest": 1608, "params": [[34, 1608]]}, {"reply": 23650}]}, {"message": 19802, "choices": [{"reply": 23736}]}], "why": "Papolvo (Tatine): her greeting (17513), «¿Cuál es tu papel en la familia Terra?» (20976, 17514, «Despedirte antes de irte» 20975) and «Despedirte antes de irte» (20977). For «El tesoro de Totankama», «Enseñarle la tabla de Totankama» (21923) with the tablet carried: «Si descifras las indicaciones grabadas en esta tabla...» (18302) and «Irte» (21922) is 8670; Dofus pour les noobs: «Une fois la tablette assemblée, il vous faut la montrer à Tatine». Her other lines (Vardo, the statuettes of Sumens, Araknas's stones, the temporal assimilator) belong to other quests. «El desaparecido de Sufokia» (1608; Dofus pour les noobs («Le disparu de Sufokia»)): «A los arqueólogos les interesa más el saber...» (23653) opens her worry about Vardo (19742-19744) and 19745 «Si quieres, puedo ir a buscar a Vardo» (23649) starts the quest; the letter (23737, 9416) closes it (19802). INFERRED order of the replies: the client carries sentences and answers but not which go together."},
   {
       "npc": 1034,
       "map": 166985728,
@@ -60165,24 +60105,7 @@
       ],
       "why": "Cornelia Trancos in the haunted temple in «El último de nosotros» (2486). Arriving: «Una magia primitiva encanta estas viejas piedras... Es el reflejo de las creencias de antaño.» (53921). Once the Discípula is dead (18926): «*mira a su alrededor con desconcierto* ¡Que los dioses nos ayuden!» (53920). Once the gods are gone (18928): «Parece que lo hemos conseguido... Empezaba a desesperarme.» (53916), «¿El maestro mencionado por la diosa Campeadol es el siniestro maestro Cuerbok?» (72296) → «Se trata de él, sí...» (53917), «Su mala reputación debe desalentar a los inoportunos visitantes.» (72295) → (53918), «Gracias por tu ayuda.» (72294) → «...Es hora de que me vaya a las llanuras de Cania. ¡Hasta pronto, #1!» (53919), «Despedirte de Cornelia y abandonar el templo encantado.» (72293) does 18929 and takes the character out to the Antro del Cil's door. Dofus pour les noobs («Les derniers d'entre nous»): «Parlez à Cornelia Granpa qui vous explique que le maître dont le petit Dieu a fait mention est bien le maître Corbac … elle part en direction de Cania». INFERRED: where leaving the temple lands."
     },
-  {
-      "npc": 1577,
-      "map": 0,
-      "opening": 11439,
-      "lines": [
-        {
-          "message": 11439,
-          "choices": [
-            { "reply": 12706, "next": 11440 },
-            { "reply": 12707, "next": 11441 }
-          ]
-        },
-        { "message": 11440, "choices": [] },
-        { "message": 11441, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 1577, "map": 0, "opening": 11439, "lines": [{"message": 11439, "choices": [{"reply": 12706, "next": 11440}, {"reply": 12707, "next": 11441}, {"reply": 36714, "beforeQuest": 896, "next": 30449}, {"reply": 12718, "quest": 896, "afterObjective": 5525, "beforeObjective": 5526, "completes": 5526, "next": 11446}]}, {"message": 11440, "choices": []}, {"message": 11441, "choices": []}, {"message": 30449, "choices": [{"reply": 36713, "beforeQuest": 896, "next": 11444}]}, {"message": 11444, "choices": [{"reply": 36715, "startsQuest": 896, "params": [[34, 896]], "next": 30451}, {"reply": 36716}]}, {"message": 30451, "choices": [{"reply": 36710}]}, {"message": 11446, "choices": []}], "why": "As the official server says it, with no quest under way. T?b?s: Donjon en mousse, native 3.6.10.11 replies and DPLN progression.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 896, "objective": 5525, "pending": 5526, "message": 11439}]},
   {
       "npc": 540,
       "map": 0,
@@ -60419,37 +60342,8 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 2354,
-      "map": 0,
-      "opening": 17479,
-      "lines": [
-        {
-          "message": 17479,
-          "choices": [
-            { "reply": 20935, "next": 17481 }
-          ]
-        },
-        {
-          "message": 17481,
-          "choices": [
-            { "reply": 20934 }
-          ]
-        }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
-  {
-      "npc": 4370,
-      "map": 0,
-      "opening": 30437,
-      "lines": [
-        { "message": 30437, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 2354, "map": 0, "opening": 17479, "lines": [{"message": 17479, "choices": [{"reply": 20935, "beforeQuest": 1482, "next": 17481}, {"reply": 20932, "criterion": "PL<20", "next": 17480}, {"reply": 20935, "quest": 1482, "next": 17481}, {"reply": 20935, "quest": 1482, "afterQuest": true, "next": 17481}]}, {"message": 17481, "choices": [{"reply": 20934}, {"reply": 20933, "startsQuest": 1482, "params": [[34, 1482]]}]}, {"message": 17480, "choices": [{"reply": 20931}]}], "why": "As the official server says it, with no quest under way. T?b?s: La Malle aux tr?sors starts on Partir pour la Malle; finishes on arrival at 128452097.", "_source": "official server packet captures, 2026-11-17 to 11-21"},
+  {"npc": 4370, "map": 0, "opening": 30437, "lines": [{"message": 30437, "choices": [{"reply": 36701, "beforeQuest": 2005, "next": 30438}, {"reply": 36703, "quest": 2005, "afterObjective": 13796, "beforeObjective": 13797, "completes": 13797, "next": 30443}]}, {"message": 30438, "choices": [{"reply": 36700, "beforeQuest": 2005, "next": 30439}]}, {"message": 30439, "choices": [{"reply": 36699, "beforeQuest": 2005, "next": 30440}]}, {"message": 30440, "choices": [{"reply": 36698, "beforeQuest": 2005, "next": 30441}]}, {"message": 30441, "choices": [{"reply": 36696, "startsQuest": 2005, "params": [[34, 2005]]}, {"reply": 36697, "next": 30442}]}, {"message": 30442, "choices": []}, {"message": 30443, "choices": []}], "why": "As the official server says it, with no quest under way. T?b?s: Tour du monde native quest dialogue; dungeon Sunflower and return at the tavern.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 2005, "objective": 13796, "pending": 13797, "message": 30437}]},
   {
       "npc": 465,
       "map": 0,
@@ -113818,6 +113712,8 @@
   {"npc": 2370, "map": 128975874, "opening": 17926, "lines": [{"message": 17926, "choices": [{"reply": 21496, "quest": 1496, "next": 17927}, {"reply": 21497}]}, {"message": 17927, "choices": [{"reply": 21495, "quest": 1496, "next": 17928}]}, {"message": 17928, "choices": [{"reply": 21494, "quest": 1496, "completes": 8414, "next": 17929}, {"reply": 21492}]}, {"message": 17929, "choices": [{"reply": 21493}]}], "_byHand": true, "why": "DPLN Prime de leche-majeste; Fakreuz."},
   {"npc": 2371, "map": 129368578, "opening": 17923, "lines": [{"message": 17923, "choices": [{"reply": 21490, "quest": 1496, "next": 17924}, {"reply": 21491}]}, {"message": 17924, "choices": [{"reply": 21489, "quest": 1496, "next": 17925}]}, {"message": 17925, "choices": [{"reply": 21488, "quest": 1496, "criterion": "Qo=8415"}]}], "_byHand": true, "why": "DPLN Prime de leche-majeste; Paperus attacks."},
   {"npc": 2372, "map": 129762306, "opening": 17900, "lines": [{"message": 17900, "choices": [{"reply": 21462, "quest": 1496, "next": 17901}, {"reply": 21463}]}, {"message": 17901, "choices": [{"reply": 21461, "quest": 1496, "next": 17902}]}, {"message": 17902, "choices": [{"reply": 21459, "quest": 1496, "completes": 8416}, {"reply": 21460, "next": 17903}]}, {"message": 17903, "choices": [{"reply": 21457, "quest": 1496, "completes": 8416, "next": 17904}, {"reply": 21458}]}, {"message": 17904, "choices": []}], "_byHand": true, "why": "DPLN Prime de leche-majeste; Muldor."},
-  {"npc": 2373, "map": 129238530, "opening": 17905, "lines": [{"message": 17905, "choices": [{"reply": 21467, "quest": 1496, "next": 17906}, {"reply": 21468}]}, {"message": 17906, "choices": [{"reply": 21466, "quest": 1496, "next": 17907}]}, {"message": 17907, "choices": [{"reply": 21465, "quest": 1496, "completes": 8417}, {"reply": 21464}]}], "_byHand": true, "why": "DPLN Prime de leche-majeste; Barpagon."}
+  {"npc": 2373, "map": 129238530, "opening": 17905, "lines": [{"message": 17905, "choices": [{"reply": 21467, "quest": 1496, "next": 17906}, {"reply": 21468}]}, {"message": 17906, "choices": [{"reply": 21466, "quest": 1496, "next": 17907}]}, {"message": 17907, "choices": [{"reply": 21465, "quest": 1496, "completes": 8417}, {"reply": 21464}]}], "_byHand": true, "why": "DPLN Prime de leche-majeste; Barpagon."},
+  {"npc": 2346, "map": 128452097, "opening": 17487, "lines": [{"message": 17487, "choices": [{"reply": 20943, "next": 17488}, {"reply": 20942}]}, {"message": 17488, "choices": [{"reply": 20944, "quest": 1483, "beforeObjective": 8338, "completes": 8338, "params": [[30, 8338]]}, {"reply": 20944}]}], "why": "Terra Carta: Mollie introduces her role. Native client lines; DPLN."},
+  {"npc": 2347, "map": 128452097, "opening": 17503, "lines": [{"message": 17503, "choices": [{"reply": 20961, "next": 17504}, {"reply": 20960}]}, {"message": 17504, "choices": [{"reply": 20962, "quest": 1483, "beforeObjective": 8339, "completes": 8339, "params": [[30, 8339]]}, {"reply": 20962}]}], "why": "Terra Carta: Vigotte introduces her role. Native client lines; DPLN."}
   ]
 }

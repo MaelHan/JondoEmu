@@ -14787,6 +14787,9 @@
   {"objective": 8414, "quest": 1496, "kind": "order", "anyOrder": true, "afterObjectives": [8413], "why": "DPLN: investigate the confrerie leaders independently."},
   {"objective": 8416, "quest": 1496, "kind": "order", "anyOrder": true, "afterObjectives": [8413], "why": "DPLN: investigate the confrerie leaders independently."},
   {"objective": 8417, "quest": 1496, "kind": "order", "anyOrder": true, "afterObjectives": [8413], "why": "DPLN: investigate the confrerie leaders independently."},
-  {"objective": 8415, "quest": 1496, "kind": "beat", "anyOrder": true, "monster": 3681, "map": 129368578, "afterObjectives": [8413], "why": "Paperus must be defeated; not merely greeted."}
+  {"objective": 8415, "quest": 1496, "kind": "beat", "anyOrder": true, "monster": 3681, "map": 129368578, "afterObjectives": [8413], "why": "Paperus must be defeated; not merely greeted."},
+  {"objective": 8338, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."},
+  {"objective": 8339, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."},
+  {"objective": 8340, "quest": 1483, "kind": "order", "anyOrder": true, "why": "Visit each of the three Terra family members in any order."}
   ]
 }

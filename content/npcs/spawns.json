@@ -12652,6 +12652,10 @@
   {"map": 131597312, "npc": 2368, "cell": 327, "orientation": 1, "criterion": "Qa=1493&Qo<8394", "why": "Colonel Mortimort at the outpost for the first demonstration. Cell inferred from the client walkable cells."},
   {"map": 131859969, "npc": 2413, "cell": 298, "orientation": 1, "criterion": "Qa=1493&Qo>8401&Qo<8402", "why": "Traumatized Koffrefor after the three bandits are defeated. Cell inferred from the client walkable cells."},
   {"map": 129502208, "npc": 2369, "cell": 340, "orientation": 1, "criterion": "Qa=1496", "why": "King Nidas in the private audience chamber. Cell inferred from the client walkable cells."},
-  {"map": 88082199, "npc": 1232, "cell": 287, "orientation": 1, "criterion": "Sc=90001", "why": "Felix Nowel, [4,0], seasonal. Cell 287 and orientation from the existing official placement; override the circular generated quest criterion."}
+  {"map": 88082199, "npc": 1232, "cell": 287, "orientation": 1, "criterion": "Sc=90001", "why": "Felix Nowel, [4,0], seasonal. Cell 287 and orientation from the existing official placement; override the circular generated quest criterion."},
+  {"map": 192937992, "npc": 4370, "cell": 340, "orientation": 1, "criterion": "PL>14&Qa!2005&Qf!2005", "why": "Metag Robill quest 2005 starts at this exact client giver map. Cell inferred from walkable cells; moves to tavern once quest begins. DPLN Le tour du monde."},
+  {"map": 128452097, "npc": 2346, "cell": 386, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."},
+  {"map": 128452097, "npc": 2347, "cell": 369, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."},
+  {"map": 128452097, "npc": 2348, "cell": 397, "orientation": 1, "why": "Terra Carta; native derived quest placement, explicit to retain the family on map."}
   ]
 }
