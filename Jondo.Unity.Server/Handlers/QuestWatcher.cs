@@ -72,6 +72,19 @@ namespace Jondo.Unity.Server.Handlers
             // (ResolveArenaMapId), so reading that left every dungeon-boss kill unchecked.
             long mapId = fight.RoleplayMapId != 0 ? fight.RoleplayMapId : SessionContext.State.MapId;
 
+            // Winning the actual tutorial fight supersedes its combat UI lessons.
+            // A character may kill the Poutch before the client sends the end-turn lesson
+            // claim; after the victory there is no end-turn button and the quest is stuck.
+            // Never use this for a defeat, an arena soul fight, or another monster/map.
+            if (mapId == 241438721 && fight.SoulStoneFight != true && beaten.ContainsKey(2785))
+            {
+                for (int step = 3163; step <= 3168; step++)
+                {
+                    if (log.Run(2502) is { Finished: false } run && run.StepId == step)
+                        await Quests.TickAsync(session, 2502, 19163 + step - 3163, 1);
+                }
+            }
+
             var shared = new HashSet<(int QuestId, int StepId, int ObjectiveId)>();
             bool alone = FoughtAlone(fight);
             bool inDungeon = fight.SoulStoneFight != true && DungeonManager.IsRoom(mapId);
@@ -162,7 +175,8 @@ namespace Jondo.Unity.Server.Handlers
 
                 foreach (var objective in step.Objectives.ToList())
                 {
-                    if (objective.MonsterId == 0 || (objective.DungeonOnly && !inDungeon)) continue;
+                    // The first guided fight is credited only by its exact platform victory above.
+                    if (objective.Id == 19168 || objective.MonsterId == 0 || (objective.DungeonOnly && !inDungeon)) continue;
                     if (!beaten.TryGetValue(objective.MonsterId, out int killed)) continue;
                     if (Quests.Bindings?.Of(objective.Id)?.Lost == true) continue;
 
