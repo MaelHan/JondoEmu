@@ -12800,8 +12800,8 @@
     {"map": 171707908, "npc": 3940, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12519", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
     {"map": 171705864, "npc": 3941, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12520", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
     {"map": 171706889, "npc": 3942, "cell": 286, "orientation": 3, "criterion": "Qa=1872&Qo>12518&Qo<12523", "why": "Native NPC and quest location; walkable cell inferred, not a captured placement."},
-    {"map": 179178764, "npc": 3915, "cell": 315, "orientation": 1, "criterion": "Qa=1874&Qo>12568&Qo<12574", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
-    {"map": 179178764, "npc": 3954, "cell": 300, "orientation": 3, "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
-    {"map": 179178764, "npc": 3955, "cell": 301, "orientation": 3, "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."}
+    {"map": 179178764, "npc": 3915, "cell": 315, "orientation": 1, "criterion": "Qa=1874&Qo>12567&Qo<12574", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
+    {"map": 179178764, "npc": 3954, "cell": 300, "orientation": 3, "criterion": "Qa=1874&Qo>12567&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
+    {"map": 179178764, "npc": 3955, "cell": 301, "orientation": 3, "criterion": "Qa=1874&Qo>12567&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."}
   ]
 }
