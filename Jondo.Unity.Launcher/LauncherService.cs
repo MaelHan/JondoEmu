@@ -426,6 +426,7 @@ namespace Jondo.Unity.Launcher
                     // Track before enabling exit notifications, including an already-exited client.
                     // The server's stale-launch sweep covers a launcher that closes before the client.
                     _arrancadosAqui[accountId] = hash;
+                    if (OperatingSystem.IsWindows()) _clientStartup.Begin(accountId, hash);
                     client.Exited += (s, e) => release();
                     client.EnableRaisingEvents = true;
                     if (client.HasExited)
@@ -433,7 +434,7 @@ namespace Jondo.Unity.Launcher
                         release();
                         return new Result { Success = false, Message = UI.LauncherPreferences.Textos.ClientStartFailed };
                     }
-                    if (!backgroundQa) MaximizeWhenReady(client);
+                    if (OperatingSystem.IsWindows()) WatchClientStartup(client, accountId, hash, !backgroundQa);
                     Console.WriteLine($"[Launcher] Client {instanceId} launched for account {accountId} (PID {client.Id}).");
                     return new Result { Success = true };
                 }
@@ -596,49 +597,57 @@ namespace Jondo.Unity.Launcher
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
-        private static extern bool ShowWindow(IntPtr window, int command);
+        private static extern bool ShowWindowAsync(IntPtr window, int command);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
 
         private const int ShowMaximized = 3;
+        private static readonly ClientStartupTracker _clientStartup = new();
+        internal static ClientStartupPhase StartupPhaseFor(long accountId) => _clientStartup.PhaseFor(accountId);
 
-        /// <summary>
-        /// Maximizes the client once it has a window. It opens at whatever size Unity has saved,
-        /// which is often smaller than the screen, and the game lays its interface out against
-        /// the window: part of the bottom bar ends up off the visible area.
-        ///
-        /// It has to be done from here rather than through a launch argument because the window
-        /// does not exist yet when the process starts.
-        /// </summary>
-        private static void MaximizeWhenReady(System.Diagnostics.Process client)
+        /// <summary>Wait for the real, responsive Unity window; its initial white shell is not ready.</summary>
+        /// <remarks>The Windows client sometimes needs two minutes to initialize the native loader.
+        /// Do not resize or synchronously send a window message during that stage. Report a slow
+        /// start in the launcher without killing the process or stealing the user's focus.</remarks>
+        private static void WatchClientStartup(System.Diagnostics.Process client, long accountId,
+            string identity, bool maximize)
         {
-            if (!OperatingSystem.IsWindows()) return;
             System.Threading.Tasks.Task.Run(async () =>
             {
+                var elapsed = System.Diagnostics.Stopwatch.StartNew();
                 try
                 {
-                    var deadline = DateTime.UtcNow.AddSeconds(90);
-                    while (DateTime.UtcNow < deadline)
+                    while (_clientStartup.Tracks(accountId, identity))
                     {
                         if (client.HasExited) return;
                         client.Refresh();
-                        if (client.MainWindowHandle != IntPtr.Zero)
+                        var window = client.MainWindowHandle;
+                        if (window != IntPtr.Zero && ClientStartupTracker.HasGameTitle(client.MainWindowTitle)
+                            && client.Responding)
                         {
-                            // The window appears before Unity finishes sizing it; maximizing too
-                            // early gets undone.
+                            // Unity may replace its window during startup. Check again before acting.
                             await System.Threading.Tasks.Task.Delay(2500);
+                            if (client.HasExited || !_clientStartup.Tracks(accountId, identity)) return;
                             client.Refresh();
-                            if (!client.HasExited && client.MainWindowHandle != IntPtr.Zero)
+                            var actual = client.MainWindowHandle;
+                            if (actual == window && ClientStartupTracker.HasGameTitle(client.MainWindowTitle)
+                                && client.Responding)
                             {
-                                ShowWindow(client.MainWindowHandle, ShowMaximized);
-                                Console.WriteLine("[Launcher] Client window maximized.");
+                                _clientStartup.End(accountId, identity);
+                                Console.WriteLine($"[Launcher] Client {client.Id} ready after {elapsed.Elapsed.TotalSeconds:F1}s.");
+                                if (maximize && GetForegroundWindow() == actual)
+                                    ShowWindowAsync(actual, ShowMaximized);
+                                return;
                             }
-                            return;
                         }
                         await System.Threading.Tasks.Task.Delay(500);
                     }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"[Launcher] Could not maximize the client window: {ex.Message}");
+                    Console.WriteLine($"[Launcher] Client startup observation failed: {ex.Message}");
+                    // The live launch is kept reserved; only its own exit may release it.
                 }
             });
         }
@@ -652,6 +661,7 @@ namespace Jondo.Unity.Launcher
             {
                 if (System.Threading.Interlocked.Exchange(ref released, 1) != 0) return;
                 _arrancadosAqui.TryRemove(new KeyValuePair<long, string>(accountId, hash));
+                _clientStartup.End(accountId, hash);
                 release(token, instanceId, hash);
             };
         }

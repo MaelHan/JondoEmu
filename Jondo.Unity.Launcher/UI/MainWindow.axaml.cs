@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -690,7 +690,10 @@ namespace Jondo.Unity.Launcher.UI
             // What state the account is in, as a pill: playing, or a session to log in again.
             string? marca = null;
             Color color = default;
-            if (jugando) (marca, color) = (_textos.InGame, LauncherSkin.OnlineGreen);
+            var startup = LauncherService.StartupPhaseFor(cuenta.AccountId);
+            if (startup != ClientStartupPhase.None)
+                (marca, color) = (Textos.StartupState(_idioma, startup), LauncherSkin.Warning);
+            else if (jugando) (marca, color) = (_textos.InGame, LauncherSkin.OnlineGreen);
             else if (cuenta.SessionExpired) (marca, color) = (Textos.Caducada(_idioma), LauncherSkin.Warning);
             if (marca != null)
             {
@@ -701,6 +704,8 @@ namespace Jondo.Unity.Launcher.UI
                     Margin = new Avalonia.Thickness(8, 0, 0, 0),
                     Child = new TextBlock { Text = marca, Foreground = new SolidColorBrush(color) },
                 };
+                if (startup != ClientStartupPhase.None)
+                    ToolTip.SetTip(pildora, Textos.StartupHint(_idioma, startup));
                 Grid.SetColumn(pildora, 3);
                 dentro.Children.Add(pildora);
             }
@@ -717,7 +722,7 @@ namespace Jondo.Unity.Launcher.UI
 
         private string FirmaDeActivas()
             => string.Join(",", _cuentas.Where(a => LauncherService.IsActive(a.AccountId))
-                                        .Select(a => a.AccountId));
+                                        .Select(a => $"{a.AccountId}:{LauncherService.StartupPhaseFor(a.AccountId)}"));
 
         private void RefrescarEstado()
         {

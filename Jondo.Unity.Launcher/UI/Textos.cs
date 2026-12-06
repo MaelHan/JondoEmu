@@ -151,6 +151,30 @@ namespace Jondo.Unity.Launcher.UI
             _ => $"{marcadas} marcada(s) · {enJuego} ya en el juego",
         };
 
+        public static string StartupState(Language i, ClientStartupPhase phase) => (i, phase) switch
+        {
+            (Language.Fr, ClientStartupPhase.Starting) => "D?marrage?",
+            (Language.Fr, ClientStartupPhase.Delayed) => "D?marrage lent",
+            (Language.Fr, _) => "? v?rifier",
+            (Language.En, ClientStartupPhase.Starting) => "Starting?",
+            (Language.En, ClientStartupPhase.Delayed) => "Slow startup",
+            (Language.En, _) => "Check window",
+            (Language.Pt, ClientStartupPhase.Starting) => "Iniciando?",
+            (Language.Pt, ClientStartupPhase.Delayed) => "In?cio lento",
+            (Language.Pt, _) => "Verificar janela",
+            (_, ClientStartupPhase.Starting) => "Iniciando?",
+            (_, ClientStartupPhase.Delayed) => "Inicio lento",
+            _ => "Revisar ventana",
+        };
+
+        public static string StartupHint(Language i, ClientStartupPhase phase) => i switch
+        {
+            Language.Fr => "Unity initialise le client. Une fen?tre blanche peut durer plusieurs minutes. Si elle reste bloqu?e, fermez-la avant de relancer.",
+            Language.En => "Unity is initializing the client. A white window may last several minutes. If it stays frozen, close it before starting again.",
+            Language.Pt => "O Unity est? iniciando o cliente. A janela branca pode durar alguns minutos. Se continuar travada, feche-a antes de iniciar novamente.",
+            _ => "Unity est? iniciando el cliente. La ventana blanca puede durar varios minutos. Si sigue bloqueada, ci?rrala antes de volver a iniciar.",
+        };
+
         public static string Nivel(Language i) => i switch
         {
             Language.En => "Level",
