@@ -12,10 +12,11 @@ repository's official completion totals.
 | 1882 - Les goules a zero | Complete: acceptance, all four ten-kill counters, final report and both reward items. |
 | 1872 - Allumer le feu | Complete in native client: all six bones (including Meulou fight and loot), Hyrini handover, six separate tomb interactions, final Cronan dialogue and three of reward item 440. |
 | 1858 - Le mort dort | Complete: all 11 objectives, ceremony victory, native tavern purchase, prison dialogues, mechanism and final report. Reward item 13491 increased by five. |
-| 1859 - Faire le mort | Started: native acceptance, militant dialogue and receipt of formula 18837. Potion application and expiry validated in integration tests; remaining native objectives not yet complete. |
+| 1859 - Faire le mort | Complete in native client: brewed three Erazal potions from the actual recipe (beer, clover and Draugr jaw), used disguise after both fights, found the cemetery clue, defeated the Bitter Ghost and Vampire Omaniac, all skeleton NPC dialogues, and five of reward item 429. |
 | 1870 - Le casse-bonbon | Complete after deploying the source quest content: Liwi offer, full Walter and Gradibus dialogues, real guard pair 4911+4912 victory, native dragoturkey 4913 hair x1, three consumed balloons, sentinel 4914 fight and victory mark, final reports and four reward items (+1 of 1610, 1614, 1611 and 2316). |
 | 1860 - Les souvenirs | Complete: all 12 native objectives, cafe return, Drenba/Irene reports, document item exchange and five of reward item 2301. |
 | 1861 - Les morts vivants | Complete: all 13 native objectives, laboratory interactive elements, actual Maciens and Nelween combat victories, three later samples, final NPC reports and three of reward item 2321. |
+| 1862 - L'entree des artistes | Complete: all 17 objectives, three native clue props, two south trail props, Bwork ambush combat, discovered rooms and lever, cultist dialogues, ritual victory against three Sectarians and three Shushu Rav, final Inspector Gad Jayte report, reward item 13737 x1. |
 
 ## Quest 1882: observed cumulative progress
 
@@ -166,3 +167,47 @@ QA travel shortcuts were used between quest locations; this verifies
 the actual objective/combat/reward chain, not every connecting map.
 The primary server's live content was reloaded without forcing an
 application rebuild or creating a second server.
+
+
+## 6 December 2026 (later): native completion of 1859 and 1862
+
+**1859 / Faire le mort.** The QA character originally had only objective 12367
+done and the formula 18837. In the actual Dofus client, an Alchemist station
+(skill 23) was opened with the character's level-200 profession. Crafting the
+Nas Orazal / Erazal brew (18836) used the genuine recipe: one Atolmond beer
+(16837), five five-leaf clovers (395) and one Draugr Chafer jaw (13097).
+The first native craft erroneously placed three jaws on the bench and correctly
+returned the game's 'invalid recipe' message. Removing the two excess jaws
+made it craft normally. Two additional brews were crafted via the **French
+localized recipe search 'Erazal'** and the native recipe-list selection; the
+ingredients and every finished brew were counted in the persisted inventory.
+
+The client consumed one potion, generated disguise item 18838 and unlocked
+Clictus's real dialogue. A cemetery interactive click (map 171442694,
+element 510458) completed 12369, then an actual native victory against the
+Bitter Ghost (4892) completed 12370. The disguise was correctly lost after
+the fight. A second actually crafted potion restored it for Clictus (12371),
+Clikeur (12372) and Clikorn (12373). An actual vampire (4893) fight completed
+12374. The third crafted potion restored the disguise once more for Clikorn
+(12375) and Clikea (12376). The final reply 32901 closed quest 1859 in the
+persistent journal and gave **exactly five item 429**. The test harness did
+not write quest progress or bypass either fight.
+
+**1862 / L'entree des artistes.** Actual client acceptance, the three
+interactive clues (12535-12537), first report, both south route elements
+(12540), live four-Bwork victory (12541), report to the mercenary (12542),
+all three discovery maps (12543, 12547, 12570), the inspector report (12552),
+tower lever (12571), sectarian introduction (12601), real six-enemy ritual
+victory (12572), and final Inspector Gad Jayte dialogue (12573) were
+confirmed with persistent objective IDs. The game's real Shushu shield
+mechanic required killing the three Shushu Rav before the protected
+Sectarians. Only the QA client's virtual input strategy was adjusted.
+The character received **one item 13737**. AFK-turn stalls required a
+controlled restart of the QA client only; the game and server remained on
+their primary instances.
+
+All client input used the background QA pointer (focused=False), never the
+user's hardware mouse or keyboard. Travel between quest scenes sometimes
+used an authorized moderator teleport, so these results prove the complete
+objective and reward chains, not an uninterrupted journey through all
+intermediate map passages.
