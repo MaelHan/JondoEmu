@@ -1,4 +1,4 @@
-using Jondo.Unity.ServerMods;
+﻿using Jondo.Unity.ServerMods;
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -294,6 +294,7 @@ namespace Jondo.Unity.Server.Managers
         {
             if (run.Finished || run.StepId != step.Id || run.Done.Contains(objective.Id)) return false;
             if (run.QuestId == Almanax.Dragon.Quest || !Revealed(step, objective, run)) return false;
+            if (npcId == Handlers.KwismasMissionHandler.Felix && Handlers.KwismasMissionHandler.IsMission(run.QuestId)) return false;
 
             long mapId = SessionContext.State.MapId;
             var tree = NpcDialogues.For(npcId, mapId);
@@ -1292,6 +1293,8 @@ namespace Jondo.Unity.Server.Managers
         {
             using var context = SessionContext.Push(session);
             await OldCharacterReachesTheDofusariumAsync(session, mapId);
+            Handlers.KwismasMissionHandler.OnMapEntered(subAreaId);
+            await Handlers.FrigostReturnQuests.OnEnteredAsync(session,mapId);
             var log = Log;
 
             // A quest the map itself hands out: «Des pwinces pas très charmants» starts on going
@@ -1317,7 +1320,7 @@ namespace Jondo.Unity.Server.Managers
                 foreach (var run in new List<QuestRun>(log.Doing()))
                 {
                     var step = _book.Step(run.StepId);
-                    if (step == null) continue;
+                    if (step == null || Handlers.FrigostReturnQuests.IsContract(run.QuestId)) continue;
 
                     foreach (var objective in step.Objectives)
                     {
@@ -2004,7 +2007,7 @@ namespace Jondo.Unity.Server.Managers
             var log = Log;
             if (log == null) return false;
 
-            if (OfferedAlreadyToday(questId)) return false;
+            if (OfferedAlreadyToday(questId) || !Handlers.KwismasMissionHandler.CanStartSeasonQuest(questId)) return false;
 
             if (!log.CanStart(questId, out var verdict))
             {
@@ -2037,6 +2040,10 @@ namespace Jondo.Unity.Server.Managers
 
             await TellAsync(session, QuestStartedMessage, questId);
             await session.SendAsync(new Game.QuestStartedEvent(questId));
+
+            // Frigost daily gathering contracts automatically start their shared daily quest.
+            if (questId is >= 530 and <= 535 && MayTake(1268))
+                await StartAsync(session, 1268);
 
             // A companion's run, socketless, settles the objectives that are not his all the same
             // (SendStepAsync writes nothing without a stream): «Consejo de clase» started for a
@@ -2261,6 +2268,7 @@ namespace Jondo.Unity.Server.Managers
             var offers = new List<int>();
             if (log == null) return offers;
 
+            if (Handlers.KwismasMissionHandler.Owns(npcId, mapId)) return Handlers.KwismasMissionHandler.Offered();
             HashSet<int>? reachable = ReachableNow(npcId, mapId, log);
             foreach (int questId in QuestsOfferedBy(npcId, mapId))
             {
@@ -2685,6 +2693,12 @@ namespace Jondo.Unity.Server.Managers
                 // And whatever that finished quest has earned. 259 achievements hang from finishing one, and
                 // the tutorial's 8518 «Primer tiempo» is literally (Qf=2511).
                 await Achievements.AfterQuestAsync(session, questId);
+
+                if (questId is >= 530 and <= 535)
+                {
+                    if (MayTake(1268)) await StartAsync(session, 1268);
+                    if (Log?.Run(1268) is { Finished: false }) await TickAsync(session, 1268, 7044);
+                }
             }
 
             // What a validated objective earns (Qo): the tutorial's «Primer tiempo» follows idz 3173.

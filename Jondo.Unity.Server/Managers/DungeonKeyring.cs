@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.Data.Sqlite;
 
 namespace Jondo.Unity.Server.Managers
@@ -112,6 +112,20 @@ namespace Jondo.Unity.Server.Managers
             {
                 Console.WriteLine($"[Dungeon] Could not note down the keyring: {ex.Message}");
             }
+        }
+
+        /// <summary>Felix's mission restores one specific dungeon's free keyring entry, not the whole keyring.</summary>
+        public static bool Refill(long characterId, int dungeonId)
+        {
+            if (characterId <= 0 || dungeonId <= 0) return false;
+            using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM CharacterKeyring WHERE CharacterId=$c AND DungeonId=$d;";
+            command.Parameters.AddWithValue("$c", characterId);
+            command.Parameters.AddWithValue("$d", dungeonId);
+            command.ExecuteNonQuery();
+            return true;
         }
 
         /// <summary>When the free entry comes back, for telling the player.</summary>

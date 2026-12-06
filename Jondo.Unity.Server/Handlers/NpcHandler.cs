@@ -1,4 +1,4 @@
-using Jondo.Unity.ServerMods;
+﻿using Jondo.Unity.ServerMods;
 ﻿using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -254,6 +254,18 @@ namespace Jondo.Unity.Server.Handlers
             {
                 await session.SendAsync(new Game.NpcDialogCreationEvent(mapId, checked((int)npc.ContextualId)));
                 var (question, replies) = AlignmentHandler.Opening(npc.NpcId);
+                SessionContext.State.OpenDialogueNpcId = npc.NpcId;
+                SessionContext.State.OpenDialogueMapId = mapId;
+                SessionContext.State.OpenDialogueMessage = question;
+                await PreguntarAsync(session, question, replies);
+                return;
+            }
+
+            // Felix chooses a single daily dungeon mission and hands out the appropriate quest.
+            if (KwismasMissionHandler.Owns(npc.NpcId, mapId))
+            {
+                await session.SendAsync(new Game.NpcDialogCreationEvent(mapId, checked((int)npc.ContextualId)));
+                var (question, replies) = KwismasMissionHandler.Opening();
                 SessionContext.State.OpenDialogueNpcId = npc.NpcId;
                 SessionContext.State.OpenDialogueMapId = mapId;
                 SessionContext.State.OpenDialogueMessage = question;
@@ -1519,6 +1531,15 @@ namespace Jondo.Unity.Server.Handlers
                 }
                 SessionContext.State.OpenDialogueMessage = question;
                     await PreguntarAsync(session, question, replies);
+                return;
+            }
+
+            if (KwismasMissionHandler.Owns(SessionContext.State.OpenDialogueNpcId, SessionContext.State.OpenDialogueMapId))
+            {
+                var (question, replies) = await KwismasMissionHandler.ReplyAsync(session, reply);
+                if (question == 0) { await CloseAsync(session); return; }
+                SessionContext.State.OpenDialogueMessage = question;
+                await PreguntarAsync(session, question, replies);
                 return;
             }
 

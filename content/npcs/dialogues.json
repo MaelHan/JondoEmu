@@ -47653,34 +47653,7 @@
       ],
       "why": "«Envío» (665): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8204 (4048) and his thanks (8196) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» «Prefiere morir en el mar» (592; Dofus pour les noobs («Prefiere morir en el mar»)): «Continuar con la conversación» (7918) leads to his missing father Guzmán (7900; «Vale» 7919 starts the quest); «Toma el botín de tu padre» (8021) hands the chest's letter over (3834) and he complains (8023). INFERRED order of the replies: the client carries sentences and answers but not which go together."
     },
-  {
-      "npc": 1245,
-      "map": 0,
-      "opening": 7719,
-      "lines": [
-        {
-          "message": 7719,
-          "choices": [
-            { "reply": 8205, "quest": 666, "completes": 4049, "params": [[30, 4049]], "next": 8197, "holds": 11542 },
-            { "reply": 8158, "next": 8162 },
-            { "reply": 7877, "quest": 579, "completes": 3793, "params": [[30, 3793]], "next": 7862, "takes": 11265, "criterion": "Qa=579&Qo>3792&Qo<3793" }
-          ]
-        },
-        {
-          "message": 8197,
-          "choices": []
-        },
-        {
-          "message": 8162,
-          "choices": []
-        },
-        {
-          "message": 7862,
-          "choices": []
-        }
-      ],
-      "why": "«Envío» (666): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8205 (4049) and his thanks (8197) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» «Get Your Fresh Snapper Here!» (579): «Toma las inverluzas.» (7877) hands over the third pingwobble (11265, taken), 3793; her thanks 7862 (7863, wrong delivery, is not reachable). INFERRED pairing."
-    },
+  {"npc": 1245, "map": 0, "opening": 7719, "lines": [{"message": 7719, "choices": [{"reply": 8205, "quest": 666, "completes": 4049, "params": [[30, 4049]], "next": 8197, "holds": 11542}, {"reply": 8158, "next": 8162}, {"reply": 7877, "quest": 579, "completes": 3793, "params": [[30, 3793]], "next": 7862, "takes": 11265, "criterion": "Qa=579&Qo>3792&Qo<3793"}, {"reply": 7728, "next": 7735, "criterion": "PL>99&PJ>36,199"}, {"reply": 7730, "quest": 532, "completes": 3658, "params": [[30, 3658]], "holds": 13109, "holdsCount": 10, "criterion": "PO>13109,9", "next": 7736}]}, {"message": 8197, "choices": []}, {"message": 8162, "choices": []}, {"message": 7862, "choices": []}, {"message": 7735, "choices": [{"reply": 7729, "startsQuest": 532, "params": [[34, 532]], "criterion": "PL>99&PJ>36,199"}, {"reply": 7730, "quest": 532, "completes": 3658, "params": [[30, 3658]], "holds": 13109, "holdsCount": 10, "criterion": "PO>13109,9", "next": 7736}]}, {"message": 7736, "choices": []}], "why": "«Envío» (666): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8205 (4049) and his thanks (8197) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» «Get Your Fresh Snapper Here!» (579): «Toma las inverluzas.» (7877) hands over the third pingwobble (11265, taken), 3793; her thanks 7862 (7863, wrong delivery, is not reachable). INFERRED pairing. T?b?s: daily gathering contract, native quest step and localized replies.", "openings": [{"quest": 532, "message": 7735}]},
   {
       "npc": 1281,
       "map": 0,
@@ -48064,98 +48037,7 @@
       ],
       "why": "Betty Boom at Vulkania's port (map 76287498), «Primer contacto» (724): her welcome (9555, «¡Estoy deseando recorrer al archipiélago de arriba abajo!», 10044) hands the quest out, the passport and brochure (9556, «Agarrar el pasaporte y el folleto.», 10048 = objective 4684) end it, and she then offers the tour (9560, «Aceptar.» 10049 starts «La aventura de la tierra», 725); Dofus pour les noobs «Premier Contact»: «La quête se termine mais en continuant votre conversation avec Betty Boob elle vous propose de faire le tour de l'archipel ... Accepter». The line order is INFERRED; later lines (9558 re-offer, 9562 small talk with the gift-shop and cocktail replies) are the client's. The visit-finished reply (10053, 9563) belongs to 725. Out of season (Sc=979 runs only 1 July to 1 September) the opening offers just the farewell «Gracias por el recibimiento. ¡Adiós!» (69384); with 724 under way the talk resumes at the passport (9556)."
     },
-  {
-      "npc": 1260,
-      "map": 0,
-      "opening": 7712,
-      "openings": [
-        { "quest": 1942, "message": 7712 },
-        { "after": 571, "before": 572, "message": 8125 },
-        { "quest": 572, "message": 8125 },
-        { "after": 572, "before": 573, "message": 8299 },
-        { "quest": 573, "message": 8299 },
-        { "after": 573, "before": 574, "message": 8301 },
-        { "quest": 574, "message": 8301 },
-        { "after": 574, "before": 575, "message": 8303 },
-        { "quest": 575, "message": 8303 },
-        { "after": 575, "message": 8304 },
-        { "quest": 531, "message": 7733 }
-      ],
-      "lines": [
-        {
-          "message": 7712,
-          "choices": [
-            { "reply": 7725, "next": 7733 },
-            { "reply": 7846 },
-            { "reply": 35582, "next": 29616, "quest": 1942, "afterObjective": 13502, "beforeObjective": 13503, "completes": 13503, "params": [[30, 13503]] }
-          ]
-        },
-        {
-          "message": 7733,
-          "choices": [
-            { "reply": 7726, "startsQuest": 531, "params": [[34, 531]], "criterion": "PL>99&PJ>26,199&Qa!531" },
-            { "reply": 7727, "quest": 531, "completes": 3657, "params": [[30, 3657]], "next": 7734, "holds": 13108, "holdsCount": 10, "criterion": "PO>13108,9" }
-          ]
-        },
-        {
-          "message": 8125,
-          "choices": [
-            { "reply": 8114, "startsQuest": 572, "params": [[34, 572]], "criterion": "PL>149&Qa!572" },
-            { "reply": 8115, "quest": 572, "completes": 3997, "params": [[30, 3997]], "next": 8128, "completesAll": [3997, 3998], "holds": 11166, "holdsCount": 40, "criterion": "PO>11167,4" },
-            { "reply": 7725, "next": 7733 }
-          ]
-        },
-        {
-          "message": 8128,
-          "choices": []
-        },
-        {
-          "message": 8299,
-          "choices": [
-            { "reply": 8332, "startsQuest": 573, "params": [[34, 573]], "criterion": "PL>159&Qa!573" },
-            { "reply": 8333, "quest": 573, "completes": 4131, "params": [[30, 4131]], "completesAll": [4131, 4132], "holds": 11168, "holdsCount": 40, "criterion": "PO>11169,4" },
-            { "reply": 7725, "next": 7733 }
-          ]
-        },
-        {
-          "message": 8301,
-          "choices": [
-            { "reply": 8335, "startsQuest": 574, "params": [[34, 574]], "criterion": "PL>169&Qa!574" },
-            { "reply": 8336, "quest": 574, "completes": 4133, "params": [[30, 4133]], "next": 8302, "completesAll": [4133, 4134], "holds": 11170, "holdsCount": 40, "criterion": "PO>11171,4" },
-            { "reply": 7725, "next": 7733 }
-          ]
-        },
-        {
-          "message": 8302,
-          "choices": []
-        },
-        {
-          "message": 8303,
-          "choices": [
-            { "reply": 8337, "startsQuest": 575, "params": [[34, 575]], "criterion": "PL>169&Qa!575" },
-            { "reply": 8338, "quest": 575, "completes": 4135, "params": [[30, 4135]], "next": 8304, "completesAll": [4135, 4136], "holds": 11172, "holdsCount": 40, "criterion": "PO>11173,4" },
-            { "reply": 7725, "next": 7733 }
-          ]
-        },
-        {
-          "message": 8304,
-          "choices": [
-            { "reply": 7725, "next": 7733 }
-          ]
-        },
-        {
-          "message": 7734,
-          "choices": []
-        },
-        {
-          "message": 29616,
-          "choices": [
-            { "reply": 35581, "quest": 1942, "gives": 19421 }
-          ]
-        }
-      ],
-      "why": "Eric Azaraille's botanical favours (572 «Feliz como un lirio», 573 «En el nombre de la micosis», 574 «El colmo de Los Colmillos», 575 «Villa floreada», Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»): after 571 his opening is the offer of 572 (8125, lilies; thanks 8128), then 573 (offer 8299, no thanks line of its own: the client folds it into the next offer), 574 (offer 8301, thanks 8302) and 575 (offer 8303, thanks 8304). The offers double as reminders (no separate client line). Accept replies (8114, 8332, 8335, 8337) are inferred: the client's «Aceptar.» precedes each hand-in reply (8115, 8333, 8336, 8338). Server criterion Sc=702 not modelled. Review fix: his default opening is the client's line 7712 (7725 «¿Puedo ayudarte en algo?» -> 7733, the pitch of «Panecillos floreados» 531, accept 7726; hand-in 7727 with 10 of 13108 -> thanks 7734; 7846 «Hasta luego.»); 7725 is also offered on the lines of 572-575 so 531 stays reachable. Start criteria of 572/573/574 now PL>149/159/169 as in the quests. Re-review fix: 531 is daily in the client data (repeatType 1) and Finished stays true after the first hand-in, so Qf!531 on 7725 and 7726 hid the pitch for good; both now carry only the quest's own PL>99&PJ>26,199 plus Qa!531 and CanStart decides when it opens again. Eric Azaraille (1942): takes Zrid's list (13503) and hands over the crate of potions (19421). INFERRED: that 35581 gives the crate. Dofus pour les noobs («Algue au rythme»). Eric Azaraille (1942): while the quest is under way he opens on the menu line that carries Zrid's list reply."
-    },
+  {"npc": 1260, "map": 0, "opening": 7712, "openings": [{"quest": 531, "message": 7733}, {"quest": 1942, "message": 7712}, {"after": 571, "before": 572, "message": 8125}, {"quest": 572, "message": 8125}, {"after": 572, "before": 573, "message": 8299}, {"quest": 573, "message": 8299}, {"after": 573, "before": 574, "message": 8301}, {"quest": 574, "message": 8301}, {"after": 574, "before": 575, "message": 8303}, {"quest": 575, "message": 8303}, {"after": 575, "message": 8304}], "lines": [{"message": 7712, "choices": [{"reply": 7725, "next": 7733}, {"reply": 7846}, {"reply": 35582, "next": 29616, "quest": 1942, "afterObjective": 13502, "beforeObjective": 13503, "completes": 13503, "params": [[30, 13503]]}]}, {"message": 7733, "choices": [{"reply": 7726, "startsQuest": 531, "params": [[34, 531]], "criterion": "PL>99&PJ>26,199&Qa!531"}, {"reply": 7727, "quest": 531, "completes": 3657, "params": [[30, 3657]], "next": 7734, "holds": 13108, "holdsCount": 10, "criterion": "PO>13108,9"}]}, {"message": 8125, "choices": [{"reply": 8114, "startsQuest": 572, "params": [[34, 572]], "criterion": "PL>149&Qa!572"}, {"reply": 8115, "quest": 572, "completes": 3997, "params": [[30, 3997]], "next": 8128, "completesAll": [3997, 3998], "holds": 11166, "holdsCount": 40, "criterion": "PO>11167,4"}, {"reply": 7725, "next": 7733}]}, {"message": 8128, "choices": []}, {"message": 8299, "choices": [{"reply": 8332, "startsQuest": 573, "params": [[34, 573]], "criterion": "PL>159&Qa!573"}, {"reply": 8333, "quest": 573, "completes": 4131, "params": [[30, 4131]], "completesAll": [4131, 4132], "holds": 11168, "holdsCount": 40, "criterion": "PO>11169,4"}, {"reply": 7725, "next": 7733}]}, {"message": 8301, "choices": [{"reply": 8335, "startsQuest": 574, "params": [[34, 574]], "criterion": "PL>169&Qa!574"}, {"reply": 8336, "quest": 574, "completes": 4133, "params": [[30, 4133]], "next": 8302, "completesAll": [4133, 4134], "holds": 11170, "holdsCount": 40, "criterion": "PO>11171,4"}, {"reply": 7725, "next": 7733}]}, {"message": 8302, "choices": []}, {"message": 8303, "choices": [{"reply": 8337, "startsQuest": 575, "params": [[34, 575]], "criterion": "PL>169&Qa!575"}, {"reply": 8338, "quest": 575, "completes": 4135, "params": [[30, 4135]], "next": 8304, "completesAll": [4135, 4136], "holds": 11172, "holdsCount": 40, "criterion": "PO>11173,4"}, {"reply": 7725, "next": 7733}]}, {"message": 8304, "choices": [{"reply": 7725, "next": 7733}]}, {"message": 7734, "choices": []}, {"message": 29616, "choices": [{"reply": 35581, "quest": 1942, "gives": 19421}]}], "why": "Eric Azaraille's botanical favours (572 «Feliz como un lirio», 573 «En el nombre de la micosis», 574 «El colmo de Los Colmillos», 575 «Villa floreada», Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»): after 571 his opening is the offer of 572 (8125, lilies; thanks 8128), then 573 (offer 8299, no thanks line of its own: the client folds it into the next offer), 574 (offer 8301, thanks 8302) and 575 (offer 8303, thanks 8304). The offers double as reminders (no separate client line). Accept replies (8114, 8332, 8335, 8337) are inferred: the client's «Aceptar.» precedes each hand-in reply (8115, 8333, 8336, 8338). Server criterion Sc=702 not modelled. Review fix: his default opening is the client's line 7712 (7725 «¿Puedo ayudarte en algo?» -> 7733, the pitch of «Panecillos floreados» 531, accept 7726; hand-in 7727 with 10 of 13108 -> thanks 7734; 7846 «Hasta luego.»); 7725 is also offered on the lines of 572-575 so 531 stays reachable. Start criteria of 572/573/574 now PL>149/159/169 as in the quests. Re-review fix: 531 is daily in the client data (repeatType 1) and Finished stays true after the first hand-in, so Qf!531 on 7725 and 7726 hid the pitch for good; both now carry only the quest's own PL>99&PJ>26,199 plus Qa!531 and CanStart decides when it opens again. Eric Azaraille (1942): takes Zrid's list (13503) and hands over the crate of potions (19421). INFERRED: that 35581 gives the crate. Dofus pour les noobs («Algue au rythme»). Eric Azaraille (1942): while the quest is under way he opens on the menu line that carries Zrid's list reply. T?b?s: daily gathering contract, native quest step and localized replies."},
   {
       "npc": 1461,
       "map": 0,
@@ -66962,7 +66844,7 @@
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {"npc": 2186, "map": 0, "opening": 16374, "lines": [{"message": 16374, "choices": [{"reply": 19478, "next": 16375}, {"reply": 19480, "next": 16377, "quest": 1433, "completes": 7946, "params": [[30, 7946]]}, {"reply": 28091, "next": 23364}]}, {"message": 16375, "choices": [{"reply": 19477, "next": 16376}]}, {"message": 16376, "choices": [{"reply": 19475, "startsQuest": 1433, "params": [[34, 1433]]}, {"reply": 19476}]}, {"message": 16377, "choices": [{"reply": 19483, "next": 16378}, {"reply": 19479}]}, {"message": 16378, "choices": [{"reply": 19481, "startsQuest": 1433, "params": [[34, 1433]]}, {"reply": 19482}]}, {"message": 23364, "choices": [{"reply": 28090, "next": 23365}]}, {"message": 23365, "choices": [{"reply": 19479}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21"},
-  {"npc": 1598, "map": 0, "opening": 11917, "lines": [{"message": 11917, "choices": [{"reply": 13490, "next": 12012}]}, {"message": 12012, "choices": [{"reply": 13491, "next": 12013}]}, {"message": 12013, "choices": [{"reply": 13497, "startsQuest": 943, "params": [[34, 943]]}, {"reply": 13498}]}, {"message": 24084, "choices": [{"reply": 28982, "quest": 1746, "next": 24085}, {"reply": 28983, "quest": 1746}]}, {"message": 24085, "choices": [{"reply": 28981, "quest": 1746, "completes": 11127, "params": [[30, 11127]]}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1746&Qo<11127", "message": 24084}]},
+  {"npc": 1598, "map": 0, "opening": 11917, "lines": [{"message": 11917, "choices": [{"reply": 13490, "next": 12012}, {"reply": 13509, "quest": 943, "completes": 5733, "params": [[30, 5733]], "holds": 13288, "holdsCount": 15, "criterion": "PO>13288,14", "next": 12019}, {"reply": 13509, "quest": 944, "completes": 5734, "params": [[30, 5734]], "holds": 13290, "holdsCount": 15, "criterion": "PO>13290,14", "next": 12019}, {"reply": 13509, "quest": 945, "completes": 5735, "params": [[30, 5735]], "holds": 13289, "holdsCount": 10, "criterion": "PO>13289,9", "next": 12019}, {"reply": 13509, "quest": 946, "completes": 5736, "params": [[30, 5736]], "holds": 13292, "holdsCount": 15, "criterion": "PO>13292,14", "next": 12019}, {"reply": 13509, "quest": 947, "completes": 5737, "params": [[30, 5737]], "holds": 13291, "holdsCount": 10, "criterion": "PO>13291,9", "next": 12019}, {"reply": 13509, "quest": 948, "completes": 5738, "params": [[30, 5738]], "holds": 13293, "holdsCount": 10, "criterion": "PO>13293,9", "next": 12019}]}, {"message": 12012, "choices": [{"reply": 13491, "next": 12013, "criterion": "PL>19&PJ>28,39"}, {"reply": 13492, "next": 12014, "criterion": "PL>19&PJ>2,39"}, {"reply": 13493, "next": 12015, "criterion": "PL>19&PJ>24,39"}, {"reply": 13494, "next": 12016, "criterion": "PL>19&PJ>26,39"}, {"reply": 13495, "next": 12017, "criterion": "PL>19&PJ>36,39"}, {"reply": 13496, "next": 12018, "criterion": "PL>19&PJ>41,39"}]}, {"message": 12013, "choices": [{"reply": 13497, "startsQuest": 943, "params": [[34, 943]], "criterion": "PL>19&PJ>28,39"}, {"reply": 13498}]}, {"message": 24084, "choices": [{"reply": 28982, "quest": 1746, "next": 24085}, {"reply": 28983, "quest": 1746}]}, {"message": 24085, "choices": [{"reply": 28981, "quest": 1746, "completes": 11127, "params": [[30, 11127]]}]}, {"message": 12014, "choices": [{"reply": 13499, "startsQuest": 944, "params": [[34, 944]], "criterion": "PL>19&PJ>2,39"}, {"reply": 13500}]}, {"message": 12015, "choices": [{"reply": 13501, "startsQuest": 945, "params": [[34, 945]], "criterion": "PL>19&PJ>24,39"}, {"reply": 13502}]}, {"message": 12016, "choices": [{"reply": 13503, "startsQuest": 946, "params": [[34, 946]], "criterion": "PL>19&PJ>26,39"}, {"reply": 13504}]}, {"message": 12017, "choices": [{"reply": 13505, "startsQuest": 947, "params": [[34, 947]], "criterion": "PL>19&PJ>36,39"}, {"reply": 13506}]}, {"message": 12018, "choices": [{"reply": 13507, "startsQuest": 948, "params": [[34, 948]], "criterion": "PL>19&PJ>41,39"}, {"reply": 13508}]}, {"message": 12019, "choices": [{"reply": 13510}]}], "why": "As the official server says it, with no quest under way. T?b?s: six daily gathering professions, client reply and message IDs; full requirements and hand-in counts from quest catalogue.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1746&Qo<11127", "message": 24084}]},
   {"npc": 2187, "map": 0, "opening": 16384, "lines": [{"message": 16384, "choices": [{"reply": 19492, "next": 16385}, {"reply": 19494, "next": 16388, "quest": 1438, "completes": 7954, "params": [[30, 7954]]}, {"reply": 19496, "next": 16389}]}, {"message": 16385, "choices": [{"reply": 19491, "next": 16386}]}, {"message": 16386, "choices": [{"reply": 19489, "next": 16387, "startsQuest": 1438, "params": [[34, 1438]]}, {"reply": 19490}]}, {"message": 16387, "choices": [{"reply": 19488}]}, {"message": 16388, "choices": [{"reply": 19493}]}, {"message": 16389, "choices": [{"reply": 19495, "startsQuest": 1438, "params": [[34, 1438]]}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21"},
   {"npc": 3326, "map": 0, "opening": 24233, "lines": [{"message": 24233, "choices": [{"reply": 29135, "next": 24234}]}, {"message": 24234, "choices": [{"reply": 29134, "next": 24235}]}, {"message": 24235, "choices": [{"reply": 29133, "next": 24236}]}, {"message": 24236, "choices": [{"reply": 29132, "startsQuest": 1752, "params": [[34, 1752]], "next": 24237}]}, {"message": 24237, "choices": [{"reply": 29167, "next": 24273, "quest": 1752, "afterObjective": 11203, "completes": 11204, "params": [[30, 11204]]}]}, {"message": 24273, "choices": [{"reply": 29166, "next": 24274}]}, {"message": 24274, "choices": []}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 1752, "message": 24237}]},
   {
@@ -68166,16 +68048,7 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 1277,
-      "map": 0,
-      "opening": 7693,
-      "lines": [
-        { "message": 7693, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 1277, "map": 0, "opening": 7693, "lines": [{"message": 7693, "choices": [{"reply": 7709, "next": 7694, "criterion": "PL>99&PJ>28,199"}, {"reply": 7724, "quest": 530, "completes": 3656, "params": [[30, 3656]], "holds": 13107, "holdsCount": 15, "criterion": "PO>13107,14", "next": 7710}]}, {"message": 7694, "choices": [{"reply": 7710, "startsQuest": 530, "params": [[34, 530]], "criterion": "PL>99&PJ>28,199"}, {"reply": 7724, "quest": 530, "completes": 3656, "params": [[30, 3656]], "holds": 13107, "holdsCount": 15, "criterion": "PO>13107,14", "next": 7710}]}, {"message": 7710, "choices": []}], "why": "As the official server says it, with no quest under way. T?b?s: daily gathering contract, native quest step and localized replies.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 530, "message": 7694}]},
   {
       "npc": 7643,
       "map": 0,
@@ -68260,16 +68133,7 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 1278,
-      "map": 0,
-      "opening": 8124,
-      "lines": [
-        { "message": 8124, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 1278, "map": 0, "opening": 8124, "lines": [{"message": 8124, "choices": [{"reply": 8126, "next": 8138, "criterion": "PL>99&PJ>41,199"}, {"reply": 8128, "quest": 534, "completes": 4005, "params": [[30, 4005]], "holds": 13112, "holdsCount": 10, "criterion": "PO>13112,9"}]}, {"message": 8138, "choices": [{"reply": 8127, "startsQuest": 534, "params": [[34, 534]], "criterion": "PL>99&PJ>41,199"}, {"reply": 8128, "quest": 534, "completes": 4005, "params": [[30, 4005]], "holds": 13112, "holdsCount": 10, "criterion": "PO>13112,9"}]}], "why": "As the official server says it, with no quest under way. T?b?s: daily gathering contract, native quest step and localized replies.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 534, "message": 8138}]},
   {
       "npc": 1992,
       "map": 0,
@@ -68421,16 +68285,7 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 1249,
-      "map": 0,
-      "opening": 7727,
-      "lines": [
-        { "message": 7727, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 1249, "map": 0, "opening": 7727, "lines": [{"message": 7727, "choices": [{"reply": 7731, "next": 7737, "criterion": "PL>99&PJ>24,199"}, {"reply": 7733, "quest": 533, "completes": 3659, "params": [[30, 3659]], "holds": 13110, "holdsCount": 10, "criterion": "PO>13110,9", "next": 7738}]}, {"message": 7737, "choices": [{"reply": 7732, "startsQuest": 533, "params": [[34, 533]], "criterion": "PL>99&PJ>24,199"}, {"reply": 7733, "quest": 533, "completes": 3659, "params": [[30, 3659]], "holds": 13110, "holdsCount": 10, "criterion": "PO>13110,9", "next": 7738}]}, {"message": 7738, "choices": []}], "why": "As the official server says it, with no quest under way. T?b?s: daily gathering contract, native quest step and localized replies.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 533, "message": 7737}]},
   {"npc": 1244, "map": 0, "opening": 7731, "lines": [{"message": 7731, "choices": [{"reply": 34846, "next": 29049, "quest": 1909, "beforeObjective": 13070}]}, {"message": 29049, "choices": [{"reply": 34845, "next": 29050}]}, {"message": 29050, "choices": [{"reply": 34844, "next": 29051}]}, {"message": 29051, "choices": [{"reply": 34843, "next": 29052}]}, {"message": 29052, "choices": [{"reply": 34842, "quest": 1909, "completes": 13070, "params": [[30, 13070]]}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21"},
   {
       "npc": 1248,
@@ -80719,44 +80574,7 @@
       ],
       "why": "«Cuando se caldean las ánimas» (2447): the seal of Terrakurial, free of the cold flames, begins to regenerate (Dofus pour les noobs, «Parlez alors au Sceau de Terrakourial»). Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). «El juramento del ámbar» (2448): the seal of Terrakurial, cracked, sends the character to merge with the amber block through the ring (68072, 68070); once the horned queen has been faced, the breath of Terrakurial is released to repair it (68128, 68126; Dofus pour les noobs). Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies)."
     },
-  {
-      "npc": 1242,
-      "map": 54171937,
-      "opening": 7732,
-      "openings": [
-        { "quest": 590, "step": 1144, "message": 7812 },
-        { "quest": 590, "step": 1145, "message": 7812 },
-        { "after": 590, "message": 7820 }
-      ],
-      "lines": [
-        {
-          "message": 7732,
-          "choices": [
-            { "reply": 7829, "next": 7807, "criterion": "PL>109&Qf=589&Qa!590&Qf!590" }
-          ]
-        },
-        {
-          "message": 7807,
-          "choices": [
-            { "reply": 7846, "startsQuest": 590, "params": [[34, 590]] }
-          ]
-        },
-        {
-          "message": 7812,
-          "choices": [
-            { "reply": 7832, "quest": 590, "completes": 3747, "params": [[30, 3747]], "takes": 11235, "criterion": "Qa=590&PO=11235" },
-            { "reply": 7832, "quest": 590, "completes": 3750, "params": [[30, 3750]], "takes": 11236, "criterion": "Qa=590&PO=11236" },
-            { "reply": 7832, "quest": 590, "completes": 3753, "params": [[30, 3753]], "takes": 11234, "criterion": "Qa=590&PO=11234" },
-            { "reply": 7838, "quest": 590, "completes": 3756, "params": [[30, 3756]], "takes": 11237, "next": 7820, "criterion": "Qa=590&PO=11237" }
-          ]
-        },
-        {
-          "message": 7820,
-          "choices": []
-        }
-      ],
-      "why": "Adalid Esvergunzao (chief Rhonte) in the Frigost harbour [-76,-33] (Dofus pour les noobs («Promenons nous dans les bois»)): «¿Necesitas que te ayude?» (7829) leads to the step line 7807 (his men have not come back from the wood), and the quest starts there. 7812 while it runs; 7820 once the last survivor is home. INFERRED: the escorted survivors (followers) are not authored; each escort leg is closed by the greetings that the client's step lines name. Hand-overs (Dofus pour les noobs («Promenons nous dans les bois»)): each survivor brought home is taken back from his follower slot by «Explicar la situación de los cuatro desaparecidos» (7832) closing 3747/3750/3753; the last, Bern, by «Todo el mundo está sano y salvo» (7838) closing 3756 (7820). INFERRED: the order of the replies (the client carries sentences and answers but not which go together)."
-    },
+  {"npc": 1242, "map": 54171937, "opening": 7732, "openings": [{"quest": 535, "message": 7739}, {"quest": 590, "step": 1144, "message": 7812}, {"quest": 590, "step": 1145, "message": 7812}, {"after": 590, "message": 7820}], "lines": [{"message": 7732, "choices": [{"reply": 7829, "next": 7807, "criterion": "PL>109&Qf=589&Qa!590&Qf!590"}, {"reply": 7734, "next": 7739, "criterion": "PL>99&PJ>2,199"}, {"reply": 7736, "quest": 535, "completes": 3660, "params": [[30, 3660]], "holds": 13111, "holdsCount": 10, "criterion": "PO>13111,9", "next": 7740}]}, {"message": 7807, "choices": [{"reply": 7846, "startsQuest": 590, "params": [[34, 590]]}]}, {"message": 7812, "choices": [{"reply": 7832, "quest": 590, "completes": 3747, "params": [[30, 3747]], "takes": 11235, "criterion": "Qa=590&PO=11235"}, {"reply": 7832, "quest": 590, "completes": 3750, "params": [[30, 3750]], "takes": 11236, "criterion": "Qa=590&PO=11236"}, {"reply": 7832, "quest": 590, "completes": 3753, "params": [[30, 3753]], "takes": 11234, "criterion": "Qa=590&PO=11234"}, {"reply": 7838, "quest": 590, "completes": 3756, "params": [[30, 3756]], "takes": 11237, "next": 7820, "criterion": "Qa=590&PO=11237"}]}, {"message": 7820, "choices": []}, {"message": 7739, "choices": [{"reply": 7735, "startsQuest": 535, "params": [[34, 535]], "criterion": "PL>99&PJ>2,199"}, {"reply": 7736, "quest": 535, "completes": 3660, "params": [[30, 3660]], "holds": 13111, "holdsCount": 10, "criterion": "PO>13111,9", "next": 7740}]}, {"message": 7740, "choices": []}], "why": "Adalid Esvergunzao (chief Rhonte) in the Frigost harbour [-76,-33] (Dofus pour les noobs («Promenons nous dans les bois»)): «¿Necesitas que te ayude?» (7829) leads to the step line 7807 (his men have not come back from the wood), and the quest starts there. 7812 while it runs; 7820 once the last survivor is home. INFERRED: the escorted survivors (followers) are not authored; each escort leg is closed by the greetings that the client's step lines name. Hand-overs (Dofus pour les noobs («Promenons nous dans les bois»)): each survivor brought home is taken back from his follower slot by «Explicar la situación de los cuatro desaparecidos» (7832) closing 3747/3750/3753; the last, Bern, by «Todo el mundo está sano y salvo» (7838) closing 3756 (7820). INFERRED: the order of the replies (the client carries sentences and answers but not which go together). T?b?s: daily gathering contract, native quest step and localized replies."},
   {
       "npc": 1293,
       "map": 54163252,

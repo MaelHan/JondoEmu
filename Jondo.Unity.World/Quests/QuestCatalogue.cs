@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -14,6 +14,7 @@ namespace Jondo.Unity.World.Quests
         public int Id { get; init; }
         public int StepId { get; init; }
         public int TypeId { get; init; }
+        public bool DungeonOnly { get; init; }
 
         /// <summary>The map it wants you on, when it says. Zero when it does not.</summary>
         public long MapId { get; init; }
@@ -578,6 +579,7 @@ namespace Jondo.Unity.World.Quests
                     Id = id,
                     StepId = (int)Long(row, "step"),
                     TypeId = (int)Long(row, "type"),
+                    DungeonOnly = Long(row, "dungeonOnly") != 0,
                     // A map 3.6 moved reads as where it stands now (content/maps/moved.json).
                     MapId = Jondo.Unity.World.Maps.MovedMaps.Now(Long(row, "map")),
                     Coords = coordinates.Count == 2 ? (coordinates[0], coordinates[1]) : null,
@@ -715,8 +717,9 @@ namespace Jondo.Unity.World.Quests
                     Dungeon = Long(row, "dungeon") != 0,
                     Party = Long(row, "party") != 0,
                     Event = Long(row, "event") != 0,
-                    Repeatable = Long(row, "repeatLimit") > 1 || Long(row, "repeatType") > 0,
-                    RepeatType = (int)Long(row, "repeatType"),
+                    Repeatable = id == 496 || Long(row, "repeatLimit") > 1 || Long(row, "repeatType") > 0,
+                    // The client has one inconsistent Joyeux Nowel variant (496); all 34 are daily.
+                    RepeatType = id == 496 ? 1 : (int)Long(row, "repeatType"),
                     Criterion = criterion,
                     Givers = givers,
                     Steps = steps,

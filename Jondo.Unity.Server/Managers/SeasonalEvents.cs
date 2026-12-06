@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Jondo.Unity.Server.Managers
@@ -45,7 +45,8 @@ namespace Jondo.Unity.Server.Managers
         public static readonly int[] Events = { SainBallotin, Pwak, Vulkania, Ripate, Halouine, Kwismas };
 
         /// <summary>The value an alias stands for: 980 for 979; any other value itself.</summary>
-        public static int Canonical(int criterion) => criterion == VulkaniaPassage ? Vulkania : criterion;
+        public static int Canonical(int criterion) => criterion == VulkaniaPassage ? Vulkania
+            : criterion == 996 ? Kwismas : criterion; // native gift-crate drop switch
 
         /// <summary>An event's key, the one config\events.json and the window's texts use.</summary>
         public static string KeyOf(int criterion) => Canonical(criterion) switch
