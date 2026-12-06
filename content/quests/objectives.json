@@ -15768,6 +15768,32 @@
    "elements": [{"map": 204213248, "element": 518285}],
    "afterObjectives": [16145],
    "why": "«Examina la fuente de poder de los jinetes»: the quest-range element 518285 (gfx 65278) of the map right of the Guardian's. Dofus pour les noobs («La source de tous les maux»): «cliquez sur la sphère de pouvoir au centre de la map»."
-  }
+  },
+  {"quest": 1871, "objective": 12513, "kind": "reply", "replies": [33550], "afterObjectives": [12512]},
+  {"quest": 1871, "objective": 12517, "kind": "reply", "replies": [33558], "afterObjectives": [12516]},
+  {"quest": 1871, "objective": 12506, "kind": "reply", "replies": [33579]},
+  {"quest": 1871, "objective": 12509, "kind": "reply", "replies": [33599], "afterObjectives": [12508]},
+  {"quest": 1871, "objective": 12510, "kind": "reply", "replies": [33586], "afterObjectives": [12509]},
+  {"quest": 1871, "objective": 12511, "kind": "beat", "monster": 4915, "map": 171704841, "afterObjectives": [12510]},
+  {"quest": 1871, "objective": 12512, "kind": "reply", "replies": [33589], "afterObjectives": [12511]},
+  {"quest": 1871, "objective": 12514, "kind": "reply", "replies": [33594], "afterObjectives": [12513]},
+  {"quest": 1871, "objective": 12515, "kind": "reply", "replies": [33602, 33604, 33606], "afterObjectives": [12514]},
+  {"quest": 1871, "objective": 12516, "kind": "reply", "replies": [33567], "afterObjectives": [12515]},
+  {"quest": 1872, "objective": 12518, "kind": "reply", "replies": [33568]},
+  {"quest": 1872, "objective": 12519, "kind": "gather", "item": 18865, "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12520, "kind": "gather", "item": 18866, "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12523, "kind": "gather", "item": 18869, "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12521, "kind": "click", "elements": [{"map": 171706370, "element": 510906}], "gives": [{"item": 18867, "count": 1}], "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12522, "kind": "click", "elements": [{"map": 180618242, "element": 510907}], "gives": [{"item": 18870, "count": 1}], "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12524, "kind": "gather", "item": 18868, "anyOrder": true, "afterObjectives": [12518]},
+  {"quest": 1872, "objective": 12525, "kind": "reply", "replies": [33576], "afterObjectives": [12519, 12520, 12521, 12522, 12523, 12524]},
+  {"quest": 1872, "objective": 12532, "kind": "reply", "replies": [33577], "afterObjectives": [12526, 12527, 12528, 12529, 12530, 12531]},
+  {"quest": 1872, "objective": 12533, "kind": "reply", "replies": [33563], "afterObjectives": [12532]},
+  {"quest": 1872, "objective": 12526, "kind": "click", "elements": [{"map": 171704840, "element": 510908}], "requires": [{"item": 18865, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
+  {"quest": 1872, "objective": 12527, "kind": "click", "elements": [{"map": 171704840, "element": 510909}], "requires": [{"item": 18866, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
+  {"quest": 1872, "objective": 12528, "kind": "click", "elements": [{"map": 171704840, "element": 510910}], "requires": [{"item": 18867, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
+  {"quest": 1872, "objective": 12529, "kind": "click", "elements": [{"map": 171704840, "element": 510911}], "requires": [{"item": 18870, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
+  {"quest": 1872, "objective": 12530, "kind": "click", "elements": [{"map": 171704840, "element": 510912}], "requires": [{"item": 18869, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."},
+  {"quest": 1872, "objective": 12531, "kind": "click", "elements": [{"map": 171704840, "element": 510913}], "requires": [{"item": 18868, "count": 1}], "spends": true, "anyOrder": true, "afterObjectives": [12525], "why": "Six distinct tombs in the client map; bone assignment inferred, verify against official capture."}
   ]
 }
