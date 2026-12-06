@@ -203,7 +203,7 @@ namespace Jondo.Unity.Server
 
                     // 1. Load Positions & Flags
                     var infoCommand = connection.CreateCommand();
-                    infoCommand.CommandText = "SELECT p.MapId, p.PosX, p.PosY, p.SubAreaId, p.Outdoor, p.Name, t.Data FROM MapPositions p LEFT JOIN MapTemplates t ON p.MapId = t.Id;";
+                    infoCommand.CommandText = "SELECT p.MapId, p.PosX, p.PosY, p.SubAreaId, p.Outdoor, p.Name, t.Data, t.SubAreaId FROM MapPositions p LEFT JOIN MapTemplates t ON p.MapId = t.Id;";
                     int infoCount = 0;
                     using (var reader = infoCommand.ExecuteReader())
                     {
@@ -211,10 +211,11 @@ namespace Jondo.Unity.Server
                         {
                             long mapId = reader.GetInt64(0);
                             int subAreaId = reader.GetInt32(3);
-                            if (subAreaId == 444)
-                            {
-                                subAreaId = 20663;
-                            }
+                            // Legacy emulator data rewrote the 21 Incarnam Fields maps
+                            // to 20663, which does not exist in this client. Recover their
+                            // native subarea only when the map template confirms it.
+                            if (subAreaId == 20663 && !reader.IsDBNull(7) && reader.GetInt32(7) == 444)
+                                subAreaId = 444;
 
                             long flags = 0;
                             if (!reader.IsDBNull(6))

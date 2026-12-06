@@ -89,9 +89,7 @@ namespace Jondo.Unity.Server.Handlers
         {
             var info = MapManager.GetMapInfo(mapId);
             if (info == null) return false;
-            // MapManager rewrites the militia's original subarea 444 to 20663.
-            int subArea = info.SubAreaId == 20663 ? 444 : info.SubAreaId;
-            return Interactives.AreaOfSubArea(subArea) == 45;
+            return Interactives.AreaOfSubArea(info.SubAreaId) == 45;
         }
 
         internal static (long Map, int Cell) DefeatReturnPointOf(long characterId, long originMap)
