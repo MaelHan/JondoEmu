@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace Jondo.Unity.Server.Managers
@@ -138,6 +138,9 @@ namespace Jondo.Unity.Server.Managers
 
         /// <summary>A place a time explosive is set off at with its detonator (TimeExplosivesHandler).</summary>
         TimeDetonator,
+
+        /// <summary>A telescope's native illustrated panorama.</summary>
+        DocumentView,
     }
 
     /// <summary>A skill offered by an interactive element.</summary>
@@ -689,6 +692,15 @@ namespace Jondo.Unity.Server.Managers
                     if (_byElement.ContainsKey((board.MapId, piece.Id))) continue;
                     Register(board.MapId, piece, GuildRaidEfedra.PieceType, InteractiveActionKind.RaidChessPiece, GuildRaidEfedra.PieceSkill);
                 }
+            }
+
+            // The telescopes remain usable after the exploration quest is finished.
+            foreach (var scope in IncarnamViewpoints.All)
+            {
+                var element = Interactives.ByElementId(scope.Map, scope.Element);
+                if (element.Id == 0) continue;
+                foreach (var view in scope.Views)
+                    Register(scope.Map, element, -1, InteractiveActionKind.DocumentView, view.Skill);
             }
 
             foreach (long mapId in Interactives.MapIds)

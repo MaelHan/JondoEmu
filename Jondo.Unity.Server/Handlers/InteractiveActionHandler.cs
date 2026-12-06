@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 using Jondo.Unity.Server.Managers;
@@ -39,6 +39,8 @@ namespace Jondo.Unity.Server.Handlers
             if (await DreamHandler.TryDoorAsync(session, elementId)) return;
 
             long mapId = SessionContext.State.MapId;
+
+            if (await IncarnamViewpointHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;
 
             var lectura = Readables.Of(mapId, elementId);
 
