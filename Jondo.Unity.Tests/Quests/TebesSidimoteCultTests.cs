@@ -54,6 +54,11 @@ public sealed class TebesSidimoteCultTests
             Assert.True(await QuestEngine.OnInteractiveUsedAsync(p.Session,last.m,last.e));
             await Talk(p,3953,Camp,27868);await Choose(p,33451,33450,33449);
             Assert.True(log.ObjectiveDone(12567));
+            // MapInformationService sends the actor list before EnterQuestMapAsync.
+            // The cultists must already be visible on the first arrival after Vanelle's report.
+            p.Session.State.MapId=Cave;
+            foreach(int n in new[]{3915,3954,3955}) Assert.Contains(Npcs.OnMap(Cave),s=>s.NpcId==n);
+            Assert.Null(NpcFights.For(3915,Cave,33472));
             await Enter(p,Cave);Assert.True(log.ObjectiveDone(12568));
             foreach(var (n,r) in new[]{(3915,33472),(3954,33476),(3955,33477)})
             {

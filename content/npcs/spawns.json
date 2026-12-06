@@ -13381,8 +13381,8 @@
       "criterion": "Qa=1839&Qo>12167&Qo<12168",
       "why": "Zigg appears next to Laurence once the entrails are handed in (DPLN «La cité des truites»: «Soudain Zigg apparait»). INFERRED cell: beside Laurence (315)."
     },
-    {"map": 179178764, "npc": 3915, "cell": 315, "orientation": 1, "criterion": "Qa=1874&Qo>12568&Qo<12574", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
-    {"map": 179178764, "npc": 3954, "cell": 300, "orientation": 3, "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
-    {"map": 179178764, "npc": 3955, "cell": 301, "orientation": 3, "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."}
+    {"map": 179178764, "npc": 3915, "cell": 315, "orientation": 1, "criterion": "Qa=1874&Qo>12567&Qo<12574", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
+    {"map": 179178764, "npc": 3954, "cell": 300, "orientation": 3, "criterion": "Qa=1874&Qo>12567&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."},
+    {"map": 179178764, "npc": 3955, "cell": 301, "orientation": 3, "criterion": "Qa=1874&Qo>12567&Qo<12569", "why": "Quest location from the guide and native data. New actor cells inferred from walkable map geometry."}
   ]
 }
