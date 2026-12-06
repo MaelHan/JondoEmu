@@ -2903,10 +2903,21 @@
       "monsters": [ { "monster": 4913, "grade": 1 } ],
       "criterion": "Qa=1870&Qo>12498&Qo<12499",
       "why": "1870 (DPLN): the fight against a Brakmarian dragoturkey at the relay [-25,3], whose win leaves the hair." },
-    { "npc": 3934, "map": 171966474, "reply": 33680, "byLevel": true,
-      "monsters": [ { "monster": 4914, "grade": 1 } ],
-      "criterion": "Qa=1870&Qo>12502&Qo<12503",
-      "why": "1870 (DPLN): the sentinel who attacks after the hilarious balloon; one monster that hits only in melee." },
+    {
+      "npc": 3934,
+      "map": 171966474,
+      "reply": 33680,
+      "byLevel": true,
+      "monsters": [
+        {
+          "monster": 4914,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=1870&Qo>12502&Qo<12503&Ue!-1870001",
+      "why": "1870 (DPLN): the sentinel who attacks after the hilarious balloon; one monster that hits only in melee.",
+      "marks": -1870001
+    },
   {"npc": 3532, "map": 173542403, "reply": 30091, "solo": false, "monsters": [{"monster": 4672, "grade": 1}], "criterion": "Qa=1796&Qo<11723", "why": "1796 objective 11723: Louis Picaroon (4672). Dofus pour les noobs («Filouterie épicée»)"},
   {"npc": 3532, "map": 173542403, "reply": 30094, "solo": false, "monsters": [{"monster": 4672, "grade": 1}], "criterion": "Qa=1796&Qo<11723", "why": "1796 objective 11723, rematch. Dofus pour les noobs («Filouterie épicée»)"},
     {

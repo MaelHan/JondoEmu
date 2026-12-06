@@ -114217,95 +114217,187 @@
       "map": 171966484,
       "opening": 27932,
       "openings": [
-        { "criterion": "Qa=1870&Qo>12499&Qo<12502", "message": 28052 }
+        {
+          "criterion": "Qa=1870&Qo>12499&Qo<12502",
+          "message": 28052
+        }
       ],
       "lines": [
         {
           "message": 27932,
           "choices": [
-            { "reply": 33649, "next": 28039, "quest": 1870, "beforeObjective": 12495 },
-            { "reply": 33652, "next": 28046, "quest": 1870, "afterObjective": 12497, "beforeObjective": 12498 },
-            { "reply": 33654, "next": 28048, "quest": 1870, "afterObjective": 12498, "beforeObjective": 12499, "completes": 12499, "params": [[30, 12499]] },
-            { "reply": 33659, "next": 28053, "quest": 1870, "afterObjective": 12502, "beforeObjective": 12503 },
-            { "reply": 33663, "next": 28054, "quest": 1870, "afterObjective": 12504, "beforeObjective": 12505 }
+            {
+              "reply": 33649,
+              "next": 28039,
+              "quest": 1870,
+              "beforeObjective": 12495
+            },
+            {
+              "reply": 33652,
+              "next": 28046,
+              "quest": 1870,
+              "afterObjective": 12497,
+              "beforeObjective": 12498
+            },
+            {
+              "reply": 33654,
+              "next": 28048,
+              "quest": 1870,
+              "afterObjective": 12498,
+              "beforeObjective": 12499,
+              "completes": 12499,
+              "params": [
+                [
+                  30,
+                  12499
+                ]
+              ],
+              "holds": 18856,
+              "gives": 18857,
+              "alsoGives": [
+                18858,
+                18859
+              ]
+            },
+            {
+              "reply": 33659,
+              "next": 28053,
+              "quest": 1870,
+              "afterObjective": 12502,
+              "beforeObjective": 12503,
+              "afterElement": -1870001
+            },
+            {
+              "reply": 33663,
+              "next": 28054,
+              "quest": 1870,
+              "afterObjective": 12504,
+              "beforeObjective": 12505
+            }
           ]
         },
         {
           "message": 28039,
           "choices": [
-            { "reply": 33648, "next": 28040 }
+            {
+              "reply": 33648,
+              "next": 28040
+            }
           ]
         },
         {
           "message": 28040,
           "choices": [
-            { "reply": 33647, "next": 28041 }
+            {
+              "reply": 33647,
+              "next": 28041
+            }
           ]
         },
         {
           "message": 28041,
           "choices": [
-            { "reply": 33646, "next": 28042 }
+            {
+              "reply": 33646,
+              "next": 28042
+            }
           ]
         },
         {
           "message": 28042,
           "choices": [
-            { "reply": 33645, "next": 28043 }
+            {
+              "reply": 33645,
+              "next": 28043
+            }
           ]
         },
         {
           "message": 28043,
           "choices": [
-            { "reply": 33651, "next": 28044 }
+            {
+              "reply": 33651,
+              "next": 28044
+            }
           ]
         },
         {
           "message": 28044,
           "choices": [
-            { "reply": 33643, "next": 28045 }
+            {
+              "reply": 33643,
+              "next": 28045
+            }
           ]
         },
         {
           "message": 28045,
           "choices": [
-            { "reply": 33642 }
+            {
+              "reply": 33642, "quest": 1870, "afterObjective": 12493, "beforeObjective": 12494, "completes": 12494, "params": [[30, 12494]]
+            }
           ]
         },
         {
           "message": 28046,
           "choices": [
-            { "reply": 33644, "next": 28047 }
+            {
+              "reply": 33644,
+              "next": 28047
+            }
           ]
         },
         {
           "message": 28047,
           "choices": [
-            { "reply": 33650, "quest": 1870, "afterObjective": 12497, "completes": 12498, "params": [[30, 12498]] }
+            {
+              "reply": 33650,
+              "quest": 1870,
+              "afterObjective": 12497,
+              "completes": 12498,
+              "params": [
+                [
+                  30,
+                  12498
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 28048,
           "choices": [
-            { "reply": 33653, "next": 28049 }
+            {
+              "reply": 33653,
+              "next": 28049
+            }
           ]
         },
         {
           "message": 28049,
           "choices": [
-            { "reply": 33657, "next": 28050 }
+            {
+              "reply": 33657,
+              "next": 28050
+            }
           ]
         },
         {
           "message": 28050,
           "choices": [
-            { "reply": 33656, "next": 28051 }
+            {
+              "reply": 33656,
+              "next": 28051
+            }
           ]
         },
         {
           "message": 28051,
           "choices": [
-            { "reply": 33655, "next": 28052 }
+            {
+              "reply": 33655,
+              "next": 28052
+            }
           ]
         },
         {
@@ -114315,19 +114407,47 @@
         {
           "message": 28053,
           "choices": [
-            { "reply": 33660, "quest": 1870, "afterObjective": 12502, "completes": 12503, "params": [[30, 12503]] }
+            {
+              "reply": 33660,
+              "quest": 1870,
+              "afterObjective": 12502,
+              "completes": 12503,
+              "params": [
+                [
+                  30,
+                  12503
+                ]
+              ],
+              "afterElement": -1870001,
+              "beforeObjective": 12503,
+              "gives": 18858
+            }
           ]
         },
         {
           "message": 28054,
           "choices": [
-            { "reply": 33662, "next": 28055 }
+            {
+              "reply": 33662,
+              "next": 28055
+            }
           ]
         },
         {
           "message": 28055,
           "choices": [
-            { "reply": 33661, "quest": 1870, "afterObjective": 12504, "completes": 12505, "params": [[30, 12505]] }
+            {
+              "reply": 33661,
+              "quest": 1870,
+              "afterObjective": 12504,
+              "completes": 12505,
+              "params": [
+                [
+                  30,
+                  12505
+                ]
+              ]
+            }
           ]
         }
       ],
@@ -114338,58 +114458,107 @@
       "map": 171969554,
       "opening": 28065,
       "openings": [
-        { "criterion": "Qa=1870&Qo>12503&Qo<12504", "message": 28059 },
-        { "criterion": "Qa=1870&Qo>12496&Qo<12498", "message": 28060 }
+        {
+          "criterion": "Qa=1870&Qo>12503&Qo<12504",
+          "message": 28059
+        },
+        {
+          "criterion": "Qa=1870&Qo>12496&Qo<12498",
+          "message": 28060
+        }
       ],
       "lines": [
         {
           "message": 28065,
           "choices": [
-            { "reply": 33674, "next": 28066, "quest": 1870, "beforeObjective": 12496 }
+            {
+              "reply": 33674,
+              "next": 28066,
+              "quest": 1870,
+              "beforeObjective": 12496
+            }
           ]
         },
         {
           "message": 28066,
           "choices": [
-            { "reply": 33667, "next": 28067 },
-            { "reply": 33673, "next": 28064 }
+            {
+              "reply": 33667,
+              "next": 28067
+            },
+            {
+              "reply": 33673,
+              "next": 28064
+            }
           ]
         },
         {
           "message": 28067,
           "choices": [
-            { "reply": 33671 }
+            {
+              "reply": 33671
+            }
           ]
         },
         {
           "message": 28064,
           "choices": [
-            { "reply": 33672 }
+            {
+              "reply": 33672
+            }
           ]
         },
         {
           "message": 28060,
           "choices": [
-            { "reply": 33666, "next": 28061 },
-            { "reply": 33669, "next": 28061 }
+            {
+              "reply": 33666,
+              "next": 28061
+            },
+            {
+              "reply": 33669,
+              "next": 28061
+            }
           ]
         },
         {
           "message": 28061,
           "choices": [
-            { "reply": 33665 }
+            {
+              "reply": 33665
+            }
           ]
         },
         {
           "message": 28059,
           "choices": [
-            { "reply": 33670, "next": 28062, "quest": 1870, "afterObjective": 12503 }
+            {
+              "reply": 33670,
+              "next": 28062,
+              "quest": 1870,
+              "afterObjective": 12503,
+              "holds": 18858
+            }
           ]
         },
         {
           "message": 28062,
           "choices": [
-            { "reply": 33668, "next": 28063, "quest": 1870, "afterObjective": 12503, "beforeObjective": 12504 }
+            {
+              "reply": 33668,
+              "next": 28063,
+              "quest": 1870,
+              "afterObjective": 12503,
+              "beforeObjective": 12504,
+              "takes": 18858,
+              "completes": 12504,
+              "params": [
+                [
+                  30,
+                  12504
+                ]
+              ]
+            }
           ]
         },
         {
@@ -114442,7 +114611,10 @@
       "map": 171967508,
       "opening": 27936,
       "openings": [
-        { "criterion": "Qa=1870&Qo>12499&Qo<12500", "message": 28069 }
+        {
+          "criterion": "Qa=1870&Qo>12499&Qo<12500",
+          "message": 28069
+        }
       ],
       "lines": [
         {
@@ -114452,13 +114624,29 @@
         {
           "message": 28069,
           "choices": [
-            { "reply": 33677, "next": 28068, "quest": 1870, "afterObjective": 12499, "beforeObjective": 12500 }
+            {
+              "reply": 33677,
+              "next": 28068,
+              "quest": 1870,
+              "afterObjective": 12499,
+              "beforeObjective": 12500,
+              "takes": 18857,
+              "completes": 12500,
+              "params": [
+                [
+                  30,
+                  12500
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 28068,
           "choices": [
-            { "reply": 33676 }
+            {
+              "reply": 33676
+            }
           ]
         }
       ],
@@ -114469,7 +114657,10 @@
       "map": 171967502,
       "opening": 27936,
       "openings": [
-        { "criterion": "Qa=1870&Qo>12500&Qo<12501", "message": 28071 }
+        {
+          "criterion": "Qa=1870&Qo>12500&Qo<12501",
+          "message": 28071
+        }
       ],
       "lines": [
         {
@@ -114479,13 +114670,29 @@
         {
           "message": 28071,
           "choices": [
-            { "reply": 33679, "next": 28070, "quest": 1870, "afterObjective": 12500, "beforeObjective": 12501 }
+            {
+              "reply": 33679,
+              "next": 28070,
+              "quest": 1870,
+              "afterObjective": 12500,
+              "beforeObjective": 12501,
+              "takes": 18858,
+              "completes": 12501,
+              "params": [
+                [
+                  30,
+                  12501
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 28070,
           "choices": [
-            { "reply": 33678 }
+            {
+              "reply": 33678
+            }
           ]
         }
       ],
@@ -114496,7 +114703,17 @@
       "map": 171966474,
       "opening": 27936,
       "openings": [
-        { "criterion": "Qa=1870&Qo>12501&Qo<12502", "message": 28069 }
+        {
+          "quest": 1870,
+          "objective": 12502,
+          "pending": 12503,
+          "criterion": "Ue!-1870001",
+          "message": 28072
+        },
+        {
+          "criterion": "Qa=1870&Qo>12501&Qo<12502",
+          "message": 28069
+        }
       ],
       "lines": [
         {
@@ -114506,13 +114723,33 @@
         {
           "message": 28069,
           "choices": [
-            { "reply": 33681, "next": 28072, "quest": 1870, "afterObjective": 12501, "beforeObjective": 12502 }
+            {
+              "reply": 33681,
+              "next": 28072,
+              "quest": 1870,
+              "afterObjective": 12501,
+              "beforeObjective": 12502,
+              "takes": 18859,
+              "completes": 12502,
+              "params": [
+                [
+                  30,
+                  12502
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 28072,
           "choices": [
-            { "reply": 33680 }
+            {
+              "reply": 33680,
+              "quest": 1870,
+              "afterObjective": 12502,
+              "beforeObjective": 12503,
+              "beforeElement": -1870001
+            }
           ]
         }
       ],
