@@ -22,6 +22,38 @@ public sealed class BrakmarPrisonArrivalTests
         Assert.False(MeasuredArrivals.TryGet(JailMap,out _,out _));
     }
 
+    [Fact]
+    public void Crossing_to_the_mechanism_room_lands_on_the_main_walkway()
+    {
+        MapManager.Initialize();
+        MeasuredArrivals.Forget();
+        Assert.True(MeasuredArrivals.TryGet(Mechanism,JailMap,out int cell,out int facing));
+        Assert.Equal(465,cell);Assert.Equal(0,facing);
+        Assert.True(MapManager.IsCellWalkable(Mechanism,cell));
+        Assert.Contains(cell,MapManager.GetFightWalkable(Mechanism)!);
+        Assert.False(MeasuredArrivals.TryGet(Mechanism,216530948,out _,out _));
+    }
+
+    [Theory]
+    [InlineData(201)]
+    [InlineData(202)]
+    [InlineData(215)]
+    [InlineData(216)]
+    [InlineData(229)]
+    [InlineData(230)]
+    [InlineData(243)]
+    public void Mechanism_cage_recovery_is_exact_and_never_applies_to_prisoners(int saved)
+    {
+        MeasuredArrivals.Forget();
+        Assert.True(MeasuredArrivals.TryRecover(Mechanism,saved,false,out int cell));
+        Assert.Equal(465,cell);
+        Assert.False(MeasuredArrivals.TryRecover(Mechanism,saved,true,out cell));
+        Assert.Equal(saved,cell);
+        Assert.False(MeasuredArrivals.TryRecover(JailMap,saved,false,out cell));
+        Assert.Equal(saved,cell);
+        Assert.False(MeasuredArrivals.TryRecover(Mechanism,465,false,out cell));
+    }
+
     [Theory]
     [InlineData(473)]
     [InlineData(487)]
