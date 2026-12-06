@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.World.Fights;
@@ -64,7 +64,7 @@ namespace Jondo.Unity.Server.Handlers
         /// The defeat, applied to the character of the session being served: the energy spent
         /// and stored, half his life missing from now on, and where he goes back to.
         /// </summary>
-        internal static DefeatOutcome ApplyDefeat()
+        internal static DefeatOutcome ApplyDefeat(long originMap = 0)
         {
             long character = GameState.CharacterId;
             int energy = Energy.Of(character);
@@ -74,10 +74,39 @@ namespace Jondo.Unity.Server.Handlers
             int missing = DefeatPenalty.MissingLifeAfter(SessionContext.Current.Combat.GetPlayerMaxHp());
             RestingLife.Set(character, missing, DateTime.UtcNow);
 
-            var (map, cell) = SavePointOf(character);
+            var (map, cell) = DefeatReturnPointOf(character, originMap != 0 ? originMap : GameState.MapId);
             Program.LogDebug($"[Fight] {character} lost: -{lost} energy ({energy - lost} left), " +
                              $"{missing} life missing.");
             return new DefeatOutcome(lost, energy - lost, missing, map, cell);
+        }
+
+        // Incarnam has a temporary death return point; a visit to the island must not
+        // overwrite a character's permanent saved zaap. 154010371 is the native active
+        // Route des ames waypoint (49), next to Ternette and the temple entrance.
+        internal const long IncarnamDeathReturnMap = 154010371L;
+
+        private static bool IsIncarnamMap(long mapId)
+        {
+            var info = MapManager.GetMapInfo(mapId);
+            if (info == null) return false;
+            // MapManager rewrites the militia's original subarea 444 to 20663.
+            int subArea = info.SubAreaId == 20663 ? 444 : info.SubAreaId;
+            return Interactives.AreaOfSubArea(subArea) == 45;
+        }
+
+        internal static (long Map, int Cell) DefeatReturnPointOf(long characterId, long originMap)
+        {
+            var saved = SavePointOf(characterId);
+            var origin = MapManager.GetMapInfo(originMap);
+            // Keep guided tutorial fights in their own roleplay room. An ordinary
+            // island respawn would skip the rest of the tutorial after a defeat.
+            if (origin?.SubAreaId == 536)
+                return (originMap, MapManager.GetNearestWalkableCell(originMap, TeleportHandler.MapCentre));
+            if (!IsIncarnamMap(originMap) || IsIncarnamMap(saved.Map))
+                return saved;
+            if (MapManager.GetMapInfo(IncarnamDeathReturnMap) == null)
+                return saved;
+            return (IncarnamDeathReturnMap, ZaapArrivalCell(IncarnamDeathReturnMap));
         }
 
         /// <summary>
