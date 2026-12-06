@@ -1,0 +1,213 @@
+# Sidimote quest restoration: validation report
+
+Client version: 3.6.10.11. Local native-client walkthroughs, 6 December 2026.
+
+The following results refer to the contributed quest content, not the upstream
+repository's official completion totals.
+
+| Quest | Native-client validation |
+| --- | --- |
+| 1871 - La bete interieure | Complete: acceptance, ten collected resources, transformations, encounter, payment and final report. |
+| 1874 - Le trou du culte | Complete: six clues, four pages, native cave entrance, cultist victory, page drop, follower escort, final report and both rewards. |
+| 1882 - Les goules a zero | Complete: acceptance, all four ten-kill counters, final report and both reward items. |
+| 1872 - Allumer le feu | Complete in native client: all six bones (including Meulou fight and loot), Hyrini handover, six separate tomb interactions, final Cronan dialogue and three of reward item 440. |
+| 1858 - Le mort dort | Complete: all 11 objectives, ceremony victory, native tavern purchase, prison dialogues, mechanism and final report. Reward item 13491 increased by five. |
+| 1859 - Faire le mort | Complete in native client: brewed three Erazal potions from the actual recipe (beer, clover and Draugr jaw), used disguise after both fights, found the cemetery clue, defeated the Bitter Ghost and Vampire Omaniac, all skeleton NPC dialogues, and five of reward item 429. |
+| 1870 - Le casse-bonbon | Complete after deploying the source quest content: Liwi offer, full Walter and Gradibus dialogues, real guard pair 4911+4912 victory, native dragoturkey 4913 hair x1, three consumed balloons, sentinel 4914 fight and victory mark, final reports and four reward items (+1 of 1610, 1614, 1611 and 2316). |
+| 1860 - Les souvenirs | Complete: all 12 native objectives, cafe return, Drenba/Irene reports, document item exchange and five of reward item 2301. |
+| 1861 - Les morts vivants | Complete: all 13 native objectives, laboratory interactive elements, actual Maciens and Nelween combat victories, three later samples, final NPC reports and three of reward item 2321. |
+| 1862 - L'entree des artistes | Complete: all 17 objectives, three native clue props, two south trail props, Bwork ambush combat, discovered rooms and lever, cultist dialogues, ritual victory against three Sectarians and three Shushu Rav, final Inspector Gad Jayte report, reward item 13737 x1. |
+
+## Quest 1882: observed cumulative progress
+
+Eight consecutive victories against native monster groups advanced the four
+persisted counters as follows (capped at ten for each objective).
+
+| Victory | 4878 | 4879 | 4880 | 4881 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 1 | 2 | 1 | 2 |
+| 2 | 4 | 2 | 4 | 4 |
+| 3 | 5 | 3 | 4 | 7 |
+| 4 | 5 | 5 | 6 | 10 |
+| 5 | 7 | 9 | 6 | 10 |
+| 6 | 8 | 9 | 8 | 10 |
+| 7 | 9 | 9 | 9 | 10 |
+| 8 | 10 | 10 | 10 | 10 |
+
+The final native replies 33441 and 33440 completed the quest. Each of its
+reward items (19072 and 19073) increased by exactly three. A subsequent
+read-only journal check confirmed that the quest remained completed.
+No quest flags or reward items were granted by the test harness.
+
+## Regression coverage and limits
+
+The 59 filtered server regressions passed after the cultist visibility
+correction. During the native walkthrough, the first-arrival visibility
+problem was reproduced and the quest was completed after exiting and
+re-entering the cave. The revised condition was then deployed and tested
+with the automated first-arrival regression. A fresh native walkthrough
+of that first entrance is still desirable.
+
+The bone-to-tomb mapping in quest 1872 remains **inferred** from the client
+geometry and quest guide. All six interactions were performed and the quest
+completed in the real client on 6 December 2026. Compare against an official
+packet capture before claiming exact parity. The **fork-only** tally in our
+README adds verified native completions without changing the upstream tally.
+
+## Brakmar cemetery and prison: native validation
+
+The ceremony encounter and all eleven objectives of quest 1858 were
+completed through the real client. Beer 2044 was bought from the tavern
+merchant for 20 kamas and consumed in the prison handover. The mechanism
+interaction advanced objective 12365, and the final Karl Groucho reply
+32870 completed the journal and awarded five of item 13491. Quest 1859
+was then accepted; the militant replies 32880, 32879 and 32878 gave one
+formula 18837 and completed objective 12367.
+
+Native movement reproduced two disconnected cage landings, westbound
+216663046/487 and eastbound 216530950/201. Saved visitor recovery returned
+the character from cells 473 and 243 to the corresponding main walkways.
+After deployment, both native crossings were observed in the server log:
+216530950 -> 216663046 landed on 333 facing 4, and 216663046 -> 216530950
+landed on 465 facing 0. These cells were inferred from connected client
+geometry and confirmed locally; they are not official packet captures.
+Recovery is scoped to the documented cells on the same map, and excludes
+characters subject to an actual jail sentence. No quest flags or items
+were granted by the QA harness.
+
+The full server build with the first prison correction passed 7,811 tests
+(6,582 general, 36 connection, 232 game and 961 server). The subsequent
+eastbound data-only correction added eight regression cases; 17 targeted
+tests passed, including the cemetery quests and exact arrival recovery.
+Both corrections were deployed and tested on the primary local server.
+
+
+## 6 December 2026: native completion and rewards (latest session)
+
+The QA client was the isolated character Tebesvalidation (character 13825569,
+account 188940906). Its virtual input receiver rejected foreground ownership
+(focused=False) and never used the user's mouse or keyboard. The client
+performed actual dialogue replies, fights, gathering and inventory consumption.
+The persisted CharacterQuests journal and CharacterItems inventory were
+checked **read-only** before and after each chain. No direct quest-state writes,
+item grants or forced-quest completion occurred.
+
+- **1860 (Les souvenirs):** resumed at 12386 after the camp, walked fifteen
+  native map transitions to the cafe, completed objective 12386, Drenba
+  replies 32921/32920 (12387), then Irene replies
+  32927/32926/32925/32923/32924 (12388). The journal became finished
+  and the balance of item **2301 increased by five**.
+- **1861 (Les morts vivants):** accepted at Penny Sanfleur (3875) after
+  re-entering the cafe to refresh dynamic NPC visibility. Cleared room
+  interactives 12390-12392, an actual Maciens group fight (12393),
+  potions (12394), the real Nelween boss fight (12395), notes (12396),
+  sample report (12397), the three regional sample clicks (12398-12400)
+  and final handoff (12401). The journal became finished and **three
+  additional item 2321** were received. The tiny first- and third-room
+  prop hitboxes required calibrated native clicks. The first fight needed
+  a controlled restart of **only the dedicated QA client** after an AFK
+  turn loop; victory was checked in the real game, not simulated.
+- **1872 (Allumer le feu):** resumed with five of the six special bones.
+  The real Meulou group on map **155718656** was defeated, giving item
+  **18868** and completing objective 12524. Dialogue with Hyrini
+  completed 12525; all six tomb interactives on map 171704840
+  (cells **187, 191, 348, 513, 496, 312**) individually completed
+  12526-12531 and consumed their required bones. Hyrini reply 33577
+  completed 12532, and Cronan reply 33563 closed the journal. The
+  balance of item **440 increased by three**.
+
+On quests 1861 and 1872, movement between validated objective locations
+sometimes used the real client's moderator chat travel command for QA speed.
+Consequently, this proves the **objective, combat and reward chain**, not
+a complete unassisted journey across every intermediate map. The associated
+native scripts and full event log are in the local Maintenance/QA folder
+outside the version-controlled repository. These are fork QA results; they
+do not modify the upstream maintainers' reported validation counts.
+
+
+## 6 December 2026: primary server candy balloon hotfix and verified replay
+
+Native QA of quest **1870** exposed that the **primary server's content**
+was older than the contribution-branch source: Walter completed the
+hair handover without giving any balloons, and the dragoturkey dropped
+**two** quest hairs instead of one. This was a deployment mismatch, not a
+reason to fake inventory or mark objectives complete.
+
+A targeted, reversible hotfix synchronized **17 exact quest-content
+entries** from the source into the active, **single primary server**:
+ten NPC dialogue reply records, four obsolete reply-only objective
+bindings removed, the sentinel fight's persistent victory mark and
+criterion, one duplicate dragoturkey drop removed and the third
+sentinel's missing post-balloon opening restored. Four content files
+were backed up at Maintenance/Backups/sidimote-1870-pre-hotfix-20261206,
+and the final opening had its own additional backup. Other content
+entries and every normal player's saved state were preserved.
+The built-in content reload command applied both batches live
+(1,689 ms and 1,146 ms), without stopping the main server.
+
+For a fresh native replay, **only** the dedicated QA character's
+unfinished quest 1870 was forgotten with the normal administrative
+quest command. One leftover quest hair from the old double-drop
+was removed from the offline QA-only item stack, with the exact
+original row saved in a dedicated JSON backup. The real quest
+was then accepted again and followed from Liwi to Walter, Gradibus,
+the fight against the two guards, the dragoturkey, each of the
+three balloon sentinels, the victorious final sentinel fight,
+Gradibus' balloon handover and Walter's concluding report.
+
+The client actually awarded **exactly one hair (18856)**,
+the three balloons were earned and consumed at the correct moments,
+the final fight set its victory mark and the quest was persisted
+as finished. All four final reward item balances
+(1610, 1614, 1611, 2316) increased **by exactly one**.
+
+All input used the dedicated native QA client through its virtual
+background receiver, which rejects input if it owns the foreground.
+QA travel shortcuts were used between quest locations; this verifies
+the actual objective/combat/reward chain, not every connecting map.
+The primary server's live content was reloaded without forcing an
+application rebuild or creating a second server.
+
+
+## 6 December 2026 (later): native completion of 1859 and 1862
+
+**1859 / Faire le mort.** The QA character originally had only objective 12367
+done and the formula 18837. In the actual Dofus client, an Alchemist station
+(skill 23) was opened with the character's level-200 profession. Crafting the
+Nas Orazal / Erazal brew (18836) used the genuine recipe: one Atolmond beer
+(16837), five five-leaf clovers (395) and one Draugr Chafer jaw (13097).
+The first native craft erroneously placed three jaws on the bench and correctly
+returned the game's 'invalid recipe' message. Removing the two excess jaws
+made it craft normally. Two additional brews were crafted via the **French
+localized recipe search 'Erazal'** and the native recipe-list selection; the
+ingredients and every finished brew were counted in the persisted inventory.
+
+The client consumed one potion, generated disguise item 18838 and unlocked
+Clictus's real dialogue. A cemetery interactive click (map 171442694,
+element 510458) completed 12369, then an actual native victory against the
+Bitter Ghost (4892) completed 12370. The disguise was correctly lost after
+the fight. A second actually crafted potion restored it for Clictus (12371),
+Clikeur (12372) and Clikorn (12373). An actual vampire (4893) fight completed
+12374. The third crafted potion restored the disguise once more for Clikorn
+(12375) and Clikea (12376). The final reply 32901 closed quest 1859 in the
+persistent journal and gave **exactly five item 429**. The test harness did
+not write quest progress or bypass either fight.
+
+**1862 / L'entree des artistes.** Actual client acceptance, the three
+interactive clues (12535-12537), first report, both south route elements
+(12540), live four-Bwork victory (12541), report to the mercenary (12542),
+all three discovery maps (12543, 12547, 12570), the inspector report (12552),
+tower lever (12571), sectarian introduction (12601), real six-enemy ritual
+victory (12572), and final Inspector Gad Jayte dialogue (12573) were
+confirmed with persistent objective IDs. The game's real Shushu shield
+mechanic required killing the three Shushu Rav before the protected
+Sectarians. Only the QA client's virtual input strategy was adjusted.
+The character received **one item 13737**. AFK-turn stalls required a
+controlled restart of the QA client only; the game and server remained on
+their primary instances.
+
+All client input used the background QA pointer (focused=False), never the
+user's hardware mouse or keyboard. Travel between quest scenes sometimes
+used an authorized moderator teleport, so these results prove the complete
+objective and reward chains, not an uninterrupted journey through all
+intermediate map passages.
