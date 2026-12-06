@@ -17,6 +17,9 @@
     { "from": 59515138, "to": 59516928, "measured": "623 objective 4142: the old Snowfoux Den room the player entered after the fourth fight; dungeon 58 now ends in the transition room 59516928 (Dofus pour les noobs, Taniere Givrefoux: after room 4 you reach a transition room)" },
     { "from": 59516162, "to": 205787160, "measured": "623 objective 4143: Tengu 2967 is fought alone in room 205787160 of dungeon 9007, entered from the transition room 59516928" },
     { "from": 83624962, "to": 192939010, "measured": "1677 objective 10303: the sleepy tofu 3078 is in Astrub forge [7,-16], alongside Latem Sa, on the current interior map 192939010; the old map is absent. Official-map content and Dofus pour les noobs (Les paroles s envolent, les aigris restent) agree on the forge." },
-  {"from": 13631488, "to": 216530944, "measured": "1422 objective 7900: the native quest giver is in current Brakmar militia map 216530944; the original return map is absent."}
+  {"from": 13631488, "to": 216530944, "measured": "1422 objective 7900: the native quest giver is in current Brakmar militia map 216530944; the original return map is absent."},
+    {"from": 88213275, "to": 185862149, "measured": "Quest 827 objectives 5251, 5252, 5253, 7858 and quest 1444 objective 8004 all name NPC 119, whose current placement is Amakna [-2,-4], map 185862149 (official NPC capture, authored spawn and quest 827 giver)."},
+    {"from": 7884290, "to": 207884290, "measured": "Quest 2155 objectives 16507-16509: Hanshi, Shihan and Ten Rowa converse in the post-boss room 207884290 of the Wind Dojo. The type 6 dungeon-only fight credits boss 6212 from the dungeon fight, independently of the dialogue map."},
+    {"from": 172493319, "to": 172755456, "measured": "Quest 1862 objective 12542 names Bwork mercenary 3878. The authored quest-gated spawn and dialogue place this encounter at [-14,22], map 172755456."}
   ]
 }
