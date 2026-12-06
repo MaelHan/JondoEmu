@@ -128,10 +128,13 @@ public sealed class SidimoteCemeteryTests
             Assert.Null(NpcFights.For(3864,171445249,32897));
             await Talk(p,3857,Jail,27373);await Choose(p,32880,32879,32878);
             Assert.True(log.ObjectiveDone(12367));
+            Assert.Equal(1,Equipment.HowMany(18837));
             await Talk(p,3859,171442178,27386);
             Assert.DoesNotContain(32883L,p.Session.State.LastNpcReplies);
-            // The native alteration is the prerequisite for dialogue. Craft/use is a separate client path.
-            Add(18838,1);
+            // Supply only the crafted consumables in this fixture. Their real use
+            // must create the roleplay disguise; never insert the buff itself.
+            Add(18836,3);
+            await UseDisguise(p,2);
             await Talk(p,3859,171442178,27387);await Choose(p,32883,32882,32881);
             Assert.True(log.ObjectiveDone(12368));
             p.Session.State.MapId=clue;
@@ -145,6 +148,9 @@ public sealed class SidimoteCemeteryTests
             await QuestWatcher.FightEndedAsync(p.Session,Fight(clue,4892),true);
             Assert.True(log.ObjectiveDone(12370));
             Assert.Null(NpcFights.For(3863,clue,32884));
+            await AlterationHandler.AfterFightAsync(p.Session,true);
+            Assert.Null(Equipment.InSlot(SlotLooks.RoleplayBuffer));
+            await UseDisguise(p,1);
             await Talk(p,3859,171442178,27387);await Choose(p,32886);
             await Talk(p,3860,171443200,27394);await Choose(p,32893,32892,32891,32888,32889,32890);
             await Talk(p,3861,171444737,27402);await Choose(p,32896,32895,32894);
@@ -154,6 +160,9 @@ public sealed class SidimoteCemeteryTests
             await QuestWatcher.FightEndedAsync(p.Session,Fight(171445249,4893),true);
             Assert.True(log.ObjectiveDone(12374));
             Assert.Null(NpcFights.For(3864,171445249,32897));
+            await AlterationHandler.AfterFightAsync(p.Session,true);
+            Assert.Null(Equipment.InSlot(SlotLooks.RoleplayBuffer));
+            await UseDisguise(p,0);
             await Talk(p,3861,171444737,27402);await Choose(p,32900);
             await Talk(p,3862,178259202,27408);await Choose(p,32903,32902,32901);
             Assert.True(log.Finished(Follow));Assert.Equal(5,Equipment.HowMany(429));
@@ -175,6 +184,17 @@ public sealed class SidimoteCemeteryTests
         Assert.True(binding.NamesOneOf(full.Contains));
         var ordinary=new QuestBinding{AnyOfMonsters=full};
         Assert.True(ordinary.NamesOneOf(x=>x==a));
+    }
+
+    private static async Task UseDisguise(ClientPipe p,int remaining)
+    {
+        var potion=Assert.Single(Equipment.All,i=>i.Template==18836);
+        Assert.True(await BonusItemHandler.TryUseAsync(p.ToClient,potion));
+        Assert.Equal(remaining,Equipment.HowMany(18836));
+        var disguise=Equipment.InSlot(SlotLooks.RoleplayBuffer);
+        Assert.NotNull(disguise);
+        Assert.Equal(18838,disguise!.Template);
+        Assert.Equal(1,Equipment.HowMany(18838));
     }
 
     private static async Task Enter(ClientPipe p,long map)
