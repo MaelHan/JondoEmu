@@ -44260,13 +44260,24 @@
         {
           "message": 5410,
           "choices": [
-            { "reply": 6623, "door": "keyring" },
-            { "reply": 4531, "door": "key" },
-            { "reply": 15937 }
+            {
+              "reply": 4540
+            },
+            {
+              "reply": 6623,
+              "door": "keyring"
+            },
+            {
+              "reply": 4531,
+              "door": "key"
+            },
+            {
+              "reply": 15937
+            }
           ]
         }
       ],
-      "why": "Bibiblop in the Blop enclave's exit room, after the Royal Blop: «¿qué quieres hacer, salir de la mazmorra? Si tienes la llave del Antro del Blop Multicolor Real, te puedo llevar» (5410), the keyring (6623) or the key (4531) into the lair (dungeon 49, whose door is here); «Tomarte un tiempo para reflexionar» (15937) waits, and the map panel leaves."
+      "why": "Bibiblop in the Blop enclave's exit room, after the Royal Blop: «¿qué quieres hacer, salir de la mazmorra? Si tienes la llave del Antro del Blop Multicolor Real, te puedo llevar» (5410), the keyring (6623) or the key (4531) into the lair (dungeon 49, whose door is here); «Tomarte un tiempo para reflexionar» (15937) waits, and the map panel leaves. Native reply 4540 (Salir de la mazmorra) restored after live QA found no explicit exit option."
     },
   {
       "npc": 2333,

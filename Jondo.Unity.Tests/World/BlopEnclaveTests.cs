@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.Server;
@@ -109,6 +109,10 @@ namespace Jondo.Unity.Tests.World
             Assert.Equal(5410, exit.Opening);
             var doors = exit.Lines.Single().Choices.Where(c => c.Door.Length > 0).Select(c => c.Reply).OrderBy(r => r);
             Assert.Equal(new long[] { 4531, 6623 }, doors);
+            Assert.Contains(exit.Lines.Single().Choices, c => c.Reply == 4540);
+            Load();
+            Assert.Equal(Entrance, DungeonHandler.ExitForReply(1034, ExitRoom, 4540));
+            Assert.Equal(0L, DungeonHandler.ExitForReply(1034, Hall, 4540));
         }
     }
 }
