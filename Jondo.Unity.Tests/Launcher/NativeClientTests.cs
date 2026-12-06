@@ -1,4 +1,4 @@
-using Jondo.Unity.Deobfuscator;
+﻿using Jondo.Unity.Deobfuscator;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.Launcher.Packs;
 using Jondo.Unity.Launcher.Setup;
@@ -98,6 +98,8 @@ public sealed class NativeClientTests : IDisposable
         var client = Client("Dofus.exe");
         var start = LauncherService.ClientStartInfo(client.Executable, 1920, 1080, 19, "hash", "en", "", "", "");
         Assert.Contains("-force-d3d11", start.ArgumentList);
+        Assert.Equal("0", start.Environment["DOTNET_TieredCompilation"]);
+        Assert.Equal("1", start.ArgumentList[start.ArgumentList.IndexOf("-monitor") + 1]);
         Assert.Contains("--melonloader.hideconsole", start.ArgumentList);
         Assert.Contains("--melonloader.disablestartscreen", start.ArgumentList);
         Assert.DoesNotContain("-logFile", start.ArgumentList);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using Jondo.Unity.Launcher.Network;
@@ -480,7 +480,16 @@ namespace Jondo.Unity.Launcher
             // The mods find the emulator's data here: an installed client is not beside the
             // emulator's folder, where JondoFix used to look for it.
             start.Environment["JONDO_EMULATOR_ROOT"] = Paths.Root;
-            if (installation.IsWindows) start.ArgumentList.Add("-force-d3d11");
+            if (installation.IsWindows)
+            {
+                // The portable Windows client can stall before MelonLoader's support module
+                // initializes. A non-tiered JIT and a visible primary-monitor window were
+                // verified on the private 3.6.10.11 client on 2026-12-06.
+                start.Environment["DOTNET_TieredCompilation"] = "0";
+                start.ArgumentList.Add("-force-d3d11");
+                start.ArgumentList.Add("-monitor");
+                start.ArgumentList.Add("1");
+            }
             foreach (string argument in new[] { "-screen-fullscreen", "0", "-screen-width",
                 width.ToString(System.Globalization.CultureInfo.InvariantCulture), "-screen-height",
                 height.ToString(System.Globalization.CultureInfo.InvariantCulture) }) start.ArgumentList.Add(argument);
