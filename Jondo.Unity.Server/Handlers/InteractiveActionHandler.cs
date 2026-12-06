@@ -363,7 +363,23 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
             bool took = said.UpTo.Count > 0 && InteractiveMessages.Took(SessionContext.State.CharacterId, mapId, elementId);
-            foreach (var (item, count) in InteractiveMessages.HandOut(said, Equipment.HowMany, took))
+            var gifts = InteractiveMessages.HandOut(said, Equipment.HowMany, took);
+            if (gifts.Length == 0) return;
+
+            // A handcrafted quest recipe is a genuine trade: no ingredient is spent unless
+            // the resulting item can be given, and every ingredient is available at once.
+            // Verify all before taking any; repeated clicks while carrying the result do
+            // nothing. Ordinary message interactives have no Takes and remain unchanged.
+            foreach (var (ingredient, quantity) in said.Takes)
+                if (Equipment.HowMany(ingredient) < quantity)
+                {
+                    Console.WriteLine($"[InteractiveMessages] Element {elementId} on {mapId}: missing {quantity}x{ingredient}.");
+                    return;
+                }
+            foreach (var (ingredient, quantity) in said.Takes)
+                if (!await Equipment.TakeAsync(stream, ingredient, quantity)) return;
+
+            foreach (var (item, count) in gifts)
             {
                 // a roleplay buff goes on as the official server put it on (Sufokia's 538581: iqx «Desarranjo
                 // Sufokiano» 31477, lof 21, kjm), anything else in the bag

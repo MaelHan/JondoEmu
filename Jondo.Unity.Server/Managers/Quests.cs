@@ -1776,6 +1776,10 @@ namespace Jondo.Unity.Server.Managers
                     var binding = Bindings.Of(objective.Id);
                     if (binding == null || binding.Kind != QuestBindingKind.Gather || binding.ItemId != itemId) continue;
                     if (binding.MapId != 0 && binding.MapId != mapId) continue;
+                    // A free-text collection objective can require a whole stack, not the
+                    // first item to drop. The monster's own loot adds to the inventory
+                    // before the fight tells OnGatheredAsync what it dropped.
+                    if (Equipment.HowMany(itemId) < binding.GatherCount) continue;
                     if (await CloseAsync(session, binding)) left--;
                 }
             }

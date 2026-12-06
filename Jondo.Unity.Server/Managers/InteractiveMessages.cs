@@ -55,6 +55,13 @@ namespace Jondo.Unity.Server.Managers
             public (int Item, int Count)[] Gives { get; init; } = Array.Empty<(int, int)>();
 
             /// <summary>
+            /// Optional ingredients removed only when the matching hand-out can actually be
+            /// made. Champallucination's fungal stew uses three distinct, previously collected
+            /// mushrooms; the finished stew must not be conjured without spending them.
+            /// </summary>
+            public (int Item, int Count)[] Takes { get; init; } = Array.Empty<(int, int)>();
+
+            /// <summary>
             /// The items of <see cref="Gives"/> that several elements hand out one share each («upTo» on the
             /// gift): given while fewer than this are carried, each element once per character -- the six
             /// opaline corals of the sunken ruins, one per coral (quest 1743).
@@ -166,6 +173,7 @@ namespace Jondo.Unity.Server.Managers
                                                      (int)Number(row, "order"), (int)Number(row, "emote"))
                     {
                         Gives = gives,
+                        Takes = Gifts(row, "takes"),
                         UpTo = Caps(row),
                         Cases = cases,
                         Type = (int)Number(row, "type"),
@@ -262,10 +270,10 @@ namespace Jondo.Unity.Server.Managers
         }
 
         /// <summary>A row's «gives»: { item, count } each, a count of one when it says none.</summary>
-        private static (int Item, int Count)[] Gifts(JsonElement row)
+        private static (int Item, int Count)[] Gifts(JsonElement row, string field = "gives")
         {
             var gifts = new List<(int, int)>();
-            if (row.TryGetProperty("gives", out var list) && list.ValueKind == JsonValueKind.Array)
+            if (row.TryGetProperty(field, out var list) && list.ValueKind == JsonValueKind.Array)
                 foreach (var gift in list.EnumerateArray())
                 {
                     if (gift.ValueKind != JsonValueKind.Object) continue;

@@ -322,6 +322,13 @@ namespace Jondo.Unity.World.Quests
         public int ItemId { get; init; }
 
         /// <summary>
+        /// How many of the gathered quest item must be in the inventory before the free-text
+        /// objective closes. Usually one; Champallucination needs twenty fungus remains.
+        /// A single kill must not count as collecting all twenty.
+        /// </summary>
+        public int GatherCount { get; init; } = 1;
+
+        /// <summary>
         /// The objectives whose being done closes it, for <see cref="QuestBindingKind.Objectives"/>;
         /// for any other kind, the objectives that have to be done before it can be: the three
         /// seekers of «La esperanza y la tragedia» come after Fécaline's book.
@@ -922,6 +929,7 @@ namespace Jondo.Unity.World.Quests
                 OverridesMap = row.TryGetProperty("overridesMap", out var overrides)
                                && overrides.ValueKind == JsonValueKind.True,
                 ItemId = Int(row, "item"),
+                GatherCount = Math.Max(1, Int(row, "count")),
                 SkillId = skill == 0 ? QuestBinding.DefaultSkill : skill,
                 Fight = row.TryGetProperty("fight", out var fight) && fight.ValueKind == JsonValueKind.Object
                     ? new QuestBindingFight(

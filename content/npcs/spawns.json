@@ -50,6 +50,10 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 181141508, "npc": 3899, "cell": 246, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18844", "why": "1863 Champallucination: Meriana hallucination first. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
+    {"map": 181141508, "npc": 3898, "cell": 274, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18845", "why": "1863 Champallucination: Droupik hallucination second. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
+    {"map": 181141508, "npc": 3900, "cell": 301, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18846", "why": "1863 Champallucination: Porcos hallucination third. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
+    {"map": 181141508, "npc": 3901, "cell": 329, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18847", "why": "1863 Champallucination: Giant mushroom hallucination final starts quest. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
     { "map": 103547392, "npc": 2140, "cell": 371, "remove": true },
     { "map": 103547392, "npc": 2140, "cell": 246, "orientation": 1 },
     { "map": 241441793, "npc": 7581, "cell": 246, "orientation": 3, "criterion": "Qa=1630&Qo>10016" },

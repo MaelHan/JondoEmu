@@ -21,6 +21,7 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+  {"quest": 1863, "objective": 12405, "kind": "gather", "item": 18812, "count": 20, "afterObjectives": [12404], "why": "Champallucination: collect 20 real fungal remains from contaminated fungus fights on client maps 181141512/181141514/181142538. Native MonsterTemplates 1155-1158 already drop item18812 at 100 percent under Qo=12405 and PO<18812,20. Count=20 prevents first loot completing a 20-item objective."},
   {"objective": 15941, "quest": 2120, "kind": "click", "skillName": 85, "elements": [{"map": 202899464, "element": 538790}], "afterObjectives": [15940], "why": "«Atraviesa el arco de Vili» (821087): «Viajar en el tiempo» (SkillNamesDataRoot 85) on the Arch of Vili's zaap (content/interactives/ways.json), which takes the character to the Sanctuary of Last Hope. Dofus pour les noobs («Rêves translucides»): «Utilisez le zaap pour « Voyager dans le temps »»."},
   {"objective": 2669, "quest": 445, "kind": "order", "anyOrder": true, "why": "The three Corruptah Stone colors are independent recipes."},
   {"objective": 2670, "quest": 445, "kind": "order", "anyOrder": true},
