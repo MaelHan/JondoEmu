@@ -308,7 +308,7 @@ public sealed class TebesOcreAmberTests
             Assert.DoesNotContain(81506L, p.Session.State.LastNpcReplies);
             Assert.Contains(67986L, p.Session.State.LastNpcReplies);
             await NpcHandler.CloseAsync(p.Session);
-            Assert.True(Equipment.Move(Equipment.All.Single(i => i.Template == 32521).Uid, 1));
+            Assert.True(Equipment.Move(Equipment.All.Single(i => i.Template == 32521).Uid, RideCapture.ConsumableSlot));
             await NpcHandler.InteractAsync(p.Session, talk);
             Assert.Contains(81506L, p.Session.State.LastNpcReplies);
             Assert.DoesNotContain(67986L, p.Session.State.LastNpcReplies);
