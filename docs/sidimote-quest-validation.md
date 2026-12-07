@@ -352,3 +352,12 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Equipped the quest's earned flame sword 18853, accepted avatar dialogue 33038 and fight 33037. Actual server combat #1003 ended in victory at 02:49:40. Spell 8862 removed summoned enemies and the avatar's resistance was overcome by real combat; sword count 1 to 0.
 - Disciple reply 33040 completed objective 12444 and quest journal (0, "", 1, 1796608182). Catalogue reward 9269 increased 16 to 17. Evidence: Maintenance/QA/live-dungeon-results.jsonl and emulator_console.log.
 - The full objective and reward chain is validated in the native client. RNG probabilities, exact ambush composition, third random branch and group combat parity are not claimed. Sidimote 17/24, global 725/1976 (provisional upstream baseline).
+
+### 1866 - full native-client completion (2026-12-07 02:55:01)
+
+- On the same green 7870-test build, accepted the quest from Surru 3897 via all ten native dialogue replies 33050 to 33041. Entered the Temple of Ougah with Ernesto Rouste 1036, reply 4580; dungeon key 9247 decreased from 3 to 2.
+- Interacted with all four native quest props in their respective rooms, objectives 12607–12610: 510921, 510872, 510873 and 510874.
+- Won all eleven configured dungeon encounters via native combat and real automatic room transitions, without teleporting between rooms: 182327297, 182326273, 182325249, 182324225, 182323201, 182323203, 182322177, 182322179, 182190081, 182191105, 182192129. Boss Ougah 1159 defeated, actual exit room 182193153 reached and objectives 12611 and 12612 persisted.
+- Used QA moderator travel from the exit room to the exterior report map 181146624; the native exit-to-exterior interaction itself was not tested. Surru replies 33052 and 33051 completed objective 12613 and quest journal (0, "", 1, 1796608500). Actual item reward 9277 increased from 7 to 17.
+- Evidence: Maintenance/QA/live-dungeon-results.jsonl; native-dungeon-entry, four native-dungeon-prop rows, eleven native-room-victory rows, native-ougah-victory, native-completion-reward.
+- Sidimote 18/24, global 726/1976 (provisional upstream baseline). Tests used the isolated boosted QA character with no foreground or system pointer input; normal player difficulty and multi-character parity are not claimed.

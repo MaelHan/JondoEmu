@@ -651,17 +651,17 @@ played through.
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Sidimote | `███████░░░` **71%** | 17/24 |
+| Sidimote | `████████░░` **75%** | 18/24 |
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `████████░░` **75%** | 3/4 |
-| **All quests** | **36.7%** | **725/1976** |
+| **All quests** | **36.7%** | **726/1976** |
 <!-- quest-status:end -->
 
 <!-- fork-quest-qa:start -->
-**Fork validation update (7 December 2026):** the figures above include twelve
+**Fork validation update (7 December 2026):** the figures above include thirteen
 Sidimote quest chains completed through our **real native game client**
-since the upstream 5/24 snapshot: **1858, 1859, 1862, 1863, 1864, 1865, 1870, 1871, 1872,
+since the upstream 5/24 snapshot: **1858, 1859, 1862, 1863, 1864, 1865, 1866, 1870, 1871, 1872,
 1874, 1875 and 1882**. Each has a persisted completion and a checked reward.
 Their journal completion and item rewards are recorded in
 [the Sidimote native-client report](docs/sidimote-quest-validation.md).
