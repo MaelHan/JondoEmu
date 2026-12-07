@@ -391,3 +391,11 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Quest journal (0, '', 1, 1796613423); reward template 13746 increased 0 -> 5. Evidence: Maintenance/QA/live-dungeon-results.jsonl. Native client controlled in background; travel shortened by QA teleports, so ordinary walking route and unboosted difficulty are not claimed.
 - Source commit 7a9250d restores 12 bindings, six dialogue trees, four actor placements and one encounter. Targeted integration test passed (1/1). Map/actor placements and dialogue links are reconstructed rather than verified against live official server packets.
 - Independent native-client coverage rises to 21/24 distinct Sidimote IDs. The displayed upstream-plus-fork estimate stays 23/24 pending the three remaining IDs, because the upstream five IDs were not identified.
+
+### 1876 - La proliferation a cru: full native-client completion (2026-12-07 04:23:00)
+
+- Accepted from Amy Kolog (3893) through the native client. Six distinct props produced six samples (18826); native outdoor fights produced six fungus pieces (18827), using the original 15% loot definitions. Both stacks were consumed for the temperature apparatus (18863). Three temperature readings, four cryogenic ingredients, the patch interaction, and victory over both 4884 and 4885 completed the investigation.
+- All 18 objectives persisted, including the final dialogues. Quest journal (0, '', 1, 1796613780); reward 9279 increased 12 -> 22. Evidence: Maintenance/QA/live-dungeon-results.jsonl.
+- The four ordinary ingredients were supplied as needed to the isolated boosted QA account; quest items were earned through real clicks, loot and dialogue. Travel was shortened by moderator teleports; exact official NPC placements and dialogue links remain reconstructed, not packet-verified.
+- Source commit f166c62 adds 18 bindings, three dialogue trees, three actor placements and two targeted regression tests; these and the wage integration test all passed (3/3).
+- Independent Sidimote coverage is now 22/24 distinct quests. The prior 23/24 aggregate estimate stays provisional until the remaining 1883 and 1884 are individually proven.
