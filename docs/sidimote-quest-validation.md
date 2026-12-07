@@ -336,3 +336,19 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Earlier objectives 12422 through 12429 were completed in the same journal before the engine repair. QA used moderator map travel shortcuts, and the current fishing success is deterministic rather than the measured official random retry behavior. Thus the complete objective/reward chain is validated, not perfect travel or RNG parity.
 - Evidence: Maintenance/QA/live-dungeon-results.jsonl, native-furnace-victory and native-completion-reward.
 - Fork tally: Sidimote 16/24; global 724/1976 (provisional upstream baseline).
+
+### 1865 and 1866 - restored candidate (2026-12-07)
+
+- 1865: native client accepted the quest from 3895; objectives 12434–12437 persisted. Absolum gave sacred stalk 18987 (0 to 1), and the priest consumed it (1 to 0). Evidence: Maintenance/QA/live-dungeon-results.jsonl, 02:31:11. Travel to the chapel was a QA teleport shortcut.
+- Remaining 1865 bindings: three consecutive personal mushroom interactions, random consequence (native fungus ambush, Pandrista 7041 or Bwork-zone travel), blessing 18905, Avatar 4900 fight and sword 18853 consumption, final report and catalogue reward 9269 x1. Equal odds, ambush composition, teleport landing and inferred dialogue/spawn wiring are reconstructions, not measured official parity.
+- 1866: all seven catalogue objectives authored, including four actual dungeon interactive elements, native Ougah boss victory and post-boss exit, Surru final report and reward 9277 x10. End-to-end native verification still pending.
+- Regression: 413 quest tests passed after the first-stage correction; 18 targeted binding/quest tests passed after the complete candidate. The README tally remains unchanged until actual quest completion and rewards are verified.
+
+### 1865 - full native-client completion (2026-12-07 02:49:43)
+
+- Full publication suite: 7870 passed (6641 general, 36 connection, 232 game protocol, 961 server); no failures. Primary server deployed SHA256 B1BE0F38C1503AEF20E0F2981B68ADE1F8159CF9624BADA03D077EBFC3981E4B, with backup and controlled isolated-client restart.
+- Objectives 12434–12437 were completed before the deployment (same persisted quest run). Native interactive 510498 completed 12438–12440. Two actual fungus ambush victories and Pandrista 7041 (0 to 1) were observed. One map refresh was necessary before the third interaction; random Trool travel did not roll in this run.
+- Priest reply 33036 granted blessing 18905, then the native miniature village passage 510884 accepted equipped Rikiki 15990. Rikiki was supplied via an authorized QA-only nonquest equipment grant; the role was restored. Other travel used QA moderator teleports.
+- Equipped the quest's earned flame sword 18853, accepted avatar dialogue 33038 and fight 33037. Actual server combat #1003 ended in victory at 02:49:40. Spell 8862 removed summoned enemies and the avatar's resistance was overcome by real combat; sword count 1 to 0.
+- Disciple reply 33040 completed objective 12444 and quest journal (0, "", 1, 1796608182). Catalogue reward 9269 increased 16 to 17. Evidence: Maintenance/QA/live-dungeon-results.jsonl and emulator_console.log.
+- The full objective and reward chain is validated in the native client. RNG probabilities, exact ambush composition, third random branch and group combat parity are not claimed. Sidimote 17/24, global 725/1976 (provisional upstream baseline).
