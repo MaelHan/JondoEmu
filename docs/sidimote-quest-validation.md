@@ -361,3 +361,12 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Used QA moderator travel from the exit room to the exterior report map 181146624; the native exit-to-exterior interaction itself was not tested. Surru replies 33052 and 33051 completed objective 12613 and quest journal (0, "", 1, 1796608500). Actual item reward 9277 increased from 7 to 17.
 - Evidence: Maintenance/QA/live-dungeon-results.jsonl; native-dungeon-entry, four native-dungeon-prop rows, eleven native-room-victory rows, native-ougah-victory, native-completion-reward.
 - Sidimote 18/24, global 726/1976 (provisional upstream baseline). Tests used the isolated boosted QA character with no foreground or system pointer input; normal player difficulty and multi-character parity are not claimed.
+
+
+### 1878 - Division par deux: native-client completion (2026-12-07 03:22:53)
+
+- Native acceptance through Chourave, dialogues 33278 and 33277, followed by all objectives 12635-12650. The failed ambush, convoy NPC, costume handover, captain and complete Magik Riktus meeting were played through the live client. The arrival NPC visibility criterion was corrected to allow its spawn before arrival objective processing; dialogue remains gated on arrival.
+- Quest journal (0, "", 1, 1796610173) persisted and actual item reward 1614 (Bombe de Graboule) increased from 22 to 27. The parent quest 1877 naturally registered objective 12631.
+- The parent 1877 is not yet complete: all five interviews, four native combat victories yielding exactly 15 signed documents, the actual document handover and the nine ordinary material exchanges were completed. Ordinary material shortages were supplied to the isolated boosted QA account; no quest items or quest flags were granted. Quest 1879 was accepted natively but Hel Munster's default interaction opens his store rather than the quest dialogue. Quests 1877, 1879, 1880 and 1881 are not yet counted as native completions.
+- Source restoration covers five quests 1877-1881, with 57 objective bindings, authored dialogue and NPC placements (inferred from catalogue and guides), and a scripted convoy fight. Targeted integration and binding tests: 15 passed. Evidence: Maintenance/QA/live-dungeon-results.jsonl. QA teleport was used between maps; the actual client was controlled only with its isolated background-input bridge.
+- Sidimote 19/24, global 727/1976, provisional baseline as explained above. No claim of full official parity or completion of all five quests.
