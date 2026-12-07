@@ -252,5 +252,23 @@ resident dialogues, the spy (12577/12578), the real rose in inventory and
 first-room entry (12579) are persisted. The QA character lacked a Manor key
 and keyring, so only the admission used a moderator travel shortcut. Four
 consecutive native dungeon victories proved the room progression to Anerice.
-The full boss/remaining objectives/reward must still be confirmed before
-incrementing the completion totals.
+The remaining boss combat was completed after a reconnect of the isolated
+QA client (no foreground input). All five Manor rooms had actual victories,
+and the native exit awarded objective 12580. Anerice accepted and consumed
+the blood rose (12581), Hinu gave garlic, the real skeleton passage opened
+the sanctuary (12582), the old vampire dialogue advanced 12583, the real
+church passage advanced 12584, the Count's interior dialogue advanced
+12585, and the exterior passage opened the scripted fight against the Count
+and four ghouls. The actual combat victory supplied the native escort item
+18887. The first capture reply erroneously gave another copy; this was
+corrected by requiring the already-earned item and removing the redundant
+grant. The native capture reply completed 12586. The real final Vanelle
+dialogue consumed one escort item, closed quest 1875 and increased reward
+item 19069 from zero to three. A duplicate created before the correction
+remains on the QA character; no direct inventory cleanup or fabricated
+progress was performed. The corrected capture grant has a regression
+assertion; the full fresh chain after the final correction has not yet been
+replayed. The completed objective and reward chain is counted once in the
+fork's provisional totals; normal key/keyring admission was not tested.
+Native proof: 2026-12-07 01:19:53, persisted completion (0, '', 1,
+1796602793), reward delta +3, follower delta -1.

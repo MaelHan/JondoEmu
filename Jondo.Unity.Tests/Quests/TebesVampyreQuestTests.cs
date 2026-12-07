@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.World.Quests;
 using Xunit;
@@ -45,7 +45,8 @@ public sealed class TebesVampyreQuestTests
         Assert.Equal(-1875006,rose.Marks);
         var capture=NpcDialogues.For(3965,172758018)!.Line(27926)!.Choice(33511)!;
         Assert.Equal(-1875005,capture.AfterElement);
-        Assert.Equal(18887,capture.Gives);
+        Assert.Equal(0,capture.Gives);
+        Assert.Equal(18887,capture.Holds);
         Assert.Equal(12586,capture.Completes);
         var report=NpcDialogues.For(3953,172754442)!.Line(27868)!.Choice(33468)!;
         Assert.Equal(12587,report.Completes);
