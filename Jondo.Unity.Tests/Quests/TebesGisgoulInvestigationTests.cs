@@ -35,7 +35,11 @@ public sealed class TebesGisgoulInvestigationTests
         QuestEngine.Load(); QuestEngine.ReloadContent();
         Assert.All(new[]{12674}.Concat(Enumerable.Range(12703,13)),o=>Assert.Equal(1884,QuestEngine.Bindings.Of(o)!.QuestId));
         Assert.Equal(new[]{(176818179L,510970)},QuestEngine.Bindings.Of(12703)!.Elements);
-        Assert.Equal(new[]{12703},QuestEngine.Bindings.Of(12704)!.AfterObjectives);
+        var search = QuestEngine.Bindings.Of(12704)!;
+        Assert.Equal(new[]{12703}, search.AfterObjectives);
+        Assert.Equal(QuestBindingKind.Enter, search.Kind);
+        Assert.Equal(176685059L, search.MapId);
+        Assert.True(search.OverridesMap);
         foreach(var (o,previous,monster) in new[]{(12712,12711,4937),(12714,12713,4938)})
         {
             var b=QuestEngine.Bindings.Of(o)!;
