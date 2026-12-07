@@ -697,6 +697,10 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Prerequisite checkpoint (2026-12-07, 16:17 local):** Native quest 1423 (Proteger et sevir) completed, 4/4 objectives, including three victories and Captain Amakna turn-in; observed final reward +2,099,999 XP, +0 kamas. Quest 718 (Attention a la Bete !) is at 7/21 objectives: first step completed, hunter trap delivered, six baits obtained and first bait placed. Second bait (objective 4675, map 193331715, cell 155, element 516093) remains unvalidated; the delivered native map declares the interactive and its correct cell, but attempted client clicks produce no interaction. Quest 2442 remains 6/13; no new Forest completion is claimed. Next: resolve second bait interaction, finish 718, then retest Jykel access.
 
+
+
+**Two additional verified prerequisite completions (7 December 2026):** Quest 718 (Attention a la Bete !) now **21/21**, completed at 16:34 with +34,397 XP and 0 kamas, including all six native bait placements and the creature fight. Quest 2442 (La raison du plus fort) now **13/13**, completed at 17:55 with +305,121 XP and +5,712 kamas; all five Akademia rooms, the notebook and potion, the Cybwork fight and the Hakam nest fight, final Jykel dialogue and persisted reward were checked in the native client. The earlier checkpoints are superseded. These are **two fully verified prerequisites (34 objectives)**; Forest remains 3/4 (28/39 objectives) until 2451 itself is completed. Overall inherited coverage remains 732/1976 to avoid duplicate historical IDs. Next: 2443, 2444, 2445 and the required 2446 objective.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
