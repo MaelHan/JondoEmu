@@ -336,3 +336,10 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Earlier objectives 12422 through 12429 were completed in the same journal before the engine repair. QA used moderator map travel shortcuts, and the current fishing success is deterministic rather than the measured official random retry behavior. Thus the complete objective/reward chain is validated, not perfect travel or RNG parity.
 - Evidence: Maintenance/QA/live-dungeon-results.jsonl, native-furnace-victory and native-completion-reward.
 - Fork tally: Sidimote 16/24; global 724/1976 (provisional upstream baseline).
+
+### 1865 and 1866 - restored candidate (2026-12-07)
+
+- 1865: native client accepted the quest from 3895; objectives 12434–12437 persisted. Absolum gave sacred stalk 18987 (0 to 1), and the priest consumed it (1 to 0). Evidence: Maintenance/QA/live-dungeon-results.jsonl, 02:31:11. Travel to the chapel was a QA teleport shortcut.
+- Remaining 1865 bindings: three consecutive personal mushroom interactions, random consequence (native fungus ambush, Pandrista 7041 or Bwork-zone travel), blessing 18905, Avatar 4900 fight and sword 18853 consumption, final report and catalogue reward 9269 x1. Equal odds, ambush composition, teleport landing and inferred dialogue/spawn wiring are reconstructions, not measured official parity.
+- 1866: all seven catalogue objectives authored, including four actual dungeon interactive elements, native Ougah boss victory and post-boss exit, Surru final report and reward 9277 x10. End-to-end native verification still pending.
+- Regression: 413 quest tests passed after the first-stage correction; 18 targeted binding/quest tests passed after the complete candidate. The README tally remains unchanged until actual quest completion and rewards are verified.

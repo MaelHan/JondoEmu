@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.ServerMods;
+using Jondo.Unity.ServerMods;
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -583,6 +583,19 @@ namespace Jondo.Unity.Server.Managers
                 if (binding.SkillName != 0
                     && (!InteractiveRegistry.TryResolveUse(mapId, elementId, skillInstanceId, out _, out var picked)
                         || picked.SkillNameId != binding.SkillName)) continue;
+                // These personal consequences (e.g. Ougah's blessed mushroom) are rolled
+                // only after an eligible click actually validates its own pending objective.
+                // Neither a teammate nor a replay of an already-completed objective can roll.
+                if (binding.ClickOutcomes.Count > 0)
+                {
+                    if (SessionContext.State.IsInFight || SessionContext.State.FightId != 0
+                        || !InHand(binding)) continue;
+                    if (!await CloseAsync(session, binding)) continue;
+                    if (Log?.ObjectiveDone(binding.ObjectiveId) == true)
+                        await PlayClickOutcomeAsync(session, binding);
+                    moved = true;
+                    break;
+                }
                 // A room to clear first: with a group still on the map the element does nothing.
                 if (binding.MapCleared && MobSpawnManager.HasGroups(mapId))
                 {
@@ -672,6 +685,29 @@ namespace Jondo.Unity.Server.Managers
             }
 
             return moved;
+        }
+
+        private static async Task PlayClickOutcomeAsync(GameSession session, QuestBinding binding)
+        {
+            var outcome = QuestClickOutcome.Pick(binding.ClickOutcomes, n => Random.Shared.Next(n));
+            if (outcome == null) return;
+            Console.WriteLine($"[Quests] Objective {binding.ObjectiveId} consequence: item={outcome.Item}, monster={outcome.Monster}, map={outcome.ToMap}.");
+            if (outcome.Item > 0)
+            {
+                if (Equipment.HowMany(outcome.Item) == 0)
+                    await QuestFollowers.GiveAsync(session.Stream, outcome.Item, 1);
+            }
+            else if (outcome.Monster > 0)
+            {
+                await Handlers.ScriptedFightHandler.StartAsync(session.Stream,
+                    new NpcFights.Fight
+                    {
+                        Monsters = new[] { (outcome.Monster, outcome.Grade) },
+                        Solo = true
+                    }, SessionContext.State.MapId);
+            }
+            else if (outcome.ToMap > 0)
+                await Handlers.TeleportHandler.ToMapAsync(session.Stream, outcome.ToMap, outcome.ToCell);
         }
 
         /// <summary>
