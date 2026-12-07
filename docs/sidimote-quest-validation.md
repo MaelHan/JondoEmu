@@ -235,3 +235,22 @@ regression suite passed 426/426. Primary server content was hot-reloaded;
 no duplicate server, no user foreground input. The unfinished quest does
 not increment the README totals; its final reward (9267 x10) is still
 unverified in the native client.
+
+
+## 7 December 2026: Entretien avec une Vampyre (1875)
+
+Authored the eleven-objective chain using native identifiers: Vanelle's
+prerequisite quest, four distinct resident interview marks, the spy and
+blood rose, five-room Manor, Anerice's rose exchange, Hinu's garlic,
+sanctuary and church, the Count's actual five-enemy encounter, victory-gated
+escort and final handover. New NPC cells are inferred from walkable native
+map geometry, not an official packet capture. The objective and reward
+links use the client catalogue. Six targeted regression tests passed; the
+426-test quest/dialogue suite passed before the final two targeted gate
+corrections. In the actual background client, quest acceptance, all four
+resident dialogues, the spy (12577/12578), the real rose in inventory and
+first-room entry (12579) are persisted. The QA character lacked a Manor key
+and keyring, so only the admission used a moderator travel shortcut. Four
+consecutive native dungeon victories proved the room progression to Anerice.
+The full boss/remaining objectives/reward must still be confirmed before
+incrementing the completion totals.

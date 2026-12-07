@@ -36,6 +36,7 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 3965, "map": 172758018, "reply": 33510, "solo": false, "monsters": [{"monster": 4932, "grade": 0}, {"monster": 4878, "grade": 0}, {"monster": 4879, "grade": 0}, {"monster": 4880, "grade": 0}, {"monster": 4881, "grade": 0}], "criterion": "Qa=1875&Qo>12585&Qo<12586&Ue!-1875005", "marks": -1875005, "why": "Entretien avec une Vampyre (1875), native client message/reply IDs and Dofus pour les noobs walkthrough. Inferred dialogue pairing and new actor cells; native end-to-end testing pending."},
   {"npc": 3888, "map": 181143554, "reply": 32998, "marks": -1863001, "monsters": [{"monster": 4898, "grade": 1}], "criterion": "Qa=1863&Qo>12415&Ue!-1863001", "byLevel": true, "solo": true, "why": "1863 Luis Gore attacks alone after receiving an Agrypnite; client NPC3888, monster4898, native response32998. Official quest guide DPLN."},
     { "npc": 4331, "map": 136316416, "reply": 38428,
       "monsters": [ { "monster": 3759, "grade": 0 } ],
