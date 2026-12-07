@@ -675,7 +675,7 @@ IDs are the authoritative evidence.
 These updated figures describe **our fork's additional validation**, not
 a claim that the upstream maintainers accepted these results.
 
-**Latest native verification:** quest **1873 (Un salaire germinable)** now has all 12 objectives, persisted completion and five reward items verified. **22 of 24 distinct Sidimote quest IDs are independently evidenced** (two more than the earlier run). Quest **1876 (La proliferation a cru)** also has all 18 objectives and its ten reward items verified. The displayed 23/24 estimate is retained provisionally rather than declaring 100% by adding an ID that might overlap the unidentified upstream baseline. Remaining individual native validations: **1883, 1884**.
+**Latest native verification:** quest **1873 (Un salaire germinable)** now has all 12 objectives, persisted completion and five reward items verified. **23 of 24 distinct Sidimote quest IDs are independently evidenced** (three more than the earlier run). Quest **1876 (La proliferation a cru)** also has all 18 objectives and its ten reward items verified. The displayed 23/24 estimate is retained provisionally rather than declaring 100% by adding an ID that might overlap the unidentified upstream baseline. Quest **1883 (Au pied du mur)** has all 24 objectives and five reward items verified. Remaining individual native validation: **1884 (Rituel oblige)**. The 23/24 count is now individually evidenced.
 
 <!-- fork-quest-qa:end -->
 
