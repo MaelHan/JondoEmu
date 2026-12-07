@@ -75,3 +75,20 @@ Both quest 1960 (Ça sent le gaz; **18/18**) and quest 1962 (**5/5**) were compl
 Fallanster spawned in the live Council room after his content reload, but the initial automated click missed the NPC collider. A corrected pixel offset in the guarded background native client opened him; replies 37077, 37387, 37385 completed objective 13901. Later replies 37391 and 37390 completed 13943 and 13944, consumed the Rathrosk escort follower, and opened the finale. The first return to the quarry gallery completed quest objective 13940 after the initial map snapshot; re-entering refreshed the conditional guards for combat 13941, which was genuinely won at 14:35:40. No direct quest completion or reward state injection.
 
 Original Forest statuses remain 3/4 quests and 28/39 objectives, while upstream all-quest coverage remains 732/1976 until the overlapping legacy quest IDs can be reconciled. Progress toward remaining quest 2451 continues through accepted 2192 and the 2442-2446 prerequisite chain. Raw evidence is in the local QA event journal.
+
+
+## Native prerequisite completions through 1781 (7 December 2026)
+
+Seven additional fully completed prerequisites, 47/47 objectives. Final native journal states and reward deltas are checked against the persisted QA event journal.
+
+| Quest ID | Objectives | XP | Kamas | Native completion time | Evidence |
+|---|---:|---:|---:|---|---|
+| 827 | 4/4 | 127,133 | 2,380 | 14:52:40 | Assistant of Otomai: four ordinary scaraleaf wing resources supplied to QA bag, consumed through native NPC hand-in; legal ferry to Wabbit Island verified afterward. |
+| 2192 | 12/12 | 86,155 | 1,776 | 14:48:48 | Pandala tavern fight; waterfall and cave stair interactions; visionary pint consumed; prophetic fire defeated in real combat; Surivitna dialogue. |
+| 2193 | 12/12 | 152,560 | 2,856 | 14:55:05 | Guipol duel; Captain Lily ferry paid 500 kamas after 827; Wabbit rescue combat and Ronald follower obtained then consumed at Wanald; final dialogue. |
+| 2194 | 9/9 | 76,280 | 1,428 | 15:21:38 | Eniripsa master and evil Dopeul combat; actual class statue prayer; Wally manuscript obtained and opened in native inventory; Lanseuft de Troille dialogue. |
+| 2195 | 8/8 | 152,560 | 2,856 | 15:23:45 | Dark Vlad dialogues, three-monster fight and second four-wave chafer fight won; exit dialogue teleported to enchanted edge; Ronald finale. |
+| 1462 | 1/1 | 76,280 | 1,428 | 15:24:22 | Ronald start, Meriana native conversation and reward. |
+| 1781 | 1/1 | 76,280 | 1,428 | 15:24:25 | Meriana starts Dofus Ocre quest; Otomai native greeting completes it; 2442 offered and accepted afterward. |
+
+The same boosted isolated QA character was used throughout. Administrative map travel was used to shorten travel between quest destinations; it does not count as a full natural travel route. Quest dialogue, item interactions, objective completion, fights and final rewards were verified natively. For quest 827 the four ordinary resources were supplied for QA rather than farmed. In the prophetic fire encounter, several real defeats preceded a successful safe-placement attempt; no instant-death mechanics were disabled. In quest 2194, the Eniripsa route was tested, not every class variant. The native background controller closed obstructing UI panels only inside the QA client. The primary server executable was not restarted for the conditional NPC refresh code change (7332d73; 963/963 server tests; fork main 2372e80). Quest 2442 was accepted via Otomai and reached objectives 18459 and 18460; the dungeon entry option requires further investigation. The Forest-specific count stays 3/4 and the inherited global 732/1976 stays unchanged until legacy ID overlap is resolved.
