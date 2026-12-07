@@ -651,24 +651,24 @@ played through.
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Sidimote | `██████░░░░` **58%** | 14/24 |
+| Sidimote | `██████░░░░` **63%** | 15/24 |
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `████████░░` **75%** | 3/4 |
-| **All quests** | **36.5%** | **722/1976** |
+| **All quests** | **36.6%** | **723/1976** |
 <!-- quest-status:end -->
 
 <!-- fork-quest-qa:start -->
-**Fork validation update (7 December 2026):** the figures above include nine
+**Fork validation update (7 December 2026):** the figures above include ten
 Sidimote quest chains completed through our **real native game client**
-since the upstream 5/24 snapshot: **1858, 1859, 1862, 1870, 1871, 1872,
+since the upstream 5/24 snapshot: **1858, 1859, 1862, 1863, 1870, 1871, 1872,
 1874, 1875 and 1882**. Each has a persisted completion and a checked reward.
 Their journal completion and item rewards are recorded in
 [the Sidimote native-client report](docs/sidimote-quest-validation.md).
 Quests **1860** and **1861** were also fully completed and their rewards
 verified during this fork's latest QA run, but are **not** added a second time
 because the original README did not identify its five baseline quest IDs.
-Unfinished quests (including 1863) are not counted here. Because the upstream
+Unfinished quests are not counted here. Because the upstream
 README does not identify its original five quest IDs, possible overlap means
 the fork-only *additive* total is provisional; the verified individual quest
 IDs are the authoritative evidence.
