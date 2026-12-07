@@ -283,6 +283,57 @@ namespace JondoFix
             throw new InvalidOperationException("No visible enabled UI target");
         }
 
+        /// <summary>Act only on the real, visible, enabled End Turn button of the current round.
+        /// No placement/ready, challenge selection, or generic click can acknowledge a QA turn.</summary>
+        public static string EndTurn(Action<int> beforeClick)
+        {
+            VisualElement label = null;
+            int round = -1;
+            foreach (var root in Roots())
+            {
+                Walk(root, 0, e =>
+                {
+                    if (e.name == "lbl_turnCount" && int.TryParse(TextOf(e), out int value)
+                        && Visible(Describe(e, ""))) round = value;
+                    if (e.name != "lbl_endTurn") return;
+                    string text = Plain(TextOf(e));
+                    if (text != "fin de tour" && text != "end turn" && text != "terminar turno" && text != "fin de turno" && text != "pasar turno") return;
+                    if (!Visible(Describe(e, text))) return;
+                    if (label != null && label.Pointer != e.Pointer)
+                        throw new InvalidOperationException("Ambiguous End Turn labels");
+                    label = e;
+                });
+            }
+            if (label == null || round < 1) throw new InvalidOperationException("No visible End Turn in a live turn");
+            // In 3.6.10.11 the text label is a sibling of the button, not its child.
+            // Resolve the actual hit target on the label's panel, then verify its ancestry.
+            var rect = Describe(label, "");
+            int x = rect.x + rect.w / 2, y = rect.y + rect.h / 2;
+            var panel = label.panel;
+            var point = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(x, y));
+            var picked = panel.Pick(point);
+            VisualElement button = null;
+            for (var at = picked; at != null; at = at.parent)
+                if (string.Equals(at.name, "btn_EndTurn", StringComparison.OrdinalIgnoreCase)) { button = at; break; }
+            if (button == null || !button.enabledInHierarchy || !ShownAll(button) || !picked.enabledInHierarchy)
+                throw new InvalidOperationException("End Turn is disabled or covered by another UI element");
+            beforeClick(round);
+            var system = new Event { type = EventType.MouseDown, mousePosition = point, button = 0, clickCount = 1 };
+            var down = PointerDownEvent.GetPooled(system);
+            down.target = picked.Cast<IEventHandler>();
+            picked.SendEvent(down);
+            down.Dispose();
+            if (picked.panel == panel)
+            {
+                system.type = EventType.MouseUp;
+                var up = PointerUpEvent.GetPooled(system);
+                up.target = picked.Cast<IEventHandler>();
+                picked.SendEvent(up);
+                up.Dispose();
+            }
+            return "btn_EndTurn round=" + round;
+        }
+
         private const string Accented = "áàâäãåéèêëíìîïóòôöõúùûüñçý";
         private const string Bare = "aaaaaaeeeeiiiiooooouuuuncy";
 

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Text.Json;
 using Jondo.Unity.Launcher;
+using JondoFix;
 using Jondo.Unity.World.Fights;
 
 namespace Jondo.Unity.Server.Network;
@@ -61,6 +62,64 @@ internal static class NativeQaCombatClock
             .Where(f => !f.IsMonster && !f.EsInvocado).ToArray();
         return humans.Length == 1 && humans[0].Id == characterId;
     }
+
+    private static readonly object TurnLock = new();
+    private static QaTurnIntent.Ticket? CurrentTicket;
+
+    // Called only by the actual combat turn announcement, never by a client request.
+    internal static void PublishTurn(FightInstance fight, Fighter fighter, GameSession? session)
+    {
+        lock (TurnLock)
+        {
+            bool enabled = Enabled(fight, fighter, session);
+            if (!enabled && CurrentTicket?.Fight != fight.FightId) return;
+            CurrentTicket = null;
+            try
+            {
+                string dir = QaTurnIntent.DirectoryForRoot(Paths.Root);
+                QaTurnIntent.Remove(QaTurnIntent.IntentPath(dir));
+                QaTurnIntent.Remove(QaTurnIntent.TicketPath(dir));
+                if (!enabled) return;
+                var ticket = new QaTurnIntent.Ticket(Guid.NewGuid().ToString("N"), fight.FightId,
+                    fight.RoundNumber, fight.TurnSlot, fighter.Id);
+                QaTurnIntent.Write(QaTurnIntent.TicketPath(dir), ticket);
+                CurrentTicket = ticket;
+            }
+            catch (Exception ex) { Program.LogDebug("[NativeQA] Turn ticket unavailable: " + ex.Message); }
+        }
+    }
+
+    internal static bool AcceptPass(FightInstance fight, Fighter fighter, GameSession session,
+        bool isAfk, bool harness)
+    {
+        bool eligible = Enabled(fight, fighter, session);
+        if (!eligible) return ShouldAccept(isAfk, harness, false, false);
+        lock (TurnLock)
+        {
+            var ticket = CurrentTicket;
+            bool same = ticket != null && ticket.Fight == fight.FightId && ticket.Round == fight.RoundNumber
+                && ticket.Slot == fight.TurnSlot && ticket.Character == fighter.Id;
+            if (!same) return !isAfk;
+            bool intent = false;
+            try
+            {
+                string dir = QaTurnIntent.DirectoryForRoot(Paths.Root);
+                intent = QaTurnIntent.Consume(dir, ticket!, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+                if (!isAfk || intent)
+                {
+                    CurrentTicket = null;
+                    QaTurnIntent.Remove(QaTurnIntent.TicketPath(dir));
+                }
+            }
+            catch (Exception ex) { Program.LogDebug("[NativeQA] Turn intent unavailable: " + ex.Message); }
+            if (isAfk && intent)
+                Program.LogDebug($"[NativeQA] Explicit native End Turn accepted for fight {fight.FightId}, round {fight.RoundNumber}, slot {fight.TurnSlot}.");
+            return ShouldAccept(isAfk, harness, true, intent);
+        }
+    }
+
+    internal static bool ShouldAccept(bool isAfk, bool harness, bool eligible, bool explicitIntent)
+        => !isAfk || (eligible ? explicitIntent : !harness);
 
     internal static int Duration(FightInstance fight, Fighter fighter, GameSession? session, int ordinary)
         => Enabled(fight, fighter, session) ? Math.Max(ordinary, TurnDeciseconds) : ordinary;

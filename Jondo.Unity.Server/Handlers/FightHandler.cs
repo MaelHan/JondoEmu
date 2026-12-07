@@ -2021,9 +2021,9 @@ namespace Jondo.Unity.Server.Handlers
                 if (await FinishPendingFightAsync(fight) || fight.State != FightState.Ongoing) return;
                 switch (request)
                 {
-                    case Game.FightTurnFinishRequest pass when !(pass.IsAfk && (ControlApi.TestKey.Length > 0
-                            || NativeQaCombatClock.Enabled(fight, fight.CurrentFighter, session)))
-                        && fight.CurrentFighter?.ControlledBy(session.CharacterId) == true:
+                    case Game.FightTurnFinishRequest pass when fight.CurrentFighter?.ControlledBy(session.CharacterId) == true
+                        && NativeQaCombatClock.AcceptPass(fight, fight.CurrentFighter, session,
+                            pass.IsAfk, ControlApi.TestKey.Length > 0):
                         await PassTurnOfAsync(session.Stream, fight);
                         break;
                     case Game.GameActionFightCastRequest cast:
@@ -3506,6 +3506,7 @@ namespace Jondo.Unity.Server.Handlers
             // A turret that has become its Steamer's since: its bar, before any turn starts.
             await HandOverWhatBecameHisAsync(fight);
 
+            NativeQaCombatClock.PublishTurn(fight, fighter, SessionRegistry.FindByCharacter(fighter.Id));
             await ATodosAsync(fight, new Game.FightTurnEvent(fighter.Id, duration,
                 fight.PlayingAdditional?.Id ?? "", carried, TurnTimeOverrideDeciseconds: null, fight.CurrentTurnIndex));
             fight.LastAnnouncedTurn = new FightInstance.AnnouncedTurn(

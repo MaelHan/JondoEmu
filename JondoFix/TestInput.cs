@@ -223,6 +223,30 @@ namespace JondoFix
                             request.Done.Set();
                         });
                         return;
+                    case "endturn":
+                        Then(() =>
+                        {
+                            try
+                            {
+                                // Re-check at execution, not only when the request was queued.
+                                if (!Active || !JondoFixMod.UseLocalRedirect || QaFocusState.IsFocused(Application.isFocused))
+                                    throw new InvalidOperationException("End Turn requires the opted-in background local QA client");
+                                string dir = QaTurnIntent.DirectoryForRoot(Environment.GetEnvironmentVariable("JONDO_EMULATOR_ROOT"));
+                                var ticket = QaTurnIntent.Read<QaTurnIntent.Ticket>(QaTurnIntent.TicketPath(dir));
+                                if (ticket == null) throw new InvalidOperationException("No announced local QA turn");
+                                string result = Interface.EndTurn(round =>
+                                {
+                                    if (round != ticket.Round || QaFocusState.IsFocused(Application.isFocused))
+                                        throw new InvalidOperationException("The visible turn or focus has changed");
+                                    QaTurnIntent.Write(QaTurnIntent.IntentPath(dir),
+                                        new QaTurnIntent.Intent(ticket, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
+                                });
+                                request.Reply = "ok requested " + result;
+                            }
+                            catch (Exception ex) { request.Reply = "error: " + ex.Message; }
+                            request.Done.Set();
+                        });
+                        return;
                     case "uiclick":
                     case "uisubmit":
                         Then(() =>
