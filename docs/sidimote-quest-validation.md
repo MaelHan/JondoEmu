@@ -18,6 +18,8 @@ repository's official completion totals.
 | 1861 - Les morts vivants | Complete: all 13 native objectives, laboratory interactive elements, actual Maciens and Nelween combat victories, three later samples, final NPC reports and three of reward item 2321. |
 | 1862 - L'entree des artistes | Complete: all 17 objectives, three native clue props, two south trail props, Bwork ambush combat, discovered rooms and lever, cultist dialogues, ritual victory against three Sectarians and three Shushu Rav, final Inspector Gad Jayte report, reward item 13737 x1. |
 
+| 1863 - Champallucination | In progress: real native mushroom gathering, stew, hallucination dialogue chain, acceptance, and 20 Fungus remains from actual combat. Three persisted objectives (12403-12405). Handover blocked by a double debit; corrected, but no final completion or reward claimed. |
+
 ## Quest 1882: observed cumulative progress
 
 Eight consecutive victories against native monster groups advanced the four
@@ -211,3 +213,62 @@ user's hardware mouse or keyboard. Travel between quest scenes sometimes
 used an authorized moderator teleport, so these results prove the complete
 objective and reward chains, not an uninterrupted journey through all
 intermediate map passages.
+
+
+## 7 December 2026: Champallucination restoration and native regression
+
+The QA character Tebesvalidation held exactly 20 real Fungus remains (18812)
+and objectives 12403, 12404 and 12405 were persisted. The first handover
+reply 32965 was absent because it incorrectly required its own objective
+12406 to be complete. After changing the prerequisite to 12405 and hot
+reloading the primary server, the real client offered the reply. Selecting
+it consumed the 20 remains without completing 12406: the dialogue took
+items before the native delivery objective could consume them. Six delivery
+choices were corrected to leave consumption solely to the quest engine.
+Seven bindings for existing native delivery or talk objectives now specify
+order instead of a second completion mechanism. The remaining authored
+researcher dialogues, ten Agrypnite gathering sites, Luis Gore encounter,
+well interaction and village NPCs were preserved. The final research reply
+requires all eleven investigation and delivery objectives and the actual
+Luis Gore victory mark. The targeted and broader quest/NPC-dialogue
+regression suite passed 426/426. Primary server content was hot-reloaded;
+no duplicate server, no user foreground input. The unfinished quest does
+not increment the README totals; its final reward (9267 x10) is still
+unverified in the native client.
+
+
+## 7 December 2026: Entretien avec une Vampyre (1875)
+
+Authored the eleven-objective chain using native identifiers: Vanelle's
+prerequisite quest, four distinct resident interview marks, the spy and
+blood rose, five-room Manor, Anerice's rose exchange, Hinu's garlic,
+sanctuary and church, the Count's actual five-enemy encounter, victory-gated
+escort and final handover. New NPC cells are inferred from walkable native
+map geometry, not an official packet capture. The objective and reward
+links use the client catalogue. Six targeted regression tests passed; the
+426-test quest/dialogue suite passed before the final two targeted gate
+corrections. In the actual background client, quest acceptance, all four
+resident dialogues, the spy (12577/12578), the real rose in inventory and
+first-room entry (12579) are persisted. The QA character lacked a Manor key
+and keyring, so only the admission used a moderator travel shortcut. Four
+consecutive native dungeon victories proved the room progression to Anerice.
+The remaining boss combat was completed after a reconnect of the isolated
+QA client (no foreground input). All five Manor rooms had actual victories,
+and the native exit awarded objective 12580. Anerice accepted and consumed
+the blood rose (12581), Hinu gave garlic, the real skeleton passage opened
+the sanctuary (12582), the old vampire dialogue advanced 12583, the real
+church passage advanced 12584, the Count's interior dialogue advanced
+12585, and the exterior passage opened the scripted fight against the Count
+and four ghouls. The actual combat victory supplied the native escort item
+18887. The first capture reply erroneously gave another copy; this was
+corrected by requiring the already-earned item and removing the redundant
+grant. The native capture reply completed 12586. The real final Vanelle
+dialogue consumed one escort item, closed quest 1875 and increased reward
+item 19069 from zero to three. A duplicate created before the correction
+remains on the QA character; no direct inventory cleanup or fabricated
+progress was performed. The corrected capture grant has a regression
+assertion; the full fresh chain after the final correction has not yet been
+replayed. The completed objective and reward chain is counted once in the
+fork's provisional totals; normal key/keyring admission was not tested.
+Native proof: 2026-12-07 01:19:53, persisted completion (0, '', 1,
+1796602793), reward delta +3, follower delta -1.
