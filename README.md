@@ -669,6 +669,9 @@ The earlier additive estimate of 23/24 (731/1976 overall) did not identify all f
 **Evil Forest native-client QA (7 December 2026):** 1/4 individually completed, 19/39 objectives verified across the four quests. Quest 2450 completed and paid 1,190 kamas and 63,566 XP; 2452 has 5/11 and 2453 has 8/11 objectives persisted. Quest 2451 remains gated by its quest-chain prerequisites. Corrected the Black Tree interior discovery (18560); confirmed in the actual client. See [the native-client report](docs/evil-forest-quest-validation.md).
 
 The inherited 3/4 estimate and overall 732/1976 remain unchanged: the inherited quest IDs were not enumerated, so the new individual completion may overlap. Do not count partial quests, or add the same quest twice. Sidimote remains 24/24 (100%).
+
+
+**Follow-up (7 December 2026):** six prerequisite quests (231, 232, 1958, 1959, 2009, 1969) completed with verified native rewards; 439 accepted; 1960 active at 1/18. Quest 2451 remains gated. Scoped background-QA combat clock (98f1dc7) passed the full publication gate on retry (7,889 tests). Fallanster presence fix (a95b1ec) passed five regression cases. Neither new fix has been activated on the primary server yet: the native client became foreground and its input guard refused the reload; the live content file was restored. No area count changed, because prerequisite coverage may overlap the inherited totals.
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
