@@ -668,12 +668,19 @@ The earlier additive estimate of 23/24 (731/1976 overall) did not identify all f
 <!-- fork-quest-qa:end -->
 
 <!-- evil-forest-qa:start -->
-**Evil Forest native-client QA (7 December 2026):** 1/4 individually completed, 19/39 objectives verified across the four quests. Quest 2450 completed and paid 1,190 kamas and 63,566 XP; 2452 has 5/11 and 2453 has 8/11 objectives persisted. Quest 2451 remains gated by its quest-chain prerequisites. Corrected the Black Tree interior discovery (18560); confirmed in the actual client. See [the native-client report](docs/evil-forest-quest-validation.md).
+**Evil Forest native-client QA (7 December 2026): 3/4 whole quests completed and reward-verified; 28/39 individual objectives.** The fork's own isolated QA character finished quests 2450, 2452 and 2453 from ordinary interactions and actual combat in the native client. Quest 2451 remains blocked by its official quest-chain prerequisite 2446 and earlier required quests (no quest flags injected).
 
-The inherited 3/4 estimate and overall 732/1976 remain unchanged: the inherited quest IDs were not enumerated, so the new individual completion may overlap. Do not count partial quests, or add the same quest twice. Sidimote remains 24/24 (100%).
+| Forest quest | Native objectives | Native conclusion and reward |
+|---|---:|---|
+| 2450 | 6/6 | Completed: +1,190 kamas and +63,566 XP; quest item use verified |
+| 2451 | 0/11 | Not accepted: prerequisite chain incomplete |
+| 2452 | 11/11 | Completed: +2,215,499 XP, +25,480 kamas, 5 quest items (26317); five real Malter battles, including the three-wave fight |
+| 2453 | 11/11 | Completed: +2,215,499 XP, +25,480 kamas, 5 quest items (26318); two real ritual battles, a live glyph/Putrefaction failure and subsequent win, herd follower delivered |
+| **Native total** | **28/39** | **3/4 quests fully validated**, previously 1/4 and 19/39 |
 
+See [the detailed native quest validation report](docs/evil-forest-quest-validation.md). This advances independent in-game verification by **two whole quests and nine objectives**, not by presumed upstream coverage. The inherited area estimate already reads 3/4 (75%) and all-quests 732/1976 (37.0%); retain these aggregate numbers rather than counting possibly overlapping completed quest IDs twice.
 
-**Follow-up (7 December 2026):** six prerequisite quests (231, 232, 1958, 1959, 2009, 1969) completed with verified native rewards; 439 accepted; 1960 active at 1/18. Quest 2451 remains gated. Scoped background-QA combat clock (98f1dc7) passed the full publication gate on retry (7,889 tests). Fallanster presence fix (a95b1ec) passed five regression cases. Neither new fix has been activated on the primary server yet: the native client became foreground and its input guard refused the reload; the live content file was restored. No area count changed, because prerequisite coverage may overlap the inherited totals.
+**Prerequisites and remaining work:** six prerequisite quests 231, 232, 1958, 1959, 2009 and 1969 completed with verified rewards; 439 accepted; 1960 at 1/18. Quest 2451 requires objective 18502 in 2446, following 2442-2445 and their prerequisites. Fallanster's missing appearance was fixed in commit a95b1ec and its revised NPC content reloaded on the primary at approximately 14:01 with a rollback backup; native appearance and final dialogue remain unverified. The opt-in background-QA combat clock (98f1dc7) passed 7,889 tests but its staged executable has **not** been deployed to the primary. Native background input was guarded against foreground activation throughout.
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs

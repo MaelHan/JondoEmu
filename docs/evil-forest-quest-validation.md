@@ -6,9 +6,9 @@
 |---|---:|---|
 | 2450 | 6/6 | Finished; journal timestamp 1796645213; +1,190 kamas, +63,566 XP |
 | 2451 | 0/11 | Not accepted; requires objective 18502 of quest 2446, itself gated by the preceding quest chain |
-| 2452 | 5/11 | Active; first Malter encounter won; remaining objectives 18587–18592 |
-| 2453 | 8/11 | Active; remaining objectives 18562–18564 |
-| Total | 19/39 | 1/4 individually completed |
+| 2452 | 11/11 | Completed at 14:12:26; +25,480 kamas, +2,215,499 XP; 26317 x5 |
+| 2453 | 11/11 | Completed at 14:18:04; +25,480 kamas, +2,215,499 XP; 26318 x5 |
+| Total | 28/39 | 3/4 individually completed |
 
 Quest 2450: ordinary materials 14278, 746, 2268 handed over; waiting gate observed; pendulum 26670 received; final item use entered the maze (220987393), completed the quest and paid the recorded rewards.
 
@@ -46,4 +46,18 @@ Native client journal and reward deltas:
 
 Commit 98f1dc7 adds an opt-in, exact-account/character, loopback solo-PvM QA clock, off by default. The configured local QA character may receive 120 seconds per turn and server ignores the premature client AFK request; normal fights, PvP and group fights excluded. 26 targeted tests passed. First general suite run: five Dream-related failures, 6655/6660 passed. Separate Dream rerun: 42/42. Full publication retry: 6660 general + 36 connection + 232 game protocol + 961 server = 7889 passing, zero failures. The new executable is staged, not deployed or verified in the native client. Additional targeted rerun covering the clock and Fallanster: 14/14.
 
-No claims of Forest quest 2452/2453 completion: still 5/11 and 8/11; 2451 not accepted. The zone inherited estimate stays 3/4 and global count 732/1976 until overlap is resolved. The QA client was foreground at the last check; no physical input, forced focus change or further native input was sent.
+At the time of the prerequisite follow-up, 2452 was still 5/11 and 2453 8/11; both have since been fully completed (see native-client completion follow-up below). Quest 2451 is not accepted. The zone inherited estimate stays 3/4 and global count 732/1976 until overlap is resolved. The QA client was foreground at the last check; no physical input, forced focus change or further native input was sent.
+
+
+## Native-client completion follow-up: two more quests fully validated (7 December 2026)
+
+The first-pass encounter descriptions above are retained as chronological diagnostics. Subsequent actual gameplay completed **2452 and 2453** with the same test account and client. No database quest-completion writes, forced victory or direct reward injections were used. The background client remained guarded against focus stealing.
+
+| Quest | Final native test | Journal and item / reward evidence |
+|---|---|---|
+| 2452 | 18587 at 14:04:51 (Maltrios), 18588 at 14:05:20 (Malépiks), 18589 at 14:07:02 (Malalfas), 18590 at 14:12:20 (three waves), 18591 dialogue at 14:12:23, 18592 at 14:12:26 | Quest finished, item 26317 increased 0 -> 5; +25,480 kamas, +2,215,499 XP |
+| 2453 | First ritual fight vs 6940 won 14:13:15; second fight vs 6939 failed by Putrefaction instant kill and was retried at range; won at 14:16:33; 18562 completed, 18563 at 14:16:40, herd follower 26799 acquired 14:18:01; 18564 at 14:18:03 | Quest finished 14:18:04, herd follower consumed, item 26318 increased 0 -> 5; +25,480 kamas, +2,215,499 XP |
+
+Second fight of 2453 respects the real Abomination's six-Putrefaction instant-death mechanic. The first native attempt was defeated at 14:13:40; after moving outside the brown cross glyph and fighting at range, two actual spell casts won the second attempt. The panicked bouftou NPC 6747 uses two conditional spawn cells on the same map: cell 342 during the fusion and cell 300 after 18563, when the herd is available. The QA controller now clicks its active cell 300 instead of the obsolete prior phase; dialogue 68254 granted the follower 26799, which was consumed on turn-in to Yeleka Yrehn.
+
+The missing Fallanster NPC spawn correction (commit a95b1ec) was reloaded on the **primary** at about 14:01 after the foreground safety check passed, with a live backup at Maintenance/Backups/fallanster-live-20261207-140149.json; **native dialogue verification remains pending**. The QA combat clock executable remains staged, not live. The inherited aggregate 3/4 Evil Forest and 732/1976 all-quests are unchanged to avoid overlap; the independently tested native quests increased from one to three, and verified objective coverage increased from 19/39 to 28/39.
