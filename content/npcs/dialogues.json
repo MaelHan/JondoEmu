@@ -76464,7 +76464,8 @@
         { "quest": 2444, "objective": 18484, "pending": 18485, "message": 50637 },
         { "quest": 2444, "objective": 18483, "pending": 18484, "message": 50637 },
         { "quest": 2444, "afterElement": -2444002, "message": 50635 },
-        { "quest": 2444, "objective": 18481, "pending": 18482, "message": 50646 },
+        { "quest": 2444, "objective": 18481, "pending": 18482, "afterElement": -2444003, "message": 50646 },
+        { "quest": 2444, "objective": 18481, "pending": 18482, "message": 50644 },
         { "quest": 2444, "objective": 18578, "pending": 18481, "message": 50643 },
         { "quest": 2444, "objective": 18479, "pending": 18578, "message": 50640 }
       ],
@@ -76497,7 +76498,7 @@
         {
           "message": 50644,
           "choices": [
-            { "reply": 67887, "next": 50645 }
+            { "reply": 67887, "next": 50645, "quest": 2444, "afterObjective": 18481, "beforeObjective": 18482, "beforeElement": -2444003, "takes": 26369, "marks": -2444003 }
           ]
         },
         {
@@ -76509,7 +76510,7 @@
         {
           "message": 50646,
           "choices": [
-            { "reply": 67890, "quest": 2444, "afterObjective": 18481, "beforeElement": -2444002 }
+            { "reply": 67890, "quest": 2444, "afterObjective": 18481, "afterElement": -2444003, "beforeElement": -2444002 }
           ]
         },
         {
