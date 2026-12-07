@@ -684,6 +684,9 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 
 **Quest 1960 + 1962 native follow-up (7 Dec 2026, 14:26–14:36):** Quest 1960, Ça sent le gaz, now **18/18** completed (+60,031 XP, +1,326 kamas). Quest 1962 now **5/5** completed (+43,077 XP, +888 kamas). Real fights, NPC dialogue and quest items and final rewards were verified on the same isolated native test client. Quest 2192 has been accepted next. These are **two additional prerequisite completions**, not two additional Forest quests. Forest stays 3/4 (28/39 objectives), and the inherited global 732/1976 is retained to avoid double-counting unknown historical coverage.
+
+
+**Further native prerequisite completions (7 December 2026, through 15:24):** Seven further prerequisites completed in the native client, with actual final XP and kama deltas checked: 827, 2192, 2193, 2194, 2195, 1462 and 1781 (**47/47 objectives**). The 2442–2446 chain is now unlocked; 2442 is accepted and at 2/13. The remaining Forest quest 2451 still requires objective 18502 of 2446. Forest remains 3/4 (28/39), and the inherited overall 732/1976 count is retained pending legacy overlap resolution. See the detailed report for exact rewards and test caveats.
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
