@@ -73854,11 +73854,12 @@
           "message": 50515,
           "choices": [
             { "reply": 67777 },
+            { "reply": 67773 },
             { "reply": 67774 }
           ]
         }
       ],
-      "why": "As the official server says it, with no quest under way.",
+      "why": "Official captured opening, supplemented with the native individual key reply 67773 (Darle la llave.) from Gobmelia's NPC template. Keyring and individual key availability are checked independently by DungeonHandler.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {
