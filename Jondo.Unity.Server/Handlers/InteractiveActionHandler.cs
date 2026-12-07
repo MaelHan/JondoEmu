@@ -362,8 +362,7 @@ namespace Jondo.Unity.Server.Handlers
                 Console.WriteLine($"[InteractiveMessages] Element {elementId} on {mapId}: «{said.Criterion}» not met.");
                 return;
             }
-            bool took = said.UpTo.Count > 0 && InteractiveMessages.Took(SessionContext.State.CharacterId, mapId, elementId);
-            var gifts = InteractiveMessages.HandOut(said, Equipment.HowMany, took);
+            var gifts = InteractiveMessages.HandOut(said, Equipment.HowMany);
             if (gifts.Length == 0) return;
 
             // A handcrafted quest recipe is a genuine trade: no ingredient is spent unless
@@ -376,6 +375,8 @@ namespace Jondo.Unity.Server.Handlers
                     Console.WriteLine($"[InteractiveMessages] Element {elementId} on {mapId}: missing {quantity}x{ingredient}.");
                     return;
                 }
+            if (said.UpTo.Count > 0 && InteractiveMessages.Took(SessionContext.State.CharacterId, mapId, elementId, said.RespawnSeconds))
+                return;
             foreach (var (ingredient, quantity) in said.Takes)
                 if (!await Equipment.TakeAsync(stream, ingredient, quantity)) return;
 

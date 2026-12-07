@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -67,6 +67,9 @@ namespace Jondo.Unity.Server.Managers
             /// opaline corals of the sunken ruins, one per coral (quest 1743).
             /// </summary>
             public IReadOnlyDictionary<int, int> UpTo { get; init; } = new Dictionary<int, int>();
+
+            /// <summary>Seconds before a capped resource can be collected again; zero retains the one-time rule.</summary>
+            public int RespawnSeconds { get; init; }
 
             /// <summary>
             /// The interactive type it is declared with («type»), the client's name for it on hover;
@@ -175,6 +178,7 @@ namespace Jondo.Unity.Server.Managers
                         Gives = gives,
                         Takes = Gifts(row, "takes"),
                         UpTo = Caps(row),
+                        RespawnSeconds = Math.Max(0, (int)Number(row, "respawnSeconds")),
                         Cases = cases,
                         Type = (int)Number(row, "type"),
                         Criterion = row.TryGetProperty("criterion", out var criterion)
@@ -217,14 +221,26 @@ namespace Jondo.Unity.Server.Managers
             return handed.ToArray();
         }
 
-        private static readonly ConcurrentDictionary<(long Character, long Map, int Element), bool> _took = new();
+        private static readonly ConcurrentDictionary<(long Character, long Map, int Element), DateTimeOffset> _took = new();
 
         /// <summary>
-        /// Whether this character already took his share from this element; marks it taken. Kept for
-        /// the server's life, as the opened elements are.
+        /// Atomically reserves a capped resource share per character and map element. By default it
+        /// remains taken for the server lifetime; an authored cooldown permits later harvests.
         /// </summary>
-        public static bool Took(long character, long mapId, int elementId)
-            => !_took.TryAdd((character, mapId, elementId), true);
+        public static bool Took(long character, long mapId, int elementId, int respawnSeconds = 0,
+                                DateTimeOffset? now = null)
+        {
+            var key = (character, mapId, elementId);
+            var instant = now ?? DateTimeOffset.UtcNow;
+            var until = respawnSeconds > 0 ? instant.AddSeconds(respawnSeconds) : DateTimeOffset.MaxValue;
+            while (true)
+            {
+                if (_took.TryAdd(key, until)) return false;
+                if (!_took.TryGetValue(key, out var previous)) continue;
+                if (previous > instant) return true;
+                if (_took.TryUpdate(key, until, previous)) return false;
+            }
+        }
 
         private static readonly ConcurrentDictionary<(long Character, long Map), int> _pulled = new();
 
