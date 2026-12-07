@@ -324,3 +324,15 @@ hits still respect immunity. The native spell-chain regression confirms
 immunity to ordinary attacks. Quest/dialogue suite: 436 passed; targeted
 combat regression: 16 passed. The first client furnace attempt did not
 win. Final weapon and reward 9263 x10 not yet validated; no count change.
+
+
+### 1864 — full native-client completion (2026-12-07 02:20:20)
+
+- Deployed the tested furnace engine fix on the primary server; first launcher restart failed and rolled back safely, second deployment succeeded, SHA256 6CEC053987FB31F17CE12E03366A7A972B7384977008711C4E7EF6ABD838E7D6.
+- Entire publication suite: 7865 passed (6636 general, 36 connection, 232 game protocol, 961 server); no failures.
+- Native combat: quest objective 12430 advanced after the actual furnace victory, using proximity-triggered self-damage, without a damage command. Inert sword consumed, reanimated sword received.
+- Travel to 180486656 and real interactive 510920: objectives 12431 and 12432; reanimated sword consumed, flame sword 18853 received.
+- NPC 3895, reply 33033: objective 12433 closed the quest, journal (0, "", 1, 1796606420). Reward template 9263 quantity increased from 1 to 11; flame sword retained.
+- Earlier objectives 12422 through 12429 were completed in the same journal before the engine repair. QA used moderator map travel shortcuts, and the current fishing success is deterministic rather than the measured official random retry behavior. Thus the complete objective/reward chain is validated, not perfect travel or RNG parity.
+- Evidence: Maintenance/QA/live-dungeon-results.jsonl, native-furnace-victory and native-completion-reward.
+- Fork tally: Sidimote 16/24; global 724/1976 (provisional upstream baseline).
