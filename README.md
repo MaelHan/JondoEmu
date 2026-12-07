@@ -674,6 +674,9 @@ the fork-only *additive* total is provisional; the verified individual quest
 IDs are the authoritative evidence.
 These updated figures describe **our fork's additional validation**, not
 a claim that the upstream maintainers accepted these results.
+
+**Latest native verification:** quest **1873 (Un salaire germinable)** now has all 12 objectives, persisted completion and five reward items verified. **21 of 24 distinct Sidimote quest IDs are independently evidenced** (one more than the previous run). The displayed 23/24 estimate is retained provisionally rather than declaring 100% by adding an ID that might overlap the unidentified upstream baseline. Remaining individual native validations: **1876, 1883, 1884**.
+
 <!-- fork-quest-qa:end -->
 
 - ✅ Quests handed over by NPCs
