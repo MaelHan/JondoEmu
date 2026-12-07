@@ -200,12 +200,12 @@ namespace Jondo.Unity.Server.Handlers
             if (!Managers.AbyssalBase.MayPass(mapId, route.ElementId))
                 return;
 
-            int landed = await TeleportHandler.ToMapAsync(
-                stream, route.DestinationMapId, route.DestinationCellId);
+            var (toMap, toCell) = TeleportHandler.ResolveDestination(route, Managers.ItemCriteria.Holds);
+            int landed = await TeleportHandler.ToMapAsync(stream, toMap, toCell);
             if (landed >= 0)
             {
                 Console.WriteLine($"[Teleport] Cell {cellId}, element {route.ElementId}: " +
-                                  $"{mapId} -> {route.DestinationMapId}, cell {landed}.");
+                                  $"{mapId} -> {toMap}, cell {landed}.");
             }
         }
 

@@ -56,6 +56,18 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 4001, "map": 172490754, "opening": 28098, "lines": [{"message": 28098, "choices": [{"reply": 33727, "criterion": "PL>159&Qa!1883&Qf!1883", "next": 28099}]}, {"message": 28099, "choices": [{"reply": 33726, "criterion": "PL>159&Qa!1883&Qf!1883", "startsQuest": 1883, "params": [[34, 1883]], "gives": 19099}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4001, "map": 172492290, "opening": 28100, "lines": [{"message": 28100, "choices": [{"reply": 33729, "criterion": "Qa=1883&Qo<12680&Qo>12673", "next": 28101}]}, {"message": 28101, "choices": [{"reply": 33728, "quest": 1883, "beforeObjective": 12680, "completes": 12680, "params": [[30, 12680]], "criterion": "Qa=1883&Qo<12680&Qo>12673"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4001, "map": 176820229, "opening": 28102, "lines": [{"message": 28102, "choices": [{"reply": 33731, "quest": 1883, "beforeObjective": 12682, "completes": 12682, "params": [[30, 12682]], "criterion": "Qa=1883&Qo<12682&Qo>12681"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4001, "map": 176819201, "opening": 28103, "lines": [{"message": 28103, "choices": [{"reply": 33734, "criterion": "Qa=1883&Qo<12684&Qo>12683", "next": 28104}]}, {"message": 28104, "choices": [{"reply": 33733, "quest": 1883, "beforeObjective": 12684, "completes": 12684, "params": [[30, 12684]], "criterion": "Qa=1883&Qo<12684&Qo>12683"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4001, "map": 176818181, "opening": 28105, "lines": [{"message": 28105, "choices": [{"reply": 33736, "quest": 1883, "beforeObjective": 12688, "completes": 12688, "params": [[30, 12688]], "criterion": "Qa=1883&Qo<12688&Qo>12687"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 3945, "map": 178783240, "opening": 28108, "lines": [{"message": 28108, "choices": [{"reply": 33744, "criterion": "Qa=1883&Qo<12690&Qo>12689", "next": 28109}]}, {"message": 28109, "choices": [{"reply": 33743, "criterion": "Qa=1883&Qo<12690&Qo>12689", "next": 28110}]}, {"message": 28110, "choices": [{"reply": 33742, "quest": 1883, "beforeObjective": 12690, "completes": 12690, "params": [[30, 12690]], "criterion": "Qa=1883&Qo<12690&Qo>12689", "next": 28111}]}, {"message": 28111, "choices": [{"reply": 33746, "quest": 1883, "beforeObjective": 12691, "completes": 12691, "params": [[30, 12691]], "criterion": "Qa=1883&Qo<12691&Qo>12690&PO>991,4", "next": 28112}]}, {"message": 28112, "choices": [{"reply": 33745, "criterion": "Qa=1883&Qo>12691&Qo<12692"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed.", "openings": [{"criterion": "Qa=1883&Qo<12691&Qo>12690", "message": 28111}]},
+    {"npc": 4003, "map": 219414536, "opening": 28139, "lines": [{"message": 28139, "choices": [{"reply": 33777, "criterion": "Qa=1883&Qo<12702&Qo>12701", "next": 28139, "marks": -188301, "beforeElement": -188301}, {"reply": 33776, "criterion": "Qa=1883&Qo<12702&Qo>12701", "buyPrice": 1000, "beforeElement": -188302, "marks": -188302, "next": 28140}, {"reply": 33776, "criterion": "Qa=1883&Qo<12702&Qo>12701", "afterElement": -188302, "next": 28140}]}, {"message": 28140, "choices": [{"reply": 33775, "criterion": "Qa=1883&Qo<12702&Qo>12701", "next": 28141}]}, {"message": 28141, "choices": [{"reply": 33774, "criterion": "Qa=1883&Qo<12702&Qo>12701", "next": 28142}]}, {"message": 28142, "choices": [{"reply": 33773, "quest": 1883, "beforeObjective": 12702, "completes": 12702, "params": [[30, 12702]], "criterion": "Qa=1883&Qo<12702&Qo>12701", "next": 28143}]}, {"message": 28143, "choices": [{"reply": 33772, "criterion": "Qf=1883&Qa!1884&Qf!1884", "startsQuest": 1884, "params": [[34, 1884]]}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed.", "openings": [{"criterion": "Qf=1883&Qa!1884&Qf!1884", "message": 28143}]},
+    {"npc": 4005, "map": 176685059, "opening": 28144, "lines": [{"message": 28144, "choices": [{"reply": 33781, "criterion": "Qa=1884&Qo<12705&Qo>12704", "next": 28145}]}, {"message": 28145, "choices": [{"reply": 33780, "criterion": "Qa=1884&Qo<12705&Qo>12704", "next": 28146}]}, {"message": 28146, "choices": [{"reply": 33779, "criterion": "Qa=1884&Qo<12705&Qo>12704", "next": 28147}]}, {"message": 28147, "choices": [{"reply": 33778, "quest": 1884, "beforeObjective": 12705, "completes": 12705, "params": [[30, 12705]], "criterion": "Qa=1884&Qo<12705&Qo>12704"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4001, "map": 176818433, "opening": 28155, "lines": [{"message": 28155, "choices": [{"reply": 33790, "quest": 1884, "beforeObjective": 12707, "completes": 12707, "params": [[30, 12707]], "criterion": "Qa=1884&Qo<12707&Qo>12706"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
+    {"npc": 4006, "map": 212861955, "opening": 28160, "lines": [{"message": 28160, "choices": [{"reply": 33802, "criterion": "Qa=1884&Qo<12711&Qo>12710", "next": 28161}]}, {"message": 28161, "choices": [{"reply": 33801, "criterion": "Qa=1884&Qo<12711&Qo>12710", "next": 28162}]}, {"message": 28162, "choices": [{"reply": 33800, "criterion": "Qa=1884&Qo<12711&Qo>12710", "next": 28163}]}, {"message": 28163, "choices": [{"reply": 33799, "quest": 1884, "beforeObjective": 12711, "completes": 12711, "params": [[30, 12711]], "criterion": "Qa=1884&Qo<12711&Qo>12710", "next": 28164}]}, {"message": 28164, "choices": [{"reply": 33797, "criterion": "Qa=1884&Qo<12712&Qo>12711"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed.", "openings": [{"criterion": "Qa=1884&Qo<12712&Qo>12711", "message": 28164}]},
+    {"npc": 4001, "map": 212861955, "opening": 28166, "lines": [{"message": 28166, "choices": [{"reply": 33811, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28167}]}, {"message": 28167, "choices": [{"reply": 33809, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28168}]}, {"message": 28168, "choices": [{"reply": 33810, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28169}]}, {"message": 28169, "choices": [{"reply": 33808, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28170}]}, {"message": 28170, "choices": [{"reply": 33807, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28171}]}, {"message": 28171, "choices": [{"reply": 33806, "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28172}]}, {"message": 28172, "choices": [{"reply": 33805, "quest": 1884, "beforeObjective": 12713, "completes": 12713, "params": [[30, 12713]], "criterion": "Qa=1884&Qo<12713&Qo>12712", "next": 28173}]}, {"message": 28173, "choices": [{"reply": 33813, "criterion": "Qa=1884&Qo<12714&Qo>12713"}, {"reply": 33804, "criterion": "Qa=1884&Qo<12714&Qo>12713"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed.", "openings": [{"criterion": "Qa=1884&Qo<12714&Qo>12713", "message": 28173}]},
+    {"npc": 4007, "map": 212861955, "opening": 28175, "lines": [{"message": 28175, "choices": [{"reply": 33817, "criterion": "Qa=1884&Qo<12715&Qo>12714", "next": 28176}]}, {"message": 28176, "choices": [{"reply": 33816, "criterion": "Qa=1884&Qo<12715&Qo>12714", "next": 28177}]}, {"message": 28177, "choices": [{"reply": 33815, "criterion": "Qa=1884&Qo<12715&Qo>12714", "next": 28178}]}, {"message": 28178, "choices": [{"reply": 33814, "quest": 1884, "beforeObjective": 12715, "completes": 12715, "params": [[30, 12715]], "criterion": "Qa=1884&Qo<12715&Qo>12714"}]}], "why": "Native 3.6.10.11 catalogue, map elements and NPC templates; route cross-checked with https://www.dofuspourlesnoobs.com/au-pied-du-mur.html and https://www.dofuspourlesnoobs.com/rituel-oblige.html. Unmeasured cells and dialogue graph reconstructed."},
     {"npc": 3893, "map": 180356610, "opening": 27333, "lines": [{"message": 27333, "choices": [{"reply": 32822, "criterion": "PL>169&Qa!1876&Qf!1876", "next": 27334}]}, {"message": 27334, "choices": [{"reply": 32821, "criterion": "PL>169&Qa!1876&Qf!1876", "next": 27335}]}, {"message": 27335, "choices": [{"reply": 32820, "criterion": "PL>169&Qa!1876&Qf!1876", "startsQuest": 1876, "params": [[34, 1876]]}, {"reply": 32824, "criterion": "Qa=1876&Qo<12591&Qo>12590", "next": 27336}]}, {"message": 27336, "choices": [{"reply": 32823, "quest": 1876, "beforeObjective": 12591, "completes": 12591, "params": [[30, 12591]], "criterion": "Qa=1876&Qo<12591&Qo>12590"}]}], "why": "Native 3.6.10.11 catalogue, NPC templates, interactive element IDs and base loot table; https://www.dofuspourlesnoobs.com/la-proliferation-a-cru.html. Dialogue links, sample consumption and actor cells are reconstructed, pending native validation.", "openings": [{"criterion": "Qa=1876&Qo<12591&Qo>12590", "message": 27335}]},
     {"npc": 3893, "map": 181143558, "opening": 27336, "lines": [{"message": 27336, "choices": [{"reply": 32826, "quest": 1876, "beforeObjective": 12595, "completes": 12595, "params": [[30, 12595]], "criterion": "Qa=1876&Qo<12595&Qo>12592&Qo>12593&Qo>12594", "next": 27337}]}, {"message": 27337, "choices": [{"reply": 32829, "quest": 1876, "beforeObjective": 12596, "completes": 12596, "params": [[30, 12596]], "criterion": "Qa=1876&Qo<12596&Qo>12595", "next": 27338}]}, {"message": 27338, "choices": [{"reply": 32828, "quest": 1876, "afterObjective": 12596, "next": 27339}]}, {"message": 27339, "choices": [{"reply": 32827, "quest": 1876, "afterObjective": 12596, "beforeObjective": 12599}, {"reply": 32832, "criterion": "Qa=1876&Qo<12600&Qo>12599", "next": 27340}]}, {"message": 27340, "choices": [{"reply": 32831, "criterion": "Qa=1876&Qo<12600&Qo>12599", "next": 27341}]}, {"message": 27341, "choices": [{"reply": 32830, "quest": 1876, "beforeObjective": 12600, "completes": 12600, "params": [[30, 12600]], "criterion": "Qa=1876&Qo<12600&Qo>12599"}]}], "why": "Native 3.6.10.11 catalogue, NPC templates, interactive element IDs and base loot table; https://www.dofuspourlesnoobs.com/la-proliferation-a-cru.html. Dialogue links, sample consumption and actor cells are reconstructed, pending native validation.", "openings": [{"criterion": "Qa=1876&Qo<12600&Qo>12599", "message": 27339}, {"criterion": "Qa=1876&Qo<12596&Qo>12595", "message": 27337}, {"criterion": "Qa=1876&Qo<12595&Qo>12592&Qo>12593&Qo>12594", "message": 27336}]},
     {"npc": 3894, "map": 181403648, "opening": 27342, "lines": [{"message": 27342, "choices": [{"reply": 32835, "criterion": "Qa=1876&Qo<12599&Qo>12598", "next": 27343}]}, {"message": 27343, "choices": [{"reply": 32834, "criterion": "Qa=1876&Qo<12599&Qo>12598", "next": 27344}]}, {"message": 27344, "choices": [{"reply": 32833, "quest": 1876, "beforeObjective": 12599, "completes": 12599, "params": [[30, 12599]], "criterion": "Qa=1876&Qo<12599&Qo>12598"}]}], "why": "Native 3.6.10.11 catalogue, NPC templates, interactive element IDs and base loot table; https://www.dofuspourlesnoobs.com/la-proliferation-a-cru.html. Dialogue links, sample consumption and actor cells are reconstructed, pending native validation."},
@@ -65547,16 +65559,7 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 6385,
-      "map": 0,
-      "opening": 48695,
-      "lines": [
-        { "message": 48695, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 6385, "map": 0, "opening": 48695, "lines": [{"message": 48695, "choices": [{"reply": 64852, "criterion": "Qa=1883&Qo<12695&Qo>12694&Pm=216531208", "next": 48699}]}, {"message": 48699, "choices": [{"reply": 64851, "criterion": "Qa=1883&Qo<12695&Qo>12694&Pm=216531208", "next": 48700}]}, {"message": 48700, "choices": [{"reply": 64850, "quest": 1883, "beforeObjective": 12695, "completes": 12695, "params": [[30, 12695]], "criterion": "Qa=1883&Qo<12695&Qo>12694&Pm=216531208"}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1883&Qo<12695&Qo>12694&Pm=216531208", "message": 48695}]},
   {
       "npc": 3063,
       "map": 0,
@@ -65974,46 +65977,10 @@
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
-  {
-      "npc": 4004,
-      "map": 0,
-      "opening": 28134,
-      "lines": [
-        { "message": 28134, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
-  {
-      "npc": 4002,
-      "map": 0,
-      "opening": 28123,
-      "lines": [
-        { "message": 28123, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
-  {
-      "npc": 312,
-      "map": 0,
-      "opening": 1230,
-      "lines": [
-        { "message": 1230, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
-  {
-      "npc": 4003,
-      "map": 0,
-      "opening": 28129,
-      "lines": [
-        { "message": 28129, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+  {"npc": 4004, "map": 0, "opening": 28134, "lines": [{"message": 28134, "choices": [{"reply": 33771, "criterion": "Qa=1883&Qo<12700&Qo>12699", "next": 28135}]}, {"message": 28135, "choices": [{"reply": 33770, "criterion": "Qa=1883&Qo<12700&Qo>12699", "next": 28136}]}, {"message": 28136, "choices": [{"reply": 33769, "quest": 1883, "beforeObjective": 12700, "completes": 12700, "params": [[30, 12700]], "criterion": "Qa=1883&Qo<12700&Qo>12699", "buyPrice": 1000, "next": 28137, "refusedNext": 28138}]}, {"message": 28137, "choices": []}, {"message": 28138, "choices": []}, {"message": 28156, "choices": [{"reply": 33796, "criterion": "Qa=1884&Qo<12709&Qo>12708", "next": 28156, "marks": -188401, "beforeElement": -188401}, {"reply": 33795, "criterion": "Qa=1884&Qo<12709&Qo>12708", "buyPrice": 1000, "beforeElement": -188402, "marks": -188402, "next": 28157}, {"reply": 33795, "criterion": "Qa=1884&Qo<12709&Qo>12708", "afterElement": -188402, "next": 28157}]}, {"message": 28157, "choices": [{"reply": 33794, "criterion": "Qa=1884&Qo<12709&Qo>12708", "next": 28158}]}, {"message": 28158, "choices": [{"reply": 33793, "criterion": "Qa=1884&Qo<12709&Qo>12708", "next": 28159}]}, {"message": 28159, "choices": [{"reply": 33792, "quest": 1884, "beforeObjective": 12709, "completes": 12709, "params": [[30, 12709]], "criterion": "Qa=1884&Qo<12709&Qo>12708"}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1884&Qo<12709&Qo>12708", "message": 28156}, {"criterion": "Qa=1883&Qo<12700&Qo>12699", "message": 28134}]},
+  {"npc": 4002, "map": 0, "opening": 28123, "lines": [{"message": 28123, "choices": [{"reply": 33763, "criterion": "Qa=1883&Qo<12698&Qo>12697", "next": 28124}]}, {"message": 28124, "choices": [{"reply": 33762, "criterion": "Qa=1883&Qo<12698&Qo>12697", "buyPrice": 20, "next": 28125}]}, {"message": 28125, "choices": [{"reply": 33761, "criterion": "Qa=1883&Qo<12698&Qo>12697", "next": 28126}]}, {"message": 28126, "choices": [{"reply": 33760, "quest": 1883, "beforeObjective": 12698, "completes": 12698, "params": [[30, 12698]], "criterion": "Qa=1883&Qo<12698&Qo>12697", "next": 28127}]}, {"message": 28127, "choices": []}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1883&Qo<12698&Qo>12697", "message": 28123}]},
+  {"npc": 312, "map": 0, "opening": 1230, "lines": [{"message": 1230, "choices": [{"reply": 33759, "criterion": "Qa=1883&Qo<12697&Qo>12696", "next": 28119}]}, {"message": 28119, "choices": [{"reply": 33758, "criterion": "Qa=1883&Qo<12697&Qo>12696", "next": 28120}]}, {"message": 28120, "choices": [{"reply": 33757, "criterion": "Qa=1883&Qo<12697&Qo>12696", "next": 28121}]}, {"message": 28121, "choices": [{"reply": 33756, "quest": 1883, "beforeObjective": 12697, "completes": 12697, "params": [[30, 12697]], "criterion": "Qa=1883&Qo<12697&Qo>12696", "next": 28122}]}, {"message": 28122, "choices": [{"reply": 63065}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1883&Qo<12697&Qo>12696", "message": 1230}]},
+  {"npc": 4003, "map": 0, "opening": 28129, "lines": [{"message": 28129, "choices": [{"reply": 33768, "criterion": "Qa=1883&Qo<12699&Qo>12698", "next": 28130}]}, {"message": 28130, "choices": [{"reply": 33767, "criterion": "Qa=1883&Qo<12699&Qo>12698", "next": 28131}]}, {"message": 28131, "choices": [{"reply": 33766, "criterion": "Qa=1883&Qo<12699&Qo>12698", "next": 28132}]}, {"message": 28132, "choices": [{"reply": 33765, "criterion": "Qa=1883&Qo<12699&Qo>12698", "next": 28133}]}, {"message": 28133, "choices": [{"reply": 33764, "quest": 1883, "beforeObjective": 12699, "completes": 12699, "params": [[30, 12699]], "criterion": "Qa=1883&Qo<12699&Qo>12698"}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"criterion": "Qa=1883&Qo<12699&Qo>12698", "message": 28129}]},
   {
       "npc": 4020,
       "map": 0,
@@ -114730,39 +114697,7 @@
       ],
       "why": "Inspector Jet Gad (3876) [-16,17]: client messages 27303-27319, replies 32776-32795. INFERRED: all links, and which message opens each state (only the texts, the walkthrough and the objectives' dialog fields 27315 are known). 32777 starts the quest at the end of the first talk; 32789 hands over the clues (12538); 32791 reports the passage (12552); 32793 closes the quest (12573). 32792 and 32795 are not used. Inspector Jet Gad (3876) [-16,17]: client messages 27303-27319, replies 32776-32795. INFERRED: all links, and which message opens each state (only the texts, the walkthrough and the objectives' dialog fields 27315 are known). 32777 starts the quest at the end of the first talk; 32789 hands over the clues (12538); 32791 reports the passage (12552); 32793 closes the quest (12573). 32792 and 32795 are not used."
     },
-    {
-      "npc": 3877,
-      "map": 0,
-      "opening": 27310,
-      "lines": [
-        {
-          "message": 27310,
-          "choices": [
-            { "reply": 32786, "next": 27311, "criterion": "Qa=1862&Qo<12402" }
-          ]
-        },
-        {
-          "message": 27311,
-          "choices": [
-            { "reply": 32785, "next": 27312 }
-          ]
-        },
-        {
-          "message": 27312,
-          "choices": [
-            { "reply": 32784, "next": 27313 }
-          ]
-        },
-        {
-          "message": 27313,
-          "choices": [
-            { "reply": 32783, "quest": 1862, "beforeObjective": 12402, "completes": 12402, "params": [[30, 12402]] },
-            { "reply": 32985 }
-          ]
-        }
-      ],
-      "why": "Metally Cutey (3877) at the inn [-19,21] (Dofus pour les noobs, «L'entrée des artistes»: «Se rappeler que l'interlocuteur reste un Bwork et payer une bière de Gisgoul»): messages 27310-27313, replies 32783-32786 and 32985. INFERRED: link order; 32783 pays the beer and closes 12402. Her other lines (28106-28154, replies 33738-33789) belong to later quests and are not linked here. Metally Cutey (3877) at the inn [-19,21] (Dofus pour les noobs, «L'entrée des artistes»: «Se rappeler que l'interlocuteur reste un Bwork et payer une bière de Gisgoul»): messages 27310-27313, replies 32783-32786 and 32985. INFERRED: link order; 32783 pays the beer and closes 12402. Her other lines (28106-28154, replies 33738-33789) belong to later quests and are not linked here."
-    },
+    {"npc": 3877, "map": 0, "opening": 27310, "lines": [{"message": 27310, "choices": [{"reply": 33789, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28148}, {"reply": 33749, "criterion": "Qa=1883&Qo<12694&Qo>12693&PO>19104,0", "next": 28113}, {"reply": 33740, "criterion": "Qa=1883&Qo<12689&Qo>12688&PO>19098,0", "next": 28106}, {"reply": 32786, "next": 27311, "criterion": "Qa=1862&Qo<12402"}]}, {"message": 27311, "choices": [{"reply": 32785, "next": 27312}]}, {"message": 27312, "choices": [{"reply": 32784, "next": 27313}]}, {"message": 27313, "choices": [{"reply": 32783, "quest": 1862, "beforeObjective": 12402, "completes": 12402, "params": [[30, 12402]]}, {"reply": 32985}]}, {"message": 28106, "choices": [{"reply": 33739, "criterion": "Qa=1883&Qo<12689&Qo>12688&PO>19098,0", "next": 28107}]}, {"message": 28107, "choices": [{"reply": 33738, "quest": 1883, "beforeObjective": 12689, "completes": 12689, "params": [[30, 12689]], "criterion": "Qa=1883&Qo<12689&Qo>12688&PO>19098,0"}]}, {"message": 28113, "choices": [{"reply": 33748, "criterion": "Qa=1883&Qo<12694&Qo>12693&PO>19104,0", "next": 28114}]}, {"message": 28114, "choices": [{"reply": 33747, "quest": 1883, "beforeObjective": 12694, "completes": 12694, "params": [[30, 12694]], "criterion": "Qa=1883&Qo<12694&Qo>12693&PO>19104,0"}]}, {"message": 28148, "choices": [{"reply": 33788, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28149}]}, {"message": 28149, "choices": [{"reply": 33787, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28150}]}, {"message": 28150, "choices": [{"reply": 33786, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28151}]}, {"message": 28151, "choices": [{"reply": 33785, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28152}]}, {"message": 28152, "choices": [{"reply": 33784, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28153}]}, {"message": 28153, "choices": [{"reply": 33783, "criterion": "Qa=1884&Qo<12706&Qo>12705", "next": 28154}]}, {"message": 28154, "choices": [{"reply": 33782, "quest": 1884, "beforeObjective": 12706, "completes": 12706, "params": [[30, 12706]], "criterion": "Qa=1884&Qo<12706&Qo>12705"}]}], "why": "Metally Cutey (3877) at the inn [-19,21] (Dofus pour les noobs, «L'entrée des artistes»: «Se rappeler que l'interlocuteur reste un Bwork et payer une bière de Gisgoul»): messages 27310-27313, replies 32783-32786 and 32985. INFERRED: link order; 32783 pays the beer and closes 12402. Her other lines (28106-28154, replies 33738-33789) belong to later quests and are not linked here. Metally Cutey (3877) at the inn [-19,21] (Dofus pour les noobs, «L'entrée des artistes»: «Se rappeler que l'interlocuteur reste un Bwork et payer une bière de Gisgoul»): messages 27310-27313, replies 32783-32786 and 32985. INFERRED: link order; 32783 pays the beer and closes 12402. Her other lines (28106-28154, replies 33738-33789) belong to later quests and are not linked here.", "openings": [{"criterion": "Qa=1884&Qo<12706&Qo>12705", "message": 27310}, {"criterion": "Qa=1883&Qo<12694&Qo>12693&PO>19104,0", "message": 27310}, {"criterion": "Qa=1883&Qo<12689&Qo>12688&PO>19098,0", "message": 27310}]},
     {
       "npc": 3878,
       "map": 0,
