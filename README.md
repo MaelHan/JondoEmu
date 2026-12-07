@@ -719,6 +719,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2444 completed in the native client (7 December 2026, 19:06):** Comme un corbac sur sa branche, 12/12 objectives; native crafting consumed the five ingredients, the amber confiscation, Cuerbok victory, recovery and purification all succeeded. Silvosse's authored quest condition was shadowed by the official map layer; both quest conditions now survive. After a successful content reload, talking to Silvosse completed 2444 and awarded 1,896,785 XP, 23,712 kamas and 3 Truk divin (26264), confirmed by the native chat and persisted journal. Quest 2445 was then accepted normally. 20/20 focused NPC placement tests passed. QA used a boosted character, map-travel shortcuts, and ordinary supplied yellow metaria and thicket concentrate; no quest flags or rewards were injected. This is one further independently verified prerequisite, not another Evil Forest quest: Forest remains 3/4 (28/39); legacy global 732/1976 retained because its historical per-ID overlap is unknown.
 
+**Quest 2445 native checkpoint (7 December 2026, 19:14):** Accepted normally, defeated all eight Moskitos in three successive waves (4/2/2), completed second meditation, and spoke with the restored Esprit serein. Objectives 18487, 18488 and 18489 are persisted. The official placement now preserves the quest-2445 meditation phase while retaining the captured cell 383 and quest-2446 conditions. 27/27 focused regression tests passed; the live reload and four native dialogue choices were confirmed. Full completion of 2445 and the final Forest quest remain pending; no area or global count increase claimed.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
