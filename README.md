@@ -651,31 +651,19 @@ played through.
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Sidimote | `█████████░` **96%** | 23/24 |
+| Sidimote | `██████████` **100%** | 24/24 |
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `████████░░` **75%** | 3/4 |
-| **All quests** | **37.0%** | **731/1976** |
+| **All quests** | **37.0%** | **732/1976** |
 <!-- quest-status:end -->
 
 <!-- fork-quest-qa:start -->
-**Fork validation update (7 December 2026):** the figures above include 18
-Sidimote quest chains completed through our **real native game client**
-since the upstream 5/24 snapshot: **1858, 1859, 1862, 1863, 1864, 1865, 1866, 1870, 1871, 1872,
-1874, 1875, 1877, 1878, 1879, 1880, 1881 and 1882**. Each has a persisted completion and a checked reward.
-Their journal completion and item rewards are recorded in
-[the Sidimote native-client report](docs/sidimote-quest-validation.md).
-Quests **1860** and **1861** were also fully completed and their rewards
-verified during this fork's latest QA run, but are **not** added a second time
-because the original README did not identify its five baseline quest IDs.
-Unfinished quests are not counted here. Because the upstream
-README does not identify its original five quest IDs, possible overlap means
-the fork-only *additive* total is provisional; the verified individual quest
-IDs are the authoritative evidence.
-These updated figures describe **our fork's additional validation**, not
-a claim that the upstream maintainers accepted these results.
+**Fork validation update (7 December 2026): Sidimote 24/24 (100%)**.
+All 24 distinct Sidimote quest IDs are independently completed in our **real native game client**, with persisted quest journals and verified rewards. IDs: **1858, 1859, 1860, 1861, 1862, 1863, 1864, 1865, 1866, 1870, 1871, 1872, 1873, 1874, 1875, 1876, 1877, 1878, 1879, 1880, 1881, 1882, 1883, 1884**.
+See [the native-client report](docs/sidimote-quest-validation.md) for per-quest evidence, fixes and test limitations.
 
-**Latest native verification:** quest **1873 (Un salaire germinable)** now has all 12 objectives, persisted completion and five reward items verified. **23 of 24 distinct Sidimote quest IDs are independently evidenced** (three more than the earlier run). Quest **1876 (La proliferation a cru)** also has all 18 objectives and its ten reward items verified. The displayed 23/24 estimate is retained provisionally rather than declaring 100% by adding an ID that might overlap the unidentified upstream baseline. Quest **1883 (Au pied du mur)** has all 24 objectives and five reward items verified. Remaining individual native validation: **1884 (Rituel oblige)**. The 23/24 count is now individually evidenced.
+The earlier additive estimate of 23/24 (731/1976 overall) did not identify all five upstream baseline quest IDs. The individual verification now resolves the overlap: Sidimote contributes exactly 24, and the global total increases by one to 732/1976. Other area counts are unchanged. This describes our fork's tested completion coverage, not exact official parity or upstream maintainer acceptance. Tests used a boosted isolated QA character, ordinary material supplies and map travel shortcuts where appropriate; quest objectives and rewards were earned through the native game.
 
 <!-- fork-quest-qa:end -->
 

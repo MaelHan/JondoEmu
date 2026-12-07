@@ -408,3 +408,17 @@ win. Final weapon and reward 9263 x10 not yet validated; no count change.
 - Commit eea7646 restores the 1883/1884 chains (38 total bindings), dialogue, spawns, scripted encounters and conditional passage data. It separates the remains from the real room exit and makes walking and clicking use the same destination resolver. The initial focused nine tests passed. The full publication gate exposed redundant bindings for native discovery/fight objectives; those are being corrected to order-only bindings, without removing objective prerequisites. Final ritual completion and deployment of the new binary are not yet claimed.
 - Evidence: Maintenance/QA/live-dungeon-results.jsonl. Native client background input only. Boosted isolated QA account, ordinary materials supplied as needed, and map teleport travel shortcuts; no quest items, quest flags or quest rewards granted administratively. NPC placements/dialogue links reconstructed from catalogue and guides; exact official parity not claimed.
 - 23/24 distinct Sidimote quest IDs now independently verified; global tally remains 731/1976. Only 1884 remains.
+
+### 1884 - Rituel oblige: full native-client completion (2026-12-07T05:05:19)
+
+- Accepted naturally after quest 1883. The 14 objectives 12674 and 12703-12715 persisted through native interactions and two real quest fights against monsters 4937 and 4938.
+- Quest journal [0, '', 1, 1796616319]; reward template 13740 increased 1 -> 6.
+- The shared conditional portal resolver and corrected tower exits were deployed only after the corrected full publication gate was green. The redundant bindings on eight native objectives were replaced with order-only rows in 7f622e6; ten targeted tests including the global binding-invariant test passed. The native run was resumed from the persisted quest journal.
+- The full publication gate passed 7,878 tests with no failures. The live client verified the corrected ordinary-room exit and conditional ritual-room passage. Commit 8f098ee repaired the exhausted duplicate book interaction by validating the subsequent sewer arrival (4 targeted tests passed); f8a8b2d corrected Falcone availability. The native tavern payment of 1,000 kamas and both victories were observed. These last two content-only fixes were hot-reloaded after the full binary gate; the exact visual placement of Falcone remains to be checked.
+- Evidence: Maintenance/QA/live-dungeon-results.jsonl, Maintenance/Tests/gisgoul-corrected-publish.log and live client logs. Background virtual input only; boosted isolated QA character, map travel shortcuts, reconstructed dialogue links and unmeasured placements. This is completion coverage, not packet-verified official parity.
+
+### Sidimote final reconciliation
+
+All 24 distinct catalogue quest IDs have persisted completion on Tebesvalidation:
+1858=1796590304, 1859=1796596947, 1860=1796592110, 1861=1796592691, 1862=1796594986, 1863=1796604912, 1864=1796606420, 1865=1796608182, 1866=1796608500, 1870=1796593909, 1871=1796583078, 1872=1796592765, 1873=1796613423, 1874=1796585310, 1875=1796602793, 1876=1796613780, 1877=1796612310, 1878=1796610173, 1879=1796612140, 1880=1796612309, 1881=1796612433, 1882=1796587170, 1883=1796614749, 1884=1796616319.
+The previous 23/24 provisional aggregate is now 24/24 with no double counting of the unidentified upstream five-quest baseline. Overall quest coverage 732/1976 (37.0% rounded); other areas unchanged.
