@@ -55247,6 +55247,7 @@
               "reply": 67975,
               "startsQuest": 2451,
               "leaves": true,
+              "criterion": "Qa=2446&Qo>18501&Qo=18502",
               "params": [
                 [
                   34,
@@ -55387,12 +55388,16 @@
             {
               "reply": 81506,
               "quest": 2451,
+              "afterObjective": 18570,
               "beforeObjective": 18571,
-              "criterion": "PO=32521"
+              "criterion": "POE32521"
             },
             {
               "reply": 67986,
-              "criterion": "PO!32521"
+              "quest": 2451,
+              "afterObjective": 18570,
+              "beforeObjective": 18571,
+              "criterion": "POX32521"
             },
             {
               "reply": 68033
@@ -78732,7 +78737,7 @@
           "message": 50732,
           "choices": [
             { "reply": 68006, "quest": 2446, "beforeObjective": 18505 },
-            { "reply": 68008, "quest": 2446, "afterObjective": 18505, "beforeObjective": 18506 },
+            { "reply": 68008, "quest": 2446, "afterObjective": 18505, "beforeObjective": 18506, "criterion": "PO=26367&PO=26370&PO=26372" },
             { "reply": 68007 }
           ]
         }

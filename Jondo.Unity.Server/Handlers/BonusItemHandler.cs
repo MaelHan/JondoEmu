@@ -215,6 +215,7 @@ namespace Jondo.Unity.Server.Handlers
             if (objectives.Count > 0) await ItemUseHandler.TickQuestObjectivesAsync(SessionContext.Current, objectives);
             // Or the one a binding ties to using it: the Élixir des Trépasseurs has no effect 30.
             await Quests.OnItemUsedAsync(SessionContext.Current, item.Template);
+            await CriterionActors.RefreshAlterationsAsync(SessionContext.Current, gains.Concat(losses).Distinct().ToArray());
 
             Console.WriteLine($"[Items] {me.CharacterName} uses {item.Template}: alteration(s) " +
                               string.Join(", ", gains) + (losses.Count > 0 ? $", lost {string.Join(", ", losses)}" : "") + ".");

@@ -7873,6 +7873,7 @@
    "quest": 2445,
    "kind": "beat",
    "monsters": [6913, 6914, 6915],
+   "allMonsters": true,
    "map": 155976192,
    "afterObjectives": [18494],
    "why": "«Impide que los trools profanen la sepultura»: the three trolls beaten."
@@ -8224,7 +8225,8 @@
    "kind": "reply",
    "replies": [68008],
    "afterObjectives": [18505],
-   "spends": [{"item": 26367, "count": 1}, {"item": 26370, "count": 1}, {"item": 26372, "count": 1}],
+   "requires": [{"item": 26367, "count": 1}, {"item": 26370, "count": 1}, {"item": 26372, "count": 1}],
+   "spends": true,
    "why": "«Coloca tres ámbares purificados en el sello»: the red, brown and yellow purified ambers of the Ocre chain are spent."
   },
   {
