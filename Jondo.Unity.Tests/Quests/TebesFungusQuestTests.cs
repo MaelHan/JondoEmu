@@ -71,6 +71,33 @@ namespace Jondo.Unity.Tests.Quests
         }
 
         [Fact]
+        public void Lost_remains_can_be_earned_again_only_after_collection_and_before_delivery()
+        {
+            var drop = Assert.Single(QuestFightDrops.All, d => d.Item == 18812);
+            Assert.Equal(100, drop.Percent);
+            Assert.Equal(new[]{1155,1156,1157,1158}, drop.Monsters);
+            Assert.False(drop.From(1159));
+            var book = new Jondo.Unity.World.Quests.QuestCatalogue();
+            var log = new Jondo.Unity.World.Quests.QuestLog(book, () => 200, () => 0);
+            int held = 0;
+            long map = 181141512;
+            bool Met() => Jondo.Unity.World.Content.Criterion.Met(drop.Criterion,
+                c => PlayerCriteria.Resolve(c, new PlayerCriteria.Facts(null, log, book, map, _ => held)));
+            Assert.False(Met());
+            log.Restore(1863, 2503, "12403,12404", false);
+            Assert.False(Met());
+            log.Restore(1863, 2503, "12403,12404,12405", false);
+            Assert.True(Met());
+            held = 19; Assert.True(Met());
+            held = 20; Assert.False(Met());
+            held = 0; map = 181141508; Assert.False(Met());
+            map = 181141514; Assert.True(Met());
+            map = 181142538; Assert.True(Met());
+            log.Restore(1863, 2503, "12403,12404,12405,12406", false);
+            Assert.False(Met());
+        }
+
+        [Fact]
         public void Twenty_remains_are_not_taken_until_the_matching_ougah_reply()
         {
             var tree = NpcDialogues.For(3884, 181146624L);
