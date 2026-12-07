@@ -721,6 +721,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2445 completed in the native client (7 December 2026, 19:22):** Rester plante la, all 15 objectives completed; eight Moskitos, three golden lights, five consecutive Damadrya dungeon rooms (normal key consumed), three Troolls, bamboo planting, spiritual amber and its purification. Native reward delta 3,116,628 XP, 34,272 kamas and 3 Truk divin (26264). Quest 2446 accepted normally; its first objective and acceptance of 2451 by Hell Mina were verified. This is the second additional prerequisite completed in this QA session, not a second new Evil Forest category entry. The global historical count is unchanged pending deduplication.
 
+**Quest 2451 native checkpoint (7 December 2026, 19:30):** Arrete-la si tu peux accepted; objectives 18565, 18566, 18567, 18569 and 18570 persisted. Bush trail, meeting Karnhell, four natural monster-group victories, 20 evil berries gathered and handed over through the normal dialogue. Quest 2446 objective 18501 also persisted. The capture, Hell Mina dungeon and final reward remain unverified; 2451 is not counted as complete.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
