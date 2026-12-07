@@ -5,10 +5,10 @@
 | Quest ID | Native objectives | Completion / rewards |
 |---|---:|---|
 | 2450 | 6/6 | Finished; journal timestamp 1796645213; +1,190 kamas, +63,566 XP |
-| 2451 | 0/11 | Not accepted; requires objective 18502 of quest 2446, itself gated by the preceding quest chain |
+| 2451 | 11/11 | Finished; journal timestamp 1796685611; +50,960 kamas, +4,430,999 XP; item 26321 x3 |
 | 2452 | 11/11 | Completed at 14:12:26; +25,480 kamas, +2,215,499 XP; 26317 x5 |
 | 2453 | 11/11 | Completed at 14:18:04; +25,480 kamas, +2,215,499 XP; 26318 x5 |
-| Total | 28/39 | 3/4 individually completed |
+| Total | 39/39 | 4/4 individually completed |
 
 Quest 2450: ordinary materials 14278, 746, 2268 handed over; waiting gate observed; pendulum 26670 received; final item use entered the maze (220987393), completed the quest and paid the recorded rewards.
 
@@ -192,3 +192,12 @@ Director Grunob 6903 was defeated at 16:06:05; dialogue completed 18462 and awar
 **Quest 2451 capture fixes (7 December 2026, 21:48):** Two fixes deployed and published: recognize capture nets in equipped consumable slot 31 (3cf10ee), and initialize encounter-specific capture permission through actual initial spell 32711 (36d4683). 40 focused tests passed before the first successful full build/publish gate; 11 focused regression tests passed for the second content fix. Native inventory equipped item 32521; Karnhell offered and accepted the capture dialogue. The first attempt reached Chasseur chasse V but the client refused to send the capture cast before permission initialization was fixed. The restarted native encounter confirmed state 7114 on the player (server event 21:45:59) and the initial spell was present in the encounter setup. The corrected capture, Hell Mina dungeon and final reward have not yet been verified.
 
 **Remaining QA limits:** background native input sometimes reports manual turn passes as IsAfk=true, triggering the dedicated QA clock wait. The five earlier objectives remain persisted. No quest objectives, victory or reward injected. Forest 3/4 (75%); inherited global 732/1976 unchanged. The two previously identified content/criterion defects are fixed, not a claim that the quest is complete.
+
+
+## Native completion of Evil Forest (8 December 2026)
+
+**Evil Forest completed (8 December 2026): 4/4 (100%), 39/39 objectives.** All four distinct quest IDs (2450, 2451, 2452, 2453) are now finished in the actual native game client with persisted journals and verified rewards. Quest 2451, Arrête-la si tu peux, completed at 00:20:11: Karnhell captured with the equipped net, follower 26728 received, dungeon key consumed, all five Tertre du long sommeil rooms won, Hell Mina defeated after her elemental Rage mechanic, and the final dialogue paid 4,430,999 XP, 50,960 kamas and item 26321 x3. The previously published capture and local-only background End Turn fixes were verified in gameplay. Four of four independently verified quests resolve the unidentified 3/4 legacy baseline; the aggregate increases by exactly one to 733/1976 (37.1%), not by four. No forced victories, quest flags or quest rewards were injected. See [the full native-client report](docs/evil-forest-quest-validation.md).
+
+**Quest 2451 evidence:** 00:13:48 capture and objective 18571; 00:13:52 arrival 18572; 00:13:56 key 26333 consumed and dungeon entry 18573; objective 18581 persisted; room victories 1-5 at 00:15:24, 00:15:54, 00:16:13, 00:16:21 and 00:20:10; boss objective 18575 persisted; dialogue replies 68023/68024/68025 completed 18576 at 00:20:11. The parent quest 2446 objective 18502 was also verified by the native runner. The dedicated test client played the actual fight, including the six-elemental-Rage unlock and ordinary spell casts, using a local boosted QA character. The earlier capture net and initial encounter-state fixes were already published, and now the capture is confirmed in-game.
+
+**Limits:** normal travel was shortened and the ordinary net/key supplied in earlier QA; the quest itself, capture, combat wins, journal completion and final rewards were earned in the client. Corrected the QA controller spellbar page selection and elemental state mapping during this run; these are local test-harness fixes, not player-facing server changes. The previously noted same-map refresh defect remains in the historical Ocre chain. Exact official parity and upstream acceptance are not implied. The background QA-only turn implementation remains on contrib/evil-forest; the main documentation does not merge divergent engine changes. Historical partial checkpoints above are retained and superseded by this completion.

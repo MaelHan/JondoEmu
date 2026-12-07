@@ -654,8 +654,8 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
-| Evil Forest | `████████░░` **75%** | 3/4 |
-| **All quests** | **37.0%** | **732/1976** |
+| Evil Forest | `██████████` **100%** | 4/4 |
+| **All quests** | **37.1%** | **733/1976** |
 <!-- quest-status:end -->
 
 <!-- fork-quest-qa:start -->
@@ -728,6 +728,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 **Quest 2451 capture fixes (7 December 2026, 21:48):** Two fixes deployed and published: recognize capture nets in equipped consumable slot 31 (3cf10ee), and initialize encounter-specific capture permission through actual initial spell 32711 (36d4683). 40 focused tests passed before the first successful full build/publish gate; 11 focused regression tests passed for the second content fix. Native inventory equipped item 32521; Karnhell offered and accepted the capture dialogue. The first attempt reached Chasseur chasse V but the client refused to send the capture cast before permission initialization was fixed. The restarted native encounter confirmed state 7114 on the player (server event 21:45:59) and the initial spell was present in the encounter setup. The corrected capture, Hell Mina dungeon and final reward have not yet been verified.
 
 **Native QA End Turn fix (7 December 2026):** 35 targeted regression tests passed. Five consecutive native-client turn transitions took 0.140-0.703 s (mean 0.353 s), including four AFK-marked requests accepted with an explicit one-shot local QA acknowledgement. The Astrub fight was won normally. The tested implementation and its existing QA prerequisites are published on the contribution branch ([commit](https://github.com/MaelHan/JondoEmu/commit/946effad95f7ce0d38bc025c626727847f9ccad4)); not yet merged into main because of divergent engine changes. [Test report](docs/native-qa-endturn.md). Quest counts unchanged.
+
+**Evil Forest completed (8 December 2026): 4/4 (100%), 39/39 objectives.** All four distinct quest IDs (2450, 2451, 2452, 2453) are now finished in the actual native game client with persisted journals and verified rewards. Quest 2451, Arrête-la si tu peux, completed at 00:20:11: Karnhell captured with the equipped net, follower 26728 received, dungeon key consumed, all five Tertre du long sommeil rooms won, Hell Mina defeated after her elemental Rage mechanic, and the final dialogue paid 4,430,999 XP, 50,960 kamas and item 26321 x3. The previously published capture and local-only background End Turn fixes were verified in gameplay. Four of four independently verified quests resolve the unidentified 3/4 legacy baseline; the aggregate increases by exactly one to 733/1976 (37.1%), not by four. No forced victories, quest flags or quest rewards were injected. See [the full native-client report](docs/evil-forest-quest-validation.md).
 
 <!-- evil-forest-qa:end -->
 
