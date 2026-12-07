@@ -719,6 +719,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2445 native checkpoint (7 December 2026, 19:14):** Accepted normally, defeated all eight Moskitos in three successive waves (4/2/2), completed second meditation, and spoke with the restored Esprit serein. Objectives 18487, 18488 and 18489 are persisted. The official placement now preserves the quest-2445 meditation phase while retaining the captured cell 383 and quest-2446 conditions. 27/27 focused regression tests passed; the live reload and four native dialogue choices were confirmed. Full completion of 2445 and the final Forest quest remain pending; no area or global count increase claimed.
 
+**Quest 2445 completed in the native client (7 December 2026, 19:22):** Rester plante la, all 15 objectives completed; eight Moskitos, three golden lights, five consecutive Damadrya dungeon rooms (normal key consumed), three Troolls, bamboo planting, spiritual amber and its purification. Native reward delta 3,116,628 XP, 34,272 kamas and 3 Truk divin (26264). Quest 2446 accepted normally; its first objective and acceptance of 2451 by Hell Mina were verified. This is the second additional prerequisite completed in this QA session, not a second new Evil Forest category entry. The global historical count is unchanged pending deduplication.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
