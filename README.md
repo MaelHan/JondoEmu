@@ -709,6 +709,10 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2444 checkpoint (7 December 2026, 18:07):** Comme un corbac sur sa branche, **5/12 objectives** persisted. Native Tronkny entry, ancestral ritual combat, negotiation, Reine Nyee boss victory and black egg handover verified. Sylvan athanor in the cuerboks clearing opens its genuine recipe interface for enchanted amber (26369). Craft itself not yet validated: required ordinary resources missing (30 amber, 6 ancestral-tree amber, 6 dark-tree amber, 6 yellow metaria, 1 thicket concentrate; item IDs 463/464/1660/1528/2540), no market listings available. No completion or reward claimed. Three prerequisite completions (39 objectives) remain independently verified; Forest 3/4 (28/39), legacy global 732/1976 unchanged pending overlap reconciliation.
 
+
+
+**Quest 2444 corrective pass (7 December 2026, 18:18):** Fixed duplicate black egg loot from Reine Nyee and the ancestral-tree dialogue that skipped confiscating enchanted amber on reopening. Three focused regression tests and the broader 420-test quest/criteria suite passed. In the native client, 14 ordinary resource fights were won, acquiring 30 amber, 7 ancestral-tree amber and 6 dark-tree amber (all sufficient), plus 9 earth kwak feathers and 1 beak toward yellow metaria. Yellow metaria and thicket concentrate still needed. The corrected source is not yet reloaded on the live server; actual crafting, subsequent combat and final reward remain unverified. Quest remains **5/12**; Forest 3/4 (28/39); legacy global 732/1976 unchanged.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs

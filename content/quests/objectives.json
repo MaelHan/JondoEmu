@@ -7691,11 +7691,10 @@
   {
    "objective": 18478,
    "quest": 2444,
-   "kind": "beat",
-   "monster": 3996,
+   "kind": "gather",
+   "item": 26368,
    "map": 149165056,
    "afterObjectives": [18477],
-   "gives": [{"item": 26368, "count": 1}],
    "why": "«Recupera el tesoro que robó Lasoberaña»: beating Lasobería in her lair drops the black egg automatically (Dofus pour les noobs)."
   },
   {
