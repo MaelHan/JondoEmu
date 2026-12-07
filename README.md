@@ -735,6 +735,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Towers of the Brotherhood of the Forgotten (8 December 2026): native QA started.** Quest 1938 (La colère des dieux) is completed, 4/4 objectives, 656,249 XP received. The existing 17/18 (94%) legacy count is unchanged until its unidentified quest IDs are reconciled. The final goddess dialogue required leaving and re-entering the map; same-map conditional NPC refresh is still a defect to investigate. [Native validation report](docs/brotherhood-towers-quest-validation.md).
 
+**Quest 1939 (L’arme fatale): ingredient handover restored and verified in the native client.** The Sadida priestess now consumes all eight required ingredients and grants the Necronyx doll; before the fix only the first ingredient objective completed. Four focused regression tests passed, including fresh and interrupted handovers. The quest remains in progress; the zone and global completion totals are unchanged.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
