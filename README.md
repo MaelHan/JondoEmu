@@ -665,6 +665,12 @@ The earlier additive estimate of 23/24 (731/1976 overall) did not identify all f
 
 <!-- fork-quest-qa:end -->
 
+<!-- evil-forest-qa:start -->
+**Evil Forest native-client QA (7 December 2026):** 1/4 individually completed, 19/39 objectives verified across the four quests. Quest 2450 completed and paid 1,190 kamas and 63,566 XP; 2452 has 5/11 and 2453 has 8/11 objectives persisted. Quest 2451 remains gated by its quest-chain prerequisites. Corrected the Black Tree interior discovery (18560); confirmed in the actual client. See [the native-client report](docs/evil-forest-quest-validation.md).
+
+The inherited 3/4 estimate and overall 732/1976 remain unchanged: the inherited quest IDs were not enumerated, so the new individual completion may overlap. Do not count partial quests, or add the same quest twice. Sidimote remains 24/24 (100%).
+<!-- evil-forest-qa:end -->
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
