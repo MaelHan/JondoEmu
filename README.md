@@ -685,6 +685,9 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 
 **Further native prerequisite completions (7 December 2026, through 15:24):** Seven further prerequisites completed in the native client, with actual final XP and kama deltas checked: 827, 2192, 2193, 2194, 2195, 1462 and 1781 (**47/47 objectives**). The 2442–2446 chain is now unlocked; 2442 is accepted and at 2/13. The remaining Forest quest 2451 still requires objective 18502 of 2446. Forest remains 3/4 (28/39), and the inherited overall 732/1976 count is retained pending legacy overlap resolution. See the detailed report for exact rewards and test caveats.
+
+
+**Akademia entry fix and remaining combat blocker (7 December 2026):** Gobmelia now offers the individual key reply (67773); 26/26 targeted dungeon tests pass. The correction is deployed as a live content reload and published on fork main (0f7327a). Native key consumption and entry into room 1 were verified at 15:33:33. Quest 2442 remains 2/13: the background client repeatedly auto-passes combat turns, so no room victory or quest completion is claimed. The staged opt-in QA clock is not yet deployed, and the primary server was not restarted while another connection was present. Counts remain unchanged.
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
