@@ -7,6 +7,7 @@ using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.Tests.Economy;
 using Jondo.Unity.World.Quests;
+using Jondo.Unity.World.Fights;
 using Microsoft.Data.Sqlite;
 using Xunit;
 using QuestEngine = Jondo.Unity.Server.Managers.Quests;
@@ -109,6 +110,38 @@ public sealed class TebesRiktusQuestTests
             QuestEngine.LoadFrom(Character);
             Assert.True(QuestEngine.Log!.Finished(1878));Assert.True(QuestEngine.Log.Finished(1879));
             Assert.False(QuestEngine.Log.Finished(1877));
+            // The real native-client convoy previously won but was not credited because
+            // FightMaps is a dungeon-only restriction. Reproduce the outdoor victory here.
+            log=QuestEngine.Log!;
+            await Talk(p,3979,G,27824,33387,33385);
+            Assert.True(log.Active(1880));
+            await Talk(p,3981,E,27709,33389);
+            await QuestEngine.TickAsync(p.Session,1880,12663);
+            Add(19065,1);
+            await Talk(p,3979,G,27827,33391);
+            await Talk(p,3980,Y,27828,33397,33395,33394,33393,33392);
+            await Enter(p,173018124);
+            Assert.True(log.ObjectiveDone(12666));
+            await QuestWatcher.FightEndedAsync(p.Session,ConvoyFight(G,4935,4936),true);
+            Assert.False(log.ObjectiveDone(12667));
+            await QuestWatcher.FightEndedAsync(p.Session,ConvoyFight(173018124,4935),true);
+            Assert.False(log.ObjectiveDone(12667));
+            await QuestWatcher.FightEndedAsync(p.Session,ConvoyFight(173018124,4935,4936),false);
+            Assert.False(log.ObjectiveDone(12667));
+            // FightHandler's real loot path, not a synthetic quest-item grant.
+            p.Session.State.MapId=173018124;
+            Assert.True(await FightHandler.CheckFightOverAsync(p.ToClient,ConvoyFight(173018124,4935,4936)));
+            Assert.True(log.ObjectiveDone(12667));
+            Assert.Equal(1,Equipment.HowMany(19066));
+            await Talk(p,3981,E,27842,33410);
+            Assert.Equal(0,Equipment.HowMany(19066));
+            await Talk(p,3979,G,27844,33413);
+            Assert.True(log.Finished(1880));
+            await Talk(p,3979,G,27844,33413);
+            Assert.True(log.Finished(1880));
+            Assert.True(log.Finished(1877));
+            Assert.Equal(5,Equipment.HowMany(2316));
+            Assert.Equal(5,Equipment.HowMany(1610));
         }
         finally { Clean(); }
     }
@@ -125,7 +158,9 @@ public sealed class TebesRiktusQuestTests
         Assert.Equal(QuestBindingKind.Beat,convoy.Kind);
         Assert.True(convoy.Alone);Assert.True(convoy.AllMonsters);
         Assert.Equal(new[]{4935,4936},convoy.AnyOfMonsters);
-        Assert.Equal(new[]{(19066,1)},convoy.Gives);
+        Assert.Empty(convoy.Gives); // The document is native loot, not a second quest grant.
+        Assert.Empty(convoy.FightMaps); // This is a scripted outdoor encounter, not a dungeon.
+        Assert.Equal(173018124L,convoy.MapId);
         var boss=QuestEngine.Book!.Objective(12671)!;
         Assert.Equal(4860,boss.MonsterId);Assert.True(boss.DungeonOnly);
         Assert.Equal(181669888L,boss.OnMap);
@@ -133,6 +168,14 @@ public sealed class TebesRiktusQuestTests
         Assert.Equal(new[]{12678},QuestEngine.Bindings.Of(12679)!.AfterObjectives);
         Assert.Equal("Qf=1878",QuestEngine.Bindings.Of(12631)!.Criterion);
         Assert.Equal("Qf=1879",QuestEngine.Bindings.Of(12632)!.Criterion);
+    }
+    private static FightInstance ConvoyFight(long map,params int[] monsters)
+    {
+        var fight=new FightInstance(Character,map,0);
+        fight.AddPlayer(new Fighter{Id=Character,Level=200,MaxHP=1000,CurrentHP=1000});
+        long i=-1;
+        foreach(int n in monsters)fight.AddMonster(new Fighter{Id=i--,MonsterId=n,IsMonster=true,GradeIndex=0,MaxHP=100,CurrentHP=0,Level=90});
+        return fight;
     }
     private static async Task Enter(ClientPipe p,long map)
     {
