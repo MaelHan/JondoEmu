@@ -39,7 +39,7 @@ public sealed class TebesGisgoulInvestigationTests
         foreach(var (o,previous,monster) in new[]{(12712,12711,4937),(12714,12713,4938)})
         {
             var b=QuestEngine.Bindings.Of(o)!;
-            Assert.Equal(QuestBindingKind.Beat,b.Kind);
+            Assert.Equal(QuestBindingKind.Order,b.Kind);
             Assert.Equal(new[]{previous},b.AfterObjectives);
             Assert.Equal(monster,b.MonsterId);
             Assert.Equal(212861955L,b.MapId);
