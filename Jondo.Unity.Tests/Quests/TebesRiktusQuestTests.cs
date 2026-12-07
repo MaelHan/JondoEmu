@@ -84,7 +84,23 @@ public sealed class TebesRiktusQuestTests
             Assert.False(log.Finished(1877));Assert.False(log.CanStart(1881,out _));
             await Talk(p,3983,Meeting,27784,33343,33342,33351);
             Assert.True(log.Active(1879));
-            await Talk(p,176,149946368,27795,33354,33355);
+            // The real Unity client sends the first action (Trade) for Hel Munster.
+            p.Session.State.MapId=149946368;
+            var hel=Assert.Single(Npcs.OnMap(149946368),n=>n.NpcId==176);
+            await NpcHandler.InteractAsync(p.Session,new Game.NpcGenericActionRequest(Npcs.Trade,149946368,(int)hel.ContextualId));
+            Assert.Equal(664,p.Session.State.OpenDialogueMessage);
+            Assert.Contains(33355L,p.Session.State.LastNpcReplies);
+            Assert.False(log.ObjectiveDone(12657));
+            await NpcHandler.ReplyAsync(p.Session,new(33355));
+            Assert.Equal(27795,p.Session.State.OpenDialogueMessage);
+            Assert.Contains(33354L,p.Session.State.LastNpcReplies);
+            await NpcHandler.ReplyAsync(p.Session,new(33354));
+            Assert.True(log.ObjectiveDone(12657));
+            await NpcHandler.CloseAsync(p.Session);
+            NpcShops.Initialize();
+            await NpcHandler.InteractAsync(p.Session,new Game.NpcGenericActionRequest(Npcs.Trade,149946368,(int)hel.ContextualId));
+            Assert.Equal(176,p.Session.State.OpenNpcShopNpcId);
+            Assert.Equal(0,p.Session.State.OpenDialogueNpcId);
             await Talk(p,3208,147853824,27797,33356);
             await Talk(p,3994,149946370,27802,33361,33360);
             await Talk(p,3995,147849728,27805,33364,33363,33362);
