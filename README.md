@@ -723,6 +723,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2451 native checkpoint (7 December 2026, 19:30):** Arrete-la si tu peux accepted; objectives 18565, 18566, 18567, 18569 and 18570 persisted. Bush trail, meeting Karnhell, four natural monster-group victories, 20 evil berries gathered and handed over through the normal dialogue. Quest 2446 objective 18501 also persisted. The capture, Hell Mina dungeon and final reward remain unverified; 2451 is not counted as complete.
 
+**Quest 2451 capture fixes (7 December 2026, 21:48):** Two fixes deployed and published: recognize capture nets in equipped consumable slot 31 (3cf10ee), and initialize encounter-specific capture permission through actual initial spell 32711 (36d4683). 40 focused tests passed before the first successful full build/publish gate; 11 focused regression tests passed for the second content fix. Native inventory equipped item 32521; Karnhell offered and accepted the capture dialogue. The first attempt reached Chasseur chasse V but the client refused to send the capture cast before permission initialization was fixed. The restarted native encounter confirmed state 7114 on the player (server event 21:45:59) and the initial spell was present in the encounter setup. The corrected capture, Hell Mina dungeon and final reward have not yet been verified.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
