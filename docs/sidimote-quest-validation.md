@@ -18,6 +18,8 @@ repository's official completion totals.
 | 1861 - Les morts vivants | Complete: all 13 native objectives, laboratory interactive elements, actual Maciens and Nelween combat victories, three later samples, final NPC reports and three of reward item 2321. |
 | 1862 - L'entree des artistes | Complete: all 17 objectives, three native clue props, two south trail props, Bwork ambush combat, discovered rooms and lever, cultist dialogues, ritual victory against three Sectarians and three Shushu Rav, final Inspector Gad Jayte report, reward item 13737 x1. |
 
+| 1863 - Champallucination | In progress: real native mushroom gathering, stew, hallucination dialogue chain, acceptance, and 20 Fungus remains from actual combat. Three persisted objectives (12403-12405). Handover blocked by a double debit; corrected, but no final completion or reward claimed. |
+
 ## Quest 1882: observed cumulative progress
 
 Eight consecutive victories against native monster groups advanced the four
@@ -211,3 +213,25 @@ user's hardware mouse or keyboard. Travel between quest scenes sometimes
 used an authorized moderator teleport, so these results prove the complete
 objective and reward chains, not an uninterrupted journey through all
 intermediate map passages.
+
+
+## 7 December 2026: Champallucination restoration and native regression
+
+The QA character Tebesvalidation held exactly 20 real Fungus remains (18812)
+and objectives 12403, 12404 and 12405 were persisted. The first handover
+reply 32965 was absent because it incorrectly required its own objective
+12406 to be complete. After changing the prerequisite to 12405 and hot
+reloading the primary server, the real client offered the reply. Selecting
+it consumed the 20 remains without completing 12406: the dialogue took
+items before the native delivery objective could consume them. Six delivery
+choices were corrected to leave consumption solely to the quest engine.
+Seven bindings for existing native delivery or talk objectives now specify
+order instead of a second completion mechanism. The remaining authored
+researcher dialogues, ten Agrypnite gathering sites, Luis Gore encounter,
+well interaction and village NPCs were preserved. The final research reply
+requires all eleven investigation and delivery objectives and the actual
+Luis Gore victory mark. The targeted and broader quest/NPC-dialogue
+regression suite passed 426/426. Primary server content was hot-reloaded;
+no duplicate server, no user foreground input. The unfinished quest does
+not increment the README totals; its final reward (9267 x10) is still
+unverified in the native client.

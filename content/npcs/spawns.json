@@ -50,6 +50,8 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+  {"map": 181404680, "npc": 3892, "cell": 329, "orientation": 1, "criterion": "Qa=1863&Qo>12419&Qo<12420", "why": "1863 mini village dynamic NPC; native template and DPLN sequence. INFERRED cell."},
+  {"map": 181404680, "npc": 3891, "cell": 302, "orientation": 1, "criterion": "Qa=1863&Qo>12420&Qo<12421", "why": "1863 mini village dynamic NPC; native template and DPLN sequence. INFERRED cell."},
     {"map": 181141508, "npc": 3899, "cell": 246, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18844", "why": "1863 Champallucination: Meriana hallucination first. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
     {"map": 181141508, "npc": 3898, "cell": 274, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18845", "why": "1863 Champallucination: Droupik hallucination second. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
     {"map": 181141508, "npc": 3900, "cell": 301, "orientation": 1, "criterion": "PL>159&Qa!1863&Qf!1863&PO=18846", "why": "1863 Champallucination: Porcos hallucination third. Hallucinations are restricted to the caverne [-14,31] and follow edible spore tokens."},
