@@ -688,6 +688,9 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 
 **Akademia entry fix and remaining combat blocker (7 December 2026):** Gobmelia now offers the individual key reply (67773); 26/26 targeted dungeon tests pass. The correction is deployed as a live content reload and published on fork main (0f7327a). Native key consumption and entry into room 1 were verified at 15:33:33. Quest 2442 remains 2/13: the background client repeatedly auto-passes combat turns, so no room victory or quest completion is claimed. The staged opt-in QA clock is not yet deployed, and the primary server was not restarted while another connection was present. Counts remain unchanged.
+
+
+**Akademia cleared in the native client (7 December 2026):** The previously tested QA-only combat-clock build (98f1dc7, 7,889 passing tests at build time) is now deployed on the primary, following a graceful restart with only the dedicated QA game client connected. The unrelated connection was identified as local BlueStacks ADB. All five rooms of dungeon 138 were won in the native client, including Director Grunob (6903). The director handed over notebook 26669, its native use completed objective 18463, and arrival completed 18464. Quest 2442 is now **6/13 objectives** (18459-18464), not completed. Jykel remains inaccessible at the next dialogue on map 121899010; the normal supporting quests 1423 and 718 are not yet completed. Forest coverage remains 3/4 quests, 28/39 objectives; overall inherited coverage 732/1976. No quest completion or final rewards claimed for 2442. The combat timer mitigates automatic AFK passes, but the background client can still emit IsAfk=true when ending a turn and require a full timer expiry.
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs

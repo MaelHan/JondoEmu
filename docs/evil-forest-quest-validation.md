@@ -99,3 +99,18 @@ The same boosted isolated QA character was used throughout. Administrative map t
 Gobmelia NPC 6674, map 104071939, dialogue 50515 lacked native individual-key reply 67773 (Donner la clef), even when the player possessed keys. The captured keyring and party-teleport replies were retained. A regression test failed before the correction and the targeted dungeon suite passed 26/26 afterward. Source commit 11363ba; fork main 0f7327a. Live dialogue content was reloaded without restarting the primary, with a rollback copy at Maintenance/Backups/akademia-door-before-20261207.json.
 
 Native evidence: reply restored at 15:33:01, three keys in bag; one key 26680 consumed at 15:33:33, legitimate entry to room 221774336 in dungeon 138. The first of five rooms began normally. Repeated premature background-client automatic turn passes prevented the controller from winning reliably; the bounded test ended without a verified victory, and no dungeon objective or reward was fabricated. Quest 2442 remains at 18459,18460 (2/13). No primary restart was performed while another connection was present. The already tested staged QA-only combat-clock build remains undeployed. Forest coverage remains 3/4 (28/39), overall inherited coverage 732/1976.
+
+
+## Native Akademia clear and subsequent quest objectives (7 December 2026)
+
+The earlier first-room combat blocker is superseded by this live validation. After confirming that only the dedicated QA game client was connected (the other connection was local ADB, not a player), the previously green QA combat-clock executable was deployed by graceful stop/start. SHA-256 BAE40417F9189C453B2D35C0ABD63370F6145FB196921788C331C5B7AA3A7F89; rollback executable in Maintenance/Backups/qa-clock-primary-20261207-155136. The config is opt-in and restricted to the dedicated QA account and character, local solo PvM. The staged build predates the later conditional NPC refresh commit 7332d73, which remains published and tested but was not deployed with this binary. A cold Unity relaunch briefly claimed foreground itself; after closing only the failed QA instance, the subsequent game actions ran through the background-guarded native client. No physical input or quest database writes were used. Prior 7,889 tests relate to the deployed build, not a new full test run.
+
+| Native dungeon room | Victory time (local) | Map after victory |
+| --- | --- | --- |
+| 1 | 15:59:30 | 221775360 |
+| 2 | 15:59:39 | 221776384 |
+| 3 | 15:59:47 | 221777408 |
+| 4 | 16:01:43 | 221778432 |
+| 5 | 16:06:05 | 221778434 |
+
+Director Grunob 6903 was defeated at 16:06:05; dialogue completed 18462 and awarded notebook 26669 at 16:06:09. Reading it from the quest inventory completed 18463 at 16:06:49. Map arrival completed 18464 at 16:07:08. Journal 2442: 18459,18460,18461,18462,18463,18464, active, 6/13. The QA character is boosted and map travel was shortened using its moderator teleport; this is not a natural-route certification. The following Jykel dialogue remains inaccessible on map 121899010 even after reentry. The guide also lists supporting quests 1423 and 718 as mid-chain requirements; both were absent from this character journal at discovery. Their completion and the placement issue must be checked separately before claiming 2442 complete. Reference: https://www.dofuspourlesnoobs.com/la-raison-du-plus-fort.html . The opt-in clock logs 1200 tenths for QA turns and ignores premature AFK passes; native end-turn may still report AFK, so the harness can have to wait out the full turn. No bypass of quest conditions or synthetic final reward. Forest 3/4, 28/39; global 732/1976 (no duplicate counting).
