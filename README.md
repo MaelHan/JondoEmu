@@ -701,6 +701,10 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Two additional verified prerequisite completions (7 December 2026):** Quest 718 (Attention a la Bete !) now **21/21**, completed at 16:34 with +34,397 XP and 0 kamas, including all six native bait placements and the creature fight. Quest 2442 (La raison du plus fort) now **13/13**, completed at 17:55 with +305,121 XP and +5,712 kamas; all five Akademia rooms, the notebook and potion, the Cybwork fight and the Hakam nest fight, final Jykel dialogue and persisted reward were checked in the native client. The earlier checkpoints are superseded. These are **two fully verified prerequisites (34 objectives)**; Forest remains 3/4 (28/39 objectives) until 2451 itself is completed. Overall inherited coverage remains 732/1976 to avoid duplicate historical IDs. Next: 2443, 2444, 2445 and the required 2446 objective.
 
+
+
+**Quest 2443 completed in the native client (7 December 2026, 18:00):** After the Flood (Apres lui, le deluge), **5/5 objectives** and +489,037 XP / +8,352 kamas verified. Individual key consumed, five Grotto Hesque rooms won in order including Corailleur Magistral, coral amber collected in the post-boss exit, Ocre ring equipped through inventory, amber purified and consumed, genuine NPC exit and final Hel Munster dialogue verified. Quest 2444 accepted next. Three additional fully verified prerequisite quests (39 objectives) since the 16:17 checkpoint, including 718, 2442 and 2443. Forest remains 3/4 (28/39); legacy aggregate 732/1976 unchanged pending overlap reconciliation.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
