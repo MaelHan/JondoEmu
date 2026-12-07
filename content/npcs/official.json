@@ -10542,7 +10542,7 @@
      "npc": 2854,
      "cell": 285,
      "orientation": 3,
-     "criterion": "(Qa=1620&Qo>9570)|Qf=1620",
+     "criterion": "(Qa=1620&Qo>9570)|Qf=1620|(Qa=2444&Qo>18484)|Qf=2444",
      "name": "Silvosse",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
