@@ -272,3 +272,32 @@ replayed. The completed objective and reward chain is counted once in the
 fork's provisional totals; normal key/keyring admission was not tested.
 Native proof: 2026-12-07 01:19:53, persisted completion (0, '', 1,
 1796602793), reward delta +3, follower delta -1.
+
+## 7 December 2026: Champallucination (1863) completed
+
+The previously consumed remains were recovered through real victories
+against eligible Fungus monsters, with recovery loot limited to the native
+maps, the outstanding handover objective and a maximum of 20 held remains.
+No administrative item grants or quest completion were used. The repaired
+handover consumed all 20 and persisted objective 12406. Six native researcher
+dialogues and all five resource deliveries were completed, including an
+actual solo victory against Luis Gore. The renewable Agrypnite sites now
+use a 600-second cooldown with a tested boundary and retain the inventory
+caps. Four ordinary and one grilled resources were first gathered in the
+real client. After the full test suite and a controlled primary server
+restart, two more ordinary and one more grilled were collected from
+previously used sites. The restart resets transient harvest state; live
+regrowth at exactly 600 seconds was not independently timed. Some other
+site hitboxes were not successfully clicked. The final researcher gave
+the required Salsepareille, the well consumed it and advanced 12419,
+followed by Avatar and Disciple dialogues (12420/12421).
+All 19 objectives were validated; at 2026-12-07 01:55:12 the journal
+persisted completion (0, '', 1, 1796604912), with reward delta +10 of
+item 9267. QA travel used moderator teleportation between maps, including
+miniature-village admission; the Rikiki Wand entrance was not tested.
+The actual quest interactions, combat, item consumption and final reward
+were performed in the isolated background native client. Full publish
+regression: 6632 general + 36 connection + 232 game + 961 server tests,
+7861 passed, zero failures. Primary server deployed successfully from
+verified staged binary with a backup. This quest is counted once in the
+fork's provisional totals.
