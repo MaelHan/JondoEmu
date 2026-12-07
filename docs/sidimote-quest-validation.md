@@ -301,3 +301,26 @@ regression: 6632 general + 36 connection + 232 game + 961 server tests,
 7861 passed, zero failures. Primary server deployed successfully from
 verified staged binary with a backup. This quest is counted once in the
 fork's provisional totals.
+
+## 7 December 2026: Le bapt?me du feu (1864), partial native validation
+
+Restored all 12 objective bindings and the native quest starter, fishing
+rod exchange, Tybaitin, volcano furnace and sword transformations. New
+NPC cells and dialogue graph are inferred from native data and Dofus
+pour les noobs (https://www.dofuspourlesnoobs.com/le-bapteme-du-feu.html).
+The fishing result is deterministic for now; the official unsuccessful
+rolls and respawn rate have not been measured. Native client proof: the
+quest was accepted at 02:01:33, two real Agrypnites were harvested during
+1864, surrendered for the fishing rod, the first water spot yielded the
+actual inert sword, and Tybaitin and the furnace map advanced objectives
+12422 through 12429. The two previously harvested sites were still on
+cooldown before 600 seconds. The native furnace fight exposed an engine
+ordering bug: 8865 removes state 56, resolves fixed self-damage, then
+restores state 56, but the queued hit saw the restored immunity. Fixed
+only fixed self-hits with an explicit earlier removal of invulnerability
+in the same spell and no shield at the point of resolution; external
+hits still respect immunity. The native spell-chain regression confirms
+600 self-damage at melee, zero at a distant end turn and continued
+immunity to ordinary attacks. Quest/dialogue suite: 436 passed; targeted
+combat regression: 16 passed. The first client furnace attempt did not
+win. Final weapon and reward 9263 x10 not yet validated; no count change.

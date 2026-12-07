@@ -50,6 +50,8 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 3891, "map": 180486661, "cell": 302, "orientation": 1, "criterion": "Qf=1863&Qf=1860&Qa!1864&Qf!1864|Qa=1864", "why": "1864 Le bapteme du feu: native quest catalogue, NPC messages and Dofus pour les noobs walkthrough. Dialogue wiring and new actor cells inferred; fishing outcome deterministic pending measured drop rates."},
+    {"npc": 3974, "map": 173018117, "cell": 358, "orientation": 1, "criterion": "Qa=1864&Qo>12428&Qo<12430", "why": "1864 Le bapteme du feu: native quest catalogue, NPC messages and Dofus pour les noobs walkthrough. Dialogue wiring and new actor cells inferred; fishing outcome deterministic pending measured drop rates."},
     {"npc": 3960, "map": 179831810, "cell": 344, "orientation": 3, "criterion": "Qa=1875", "why": "Entretien avec une Vampyre (1875), native client message/reply IDs and Dofus pour les noobs walkthrough. Inferred dialogue pairing and new actor cells; native end-to-end testing pending."},
     {"npc": 3957, "map": 179962371, "cell": 344, "orientation": 3, "criterion": "Qa=1875", "why": "Entretien avec une Vampyre (1875), native client message/reply IDs and Dofus pour les noobs walkthrough. Inferred dialogue pairing and new actor cells; native end-to-end testing pending."},
     {"npc": 3958, "map": 179962368, "cell": 344, "orientation": 3, "criterion": "Qa=1875", "why": "Entretien avec une Vampyre (1875), native client message/reply IDs and Dofus pour les noobs walkthrough. Inferred dialogue pairing and new actor cells; native end-to-end testing pending."},
