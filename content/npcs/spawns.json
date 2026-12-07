@@ -50,6 +50,10 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 3950, "map": 176818433, "cell": 395, "orientation": 1, "criterion": "Qa=1873&Qo<12549&Qo>12545&Qo>12546&PO>18873,0", "why": "Native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/un-salaire-germinable.html; inferred NPC positions and dialogue connections."},
+    {"npc": 3952, "map": 176818433, "cell": 395, "orientation": 1, "criterion": "Qa=1873&Qo<12550&Qo>12549&PO!18876", "why": "Native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/un-salaire-germinable.html; inferred NPC positions and dialogue connections."},
+    {"npc": 3951, "map": 176817157, "cell": 329, "orientation": 1, "criterion": "Qa=1873&Qo<12556&Qo>12550&PO>18875,0", "why": "Native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/un-salaire-germinable.html; inferred NPC positions and dialogue connections."},
+    {"npc": 3948, "map": 176817157, "cell": 329, "orientation": 1, "criterion": "Qa=1873&Qo<12557&Qo>12556&PO>18875,0", "why": "Native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/un-salaire-germinable.html; inferred NPC positions and dialogue connections."},
     {"npc": 3979, "map": 180617218, "cell": 302, "orientation": 1, "why": "Native 3.6.10.11 quest/NPC catalogue and guides https://www.dofuspourlesnoobs.com/retour-aux-sources.html and https://www.dofuspourlesnoobs.com/hurlements-de-rire.html. Dialogue links and NPC cells inferred; not official packet captures."},
     {"npc": 3978, "map": 171968526, "cell": 329, "orientation": 1, "why": "Native 3.6.10.11 quest/NPC catalogue and guides https://www.dofuspourlesnoobs.com/retour-aux-sources.html and https://www.dofuspourlesnoobs.com/hurlements-de-rire.html. Dialogue links and NPC cells inferred; not official packet captures."},
     {"npc": 3980, "map": 180619266, "cell": 330, "orientation": 1, "why": "Native 3.6.10.11 quest/NPC catalogue and guides https://www.dofuspourlesnoobs.com/retour-aux-sources.html and https://www.dofuspourlesnoobs.com/hurlements-de-rire.html. Dialogue links and NPC cells inferred; not official packet captures."},
