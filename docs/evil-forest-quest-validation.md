@@ -61,3 +61,17 @@ The first-pass encounter descriptions above are retained as chronological diagno
 Second fight of 2453 respects the real Abomination's six-Putrefaction instant-death mechanic. The first native attempt was defeated at 14:13:40; after moving outside the brown cross glyph and fighting at range, two actual spell casts won the second attempt. The panicked bouftou NPC 6747 uses two conditional spawn cells on the same map: cell 342 during the fusion and cell 300 after 18563, when the herd is available. The QA controller now clicks its active cell 300 instead of the obsolete prior phase; dialogue 68254 granted the follower 26799, which was consumed on turn-in to Yeleka Yrehn.
 
 The missing Fallanster NPC spawn correction (commit a95b1ec) was reloaded on the **primary** at about 14:01 after the foreground safety check passed, with a live backup at Maintenance/Backups/fallanster-live-20261207-140149.json; **native dialogue verification remains pending**. The QA combat clock executable remains staged, not live. The inherited aggregate 3/4 Evil Forest and 732/1976 all-quests are unchanged to avoid overlap; the independently tested native quests increased from one to three, and verified objective coverage increased from 19/39 to 28/39.
+
+
+## Native follow-up: completed prerequisites 1960 and 1962 (7 December 2026)
+
+Both quest 1960 (Ça sent le gaz; **18/18**) and quest 1962 (**5/5**) were completed with real native client gameplay and final rewards verified. The prior partial statuses above are preserved as historical checkpoints.
+
+| Quest | Native rewards | In-game evidence |
+|---|---|---|
+| 1960 | **+60,031 XP, +1,326 kamas** | Fallanster NPC 4325 in Council, quests dialogs, real three-rat 5248 fight, gift item 19670 consumed, mine bag and fairy 19675 collected and used, 13995 completed, guards distracted, pickaxe 19676 collected and consumed, follower Rathrosk 19661 delivered, real veteran Moguards 5251 fight won, Aisling and recruit finale completed |
+| 1962 | **+43,077 XP, +888 kamas** | Real three mercenary ambush combat 5253-5255 won, NPC Badufron and Fallanster turn-in dialogs; quest 2192 accepted next |
+
+Fallanster spawned in the live Council room after his content reload, but the initial automated click missed the NPC collider. A corrected pixel offset in the guarded background native client opened him; replies 37077, 37387, 37385 completed objective 13901. Later replies 37391 and 37390 completed 13943 and 13944, consumed the Rathrosk escort follower, and opened the finale. The first return to the quarry gallery completed quest objective 13940 after the initial map snapshot; re-entering refreshed the conditional guards for combat 13941, which was genuinely won at 14:35:40. No direct quest completion or reward state injection.
+
+Original Forest statuses remain 3/4 quests and 28/39 objectives, while upstream all-quest coverage remains 732/1976 until the overlapping legacy quest IDs can be reconciled. Progress toward remaining quest 2451 continues through accepted 2192 and the 2442-2446 prerequisite chain. Raw evidence is in the local QA event journal.
