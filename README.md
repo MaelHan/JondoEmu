@@ -711,6 +711,10 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2444 corrective pass (7 December 2026, 18:18):** Fixed duplicate black egg loot from Reine Nyee and the ancestral-tree dialogue that skipped confiscating enchanted amber on reopening. Three focused regression tests and the broader 420-test quest/criteria suite passed. In the native client, 14 ordinary resource fights were won, acquiring 30 amber, 7 ancestral-tree amber and 6 dark-tree amber (all sufficient), plus 9 earth kwak feathers and 1 beak toward yellow metaria. Yellow metaria and thicket concentrate still needed. The corrected source is not yet reloaded on the live server; actual crafting, subsequent combat and final reward remain unverified. Quest remains **5/12**; Forest 3/4 (28/39); legacy global 732/1976 unchanged.
 
+
+
+**Ocre and Forest chain corrective pass (7 December 2026):** Nine focused integration tests and 426 quest/criteria tests passed in the isolated source environment. Native resource collection added nine ordinary victories, now 23 total; all raw ambers and 24 earth kwak feathers collected, 1/6 beaks. Enchanted amber crafting and ring purification verified using the actual server handlers in test fixtures. Corrected the three-troll encounter, seal visibility from alteration 80, consumption of all three purified ambers, and the maze/capture dialogue prerequisites. Quest 2451 starts while objective 18502 of 2446 is pending after maze entry, not after 18502 is completed. Live crafting, later combat and rewards still pending; quest 2444 remains 5/12. Forest remains 3/4 (28/39); legacy global 732/1976 unchanged. Source fixes have not been deployed to the running game.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
