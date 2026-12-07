@@ -705,6 +705,10 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 2443 completed in the native client (7 December 2026, 18:00):** After the Flood (Apres lui, le deluge), **5/5 objectives** and +489,037 XP / +8,352 kamas verified. Individual key consumed, five Grotto Hesque rooms won in order including Corailleur Magistral, coral amber collected in the post-boss exit, Ocre ring equipped through inventory, amber purified and consumed, genuine NPC exit and final Hel Munster dialogue verified. Quest 2444 accepted next. Three additional fully verified prerequisite quests (39 objectives) since the 16:17 checkpoint, including 718, 2442 and 2443. Forest remains 3/4 (28/39); legacy aggregate 732/1976 unchanged pending overlap reconciliation.
 
+
+
+**Quest 2444 checkpoint (7 December 2026, 18:07):** Comme un corbac sur sa branche, **5/12 objectives** persisted. Native Tronkny entry, ancestral ritual combat, negotiation, Reine Nyee boss victory and black egg handover verified. Sylvan athanor in the cuerboks clearing opens its genuine recipe interface for enchanted amber (26369). Craft itself not yet validated: required ordinary resources missing (30 amber, 6 ancestral-tree amber, 6 dark-tree amber, 6 yellow metaria, 1 thicket concentrate; item IDs 463/464/1660/1528/2540), no market listings available. No completion or reward claimed. Three prerequisite completions (39 objectives) remain independently verified; Forest 3/4 (28/39), legacy global 732/1976 unchanged pending overlap reconciliation.
+
 <!-- evil-forest-qa:end -->
 
 - ✅ Quests handed over by NPCs
