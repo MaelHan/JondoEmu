@@ -36,3 +36,10 @@ Dedicated boosted QA character; profession levels set to meet eligibility, ordin
 - Quest 947: profession 36, native acceptance, 10 quest items (13291) from actual harvests, delivery and consumption, completion at 2026-12-08T11:51:35; reward 20,009 XP, 552 kamas and item 10405 x1.
 
 Dedicated boosted QA character; profession levels set to meet eligibility, ordinary QA map travel between locations. No quest items or completion/rewards granted by commands. Actual harvest and battle loot, item delivery and persisted journal verified.
+
+
+## Native validation of profession contracts (8 December 2026)
+
+- Quest 948: profession 41, native acceptance, 10 quest items (13293) from actual monster victories, delivery and consumption, completion at 2026-12-08T11:53:22; reward 20,009 XP, 552 kamas and item 10404 x1.
+
+Dedicated boosted QA character; profession levels set to meet eligibility, ordinary QA map travel between locations. No quest items or completion/rewards granted by commands. Actual harvest and battle loot, item delivery and persisted journal verified.
