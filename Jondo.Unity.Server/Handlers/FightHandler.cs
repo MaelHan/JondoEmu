@@ -3483,8 +3483,8 @@ namespace Jondo.Unity.Server.Handlers
 
             int duration = TurnDeciseconds(fight, fighter,
                 harness: Network.ControlApi.TestKey.Length > 0 && HisClientIsThere(fighter));
-            duration = NativeQaCombatClock.Duration(fight, fighter,
-                SessionRegistry.FindByCharacter(fighter.Id), duration);
+            var qaController = SessionRegistry.FindByCharacter(fighter.Id) ?? Dueno(fight, fighter);
+            duration = NativeQaCombatClock.Duration(fight, fighter, qaController, duration);
 
             // A turn of his, or of a summon he drives, for the per-turn averages of the end.
             if (!fighter.IsMonster || Dueno(fight, fighter) != null)
@@ -3506,7 +3506,7 @@ namespace Jondo.Unity.Server.Handlers
             // A turret that has become its Steamer's since: its bar, before any turn starts.
             await HandOverWhatBecameHisAsync(fight);
 
-            NativeQaCombatClock.PublishTurn(fight, fighter, SessionRegistry.FindByCharacter(fighter.Id));
+            NativeQaCombatClock.PublishTurn(fight, fighter, qaController);
             await ATodosAsync(fight, new Game.FightTurnEvent(fighter.Id, duration,
                 fight.PlayingAdditional?.Id ?? "", carried, TurnTimeOverrideDeciseconds: null, fight.CurrentTurnIndex));
             fight.LastAnnouncedTurn = new FightInstance.AnnouncedTurn(

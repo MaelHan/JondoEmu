@@ -93,6 +93,39 @@ public sealed class NativeQaCombatClockTests
     }
 
     [Fact]
+    public void Controlled_summons_use_only_their_actual_local_QA_owner()
+    {
+        var fight=Solo(out var primary);
+        var helper=new Fighter{Id=66,MaxHP=100,CurrentHP=100};
+        fight.AddPlayer(helper);
+        var dagon=new Fighter{Id=-2,IsMonster=true,MonsterId=5123,Invocador=55,
+            MaxHP=1600,CurrentHP=1600,MaxMP=4,CurrentMP=4};
+        fight.JoinBeside(dagon);
+        Assert.Same(primary,NativeQaCombatClock.ControlledQaPlayer(fight,dagon,55));
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,dagon,66));
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,fight.Rojo[0],55));
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,new Fighter{
+            Id=-3,Invocador=55,MaxHP=100,CurrentHP=100,MaxMP=4},55));
+        (long Account,long Character)[] selected=[(44,55),(45,66)];
+        var owner=NativeQaCombatClock.ControlledQaPlayer(fight,dagon,55);
+        (long Account,long Character,string Ip)? Resolve(long id)
+            => id==55 ? (44,55,"127.0.0.1") : id==66 ? (45,66,"::1") : null;
+        Assert.True(NativeQaCombatClock.EligibleGroup(selected,fight,owner,44,55,"127.0.0.1",Resolve));
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,owner,44,55,"192.0.2.1",Resolve));
+        fight.Reglas=FightRules.Desafio;
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,owner,44,55,"127.0.0.1",Resolve));
+        fight.Reglas=FightRules.ContraMonstruos;
+        dagon.Autonomous=true;
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,dagon,55));
+        dagon.Autonomous=false;
+        dagon.TeamId=1;
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,dagon,55));
+        dagon.TeamId=0;
+        dagon.CurrentHP=0;
+        Assert.Null(NativeQaCombatClock.ControlledQaPlayer(fight,dagon,55));
+    }
+
+    [Fact]
     public void Configured_group_does_not_enable_a_helper_solo_or_an_incomplete_group()
     {
         var fight=Solo(out var primary);

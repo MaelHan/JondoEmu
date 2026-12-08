@@ -13,6 +13,7 @@ namespace Jondo.Unity.Server.Network;
 /// <summary>
 /// Explicit local-only opt-in for the native background-client QA harness.
 /// No test API, account creation, reward, damage, or quest-state privileges.
+/// An explicitly selected player may also play their own controlled summons.
 /// Ordinary clients, mixed groups and PvP retain their normal clocks.
 /// </summary>
 internal static class NativeQaCombatClock
@@ -75,11 +76,29 @@ internal static class NativeQaCombatClock
     internal static bool Enabled(FightInstance fight, Fighter? fighter, GameSession? session)
     {
         if (session == null) return false;
-        if (Eligible(Selected, fight, fighter, session.AccountId, session.CharacterId, session.State.ClientIp))
+        var controller = ControlledQaPlayer(fight, fighter, session.CharacterId);
+        if (controller == null) return false;
+        if (Eligible(Selected, fight, controller, session.AccountId, session.CharacterId, session.State.ClientIp))
             return true;
-        return EligibleGroup(Group, fight, fighter, session.AccountId, session.CharacterId, session.State.ClientIp,
+        return EligibleGroup(Group, fight, controller, session.AccountId, session.CharacterId, session.State.ClientIp,
             id => SessionRegistry.FindByCharacter(id) is { } member
                 ? (member.AccountId, member.CharacterId, member.State.ClientIp) : null);
+    }
+
+    /// <summary>Only a real participant or a directly owned, actively controlled summon
+    /// may use the selected player's existing local QA eligibility. Enemy, autonomous,
+    /// foreign and detached actors are excluded. This does not change their ownership.</summary>
+    internal static Fighter? ControlledQaPlayer(FightInstance fight, Fighter? actor, long character)
+    {
+        if (character <= 0 || actor == null || !actor.IsAlive
+            || !ReferenceEquals(fight.Buscar(actor.Id), actor)) return null;
+        var owner = fight.Buscar(character);
+        if (owner == null || owner.IsMonster || owner.EsInvocado || owner.IsBot || !owner.IsAlive)
+            return null;
+        if (ReferenceEquals(actor, owner)) return owner;
+        return actor.EsInvocado && actor.Invocador == owner.Id
+            && actor.TeamId == owner.TeamId && !actor.PlaysOnItsOwn
+            && actor.ControlledBy(character) ? owner : null;
     }
 
     internal static bool EligibleGroup((long Account, long Character)[] selected, FightInstance fight,
