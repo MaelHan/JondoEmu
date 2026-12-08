@@ -8,3 +8,10 @@
 Dedicated boosted QA character; profession levels set to meet eligibility, ordinary QA map travel between locations. No quest items or completion/rewards granted by commands. Actual harvest and battle loot, item delivery and persisted journal verified.
 
 Regression gate: 15 PlayedQuestContent and TebesDailyProfessionQuest tests passed, zero failed.
+
+
+## Native validation of profession contracts (8 December 2026)
+
+- Quest 944: profession 2, native acceptance, 15 quest items (13290) from actual harvests, delivery and consumption, completion at 2026-12-08T11:33:05; reward 20,009 XP, 552 kamas and item 695 x1.
+
+Dedicated boosted QA character; profession levels set to meet eligibility, ordinary QA map travel between locations. No quest items or completion/rewards granted by commands. Actual harvest and battle loot, item delivery and persisted journal verified.
