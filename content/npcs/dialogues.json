@@ -125438,7 +125438,7 @@
             },
             {
               "completes": 18961,
-              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
+              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694&Ue=-2488097",
               "gives": 28694,
               "params": [
                 [
@@ -125456,7 +125456,7 @@
           "choices": [
             {
               "completes": 18961,
-              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
+              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694&Ue=-2488097",
               "gives": 28694,
               "params": [
                 [
@@ -125471,17 +125471,17 @@
           "message": 54338
         }
       ],
-      "map": 129501184,
+      "map": 129500160,
       "npc": 6663,
       "opening": 54334,
       "openings": [
         {
-          "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
+          "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694&Ue=-2488097",
           "message": 54334,
           "quest": 2488
         }
       ],
-      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+      "why": "Sumens in the actual Nidas boss room, after the dungeon victory is recorded; inferred cell and native dialogue still require replay."
     },
     {
       "lines": [
@@ -128014,7 +128014,7 @@
         {
           "quest": 2488,
           "message": 54237,
-          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&PO=29110&Ue=-2488091"
         },
         {
           "quest": 2488,
@@ -128087,7 +128087,7 @@
               "reply": 72713,
               "next": 54238,
               "quest": 2488,
-              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&PO=29110&Ue=-2488091"
             }
           ]
         },
@@ -128108,19 +128108,33 @@
               "quest": 2488,
               "marks": -2488092,
               "teleport": 183763982,
-              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&PO=29110&Ue=-2488091",
+              "completes": 18967,
+              "params": [
+                [
+                  30,
+                  18967
+                ]
+              ]
             },
             {
               "reply": 72718,
               "quest": 2488,
               "marks": -2488092,
               "teleport": 183763982,
-              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&PO=29110&Ue=-2488091",
+              "completes": 18967,
+              "params": [
+                [
+                  30,
+                  18967
+                ]
+              ]
             }
           ]
         }
       ],
-      "why": "Quest 2488: chest unlocks only with all current-version recipe ingredients; authentic skill 417 forges item 29110, followed by the blessing instructions."
+      "why": "Craft the authentic shield, then show it to Maimane and hear the blessing instructions. This dialogue completes 18967, not crafting alone."
     },
     {
       "npc": 7326,

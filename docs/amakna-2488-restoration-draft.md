@@ -80,3 +80,14 @@ Native quest 2488 is now 11/24 objectives, incomplete. The quest count remains 3
 - Build succeeded and all 71 targeted tests passed (AmaknaProtector, AlmanaxTempleTests, AlmanaxOfferingTests, InteractiveMessagesTests). Full regression was not rerun for this draft. The dedicated boosted QA character used travel shortcuts and an ordinary dungeon key fixture; quest interactions and combat wins were native and background-only.
 
 Quest 2488 remains at 11/24 objectives verified in the native journal, with additional verified Djaul substeps. Kingdom of Amakna remains 37/38, overall 848/1976. No README coverage increase. Draft only.
+
+## Native QA continuation — 2026-12-08, 21:23
+
+- Djaul (18966) completed in the native client. Solar fight #1014 ended in victory at 21:07:20 after the real Necronyx spell (9348) was selected from the second spell-bar page; all five rooms were played. The Solar/Djaul dialogue sequence consumed pending item 29105 and awarded sigil 28699 at 21:07:27. The saved quest journal now contains 12/24 objectives. No target objective or sigil was granted by an admin command.
+- Nidas: entered via guardian 2351 and consumed key 15280. Fight #1015 reached reinforcement wave 3, but a dead Levitrof (-13) executed the QA character via delayed spell 4521 at 21:15:51. Corrected the specific delayed execution cleanup on Levitrof death while preserving other pending effects. Regression tests passed; a new native fight after deployment remains required.
+- Sumens: corrected the spawn and dialogue map to 129500160, the actual post-victory Nidas room in this emulator. The new persistent victory mark -2488097 requires a real Nidas dungeon victory, not an arena fight. Only the dialogue then grants sigil 28694 and completes objective 18961. Cell 342 is walkable but its visual placement still needs native confirmation.
+- Forge: objective 18967 now completes on the post-craft dialogue with Maimane, requiring the actual crafted shield 29110 and the preceding exchange/chest marks, rather than on crafting alone. Native replay is pending.
+- Hecate prerequisite 2446 remains at 2/8 objectives. The dedicated QA character received two preparation consumables 26710 and spoke with Hell Mina (68005); inventory UI was not accessible at the current window layout. No Hecate sigil or target objective was granted. The client was operated in the background, with QA travel and equipment shortcuts disclosed in prior sections.
+- Targeted combined regression: 50 passed, 0 failed (AmaknaProtector, LevitrofDeathTests, DelayedEffectsTests, SectarianDeathTests, FightOutcomeTests). Full release regression and deployment of this patch are still pending.
+
+Amakna remains 37/38 and overall coverage 848/1976. Do not count quest 2488 as complete until the remaining objectives and final rewards have been played and verified.

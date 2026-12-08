@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -75,10 +75,21 @@ public sealed class AmaknaProtectorDraftTests
     }
 
     [Fact]
-    public void Sumens_grants_his_sigil_in_the_actual_dungeon_exit()
+    public void Sumens_grants_his_sigil_only_after_the_actual_dungeon_victory()
     {
-        var reward=Reply(Tree(6663,129501184),54338,72834);
+        var reward=Reply(Tree(6663,129500160),54338,72834);
         Assert.Equal(28694,reward.GetProperty("gives").GetInt32());
         Assert.Equal(18961,reward.GetProperty("completes").GetInt32());
+        Assert.Contains("Ue=-2488097",reward.GetProperty("criterion").GetString()!);
+        var spawn=Assert.Single(Rows("npcs/spawns.json","spawns"),r=>r.GetProperty("npc").GetInt32()==6663);
+        Assert.Equal(129500160,spawn.GetProperty("map").GetInt64());
+        Assert.Contains("Ue=-2488097",spawn.GetProperty("criterion").GetString()!);
+        var binding=Assert.Single(Rows("quests/objectives.json","bindings"),r=>r.GetProperty("objective").GetInt32()==18961);
+        Assert.Equal("beat",binding.GetProperty("kind").GetString());
+        Assert.Equal(3648,binding.GetProperty("monster").GetInt32());
+        Assert.Equal(129500160,Assert.Single(binding.GetProperty("fightMaps").EnumerateArray()).GetInt64());
+        Assert.Equal(-2488097,binding.GetProperty("marks").GetInt32());
+        Assert.True(binding.GetProperty("anyOrder").GetBoolean());
+
     }
 }
