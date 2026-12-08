@@ -665,6 +665,8 @@ played through.
 
 **Xelorium quest 1579 replay (8 December 2026):** Juste une illusion, all four objectives and final rewards verified. Doctor Lebb now appears for both 1579 and 1580; five distinct root interactions and their consumption were verified. The 16 focused regressions passed. The primary content was backed up and reloaded. This prerequisite was already credited, so Xelorium stays **26/28 (93%)** and overall coverage **734/1976 (37.1%)**.
 
+**Xelorium prerequisite chain completed (8 December 2026):** quests 1579, 1580 and 1581 fully replayed in the native client (23/23 objectives), including the required scripted victories and all final rewards. The three IDs were already credited; Xelorium remains **26/28 (93%)**, global coverage **734/1976 (37.1%)**. Vortex victory and final quest 1582 remain outstanding.
+
 **Xelorium continuation (8 December 2026):** four additional historically credited prerequisites (1583, 1584, 1585, 1586; 25 objectives) were completed in the native client, including the five XLII waves and final rewards. Quest 1579 is active at 1/4; its laboratory NPC is missing. Coverage remains **26/28 (93%)** and **734/1976 (37.1%)**. [Validation details](docs/xelorium-quest-validation.md).
 
 <!-- fork-quest-qa:start -->
