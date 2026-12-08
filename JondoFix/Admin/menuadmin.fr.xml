@@ -19,7 +19,8 @@
     <!-- ═══ Modération ═══ -->
     <item type="menu" label="&lt;color=#7fd0ff&gt;Modération&lt;/color&gt;">
       <item type="menu" label="Apparence du staff (sur soi)">
-        <item type="sendcommand" label="Activer la forme du grade" command="staffform on @%p"/>
+        <item type="sendcommand" label="Se transformer en Lion" command="staffform lion @%p"/>
+        <item type="sendcommand" label="Se transformer en Aigle (administrateur)" command="staffform eagle @%p"/>
         <item type="sendcommand" label="Revenir a mon apparence normale" command="staffform off @%p"/>
       </item>
       <item type="static" label="Déplacements"/>

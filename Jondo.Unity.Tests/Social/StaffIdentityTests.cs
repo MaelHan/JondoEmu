@@ -23,6 +23,24 @@ public sealed class StaffIdentityTests
         Assert.Equal(allowed, StaffAppearance.MayChange(rank, "LocalStaff", "[LocalStaff]", false));
     }
 
+    [Theory]
+    [InlineData(Hierarchy.RolePlayer, false, false)]
+    [InlineData(Hierarchy.RoleModerator, true, false)]
+    [InlineData(Hierarchy.RoleGameMaster, false, false)]
+    [InlineData(Hierarchy.RoleAdmin, true, true)]
+    public void Admin_has_both_forms_but_moderator_only_lion(Hierarchy rank, bool lion, bool eagle)
+    {
+        Assert.Equal(lion, StaffAppearance.MayUse(rank, StaffForm.Lion));
+        Assert.Equal(eagle, StaffAppearance.MayUse(rank, StaffForm.Eagle));
+        Assert.Equal(lion ? StaffAppearance.ModeratorLion : null, StaffAppearance.LookFor(rank, StaffForm.Lion));
+        if (!eagle) Assert.Null(StaffAppearance.LookFor(rank, StaffForm.Eagle));
+        Assert.Equal(lion, StaffAppearance.MayUse(rank, StaffForm.Normal));
+        Assert.Equal(StaffForm.Lion, StaffAppearance.Parse("lion"));
+        Assert.Equal(StaffForm.Eagle, StaffAppearance.Parse("aigle"));
+        Assert.Equal(StaffForm.Normal, StaffAppearance.Parse("off"));
+        Assert.Null(StaffAppearance.Parse("bad"));
+    }
+
     [Fact]
     public void Staff_names_and_titles_derive_from_the_rank_and_not_ownership_of_cosmetics()
     {

@@ -10,9 +10,9 @@ public static partial class CommandHandler
     {
         var session = SessionContext.Current;
         var rank = StaffIdentity.RankOf(session.AccountId);
-        string mode = FirstWord(rest, out var target).ToLowerInvariant();
+        var requested = StaffAppearance.Parse(FirstWord(rest, out var target).ToLowerInvariant());
         string name = target.Length == 0 ? session.State.CharacterName : target.TrimStart('@');
-        if (mode is not ("on" or "off") || !session.IsInWorld || !session.HasCharacter ||
+        if (requested is not StaffForm form || !StaffAppearance.MayUse(rank, form) || !session.IsInWorld || !session.HasCharacter ||
             !StaffAppearance.MayChange(rank, session.State.CharacterName, name, session.State.IsInFight))
         {
             await NotifyAsync(stream, T("staffform.refused"), channel, 0);
@@ -21,9 +21,9 @@ public static partial class CommandHandler
 
         var character = DatabaseManager.GetCharacterById(session.CharacterId);
         if (character == null || character.AccountId != session.AccountId) return;
-        if (mode == "on")
+        if (form != StaffForm.Normal)
         {
-            if (StaffAppearance.LookFor(rank) == null)
+            if (StaffAppearance.LookFor(rank, form) == null)
             {
                 await NotifyAsync(stream, T("staffform.unavailable"), channel, 0);
                 return;
@@ -36,8 +36,9 @@ public static partial class CommandHandler
             }
         }
 
-        session.State.StaffFormRank = mode == "on" ? (int)rank : 0;
+        session.State.StaffFormRank = form != StaffForm.Normal ? (int)rank : 0;
+        session.State.StaffForm = form;
         await MapPresenceService.Live.RefreshAsync(session, character);
-        await NotifyAsync(stream, T(mode == "on" ? "staffform.on" : "staffform.off"), channel, 0);
+        await NotifyAsync(stream, T(form != StaffForm.Normal ? "staffform.on" : "staffform.off"), channel, 0);
     }
 }

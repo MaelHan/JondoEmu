@@ -6,15 +6,33 @@ using System.Text.Json;
 namespace Jondo.Unity.Server.Managers;
 
 /// <summary>Temporary, roleplay-only, server-authorized staff appearance. No inventory or stats changes.</summary>
+internal enum StaffForm { Normal, Lion, Eagle }
+
 internal static class StaffAppearance
 {
     // Native 3.6.10.11 NPC 7816, verified from the shipped catalogue and bones.
     internal const string ModeratorLion = "{9530||1=#DA8437,2=#AC3427,3=#7F7F7F,4=#7F7F7F,5=#7F7F7F,6=#D8A439|115}";
 
-    internal static string? LookFor(Hierarchy rank)
+    internal static bool MayUse(Hierarchy rank, StaffForm form) => form switch
     {
-        if (rank == Hierarchy.RoleModerator) return ModeratorLion;
-        if (rank != Hierarchy.RoleAdmin) return null;
+        StaffForm.Normal or StaffForm.Lion => IsFormRank(rank),
+        StaffForm.Eagle => rank == Hierarchy.RoleAdmin,
+        _ => false
+    };
+
+    internal static StaffForm? Parse(string mode) => mode switch
+    {
+        "on" or "lion" => StaffForm.Lion, // Backwards compatible, and available for either rank.
+        "eagle" or "aigle" => StaffForm.Eagle,
+        "off" or "normal" => StaffForm.Normal,
+        _ => null
+    };
+
+    internal static string? LookFor(Hierarchy rank, StaffForm form)
+    {
+        if (!MayUse(rank, form)) return null;
+        if (form == StaffForm.Lion) return ModeratorLion;
+        if (form != StaffForm.Eagle) return null;
         // Never guess a legacy bone: the old eagle bone 1150 is absent from the Unity client.
         // An operator may supply a verified native eagle look through the server config only.
         string file = Path.Combine(Paths.Root, "config", "staff_appearance.json");
@@ -48,8 +66,8 @@ internal static class StaffAppearance
         var session = current?.CharacterId == character.Id ? current : SessionRegistry.FindByCharacter(character.Id);
         if (session == null || session.AccountId != character.AccountId) return null;
         var rank = StaffIdentity.RankOf(session.AccountId);
-        if (session.State.StaffFormRank != (int)rank || !IsFormRank(rank)) return null;
-        string? look = LookFor(rank);
+        if (session.State.StaffFormRank != (int)rank || !MayUse(rank, session.State.StaffForm)) return null;
+        string? look = LookFor(rank, session.State.StaffForm);
         return look == null ? null : MonsterMessages.Look(look, false);
     }
 }
