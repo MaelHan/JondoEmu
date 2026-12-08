@@ -626,7 +626,7 @@ played through.
 | Frigost Island | `████░░░░░░` **37%** | 84/228 |
 | World Quests | `█████░░░░░` **52%** | 75/145 |
 | Astrub | `██████████` **100%** | 51/51 |
-| Sufokia | `██████████` **96%** | 55/57 |
+| Sufokia | `██████████` **98%** | 56/57 |
 | Class Temple | `██████████` **100%** | 39/39 |
 | Kingdom of Amakna | `█████████░` **89%** | 34/38 |
 | Srambad | `█████████░` **94%** | 31/33 |
@@ -655,8 +655,10 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.4%** | **740/1976** |
+| **All quests** | **37.5%** | **741/1976** |
 <!-- quest-status:end -->
+
+**Sufokia native validation (8 December 2026): 56/57 (98%).** Profession quests 947 completed through actual collection and reward; total 741/1976. [Validation report](docs/sufokia-quest-validation.md).
 
 **Sufokia native validation (8 December 2026): 55/57 (96%).** Profession quests 946 completed through actual collection and reward; total 740/1976. [Validation report](docs/sufokia-quest-validation.md).
 
