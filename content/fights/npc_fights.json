@@ -3475,6 +3475,129 @@
         }
       ],
       "why": "Three evil Moskitos (native template 7608), solo with actual equipped flyswatter. Composition corroborated by https://dofuswiki.fandom.com/wiki/Protect_Us_From_the_Protector; combat remains to be replayed."
+    },
+    {
+      "npc": 7203,
+      "map": 226232835,
+      "reply": 73248,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7692,
+          "grade": 0
+        },
+        {
+          "monster": 7693,
+          "grade": 0
+        },
+        {
+          "monster": 7694,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue=-2489110&Ue!-2489115",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "marks": -2489115
+    },
+    {
+      "npc": 7194,
+      "map": 223217173,
+      "reply": 73295,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7697,
+          "grade": 0
+        },
+        {
+          "monster": 7697,
+          "grade": 0
+        },
+        {
+          "monster": 7697,
+          "grade": 0
+        },
+        {
+          "monster": 7695,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489123&POE7754,1&Ue!-2489124",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "marks": -2489124,
+      "allies": [
+        {
+          "monster": 7698,
+          "grade": 0
+        },
+        {
+          "monster": 7699,
+          "grade": 0
+        },
+        {
+          "monster": 7699,
+          "grade": 0
+        }
+      ],
+      "waves": [
+        {
+          "turns": 2,
+          "monsters": [
+            {
+              "monster": 7697,
+              "grade": 0
+            },
+            {
+              "monster": 7697,
+              "grade": 0
+            },
+            {
+              "monster": 7695,
+              "grade": 0
+            },
+            {
+              "monster": 7695,
+              "grade": 0
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7697,
+              "grade": 0
+            },
+            {
+              "monster": 7697,
+              "grade": 0
+            },
+            {
+              "monster": 7695,
+              "grade": 0
+            },
+            {
+              "monster": 7696,
+              "grade": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "npc": 7225,
+      "map": 232260610,
+      "reply": 72649,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7684,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18972&Qo<18973&POE29135,1&POE29133,1",
+      "marks": -2488140,
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
     }
   ]
 }

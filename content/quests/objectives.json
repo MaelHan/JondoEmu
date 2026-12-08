@@ -16654,6 +16654,207 @@
         18966
       ],
       "why": "All eleven protector objectives precede the forge; Maimane validates the crafted shield in the final forge dialogue."
+    },
+    {
+      "objective": 18969,
+      "quest": 2488,
+      "kind": "order",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18968
+      ]
+    },
+    {
+      "objective": 18977,
+      "quest": 2489,
+      "kind": "enter",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "map": 232259586,
+      "overridesMap": true,
+      "requires": [
+        {
+          "item": 27803,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "objective": 18978,
+      "quest": 2489,
+      "kind": "order",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18977
+      ]
+    },
+    {
+      "objective": 18979,
+      "quest": 2489,
+      "kind": "order",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18978
+      ],
+      "anyOrder": true
+    },
+    {
+      "objective": 18980,
+      "quest": 2489,
+      "kind": "order",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18978
+      ],
+      "anyOrder": true
+    },
+    {
+      "objective": 18981,
+      "quest": 2489,
+      "kind": "beat",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18978
+      ],
+      "anyOrder": true,
+      "monster": 7210,
+      "map": 223875072,
+      "fightMaps": [
+        223875072
+      ],
+      "marks": -2489129
+    },
+    {
+      "objective": 18982,
+      "quest": 2489,
+      "kind": "click",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18979,
+        18980,
+        18981
+      ],
+      "elements": [
+        {
+          "map": 232259586,
+          "element": 535044
+        }
+      ],
+      "criterion": "Ue=-2489102",
+      "requires": [
+        {
+          "item": 27803,
+          "count": 1
+        },
+        {
+          "item": 29165,
+          "count": 4
+        }
+      ],
+      "worn": [
+        {
+          "item": 694,
+          "count": 1
+        },
+        {
+          "item": 739,
+          "count": 1
+        }
+      ],
+      "spends": true
+    },
+    {
+      "objective": 18983,
+      "quest": 2489,
+      "kind": "order",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18982
+      ]
+    },
+    {
+      "objective": 18984,
+      "quest": 2489,
+      "kind": "objectives",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18983,
+        18975
+      ]
+    },
+    {
+      "objective": 18970,
+      "quest": 2488,
+      "kind": "objectives",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18969,
+        18983
+      ],
+      "criterion": "PO=29134"
+    },
+    {
+      "objective": 18971,
+      "quest": 2488,
+      "kind": "click",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay.",
+      "afterObjectives": [
+        18970
+      ],
+      "elements": [
+        {
+          "map": 183763970,
+          "element": 534988
+        }
+      ],
+      "requires": [
+        {
+          "item": 29134,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "gives": [
+        {
+          "item": 29135,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "objective": 18972,
+      "quest": 2488,
+      "kind": "order",
+      "afterObjectives": [
+        18971
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "objective": 18973,
+      "quest": 2488,
+      "kind": "order",
+      "afterObjectives": [
+        18972
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "objective": 18974,
+      "quest": 2488,
+      "kind": "order",
+      "afterObjectives": [
+        18973
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "objective": 18975,
+      "quest": 2488,
+      "kind": "order",
+      "afterObjectives": [
+        18974
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
     }
   ]
 }
