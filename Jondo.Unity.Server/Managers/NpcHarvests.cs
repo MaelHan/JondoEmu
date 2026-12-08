@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -74,21 +74,31 @@ public static class NpcHarvests
             if (!consumed && !inFight) State.Release(who,site);
         }
     }
-    public static async Task FightEndedAsync(GameSession session,long fightId,bool won)
+    // The protector already has a criterion-bearing 100% native drop for each region.
+    // Replace its one-item roll, rather than adding a second independent reward.
+    // This puts the harvest on the actual fight result and in its normal inventory delivery.
+    internal static void RollReward(long character,long fightId,Dictionary<int,int> loot,
+        Dictionary<int,int>? own)
+    {
+        if (State.ForFight(character,fightId) is { } site)
+            ApplyReward(site,loot,own,Random.Shared.Next(2,5));
+    }
+
+    internal static void ApplyReward(Site site,Dictionary<int,int> loot,
+        Dictionary<int,int>? own,int quantity)
+    {
+        if (quantity is < 2 or > 4) throw new ArgumentOutOfRangeException(nameof(quantity));
+        loot[site.Item] = quantity;
+        if (own != null) own[site.Item] = quantity;
+    }
+
+    public static void FightEnded(GameSession session,long fightId,bool won,IEnumerable<int> delivered)
     {
         long who = session.CharacterId;
         var site = State.TakeFight(who,fightId);
         if (site == null) return;
-        bool consumed = false;
-        try
-        {
-            if (won) consumed = await Equipment.GiveAsync(session,site.Item,Random.Shared.Next(2,5));
-            if (consumed) State.Complete(who,site);
-        }
-        finally
-        {
-            if (!consumed) State.Release(who,site);
-        }
+        if (won && delivered.Contains(site.Item)) State.Complete(who,site);
+        else State.Release(who,site);
     }
 
     /// <summary>Independent cooldowns per character, map and NPC. Reservations prevent double replies.
@@ -120,13 +130,13 @@ public static class NpcHarvests
                 return AvailableLocked(key) && _reserved.Add(key);
             }
         }
-        internal void Complete(long who,Site site)
+        internal void Complete(long who,Site site,TimeSpan? delay = null)
         {
             lock (_gate)
             {
                 var key = Key(who,site);
                 _reserved.Remove(key);
-                _ready[key] = clock().AddMinutes(site.CooldownMinutes);
+                _ready[key] = clock().Add(delay ?? TimeSpan.FromMinutes(site.CooldownMinutes));
             }
         }
         internal void Release(long who,Site site)
@@ -137,10 +147,13 @@ public static class NpcHarvests
         {
             lock (_gate) _fights[(who,fightId)] = site;
         }
+        internal Site? ForFight(long who,long fightId)
+        {
+            lock (_gate) return _fights.GetValueOrDefault((who,fightId));
+        }
         internal Site? TakeFight(long who,long fightId)
         {
             lock (_gate) return _fights.Remove((who,fightId),out var site) ? site : null;
         }
     }
 }
-

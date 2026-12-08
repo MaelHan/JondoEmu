@@ -13159,7 +13159,6 @@ namespace Jondo.Unity.Server.Handlers
 
             // And the written fight it chains to (npc_fights.json «then»), ready once he is back on
             // the map if he won; a lost fight ends the chain.
-            await NpcHarvests.FightEndedAsync(session, fight.FightId, won);
             ScriptedFightHandler.FightEnded(GameState.CharacterId, fight.FightId, won);
 
             // And what the achievements count, set aside until the character is back on the map.
@@ -13225,6 +13224,8 @@ namespace Jondo.Unity.Server.Handlers
             {
                 loot = won ? RollFightLoot(fight, extraDeRetos, out caidos) : new Dictionary<int, int>();
             }
+
+            NpcHarvests.FightEnded(session, fight.FightId, won, caidos.Select(item => item.ItemId));
 
             // And the quests that asked for defeating something: this is where it is known that it
             // really fell, and the client is not trusted on that. After the loot, not before: the
@@ -14179,6 +14180,7 @@ namespace Jondo.Unity.Server.Handlers
                 if (more > 0) loot[item] = Managers.Almanax.Raised(loot[item], more, Random.Shared);
             }
 
+            NpcHarvests.RollReward(GameState.CharacterId, fight.FightId, loot, own);
             return loot;
         }
 

@@ -628,7 +628,7 @@ played through.
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
-| Kingdom of Amakna | `█████████░` **95%** | 36/38 |
+| Kingdom of Amakna | `██████████` **97%** | 37/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
@@ -663,8 +663,10 @@ played through.
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
 | Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **42.9%** | **847/1976** |
+| **All quests** | **42.9%** | **848/1976** |
 <!-- quest-status:end -->
+
+**Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
 **Release integration (8 December 2026):** The v1.0.61 baseline credits 843/1976 quests. The four additional, previously native-validated local quest IDs are 494 and 1481 (Cania) and 1582 and 1601 (Xelorium). Sufokia and the Brotherhood Towers overlap with the release and are not counted twice. The combined figure of 847/1976 is a union of existing native-validation evidence, not a claim that the new build has replayed every quest.
 
