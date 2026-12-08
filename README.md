@@ -668,6 +668,8 @@ played through.
 
 **Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
+**Amakna native QA checkpoint (8 December 2026, 23:40):** Quest 2488: 20/24 objectives; Flovoraison (2489): 7/8. Belladone's dungeon, both spirit exchanges, the full ritual and the Verdoyant transformation were played and verified in the native client. The Silvosse finale remains pending. Latest engine and quest fixes are published on the [restoration branch](../../tree/draft/amakna-2488-20261208); see its [native validation report](../../blob/draft/amakna-2488-20261208/docs/amakna-2488-restoration-draft.md). No incomplete quest or uncertain historical overlap is added to the main coverage count: 37/38 Amakna, 848/1976 overall.
+
 **Release integration (8 December 2026):** The v1.0.61 baseline credits 843/1976 quests. The four additional, previously native-validated local quest IDs are 494 and 1481 (Cania) and 1582 and 1601 (Xelorium). Sufokia and the Brotherhood Towers overlap with the release and are not counted twice. The combined figure of 847/1976 is a union of existing native-validation evidence, not a claim that the new build has replayed every quest.
 
 
