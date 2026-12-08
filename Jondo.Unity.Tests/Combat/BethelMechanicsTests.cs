@@ -97,6 +97,34 @@ public sealed class BethelMechanicsTests
     }
 
     [Fact]
+    public async Task Single_target_eniripsa_heal_does_not_strike_adjacent_bethel()
+    {
+        var fight = new FightInstance(1, 990_005_114);
+        var healer = Actor(1, 300);
+        healer.Agility = 100000;
+        healer.Chance = 100000;
+        var boss = Actor(-1, 302, Bethel);
+        var dagon = Actor(-2, 303, Dagon);
+        Summons.Characteristics(dagon, Summons.De(Dagon, 1), healer);
+        dagon.Invocador = healer.Id;
+        fight.AddPlayer(healer);
+        fight.AddMonster(boss);
+        fight.JoinBeside(dagon);
+        fight.StartFight();
+        healer.CellId = AtDistance(boss.CellId, 2);
+        dagon.CellId = AtDistance(boss.CellId, 1);
+        boss.Buffs.PonerEstado(56);
+        int bossLife = boss.CurrentHP, healerLife = healer.CurrentHP;
+        dagon.CurrentHP = 100;
+        // Mot plaisantin: single-cell air damage on enemies, healing on allies.
+        await Cast(fight, healer, 25879, dagon, 3);
+        Assert.Equal(dagon.MaxHP, dagon.CurrentHP);
+        Assert.Equal(bossLife, boss.CurrentHP);
+        Assert.Equal(healerLife, healer.CurrentHP);
+        Assert.True(SpellStates.ShieldsFromBlow(boss, 1));
+    }
+
+    [Fact]
     public async Task Warm_breath_from_the_allied_dagon_damages_invulnerable_bethel()
     {
         var f = new FightInstance(1, 990_005_112);
