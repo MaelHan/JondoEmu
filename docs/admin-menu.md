@@ -161,7 +161,9 @@ They touch no database.
 ### Local staff appearance
 
 On the character context menu, **Moderation > Staff appearance (self)** offers Lion,
-normal appearance and, for administrators, Eagle. Moderators cannot enable Eagle.
+normal appearance and Eagle (administrator). The native XML is shared across accounts, so
+all staff see the labelled entry; moderators cannot enable Eagle. The live server rank
+controls authorization, not the launcher role or the shared menu file.
 Commands: `.staffform lion`, `.staffform eagle`, `.staffform off`.
 The server validates the live account rank and the selected character; it rejects
 other targets and transformations during combat. These are temporary roleplay
