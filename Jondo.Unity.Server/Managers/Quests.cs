@@ -2455,9 +2455,11 @@ namespace Jondo.Unity.Server.Managers
                     }
 
                     var binding = Bindings.Of(objective.Id);
-                    if (binding != null && binding.Kind == QuestBindingKind.Talk
-                        && binding.NpcId == npcId
-                        && (binding.MapId == 0 || binding.MapId == mapId))
+                    if (binding != null && binding.NpcId == npcId
+                        && (binding.MapId == 0 || binding.MapId == mapId)
+                        && (binding.Kind == QuestBindingKind.Talk
+                            || ((binding.Kind == QuestBindingKind.Beat || binding.Kind == QuestBindingKind.Reply)
+                                && binding.MapId != 0 && Revealed(step, objective, run))))
                     {
                         wants = true;
                         break;

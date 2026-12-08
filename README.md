@@ -739,6 +739,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood ritual gates (quest 1956):** four encounters now require the correct active objective; deployed via content reload. The full quest/content regression run passed 910 tests (including the new ritual scenario). Native replay remains blocked at the first shaman dialogue (client sends movement rather than NPC interaction); 1956 is still at 2/12 objectives and 1954 remains pending. Area and global validated totals are unchanged (17/18; 733/1976).
 
+**Brotherhood quest 1956 (Craquements de cœur) completed in the native client (8 December 2026):** all 12 objectives, three successful shaman-defense encounters (3, 2 and 4 sentinels), ancestral craqueleur defeated, heart delivered to Iop, 2,624,999 XP, 43,980 kamas, items 543 and 545 x3 each. Explicit revealed-objective NPC markers were corrected, the full build passed 7,938 tests, and the dedicated QA client replay succeeded after deployment and a clean client restart. Quest 1954 advanced automatically to its next objective. Quest 1956 belongs to the historical 17/18 baseline and is not counted twice.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
