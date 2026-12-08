@@ -407,13 +407,14 @@ namespace Jondo.Unity.Launcher
                         SetClientAccountEnvironment(startInfo, modPlan, accountRole, token);
                     }
 
-                    // Only the explicitly selected local QA account gets synthetic input.
+                    // Only explicitly selected local QA accounts get synthetic input.
                     // Ordinary client launches must keep their actual mouse and keyboard.
                     bool backgroundQa = ConfigureQaInput(startInfo, accountId,
                         UI.LauncherPreferences.ServerHost, OperatingSystem.IsWindows() && installation.HasMelonLoader
                         && modPlan != null && modPlan.BundledOnly,
                         Environment.GetEnvironmentVariable("JONDO_QA_ACCOUNT_ID"),
-                        Environment.GetEnvironmentVariable("JONDO_QA_INPUT_PORT"));
+                        Environment.GetEnvironmentVariable("JONDO_QA_INPUT_PORT"),
+                        Environment.GetEnvironmentVariable("JONDO_QA_ACCOUNTS"));
 
                     var client = System.Diagnostics.Process.Start(startInfo);
 
@@ -464,15 +465,36 @@ namespace Jondo.Unity.Launcher
             start.Environment["JONDO_PLAYER_TOKEN"] = token;
         }
 
-        /// <summary>Developer opt-in for one authenticated local QA account, never all clients.</summary>
+        /// <summary>Developer opt-in for explicit authenticated local QA accounts, never all clients.</summary>
         internal static bool ConfigureQaInput(System.Diagnostics.ProcessStartInfo start, long accountId,
-            string serverHost, bool trustedWindowsMods, string? qaAccount, string? qaPort)
+            string serverHost, bool trustedWindowsMods, string? qaAccount, string? qaPort, string? qaAccounts = null)
         {
             start.Environment.Remove("JONDO_INPUT_PORT");
             if (!trustedWindowsMods ||
-                !(serverHost == "127.0.0.1" || serverHost == "localhost" || serverHost == "::1") ||
-                !long.TryParse(qaAccount, out long selected) || selected <= 0 || selected != accountId ||
-                !int.TryParse(qaPort, out int port) || port < 1024 || port > 65535)
+                !(serverHost == "127.0.0.1" || serverHost == "localhost" || serverHost == "::1"))
+                return false;
+
+            // Optional account:port pairs permit genuine multi-player QA in separate clients.
+            // Fail closed on a malformed list or a duplicate account/port; never fall back
+            // to the single-account settings if a list was explicitly supplied.
+            int port;
+            if (qaAccounts != null)
+            {
+                var accounts = new System.Collections.Generic.Dictionary<long, int>();
+                var ports = new System.Collections.Generic.HashSet<int>();
+                foreach (string pair in qaAccounts.Split(','))
+                {
+                    string[] fields = pair.Split(':');
+                    if (fields.Length != 2 ||
+                        !long.TryParse(fields[0], out long id) || id <= 0 ||
+                        !int.TryParse(fields[1], out int candidate) || candidate < 1024 || candidate > 65535 ||
+                        !accounts.TryAdd(id, candidate) || !ports.Add(candidate))
+                        return false;
+                }
+                if (!accounts.TryGetValue(accountId, out port)) return false;
+            }
+            else if (!long.TryParse(qaAccount, out long selected) || selected <= 0 || selected != accountId ||
+                     !int.TryParse(qaPort, out port) || port < 1024 || port > 65535)
                 return false;
 
             start.Environment["JONDO_INPUT_PORT"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -508,6 +530,7 @@ namespace Jondo.Unity.Launcher
             start.Environment.Remove("JONDO_INPUT_PORT");
             start.Environment.Remove("JONDO_QA_ACCOUNT_ID");
             start.Environment.Remove("JONDO_QA_INPUT_PORT");
+            start.Environment.Remove("JONDO_QA_ACCOUNTS");
             start.Environment.Remove(ClientModManifest.LaunchManifestEnvironmentVariable);
             // The mods find the emulator's data here: an installed client is not beside the
             // emulator's folder, where JondoFix used to look for it.
