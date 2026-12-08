@@ -636,7 +636,7 @@ played through.
 | Enurado | `████████░░` **76%** | 25/33 |
 | Incarnam | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
-| Cania | `█████████░` **92%** | 24/26 |
+| Cania | `██████████` **96%** | 25/26 |
 | Vigilantes | `██████████` **100%** | 21/21 |
 | Ohwymi | `█████░░░░░` **53%** | 19/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
@@ -655,8 +655,10 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.6%** | **743/1976** |
+| **All quests** | **37.7%** | **744/1976** |
 <!-- quest-status:end -->
+
+**Cania (8 December 2026): 25/26 (96%).** Six prerequisites of quest 1481 replayed from acceptance to native rewards (93 objectives). Quest 1480 was missing from the public content lock and is now credited once. Repositioned Ripley Scott to free the candle and doll interactions; fixed Gralahad to the ritual monster grade, confirmed initial invulnerability and native casts of his ritual axe. Quest 1481 is still in progress (10/13); no completion credit. Global coverage **744/1976 (37.7%)**. [Validation report](docs/cania-quest-validation.md).
 
 **Cania native validation (8 December 2026): 24/26 (92%).** Manitou quests 2484 and 494 replayed through real victories, item consumption and rewards. Fixed Bob the Enutrof selecting a finished predecessor over active quest 494. One new credit (494); 2484 was already recorded. Global coverage **743/1976 (37.6%)**. [Validation report](docs/cania-quest-validation.md).
 

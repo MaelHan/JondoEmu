@@ -14905,6 +14905,29 @@
    "map": 202244616,
    "afterObjectives": [16072],
    "why": "«Encuentra a Juliero»: reaching the map of his cage in Servitude's Galley. Dofus pour les noobs («Veilleur sous surveillance»)."
+  },
+    {
+   "objective": 8313,
+   "quest": 1480,
+   "kind": "enter",
+   "map": 126616576,
+   "npcAway": true,
+   "afterObjectives": [8312],
+   "why": "«Ve a ver a Ripley Scott» (8313) once the chatty slave has told: «Allez voir Ripley Scott dans sa cabanne en [-2,-57], cependant, il a mystérieusement disparu» (Dofus pour les noobs «Un mâle et fils»): he is gone from the cabin (spawn criterion Qo<8312), so arriving at the cabin closes it."
+  },
+    {
+   "objective": 8326,
+   "quest": 1481,
+   "elements": [{"map": 126094103, "element": 484911}],
+   "gives": [{"item": 15154, "count": 1}],
+   "why": "«Consigue 1 martillo kanig» (8326): «Le marteau Kanig se récupère en [0,-52] sur une charrette» (Dofus pour les noobs «Boulétisation»); the client's quest prop 484911 of that map gives the kanig hammer 15154. INFERRED: which prop of the four is the cart."
+  },
+    {
+   "objective": 8331,
+   "quest": 1481,
+   "elements": [{"map": 126616576, "element": 484912}],
+   "gives": [{"item": 15155, "count": 1}],
+   "why": "«Consigue 1 muñeca de Ripley Scott» (8331): «Ramassez la poupée posée au sol près de la peluche du gros tofus» (Dofus pour les noobs «Boulétisation») in the cabin [-2,-57]; prop 484912 gives the doll 15155. INFERRED: the prop."
   }
   ]
 }

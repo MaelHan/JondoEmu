@@ -38614,7 +38614,9 @@
             { "reply": 20619, "next": 17220, "quest": 1475, "afterObjective": 8234, "beforeObjective": 8235 },
             { "reply": 20618 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20754, "holds": 15138 },
-            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20755, "holds": 15138 }
+            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20755, "holds": 15138 },
+            { "reply": 20808, "next": 17373, "quest": 1480, "afterObjective": 8304, "beforeObjective": 8305 },
+            { "reply": 20810, "next": 17374, "quest": 1480, "afterObjective": 8304, "completes": 8305, "params": [[30, 8305]] }
           ]
         },
         {
@@ -38631,6 +38633,18 @@
             { "reply": 20618 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20754, "holds": 15138 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20755, "holds": 15138 }
+          ]
+        },
+        {
+          "message": 17373,
+          "choices": [
+            { "reply": 20918 }
+          ]
+        },
+        {
+          "message": 17374,
+          "choices": [
+            { "reply": 20809 }
           ]
         }
       ],
@@ -38650,7 +38664,9 @@
             { "reply": 20621, "next": 17222, "quest": 1475, "afterObjective": 8234, "beforeObjective": 8236 },
             { "reply": 20620 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20756, "holds": 15138 },
-            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20757, "holds": 15138 }
+            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20757, "holds": 15138 },
+            { "reply": 20811, "next": 17375, "quest": 1480, "afterObjective": 8306, "beforeObjective": 8307 },
+            { "reply": 20813, "next": 17376, "quest": 1480, "afterObjective": 8306, "completes": 8307, "params": [[30, 8307]] }
           ]
         },
         {
@@ -38667,6 +38683,18 @@
             { "reply": 20620 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20756, "holds": 15138 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20757, "holds": 15138 }
+          ]
+        },
+        {
+          "message": 17375,
+          "choices": [
+            { "reply": 20814 }
+          ]
+        },
+        {
+          "message": 17376,
+          "choices": [
+            { "reply": 20812 }
           ]
         }
       ],
@@ -38686,7 +38714,9 @@
             { "reply": 20623, "next": 17224, "quest": 1475, "afterObjective": 8234, "beforeObjective": 8237 },
             { "reply": 20622 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20758, "holds": 15138 },
-            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20759, "holds": 15138 }
+            { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20759, "holds": 15138 },
+            { "reply": 20816, "next": 17377, "quest": 1480, "afterObjective": 8308, "beforeObjective": 8309 },
+            { "reply": 20818, "next": 17378, "quest": 1480, "afterObjective": 8308, "completes": 8309, "params": [[30, 8309]] }
           ]
         },
         {
@@ -38703,6 +38733,18 @@
             { "reply": 20622 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20758, "holds": 15138 },
             { "quest": 1478, "beforeObjective": 8281, "completes": 8281, "takes": 15138, "gives": 15139, "params": [[30, 8281]], "reply": 20759, "holds": 15138 }
+          ]
+        },
+        {
+          "message": 17377,
+          "choices": [
+            { "reply": 20815 }
+          ]
+        },
+        {
+          "message": 17378,
+          "choices": [
+            { "reply": 20817 }
           ]
         }
       ],
@@ -39127,7 +39169,8 @@
           "choices": [
             { "reply": 20663, "quest": 1477, "completes": 8260, "params": [[30, 8260]], "next": 17265, "beforeObjective": 8261 },
             { "reply": 20660, "next": 17425, "quest": 1477, "afterObjective": 8261, "beforeObjective": 8262 },
-            { "reply": 20838, "next": 17404, "quest": 1477, "afterObjective": 8265, "beforeObjective": 8266 }
+            { "reply": 20838, "next": 17404, "quest": 1477, "afterObjective": 8265, "beforeObjective": 8266 },
+            { "reply": 20857, "next": 17425, "quest": 1480, "afterObjective": 8320, "beforeObjective": 8321 }
           ]
         },
         {
@@ -39137,7 +39180,8 @@
         {
           "message": 17425,
           "choices": [
-            { "reply": 20662, "quest": 1477, "completes": 8262, "params": [[30, 8262]], "next": 17267 }
+            { "reply": 20662, "quest": 1477, "completes": 8262, "params": [[30, 8262]], "next": 17267 },
+            { "reply": 20856, "quest": 1480, "afterObjective": 8320, "completes": 8321, "params": [[30, 8321]] }
           ]
         },
         {
@@ -59358,7 +59402,8 @@
             { "reply": 20766, "next": 17350, "criterion": "Qf=1478&Qf=1473", "beforeQuest": 1479 },
             { "reply": 20767, "next": 17353, "quest": 1479, "beforeObjective": 8295, "completes": 8295, "params": [[30, 8295]] },
             { "reply": 20768, "next": 17354, "quest": 1479, "afterObjective": 8300, "completes": 8301, "gives": 15145, "params": [[30, 8301]] },
-            { "reply": 20771, "next": 17355, "quest": 1479, "afterObjective": 8302, "beforeObjective": 8303 }
+            { "reply": 20771, "next": 17355, "quest": 1479, "afterObjective": 8302, "beforeObjective": 8303 },
+            { "reply": 20828, "next": 17390, "quest": 1480, "afterObjective": 8313 }
           ]
         },
         {
@@ -59432,6 +59477,10 @@
           "choices": [
             { "reply": 20769, "quest": 1479, "completes": 8303, "params": [[30, 8303]] }
           ]
+        },
+        {
+          "message": 17390,
+          "choices": []
         }
       ],
       "why": "Hermes Tafa, the agent of exotic artists, in his house at [-3,-52] (17320: a busy agenda, unless one has something interesting to say). «El remedio milagroso» (1478), Dofus pour les noobs («Remède miracle»): «Parlez à Edgar Naque l'agent d'artistes très influents afin de lui demander du travail»: «¿Tienes trabajo para mí?» (20732, from level 135, the quest's PL>134) -> «¿Tú quieres trabajar para mí? [...] antes tienes que firmar un contrato de confidencialidad» (17322) -> «Firmar el contrato de confidencialidad» (20731) starts it -> the problem of don Anfer Torero (17323, the step's line) -> «Seguir escuchando» (20729 for a man, 20730 for a woman) gives the empty flask (15138) -> «Toma este frasco vacío [...] explícale la situación con una sola palabra: Mortsono» (17324) or «Mortosno» (17325): «si votre personnage est masculin, répondez lui : Mortsono. si votre personnage est féminin, répondez lui : Mortosno». With the flask lost, his greeting goes back to 17323 while the secretion is still to get. «Rapportez alors la potion à Edgar Naque»: «Aquí tienes el mejunje alquímico» (20750) hands the Mejunje alquímico kanig over (8287, the engine's bring objective) -> «Espera aquí, voy a llevárselo a don Anfer Torero» (17344) -> «Esperaré» (20749) -> the thanks (17345). «Quiero saber más sobre las obras de don Anfer Torero» (20728) -> 17321. INFERRED: the order of the replies (the client gives only the lists of messages and replies); which of 20729/20730 goes with which sex. «El artriste» (1479), Dofus pour les noobs («L'art triste»): «Après avoir aidé l'artiste Emidaphat Soum, demandez de ses nouvelles à Edgar Naque»: «¿Qué es de don Anfer Torero?» (20766, once «El remedio milagroso» and «El acusado de recepción» are over, the quest's Qf=1478&Qf=1473) -> the sculptor's sprained wrist (17350) -> «¿De qué encargo se trata?» (20765) -> Ripley Scott's idol (17351, the step's line) -> «Aceptar echarle una mano al escultor» (20764) starts it -> the materials (17352). «Darle los materiales» (20767) hands them over (8295) -> 17353. «Tempi, retournez voir Edgar Naque. Demandez lui s'il a d'autres tâches à vous confier [...] vous confie une lettre pour l'intendant San Lavalss»: «¿Quedan cosas por hacer?» (20768, after the fisher, 8300) gives the letter (15145, 8301) -> 17354. «Dites lui que le travail est enfin accomplis. Edgar prétend alors qu'il ne touchera pas plus de 200 000 kamas»: «Ya he entregado la carta» (20771) -> 17355 -> «Reprimirte las ganas de llamarlo ladrón» (20769) ends it (8303), or «Dudar en rectificar el valor del alquiler» (20770) -> 17356 first. INFERRED: the order of the replies."
@@ -59800,7 +59849,8 @@
         {
           "message": 17413,
           "choices": [
-            { "reply": 20866, "next": 17414, "quest": 1479, "afterObjective": 8295, "completes": 8296, "params": [[30, 8296]] }
+            { "reply": 20866, "next": 17414, "quest": 1479, "afterObjective": 8295, "completes": 8296, "params": [[30, 8296]] },
+            { "reply": 20866, "next": 17437, "quest": 1481, "completes": 8330, "completesAll": [8327, 8328, 8329, 8330], "params": [[30, 8330]], "gives": 15156 }
           ]
         },
         {
@@ -59808,9 +59858,13 @@
           "choices": [
             { "reply": 20849 }
           ]
+        },
+        {
+          "message": 17437,
+          "choices": []
         }
       ],
-      "why": "Don Anfer Torero, the kanig sculptor, in Hermes Tafa's house [-3,-52] («Escroñeñé», 17413). «El artriste» (1479), Dofus pour les noobs («L'art triste»): «Il vous faut maintenant suivre les instructions d'Emidaphat Soum mais difficile de comprendre, heureusement les gestes peuvent vous faire le comprendre»: «Darle los materiales y explicarle la situación» (20866, 8296) -> his gestures at the flints, the paint and the ropes (17414) -> «Intentar comprender sus instrucciones» (20849). INFERRED: 20868 (the same with Brakmar's black stone powder) and 17437/17440 (the axe) are «Más torpe, ni entrenando» (1481)'s."
+      "why": "Don Anfer Torero, the kanig sculptor, in Hermes Tafa's house [-3,-52] («Escroñeñé», 17413). «El artriste» (1479), Dofus pour les noobs («L'art triste»): «Il vous faut maintenant suivre les instructions d'Emidaphat Soum mais difficile de comprendre, heureusement les gestes peuvent vous faire le comprendre»: «Darle los materiales y explicarle la situación» (20866, 8296) -> his gestures at the flints, the paint and the ropes (17414) -> «Intentar comprender sus instrucciones» (20849). INFERRED: 20868 (the same with Brakmar's black stone powder) and 17437/17440 (the axe) are «Más torpe, ni entrenando» (1481)'s. «Boulétisation» (1481; Dofus pour les noobs «Boulétisation»): «Darle los materiales y explicarle la situación» (20866) hands over the kanig hammer, 10 gold, 10 silver and 10 bauxite (8327-8330) and he forges the magic axe (17437; item 15156 given). 20868/17440 (black stone powder variant) not authored: no source for its item."
     },
   {
       "npc": 2319,
@@ -114692,6 +114746,247 @@
         }
       ],
       "why": "Jullier in the cage (2133): 39691-39694 (16074), with the petals 39695-39697 (16078) and the wave fight (51654), and after it 39707-39708 (16080). INFERRED: reply order. The hand-over is the engine's own bring objective: no separate «takes»."
+    },
+    {
+      "npc": 2320,
+      "map": 0,
+      "opening": 17417,
+      "lines": [
+        {
+          "message": 17417,
+          "choices": [
+            { "reply": 20852, "next": 17418 }
+          ]
+        },
+        {
+          "message": 17418,
+          "names": true,
+          "choices": [
+            { "reply": 20851, "next": 17419, "startsQuest": 1480, "params": [[34, 1480]], "criterion": "Qf=1477&Qf=1479&Qa!1480&Qf!1480" }
+          ]
+        },
+        {
+          "message": 17419,
+          "choices": []
+        }
+      ],
+      "why": "Orgiana, the panda slave at [-2,-56] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): her husband and son missed their meeting, she fears the kanigs took them. «¿Dónde está tu hijo?» (20852) -> 17418; «Aceptar» (20851) starts the quest -> 17419, the step's line. INFERRED: the order of the two lines. Orgiana, the panda slave at [-2,-56] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): her husband and son missed their meeting, she fears the kanigs took them. «¿Dónde está tu hijo?» (20852) -> 17418; «Aceptar» (20851) starts the quest -> 17419, the step's line. INFERRED: the order of the two lines."
+    },
+    {
+      "npc": 2321,
+      "map": 0,
+      "opening": 17380,
+      "lines": [
+        {
+          "message": 17380,
+          "choices": [
+            { "reply": 20821, "next": 17381, "quest": 1480, "afterObjective": 8309 }
+          ]
+        },
+        {
+          "message": 17381,
+          "choices": []
+        }
+      ],
+      "why": "The enduring slave at [-4,-54] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): the matriarch would not have asked for a man and his child; he sends the character to the chatty slave. «Describir a los miembros de la familia...» (20821) -> 17381. 8310 closes on greeting. The enduring slave at [-4,-54] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): the matriarch would not have asked for a man and his child; he sends the character to the chatty slave. «Describir a los miembros de la familia...» (20821) -> 17381. 8310 closes on greeting."
+    },
+    {
+      "npc": 2322,
+      "map": 0,
+      "opening": 17382,
+      "lines": [
+        {
+          "message": 17382,
+          "choices": [
+            { "reply": 20825, "next": 17387, "quest": 1480, "afterObjective": 8310, "beforeObjective": 8312 },
+            { "reply": 20827, "next": 17389, "quest": 1480, "afterObjective": 8311, "completes": 8312, "params": [[30, 8312]] },
+            { "reply": 20829, "next": 17391, "quest": 1480, "afterObjective": 8314 }
+          ]
+        },
+        {
+          "message": 17387,
+          "choices": []
+        },
+        {
+          "message": 17389,
+          "choices": [
+            { "reply": 20826, "next": 17388 }
+          ]
+        },
+        {
+          "message": 17388,
+          "choices": []
+        },
+        {
+          "message": 17391,
+          "choices": []
+        }
+      ],
+      "why": "The chatty slave at [-3,-54] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): she asks for a bwork mage's book (17387) before she tells that the alhyenas took the two (17388); back later (8315) she tells what she saw of the idol's carriers (17391). INFERRED: 17389 as her thanks, with 20826 as the reply that leads to 17388. The chatty slave at [-3,-54] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): she asks for a bwork mage's book (17387) before she tells that the alhyenas took the two (17388); back later (8315) she tells what she saw of the idol's carriers (17391). INFERRED: 17389 as her thanks, with 20826 as the reply that leads to 17388."
+    },
+    {
+      "npc": 2323,
+      "map": 0,
+      "opening": 17392,
+      "lines": [
+        {
+          "message": 17392,
+          "choices": [
+            { "reply": 20830, "next": 17393, "quest": 1480, "completes": 8316, "params": [[30, 8316]] }
+          ]
+        },
+        {
+          "message": 17393,
+          "choices": []
+        }
+      ],
+      "why": "The kanig supervisor at [-3,-56] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): shown ten kanig pubic hairs he says where Ripley Scott and the idol went (17393: the devil's grotto). The kanig supervisor at [-3,-56] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): shown ten kanig pubic hairs he says where Ripley Scott and the idol went (17393: the devil's grotto)."
+    },
+    {
+      "npc": 2316,
+      "map": 126878209,
+      "opening": 17395,
+      "openings": [
+        { "quest": 1480, "objective": 8321, "pending": 8322, "message": 17427 },
+        { "quest": 1480, "objective": 8319, "pending": 8320, "message": 17423 },
+        { "after": 1481, "message": 17446 },
+        { "quest": 1481, "objective": 8332, "message": 17439 },
+        { "quest": 1481, "message": 17427 }
+      ],
+      "lines": [
+        {
+          "message": 17395,
+          "choices": [
+            { "reply": 20853, "next": 17422, "quest": 1480, "afterObjective": 8317, "beforeObjective": 8318, "completes": 8318, "params": [[30, 8318]] }
+          ]
+        },
+        {
+          "message": 17422,
+          "choices": [
+            { "reply": 20855, "quest": 1480, "afterObjective": 8318, "beforeObjective": 8319 }
+          ]
+        },
+        {
+          "message": 17423,
+          "choices": [
+            { "reply": 20864, "next": 17424, "quest": 1480, "afterObjective": 8319, "completes": 8320, "params": [[30, 8320]] }
+          ]
+        },
+        {
+          "message": 17424,
+          "choices": []
+        },
+        {
+          "message": 17427,
+          "choices": [
+            { "reply": 20858, "next": 17428, "quest": 1480, "afterObjective": 8321, "completes": 8322, "params": [[30, 8322]] },
+            { "reply": 20867, "next": 17438, "quest": 1481, "completes": 8332, "params": [[30, 8332]] }
+          ]
+        },
+        {
+          "message": 17428,
+          "choices": []
+        },
+        {
+          "message": 17438,
+          "choices": []
+        },
+        {
+          "message": 17439,
+          "choices": []
+        },
+        {
+          "message": 17446,
+          "choices": []
+        }
+      ],
+      "why": "Ripley Scott chanting in the ritual grotto [-5,-52] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): «Sacudir a Ripley para interrumpirle» (20853, 8318) -> the beast roars (17422); «Amenazarlo con tu arma...» (20855) is the attack on the kanig brute (3643, npc_fights row). After it he rants (17423), «Hablar con Elin Térprete...» (20864); brought her, «Volver a amenazarlo con tu arma» (20858) -> her translation (17428). INFERRED: which reply sets the brute on the character. Ripley Scott chanting in the ritual grotto [-5,-52] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): «Sacudir a Ripley para interrumpirle» (20853, 8318) -> the beast roars (17422); «Amenazarlo con tu arma...» (20855) is the attack on the kanig brute (3643, npc_fights row). After it he rants (17423), «Hablar con Elin Térprete...» (20864); brought her, «Volver a amenazarlo con tu arma» (20858) -> her translation (17428). INFERRED: which reply sets the brute on the character. Replies 20864 and 20858 close 8320 and 8322 themselves, so the two greetings do not tick together. «Boulétisation» (1481; Dofus pour les noobs «Boulétisation»): «Devolverle la muñeca de Ripley Scott a su propietario» (20867, 8332) -> he starts the enchantment (17438), concentrated while it lasts (17439), exhausted when the quest is over (17446). INFERRED."
+    },
+    {
+      "npc": 2304,
+      "map": 126878209,
+      "opening": 17426,
+      "lines": [
+        {
+          "message": 17426,
+          "choices": [
+            { "reply": 20865, "next": 17436, "quest": 1481, "afterObjective": 8324, "beforeObjective": 8325, "completes": 8325, "params": [[30, 8325]] },
+            { "reply": 20876, "next": 17447, "quest": 1481, "afterObjective": 8335, "completes": 8336, "params": [[30, 8336]] }
+          ]
+        },
+        {
+          "message": 17436,
+          "choices": []
+        },
+        {
+          "message": 17447,
+          "choices": [
+            { "reply": 20875 }
+          ]
+        }
+      ],
+      "why": "Elin Térprete in the ritual grotto, brought by the character («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): 17426 is her remark on Ripley Scott's diction. Elin Térprete in the ritual grotto, brought by the character («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): 17426 is her remark on Ripley Scott's diction. «Boulétisation» (1481): «Explicar la idea de Graslahad» (20865, 8325) -> her translation of Ripley's answer (17436); at the end «Informarte sobre la situación» (20876, 8336) -> the kamas of Ripley's thanks (17447), «Dale las gracias de mi parte» (20875)."
+    },
+    {
+      "npc": 1904,
+      "map": 126878209,
+      "opening": 17431,
+      "openings": [
+        { "after": 1481, "message": 17429 },
+        { "quest": 1481, "objective": 8334, "pending": 8335, "message": 17445 },
+        { "quest": 1481, "objective": 8333, "pending": 8334, "message": 17441 },
+        { "quest": 1481, "pending": 8333, "message": 17435 },
+        { "after": 1480, "before": 1481, "message": 17434 }
+      ],
+      "lines": [
+        {
+          "message": 17431,
+          "choices": [
+            { "reply": 20861, "next": 17430 }
+          ]
+        },
+        {
+          "message": 17430,
+          "choices": [
+            { "reply": 20860, "next": 17432 }
+          ]
+        },
+        {
+          "message": 17432,
+          "choices": [
+            { "reply": 20859, "next": 17429, "quest": 1480, "afterObjective": 8322, "completes": 8323, "params": [[30, 8323]] }
+          ]
+        },
+        {
+          "message": 17434,
+          "choices": [
+            { "reply": 20863, "next": 17435, "startsQuest": 1481, "params": [[34, 1481]], "criterion": "Qf=1480&Qa!1481&Qf!1481" }
+          ]
+        },
+        {
+          "message": 17435,
+          "choices": [
+            { "reply": 20869, "next": 17441, "quest": 1481, "completes": 8333, "params": [[30, 8333]] }
+          ]
+        },
+        {
+          "message": 17441,
+          "choices": [
+            { "reply": 20862, "quest": 1481, "afterObjective": 8333, "beforeObjective": 8334 }
+          ]
+        },
+        {
+          "message": 17445,
+          "choices": [
+            { "reply": 20874, "quest": 1481, "completes": 8335, "params": [[30, 8335]] }
+          ]
+        },
+        {
+          "message": 17429,
+          "choices": []
+        }
+      ],
+      "why": "Graslahad in the ritual grotto [-5,-52] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): «Gralahad vous apprend qu'il est venu ici pour terrasser un puissant Shushu [...] dites lui [...] que vous n'avez pas vu de Shushu»: «¡Qué sorpresa!» (20861) -> 17430 -> «Explicar que el ritual fue saboteado» (20860) -> 17432 -> «Hacer como que no sabes nada...» (20859) closes 8323 and the quest. INFERRED: the order of 17429-17432. Graslahad in the ritual grotto [-5,-52] («¿Dónde andarán?», 1480; Dofus pour les noobs «Un mâle et fils»): «Gralahad vous apprend qu'il est venu ici pour terrasser un puissant Shushu [...] dites lui [...] que vous n'avez pas vu de Shushu»: «¡Qué sorpresa!» (20861) -> 17430 -> «Explicar que el ritual fue saboteado» (20860) -> 17432 -> «Hacer como que no sabes nada...» (20859) closes 8323 and the quest. INFERRED: the order of 17429-17432. «Boulétisation» (1481; Dofus pour les noobs «Boulétisation»): after «¿Dónde andarán?» he says the fab'huritu is stronger than he thought (17434); «Escuchar sus instrucciones» (20863) starts the quest -> 17435 (the step's line: go to Ripley Scott). «Aquí tienes el hacha kanig» (20869, 8333) -> 17441; «Seguir sus instrucciones» (20862) starts the Belxemorfo fight (npc_fights row); afterwards 17445 and «Adiós, Graslahad» (20874, 8335). INFERRED: which reply starts the fight, the order of 17434/17435/17441."
     }
   ]
 }

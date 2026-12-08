@@ -4376,7 +4376,7 @@
       "npc": 2304,
       "cell": 300,
       "orientation": 7,
-      "criterion": "((PL>134)|Qa=1476|Qf=1476|Qa=1477|Qf=1477)&(Qa!1477|Qo<8262|Qo>8270)",
+      "criterion": "((PL>134)|Qa=1476|Qf=1476|Qa=1477|Qf=1477)&(Qa!1477|Qo<8262|Qo>8270)&((Qa!1480&Qf!1480)|(Qa=1480&Qo<8321)|Qf=1481)",
       "why": "Elin Térprete beside Lalat at the Stone Teeth [-6,-53] (Dofus pour les noobs, «Niera bien qui niera le dernier»: «une interprète tout simplement nommée Linter Prette en [-6,-53]»), wherever Lalat is, except while she goes with the character to the tied kanigs (8262 to 8270). INFERRED cell: next to Lalat, facing her."
     },
     {
@@ -6689,10 +6689,10 @@
     {
       "map": 126616576,
       "npc": 2316,
-      "cell": 399,
+      "cell": 426,
       "orientation": 1,
       "criterion": "(Qf!1480&(Qa!1480|Qo<8312))|Qf=1481",
-      "why": "Ripley Scott, the alhyena wizard, in his cabin at [-2,-57]: «Ramenez le jus d'esclave que vous venez de collecter à Ripley Scott en [-2,-57]» (Dofus pour les noobs, «Remède miracle»); objectives 8282-8286 of 1478 name map 126616576. Gone from it while «¿Dónde andarán?» (1480) looks for him («Allez voir Ripley Scott dans sa cabanne en [-2,-57], cependant, il a mystérieusement disparu», from the bwork book handed over, 8312) and until «Más torpe, ni entrenando» (1481) is over: he is in the ritual grotto [-5,-52] then. INFERRED cell: 399, the floor in front of his pumpkin cauldron."
+      "why": "Ripley Scott, the alhyena wizard, in his cabin at [-2,-57]: «Ramenez le jus d'esclave que vous venez de collecter à Ripley Scott en [-2,-57]» (Dofus pour les noobs, «Remède miracle»); objectives 8282-8286 of 1478 name map 126616576. Gone from it while «¿Dónde andarán?» (1480) looks for him («Allez voir Ripley Scott dans sa cabanne en [-2,-57], cependant, il a mystérieusement disparu», from the bwork book handed over, 8312) and until «Más torpe, ni entrenando» (1481) is over: he is in the ritual grotto [-5,-52] then. INFERRED cell: 426, clear of the candle prop at cell 371 and the doll at cell 387."
     },
     {
       "map": 54175012,
@@ -12789,6 +12789,30 @@
       "orientation": 1,
       "criterion": "Qa=2133&Qo>16080&Qo<16081",
       "why": "Entropix waits to be thanked (2133, 16081). INFERRED cell; Dofus pour les noobs («Veilleur sous surveillance»): «Allez en [2,1] (zaap -2,0) dans le temps présent et parlez à Entropix pour le remercier»."
+    },
+    {
+      "map": 126878209,
+      "npc": 2316,
+      "cell": 313,
+      "orientation": 3,
+      "criterion": "(Qa=1480&Qo>8316)|(Qf=1480&Qf!1481)",
+      "why": "Ripley Scott at his ritual in the grotto [-5,-52] from the supervisor's tip (8316) until «Más torpe, ni entrenando» (1481) is over. INFERRED cell 313: the blood-stained floor before the altar."
+    },
+    {
+      "map": 126878209,
+      "npc": 1904,
+      "cell": 384,
+      "orientation": 5,
+      "criterion": "(Qa=1480&Qo>8322)|(Qf=1480&Qf!1481)",
+      "why": "Graslahad arrives at the ritual grotto once Ripley Scott was threatened again (8322) («Gralahad qui viens d'arriver sur la map»). INFERRED cell 384."
+    },
+    {
+      "map": 126878209,
+      "npc": 2304,
+      "cell": 355,
+      "orientation": 5,
+      "criterion": "(Qa=1480&Qo>8321)|(Qf=1480&Qf!1481)",
+      "why": "Elin Térprete in the ritual grotto once she agreed to follow the character (8321, quest 1480) and until «Más torpe, ni entrenando» (1481) is over. INFERRED cell 355, to the left of Ripley Scott and clear of Graslahad."
     }
   ]
 }
