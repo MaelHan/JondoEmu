@@ -14058,6 +14058,102 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696",
       "why": "Pouchecot in the Soft Oak clearing, native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue!-2488030",
+      "map": 54166831,
+      "npc": 4111,
+      "orientation": 1,
+      "why": "Brumaire at the Frigost location."
+    },
+    {
+      "cell": 342,
+      "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO=14028",
+      "map": 54171984,
+      "npc": 4111,
+      "orientation": 1,
+      "why": "Brumaire waits outside the cavern with the claw recovered."
+    },
+    {
+      "cell": 371,
+      "criterion": "((Qa=1909&Qo=13095)|Qa=1911|Qf=1911|Qa=1317|Qf=1317)|(Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO!14028)",
+      "map": 111673344,
+      "npc": 2018,
+      "orientation": 1,
+      "why": "Retain original Clothurd availability and add quest 2488 handover."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690",
+      "map": 220988421,
+      "npc": 7166,
+      "orientation": 1,
+      "why": "Gnaughra near the Evil Forest route."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488041&PO=29005",
+      "map": 88080650,
+      "npc": 7321,
+      "orientation": 1,
+      "why": "Quest giant Champa, hidden after actual victory."
+    },
+    {
+      "cell": 387,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488042&PO=29005",
+      "map": 88080642,
+      "npc": 7322,
+      "orientation": 1,
+      "why": "Giant Champa in unobstructed clearing; cell 300 was occluded by tree in native QA."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488043&PO=29005",
+      "map": 88080645,
+      "npc": 7323,
+      "orientation": 1,
+      "why": "Quest giant Champa, hidden after actual victory."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488044&PO=29005",
+      "map": 88213770,
+      "npc": 7324,
+      "orientation": 1,
+      "why": "Quest giant Champa, hidden after actual victory."
+    },
+    {
+      "cell": 215,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29006",
+      "map": 220987905,
+      "npc": 7165,
+      "orientation": 1,
+      "why": "Last cutting; check actual sprite placement in native client."
+    },
+    {
+      "cell": 175,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29007",
+      "map": 220989957,
+      "npc": 7165,
+      "orientation": 1,
+      "why": "Last cutting; check actual sprite placement in native client."
+    },
+    {
+      "cell": 370,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29008",
+      "map": 220987913,
+      "npc": 7165,
+      "orientation": 1,
+      "why": "Last cutting; check actual sprite placement in native client."
+    },
+    {
+      "cell": 459,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29009",
+      "map": 221119493,
+      "npc": 7165,
+      "orientation": 1,
+      "why": "Last cutting; check actual sprite placement in native client."
     }
   ]
 }

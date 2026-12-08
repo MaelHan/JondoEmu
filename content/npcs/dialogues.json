@@ -76203,71 +76203,358 @@
       "why": "Nordalie (1909), Dofus pour les noobs: talk to Atroskuld («Dire que vous êtes ici pour parler du destin de Dardondakal»), Clothurd, Lachandi, then Atroskuld again; she sends you to a Frigost dweller, an Uginak chief and an oracle fond of gnomes (13069 -> 13070). Nordalie (1909), Dofus pour les noobs: talk to Atroskuld («Dire que vous êtes ici pour parler du destin de Dardondakal»), Clothurd, Lachandi, then Atroskuld again; she sends you to a Frigost dweller, an Uginak chief and an oracle fond of gnomes (13069 -> 13070). Atroskuld, once the player is back from the three nordes' witnesses, asks if destiny can still change (Ivory quest 1909). Atroskuld's favours: Funestaro (1913) and the black warrior (1914); thread of Dardondakal 19171 (Dofus pour les noobs, Nordalie / Le bonheur est dans le spray / Une voix de cristal / Mort dans l'ame / Le guerrier noir; INFERRED order of the replies). 1913 'Muerto en vida': 'Annoncer la reussite de votre mission' (34841) closes 13158 and leads to the thread she gives (19171, 1909). Dofus pour les noobs (Le mort dans l'ame). Atroskulda (7206). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116)."
     },
   {
-      "npc": 2018,
-      "map": 0,
-      "opening": 14596,
-      "openings": [
-        { "criterion": "Qa=1911", "message": 29019 }
-      ],
       "lines": [
         {
+          "choices": [
+            {
+              "beforeObjective": 13069,
+              "next": 29016,
+              "quest": 1909,
+              "reply": 34797
+            },
+            {
+              "reply": 17295
+            },
+            {
+              "afterObjective": 13094,
+              "beforeObjective": 13095,
+              "criterion": "Qf!1911&Qa!1911",
+              "next": 29017,
+              "quest": 1909,
+              "reply": 34801
+            },
+            {
+              "afterObjective": 7203,
+              "beforeObjective": 7205,
+              "next": 14597,
+              "quest": 1317,
+              "reply": 17081
+            },
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO!14028",
+              "next": 54500,
+              "quest": 2488,
+              "reply": 73087
+            }
+          ],
+          "message": 14596
+        },
+        {
+          "choices": [
+            {
+              "reply": 34796
+            }
+          ],
+          "message": 29016
+        },
+        {
+          "choices": [
+            {
+              "next": 29018,
+              "reply": 34800
+            },
+            {
+              "next": 29019,
+              "reply": 34799
+            }
+          ],
+          "message": 29017
+        },
+        {
+          "choices": [
+            {
+              "next": 29019,
+              "reply": 34799
+            }
+          ],
+          "message": 29018
+        },
+        {
+          "choices": [
+            {
+              "params": [
+                [
+                  34,
+                  1911
+                ]
+              ],
+              "reply": 34798,
+              "startsQuest": 1911
+            },
+            {
+              "afterObjective": 13121,
+              "beforeObjective": 13122,
+              "completes": 13122,
+              "next": 29020,
+              "params": [
+                [
+                  30,
+                  13122
+                ]
+              ],
+              "quest": 1911,
+              "reply": 34803
+            }
+          ],
+          "message": 29019
+        },
+        {
+          "choices": [
+            {
+              "reply": 17295
+            }
+          ],
+          "message": 29020
+        },
+        {
+          "choices": [
+            {
+              "next": 14598,
+              "quest": 1317,
+              "reply": 17080
+            }
+          ],
+          "message": 14597
+        },
+        {
+          "choices": [
+            {
+              "next": 14599,
+              "quest": 1317,
+              "reply": 17079
+            }
+          ],
+          "message": 14598
+        },
+        {
+          "choices": [
+            {
+              "quest": 1317,
+              "reply": 17078
+            }
+          ],
+          "message": 14599
+        },
+        {
+          "choices": [
+            {
+              "next": 54501,
+              "reply": 73093
+            }
+          ],
+          "message": 54500
+        },
+        {
+          "choices": [
+            {
+              "next": 54502,
+              "reply": 73092
+            }
+          ],
+          "message": 54501
+        },
+        {
+          "choices": [
+            {
+              "next": 54503,
+              "reply": 73091
+            }
+          ],
+          "message": 54502
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73090
+            }
+          ],
+          "message": 54503
+        },
+        {
+          "choices": [
+            {
+              "next": 54510,
+              "reply": 73106
+            },
+            {
+              "next": 54505,
+              "reply": 73089
+            },
+            {
+              "next": 54506,
+              "reply": 73095
+            },
+            {
+              "next": 54507,
+              "reply": 73097
+            },
+            {
+              "next": 54508,
+              "reply": 73099
+            },
+            {
+              "next": 54509,
+              "reply": 73101
+            },
+            {
+              "next": 54514,
+              "reply": 73109
+            },
+            {
+              "reply": 73110
+            }
+          ],
+          "message": 54504
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73088
+            }
+          ],
+          "message": 54505
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73094
+            }
+          ],
+          "message": 54506
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73096
+            }
+          ],
+          "message": 54507
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73098
+            }
+          ],
+          "message": 54508
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73100
+            }
+          ],
+          "message": 54509
+        },
+        {
+          "choices": [
+            {
+              "next": 54504,
+              "reply": 73108
+            }
+          ],
+          "message": 54514
+        },
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&PO=28248&Ue!-2488031",
+              "marks": -2488031,
+              "next": 54511,
+              "quest": 2488,
+              "reply": 73105,
+              "takes": 28248
+            },
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&PO!28248",
+              "quest": 2488,
+              "reply": 73107
+            }
+          ],
+          "message": 54510
+        },
+        {
+          "choices": [
+            {
+              "next": 54512,
+              "reply": 73102
+            }
+          ],
+          "message": 54511
+        },
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488031&PO!14028",
+              "gives": 14028,
+              "next": 54513,
+              "quest": 2488,
+              "reply": 73103
+            }
+          ],
+          "message": 54512
+        },
+        {
+          "choices": [
+            {
+              "reply": 73104
+            }
+          ],
+          "message": 54513
+        },
+        {
+          "choices": [
+            {
+              "next": 54516,
+              "reply": 73112
+            }
+          ],
+          "message": 54515
+        },
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488031&PO!14028",
+              "gives": 14028,
+              "next": 54517,
+              "quest": 2488,
+              "reply": 73113
+            }
+          ],
+          "message": 54516
+        },
+        {
+          "choices": [
+            {
+              "reply": 73114
+            }
+          ],
+          "message": 54517
+        }
+      ],
+      "map": 0,
+      "npc": 2018,
+      "opening": 14596,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&Ue=-2488031&PO!14028",
+          "message": 54516,
+          "quest": 2488
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&Ue=-2488030&PO!14028",
           "message": 14596,
-          "choices": [
-            { "reply": 34797, "next": 29016, "quest": 1909, "beforeObjective": 13069 },
-            { "reply": 17295 },
-            { "reply": 34801, "next": 29017, "quest": 1909, "afterObjective": 13094, "beforeObjective": 13095, "criterion": "Qf!1911&Qa!1911" },
-            { "reply": 17081, "next": 14597, "quest": 1317, "afterObjective": 7203, "beforeObjective": 7205 }
-          ]
+          "quest": 2488
         },
         {
-          "message": 29016,
-          "choices": [
-            { "reply": 34796 }
-          ]
-        },
-        {
-          "message": 29017,
-          "choices": [
-            { "reply": 34800, "next": 29018 },
-            { "reply": 34799, "next": 29019 }
-          ]
-        },
-        {
-          "message": 29018,
-          "choices": [
-            { "reply": 34799, "next": 29019 }
-          ]
-        },
-        {
-          "message": 29019,
-          "choices": [
-            { "reply": 34798, "startsQuest": 1911, "params": [[34, 1911]] },
-            { "reply": 34803, "quest": 1911, "afterObjective": 13121, "beforeObjective": 13122, "completes": 13122, "params": [[30, 13122]], "next": 29020 }
-          ]
-        },
-        {
-          "message": 29020,
-          "choices": [
-            { "reply": 17295 }
-          ]
-        },
-        {
-          "message": 14597,
-          "choices": [
-            { "reply": 17080, "next": 14598, "quest": 1317 }
-          ]
-        },
-        {
-          "message": 14598,
-          "choices": [
-            { "reply": 17079, "next": 14599, "quest": 1317 }
-          ]
-        },
-        {
-          "message": 14599,
-          "choices": [
-            { "reply": 17078, "quest": 1317 }
-          ]
+          "criterion": "Qa=1911",
+          "message": 29019
         }
       ],
       "why": "Nordalie (1909): Clothurd finds the dragon's tale boring and points to her sisters (29016). Nordalie (1909): Clothurd finds the dragon's tale boring and points to her sisters (29016). Clothurd asks for a portion of happiness (Ivory quest 1911, step dialog 29019) (Dofus pour les noobs, Nordalie / Le bonheur est dans le spray / Une voix de cristal / Mort dans l'ame / Le guerrier noir; INFERRED order of the replies). «Le bonheur est dans le spray» (1911): «Lui donner sa part de bonheur» (34803) hands over the portion of happiness 19179; her thanks are 29020. (Dofus pour les noobs, «Le bonheur est dans le spray») Clothurde (7204). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116)."
@@ -126126,6 +126413,550 @@
         }
       ],
       "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698",
+              "next": 54485,
+              "quest": 2488,
+              "reply": 73069
+            }
+          ],
+          "message": 54484
+        },
+        {
+          "choices": [
+            {
+              "next": 54486,
+              "reply": 73068
+            }
+          ],
+          "message": 54485
+        },
+        {
+          "choices": [
+            {
+              "next": 54487,
+              "reply": 73067
+            }
+          ],
+          "message": 54486
+        },
+        {
+          "choices": [
+            {
+              "next": 54488,
+              "reply": 73066
+            }
+          ],
+          "message": 54487
+        },
+        {
+          "choices": [
+            {
+              "next": 54490,
+              "reply": 73073
+            }
+          ],
+          "message": 54488
+        },
+        {
+          "choices": [
+            {
+              "next": 54494,
+              "reply": 73084
+            }
+          ],
+          "message": 54490
+        },
+        {
+          "choices": [
+            {
+              "next": 54495,
+              "reply": 73083
+            }
+          ],
+          "message": 54494
+        },
+        {
+          "choices": [
+            {
+              "next": 54496,
+              "reply": 73082
+            }
+          ],
+          "message": 54495
+        },
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698",
+              "marks": -2488030,
+              "quest": 2488,
+              "reply": 73080
+            },
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698",
+              "marks": -2488030,
+              "next": 54497,
+              "quest": 2488,
+              "reply": 73081
+            }
+          ],
+          "message": 54496
+        },
+        {
+          "choices": [
+            {
+              "reply": 73079
+            }
+          ],
+          "message": 54497
+        }
+      ],
+      "map": 54166831,
+      "npc": 4111,
+      "opening": 54484,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&PO!28698",
+          "message": 54484,
+          "quest": 2488
+        }
+      ],
+      "why": "Brumaire asks for the genuine frost claw after the completed Frigost revelation quest."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO=14028",
+              "next": 54481,
+              "quest": 2488,
+              "reply": 73064
+            }
+          ],
+          "message": 54480
+        },
+        {
+          "choices": [
+            {
+              "completes": 18965,
+              "criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO=14028",
+              "gives": 28698,
+              "next": 54482,
+              "params": [
+                [
+                  30,
+                  18965
+                ]
+              ],
+              "quest": 2488,
+              "reply": 73063,
+              "takes": 14028
+            }
+          ],
+          "message": 54481
+        },
+        {
+          "choices": [
+            {
+              "reply": 73062
+            }
+          ],
+          "message": 54482
+        }
+      ],
+      "map": 54171984,
+      "npc": 4111,
+      "opening": 54480,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&Ue=-2488030&PO=14028",
+          "message": 54480,
+          "quest": 2488
+        }
+      ],
+      "why": "Brumaire consumes the recovered claw in exchange for his sigil."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690",
+              "next": 54277,
+              "quest": 2488,
+              "reply": 72772
+            }
+          ],
+          "message": 54276
+        },
+        {
+          "choices": [
+            {
+              "next": 54278,
+              "reply": 72771
+            }
+          ],
+          "message": 54277
+        },
+        {
+          "choices": [
+            {
+              "next": 54279,
+              "reply": 72770
+            }
+          ],
+          "message": 54278
+        },
+        {
+          "choices": [
+            {
+              "next": 54280,
+              "reply": 72769
+            }
+          ],
+          "message": 54279
+        },
+        {
+          "choices": [
+            {
+              "next": 54281,
+              "reply": 72768
+            }
+          ],
+          "message": 54280
+        },
+        {
+          "choices": [
+            {
+              "next": 54282,
+              "reply": 72767
+            }
+          ],
+          "message": 54281
+        },
+        {
+          "choices": [
+            {
+              "next": 54283,
+              "reply": 72766
+            }
+          ],
+          "message": 54282
+        },
+        {
+          "choices": [
+            {
+              "next": 54284,
+              "reply": 72765
+            }
+          ],
+          "message": 54283
+        },
+        {
+          "choices": [
+            {
+              "next": 54285,
+              "reply": 72764
+            }
+          ],
+          "message": 54284
+        },
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue!-2488040",
+              "gives": 29005,
+              "givesCount": 4,
+              "marks": -2488040,
+              "quest": 2488,
+              "reply": 72763
+            }
+          ],
+          "message": 54285
+        },
+        {
+          "choices": [
+            {
+              "reply": 72761
+            },
+            {
+              "reply": 72762
+            }
+          ],
+          "message": 54275
+        }
+      ],
+      "map": 220988421,
+      "npc": 7166,
+      "opening": 54276,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue=-2488040",
+          "message": 54275,
+          "quest": 2488
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue!-2488040",
+          "message": 54276,
+          "quest": 2488
+        }
+      ],
+      "why": "Gnaughra entrusts four actual cuttings; only once per character."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488041&PO=29005",
+              "quest": 2488,
+              "reply": 72773
+            },
+            {
+              "reply": 72774
+            }
+          ],
+          "message": 54286
+        }
+      ],
+      "map": 88080650,
+      "npc": 7321,
+      "opening": 54286,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue=-2488040&Ue!-2488041&PO=29005",
+          "message": 54286,
+          "quest": 2488
+        }
+      ],
+      "why": "Distinct giant Champa encounter; no scale may be obtained by the dialogue alone."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488042&PO=29005",
+              "quest": 2488,
+              "reply": 72775
+            },
+            {
+              "reply": 72776
+            }
+          ],
+          "message": 54287
+        }
+      ],
+      "map": 88080642,
+      "npc": 7322,
+      "opening": 54287,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue=-2488040&Ue!-2488042&PO=29005",
+          "message": 54287,
+          "quest": 2488
+        }
+      ],
+      "why": "Distinct giant Champa encounter; no scale may be obtained by the dialogue alone."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488043&PO=29005",
+              "quest": 2488,
+              "reply": 72777
+            },
+            {
+              "reply": 72778
+            }
+          ],
+          "message": 54288
+        }
+      ],
+      "map": 88080645,
+      "npc": 7323,
+      "opening": 54288,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue=-2488040&Ue!-2488043&PO=29005",
+          "message": 54288,
+          "quest": 2488
+        }
+      ],
+      "why": "Distinct giant Champa encounter; no scale may be obtained by the dialogue alone."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488044&PO=29005",
+              "quest": 2488,
+              "reply": 72779
+            },
+            {
+              "reply": 72780
+            }
+          ],
+          "message": 54289
+        }
+      ],
+      "map": 88213770,
+      "npc": 7324,
+      "opening": 54289,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&Ue=-2488040&Ue!-2488044&PO=29005",
+          "message": 54289,
+          "quest": 2488
+        }
+      ],
+      "why": "Distinct giant Champa encounter; no scale may be obtained by the dialogue alone."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "completes": 18957,
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29006",
+              "gives": 28690,
+              "params": [
+                [
+                  30,
+                  18957
+                ]
+              ],
+              "quest": 2488,
+              "reply": 72781,
+              "takes": 29006
+            }
+          ],
+          "message": 54290
+        }
+      ],
+      "map": 220987905,
+      "npc": 7165,
+      "opening": 54290,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO=29420&PO=29421&PO=29422&PO=29423&PO=29006",
+          "message": 54290,
+          "quest": 2488
+        }
+      ],
+      "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "completes": 18957,
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29007",
+              "gives": 28690,
+              "params": [
+                [
+                  30,
+                  18957
+                ]
+              ],
+              "quest": 2488,
+              "reply": 72781,
+              "takes": 29007
+            }
+          ],
+          "message": 54290
+        }
+      ],
+      "map": 220989957,
+      "npc": 7165,
+      "opening": 54290,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO=29420&PO=29421&PO=29422&PO=29423&PO=29007",
+          "message": 54290,
+          "quest": 2488
+        }
+      ],
+      "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "completes": 18957,
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29008",
+              "gives": 28690,
+              "params": [
+                [
+                  30,
+                  18957
+                ]
+              ],
+              "quest": 2488,
+              "reply": 72781,
+              "takes": 29008
+            }
+          ],
+          "message": 54290
+        }
+      ],
+      "map": 220987913,
+      "npc": 7165,
+      "opening": 54290,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO=29420&PO=29421&PO=29422&PO=29423&PO=29008",
+          "message": 54290,
+          "quest": 2488
+        }
+      ],
+      "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
+    },
+    {
+      "lines": [
+        {
+          "choices": [
+            {
+              "completes": 18957,
+              "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29009",
+              "gives": 28690,
+              "params": [
+                [
+                  30,
+                  18957
+                ]
+              ],
+              "quest": 2488,
+              "reply": 72781,
+              "takes": 29009
+            }
+          ],
+          "message": 54290
+        }
+      ],
+      "map": 221119493,
+      "npc": 7165,
+      "opening": 54290,
+      "openings": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO=29420&PO=29421&PO=29422&PO=29423&PO=29009",
+          "message": 54290,
+          "quest": 2488
+        }
+      ],
+      "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
     }
   ]
 }

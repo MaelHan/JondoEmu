@@ -1490,6 +1490,182 @@
       "skill": 184,
       "criterion": "Qa=2488&Qo>18955&Qo<18956&PO=28688",
       "why": "Candidate sphere in Jiva room; native element use records Ue=535036. Visual confirmation and actor refresh required."
+    },
+    {
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420&PO=29421&PO=29422&PO=29423",
+          "gives": [
+            {
+              "item": 29420
+            },
+            {
+              "item": 29006
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420",
+          "gives": [
+            {
+              "item": 29420
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420",
+      "element": 534984,
+      "map": 220987905,
+      "skill": 184,
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421&PO=29420&PO=29422&PO=29423",
+          "gives": [
+            {
+              "item": 29421
+            },
+            {
+              "item": 29007
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421",
+          "gives": [
+            {
+              "item": 29421
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421",
+      "element": 534985,
+      "map": 220989957,
+      "skill": 184,
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422&PO=29420&PO=29421&PO=29423",
+          "gives": [
+            {
+              "item": 29422
+            },
+            {
+              "item": 29008
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422",
+          "gives": [
+            {
+              "item": 29422
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422",
+      "element": 534986,
+      "map": 220987913,
+      "skill": 184,
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423&PO=29420&PO=29421&PO=29422",
+          "gives": [
+            {
+              "item": 29423
+            },
+            {
+              "item": 29009
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423",
+          "gives": [
+            {
+              "item": 29423
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423",
+      "element": 534987,
+      "map": 221119493,
+      "skill": 184,
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
     }
   ]
 }

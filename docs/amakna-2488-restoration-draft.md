@@ -32,3 +32,13 @@ The native quest was accepted from Epuop Tik at 15:24:28. Its journal at the end
 - Sumens: the native Nidas fight was attempted. The pilot initially targeted the controllable Boubourse incorrectly; a revised QA-only driver excluded it and handled its turn. The encounter ended in native defeat. No Sumens sigil, exit validation or victory credit.
 
 Test setup: dedicated boosted QA character, admin travel, ordinary lunar pebble and key supplied, prerequisite quest 2164 prepared only for this test. No 2488 objectives or sigils were granted by admin commands. The source integration passed 14 targeted played-quest and protector tests. The native test client remained in the background. This is a partial restoration, not a completion; the other six sigil routes, shield construction, blessings and final battle/reward remain to be implemented and tested.
+
+
+## Native continuation (8 December 2026, 16:55)
+
+- Jiva: 50 Brulame pains collected through native combat victories, then all 50 consumed and neutral pledge marker removed in the real handover; item 28689 awarded and objective 18956 verified.
+- Brumaire: authored the commission, Clothurd's dialogue exchange, persistent retry marker and actual claw delivery. Prepared QA prerequisite chain 1316, 1317, 1318, 1326, 1327 and the ordinary appearance dagger 28248. Native exchange consumed the dagger and yielded claw 14028; Brumaire consumed the claw and gave sigil 28698 (objective 18965).
+- Gnaughra: four actual cuttings received; four distinct scripted Champa victories delivered the native scale item 29419, one per fight. Repositioned brown Champa on map 88080642 from cell 300 to 387 after visually confirming obstruction by a tree. Four original planting elements consumed one cutting and one scale each; the last cutting granted item 28690 (objective 18957). The optional random Malter ambush and exact alternative plant order still need verification; persistent hidden marker IDs are inferred from the client catalogue.
+- All target quest objectives and sigils were acquired via native game interactions, not admin grants. The QA client was driven without taking foreground. Ordinary QA preparation items and travel shortcuts are disclosed above.
+
+Quest 2488 is now 9/24 native objectives, not completed. Kingdom of Amakna remains 37/38; no coverage increase.
