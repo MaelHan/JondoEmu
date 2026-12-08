@@ -16629,6 +16629,28 @@
         18955
       ],
       "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18967,
+      "kind": "gather",
+      "map": 183763984,
+      "item": 29110,
+      "afterObjectives": [
+        18956,
+        18957,
+        18958,
+        18959,
+        18960,
+        18961,
+        18962,
+        18963,
+        18964,
+        18965,
+        18966
+      ],
+      "criterion": "Ue=-2488090&Ue=-2488091",
+      "why": "The genuine Menologium workshop output closes the crafting objective after all twelve sigils; ordinary ingredients are consumed by the recipe engine."
     }
   ]
 }

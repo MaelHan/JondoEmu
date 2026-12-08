@@ -70,3 +70,14 @@ Quest 2488: 10/24 objectives verified, incomplete. No change to Amakna 37/38 or 
 - Djaul: actor appeared on the intended map 215744780; its initial question 23560 returned the correct neutral reply 73131. After the preceding reward actor disappeared, the next dialogue window was not rendered by the client. The pledge, fee, soul capture and Solar route are not yet certified. The cause of the missing UI is not proven.
 
 Native quest 2488 is now 11/24 objectives, incomplete. The quest count remains 37/38 for Amakna and 848/1976 overall.
+
+
+## Native continuation (8 December 2026, 21:00)
+
+- Djaul: recovered the neutral pledge dialogue, observed the exact 666-kama fee and items 29100/29102. Equipped the actual quest stone through the native inventory. Obtained 50 souls (29101) by fighting Possessed groups in the client; the complete handover consumed exactly 50 and removed the neutral marker, granting marker 29105. No quest item, objective or combat victory was injected.
+- Solar: entered the dungeon through the guardian with real key 19514; verified consumption and all four preceding room wins and native transitions. The final fight is not certified: the damage-only pilot did not handle the resurrection/Necro­nyx mechanic. The QA character knows the spell, but its native shortcut has not been operated reliably. No Solar witness, final sigil 28699 or objective 18966 credited. The QA automation was stopped.
+- Forge draft: added conditional access to the Clock, atomic exchange of all twelve genuine sigils, persistent handover and chest gates, actual recipe ingredients and twelve fragments, native workshop skill 417, and the crafted-item objective 18967. Preserved the ordinary Clock interaction. The workshop type, placement and dialogue routing are provisional until played in the client.
+- Blessing draft: added four distinct persistent season prayers across all sixteen Almanax room variants, conditional actor visibility and exchange of the crafted Menologium for its blessed form (objective 18968). Ordinary daily offerings remain separate. These two new stages have not been deployed or played in the native client because the preceding sigils remain incomplete.
+- Build succeeded and all 71 targeted tests passed (AmaknaProtector, AlmanaxTempleTests, AlmanaxOfferingTests, InteractiveMessagesTests). Full regression was not rerun for this draft. The dedicated boosted QA character used travel shortcuts and an ordinary dungeon key fixture; quest interactions and combat wins were native and background-only.
+
+Quest 2488 remains at 11/24 objectives verified in the native journal, with additional verified Djaul substeps. Kingdom of Amakna remains 37/38, overall 848/1976. No README coverage increase. Draft only.

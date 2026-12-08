@@ -14198,6 +14198,150 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105&Ue!-2488070",
       "why": "Solar witness after normal dungeon victory."
+    },
+    {
+      "map": 204211202,
+      "npc": 6354,
+      "cell": 300,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968",
+      "why": "Maimane awaits all sigils inside the clock."
+    },
+    {
+      "map": 183763984,
+      "npc": 6354,
+      "cell": 342,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090",
+      "why": "Maimane supervises the clock forge."
+    },
+    {
+      "map": 101450241,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101450243,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101450245,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101450247,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101451265,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101451267,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101451269,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101451271,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101452289,
+      "npc": 7326,
+      "cell": 217,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101452291,
+      "npc": 7326,
+      "cell": 217,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101452293,
+      "npc": 7326,
+      "cell": 217,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101452295,
+      "npc": 7326,
+      "cell": 217,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101453313,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101453315,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101453317,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 101453319,
+      "npc": 7326,
+      "cell": 203,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
+      "why": "Mahiya appears on the fourth season altar map; position inferred."
     }
   ]
 }
