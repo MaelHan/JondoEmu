@@ -13984,6 +13984,110 @@
       "npc": 7158,
       "orientation": 1,
       "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2488&Qo>18954&PO!28688",
+      "map": 183763978,
+      "npc": 6354,
+      "orientation": 1,
+      "why": "Protector appears after book incantation Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960",
+      "map": 209456134,
+      "npc": 5577,
+      "orientation": 1,
+      "why": "Wanakotoba invokes Rosal Native placement inferred."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960&Ue=-2488002",
+      "map": 209456134,
+      "npc": 7170,
+      "orientation": 1,
+      "why": "Rose appears after invocation Native placement inferred."
+    },
+    {
+      "cell": 342,
+      "criterion": "Qa=2488&Qo>18955&Qo<18956&PO=28688&Ue=535036",
+      "map": 213910274,
+      "npc": 4110,
+      "orientation": 1,
+      "why": "Jiva invoked by the sphere, before her sigil is granted. Native placement inferred."
+    },
+    {
+      "cell": 270,
+      "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
+      "map": 129501184,
+      "npc": 6663,
+      "orientation": 1,
+      "why": "Sumens in Nidas exit room; normal dungeon progression required. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH<4",
+      "map": 147590151,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>3&SH<8",
+      "map": 128059917,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>7&SH<12",
+      "map": 142088713,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>11&SH<16",
+      "map": 139464197,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>15&SH<20",
+      "map": 156238855,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>19",
+      "map": 165154311,
+      "npc": 3449,
+      "orientation": 1,
+      "why": "Silouate rotating region; four-hour schedule is provisional. Native placement inferred."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692",
+      "map": 164103168,
+      "npc": 7329,
+      "orientation": 1,
+      "why": "Silouate pet hints current region. Native placement inferred."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696",
+      "map": 149428224,
+      "npc": 6664,
+      "orientation": 1,
+      "why": "Pouchecot in the Soft Oak clearing, native cell inferred."
     }
   ]
 }
