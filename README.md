@@ -735,6 +735,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood Towers: quest 1940 completed; historical count reconciled.** La guerre des Marches: 19/19 objectives, native ambush and Arak’Imperitax victories, all four horns collected and spent, 2,624,999 XP and 43,980 kamas received. The upstream played-quest lock identifies the sole remaining ID as 1954 (Les cœurs livides). Three distinct quests have been replayed locally (1938, 1939, 1940); the total remains 17/18 (94%) and 733/1976. A quest-driven same-map NPC visibility correction passes 428 focused quest/content regressions; its native-client deployment and verification are still pending. [Evidence](docs/brotherhood-towers-quest-validation.md).
 
+**Brotherhood quest 1955 (La quête sous l’eau) completed in the native client:** 6/6 objectives, ten ocean shards earned and delivered, water spirit defeated, Rimanda visited, final reward 5,249,999 XP, 87,960 kamas and item 19412 x1. Duplicate pearl loot fixed and deployed by content reload; seven focused tests passed. Four distinct Brotherhood quests have now been replayed locally. Quest 1954 remains pending, so totals stay 17/18 (94%) and 733/1976.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
