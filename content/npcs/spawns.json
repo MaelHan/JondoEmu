@@ -13634,6 +13634,30 @@
       "orientation": 1,
       "criterion": "Qa=2069&Qo>14907&Qo<14909",
       "why": "The east bell flees one map to the right, [-3,-2], where the last leap lands it beside Ketin (Dofus pour les noobs). INFERRED cell, walkable; the guide gives only the map coordinates."
+    },
+    {
+      "map": 88083730,
+      "npc": 7159,
+      "cell": 286,
+      "orientation": 1,
+      "criterion": "Qa=2487&Qo>18930&Qo<18933",
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
+    },
+    {
+      "map": 88085777,
+      "npc": 7159,
+      "cell": 286,
+      "orientation": 1,
+      "criterion": "Qa=2487&Qo>18932&Qo<18935",
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
+    },
+    {
+      "map": 88081673,
+      "npc": 7159,
+      "cell": 286,
+      "orientation": 1,
+      "criterion": "Qa=2487&Qo>18934&Qo<18936",
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
     }
   ]
 }

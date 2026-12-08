@@ -16383,6 +16383,32 @@
    "kind": "order",
    "anyOrder": true,
    "why": "«La crisis de fe» (2056): Djonz's fight (14793) must not hold back the other interviewees, who can be visited in any order (Dofus pour les noobs)."
-  }
+  },
+    {
+      "quest": 2487,
+      "objective": 18932,
+      "kind": "beat",
+      "monsters": [
+        7391
+      ],
+      "map": 88083730,
+      "afterObjectives": [
+        18931
+      ],
+      "why": "Win the first escort battle; the scripted fight requires the ally to survive."
+    },
+    {
+      "quest": 2487,
+      "objective": 18934,
+      "kind": "beat",
+      "monsters": [
+        7393
+      ],
+      "map": 88085777,
+      "afterObjectives": [
+        18933
+      ],
+      "why": "Win the second escort battle; the scripted fight requires the ally to survive."
+    }
   ]
 }

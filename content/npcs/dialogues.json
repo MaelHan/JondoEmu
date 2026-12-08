@@ -19539,58 +19539,184 @@
       "map": 0,
       "opening": 20484,
       "openings": [
-        { "quest": 1618, "objective": 9547, "message": 20485 }
+        {
+          "quest": 2487,
+          "pending": 18931,
+          "message": 54020
+        },
+        {
+          "quest": 1618,
+          "objective": 9547,
+          "message": 20485
+        }
       ],
       "lines": [
         {
           "message": 20484,
           "choices": [
-            { "reply": 24447, "quest": 772, "afterObjective": 4884, "completes": 4885, "params": [[30, 4885]], "next": 20438 },
-            { "reply": 52928, "quest": 2194, "beforeObjective": 16292, "criterion": "PG=10", "next": 40631 },
-            { "reply": 36157, "next": 30073, "criterion": "PL>49&Qa!1938&Qf!1938" },
-            { "reply": 36157, "next": 30075, "criterion": "PL<50" }
+            {
+              "reply": 24447,
+              "quest": 772,
+              "afterObjective": 4884,
+              "completes": 4885,
+              "params": [
+                [
+                  30,
+                  4885
+                ]
+              ],
+              "next": 20438
+            },
+            {
+              "reply": 52928,
+              "quest": 2194,
+              "beforeObjective": 16292,
+              "criterion": "PG=10",
+              "next": 40631
+            },
+            {
+              "reply": 36157,
+              "next": 30073,
+              "criterion": "PL>49&Qa!1938&Qf!1938"
+            },
+            {
+              "reply": 36157,
+              "next": 30075,
+              "criterion": "PL<50"
+            }
           ]
         },
         {
           "message": 20485,
           "choices": [
-            { "reply": 52928, "quest": 2194, "beforeObjective": 16292, "criterion": "PG=10", "next": 40631 }
+            {
+              "reply": 52928,
+              "quest": 2194,
+              "beforeObjective": 16292,
+              "criterion": "PG=10",
+              "next": 40631
+            }
           ]
         },
-        { "message": 20438, "choices": [] },
+        {
+          "message": 20438,
+          "choices": []
+        },
         {
           "message": 40631,
           "choices": [
-            { "reply": 52927, "quest": 2194, "next": 40634 }
+            {
+              "reply": 52927,
+              "quest": 2194,
+              "next": 40634
+            }
           ]
         },
         {
           "message": 40634,
           "choices": [
-            { "reply": 52926, "quest": 2194, "next": 40635 }
+            {
+              "reply": 52926,
+              "quest": 2194,
+              "next": 40635
+            }
           ]
         },
         {
           "message": 40635,
           "choices": [
-            { "reply": 52925, "quest": 2194, "completes": 16292, "params": [[30, 16292]] }
+            {
+              "reply": 52925,
+              "quest": 2194,
+              "completes": 16292,
+              "params": [
+                [
+                  30,
+                  16292
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 30073,
           "choices": [
-            { "reply": 36153, "next": 30074, "startsQuest": 1938, "params": [[34, 1938]] },
-            { "reply": 36156 }
+            {
+              "reply": 36153,
+              "next": 30074,
+              "startsQuest": 1938,
+              "params": [
+                [
+                  34,
+                  1938
+                ]
+              ]
+            },
+            {
+              "reply": 36156
+            }
           ]
         },
         {
           "message": 30074,
           "choices": [
-            { "reply": 36152 }
+            {
+              "reply": 36152
+            }
           ]
         },
-        { "message": 30075, "choices": [] },
-        { "message": 20435, "choices": [] }
+        {
+          "message": 30075,
+          "choices": []
+        },
+        {
+          "message": 20435,
+          "choices": []
+        },
+        {
+          "message": 54020,
+          "choices": [
+            {
+              "reply": 72430,
+              "next": 54021
+            }
+          ]
+        },
+        {
+          "message": 54021,
+          "choices": [
+            {
+              "reply": 72429,
+              "next": 54022
+            }
+          ]
+        },
+        {
+          "message": 54022,
+          "choices": [
+            {
+              "reply": 72428,
+              "next": 54023
+            }
+          ]
+        },
+        {
+          "message": 54023,
+          "choices": [
+            {
+              "reply": 72427,
+              "next": 54024
+            }
+          ]
+        },
+        {
+          "message": 54024,
+          "choices": [
+            {
+              "reply": 72432
+            }
+          ]
+        }
       ],
       "why": "Etenipse Tik of the Sadida temple [-1,9]: leather braces for his loincloth (20484). «C'est tout simple»: Manzanillo welcome to rest, the Soft Oak's magic in him (20485: 9547). And the class temple's devotion: «Faire preuve de son dévouement» (quest 772, objective 4885), then the line about the book. «Protección divina» (2194), for the class-10 temple's own: «Estoy de camino al Bosque Maléfico» (52928), madness to go without protection, train against a dopeul and pray to the statue (40631); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40634); then Trimpize at the forest's edge (40635), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52925) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36157), the towers' lair (30073), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36153) starts the quest and sends the character to pray before the class statue (30074, «Encontrar la estatua»); under level 50 he is told to wait (30075) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»)."
     },
@@ -61572,12 +61698,59 @@
         {
           "message": 14510,
           "choices": [
-            { "reply": 16949 },
-            { "reply": 16951, "startsQuest": 1316, "params": [[34, 1316]], "next": 14511 },
-            { "reply": 16953, "next": 14513, "quest": 1316, "afterObjective": 7181, "beforeObjective": 7182, "completes": 7182, "params": [[30, 7182]] },
-            { "reply": 16957, "next": 14516, "criterion": "Qf=1316&Qf!1317&Qa!1317" },
-            { "reply": 17107, "next": 14618, "quest": 1317, "afterObjective": 7207, "beforeObjective": 7210, "completes": 7210, "params": [[30, 7210]] },
-            { "reply": 17163, "next": 14656, "quest": 1318, "criterion": "Qa=1318&Qo>7226&Qo<7230&Ps!1&Ps!2" }
+            {
+              "reply": 16949
+            },
+            {
+              "reply": 16951,
+              "startsQuest": 1316,
+              "params": [
+                [
+                  34,
+                  1316
+                ]
+              ],
+              "next": 14511
+            },
+            {
+              "reply": 16953,
+              "next": 14513,
+              "quest": 1316,
+              "afterObjective": 7181,
+              "beforeObjective": 7182,
+              "completes": 7182,
+              "params": [
+                [
+                  30,
+                  7182
+                ]
+              ]
+            },
+            {
+              "reply": 16957,
+              "next": 14516,
+              "criterion": "Qf=1316&Qf!1317&Qa!1317"
+            },
+            {
+              "reply": 17107,
+              "next": 14618,
+              "quest": 1317,
+              "afterObjective": 7207,
+              "beforeObjective": 7210,
+              "completes": 7210,
+              "params": [
+                [
+                  30,
+                  7210
+                ]
+              ]
+            },
+            {
+              "reply": 17163,
+              "next": 14656,
+              "quest": 1318,
+              "criterion": "Qa=1318&Qo>7226&Qo<7230&Ps!1&Ps!2"
+            }
           ]
         },
         {
@@ -61587,65 +61760,180 @@
         {
           "message": 14513,
           "choices": [
-            { "reply": 16956, "next": 14514 }
+            {
+              "reply": 16956,
+              "next": 14514
+            }
           ]
         },
         {
           "message": 14514,
           "choices": [
-            { "reply": 16955, "next": 14515, "startsQuest": 1317, "params": [[34, 1317]] }
+            {
+              "reply": 16955,
+              "next": 14515,
+              "startsQuest": 1317,
+              "params": [
+                [
+                  34,
+                  1317
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 14515,
           "choices": [
-            { "reply": 16954 }
+            {
+              "reply": 16954
+            }
           ]
         },
         {
           "message": 14516,
           "choices": [
-            { "reply": 16961, "next": 14517 }
+            {
+              "reply": 16961,
+              "next": 14517
+            }
           ]
         },
         {
           "message": 14517,
           "choices": [
-            { "reply": 16960, "next": 14518, "startsQuest": 1317, "params": [[34, 1317]] }
+            {
+              "reply": 16960,
+              "next": 14518,
+              "startsQuest": 1317,
+              "params": [
+                [
+                  34,
+                  1317
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 14518,
           "choices": [
-            { "reply": 16959 }
+            {
+              "reply": 16959
+            }
           ]
         },
         {
           "message": 14618,
           "choices": [
-            { "reply": 17106, "next": 14619, "quest": 1317 }
+            {
+              "reply": 17106,
+              "next": 14619,
+              "quest": 1317
+            }
           ]
         },
         {
           "message": 14619,
           "choices": [
-            { "reply": 17105, "next": 14620, "quest": 1317 }
+            {
+              "reply": 17105,
+              "next": 14620,
+              "quest": 1317
+            }
           ]
         },
         {
           "message": 14620,
           "choices": [
-            { "reply": 17104, "quest": 1317 }
+            {
+              "reply": 17104,
+              "quest": 1317
+            }
           ]
         },
         {
           "message": 14656,
           "choices": [
-            { "reply": 17162, "quest": 1318 }
+            {
+              "reply": 17162,
+              "quest": 1318
+            }
+          ]
+        },
+        {
+          "message": 54014,
+          "choices": [
+            {
+              "reply": 72418,
+              "next": 54015,
+              "criterion": "Qf=2486&Qf=2408&PL>179&Qa!2487&Qf!2487"
+            }
+          ]
+        },
+        {
+          "message": 54015,
+          "choices": [
+            {
+              "reply": 72424,
+              "next": 54016
+            }
+          ]
+        },
+        {
+          "message": 54016,
+          "choices": [
+            {
+              "reply": 72423,
+              "next": 54017
+            }
+          ]
+        },
+        {
+          "message": 54017,
+          "choices": [
+            {
+              "reply": 72422,
+              "next": 54018
+            },
+            {
+              "reply": 72421,
+              "next": 54018
+            }
+          ]
+        },
+        {
+          "message": 54018,
+          "choices": [
+            {
+              "reply": 72420,
+              "next": 54019,
+              "startsQuest": 2487,
+              "params": [
+                [
+                  34,
+                  2487
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 54019,
+          "choices": [
+            {
+              "reply": 72419
+            }
           ]
         }
       ],
-      "why": "As the official server says it, with no quest under way. Neutral characters hand over the sealed archives (7185 ticks on the greeting; 7210 on the return after the Nordes). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14510-14620, replies 16949-17107). Emmy (neutral) for 1318: the Tromatic Killers attacked again (17163); Raymond Santho in Astrub (14656). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Quest 1316 (La rivalite), Dofus pour les noobs («La rivalité»): «Darle los archivos sellados» (16953) hands the book over and ends the quest (14513), «Estoy dispuesto a ser voluntario» (16955) starts 1317 (14515). Neutral characters who finished 1316 earlier use 16957 -> 14516 -> 14517 and start 1317 with 16960. INFERRED: reply-to-line pairing follows the message order of the client texts."
+      "why": "As the official server says it, with no quest under way. Neutral characters hand over the sealed archives (7185 ticks on the greeting; 7210 on the return after the Nordes). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14510-14620, replies 16949-17107). Emmy (neutral) for 1318: the Tromatic Killers attacked again (17163); Raymond Santho in Astrub (14656). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Quest 1316 (La rivalite), Dofus pour les noobs («La rivalité»): «Darle los archivos sellados» (16953) hands the book over and ends the quest (14513), «Estoy dispuesto a ser voluntario» (16955) starts 1317 (14515). Neutral characters who finished 1316 earlier use 16957 -> 14516 -> 14517 and start 1317 with 16960. INFERRED: reply-to-line pairing follows the message order of the client texts.",
+      "openings": [
+        {
+          "canStart": 2487,
+          "message": 54014
+        }
+      ]
     },
   {
       "npc": 5105,
@@ -122113,6 +122401,322 @@
         }
       ],
       "why": "Maniacal Squirrel at the chocolate floating island [-1,-3]: «Thanks to the squirrels' work, the Fleaster Chocolate Factory is at the cutting edge...» (33738, 1135582) asks for 10 Paper Wrappers (14830); replies 41067 (go and collect) starts 2061 and 41068 (give them) hands the ten items over; 33739 (784883) is the line once it is done (a repeatable daily quest). Dofus pour les noobs «La manie du recyclage» (2061). Reply-to-line pairing INFERRED from the texts."
+    },
+    {
+      "npc": 7159,
+      "map": 88083730,
+      "opening": 54058,
+      "openings": [
+        {
+          "quest": 2487,
+          "pending": 18931,
+          "message": 54058
+        },
+        {
+          "quest": 2487,
+          "pending": 18932,
+          "message": 54060
+        },
+        {
+          "quest": 2487,
+          "pending": 18933,
+          "message": 54051
+        }
+      ],
+      "lines": [
+        {
+          "message": 54058,
+          "choices": [
+            {
+              "reply": 72467,
+              "next": 54059,
+              "quest": 2487,
+              "completes": 18931,
+              "params": [
+                [
+                  30,
+                  18931
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 54059,
+          "choices": [
+            {
+              "reply": 72466,
+              "next": 54060
+            }
+          ]
+        },
+        {
+          "message": 54060,
+          "choices": [
+            {
+              "reply": 72469,
+              "quest": 2487,
+              "afterObjective": 18931,
+              "beforeObjective": 18932
+            },
+            {
+              "reply": 72471,
+              "next": 54062
+            }
+          ]
+        },
+        {
+          "message": 54062,
+          "choices": [
+            {
+              "reply": 72472,
+              "next": 54061
+            }
+          ]
+        },
+        {
+          "message": 54061,
+          "choices": [
+            {
+              "reply": 72468,
+              "next": 54060
+            }
+          ]
+        },
+        {
+          "message": 54051,
+          "choices": [
+            {
+              "reply": 72463,
+              "next": 54052
+            }
+          ]
+        },
+        {
+          "message": 54052,
+          "choices": [
+            {
+              "reply": 72462,
+              "next": 54053
+            }
+          ]
+        },
+        {
+          "message": 54053,
+          "choices": [
+            {
+              "reply": 72461
+            },
+            {
+              "reply": 72473
+            }
+          ]
+        }
+      ],
+      "why": "Draft quest 2487 field escort; native catalogue dialogue IDs, inferred reply sequence; not yet client-validated."
+    },
+    {
+      "npc": 7159,
+      "map": 88085777,
+      "opening": 54048,
+      "openings": [
+        {
+          "quest": 2487,
+          "pending": 18933,
+          "message": 54048
+        },
+        {
+          "quest": 2487,
+          "pending": 18934,
+          "message": 54049
+        },
+        {
+          "quest": 2487,
+          "pending": 18935,
+          "message": 54047
+        }
+      ],
+      "lines": [
+        {
+          "message": 54048,
+          "choices": [
+            {
+              "reply": 72459,
+              "next": 54049,
+              "quest": 2487,
+              "completes": 18933,
+              "params": [
+                [
+                  30,
+                  18933
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 54049,
+          "choices": [
+            {
+              "reply": 72458,
+              "next": 54050
+            }
+          ]
+        },
+        {
+          "message": 54050,
+          "choices": [
+            {
+              "reply": 72460,
+              "quest": 2487,
+              "afterObjective": 18933,
+              "beforeObjective": 18934
+            },
+            {
+              "reply": 72457,
+              "next": 54050
+            }
+          ]
+        },
+        {
+          "message": 54047,
+          "choices": [
+            {
+              "reply": 72461
+            }
+          ]
+        }
+      ],
+      "why": "Draft quest 2487 field escort; native catalogue dialogue IDs, inferred reply sequence; not yet client-validated."
+    },
+    {
+      "npc": 7159,
+      "map": 88081673,
+      "opening": 54037,
+      "openings": [
+        {
+          "quest": 2487,
+          "pending": 18935,
+          "message": 54037
+        },
+        {
+          "quest": 2487,
+          "pending": 18936,
+          "message": 54038
+        }
+      ],
+      "lines": [
+        {
+          "message": 54037,
+          "choices": [
+            {
+              "reply": 72456,
+              "next": 54038,
+              "quest": 2487,
+              "completes": 18935,
+              "params": [
+                [
+                  30,
+                  18935
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 54038,
+          "choices": [
+            {
+              "reply": 72455,
+              "next": 54039
+            }
+          ]
+        },
+        {
+          "message": 54039,
+          "choices": [
+            {
+              "reply": 72454,
+              "next": 54040
+            }
+          ]
+        },
+        {
+          "message": 54040,
+          "choices": [
+            {
+              "reply": 72453,
+              "next": 54041
+            }
+          ]
+        },
+        {
+          "message": 54041,
+          "choices": [
+            {
+              "reply": 72452,
+              "next": 54042
+            }
+          ]
+        },
+        {
+          "message": 54042,
+          "choices": [
+            {
+              "reply": 72451,
+              "next": 54043
+            }
+          ]
+        },
+        {
+          "message": 54043,
+          "choices": [
+            {
+              "reply": 72450,
+              "next": 54044
+            }
+          ]
+        },
+        {
+          "message": 54044,
+          "choices": [
+            {
+              "reply": 72449,
+              "next": 54045
+            },
+            {
+              "reply": 72448,
+              "next": 54045
+            }
+          ]
+        },
+        {
+          "message": 54045,
+          "choices": [
+            {
+              "reply": 72447,
+              "next": 54046
+            }
+          ]
+        },
+        {
+          "message": 54046,
+          "choices": [
+            {
+              "reply": 72446,
+              "quest": 2487,
+              "completes": 18936,
+              "params": [
+                [
+                  30,
+                  18936
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Draft quest 2487 field escort; native catalogue dialogue IDs, inferred reply sequence; not yet client-validated."
     }
   ]
 }
