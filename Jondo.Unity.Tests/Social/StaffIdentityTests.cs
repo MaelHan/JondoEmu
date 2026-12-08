@@ -41,6 +41,15 @@ public sealed class StaffIdentityTests
         Assert.Null(StaffAppearance.Parse("bad"));
     }
 
+    [Theory]
+    [InlineData("staffform", "eagle @[Seth]", 2, true)]
+    [InlineData("staffform", "aigle", 2, true)]
+    [InlineData("staffform", "lion", 2, false)]
+    [InlineData("staffform", "eagle @[Seth]", 5, false)]
+    [InlineData("whois", "eagle", 2, false)]
+    public void Staff_console_distinguishes_denied_eagle_from_success(string verb, string rest, int role, bool denied)
+        => Assert.Equal(denied, StaffConsoleHandler.EagleDenied(verb, rest, role));
+
     [Fact]
     public void Eagle_default_is_the_native_anemo_model()
     {
