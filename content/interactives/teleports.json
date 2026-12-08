@@ -2702,6 +2702,50 @@
     {"map": 212600325, "element": 522046, "cell": 190, "gfx": 69815, "type": -1, "skill": 184, "toMap": 212599811, "toCell": 539, "why": "Bonta [-32,-55]: northbound stairs to [-32,-56]. Arrival measured on the official server."},
     {"map": 212600837, "element": 522048, "cell": 203, "gfx": 52351, "type": -1, "skill": 184, "toMap": 212600323, "toCell": 510, "why": "Bonta [-31,-55]: northbound stairs to [-31,-56]. Arrival measured on the official server.", "allowBorderLanding": true},
     {"map": 153881090, "element": 508995, "cell": 361, "gfx": 49608, "type": -1, "skill": 184, "toMap": 153356288, "toCell": 396, "why": "Percy Klop tomb: native 3.6 map element and graph destination. The old inferred type 0 / skill 114 does not respond in the client. Use the measured generic entrance convention (type -1, skill 184), verified in the native client: clicking the doorway sent element 508995, entered the tomb and advanced objective 9856."},
-    {"map": 66061827, "element": 516706, "cell": 277, "gfx": 21961, "type": -1, "skill": 184, "toMap": 195298316, "toCell": 381, "criterion": "Sc=90001&((Qa=2052&PO=20430)|Qa=2053|Qa=2054|Qa=2055|Qf=2055)", "insteadToMap": 195299340, "insteadToCell": 381, "insteadWhen": "(Qa=2055&Qo>14778)|Qf=2055", "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred. Native door and return graph; party phase has a separate interior."}
+    {"map": 66061827, "element": 516706, "cell": 277, "gfx": 21961, "type": -1, "skill": 184, "toMap": 195298316, "toCell": 381, "criterion": "Sc=90001&((Qa=2052&PO=20430)|Qa=2053|Qa=2054|Qa=2055|Qf=2055)", "insteadToMap": 195299340, "insteadToCell": 381, "insteadWhen": "(Qa=2055&Qo>14778)|Qf=2055", "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred. Native door and return graph; party phase has a separate interior."},
+    {
+      "map": 185863685,
+      "element": 4868001,
+      "npc": 4868,
+      "cell": 361,
+      "gfx": 0,
+      "type": -1,
+      "skill": 0,
+      "toMap": 196345858,
+      "toCell": 300
+    },
+    {
+      "map": 196345858,
+      "element": 4868002,
+      "npc": 4868,
+      "cell": 314,
+      "gfx": 0,
+      "type": -1,
+      "skill": 0,
+      "toMap": 185863685,
+      "toCell": 282
+    },
+    {
+      "map": 196345858,
+      "element": 4861001,
+      "npc": 4861,
+      "cell": 258,
+      "gfx": 0,
+      "type": -1,
+      "skill": 0,
+      "toMap": 196870144,
+      "toCell": 384
+    },
+    {
+      "map": 196870144,
+      "element": 4861002,
+      "npc": 4861,
+      "cell": 430,
+      "gfx": 0,
+      "type": -1,
+      "skill": 0,
+      "toMap": 196345858,
+      "toCell": 300
+    }
   ]
 }

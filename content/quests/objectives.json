@@ -16034,6 +16034,399 @@
   {"objective": 19230, "quest": 907, "kind": "order", "afterObjectives": [5562, 5563, 5564], "why": "The new quest-giver handoff cannot precede the report to the previous guide."},
   {"objective": 19240, "quest": 2508, "kind": "order", "afterObjectives": [19237, 19238, 19239], "why": "The new quest-giver handoff cannot precede the report to the previous guide."},
   {"objective": 19247, "quest": 912, "kind": "order", "afterObjectives": [5578, 5579, 5580], "why": "The new quest-giver handoff cannot precede the report to the previous guide."},
-  {"objective": 7991, "quest": 918, "kind": "order", "afterObjectives": [7989, 7990], "why": "The new quest-giver handoff cannot precede the report to the previous guide."}
+  {"objective": 7991, "quest": 918, "kind": "order", "afterObjectives": [7989, 7990], "why": "The new quest-giver handoff cannot precede the report to the previous guide."},
+  {
+   "objective": 10414,
+   "quest": 1692,
+   "kind": "reply",
+   "replies": [27448],
+   "requires": [{"item": 17634, "count": 5}],
+   "why": "Objective 608374 (hand 5 zurcapulga eggs to Sergeant Bastos), a free-text objective: reply 27448 hands the eggs over. Dofus pour les noobs (Ca saute aux oeufs)."
+  },
+  {
+   "objective": 4592,
+   "quest": 713,
+   "kind": "reply",
+   "replies": [8762],
+   "why": "'Find a Heart Box and take it to Cuspular' (79123, free text): done on the reply that hands the box over (8762). Dofus pour les noobs (Coeur brise)."
+  },
+  {
+   "objective": 7159,
+   "quest": 1299,
+   "kind": "reply",
+   "replies": [16934],
+   "requires": [{"item": 14150, "count": 1}],
+   "spends": true,
+   "why": "1299 'Find who to give the CocaCarol bottle to' (885974): Karla Shnikoff doubts it (14491, 'Hold out the Bottle of Cocalane' 16936, 'Insist that it is real' 16935, 14492), tastes it after 'Seal the deal' (16934) and 14493 rewards. Closed by 16934 spending the bottle 14150. Reply order INFERRED from the NPC's own ids. Dofus pour les noobs (Passer du Cocalane / Le jour de la serviette / Un string de caractere / Voila ou ca nous mene / Y'a pas ecrit la poste)."
+  },
+  {
+   "objective": 7160,
+   "quest": 1300,
+   "kind": "reply",
+   "replies": [16941],
+   "requires": [{"item": 14151, "count": 1}],
+   "spends": true,
+   "why": "1300 'Find who to give the lost towel to' (885856): Taylor-Ford Perfecto (14496), 'Hold out the Lost Towel' (16941) -> 14500 'That is Arthur's towel!'. Closed by 16941 spending the towel 14151. Reply choice (16941 vs 16940) INFERRED. Dofus pour les noobs (Passer du Cocalane / Le jour de la serviette / Un string de caractere / Voila ou ca nous mene / Y'a pas ecrit la poste)."
+  },
+  {
+   "objective": 7161,
+   "quest": 1301,
+   "kind": "reply",
+   "replies": [17411],
+   "requires": [{"item": 14152, "count": 1}],
+   "spends": true,
+   "why": "1301 'Find the owner of the nose-hair string' (886114): Hazieff Taroun, 'Hold out the Nose-Hair G-String' (17412) -> 14855 'You found it!' -> 'Accept' (17411) -> 14856 with the reward. Closed by 17411 spending the string 14152. INFERRED order. Dofus pour les noobs (Passer du Cocalane / Le jour de la serviette / Un string de caractere / Voila ou ca nous mene / Y'a pas ecrit la poste)."
+  },
+  {
+   "objective": 7162,
+   "quest": 1302,
+   "kind": "reply",
+   "replies": [16946],
+   "requires": [{"item": 14153, "count": 1}],
+   "spends": true,
+   "why": "1302 'Find someone to give an old magazine to' (886142): Yuan Hermetical (Aime Ryckeno) in the Buried Village, 'Hold out the copy of Nowt magazine' (16947) -> 14508 offers to buy it -> 'Accept' (16946) -> 14509. Closed by 16946 spending the magazine 14153. Dofus pour les noobs (Passer du Cocalane / Le jour de la serviette / Un string de caractere / Voila ou ca nous mene / Y'a pas ecrit la poste)."
+  },
+  {
+   "objective": 7163,
+   "quest": 1303,
+   "elements": [{"map": 111149062, "element": 480599}],
+   "requires": [{"item": 14154, "count": 1}],
+   "spends": true,
+   "why": "1303 'Find where to post the nobility letter' (886146): the mailbox of [-67,-75] (gfx 24130, element 480599); clicking it posts the letter 14154 (351759 'echar al correo la carta de la nobleza'). Dofus pour les noobs (Passer du Cocalane / Le jour de la serviette / Un string de caractere / Voila ou ca nous mene / Y'a pas ecrit la poste)."
+  },
+  {
+   "objective": 1162,
+   "quest": 311,
+   "kind": "reply",
+   "replies": [3996],
+   "gives": [{"item": 9978, "count": 1}],
+   "why": "'Talk to the spy' (888082): the wounded spy's 'Take the documents.' (3996) after his 4647 ('Here, take the damn documents and get out of here.'). INFERRED: the item handed over is 9978, the one the client's own bring objective 2738 asks Oto for (the documents' real item may be 9113)."
+  },
+  {
+   "objective": 1161,
+   "quest": 310,
+   "kind": "enter",
+   "map": 164103171,
+   "why": "'Position of the wounded spy' (404630): 'Go and find the wounded spy at [-27,-31]' (Dofus pour les noobs). Arriving on Routes Rocailleuses closes it and the quest ends."
+  },
+  {
+   "objective": -311,
+   "quest": 311,
+   "kind": "enter",
+   "starts": 311,
+   "map": 164103171,
+   "why": "'The quest starts right after the previous one at [-27,-31]' (Dofus pour les noobs): 311 begins on the same map, with the spy still there. The 5-10 minute timer that picks 312 instead is not run."
+  },
+  {
+   "objective": 14888,
+   "quest": 2066,
+   "kind": "reply",
+   "replies": [43223],
+   "why": "'Take the small flying bell to find Lilivonne Kah' (789210): the small bell's 'Fly to the Chocoshop on Fleaster Island.' (43223); Lilivonne's own 14889 closes by talking to her."
+  },
+  {
+   "objective": 1165,
+   "quest": 313,
+   "kind": "reply",
+   "replies": [4001],
+   "gives": [{"item": 9108, "count": 1}],
+   "why": "'Intercept the spy' (887700): the spy on [-25,13] hands over the documents ('Take the documents and interrogate him.', 4001; Dofus pour les noobs). INFERRED reply."
+  },
+  {
+   "objective": 4157,
+   "quest": 604,
+   "kind": "reply",
+   "replies": [8400],
+   "requires": [{"item": 11273, "count": 1}],
+   "spends": true,
+   "why": "604 'Get information on the crystals' resonance' (885845): Asselo, 'Hand over the resonance crystal' (8401) -> 8351 'Where did you find that?' -> 'Explain what happened in the Fangs of Glass' (8400) -> 8352. Closed by 8400 spending the crystal 11273. Reply order INFERRED from Asselo's own ids. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4151,
+   "quest": 604,
+   "kind": "enter",
+   "map": 54166852,
+   "afterObjectives": [],
+   "why": "604 hint objective (type 4 with no map of its own, so the engine cannot close it): closes on stepping onto the map the guide names for crystal 1; the three maps are visited in order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4152,
+   "quest": 604,
+   "kind": "click",
+   "elements": [{"map": 54166852, "element": 458313}],
+   "afterObjectives": [4151],
+   "why": "604 'Make the crystals resonate': click the circled crystal of the map (element 458313); it waits for the map's own visit objective 4151, so the maps go in the guide's order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4153,
+   "quest": 604,
+   "kind": "enter",
+   "map": 54164291,
+   "afterObjectives": [4152],
+   "why": "604 hint objective (type 4 with no map of its own, so the engine cannot close it): closes on stepping onto the map the guide names for crystal 2; the three maps are visited in order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4154,
+   "quest": 604,
+   "kind": "click",
+   "elements": [{"map": 54164291, "element": 458314}],
+   "afterObjectives": [4153],
+   "why": "604 'Make the crystals resonate': click the circled crystal of the map (element 458314); it waits for the map's own visit objective 4153, so the maps go in the guide's order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4155,
+   "quest": 604,
+   "kind": "enter",
+   "map": 54164292,
+   "afterObjectives": [4154],
+   "why": "604 hint objective (type 4 with no map of its own, so the engine cannot close it): closes on stepping onto the map the guide names for crystal 3; the three maps are visited in order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 4156,
+   "quest": 604,
+   "kind": "click",
+   "elements": [{"map": 54164292, "element": 458315}],
+   "afterObjectives": [4155],
+   "why": "604 'Make the crystals resonate': click the circled crystal of the map (element 458315); it waits for the map's own visit objective 4155, so the maps go in the guide's order. Dofus pour les noobs (The Crystal Trance)."
+  },
+  {
+   "objective": 10102,
+   "quest": 436,
+   "kind": "enter",
+   "map": 219152384,
+   "why": "'Check the security of the throne room' (client text 887631): the Bontarian throne room [Dofus pour les noobs has no page]; arriving closes it."
+  },
+  {
+   "objective": 10108,
+   "quest": 437,
+   "kind": "enter",
+   "map": 219152384,
+   "why": "'Check the security of the throne room' (client text 887627): the Bontarian throne room [Dofus pour les noobs has no page]; arriving closes it."
+  },
+  {
+   "objective": 10114,
+   "quest": 438,
+   "kind": "enter",
+   "map": 219152384,
+   "why": "'Check the security of the throne room' (client text 887629): the Bontarian throne room [Dofus pour les noobs has no page]; arriving closes it."
+  },
+  {
+   "objective": 3928,
+   "quest": 643,
+   "kind": "beat",
+   "monster": 2929,
+   "map": 54176554,
+   "afterObjectives": [3927],
+   "why": "643 'Go to the western district of Frigost Village from 19:00' (885886): the meeting is an ambush; the Frigostien Saoul (2929) attacks on arrival, fight started by the enter row of npc_fights.json for map 54176554 and closed by beating it. Dofus pour les noobs (By the Skin of Your Teeth)."
+  },
+  {
+   "objective": 9615,
+   "quest": 378,
+   "kind": "reply",
+   "replies": [63976],
+   "requires": [{"item": 1870, "count": 32}],
+   "spends": true,
+   "why": "'Consigue los dientes de chafer y llevaselos a Oto Mustam' (888008): exactly 32 Dientes de chafer (1870) handed to Oto at 'Darle todos los dientes' (63976); the reply takes them. Dofus pour les noobs (Le dentiste dement)."
+  },
+  {
+   "objective": 15134,
+   "quest": 2089,
+   "kind": "reply",
+   "replies": [47384],
+   "why": "«Encuentra un artesano carnicero en Cocuzko» (804653): talking to the butcher and asking for the 10 specialities (47384). Dofus pour les noobs. Dofus pour les noobs (Elle n'a pas fini d'aimer la viande)."
+  },
+  {
+   "objective": 1195,
+   "quest": 318,
+   "kind": "click",
+   "elements": [{"map": 217055238, "element": 521575}],
+   "afterObjectives": [1192],
+   "why": "«Busca pistas en el taller de los zapateros» (client text 891213): the straps hung above Alphonse Mel in the shoemakers' workshop [-30,-57] (the prop 521575, cell 273, the only one without a skill) gives the strap piece. Dofus pour les noobs («Un coupable idéal»); the element is INFERRED from the map's interactives."
+  },
+  {
+   "objective": 4705,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76286982, "element": 461894}],
+   "why": "«Encuentra la cabeza del tótem Herario» (client text): the purple crystal in the Monseleya crater [-49,40] (cell 378, graphic 983). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 4706,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76810756, "element": 461985}],
+   "why": "«Encuentra el cuerpo del tótem Herario» (client text): the wooden figure in the cabin at [-53,40] (cell 327, graphic 3299). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 4707,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76286989, "element": 462010}],
+   "why": "«Encuentra el brazo izquierdo del tótem Herario» (client text): the yellow flag at [-49,47] (graphic 31071, the one flag-clicking quest 934 uses). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 4708,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76284416, "element": 462011}],
+   "why": "«Encuentra el brazo derecho del tótem Herario» (client text): the red flag at [-54,34] (graphic 31071, the one quest 935 uses). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 4709,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76283912, "element": 461821}],
+   "why": "«Encuentra la pierna izquierda del tótem Herario» (client text): the tree with hanging trinkets near the caravan at [-55,42] (cell 302, graphic 30995). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 4710,
+   "quest": 741,
+   "kind": "click",
+   "elements": [{"map": 76810754, "element": 461822}],
+   "why": "«Encuentra la pierna derecha del tótem Herario» (client text): the bag of oranges in the cabin at [-48,40] (cell 345, graphic 700617). Dofus pour les noobs («Cratère d'admission»); the element is INFERRED from the map's interactives and a picture of it."
+  },
+  {
+   "objective": 18621,
+   "quest": 2463,
+   "kind": "click",
+   "elements": [{"map": 225972993, "element": 529099}],
+   "gives": [{"item": 27645, "count": 1}],
+   "afterObjectives": [18619],
+   "why": "'Agarra la escoba' (970713): the rudimentary broom (27645) against the three logs in the middle of the sawmill (element 529099, cell 372, gfx 344); the guide says to equip it in place of the weapon. INFERRED: element by position (middle of the workshop). Dofus pour les noobs (Dis, scierie ?)."
+  },
+  {
+   "objective": 18620,
+   "quest": 2463,
+   "kind": "click",
+   "times": 3,
+   "worn": [{"item": 27645, "count": 1}],
+   "afterObjectives": [18621],
+   "elements": [{"map": 225972993, "element": 529096}, {"map": 225972993, "element": 529097}, {"map": 225972993, "element": 529098}],
+   "why": "'Barre el suelo del aserradero' (970712): the three sawdust piles (529096 bottom-left, 529097 top-right, 529098 the one that attacks), clicked with the broom worn as weapon. Dofus pour les noobs (Dis, scierie ?)."
+  },
+  {
+   "objective": 18623,
+   "quest": 2463,
+   "kind": "click",
+   "elements": [{"map": 225972993, "element": 529100}],
+   "gives": [{"item": 27501, "count": 1}],
+   "afterObjectives": [18622],
+   "why": "'Ve al aserradero a por las tablas' (970711): the pile of planks at the left of the sawmill (element 529100, cell 379) hands the pine planks (27501). INFERRED: element by position. Dofus pour les noobs (Dis, scierie ?)."
+  },
+  {
+   "objective": 18624,
+   "quest": 2463,
+   "kind": "reply",
+   "replies": [68800],
+   "requires": [{"item": 27501, "count": 1}],
+   "spends": true,
+   "afterObjectives": [18623],
+   "why": "'Entrega las tablas a Ragnar Tesano' (970710): 'Poner las tablas en el suelo' (68800) hands the planks over. Dofus pour les noobs (Dis, scierie ?)."
+  },
+  {
+   "objective": 14905,
+   "quest": 2069,
+   "kind": "reply",
+   "replies": [43263],
+   "requires": [{"item": 20927, "count": 1}],
+   "spends": true,
+   "gives": [{"item": 20928, "count": 1}],
+   "why": "'Encuentra y trata de capturar la campanilla alada del norte' (788918): closing the cage on the north bell (43263) turns the empty cage 20927 into the caged north bell 20928. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14906,
+   "quest": 2069,
+   "kind": "reply",
+   "replies": [43267],
+   "requires": [{"item": 20927, "count": 1}],
+   "why": "'Encuentra y trata de capturar la campanilla alada del este' (788919): holding the cage out to the shy east bell (43267) only makes it flee (34354). Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14909,
+   "quest": 2069,
+   "kind": "reply",
+   "replies": [46770],
+   "afterObjectives": [14907],
+   "why": "'Trata de capturar la campanilla alada del este dirigiendola hacia Ketin Tineo' (792378): the last leap (46770) ends the chase. Ketin then hands the three other caged bells (south 20936, east 20937, west 20938) with 43258. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14912,
+   "quest": 2069,
+   "kind": "use", "anyOrder": true,
+   "requires": [{"item": 20938, "count": 1}],
+   "spends": true,
+   "afterObjectives": [14911],
+   "why": "'Libera la campanilla alada del oeste' (788928): the caged west bell used at [-4,-6]. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14913,
+   "quest": 2069,
+   "kind": "use", "anyOrder": true,
+   "requires": [{"item": 20937, "count": 1}],
+   "spends": true,
+   "afterObjectives": [14911],
+   "why": "'Libera la campanilla alada del este' (788929): the caged east bell used at [0,-6]. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14916,
+   "quest": 2069,
+   "kind": "use", "anyOrder": true,
+   "requires": [{"item": 20936, "count": 1}],
+   "spends": true,
+   "afterObjectives": [14911],
+   "why": "'Libera la campanilla alada del sur' (789018): the caged south bell used at [-2,-1]. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14914,
+   "quest": 2069,
+   "kind": "use", "anyOrder": true,
+   "requires": [{"item": 20928, "count": 1}],
+   "spends": true,
+   "afterObjectives": [14911],
+   "why": "'Libera la campanilla alada del norte' (788930): the caged north bell used at [-2,-11]. Dofus pour les noobs (La melodie du bonheur)."
+  },
+  {
+   "objective": 14800,
+   "quest": 2056,
+   "kind": "reply",
+   "replies": [41080],
+   "afterObjectives": [14799],
+   "why": "«Prueba la actividad aconsejada por Lilivonne Kah» (784613): the advised activity is the squirrel's «La manía de reciclar» (2061, map 196870152); Dofus pour les noobs («La crise de foi») says one of the activity quests must have been done before. Closed by reporting back to Lilivonne («He terminado la tarea que se me encomendó», 41080), offered only with 2061 finished."
+  },
+  {
+   "objective": 14790,
+   "quest": 2056,
+   "kind": "order",
+   "anyOrder": true,
+   "why": "«La crisis de fe» (2056): the Priestess lets the five interviewees be visited in any order (Dofus pour les noobs: «Il faut donc aller en ... »)."
+  },
+  {
+   "objective": 14791,
+   "quest": 2056,
+   "kind": "order",
+   "anyOrder": true,
+   "why": "«La crisis de fe» (2056): the Priestess lets the five interviewees be visited in any order (Dofus pour les noobs: «Il faut donc aller en ... »)."
+  },
+  {
+   "objective": 14792,
+   "quest": 2056,
+   "kind": "order",
+   "anyOrder": true,
+   "why": "«La crisis de fe» (2056): the Priestess lets the five interviewees be visited in any order (Dofus pour les noobs: «Il faut donc aller en ... »)."
+  },
+  {
+   "objective": 14795,
+   "quest": 2056,
+   "kind": "order",
+   "anyOrder": true,
+   "why": "«La crisis de fe» (2056): the Priestess lets the five interviewees be visited in any order (Dofus pour les noobs: «Il faut donc aller en ... »)."
+  },
+  {
+   "objective": 14793,
+   "quest": 2056,
+   "kind": "order",
+   "anyOrder": true,
+   "why": "«La crisis de fe» (2056): Djonz's fight (14793) must not hold back the other interviewees, who can be visited in any order (Dofus pour les noobs)."
+  }
   ]
 }

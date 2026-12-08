@@ -3092,7 +3092,7 @@
     {"npc": 3942, "map": 171706889, "reply": 33613, "solo": false, "monsters": [{"monster": 4918, "grade": 0}], "criterion": "Qa=1872&Qo>12518&Qo<12523", "why": "Dofus pour les noobs, Allumer le feu (https://www.dofuspourlesnoobs.com/allumer-le-feu.html); native NPC dialogue IDs and quest catalogue, inferred reply pairing."},
     {"npc": 3915, "map": 179178764, "reply": 33472, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."},
     {"npc": 3954, "map": 179178764, "reply": 33476, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."},
-    {"npc": 3955, "map": 179178764, "reply": 33477, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "Le trou du culte: two hostile cultists, male and female native templates; group fight."},
+    {"npc": 3955, "map": 179178764, "reply": 33477, "solo": false, "monsters": [{"monster": 4921, "grade": 0}, {"monster": 4923, "grade": 0}], "criterion": "Qa=1874&Qo>12568&Qo<12569", "why": "The Great Cultholio: two hostile cultists, male and female native templates; group fight."},
     {"npc": 4881, "map": 196871178, "reply": 43361, "solo": true, "byLevel": true, "monsters": [{"monster": 5729, "grade": 0}], "criterion": "Qa=2070&Qo=14921", "why": "DPLN: solo fight scaled to character level; client monster 5729 has grades 60 through 200 and drops 20948 at 100%."},
     {"npc": 2363, "map": 129499136, "reply": 21330, "monsters": [{"monster": 3672, "grade": 0}, {"monster": 3672, "grade": 0}], "criterion": "Qa=1492&Qo>8389&Qo<8390", "why": "Two guards of the royal bank."},
     {"npc": 2368, "map": 131597312, "reply": 21372, "monsters": [{"monster": 3720, "grade": 0}], "criterion": "Qa=1493&Qo=8394&PO!15334", "why": "First demonstration against the recalcitrant Koffrefor."},
@@ -3108,6 +3108,28 @@
     {"npc": 2162, "map": 212864005, "reply": 19003, "monsters": [{"monster": 3494, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7897", "why": "One native scaled opponent; objective awarded only on victory."},
     {"npc": 2163, "map": 212860931, "reply": 19005, "monsters": [{"monster": 3493, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7898", "why": "One native scaled opponent; objective awarded only on victory."},
     {"npc": 2164, "map": 212861697, "reply": 19007, "monsters": [{"monster": 3492, "grade": 0}], "byLevel": true, "solo": true, "criterion": "Qa=1422&Qo<7899", "why": "One native scaled opponent; objective awarded only on victory."},
-    {"npc": 4734, "map": 195299340, "reply": 40404, "solo": false, "criterion": "Qa=2055&Qo>14780&Qo<14781", "monsters": [{"monster": 5483, "grade": 2}, {"monster": 5484, "grade": 2}, {"monster": 5485, "grade": 2}, {"monster": 5486, "grade": 2}, {"monster": 5487, "grade": 2}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred. Five native monster templates; composition inferred from their shared encounter family."}
+    {"npc": 4734, "map": 195299340, "reply": 40404, "solo": false, "criterion": "Qa=2055&Qo>14780&Qo<14781", "monsters": [{"monster": 5483, "grade": 2}, {"monster": 5484, "grade": 2}, {"monster": 5485, "grade": 2}, {"monster": 5486, "grade": 2}, {"monster": 5487, "grade": 2}], "why": "Quest 2055, Groocse vous souhaite un Joyeux Nowel; Dofus pour les noobs guide and native NPC template lines/replies. Reply pairing and unmeasured cells inferred. Five native monster templates; composition inferred from their shared encounter family."},
+    {
+      "map": 54176554,
+      "enter": true,
+      "solo": true,
+      "criterion": "Qa=643&Qo>3927&Qo<3928&SH>18",
+      "monsters": [{"monster": 2929, "grade": 0}],
+      "marks": -643001,
+      "why": "643 (885886): Ghislaine's meeting [-85,-42] from 19:00 on the server clock (SH>18); on arrival the Frigostien Saoul (2929) ambushes the character, a solo fight ('1 x combat (seul)'). Spells per the guide: Fatal Attack, Swindle, Inconspicuousness, Chakra Thrust. Dofus pour les noobs (By the Skin of Your Teeth)."
+    },
+    { "npc": 2937, "map": 212732163, "reply": 24887,
+      "monsters": [ { "monster": 365, "grade": 0 } ],
+      "why": "«A vista de pájaro» (61): «Lanzar un ataque aéreo contra el corbac» (24887) against the Lost Crobak (365), Dofus pour les noobs («À vol d'oiseau»): «Un combat se lance, il peut se faire à plusieurs» (not solo). The necklace comes from the monster's own drop." },
+    { "npc": 3134, "map": 161220622, "reply": 27825, "solo": true,
+      "monsters": [ { "monster": 4360, "grade": 0 } ],
+      "why": "«La chance aux chanceux» (1706): «Atacar a Martín Gala» (27825) after refusing to hand over the ingredients (Dofus pour les noobs: «il vous agresse»)." },
+    { "npc": 3135, "map": 161220622, "reply": 27828, "solo": true,
+      "monsters": [ { "monster": 4361, "grade": 0 } ],
+      "why": "«La chance aux chanceux» (1706): «Atacar a la discípula» (27828) against the Disciple of Nekineko (4361), fought alone (Dofus pour les noobs: «1 x combat (seul)»; Mot Curatif and Mot Interdit)." },
+    {"map": 225972993, "element": 529098, "solo": false, "criterion": "Qa=2463&Qo>18621&Qo<18622", "monsters": [{"monster": 7256, "grade": 0}, {"monster": 7256, "grade": 0}, {"monster": 7256, "grade": 0}], "why": "'Barre el suelo del aserradero': the top-left sawdust pile attacks with three montones de serrin (7256); it may be done in a group (Dofus pour les noobs, Dis scierie ?)."},
+    { "npc": 105, "map": 0, "reply": 41048, "solo": true,
+      "monsters": [ { "monster": 5693, "grade": 0 } ],
+      "why": "«La crisis de fe» (2056): Djonz's challenge (41048, «Aceptar el desafío»); Dofus pour les noobs («La crise de foi»): «Un combat se lance, il s'effectue seul»." }
   ]
 }

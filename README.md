@@ -624,40 +624,51 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `████░░░░░░` **37%** | 84/228 |
-| World Quests | `█████░░░░░` **52%** | 75/145 |
-| Astrub | `██████████` **100%** | 51/51 |
+| Frigost Island | `█████░░░░░` **52%** | 119/228 |
+| World Quests | `█████░░░░░` **54%** | 79/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
+| Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
-| Kingdom of Amakna | `█████████░` **89%** | 34/38 |
-| Srambad | `█████████░` **94%** | 31/33 |
+| Kingdom of Amakna | `█████████░` **95%** | 36/38 |
+| Wanted Notices | `████░░░░░░` **43%** | 35/82 |
+| Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
-| Wanted Notices | `███░░░░░░░` **32%** | 26/82 |
+| Enurado | `████████░░` **82%** | 27/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
-| Enurado | `████████░░` **76%** | 25/33 |
-| Incarnam | `██████████` **100%** | 24/24 |
-| Wabbit Islands | `██████████` **100%** | 23/23 |
 | Cania | `██████████` **100%** | 26/26 |
+| Incarnam | `██████████` **100%** | 24/24 |
+| Sidimote | `██████████` **100%** | 24/24 |
+| Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `█████░░░░░` **53%** | 19/36 |
+| Ohwymi | `██████░░░░` **56%** | 20/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
+| Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
 | Otomai Island | `██████████` **100%** | 14/14 |
 | Bwork and Goblin Camps | `██████████` **100%** | 12/12 |
+| Bonta Alignment | `█░░░░░░░░░` **10%** | 11/115 |
 | Kwismas | `█░░░░░░░░░` **13%** | 10/79 |
 | Moon Island | `██████████` **100%** | 10/10 |
+| Brakmar Alignment | `█░░░░░░░░░` **8%** | 10/120 |
+| Eliocalypse | `███░░░░░░░` **30%** | 9/30 |
 | Koalak Mountain | `██████████` **100%** | 7/7 |
-| Bonta Alignment | `█░░░░░░░░░` **5%** | 6/115 |
 | Osavora | `███░░░░░░░` **29%** | 6/21 |
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Sidimote | `██████████` **100%** | 24/24 |
-| Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
-| Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
+| Fleaster Island | `███░░░░░░░` **31%** | 5/16 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.7%** | **745/1976** |
+| Almanax | `░░░░░░░░░░` **1%** | 4/390 |
+| Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
+| Events | `█░░░░░░░░░` **8%** | 2/25 |
+| Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
+| Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
+| Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
+| **All quests** | **42.9%** | **847/1976** |
 <!-- quest-status:end -->
+
+**Dofus Infinite integration baseline (8 December 2026):** JondoEmu release v1.0.61 reports 843/1976 played quests. The four additional locally validated IDs are 1582 and 1601 (Xelorium), 494 and 1481 (Cania); Sufokia and Brotherhood overlap with upstream and are not counted twice. The combined coverage is 847/1976 (42.9%); this is inherited upstream evidence plus documented native local completions, not a claim that every upstream quest was replayed on the updated local build. The chronological native QA totals below describe their original pre-integration baseline.
+
 
 **Cania completed (8 December 2026): 26/26 (100%).** Quest 1481 (Boulétisation) completed with a native victory against Belxénobuth on round 6, Gralahad alive, all 13 objectives and final rewards verified. Global coverage **745/1976 (37.7%)**. [Validation report](docs/cania-quest-validation.md).
 
