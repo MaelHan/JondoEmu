@@ -125010,6 +125010,1122 @@
         }
       ],
       "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 4110,
+      "map": 213910274,
+      "opening": 54259,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&PO=29000&Ue=-2488010&Qo<18956",
+          "message": 54269
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&PO=29001&Ue=-2488010&Qo<18956",
+          "message": 54271
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&PO=29002&Ue=-2488010&Qo<18956",
+          "message": 54273
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18956&PO=28688&Ue=535036",
+          "message": 54259
+        }
+      ],
+      "lines": [
+        {
+          "message": 54259,
+          "choices": [
+            {
+              "reply": 72742,
+              "next": 54260,
+              "quest": 2488,
+              "criterion": "Ps=0&PO!29000&PO!29001&PO!29002"
+            },
+            {
+              "reply": 72754,
+              "next": 54269,
+              "quest": 2488,
+              "takes": 29003,
+              "takesCount": 50,
+              "marks": -2488010,
+              "criterion": "PO=29000&Ue!-2488010&PO>29003,49"
+            },
+            {
+              "reply": 72753,
+              "next": 54270,
+              "quest": 2488,
+              "criterion": "PO=29000&Ue!-2488010&PO<29003,50"
+            },
+            {
+              "reply": 72743,
+              "next": 54263,
+              "quest": 2488,
+              "criterion": "Ps=1&PO!29000&PO!29001&PO!29002"
+            },
+            {
+              "reply": 72757,
+              "next": 54271,
+              "quest": 2488,
+              "takes": 29003,
+              "takesCount": 25,
+              "marks": -2488010,
+              "criterion": "PO=29001&Ue!-2488010&PO>29003,24"
+            },
+            {
+              "reply": 72756,
+              "next": 54272,
+              "quest": 2488,
+              "criterion": "PO=29001&Ue!-2488010&PO<29003,25"
+            },
+            {
+              "reply": 72751,
+              "next": 54266,
+              "quest": 2488,
+              "criterion": "Ps=2&PO!29000&PO!29001&PO!29002"
+            },
+            {
+              "reply": 72760,
+              "next": 54273,
+              "quest": 2488,
+              "takes": 29003,
+              "takesCount": 100,
+              "marks": -2488010,
+              "criterion": "PO=29002&Ue!-2488010&PO>29003,99"
+            },
+            {
+              "reply": 72759,
+              "next": 54274,
+              "quest": 2488,
+              "criterion": "PO=29002&Ue!-2488010&PO<29003,100"
+            }
+          ]
+        },
+        {
+          "message": 54260,
+          "choices": [
+            {
+              "reply": 72741,
+              "next": 54261
+            }
+          ]
+        },
+        {
+          "message": 54261,
+          "choices": [
+            {
+              "reply": 72739,
+              "next": 54262
+            }
+          ]
+        },
+        {
+          "message": 54262,
+          "choices": [
+            {
+              "reply": 72738,
+              "quest": 2488,
+              "gives": 29000,
+              "criterion": "Ps=0&PO!29000&PO!29001&PO!29002"
+            },
+            {
+              "reply": 72740
+            }
+          ]
+        },
+        {
+          "message": 54269,
+          "choices": [
+            {
+              "reply": 72752,
+              "quest": 2488,
+              "completes": 18956,
+              "params": [
+                [
+                  30,
+                  18956
+                ]
+              ],
+              "gives": 28689,
+              "takes": 29000,
+              "criterion": "Qa=2488&Qo<18956&PO!28689&Ue=-2488010&PO=29000"
+            }
+          ]
+        },
+        {
+          "message": 54270,
+          "choices": []
+        },
+        {
+          "message": 54263,
+          "choices": [
+            {
+              "reply": 72746,
+              "next": 54264
+            }
+          ]
+        },
+        {
+          "message": 54264,
+          "choices": [
+            {
+              "reply": 72745,
+              "next": 54265
+            }
+          ]
+        },
+        {
+          "message": 54265,
+          "choices": [
+            {
+              "reply": 72744,
+              "quest": 2488,
+              "gives": 29001,
+              "criterion": "Ps=1&PO!29000&PO!29001&PO!29002"
+            }
+          ]
+        },
+        {
+          "message": 54271,
+          "choices": [
+            {
+              "reply": 72755,
+              "quest": 2488,
+              "completes": 18956,
+              "params": [
+                [
+                  30,
+                  18956
+                ]
+              ],
+              "gives": 28689,
+              "takes": 29001,
+              "criterion": "Qa=2488&Qo<18956&PO!28689&Ue=-2488010&PO=29001"
+            }
+          ]
+        },
+        {
+          "message": 54272,
+          "choices": []
+        },
+        {
+          "message": 54266,
+          "choices": [
+            {
+              "reply": 72750,
+              "next": 54267
+            }
+          ]
+        },
+        {
+          "message": 54267,
+          "choices": [
+            {
+              "reply": 72748,
+              "next": 54268
+            }
+          ]
+        },
+        {
+          "message": 54268,
+          "choices": [
+            {
+              "reply": 72747,
+              "quest": 2488,
+              "gives": 29002,
+              "criterion": "Ps=2&PO!29000&PO!29001&PO!29002"
+            },
+            {
+              "reply": 72749
+            }
+          ]
+        },
+        {
+          "message": 54273,
+          "choices": [
+            {
+              "reply": 72758,
+              "quest": 2488,
+              "completes": 18956,
+              "params": [
+                [
+                  30,
+                  18956
+                ]
+              ],
+              "gives": 28689,
+              "takes": 29002,
+              "criterion": "Qa=2488&Qo<18956&PO!28689&Ue=-2488010&PO=29002"
+            }
+          ]
+        },
+        {
+          "message": 54274,
+          "choices": []
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 6663,
+      "map": 129501184,
+      "opening": 54334,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
+          "message": 54334
+        }
+      ],
+      "lines": [
+        {
+          "message": 54334,
+          "choices": [
+            {
+              "reply": 72838,
+              "next": 54335
+            }
+          ]
+        },
+        {
+          "message": 54335,
+          "choices": [
+            {
+              "reply": 72837,
+              "next": 54336
+            },
+            {
+              "reply": 72840,
+              "next": 54339
+            }
+          ]
+        },
+        {
+          "message": 54339,
+          "choices": [
+            {
+              "reply": 72839,
+              "next": 54335
+            }
+          ]
+        },
+        {
+          "message": 54336,
+          "choices": [
+            {
+              "reply": 72836,
+              "next": 54337
+            }
+          ]
+        },
+        {
+          "message": 54337,
+          "choices": [
+            {
+              "reply": 72835,
+              "next": 54338
+            },
+            {
+              "reply": 72834,
+              "quest": 2488,
+              "completes": 18961,
+              "params": [
+                [
+                  30,
+                  18961
+                ]
+              ],
+              "gives": 28694,
+              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694"
+            }
+          ]
+        },
+        {
+          "message": 54338,
+          "choices": [
+            {
+              "reply": 72834,
+              "quest": 2488,
+              "completes": 18961,
+              "params": [
+                [
+                  30,
+                  18961
+                ]
+              ],
+              "gives": 28694,
+              "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 147590151,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH<4",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH<4"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH<4"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 128059917,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>3&SH<8",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>3&SH<8"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>3&SH<8"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 142088713,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>7&SH<12",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>7&SH<12"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>7&SH<12"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 139464197,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>11&SH<16",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>11&SH<16"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>11&SH<16"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 156238855,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>15&SH<20",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>15&SH<20"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>15&SH<20"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 3449,
+      "map": 165154311,
+      "opening": 25531,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>19",
+          "message": 25531
+        }
+      ],
+      "lines": [
+        {
+          "message": 25531,
+          "choices": [
+            {
+              "reply": 72796,
+              "next": 54306,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>19"
+            }
+          ]
+        },
+        {
+          "message": 54306,
+          "choices": [
+            {
+              "reply": 72795,
+              "next": 54307
+            }
+          ]
+        },
+        {
+          "message": 54307,
+          "choices": [
+            {
+              "reply": 72794,
+              "quest": 2488,
+              "completes": 18959,
+              "params": [
+                [
+                  30,
+                  18959
+                ]
+              ],
+              "gives": 29015,
+              "givesCount": 3,
+              "alsoGives": [
+                28692
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688&PO!28692&SH>19"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 7329,
+      "map": 164103168,
+      "opening": 54308,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18959&PO=28688",
+          "message": 54308
+        }
+      ],
+      "lines": [
+        {
+          "message": 54308,
+          "choices": [
+            {
+              "reply": 72799,
+              "next": 54309
+            }
+          ]
+        },
+        {
+          "message": 54309,
+          "choices": [
+            {
+              "reply": 72798,
+              "next": 54310,
+              "quest": 2488,
+              "criterion": "SH<4"
+            },
+            {
+              "reply": 72801,
+              "next": 54311,
+              "quest": 2488,
+              "criterion": "SH>3&SH<8"
+            },
+            {
+              "reply": 72803,
+              "next": 54312,
+              "quest": 2488,
+              "criterion": "SH>7&SH<12"
+            },
+            {
+              "reply": 72805,
+              "next": 54313,
+              "quest": 2488,
+              "criterion": "SH>11&SH<16"
+            },
+            {
+              "reply": 72807,
+              "next": 54314,
+              "quest": 2488,
+              "criterion": "SH>15&SH<20"
+            },
+            {
+              "reply": 72809,
+              "next": 54315,
+              "quest": 2488,
+              "criterion": "SH>19"
+            }
+          ]
+        },
+        {
+          "message": 54310,
+          "choices": [
+            {
+              "reply": 72797
+            }
+          ]
+        },
+        {
+          "message": 54311,
+          "choices": [
+            {
+              "reply": 72800
+            }
+          ]
+        },
+        {
+          "message": 54312,
+          "choices": [
+            {
+              "reply": 72802
+            }
+          ]
+        },
+        {
+          "message": 54313,
+          "choices": [
+            {
+              "reply": 72804
+            }
+          ]
+        },
+        {
+          "message": 54314,
+          "choices": [
+            {
+              "reply": 72806
+            }
+          ]
+        },
+        {
+          "message": 54315,
+          "choices": [
+            {
+              "reply": 72808
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 797,
+      "map": 149422080,
+      "opening": 3271,
+      "openings": [],
+      "lines": [
+        {
+          "message": 3271,
+          "choices": [
+            {
+              "reply": 2926,
+              "next": 3272
+            },
+            {
+              "reply": 72868,
+              "next": 54353,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696"
+            },
+            {
+              "reply": 72869,
+              "quest": 2488,
+              "teleport": 149428224,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696&Ue=-2488020"
+            }
+          ]
+        },
+        {
+          "message": 3272,
+          "choices": [
+            {
+              "reply": 2927
+            },
+            {
+              "reply": 6605
+            },
+            {
+              "reply": 8852
+            }
+          ]
+        },
+        {
+          "message": 54353,
+          "choices": [
+            {
+              "reply": 72867,
+              "next": 54354
+            }
+          ]
+        },
+        {
+          "message": 54354,
+          "choices": [
+            {
+              "reply": 72865,
+              "quest": 2488,
+              "takes": 8436,
+              "marks": -2488020,
+              "teleport": 149428224,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696&Ue!-2488020"
+            },
+            {
+              "reply": 72869,
+              "quest": 2488,
+              "teleport": 149428224,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696&Ue=-2488020"
+            },
+            {
+              "reply": 72866
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 6664,
+      "map": 149428224,
+      "opening": 54356,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696",
+          "message": 54356
+        }
+      ],
+      "lines": [
+        {
+          "message": 54356,
+          "choices": [
+            {
+              "reply": 72871
+            },
+            {
+              "reply": 72872
+            },
+            {
+              "reply": 72873,
+              "next": 54357,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696"
+            }
+          ]
+        },
+        {
+          "message": 54357,
+          "choices": [
+            {
+              "reply": 72879,
+              "next": 54359
+            },
+            {
+              "reply": 72874
+            },
+            {
+              "reply": 72880,
+              "next": 54358
+            }
+          ]
+        },
+        {
+          "message": 54358,
+          "choices": [
+            {
+              "reply": 72921,
+              "next": 54359
+            }
+          ]
+        },
+        {
+          "message": 54359,
+          "choices": [
+            {
+              "reply": 72878,
+              "next": 54360
+            }
+          ]
+        },
+        {
+          "message": 54360,
+          "choices": [
+            {
+              "reply": 72888,
+              "next": 54366
+            },
+            {
+              "reply": 72877,
+              "next": 54361
+            },
+            {
+              "reply": 72896,
+              "next": 54374
+            }
+          ]
+        },
+        {
+          "message": 54361,
+          "choices": [
+            {
+              "reply": 72884,
+              "next": 54362
+            },
+            {
+              "reply": 72876,
+              "next": 54365
+            }
+          ]
+        },
+        {
+          "message": 54362,
+          "choices": [
+            {
+              "reply": 72883,
+              "next": 54363
+            }
+          ]
+        },
+        {
+          "message": 54363,
+          "choices": [
+            {
+              "reply": 72882,
+              "next": 54364
+            }
+          ]
+        },
+        {
+          "message": 54364,
+          "choices": [
+            {
+              "reply": 72881,
+              "next": 54359
+            }
+          ]
+        },
+        {
+          "message": 54365,
+          "choices": [
+            {
+              "reply": 72875,
+              "next": 54359
+            }
+          ]
+        },
+        {
+          "message": 54374,
+          "choices": [
+            {
+              "reply": 72895,
+              "next": 54375
+            }
+          ]
+        },
+        {
+          "message": 54375,
+          "choices": [
+            {
+              "reply": 72894,
+              "next": 54359
+            }
+          ]
+        },
+        {
+          "message": 54366,
+          "choices": [
+            {
+              "reply": 72887,
+              "next": 54367
+            }
+          ]
+        },
+        {
+          "message": 54367,
+          "choices": [
+            {
+              "reply": 72886,
+              "next": 54368
+            }
+          ]
+        },
+        {
+          "message": 54368,
+          "choices": [
+            {
+              "reply": 72885,
+              "next": 54369
+            }
+          ]
+        },
+        {
+          "message": 54369,
+          "choices": [
+            {
+              "reply": 72893,
+              "next": 54370
+            }
+          ]
+        },
+        {
+          "message": 54370,
+          "choices": [
+            {
+              "reply": 72892,
+              "next": 54371
+            }
+          ]
+        },
+        {
+          "message": 54371,
+          "choices": [
+            {
+              "reply": 72891,
+              "next": 54372
+            }
+          ]
+        },
+        {
+          "message": 54372,
+          "choices": [
+            {
+              "reply": 72890,
+              "next": 54373
+            }
+          ]
+        },
+        {
+          "message": 54373,
+          "choices": [
+            {
+              "reply": 72889,
+              "quest": 2488,
+              "completes": 18963,
+              "params": [
+                [
+                  30,
+                  18963
+                ]
+              ],
+              "gives": 28696,
+              "criterion": "Qa=2488&Qo>18955&Qo<18963&PO=28688&PO!28696"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
     }
   ]
 }
