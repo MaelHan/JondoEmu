@@ -13954,6 +13954,30 @@
       "orientation": 1,
       "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
       "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "map": 183763978,
+      "npc": 6354,
+      "cell": 300,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18954&PO!28688",
+      "why": "Protector appears after book incantation Native placement inferred."
+    },
+    {
+      "map": 209456134,
+      "npc": 5577,
+      "cell": 286,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960",
+      "why": "Wanakotoba invokes Rosal Native placement inferred."
+    },
+    {
+      "map": 209456134,
+      "npc": 7170,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960&Ue=-2488002",
+      "why": "Rose appears after invocation Native placement inferred."
     }
   ]
 }

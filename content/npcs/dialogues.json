@@ -19540,6 +19540,10 @@
       "opening": 20484,
       "openings": [
         {
+          "canStart": 2488,
+          "message": 54034
+        },
+        {
           "quest": 2487,
           "criterion": "Qa=2487&Qo>18951&Qo<18952",
           "message": 20484
@@ -19775,7 +19779,48 @@
         },
         {
           "message": 54031,
-          "choices": []
+          "choices": [
+            {
+              "reply": 72443,
+              "next": 54032,
+              "criterion": "Qf=2487&Qf=2423&PL>179&Qa!2488&Qf!2488"
+            }
+          ]
+        },
+        {
+          "message": 54034,
+          "choices": [
+            {
+              "reply": 72442,
+              "next": 54035,
+              "criterion": "Qf=2487&Qf=2423&PL>179&Qa!2488&Qf!2488"
+            }
+          ]
+        },
+        {
+          "message": 54035,
+          "choices": [
+            {
+              "reply": 72445,
+              "next": 54032
+            }
+          ]
+        },
+        {
+          "message": 54032,
+          "choices": [
+            {
+              "reply": 72435,
+              "startsQuest": 2488,
+              "params": [
+                [
+                  34,
+                  2488
+                ]
+              ],
+              "criterion": "Qf=2487&Qf=2423&PL>179&Qa!2488&Qf!2488"
+            }
+          ]
         }
       ],
       "why": "Etenipse Tik of the Sadida temple [-1,9]: leather braces for his loincloth (20484). «C'est tout simple»: Manzanillo welcome to rest, the Soft Oak's magic in him (20485: 9547). And the class temple's devotion: «Faire preuve de son dévouement» (quest 772, objective 4885), then the line about the book. «Protección divina» (2194), for the class-10 temple's own: «Estoy de camino al Bosque Maléfico» (52928), madness to go without protection, train against a dopeul and pray to the statue (40631); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40634); then Trimpize at the forest's edge (40635), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52925) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36157), the towers' lair (30073), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36153) starts the quest and sends the character to pray before the class statue (30074, «Encontrar la estatua»); under level 50 he is told to wait (30075) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»)."
@@ -29157,14 +29202,63 @@
         {
           "message": 81,
           "choices": [
-            { "reply": 10142, "quest": 774, "afterObjective": 4892, "completes": 4893, "params": [[30, 4893]], "next": 9663 },
-            { "reply": 29551, "next": 24613, "quest": 1769, "beforeObjective": 11316 },
-            { "reply": 52901, "quest": 2194, "beforeObjective": 16292, "criterion": "PG=5", "next": 40614 },
-            { "reply": 78, "next": 82 },
-            { "reply": 80, "next": 84 },
-            { "reply": 36127, "next": 30058, "criterion": "PL>49&Qa!1938&Qf!1938" },
-            { "reply": 36127, "next": 30060, "criterion": "PL<50" },
-            { "reply": 22894, "next": 19203, "quest": 1571, "afterObjective": 9250, "beforeObjective": 9089 }
+            {
+              "reply": 10142,
+              "quest": 774,
+              "afterObjective": 4892,
+              "completes": 4893,
+              "params": [
+                [
+                  30,
+                  4893
+                ]
+              ],
+              "next": 9663
+            },
+            {
+              "reply": 29551,
+              "next": 24613,
+              "quest": 1769,
+              "beforeObjective": 11316
+            },
+            {
+              "reply": 52901,
+              "quest": 2194,
+              "beforeObjective": 16292,
+              "criterion": "PG=5",
+              "next": 40614
+            },
+            {
+              "reply": 78,
+              "next": 82
+            },
+            {
+              "reply": 80,
+              "next": 84
+            },
+            {
+              "reply": 36127,
+              "next": 30058,
+              "criterion": "PL>49&Qa!1938&Qf!1938"
+            },
+            {
+              "reply": 36127,
+              "next": 30060,
+              "criterion": "PL<50"
+            },
+            {
+              "reply": 22894,
+              "next": 19203,
+              "quest": 1571,
+              "afterObjective": 9250,
+              "beforeObjective": 9089
+            },
+            {
+              "reply": 72692,
+              "next": 54224,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo<18954"
+            }
           ]
         },
         {
@@ -29174,75 +29268,136 @@
         {
           "message": 24613,
           "choices": [
-            { "reply": 29553, "next": 24614, "holds": 18158 },
-            { "reply": 29552 }
+            {
+              "reply": 29553,
+              "next": 24614,
+              "holds": 18158
+            },
+            {
+              "reply": 29552
+            }
           ]
         },
         {
           "message": 24614,
           "choices": [
-            { "reply": 29699, "next": 24978 }
+            {
+              "reply": 29699,
+              "next": 24978
+            }
           ]
         },
         {
           "message": 24978,
           "choices": [
-            { "reply": 29961, "quest": 1769, "completes": 11316, "params": [[30, 11316]] }
+            {
+              "reply": 29961,
+              "quest": 1769,
+              "completes": 11316,
+              "params": [
+                [
+                  30,
+                  11316
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 40614,
           "choices": [
-            { "reply": 52904, "quest": 2194, "next": 40615 }
+            {
+              "reply": 52904,
+              "quest": 2194,
+              "next": 40615
+            }
           ]
         },
         {
           "message": 40615,
           "choices": [
-            { "reply": 52903, "quest": 2194, "next": 40616 }
+            {
+              "reply": 52903,
+              "quest": 2194,
+              "next": 40616
+            }
           ]
         },
         {
           "message": 40616,
           "choices": [
-            { "reply": 52902, "quest": 2194, "completes": 16292, "params": [[30, 16292]] }
+            {
+              "reply": 52902,
+              "quest": 2194,
+              "completes": 16292,
+              "params": [
+                [
+                  30,
+                  16292
+                ]
+              ]
+            }
           ]
         },
         {
           "message": 82,
           "choices": [
-            { "reply": 79, "next": 83 }
+            {
+              "reply": 79,
+              "next": 83
+            }
           ]
         },
         {
           "message": 83,
           "choices": [
-            { "reply": 22886, "next": 19202 }
+            {
+              "reply": 22886,
+              "next": 19202
+            }
           ]
         },
         {
           "message": 19202,
           "choices": [
-            { "reply": 22885 }
+            {
+              "reply": 22885
+            }
           ]
         },
         {
           "message": 84,
           "choices": [
-            { "reply": 22883 }
+            {
+              "reply": 22883
+            }
           ]
         },
         {
           "message": 30058,
           "choices": [
-            { "reply": 36123, "next": 30059, "startsQuest": 1938, "params": [[34, 1938]] },
-            { "reply": 36126 }
+            {
+              "reply": 36123,
+              "next": 30059,
+              "startsQuest": 1938,
+              "params": [
+                [
+                  34,
+                  1938
+                ]
+              ]
+            },
+            {
+              "reply": 36126
+            }
           ]
         },
         {
           "message": 30059,
           "choices": [
-            { "reply": 36122 }
+            {
+              "reply": 36122
+            }
           ]
         },
         {
@@ -29252,50 +29407,126 @@
         {
           "message": 19203,
           "choices": [
-            { "reply": 22893, "next": 19207 },
-            { "reply": 22891, "next": 19205 },
-            { "reply": 22888, "next": 19204 }
+            {
+              "reply": 22893,
+              "next": 19207
+            },
+            {
+              "reply": 22891,
+              "next": 19205
+            },
+            {
+              "reply": 22888,
+              "next": 19204
+            }
           ]
         },
         {
           "message": 19204,
           "choices": [
-            { "reply": 22887 }
+            {
+              "reply": 22887
+            }
           ]
         },
         {
           "message": 19205,
           "choices": [
-            { "reply": 22890, "next": 19206 },
-            { "reply": 22889, "next": 19208 }
+            {
+              "reply": 22890,
+              "next": 19206
+            },
+            {
+              "reply": 22889,
+              "next": 19208
+            }
           ]
         },
         {
           "message": 19206,
           "choices": [
-            { "reply": 22892 }
+            {
+              "reply": 22892
+            }
           ]
         },
         {
           "message": 19207,
           "choices": [
-            { "reply": 22884 }
+            {
+              "reply": 22884
+            }
           ]
         },
         {
           "message": 19208,
           "choices": [
-            { "reply": 22896, "next": 19209 }
+            {
+              "reply": 22896,
+              "next": 19209
+            }
           ]
         },
         {
           "message": 19209,
           "choices": [
-            { "reply": 22895, "quest": 1571, "completes": 9089, "params": [[30, 9089]] }
+            {
+              "reply": 22895,
+              "quest": 1571,
+              "completes": 9089,
+              "params": [
+                [
+                  30,
+                  9089
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 54224,
+          "choices": [
+            {
+              "reply": 72696,
+              "next": 54225
+            }
+          ]
+        },
+        {
+          "message": 54225,
+          "choices": [
+            {
+              "reply": 72695,
+              "next": 54226
+            }
+          ]
+        },
+        {
+          "message": 54226,
+          "choices": [
+            {
+              "reply": 72693,
+              "quest": 2488,
+              "criterion": "PO=13366",
+              "marks": -2488001
+            },
+            {
+              "reply": 72694,
+              "quest": 2488,
+              "criterion": "PO!13366",
+              "marks": -2488001
+            }
           ]
         }
       ],
-      "why": "Amino, master of the class-5 temple: «Faire preuve de son dévouement» (Dofus pour les noobs, Dévotion) once the Envoyée has sent the character, and the line that sends the character to the temple's book (quest 774, objective 4893). «Lo que el tiempo se llevó» (1769): «Eludir la cuestión y hablarle del problema de Juan Luis Erra», not enough to go on (24613); «Presentarle el esqueleto de baglitch…», offered with the intact skeleton in the bag (18158, the baglitchs' drop while 11316 is pending), a remote time manipulation (24614); «¿Conoces a alguien que sepa más?», Marty Makzap at the Cania lakes zaap (24978); «Gracias, ¡hasta luego!» (11316). He only looks: the skeleton is for Marty. «Protección divina» (2194), for the class-5 temple's own: «Estoy de camino al Bosque Maléfico» (52901), madness to go without protection, train against a dopeul and pray to the statue (40614); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40615); then Trimpize at the forest's edge (40616), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52902) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36127), the towers' lair (30058), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36123) starts the quest and sends the character to pray before the class statue (30059, «Encontrar la estatua»); under level 50 he is told to wait (30060) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»). «La encargada de los zaaps» (1571; Dofus pour les noobs («Le maître des zaaps»)): «Quiero ver a la encargada de los zaaps» (22894) after the Commander's errand; «Tiene que ver con la Orden de los Viajeros Dimensionales» (22889) is the answer that sends the player on (19208-19209, «Gracias, me voy a la isla de Otomai» 22895 = 9089). INFERRED order of the replies: the client carries sentences and answers but not which go together."
+      "why": "Amino, master of the class-5 temple: «Faire preuve de son dévouement» (Dofus pour les noobs, Dévotion) once the Envoyée has sent the character, and the line that sends the character to the temple's book (quest 774, objective 4893). «Lo que el tiempo se llevó» (1769): «Eludir la cuestión y hablarle del problema de Juan Luis Erra», not enough to go on (24613); «Presentarle el esqueleto de baglitch…», offered with the intact skeleton in the bag (18158, the baglitchs' drop while 11316 is pending), a remote time manipulation (24614); «¿Conoces a alguien que sepa más?», Marty Makzap at the Cania lakes zaap (24978); «Gracias, ¡hasta luego!» (11316). He only looks: the skeleton is for Marty. «Protección divina» (2194), for the class-5 temple's own: «Estoy de camino al Bosque Maléfico» (52901), madness to go without protection, train against a dopeul and pray to the statue (40614); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40615); then Trimpize at the forest's edge (40616), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52902) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36127), the towers' lair (30058), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36123) starts the quest and sends the character to pray before the class statue (30059, «Encontrar la estatua»); under level 50 he is told to wait (30060) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»). «La encargada de los zaaps» (1571; Dofus pour les noobs («Le maître des zaaps»)): «Quiero ver a la encargada de los zaaps» (22894) after the Commander's errand; «Tiene que ver con la Orden de los Viajeros Dimensionales» (22889) is the answer that sends the player on (19208-19209, «Gracias, me voy a la isla de Otomai» 22895 = 9089). INFERRED order of the replies: the client carries sentences and answers but not which go together.",
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo<18954",
+          "message": 81
+        }
+      ]
     },
   {
       "npc": 40,
@@ -124528,6 +124759,257 @@
         }
       ],
       "why": "Client catalogue resource NPC and reply; handled by NpcHarvests."
+    },
+    {
+      "npc": 6354,
+      "map": 183763978,
+      "opening": 54246,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18954&PO!28688",
+          "message": 54246
+        }
+      ],
+      "lines": [
+        {
+          "message": 54246,
+          "choices": [
+            {
+              "reply": 72737,
+              "next": 54247
+            }
+          ]
+        },
+        {
+          "message": 54247,
+          "choices": [
+            {
+              "reply": 72736,
+              "next": 54248
+            }
+          ]
+        },
+        {
+          "message": 54248,
+          "choices": [
+            {
+              "reply": 72735,
+              "next": 54249
+            }
+          ]
+        },
+        {
+          "message": 54249,
+          "choices": [
+            {
+              "reply": 72734,
+              "next": 54250
+            }
+          ]
+        },
+        {
+          "message": 54250,
+          "choices": [
+            {
+              "reply": 72733,
+              "next": 54251
+            }
+          ]
+        },
+        {
+          "message": 54251,
+          "choices": [
+            {
+              "reply": 72732,
+              "next": 54252
+            }
+          ]
+        },
+        {
+          "message": 54252,
+          "choices": [
+            {
+              "reply": 72731,
+              "next": 54253
+            }
+          ]
+        },
+        {
+          "message": 54253,
+          "choices": [
+            {
+              "reply": 72730,
+              "next": 54254
+            }
+          ]
+        },
+        {
+          "message": 54254,
+          "choices": [
+            {
+              "reply": 72729,
+              "next": 54255
+            }
+          ]
+        },
+        {
+          "message": 54255,
+          "choices": [
+            {
+              "reply": 72728,
+              "next": 54256
+            }
+          ]
+        },
+        {
+          "message": 54256,
+          "choices": [
+            {
+              "reply": 72727,
+              "next": 54257
+            }
+          ]
+        },
+        {
+          "message": 54257,
+          "choices": [
+            {
+              "reply": 72726,
+              "next": 54258,
+              "quest": 2488,
+              "gives": 28688,
+              "criterion": "PO!28688"
+            }
+          ]
+        },
+        {
+          "message": 54258,
+          "choices": [
+            {
+              "reply": 72725
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 5577,
+      "map": 209456134,
+      "opening": 41603,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960",
+          "message": 41603
+        }
+      ],
+      "lines": [
+        {
+          "message": 41603,
+          "choices": [
+            {
+              "reply": 72825,
+              "next": 54327
+            }
+          ]
+        },
+        {
+          "message": 54327,
+          "choices": [
+            {
+              "reply": 72824,
+              "quest": 2488,
+              "marks": -2488002,
+              "thenNpc": 7170,
+              "thenLine": 54328
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
+    },
+    {
+      "npc": 7170,
+      "map": 209456134,
+      "opening": 54328,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960&Ue=-2488002",
+          "message": 54328
+        }
+      ],
+      "lines": [
+        {
+          "message": 54328,
+          "choices": [
+            {
+              "reply": 72833,
+              "next": 54329
+            }
+          ]
+        },
+        {
+          "message": 54329,
+          "choices": [
+            {
+              "reply": 72832,
+              "next": 54330
+            }
+          ]
+        },
+        {
+          "message": 54330,
+          "choices": [
+            {
+              "reply": 72831,
+              "next": 54331
+            }
+          ]
+        },
+        {
+          "message": 54331,
+          "choices": [
+            {
+              "reply": 72829,
+              "next": 54332
+            },
+            {
+              "reply": 72830
+            }
+          ]
+        },
+        {
+          "message": 54332,
+          "choices": [
+            {
+              "reply": 72828,
+              "next": 54333
+            }
+          ]
+        },
+        {
+          "message": 54333,
+          "choices": [
+            {
+              "reply": 72827,
+              "quest": 2488,
+              "completes": 18960,
+              "params": [
+                [
+                  30,
+                  18960
+                ]
+              ],
+              "gives": 28693,
+              "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960&PO!28693"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488 draft; native catalogue IDs, dialogue sequence and placements require client verification."
     }
   ]
 }

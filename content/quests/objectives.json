@@ -16497,6 +16497,138 @@
         18948
       ],
       "why": "Defeat the garden gnome in its solo scripted fight."
+    },
+    {
+      "quest": 2488,
+      "objective": 18954,
+      "kind": "click",
+      "elements": [
+        {
+          "map": 183763978,
+          "element": 534954
+        }
+      ],
+      "afterObjectives": [
+        18953
+      ],
+      "criterion": "Ue=-2488001",
+      "requires": [
+        {
+          "item": 13366,
+          "count": 1
+        }
+      ],
+      "why": "Protector book interaction requires a lunar pebble. Candidate central prop 534954 must be visually verified."
+    },
+    {
+      "quest": 2488,
+      "objective": 18956,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18957,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18958,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18959,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18960,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18961,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18962,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18963,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18964,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18965,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
+    },
+    {
+      "quest": 2488,
+      "objective": 18966,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18955
+      ],
+      "why": "Protector sigils may be acquired in independent order."
     }
   ]
 }
