@@ -42,7 +42,7 @@ public sealed class AmaknaProtectorForgeTests
     [Fact]
     public void Forge_uses_native_chest_and_workshop_not_free_shield()
     {
-        var chest=Assert.Single(Rows("interactives/messages.json","messages"),r=>r.GetProperty("map").GetInt64()==183763984 && r.GetProperty("element").GetInt32()==534983);
+        var chest=Assert.Single(Rows("interactives/messages.json","messages"),r=>r.GetProperty("map").GetInt64()==183763984 && r.GetProperty("element").GetInt32()==534982);
         var gift=Assert.Single(chest.GetProperty("gives").EnumerateArray());
         Assert.Equal(29117,gift.GetProperty("item").GetInt32());
         Assert.Equal(12,gift.GetProperty("count").GetInt32());
@@ -51,7 +51,7 @@ public sealed class AmaknaProtectorForgeTests
         Assert.Contains("PO!29117",gate); Assert.Contains("PO!29110",gate);
         foreach(var ingredient in new[]{"13367,1","19916,0","750,5","13988,3","29379,23","397,2","21217,0"})
             Assert.Contains("PO>"+ingredient,gate);
-        var station=Assert.Single(Rows("interactives/workshops.json","stations"),r=>r.GetProperty("map").GetInt64()==183763984 && r.GetProperty("element").GetInt32()==534982);
+        var station=Assert.Single(Rows("interactives/workshops.json","stations"),r=>r.GetProperty("map").GetInt64()==183763984 && r.GetProperty("element").GetInt32()==534983);
         Assert.Equal(417,Assert.Single(station.GetProperty("skills").EnumerateArray()).GetInt32());
         var binding=Assert.Single(Rows("quests/objectives.json","bindings"),r=>r.GetProperty("objective").GetInt32()==18967);
         Assert.Equal("order",binding.GetProperty("kind").GetString());

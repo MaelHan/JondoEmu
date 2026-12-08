@@ -16814,7 +16814,7 @@
   {"file":"quests/objectives.json","npc":6680,"objective":18503,"quest":2446,"kind":"talk","_list":"bindings"},
   {"file":"quests/objectives.json","map":220729859,"objective":18505,"quest":2446,"monster":6920,"kind":"beat","_list":"bindings"},
   {"file":"quests/objectives.json","objective":18506,"quest":2446,"kind":"reply","_list":"bindings"},
-  {"file":"quests/objectives.json","map":221250560,"objective":18507,"quest":2446,"monster":6942,"kind":"beat","_list":"bindings"},
+  {"file":"quests/objectives.json","map":221250560,"objective":18507,"quest":2446,"monster":6921,"kind":"beat","_list":"bindings"},
   {"file":"quests/objectives.json","objective":18508,"quest":2446,"kind":"click","_list":"bindings"}
   ],
   "2447": [
