@@ -98,7 +98,7 @@ namespace Jondo.Unity.Server.Handlers
             }
 
             var destino = SessionRegistry.FindByName(target);
-            if (destino == null)
+            if (destino == null || destino.CharacterId == SessionContext.Current.CharacterId)
             {
                 await RefuseAsync(stream);
                 Console.WriteLine($"[Private] {from} whispers to «{target}», who is not connected.");
@@ -126,13 +126,13 @@ namespace Jondo.Unity.Server.Handlers
             // To the receiver: the other is whoever writes to him.
             await destino.SendAsync(ConnectionProtocol.Push(Op.Kth,
                 ConnectionProtocol.BuildPrivateMessage(
-                    cuando, SessionContext.State.CharacterId, from, text)));
+                    cuando, SessionContext.State.CharacterId, StaffIdentity.DisplayName(from, StaffIdentity.RankOf(SessionContext.Current.AccountId)), text)));
 
             // And to the sender, his copy: the other is whom he says it to.
             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
                 ConnectionProtocol.Push(Op.Kth,
                     ConnectionProtocol.BuildPrivateMessage(
-                        cuando, destino.State.CharacterId, destino.State.CharacterName, text)));
+                        cuando, destino.State.CharacterId, StaffIdentity.DisplayName(destino.State.CharacterName, StaffIdentity.RankOf(destino.AccountId)), text)));
 
             Console.WriteLine($"[Private] {from} → {destino.State.CharacterName}: {text}");
         }

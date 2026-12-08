@@ -14,6 +14,20 @@ internal static class StaffIdentity
     internal static bool IsStaff(Hierarchy rank)
         => rank is >= Hierarchy.RoleModerator and <= Hierarchy.RoleAdmin;
 
+    // Display-only decoration; the stored name remains the character's identity.
+    internal static string DisplayName(string name, Hierarchy rank)
+        => IsStaff(rank) ? "[" + name.Trim('[', ']') + "]" : name;
+
+    // Hidden native titles in the 3.6.10.11 TitlesDataRoot (category 11).
+    // Admin has a native hierarchy label but no dedicated catalogue title.
+    internal static int? TitleFor(Hierarchy rank) => rank switch
+    {
+        Hierarchy.RoleModerator => 215,
+        Hierarchy.RoleGameMasterPadawan => 333,
+        Hierarchy.RoleGameMaster => 334,
+        _ => null
+    };
+
     internal static bool PublicStaffMessage(Hierarchy rank, int channel)
         => channel == 0 && IsStaff(rank);
 }

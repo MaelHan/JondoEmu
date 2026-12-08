@@ -18,6 +18,10 @@
 
     <!-- ═══ Modération ═══ -->
     <item type="menu" label="&lt;color=#7fd0ff&gt;Moderación&lt;/color&gt;">
+      <item type="menu" label="Apariencia del equipo (propia)">
+        <item type="sendcommand" label="Activar la forma del rango" command="staffform on @%p"/>
+        <item type="sendcommand" label="Restaurar mi apariencia normal" command="staffform off @%p"/>
+      </item>
       <item type="static" label="Desplazamientos"/>
       <item type="sendcommand" label="Teletransportarme hasta %p" command="goto @%p" help="Va al mapa y la casilla de %p"/>
       <item type="sendcommand" label="Traer a %p hasta mí" command="summon @%p" help="Teletransporta a %p a mi casilla"/>

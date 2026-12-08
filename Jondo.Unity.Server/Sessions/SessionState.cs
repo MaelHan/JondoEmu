@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.Launcher;
+using Jondo.Unity.Launcher;
 using System;
 using System.Collections.Generic;
 
@@ -13,11 +13,12 @@ namespace Jondo.Unity.Server
             get;
             set
             {
-                if (field != value) LeaveMap();
+                if (field != value) { LeaveMap(); StaffFormRank = 0; }
                 field = value;
             }
         }
         public string CharacterName { get; set; } = "";
+        internal int StaffFormRank { get; set; }
         public int CharacterLevel { get; set; } = 1;
         public int Breed { get; set; }
         public int Sex { get; set; }

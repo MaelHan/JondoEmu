@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.Launcher;
+using Jondo.Unity.Launcher;
 using System;
 using System.Linq;
 using System.Collections.Concurrent;
@@ -76,6 +76,7 @@ namespace Jondo.Unity.Server.Handlers
                 // The staff's commands (CommandHandler.Admin.cs): what the admin menu of the client runs.
                 [".who"] = "usage.who",
                 [".whoami"] = "usage.whoami",
+                [".staffform"] = "usage.staffform",
                 [".whois"] = "usage.whois",
                 [".where"] = "usage.where",
                 [".mapinfo"] = "usage.mapinfo",
@@ -142,6 +143,7 @@ namespace Jondo.Unity.Server.Handlers
                 // Information and moving about, to go and help somebody: a moderator's.
                 [".who"] = Roles.Moderador,
                 [".whoami"] = Roles.Moderador,
+                [".staffform"] = Roles.Moderador,
                 [".whois"] = Roles.Moderador,
                 [".where"] = Roles.Moderador,
                 [".mapinfo"] = Roles.Moderador,

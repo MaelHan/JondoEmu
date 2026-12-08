@@ -18,18 +18,18 @@ internal static class MapActorMessages
             mutation == null ? new(0, Side(alignment.Side), alignment.PvpOn
                 ? new(0, AttackableStatus.PvpEnabledAttackable, 0, 0) : null,
                 alignment.ShownGrade, CharacteristicRules.StatLevel(character.Level)) : null,
-            mutation == null ? null : new(mutation.Grade, mutation.Monster), Options(character.Id, character.Level));
+            mutation == null ? null : new(mutation.Grade, mutation.Monster), Options(character.Id, character.Level, StaffIdentity.RankOf(accountId)));
     }
 
     internal static ActorPositionInformation Player(DbCharacter character, int cell, int facing, long accountId,
         EntityLook look, AlignmentInformation? alignment, MutantInformation? mutation, IReadOnlyList<HumanOption> options)
-        => Roleplay(character.Id, cell, facing, look, new RolePlayActorCaseNamedActor(new(character.Name,
+        => Roleplay(character.Id, cell, facing, look, new RolePlayActorCaseNamedActor(new(StaffIdentity.DisplayName(character.Name, StaffIdentity.RankOf(accountId)),
             new NamedActorCaseHumanoidInformation(new(alignment, mutation, accountId, options.ToArray(),
                 StaffIdentity.RankOf(accountId), Handlers.OverloadRestriction.RememberActorOverload(character.Id)
                     ? [Restriction.CannotRun, Restriction.CannotAttackAsMutant]
                     : [Restriction.CannotAttackAsMutant], Gender.Male)))));
 
-    private static HumanOption[] Options(long characterId, int level)
+    private static HumanOption[] Options(long characterId, int level, Hierarchy rank)
     {
         var options = new List<HumanOption>();
         int aura = Wardrobe.ShownBy(characterId);
@@ -43,6 +43,7 @@ internal static class MapActorMessages
             options.Add(new(new HumanOptionCaseFollowers(new(followers.Select((look, index) =>
                 new HumanIndexedEntityLook(MonsterMessages.Look(look, false), index)).ToArray()))));
         var (title, ornament) = Wardrobe.Of(characterId);
+        if (StaffIdentity.TitleFor(rank) is int staffTitle) title = staffTitle;
         if (title != Wardrobe.None) options.Add(new(new HumanOptionCaseTitleOption(new("", title))));
         if (ornament != Wardrobe.None) options.Add(new(new HumanOptionCaseOrnamentOption(new(level, null, null, ornament))));
         options.Add(new(new HumanOptionCaseSpeedMultiplier(1)));

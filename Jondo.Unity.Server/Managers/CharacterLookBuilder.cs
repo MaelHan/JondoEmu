@@ -148,6 +148,7 @@ public static class CharacterLookBuilder
         {
             string? disguise = SlotLooks.DisguiseLook(SlotLooks.Of(character.Id));
             if (disguise != null) return MonsterMessages.Look(disguise, false);
+            if (StaffAppearance.ActiveLook(character) is { } staff) return staff;
         }
         return null;
     }

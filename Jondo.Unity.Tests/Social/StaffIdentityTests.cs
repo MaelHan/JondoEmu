@@ -2,12 +2,39 @@ using System.Linq;
 using Jondo.Unity.Protocol;
 using Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Server.Network;
+using Jondo.Unity.Server.Managers;
+using Jondo.Unity.Server.Handlers;
 using Xunit;
 
 namespace Jondo.Unity.Tests.Social;
 
 public sealed class StaffIdentityTests
 {
+    [Theory]
+    [InlineData(Hierarchy.RolePlayer, false)]
+    [InlineData(Hierarchy.RoleModerator, true)]
+    [InlineData(Hierarchy.RoleGameMaster, false)]
+    [InlineData(Hierarchy.RoleAdmin, true)]
+    public void Staff_form_targets_only_self_outside_fights(Hierarchy rank, bool allowed)
+    {
+        Assert.Equal(allowed, StaffAppearance.MayChange(rank, "LocalStaff", "LocalStaff", false));
+        Assert.False(StaffAppearance.MayChange(rank, "LocalStaff", "SomeoneElse", false));
+        Assert.False(StaffAppearance.MayChange(rank, "LocalStaff", "LocalStaff", true));
+        Assert.Equal(allowed, StaffAppearance.MayChange(rank, "LocalStaff", "[LocalStaff]", false));
+    }
+
+    [Fact]
+    public void Staff_names_and_titles_derive_from_the_rank_and_not_ownership_of_cosmetics()
+    {
+        Assert.Equal("Seth", StaffIdentity.DisplayName("Seth", Hierarchy.RolePlayer));
+        Assert.Equal("[Seth]", StaffIdentity.DisplayName("Seth", Hierarchy.RoleModerator));
+        Assert.Equal("[Seth]", StaffIdentity.DisplayName("[Seth]", Hierarchy.RoleAdmin));
+        Assert.Equal(215, StaffIdentity.TitleFor(Hierarchy.RoleModerator));
+        Assert.Null(StaffIdentity.TitleFor(Hierarchy.RolePlayer));
+        Assert.Equal(9530, MonsterMessages.Look(StaffAppearance.ModeratorLion, false).Bones);
+        Assert.Equal(2, CommandHandler.RequiredRole(".staffform"));
+    }
+
     [Theory]
     [InlineData(0, Hierarchy.RolePlayer, false)]
     [InlineData(1, Hierarchy.RolePlayer, false)]

@@ -86,7 +86,7 @@ namespace Jondo.Unity.Server.Handlers
                 .Var(10, (int)StaffIdentity.RankOf(character.AccountId));
             if (alliance != null) lqe.Msg(11, AllianceProtocol.Block(alliance));
             if (guild != null) lqe.Msg(12, GuildProtocol.GuildBlock(guild));
-            return lqe.Var(13, -1).Str(14, character.Name).Build();
+            return lqe.Var(13, -1).Str(14, StaffIdentity.DisplayName(character.Name, StaffIdentity.RankOf(character.AccountId))).Build();
         }
 
         /// <summary>The character an lqw's f2 names: by his name, or the one an account has playing.</summary>
@@ -104,7 +104,14 @@ namespace Jondo.Unity.Server.Handlers
                 if (name.Length == 0) return null;
                 var playing = SessionRegistry.FindByName(name);
                 long id = playing?.State.CharacterId ?? DatabaseManager.CharacterIdOfName(name);
-                return id > 0 ? DatabaseManager.GetCharacterById(id) : null;
+                if (id > 0) return DatabaseManager.GetCharacterById(id);
+                // Offline staff may be addressed by the public bracketed name.
+                if (name.StartsWith("[") && name.EndsWith("]"))
+                {
+                    var candidate = DatabaseManager.GetCharacterById(DatabaseManager.CharacterIdOfName(name[1..^1]));
+                    if (candidate != null && StaffIdentity.IsStaff(StaffIdentity.RankOf(candidate.AccountId))) return candidate;
+                }
+                return null;
             }
 
             long account = FriendsHandler.AccountOf(lgf.BytesValue);

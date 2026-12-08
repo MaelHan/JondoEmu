@@ -18,6 +18,10 @@
 
     <!-- ═══ Modération ═══ -->
     <item type="menu" label="&lt;color=#7fd0ff&gt;Moderation&lt;/color&gt;">
+      <item type="menu" label="Staff appearance (self)">
+        <item type="sendcommand" label="Enable rank appearance" command="staffform on @%p"/>
+        <item type="sendcommand" label="Restore my normal appearance" command="staffform off @%p"/>
+      </item>
       <item type="static" label="Movement"/>
       <item type="sendcommand" label="Teleport me to %p" command="goto @%p" help="Goes to %p&#x27;s map and cell"/>
       <item type="sendcommand" label="Bring %p to me" command="summon @%p" help="Teleports %p onto my cell"/>
