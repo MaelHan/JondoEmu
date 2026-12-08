@@ -747,6 +747,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 1954 (Les cœurs livides): native Solar tower checkpoint.** All prerequisite dialogues through objective 13727 are persisted (8 objectives), the Solar key was consumed at the actual entrance, and rooms 1–4 were won in the native client. Solar room 5 is reached, but boss victory and quest rewards are not yet verified. The learned Nécronyx spell (9348) was added to the dedicated QA spell bar and successfully applied to Solar; the installed spell data ends the caster’s turn, so the solo boss strategy needs further work. Area/global totals remain 17/18 and 733/1976.
 
+**Brotherhood quest 1954: two-tower regression and multi-client QA preparation (8 December 2026).** The native Solar attempt ended in defeat: the fatal hit killed Solar during Nadir but his death effect struck down the unmarked party. The isolated server fixture passes both tower routes, heart interactions, final dialogue, positive XP/kamas rewards and completion persistence without duplicate payment. All 26 focused tests pass, including the two Solar death-effect cases and account-scoped multi-client launcher configuration. The new launcher is built but not deployed or exercised with two live clients. Native completion is still outstanding; area/global totals remain 17/18 (94%) and 733/1976 (37.1%). [Validation details](docs/brotherhood-towers-quest-validation.md).
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
