@@ -88,3 +88,16 @@ The authored lab spawn (NPC 2664, map 145752577, cell 356) incorrectly required 
 **Xelorium final-chain checkpoint (8 December 2026):** quest 1582 accepted and first three of eight objectives verified. Entered the Eye of Vortex through Tessie Oude using one ordinary key. Vortex victory and final rewards remain unverified; coverage stays **26/28 (93%)** and **734/1976 (37.1%)** overall.
 
 Doc and Krosmoglob dialogues completed 9107 and 9349. Tessie Oude dialogue completed 9350; her normal reply 23354 consumed one ordinary key (15808) provided to the dedicated QA character, and the actual lobby transition reached map 143393281 at 10:49:59. Native snapshot confirms the Vortex group including monster 3835. Journal is still active at 3/8. No boss victory, later quest objective, or final reward is claimed. Background client verified, no quest flags granted.
+
+
+## Native Vortex victory and quest 1582 completion (8 December, 10:55-11:04)
+
+**Xelorium quest 1582 completed (8 December 2026): 27/28 (96%).** La verite est au fond du puits, all eight objectives and final rewards verified. The native Vortex fight #1023 was won on round 30 after five waves, followed by the actual exit, well passage and god Xelor dialogue. Global coverage increases to **735/1976 (37.2%)**. Quest 1601 has prior segmented objective/reward evidence and the shared Vortex victory now verified, but a continuous quest replay remains outstanding.
+
+Fight #1023: normal entry with one ordinary key (QA-supplied); five waves appeared, all 19 non-boss group members were killed at least once, multiple same-hour re-kills and seven inert-corpse (6611) states were observed, and boss phase transition triggered at round 27 via its own spell 5060. The boosted dedicated QA character defeated Vortex on round 30. Native result VICTOIRE, automatic map transition 143393305 and persisted objective 9363 at 11:03:45. No fight result or quest flags were injected. Not every monster was independently observed becoming an inert corpse before the boss cleared the board; exact official timing of that phase remains a combat-fidelity review item.
+
+Native Vortex replies 23381, 23392, 23391, 23389, 23390, 23388, 23387 reached map 143395329 and completed 9364. Walking onto actual cell 465 reached 143396353 and completed 9365. God Xelor dialogue 23398, 23397, 23396, 23395, 23394 completed 9366. Final Doc reply 23403 completed 9367 at 11:04:04. Reward deltas: 5,249,999 XP, 87,960 kamas, 50 Orichors (15206), three reward items (15720). Persisted journal confirms 1582 completed. Background client and QA travel between ordinary quest locations; no direct quest-state or reward grants.
+
+The upstream content lock already counted 26 other Xelorium quests; 1582 and 1601 were the only absent IDs. Add only the completed 1582, leaving 1601 pending a continuous replay.
+
+Regression gate: 30 focused PlayedQuestContent, XeloriumQuestContent and DimensionDungeon tests passed, zero failed. No server executable or combat timer was changed for this run.
