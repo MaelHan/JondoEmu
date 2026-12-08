@@ -119,6 +119,7 @@ public sealed class AmaknaProtectorContinuationTests
         var criterion=fight.GetProperty("criterion").GetString()!;
         Assert.Contains("Qf=2446",criterion);Assert.Contains("HA=80",criterion);Assert.Contains("POE29024",criterion);
         Assert.Equal(-2488062,fight.GetProperty("marks").GetInt32());
+        Assert.Equal(3,fight.GetProperty("monsters").GetArrayLength());
         Assert.All(fight.GetProperty("monsters").EnumerateArray(),m=>Assert.Equal(7608,m.GetProperty("monster").GetInt32()));
         var reward=Choice(4133,220988422,54344,72841);
         Assert.Contains("Ue=-2488062",reward.GetProperty("criterion").GetString()!);Assert.Contains("PO=28691",reward.GetProperty("criterion").GetString()!);

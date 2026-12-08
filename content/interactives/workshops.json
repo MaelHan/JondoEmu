@@ -229,13 +229,13 @@
     },
     {
       "map": 183763984,
-      "element": 534982,
-      "gfx": 401840,
+      "element": 534983,
+      "gfx": 300188,
       "type": 298,
       "skills": [
         417
       ],
-      "why": "Native Forge of the Clock prop; recipe 29110 uses skill 417. Station type and prop orientation provisional pending native replay."
+      "why": "Central anvil on cell 299, identified visually in the native client; recipe 29110 uses skill 417."
     }
   ]
 }

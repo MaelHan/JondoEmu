@@ -207,3 +207,7 @@ Director Grunob 6903 was defeated at 16:06:05; dialogue completed 18462 and awar
 ## Upstream integration validation (2026-12-08)
 
 Ported onto JondoEmu main at `5efc61810830300c0d56269717039e576c7b441b`, without the local QA clock or input modifications. 292 selected quest and regression tests plus 39 MapInformationService tests passed (331 total, no failures or skips). The original four native-client completions were recorded on Dofus Infinite; they were not replayed end-to-end on the port. The README proposes a net increase of one quest on the upstream baseline.
+
+## Native completion of the parent quest 2446 (8 December 2026, 21:50)
+
+Pas de fumee sans feu, 8/8: Enchanterelle 26710 consumed to acquire alteration 80; true seal 6680, fire battle, delivery of 26367/26370/26372, native puppet battle and both passages to the fire spirit all checked. Corrected the wrong puppet template (6942 is the summoned copy; 6921 is the actual boss). The copy's melee unlock was observed before victory against 6921. Final reply 68031 paid +2,658,599 XP, +30,576 kamas and 3 Truk divin (26264). Dedicated boosted background QA character, ordinary preparation item and travel shortcuts; no target flags, victories or rewards injected. This is a newly replayed World Quests prerequisite, not another Evil Forest category entry; historical aggregate overlap is not assumed.

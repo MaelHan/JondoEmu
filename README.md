@@ -668,6 +668,8 @@ played through.
 
 **Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
+**Amakna continuation (8 December 2026, 22:04):** Quest 2488 has 16/24 verified objectives: all twelve sigils, native Nidas victory, crafted Menologium and four Almanax prayers plus Mahiya's blessing. One further prerequisite, World Quest 2446 (Pas de fumee sans feu), is now fully native-client validated (8/8, +2,658,599 XP, +30,576 kamas, 3 Truk divin). Historical overlap for 2446 is not known, so no duplicate count is added; 2488 is not yet complete. [Detailed report](docs/amakna-2488-restoration-draft.md).
+
 **Release integration (8 December 2026):** The v1.0.61 baseline credits 843/1976 quests. The four additional, previously native-validated local quest IDs are 494 and 1481 (Cania) and 1582 and 1601 (Xelorium). Sufokia and the Brotherhood Towers overlap with the release and are not counted twice. The combined figure of 847/1976 is a union of existing native-validation evidence, not a claim that the new build has replayed every quest.
 
 
