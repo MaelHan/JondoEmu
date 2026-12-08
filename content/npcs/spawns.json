@@ -8186,8 +8186,8 @@
       "npc": 2339,
       "cell": 270,
       "orientation": 1,
-      "criterion": "Qa=2063&Qo>14870&Qo<14877",
-      "why": "Commander Qu in the travellers' tower (14875 and the talks before). INFERRED cell."
+      "criterion": "Qa=2063&Qo>14870&Qo<14877|Qa=1592&Qo>9145&Qo<9146",
+      "why": "Commander Qu in the travellers' tower (14875 and the talks before, and Retour vers le present 1592, objective 9146 after Doctor Hou). INFERRED cell; native QA found him missing for 1592."
     },
     {
       "map": 165152772,

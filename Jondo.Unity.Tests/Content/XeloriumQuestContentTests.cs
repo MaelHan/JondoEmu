@@ -1,0 +1,63 @@
+﻿using System.Text.Json;
+using Jondo.Unity.Launcher;
+using Jondo.Unity.World.Content;
+using Jondo.Unity.World.Quests;
+using Xunit;
+
+namespace Jondo.Unity.Tests.Content;
+
+public sealed class XeloriumQuestContentTests
+{
+    private sealed class Facts(int active, params int[] done) : IQuestFacts
+    {
+        public int Level => 200;
+        public long MapId => 130023939;
+        public bool Active(int id) => id == active;
+        public bool Finished(int id) => false;
+        public bool ObjectiveDone(int id) => done.Contains(id);
+    }
+
+    [Theory]
+    [InlineData(1592, 9145, 0, true)]
+    [InlineData(1592, 0, 0, false)]
+    [InlineData(1592, 9145, 9146, false)]
+    [InlineData(2063, 14870, 0, true)]
+    [InlineData(2063, 14870, 14877, false)]
+    [InlineData(2063, 0, 0, false)]
+    [InlineData(0, 9145, 0, false)]
+    public void Major_Qiu_is_available_during_both_original_and_Xelorium_quests(int active, int a, int b, bool expected)
+    {
+        var store = NpcSpawnContent.Load(null, Paths.ContentFile(NpcSpawnContent.AuthoredFile),
+            null, null, Paths.ContentFile(NpcSpawnContent.OfficialFile));
+        Assert.True(store.TryGet(new NpcSpawnKey(130023939, 2339, 270), out var spawn));
+        Assert.Equal(expected, QuestCriterion.Judge(spawn.Value.Criterion, new Facts(active, a, b)).Met);
+    }
+
+    [Theory]
+    [InlineData(1590, 22951, 9145, 15871)]
+    [InlineData(2339, 22952, 9146, 15872)]
+    public void Prerequisite_dialogue_awards_its_item_through_one_reply(int npc, int reply, int objective, int item)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("npcs/dialogues.json")));
+        var choices = doc.RootElement.GetProperty("dialogues").EnumerateArray()
+            .Where(x => x.GetProperty("npc").GetInt32() == npc)
+            .SelectMany(x => x.GetProperty("lines").EnumerateArray())
+            .SelectMany(x => x.TryGetProperty("choices", out var c) ? c.EnumerateArray().ToArray() : Array.Empty<JsonElement>())
+            .Where(x => x.TryGetProperty("reply", out var r) && r.GetInt32() == reply).ToArray();
+        var choice = Assert.Single(choices);
+        Assert.Equal(1592, choice.GetProperty("quest").GetInt32());
+        Assert.Equal(objective, choice.GetProperty("completes").GetInt32());
+        Assert.Equal(item, choice.GetProperty("gives").GetInt32());
+    }
+
+    [Fact]
+    public void Sands_of_time_Elvis_fight_is_solo()
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("fights/npc_fights.json")));
+        var fight = Assert.Single(doc.RootElement.GetProperty("fights").EnumerateArray().Where(x =>
+            x.TryGetProperty("npc", out var n) && n.GetInt32() == 2687 &&
+            x.GetProperty("map").GetInt32() == 143397377 && x.GetProperty("reply").GetInt32() == 23175));
+        Assert.True(fight.GetProperty("solo").GetBoolean());
+        Assert.Equal(3877, Assert.Single(fight.GetProperty("monsters").EnumerateArray()).GetProperty("monster").GetInt32());
+    }
+}

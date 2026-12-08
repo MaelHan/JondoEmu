@@ -658,6 +658,8 @@ played through.
 | **All quests** | **37.1%** | **734/1976** |
 <!-- quest-status:end -->
 
+**Xelorium native validation checkpoint (8 December 2026):** quest 1591 replayed from acceptance through rewards; quest 1592 unblocked at Major Qiu and verified in the client. The two outstanding quests (1582 and 1601) are not yet completed, so the area remains **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
+
 <!-- fork-quest-qa:start -->
 **Fork validation update (7 December 2026): Sidimote 24/24 (100%)**.
 All 24 distinct Sidimote quest IDs are independently completed in our **real native game client**, with persisted quest journals and verified rewards. IDs: **1858, 1859, 1860, 1861, 1862, 1863, 1864, 1865, 1866, 1870, 1871, 1872, 1873, 1874, 1875, 1876, 1877, 1878, 1879, 1880, 1881, 1882, 1883, 1884**.
