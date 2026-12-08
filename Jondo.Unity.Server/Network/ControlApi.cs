@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.Launcher;
+using Jondo.Unity.Launcher;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -92,6 +92,7 @@ namespace Jondo.Unity.Server.Network
                         return ConSesion(cuerpo, cuenta => FinDeLanzamiento(cuerpo, cuenta));
                     // JondoFix's monster group tooltip: its loot and achievements (ControlApiMonsterTooltip.cs).
                     case Prefijo + "monsters/tooltip": return ConSesion(cuerpo, cuenta => MonsterTooltip(cuerpo, cuenta));
+                    case Prefijo + "staff/identity": return ConSesion(cuerpo, cuenta => StaffIdentityForTooltip(cuerpo, cuenta));
                     case Prefijo + "palette/save": return ConSesion(cuerpo, cuenta => SavePalette(cuerpo, cuenta));
 
                     // ─── Administration ─────────────────────────────────────────────────────

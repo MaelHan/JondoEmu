@@ -423,13 +423,13 @@ namespace JondoFix
         public override void OnInitializeMelon()
         {
             TestInput.Start(LoggerInstance);
-            StaffConsole.HookAdminMenu(LoggerInstance);
             LoadItemNames();
             LoadVendorNames();
             UseLocalRedirect = IsEmulatorActive();
             IsJondoAdministrator = UseLocalRedirect &&
                 int.TryParse(Environment.GetEnvironmentVariable("JONDO_ACCOUNT_ROLE"), out int role) &&
                 role >= RolAdministrador;
+            if (UseLocalRedirect) StaffConsole.HookAdminMenu(LoggerInstance);
             LoggerInstance.Msg("====================================================");
             LoggerInstance.Msg("  JONDO REDIRECTOR & FIX");
             LoggerInstance.Msg($"  Version: 1.3.4");
@@ -761,6 +761,7 @@ namespace JondoFix
 
             // The monster group tooltip's loot and achievements, as the server answers them.
             MonsterGroupTooltip.Tick();
+            StaffBadge.Tick();
 
             // The administrator's item window: its key, and what the server answered it.
             if (IsJondoAdministrator)
