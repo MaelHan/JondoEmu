@@ -3408,6 +3408,66 @@
       "reply": 72627,
       "solo": true,
       "why": "Garden gnome native encounter; verify placement and ally control."
+    },
+    {
+      "npc": 7321,
+      "map": 88080650,
+      "reply": 72773,
+      "solo": true,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488041&PO=29005",
+      "marks": -2488041,
+      "monsters": [
+        {
+          "monster": 7759,
+          "grade": 0
+        }
+      ],
+      "why": "Native monster has 29419 drop while quest and cutting criteria hold."
+    },
+    {
+      "npc": 7322,
+      "map": 88080642,
+      "reply": 72775,
+      "solo": true,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488042&PO=29005",
+      "marks": -2488042,
+      "monsters": [
+        {
+          "monster": 7760,
+          "grade": 0
+        }
+      ],
+      "why": "Native monster has 29419 drop while quest and cutting criteria hold."
+    },
+    {
+      "npc": 7323,
+      "map": 88080645,
+      "reply": 72777,
+      "solo": true,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488043&PO=29005",
+      "marks": -2488043,
+      "monsters": [
+        {
+          "monster": 7761,
+          "grade": 0
+        }
+      ],
+      "why": "Native monster has 29419 drop while quest and cutting criteria hold."
+    },
+    {
+      "npc": 7324,
+      "map": 88213770,
+      "reply": 72779,
+      "solo": true,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue!-2488044&PO=29005",
+      "marks": -2488044,
+      "monsters": [
+        {
+          "monster": 7762,
+          "grade": 0
+        }
+      ],
+      "why": "Native monster has 29419 drop while quest and cutting criteria hold."
     }
   ]
 }
