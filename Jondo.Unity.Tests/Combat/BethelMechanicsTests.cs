@@ -64,6 +64,39 @@ public sealed class BethelMechanicsTests
     }
 
     [Fact]
+    public async Task The_real_dagon_template_is_controllable_and_can_use_warm_breath()
+    {
+        var recipe = Summons.De(Dagon, 1);
+        Assert.NotNull(recipe);
+        Assert.Contains((WarmBreath, 1), recipe.Hechizos);
+        Assert.Contains((9570, 2), recipe.Hechizos);
+        var fight = new FightInstance(1, 990_005_113);
+        var owner = Actor(1, 300);
+        var boss = Actor(-1, 302, Bethel);
+        var dagon = Actor(-2, 303, Dagon);
+        Summons.Characteristics(dagon, recipe, owner);
+        dagon.Invocador = owner.Id;
+        fight.AddPlayer(owner);
+        fight.AddMonster(boss);
+        fight.JoinBeside(dagon);
+        fight.StartFight();
+        owner.CellId = AtDistance(boss.CellId, 2);
+        dagon.CellId = AtDistance(boss.CellId, 1);
+        Assert.True(dagon.JuegaTurno);
+        Assert.True(dagon.ControlledBy(owner.Id));
+        Assert.False(dagon.ControlledBy(2));
+        Assert.Equal(recipe.Hechizos, dagon.HechizosDeInvocado);
+        Assert.Equal(10, dagon.MaxAP);
+        Assert.Equal(4, dagon.MaxMP);
+        Assert.Equal(1600, dagon.MaxHP);
+        boss.Buffs.PonerEstado(56);
+        int before = boss.CurrentHP;
+        await Cast(fight, dagon, WarmBreath, boss);
+        Assert.True(boss.CurrentHP < before);
+        Assert.True(SpellStates.ShieldsFromBlow(boss, 1));
+    }
+
+    [Fact]
     public async Task Warm_breath_from_the_allied_dagon_damages_invulnerable_bethel()
     {
         var f = new FightInstance(1, 990_005_112);
