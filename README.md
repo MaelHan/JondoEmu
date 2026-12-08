@@ -629,7 +629,7 @@ played through.
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
-| Kingdom of Amakna | `█████████░` **95%** | 36/38 |
+| Kingdom of Amakna | `██████████` **97%** | 37/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
@@ -664,8 +664,10 @@ played through.
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
 | Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **42.9%** | **847/1976** |
+| **All quests** | **42.9%** | **848/1976** |
 <!-- quest-status:end -->
+
+**Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
 **Dofus Infinite integration baseline (8 December 2026):** JondoEmu release v1.0.61 reports 843/1976 played quests. The four additional locally validated IDs are 1582 and 1601 (Xelorium), 494 and 1481 (Cania); Sufokia and Brotherhood overlap with upstream and are not counted twice. The combined coverage is 847/1976 (42.9%); this is inherited upstream evidence plus documented native local completions, not a claim that every upstream quest was replayed on the updated local build. The chronological native QA totals below describe their original pre-integration baseline.
 
