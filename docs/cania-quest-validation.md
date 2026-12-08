@@ -10,3 +10,21 @@
 - The historical README had 23/26 while content lock had 24/26. Add only the newly verified, previously unlocked 494; leave the discrepancy for separate reconciliation, and do not claim area complete.
 
 Regression gate: 7 CaniaManitouQuestContent and PlayedQuestContent tests passed, zero failed, including the active 494 with finished 2484.
+
+
+## Cania ritual quest chain replay
+
+**Cania (8 December 2026): 25/26 (96%).** Six prerequisites of quest 1481 replayed from acceptance to native rewards (93 objectives). Quest 1480 was missing from the public content lock and is now credited once. Repositioned Ripley Scott to free the candle and doll interactions; fixed Gralahad to the ritual monster grade, confirmed initial invulnerability and native casts of his ritual axe. Quest 1481 is still in progress (10/13); no completion credit. Global coverage **744/1976 (37.7%)**. [Validation report](docs/cania-quest-validation.md).
+
+- Quest 1473: 15/15 objectives; completion at 2026-12-08T12:10:23; reward 4,430,999 XP, 50,960 kamas and items {'15043': 5}.
+- Quest 1476: 15/15 objectives; completion at 2026-12-08T12:11:17; reward 2,247,873 XP, 27,105 kamas and items {'15045': 5}.
+- Quest 1477: 20/20 objectives; completion at 2026-12-08T12:13:49; reward 2,247,873 XP, 27,105 kamas and items {'15049': 5}.
+- Quest 1478: 7/7 objectives; completion at 2026-12-08T12:15:40; reward 1,123,936 XP, 13,552 kamas and items {'15043': 3}.
+- Quest 1479: 16/16 objectives; completion at 2026-12-08T12:29:11; reward 2,247,873 XP, 27,105 kamas and items {'15041': 3}.
+- Quest 1480: 20/20 objectives; completion at 2026-12-08T12:34:08; reward 2,247,873 XP, 27,105 kamas and items {'15047': 5}.
+- QA character Tebesvalidation, boosted equipment; administrative map travel and provision of ordinary ingredients were used. Quest-specific props, loot, fights, hand-ins and final rewards were obtained normally. Client remained in background.
+- Ripley Scott (2316) moved from cell 399 to 426 on map 126616576. The old actor obscured element 484885 (candle, cell 371); after hot reload the real click gave 3 candles and completed objective 8294. His absence at objective 8313 and doll 484912 (cell 387) at objective 8331 were replayed.
+- Public lock previously lacked 1480 and 1481; local lock had 1480. Published the missing 1480 rows and revalidated the count against category 5 (26 quests). The 1481 chain is authored but not credited.
+- Quest 1481 accepted, objectives 8324-8333 completed by real interactions. Gralahad (3356) was incorrectly grade 1 (zero-based 0), which lacked ritual spells 4438/4439 and initial invulnerability. Grade 2 (zero-based 1) confirmed initial behaviour 4440 and native ally casts of 4439; the boss and ally-must-live rule are unchanged. The final fight attempts were not victories; remaining objectives 8334-8336 and reward still need native validation.
+
+Regression gate: 14/14 CaniaQuestChainContent, PlayedQuestContent and CaniaManitouQuestContent tests passed (0 failures) after the two fixes.
