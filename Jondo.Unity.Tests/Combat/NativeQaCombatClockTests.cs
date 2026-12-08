@@ -62,4 +62,65 @@ public sealed class NativeQaCombatClockTests
         fight.AddMonster(new Fighter{Id=-1,IsMonster=true,MaxHP=100,CurrentHP=100});
         return fight;
     }
+
+    [Fact]
+    public void Only_exact_all_local_selected_party_can_use_the_QA_clock()
+    {
+        var fight=Solo(out var primary);
+        var helper=new Fighter{Id=66,MaxHP=100,CurrentHP=100};
+        fight.AddPlayer(helper);
+        (long Account,long Character)[] selected=[(44,55),(45,66)];
+        (long Account,long Character,string Ip)? Resolve(long id)
+            => id==55 ? (44,55,"127.0.0.1") : id==66 ? (45,66,"::1") : null;
+        bool Eligible(Fighter f,long a,long c,string ip="127.0.0.1")
+            => NativeQaCombatClock.EligibleGroup(selected,fight,f,a,c,ip,Resolve);
+        Assert.True(Eligible(primary,44,55));
+        Assert.True(Eligible(helper,45,66));
+        Assert.False(Eligible(primary,45,55));
+        Assert.False(Eligible(helper,45,66,"192.0.2.1"));
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,primary,44,55,"127.0.0.1",
+            id=>id==66?(45,66,"192.0.2.1"):Resolve(id)));
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,primary,44,55,"127.0.0.1",
+            id=>id==66?(46,66,"::1"):Resolve(id)));
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,primary,44,55,"127.0.0.1",
+            id=>id==66?null:Resolve(id)));
+        fight.Reglas=FightRules.Desafio;
+        Assert.False(Eligible(primary,44,55));
+        fight.Reglas=FightRules.ContraMonstruos;
+        fight.AddPlayer(new Fighter{Id=77,MaxHP=100,CurrentHP=0});
+        Assert.False(Eligible(primary,44,55));
+        Assert.False(Eligible(helper,45,66));
+    }
+
+    [Fact]
+    public void Configured_group_does_not_enable_a_helper_solo_or_an_incomplete_group()
+    {
+        var fight=Solo(out var primary);
+        (long Account,long Character)[] selected=[(44,55),(45,66)];
+        Assert.False(NativeQaCombatClock.EligibleGroup(selected,fight,primary,44,55,"127.0.0.1",
+            id=>(44,55,"127.0.0.1")));
+        Assert.True(NativeQaCombatClock.Eligible(Selected,fight,primary,44,55,"127.0.0.1"));
+    }
+
+    [Fact]
+    public void Optional_group_config_requires_distinct_positive_account_and_character_pairs()
+    {
+        var path=Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(path,"{\"groupMembers\":[{\"accountId\":45,\"characterId\":66}]}");
+            Assert.Equal(new (long,long)[]{(44,55),(45,66)},NativeQaCombatClock.ReadGroup(path,Selected));
+            foreach(var bad in new[]{"{}","{\"groupMembers\":[]}",
+                "{\"groupMembers\":[{\"accountId\":44,\"characterId\":66}]}",
+                "{\"groupMembers\":[{\"accountId\":45,\"characterId\":55}]}",
+                "{\"groupMembers\":[{\"accountId\":0,\"characterId\":66}]}",
+                "{\"groupMembers\":[{\"accountId\":45,\"characterId\":66},{\"accountId\":45,\"characterId\":77}]}",
+                "{\"groupMembers\":[{}]}"})
+            {
+                File.WriteAllText(path,bad);
+                Assert.Empty(NativeQaCombatClock.ReadGroup(path,Selected));
+            }
+        }
+        finally { File.Delete(path); }
+    }
 }

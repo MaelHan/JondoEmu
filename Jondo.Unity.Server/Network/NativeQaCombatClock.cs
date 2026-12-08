@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text.Json;
@@ -12,13 +13,15 @@ namespace Jondo.Unity.Server.Network;
 /// <summary>
 /// Explicit local-only opt-in for the native background-client QA harness.
 /// No test API, account creation, reward, damage, or quest-state privileges.
-/// Ordinary clients, group fights and PvP retain their normal clocks.
+/// Ordinary clients, mixed groups and PvP retain their normal clocks.
 /// </summary>
 internal static class NativeQaCombatClock
 {
     internal const int TurnDeciseconds = 1200;
     private static readonly (long Account, long Character) Selected =
         Read(Path.Combine(Paths.Root, "config", "native_qa_combat.json"));
+    private static readonly (long Account, long Character)[] Group =
+        ReadGroup(Path.Combine(Paths.Root, "config", "native_qa_combat.json"), Selected);
 
     internal static (long Account, long Character) Read(string path)
     {
@@ -39,9 +42,74 @@ internal static class NativeQaCombatClock
         return default; // fail closed
     }
 
+    /// <summary>Optional additional QA participants. All must fight alongside the primary
+    /// selected character; there cannot be two eligible fights competing for the turn ticket.</summary>
+    internal static (long Account, long Character)[] ReadGroup(string path, (long Account, long Character) primary)
+    {
+        if (primary.Account <= 0 || primary.Character <= 0) return [];
+        try
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            if (!document.RootElement.TryGetProperty("groupMembers", out var list)
+                || list.ValueKind != JsonValueKind.Array || list.GetArrayLength() is < 1 or > 7)
+                return [];
+            var result = new List<(long Account, long Character)> { primary };
+            foreach (var entry in list.EnumerateArray())
+            {
+                if (!entry.GetProperty("accountId").TryGetInt64(out long account) || account <= 0
+                    || !entry.GetProperty("characterId").TryGetInt64(out long character) || character <= 0
+                    || result.Any(p => p.Account == account || p.Character == character))
+                    return [];
+                result.Add((account, character));
+            }
+            return result.ToArray();
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        catch (JsonException) { }
+        catch (InvalidOperationException) { }
+        catch (KeyNotFoundException) { }
+        return [];
+    }
+
     internal static bool Enabled(FightInstance fight, Fighter? fighter, GameSession? session)
-        => session != null && Eligible(Selected, fight, fighter, session.AccountId,
-                                      session.CharacterId, session.State.ClientIp);
+    {
+        if (session == null) return false;
+        if (Eligible(Selected, fight, fighter, session.AccountId, session.CharacterId, session.State.ClientIp))
+            return true;
+        return EligibleGroup(Group, fight, fighter, session.AccountId, session.CharacterId, session.State.ClientIp,
+            id => SessionRegistry.FindByCharacter(id) is { } member
+                ? (member.AccountId, member.CharacterId, member.State.ClientIp) : null);
+    }
+
+    internal static bool EligibleGroup((long Account, long Character)[] selected, FightInstance fight,
+        Fighter? fighter, long accountId, long characterId, string clientIp,
+        Func<long, (long Account, long Character, string Ip)?> resolve)
+    {
+        if (selected.Length < 2 || selected.Length > 8 || fighter == null || fighter.Id != characterId
+            || fighter.IsMonster || fighter.EsInvocado || fighter.IsBot
+            || fight.Reglas != FightRules.ContraMonstruos || !Local(clientIp)
+            || !selected.Contains((accountId, characterId)))
+            return false;
+        var humans = fight.Azul.Concat(fight.Rojo).Where(f => !f.IsMonster && !f.EsInvocado).ToArray();
+        if (humans.Length != selected.Length || humans.Any(h => h.IsBot || h.TeamId != fighter.TeamId))
+            return false;
+        foreach (var participant in humans)
+        {
+            var member = resolve(participant.Id);
+            if (member is not { } identity || identity.Character != participant.Id || !Local(identity.Ip)
+                || !selected.Contains((identity.Account, identity.Character)))
+                return false;
+        }
+        return selected.All(pair => humans.Count(h => h.Id == pair.Character) == 1);
+    }
+
+    private static bool Local(string clientIp)
+    {
+        if (!IPAddress.TryParse(clientIp, out var ip)) return false;
+        if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();
+        return IPAddress.IsLoopback(ip);
+    }
 
     internal static bool Eligible((long Account, long Character) selected, FightInstance fight,
         Fighter? fighter, long accountId, long characterId, string clientIp)

@@ -745,6 +745,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood quest 1954: two-tower regression and multi-client QA preparation (8 December 2026).** The native Solar attempt ended in defeat: the fatal hit killed Solar during Nadir but his death effect struck down the unmarked party. The isolated server fixture passes both tower routes, heart interactions, final dialogue, positive XP/kamas rewards and completion persistence without duplicate payment. All 26 focused tests pass, including the two Solar death-effect cases and account-scoped multi-client launcher configuration. The new launcher is built but not deployed or exercised with two live clients. Native completion is still outstanding; area/global totals remain 17/18 (94%) and 733/1976 (37.1%). [Validation details](docs/brotherhood-towers-quest-validation.md).
 
+**Brotherhood quest 1954: native two-client party verified; QA-only party clock correction (8 December 2026).** The second real native client joined Solar fight #1011 successfully, but the existing solo-only turn policy caused both background clients to auto-pass and lose. The new opt-in clock protects only the exact configured local PvM QA party (and preserves the original solo behavior); normal/mixed/remote/PvP fights remain unchanged. All 44 targeted regressions and all 7,955 release-gate tests passed. The corrected server binary is deployed. Native boss victories and rewards remain unverified, so the area/global counts stay 17/18 and 733/1976.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
