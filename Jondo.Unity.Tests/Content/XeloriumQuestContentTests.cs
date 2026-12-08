@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.World.Content;
 using Jondo.Unity.World.Quests;
@@ -77,5 +77,20 @@ public sealed class XeloriumQuestContentTests
         Assert.Equal(2688, route.GetProperty("npc").GetInt32());
         Assert.Equal(cell, route.GetProperty("cell").GetInt32());
         Assert.Equal(145228295, route.GetProperty("toMap").GetInt32());
+    }
+
+    [Fact]
+    public void Prisoners_of_time_uses_the_device_on_the_native_temple_map()
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("quests/objectives.json")));
+        var binding = Assert.Single(doc.RootElement.GetProperty("bindings").EnumerateArray(), x =>
+            x.GetProperty("objective").GetInt32() == 9152);
+        var element = Assert.Single(binding.GetProperty("elements").EnumerateArray());
+        Assert.Equal(145489920, element.GetProperty("map").GetInt32());
+        Assert.Equal(486714, element.GetProperty("element").GetInt32());
+        Jondo.Unity.Server.Managers.Interactives.Initialize();
+        var native = Jondo.Unity.Server.Managers.Interactives.ByElementId(145489920, 486714);
+        Assert.Equal(486714, native.Id);
+        Assert.Equal(329, native.Cell);
     }
 }
