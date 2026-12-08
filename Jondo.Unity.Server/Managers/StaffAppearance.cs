@@ -13,6 +13,10 @@ internal static class StaffAppearance
     // Native 3.6.10.11 NPC 7816, verified from the shipped catalogue and bones.
     internal const string ModeratorLion = "{9530||1=#DA8437,2=#AC3427,3=#7F7F7F,4=#7F7F7F,5=#7F7F7F,6=#D8A439|115}";
 
+    // Native NPC 4360, Maestro Anemo / Maitre Anemo, verified from the 3.6.10.11
+    // NPC catalogue, shipped bone 705, rendered portrait and live admin transformation.
+    internal const string AdministratorEagle = "{705||0=7274551}";
+
     internal static bool MayUse(Hierarchy rank, StaffForm form) => form switch
     {
         StaffForm.Normal or StaffForm.Lion => IsFormRank(rank),
@@ -33,15 +37,18 @@ internal static class StaffAppearance
         if (!MayUse(rank, form)) return null;
         if (form == StaffForm.Lion) return ModeratorLion;
         if (form != StaffForm.Eagle) return null;
-        // Never guess a legacy bone: the old eagle bone 1150 is absent from the Unity client.
-        // An operator may supply a verified native eagle look through the server config only.
+        // Use the verified native NPC appearance by default. Operators may override the look
+        // for another supported client version; an explicit invalid override fails closed.
         string file = Path.Combine(Paths.Root, "config", "staff_appearance.json");
         try
         {
-            if (!File.Exists(file)) return null;
-            using var json = JsonDocument.Parse(File.ReadAllText(file));
-            if (!json.RootElement.TryGetProperty("administratorEagleLook", out var value)) return null;
-            string? look = value.GetString();
+            string? look = AdministratorEagle;
+            if (File.Exists(file))
+            {
+                using var json = JsonDocument.Parse(File.ReadAllText(file));
+                if (json.RootElement.TryGetProperty("administratorEagleLook", out var value))
+                    look = value.GetString();
+            }
             if (string.IsNullOrWhiteSpace(look)) return null;
             var parsed = Npcs.Variantes(look);
             if (parsed.Count != 1 || parsed[0].Bones <= 0) return null;
