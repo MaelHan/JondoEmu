@@ -127943,6 +127943,1048 @@
         }
       ],
       "why": "Solar acknowledges the victory and witnesses Djaul seal."
+    },
+    {
+      "npc": 6354,
+      "map": 204211202,
+      "opening": 54244,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54244,
+          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54244,
+          "choices": [
+            {
+              "reply": 72722,
+              "next": 54245,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue!-2488090&PO=28688&PO=28689&PO=28690&PO=28691&PO=28692&PO=28693&PO=28694&PO=28695&PO=28696&PO=28697&PO=28698&PO=28699"
+            },
+            {
+              "reply": 72723,
+              "quest": 2488,
+              "teleport": 183763984,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090"
+            },
+            {
+              "reply": 72724,
+              "teleport": 183763982
+            }
+          ]
+        },
+        {
+          "message": 54245,
+          "choices": [
+            {
+              "reply": 72721,
+              "quest": 2488,
+              "takesAll": [
+                28688,
+                28689,
+                28690,
+                28691,
+                28692,
+                28693,
+                28694,
+                28695,
+                28696,
+                28697,
+                28698,
+                28699
+              ],
+              "marks": -2488090,
+              "teleport": 183763984,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue!-2488090&PO=28688&PO=28689&PO=28690&PO=28691&PO=28692&PO=28693&PO=28694&PO=28695&PO=28696&PO=28697&PO=28698&PO=28699"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: collect all twelve authentic sigils before entering; exchange once, then allow return to the clock forge. Clock destination inferred from native catalogue."
+    },
+    {
+      "npc": 6354,
+      "map": 183763984,
+      "opening": 54240,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54237,
+          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+        },
+        {
+          "quest": 2488,
+          "message": 54242,
+          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&Ue=-2488091"
+        },
+        {
+          "quest": 2488,
+          "message": 54240,
+          "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54240,
+          "choices": [
+            {
+              "reply": 72717,
+              "next": 54241,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967"
+            }
+          ]
+        },
+        {
+          "message": 54241,
+          "choices": [
+            {
+              "reply": 72715,
+              "next": 54242,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&PO>13367,1&PO>19916,0&PO>750,5&PO>13988,3&PO>29379,23&PO>397,2&PO>21217,0",
+              "marks": -2488091
+            },
+            {
+              "reply": 72716,
+              "next": 54243,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967"
+            }
+          ]
+        },
+        {
+          "message": 54242,
+          "choices": [
+            {
+              "reply": 72714,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&Ue=-2488091"
+            },
+            {
+              "reply": 72719,
+              "teleport": 183763982
+            }
+          ]
+        },
+        {
+          "message": 54243,
+          "choices": [
+            {
+              "reply": 72719,
+              "teleport": 183763982
+            }
+          ]
+        },
+        {
+          "message": 54237,
+          "choices": [
+            {
+              "reply": 72713,
+              "next": 54238,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+            }
+          ]
+        },
+        {
+          "message": 54238,
+          "choices": [
+            {
+              "reply": 72712,
+              "next": 54239
+            }
+          ]
+        },
+        {
+          "message": 54239,
+          "choices": [
+            {
+              "reply": 72711,
+              "quest": 2488,
+              "marks": -2488092,
+              "teleport": 183763982,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+            },
+            {
+              "reply": 72718,
+              "quest": 2488,
+              "marks": -2488092,
+              "teleport": 183763982,
+              "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo>18967&PO=29110"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: chest unlocks only with all current-version recipe ingredients; authentic skill 417 forges item 29110, followed by the blessing instructions."
+    },
+    {
+      "npc": 7326,
+      "map": 101450241,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101450243,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101450245,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101450247,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101451265,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101451267,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101451269,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101451271,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101452289,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101452291,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101452293,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101452295,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101453313,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101453315,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101453317,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7326,
+      "map": 101453319,
+      "opening": 54569,
+      "openings": [
+        {
+          "quest": 2488,
+          "message": 54569,
+          "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54569,
+          "choices": [
+            {
+              "reply": 73181,
+              "next": 54570,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54570,
+          "choices": [
+            {
+              "reply": 73180,
+              "next": 54571,
+              "quest": 2488,
+              "completes": 18968,
+              "params": [
+                [
+                  30,
+                  18968
+                ]
+              ],
+              "takes": 29110,
+              "gives": 29133,
+              "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096"
+            }
+          ]
+        },
+        {
+          "message": 54571,
+          "choices": [
+            {
+              "reply": 73179
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
     }
   ]
 }

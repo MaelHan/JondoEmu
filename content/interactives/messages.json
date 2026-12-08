@@ -186,7 +186,14 @@
         "hour",
         "minute"
       ],
-      "what": "the Xelor temple's clock: «O relógio indica 14:48.»"
+      "what": "the Xelor temple's clock: «O relógio indica 14:48.»",
+      "cases": [
+        {
+          "criterion": "(Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue!-2488090&PO=28688&PO=28689&PO=28690&PO=28691&PO=28692&PO=28693&PO=28694&PO=28695&PO=28696&PO=28697&PO=28698&PO=28699)|(Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090)",
+          "toMap": 204211202,
+          "toCell": 300
+        }
+      ]
     },
     {
       "map": 99091975,
@@ -1666,6 +1673,20 @@
         }
       ],
       "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "map": 183763984,
+      "element": 534983,
+      "skill": 184,
+      "message": 0,
+      "gives": [
+        {
+          "item": 29117,
+          "count": 12
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&Ue=-2488091&PO!29117&PO!29110&PO!29133&PO>13367,1&PO>19916,0&PO>750,5&PO>13988,3&PO>29379,23&PO>397,2&PO>21217,0",
+      "why": "Native central chest supplies twelve Menologium pieces after delivery and recipe check. Exact graphic/placement requires native replay."
     }
   ]
 }
