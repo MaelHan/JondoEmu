@@ -733,6 +733,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Quest 1939 (L’arme fatale) completed in the native client:** 18/18 objectives, all four sacrifice items earned in real fights and consumed through the inventory, final dialogue with Sadida, 5,249,999 XP and 87,960 kamas received. Two distinct Brotherhood quests (1938 and 1939) are now independently validated; the unidentified 17/18 legacy baseline prevents adding them a second time. Quest 1954 has been accepted. [Evidence](docs/brotherhood-towers-quest-validation.md).
 
+**Brotherhood Towers: quest 1940 completed; historical count reconciled.** La guerre des Marches: 19/19 objectives, native ambush and Arak’Imperitax victories, all four horns collected and spent, 2,624,999 XP and 43,980 kamas received. The upstream played-quest lock identifies the sole remaining ID as 1954 (Les cœurs livides). Three distinct quests have been replayed locally (1938, 1939, 1940); the total remains 17/18 (94%) and 733/1976. A quest-driven same-map NPC visibility correction passes 428 focused quest/content regressions; its native-client deployment and verification are still pending. [Evidence](docs/brotherhood-towers-quest-validation.md).
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat

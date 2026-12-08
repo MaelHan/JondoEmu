@@ -2104,6 +2104,7 @@ namespace Jondo.Unity.Server.Managers
                 return false;
             }
 
+            await using var npcChanges = CriterionActors.TrackQuestNpcs(session);
             var run = log.Start(questId);
             if (run == null) return false;
 
@@ -2673,6 +2674,7 @@ namespace Jondo.Unity.Server.Managers
             var log = Log;
             if (log == null) return;
 
+            await using var npcChanges = CriterionActors.TrackQuestNpcs(session);
             var move = log.Tick(questId, objectiveId, amount);
             if (move.Nothing) return;
 
