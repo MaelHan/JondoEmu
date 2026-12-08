@@ -16409,6 +16409,94 @@
         18933
       ],
       "why": "Win the second escort battle; the scripted fight requires the ally to survive."
+    },
+    {
+      "quest": 2487,
+      "objective": 18987,
+      "kind": "click",
+      "elements": [
+        {
+          "map": 206831621,
+          "element": 534911
+        }
+      ],
+      "afterObjectives": [
+        18938
+      ],
+      "why": "Candidate hut prop from map catalogue (cell 88); exact graphic needs native confirmation."
+    },
+    {
+      "quest": 2487,
+      "objective": 18939,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18940,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18941,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18942,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18943,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18944,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        18987
+      ],
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "quest": 2487,
+      "objective": 18949,
+      "kind": "beat",
+      "map": 88083730,
+      "monsters": [
+        7397
+      ],
+      "afterObjectives": [
+        18948
+      ],
+      "why": "Defeat the garden gnome in its solo scripted fight."
     }
   ]
 }

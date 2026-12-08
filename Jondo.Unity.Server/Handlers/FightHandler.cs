@@ -13159,6 +13159,7 @@ namespace Jondo.Unity.Server.Handlers
 
             // And the written fight it chains to (npc_fights.json «then»), ready once he is back on
             // the map if he won; a lost fight ends the chain.
+            await NpcHarvests.FightEndedAsync(session, fight.FightId, won);
             ScriptedFightHandler.FightEnded(GameState.CharacterId, fight.FightId, won);
 
             // And what the achievements count, set aside until the character is back on the map.

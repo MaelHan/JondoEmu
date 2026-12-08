@@ -1,32 +1,25 @@
-﻿# Kingdom of Amakna — restoration draft, 2026-12-08
+# Kingdom of Amakna — quest 2487 restoration draft (2026-12-08)
 
-Baseline: JondoEmu v1.0.61, public merge 95462b9. Kingdom of Amakna remains 36/38 and overall coverage remains 847/1976.
+Baseline: JondoEmu v1.0.61, public merge 95462b9. Kingdom of Amakna remains **36/38** and overall coverage **847/1976**. No played-quest lock or README completion counter changed. This branch is a reviewable draft, not a production deployment.
 
-This branch is NOT production-ready and does not award a quest completion credit. No changes were deployed to the primary server for this draft. The quest entry chain, first three field maps and both protection wave encounter definitions are authored from client data; reply edges and spawn cells are inferred and must be checked in the native client.
+## Implemented in the draft
 
-## Quest 2487 — Cultures et turpitudes
+Quest 2487, Cultures et turpitudes: acceptance and temple dialogue; three field escort maps; two protected wave fights, including retry replies; Gobergine's 100,000-kama and alternative juice paths, with inventory/payment checks and character-specific phase marks; the return conversation with Simple; Grobe gardener introduction; a candidate hut interaction; six independent deliveries of twenty resources; gardener's quiz, five-minute wrong-answer penalty and compost grant; the return to Simple, spirit reveal, controllable ally in the garden gnome fight, Silvosse's judgement and the final temple report.
 
-Prerequisites: 2486 and 2408, level >179; the Grobe leg also requires 2176 and the Pandala pact quest. Confirm the latter's exact quest ID before implementation.
-
-- 18930–18936: draft implemented. Emmy 2014, temple master 43, Simple 7159 on maps 88083730, 88085777 and 88081673. First fight template 7391 x3/3/4/4, second 7393 x4/4, protected ally template 7392. Wave timing and the ally's round-12 scripted behavior remain to be verified, along with exact dialogue order, native spawn location and quest gating. The final orchard blessing is non-combat.
-- 18937–18938: Gobergine's payment / alternative item and follow-up with Simple, then the Grobe gardener (5895). Need exact native Gobergine template, shop/payment/item behavior, map and spawn.
-- 18987: inspect the gardening hut on map 206831621; identify native element and condition.
-- 18939–18944: six quest resources (28437–28442), twenty each. NPC templates 7153–7158, five locations per region. Must implement per-character 20-minute respawn, direct random 1–2 resources or solo defender encounter (template 7395) with 2–4 resources, optional pact hints, and Grobe's ghost-seeing alteration requirement. Do not substitute unrestricted gathering or auto-complete.
-- 18945: hand over resources, correct answers, five-minute retry penalty, obtain actual compost item; verify item template.
-- 18946–18949: return to the first field; use compost, reveal spirit 7160, correct formula, then garden gnome 7161 fight (monster 7397 and controllable Simple 7396).
-- 18950–18952: Silvosse 2854, judgement scene, return to temple master; verify final 7015 reward from catalogue and inventory/currency/XP and journal persistence.
-
-## Quest 2488 — Qui nous protège du Protecteur ?
-
-Prerequisites 2487 and 2423.
-- 18953–18955: NPC 37 (183763982), protector book and Maimane 6354 (183763978).
-- 18956–18966: sigil acquisition in eleven native maps, including the individual protectors' mechanics.
-- 18967–18968: reforge Menologium, blessing of the seasons.
-- 18969–18971: Elya Wood, healing Dofus, cauldron.
-- 18972–18976: Maimane, astral combat against Silvosse, recovery, Simple's choice and final report. Verify reward 7014. All 24 objectives require native completion.
-
-Reference walkthrough: https://www.dofuspourlesnoobs.com/cultures-et-turpitudes.html . Dialogue/monster/map/quest IDs are taken from the local game catalogue and read-only world template database. No copied guide text or assets included.
+A reusable NPC harvest handler and content file implement 30 sites across six regions. It reserves a site before granting anything, uses the real inventory system for 1–2 resources or a solo encounter with 2–4 resources on victory, releases a site after a lost fight, prevents a duplicate fight reward, and imposes a 20-minute character/map/NPC-specific cooldown. Grobe sites require alteration 88. The content is disabled by the quest's actual objective/phase gates for other characters.
 
 ## Regression evidence
 
-925 selected existing Content/Quests regression tests passed, zero failed, on the draft. These tests are not proof that the newly authored objectives have been completed in a native client. Dedicated quest-level regression tests and an end-to-end native walkthrough are still required. Do not change README coverage or played-quest locks until the actual quest has finished and rewards have been observed.
+- Content/Quests tests: 928 passed, 0 failed (including three new harvest tests).
+- Harvest tests cover independent characters/sites, the exact cooldown boundary, duplicate fight completion, loss recovery, all 30 configured sites and six item IDs, and the ghost alteration requirement.
+- The primary server was not restarted or modified. The existing background native QA client was reachable, but all four dedicated Tebes QA characters lacked the prerequisite quest records. No quest progression was injected.
+
+## Outstanding native validation / known draft limitations
+
+- All reply ordering and inferred NPC cells must be checked in the native client. In particular, hut candidate 534911 and the mine floor at 207619084 are not visually verified.
+- Exact harvest encounter probability is not captured: 50% is a draft parameter. Cooldowns are kept in process memory, survive relog, and reset on a server restart. Reappearance currently relies on a refreshed actor snapshot; automatic appearance while standing still and pact hints are not implemented.
+- Simple's round-12 victory behavior in the protection fights is not explicitly implemented by this patch; the native starting spell may provide it, which must be checked. All three combat outcomes, actual reward 7015, persistence and reconnect paths require end-to-end testing.
+- Quest 2488 (Qui nous protège du Protecteur ?) remains to be restored and tested, with prerequisites 2487 and 2423.
+- Do not merge this draft as a completed area or raise coverage until both quests have been completed with observed rewards in the native client. No claims of native completion are made here.
+
+Reference for the mechanics: https://www.dofuspourlesnoobs.com/cultures-et-turpitudes.html . Template IDs are derived from the local client catalogue and read-only world database; no guide images or dialogue text are included.

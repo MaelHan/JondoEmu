@@ -3260,6 +3260,138 @@
       ],
       "alliesMustLive": true,
       "why": "Quest 2487 native monster templates; field defense. Round-12 scripted ally behavior and placement require native confirmation."
+    },
+    {
+      "npc": 7159,
+      "map": 88083730,
+      "reply": 72468,
+      "solo": true,
+      "criterion": "Qa=2487&Qo>18931&Qo<18932",
+      "monsters": [
+        {
+          "monster": 7391,
+          "grade": 0
+        },
+        {
+          "monster": 7391,
+          "grade": 0
+        },
+        {
+          "monster": 7391,
+          "grade": 0
+        }
+      ],
+      "waves": [
+        {
+          "turns": 2,
+          "monsters": [
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            }
+          ]
+        },
+        {
+          "turns": 2,
+          "monsters": [
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            },
+            {
+              "monster": 7391,
+              "grade": 0
+            }
+          ]
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7392,
+          "grade": 0
+        }
+      ],
+      "alliesMustLive": true,
+      "why": "Quest 2487 native monster templates; field defense. Round-12 scripted ally behavior and placement require native confirmation."
+    },
+    {
+      "npc": 7161,
+      "map": 88083730,
+      "reply": 72621,
+      "solo": true,
+      "criterion": "Qa=2487&Qo>18948&Qo<18949",
+      "monsters": [
+        {
+          "monster": 7397,
+          "grade": 0
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7396,
+          "grade": 0
+        }
+      ],
+      "alliesPlayed": true,
+      "why": "Garden gnome native encounter; verify placement and ally control."
+    },
+    {
+      "npc": 7161,
+      "map": 88083730,
+      "reply": 72627,
+      "solo": true,
+      "criterion": "Qa=2487&Qo>18948&Qo<18949",
+      "monsters": [
+        {
+          "monster": 7397,
+          "grade": 0
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7396,
+          "grade": 0
+        }
+      ],
+      "alliesPlayed": true,
+      "why": "Garden gnome native encounter; verify placement and ally control."
     }
   ]
 }
