@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -359,7 +359,8 @@ namespace Jondo.Unity.Server.Network
                             byte[] linea = ConnectionProtocol.Push(Op.Kti,
                                 ConnectionProtocol.BuildChatLine(GameState.CharacterName,
                                     GameState.CharacterId, sessionAccountId, text, channel,
-                                    ChatLinks.Of(text, GameState.MapId)));
+                                    ChatLinks.Of(text, GameState.MapId),
+                                    StaffIdentity.PublicStaffMessage(StaffIdentity.RankOf(sessionAccountId), channel)));
                             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream, linea);
 
                             // And to the others, by the channel (ChatChannels). The line is the same

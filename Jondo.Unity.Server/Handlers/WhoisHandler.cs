@@ -83,7 +83,7 @@ namespace Jondo.Unity.Server.Handlers
                 .Var(7, character.Id)
                 .Var(8, character.ServerId)
                 .Var(9, character.AccountId)
-                .Var(10, PlayerRole);
+                .Var(10, (int)StaffIdentity.RankOf(character.AccountId));
             if (alliance != null) lqe.Msg(11, AllianceProtocol.Block(alliance));
             if (guild != null) lqe.Msg(12, GuildProtocol.GuildBlock(guild));
             return lqe.Var(13, -1).Str(14, character.Name).Build();
