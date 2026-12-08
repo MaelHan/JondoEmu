@@ -127280,6 +127280,839 @@
         }
       ],
       "why": "Village pyrotechnician directs the character to the real native recipe."
+    },
+    {
+      "npc": 4133,
+      "map": 220988422,
+      "opening": 50954,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18962&Qf=2446&HA=80&PO=28688&Ue=-2488062",
+          "message": 54340
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18962&Qf=2446&HA=80&PO=28688&Ue=-2488061",
+          "message": 54347
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18962&Qf=2446&HA=80&PO=28688&Ue=-2488060",
+          "message": 54345
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18962&Qf=2446&HA=80&PO=28688",
+          "message": 50954
+        }
+      ],
+      "lines": [
+        {
+          "message": 50954,
+          "choices": [
+            {
+              "reply": 72849,
+              "next": 54345,
+              "quest": 2488,
+              "marks": -2488060,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695"
+            }
+          ]
+        },
+        {
+          "message": 54345,
+          "choices": [
+            {
+              "reply": 72853,
+              "next": 54346,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&PO=29024"
+            },
+            {
+              "reply": 72850,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&PO!29024"
+            }
+          ]
+        },
+        {
+          "message": 54346,
+          "choices": [
+            {
+              "reply": 72852,
+              "next": 54347,
+              "quest": 2488,
+              "marks": -2488061,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&PO=29024"
+            }
+          ]
+        },
+        {
+          "message": 54347,
+          "choices": [
+            {
+              "reply": 72851
+            }
+          ]
+        },
+        {
+          "message": 54340,
+          "choices": [
+            {
+              "reply": 72847,
+              "next": 54341,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488062&PO=29024"
+            },
+            {
+              "reply": 72846,
+              "next": 54341,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488062"
+            }
+          ]
+        },
+        {
+          "message": 54341,
+          "choices": [
+            {
+              "reply": 72844,
+              "next": 54342,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&PO=28691"
+            },
+            {
+              "reply": 72845
+            }
+          ]
+        },
+        {
+          "message": 54342,
+          "choices": [
+            {
+              "reply": 72843,
+              "next": 54343,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&PO=28691"
+            }
+          ]
+        },
+        {
+          "message": 54343,
+          "choices": [
+            {
+              "reply": 72842,
+              "next": 54344,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488062&PO=28691"
+            }
+          ]
+        },
+        {
+          "message": 54344,
+          "choices": [
+            {
+              "reply": 72841,
+              "quest": 2488,
+              "completes": 18962,
+              "params": [
+                [
+                  30,
+                  18962
+                ]
+              ],
+              "gives": 28695,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488062&PO=28691"
+            }
+          ]
+        }
+      ],
+      "why": "Hecate asks for the real flyswatter and a native solo Moskito victory; the thunder sigil is also required. Dialogue order and encounter composition need native replay."
+    },
+    {
+      "npc": 7171,
+      "map": 220988422,
+      "opening": 54352,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18962&Qf=2446&HA=80&PO=28688&Ue=-2488061&Ue!-2488062",
+          "message": 54352
+        }
+      ],
+      "lines": [
+        {
+          "message": 54352,
+          "choices": [
+            {
+              "reply": 72862,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488061&Ue!-2488062&POE29024"
+            },
+            {
+              "reply": 72863,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488061&Ue!-2488062&PO=29024&POX29024"
+            },
+            {
+              "reply": 72864,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488061&Ue!-2488062&PO!29024"
+            }
+          ]
+        }
+      ],
+      "why": "Moskito only starts the fight with equipped authentic weapon 29024."
+    },
+    {
+      "npc": 3229,
+      "map": 215744780,
+      "opening": 23560,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29105",
+          "message": 54563
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29102&Ue=-2488080&PO!29105",
+          "message": 54547
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29103&Ue=-2488082&PO!29105",
+          "message": 54553
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29104&Ue=-2488081&PO!29105",
+          "message": 54558
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688",
+          "message": 23560
+        }
+      ],
+      "lines": [
+        {
+          "message": 23560,
+          "choices": [
+            {
+              "reply": 73131,
+              "next": 54527,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=0&PO!29102&PO!29103&PO!29104&PO!29100"
+            },
+            {
+              "reply": 73154,
+              "next": 54546,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29102&PO!29105&PO>29101,49"
+            },
+            {
+              "reply": 73153,
+              "next": 54551,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29102&PO!29105&PO<29101,50"
+            },
+            {
+              "reply": 73138,
+              "next": 54533,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=2&PO!29102&PO!29103&PO!29104&PO!29100"
+            },
+            {
+              "reply": 73160,
+              "next": 54552,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29103&PO!29105&PO>29101,24"
+            },
+            {
+              "reply": 73159,
+              "next": 54556,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29103&PO!29105&PO<29101,25"
+            },
+            {
+              "reply": 73147,
+              "next": 54539,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=1&PO!29102&PO!29103&PO!29104&PO!29100"
+            },
+            {
+              "reply": 73167,
+              "next": 54557,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29104&PO!29105&PO>29101,99"
+            },
+            {
+              "reply": 73166,
+              "next": 54562,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29104&PO!29105&PO<29101,100"
+            }
+          ]
+        },
+        {
+          "message": 54563,
+          "choices": [
+            {
+              "reply": 73168
+            }
+          ]
+        },
+        {
+          "message": 54527,
+          "choices": [
+            {
+              "reply": 73130,
+              "next": 54528
+            }
+          ]
+        },
+        {
+          "message": 54528,
+          "choices": [
+            {
+              "reply": 73129,
+              "next": 54529
+            }
+          ]
+        },
+        {
+          "message": 54529,
+          "choices": [
+            {
+              "reply": 73128,
+              "next": 54530
+            }
+          ]
+        },
+        {
+          "message": 54530,
+          "choices": [
+            {
+              "reply": 73127,
+              "next": 54531
+            }
+          ]
+        },
+        {
+          "message": 54531,
+          "choices": [
+            {
+              "reply": 73126,
+              "next": 54532
+            }
+          ]
+        },
+        {
+          "message": 54532,
+          "choices": [
+            {
+              "reply": 73125,
+              "quest": 2488,
+              "gives": 29100,
+              "alsoGives": [
+                29102
+              ],
+              "buyPrice": 666,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=0&PO!29102&PO!29103&PO!29104&PO!29100"
+            },
+            {
+              "reply": 73124
+            }
+          ]
+        },
+        {
+          "message": 54551,
+          "choices": []
+        },
+        {
+          "message": 54546,
+          "choices": [
+            {
+              "reply": 73152,
+              "next": 54547,
+              "quest": 2488,
+              "takes": 29101,
+              "takesCount": 50,
+              "marks": -2488080,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29102&PO!29105&Ue!-2488080&PO>29101,49"
+            }
+          ]
+        },
+        {
+          "message": 54547,
+          "choices": [
+            {
+              "reply": 73151,
+              "next": 54548
+            }
+          ]
+        },
+        {
+          "message": 54548,
+          "choices": [
+            {
+              "reply": 73150,
+              "next": 54549
+            }
+          ]
+        },
+        {
+          "message": 54549,
+          "choices": [
+            {
+              "reply": 73149,
+              "next": 54550
+            }
+          ]
+        },
+        {
+          "message": 54550,
+          "choices": [
+            {
+              "reply": 73148,
+              "quest": 2488,
+              "gives": 29105,
+              "takes": 29102,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29102&PO!29105&Ue=-2488080"
+            }
+          ]
+        },
+        {
+          "message": 54533,
+          "choices": [
+            {
+              "reply": 73137,
+              "next": 54534
+            }
+          ]
+        },
+        {
+          "message": 54534,
+          "choices": [
+            {
+              "reply": 73136,
+              "next": 54535
+            }
+          ]
+        },
+        {
+          "message": 54535,
+          "choices": [
+            {
+              "reply": 73135,
+              "next": 54536
+            }
+          ]
+        },
+        {
+          "message": 54536,
+          "choices": [
+            {
+              "reply": 73134,
+              "next": 54537
+            }
+          ]
+        },
+        {
+          "message": 54537,
+          "choices": [
+            {
+              "reply": 73133,
+              "next": 54538
+            }
+          ]
+        },
+        {
+          "message": 54538,
+          "choices": [
+            {
+              "reply": 73132,
+              "quest": 2488,
+              "gives": 29100,
+              "alsoGives": [
+                29103
+              ],
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=2&PO!29102&PO!29103&PO!29104&PO!29100"
+            }
+          ]
+        },
+        {
+          "message": 54556,
+          "choices": []
+        },
+        {
+          "message": 54552,
+          "choices": [
+            {
+              "reply": 73158,
+              "next": 54553,
+              "quest": 2488,
+              "takes": 29101,
+              "takesCount": 25,
+              "marks": -2488082,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29103&PO!29105&Ue!-2488082&PO>29101,24"
+            }
+          ]
+        },
+        {
+          "message": 54553,
+          "choices": [
+            {
+              "reply": 73157,
+              "next": 54554
+            }
+          ]
+        },
+        {
+          "message": 54554,
+          "choices": [
+            {
+              "reply": 73156,
+              "next": 54555
+            }
+          ]
+        },
+        {
+          "message": 54555,
+          "choices": [
+            {
+              "reply": 73155,
+              "quest": 2488,
+              "gives": 29105,
+              "takes": 29103,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29103&PO!29105&Ue=-2488082"
+            }
+          ]
+        },
+        {
+          "message": 54539,
+          "choices": [
+            {
+              "reply": 73146,
+              "next": 54540
+            }
+          ]
+        },
+        {
+          "message": 54540,
+          "choices": [
+            {
+              "reply": 73145,
+              "next": 54541
+            }
+          ]
+        },
+        {
+          "message": 54541,
+          "choices": [
+            {
+              "reply": 73144,
+              "next": 54542
+            }
+          ]
+        },
+        {
+          "message": 54542,
+          "choices": [
+            {
+              "reply": 73143,
+              "next": 54543
+            }
+          ]
+        },
+        {
+          "message": 54543,
+          "choices": [
+            {
+              "reply": 73142,
+              "next": 54544
+            }
+          ]
+        },
+        {
+          "message": 54544,
+          "choices": [
+            {
+              "reply": 73141,
+              "next": 54545
+            }
+          ]
+        },
+        {
+          "message": 54545,
+          "choices": [
+            {
+              "reply": 73140,
+              "quest": 2488,
+              "gives": 29100,
+              "alsoGives": [
+                29104
+              ],
+              "buyPrice": 666,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&Ps=1&PO!29102&PO!29103&PO!29104&PO!29100"
+            },
+            {
+              "reply": 73139
+            }
+          ]
+        },
+        {
+          "message": 54562,
+          "choices": []
+        },
+        {
+          "message": 54557,
+          "choices": [
+            {
+              "reply": 73165,
+              "next": 54558,
+              "quest": 2488,
+              "takes": 29101,
+              "takesCount": 100,
+              "marks": -2488081,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29104&PO!29105&Ue!-2488081&PO>29101,99"
+            }
+          ]
+        },
+        {
+          "message": 54558,
+          "choices": [
+            {
+              "reply": 73164,
+              "next": 54559
+            }
+          ]
+        },
+        {
+          "message": 54559,
+          "choices": [
+            {
+              "reply": 73163,
+              "next": 54560
+            }
+          ]
+        },
+        {
+          "message": 54560,
+          "choices": [
+            {
+              "reply": 73162,
+              "next": 54561
+            }
+          ]
+        },
+        {
+          "message": 54561,
+          "choices": [
+            {
+              "reply": 73161,
+              "quest": 2488,
+              "gives": 29105,
+              "takes": 29104,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29104&PO!29105&Ue=-2488081"
+            }
+          ]
+        }
+      ],
+      "why": "Djaul alignment-based pledge, native demon stone and souls, exact quota hand-in and persistent post-payment marker."
+    },
+    {
+      "npc": 3229,
+      "map": 187957516,
+      "opening": 54520,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29105&Ue=-2488070",
+          "message": 54518
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29105&Ue!-2488070&Ue=-2488071",
+          "message": 54519
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29105",
+          "message": 54520
+        }
+      ],
+      "lines": [
+        {
+          "message": 54520,
+          "choices": [
+            {
+              "reply": 73119,
+              "next": 54521,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105"
+            },
+            {
+              "reply": 73123,
+              "next": 54524,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105"
+            }
+          ]
+        },
+        {
+          "message": 54521,
+          "choices": [
+            {
+              "reply": 73118,
+              "next": 54522
+            }
+          ]
+        },
+        {
+          "message": 54522,
+          "choices": [
+            {
+              "reply": 73117,
+              "next": 54523
+            }
+          ]
+        },
+        {
+          "message": 54523,
+          "choices": [
+            {
+              "reply": 73116,
+              "quest": 2488,
+              "thenNpc": 4301,
+              "thenLine": 54565,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105",
+              "marks": -2488071
+            }
+          ]
+        },
+        {
+          "message": 54524,
+          "choices": [
+            {
+              "reply": 73122,
+              "next": 54525
+            }
+          ]
+        },
+        {
+          "message": 54525,
+          "choices": [
+            {
+              "reply": 73121,
+              "next": 54526
+            }
+          ]
+        },
+        {
+          "message": 54526,
+          "choices": [
+            {
+              "reply": 73120,
+              "quest": 2488,
+              "thenNpc": 4301,
+              "thenLine": 54565,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105",
+              "marks": -2488071
+            }
+          ]
+        },
+        {
+          "message": 54519,
+          "choices": [
+            {
+              "reply": 73116,
+              "quest": 2488,
+              "thenNpc": 4301,
+              "thenLine": 54565,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105"
+            }
+          ]
+        },
+        {
+          "message": 54518,
+          "choices": [
+            {
+              "reply": 73115,
+              "quest": 2488,
+              "completes": 18966,
+              "params": [
+                [
+                  30,
+                  18966
+                ]
+              ],
+              "gives": 28699,
+              "takes": 29105,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105&Ue=-2488070"
+            }
+          ]
+        }
+      ],
+      "why": "Djaul obtains the defeated Solar witness before the real sigil can be taken."
+    },
+    {
+      "npc": 4301,
+      "map": 187957516,
+      "opening": 54565,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO=29105&Ue!-2488070&Ue=-2488071",
+          "message": 54565
+        }
+      ],
+      "lines": [
+        {
+          "message": 54565,
+          "choices": [
+            {
+              "reply": 73174,
+              "next": 54566,
+              "criterion": "Ue=-2488071"
+            },
+            {
+              "reply": 73173,
+              "next": 54567,
+              "criterion": "Ue=-2488071"
+            }
+          ]
+        },
+        {
+          "message": 54566,
+          "choices": [
+            {
+              "reply": 73172,
+              "quest": 2488,
+              "thenNpc": 3229,
+              "thenLine": 54518,
+              "marks": -2488070,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105&Ue=-2488071"
+            }
+          ]
+        },
+        {
+          "message": 54567,
+          "choices": [
+            {
+              "reply": 73175,
+              "quest": 2488,
+              "thenNpc": 3229,
+              "thenLine": 54518,
+              "marks": -2488070,
+              "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105&Ue=-2488071"
+            }
+          ]
+        }
+      ],
+      "why": "Solar acknowledges the victory and witnesses Djaul seal."
     }
   ]
 }
