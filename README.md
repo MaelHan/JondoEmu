@@ -753,6 +753,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood quest 1954: Solar defeated and Bethel rooms 1-4 cleared in the native client (8 December 2026).** Both QA clients displayed victory against Solar in fight #1001 after Necronyx and the Nadir phase. The heart interaction and Sram dialogue persisted; the Bethel entrance consumed its key, and all four preliminary rooms were won with verified map transitions. Bethel boss fight #1006 ended in defeat after the allied Dagon died; a second attempt was started. The final boss, heart, report and rewards are not yet certified. Validated counts remain 17/18 and 733/1976.
 
+**Brotherhood quest 1954: native Bethel retry and controlled-summon QA correction (8 December 2026).** Fight #1007 ended in defeat after the allied Dagon died. Fight #1008 was exercised with both background QA clients; normal enemies were defeated and revived, but the boss remained unmarked and no victory was certified. The new source change extends the existing local-only QA turn policy to directly controlled summons of the exact selected participants, not autonomous, foreign or enemy actors; 28 focused tests passed. The change is published on the contribution branch (f77f4f4), not deployed on the active server. The native journal remains at 13 objectives and the area/global totals remain 17/18 and 733/1976.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
