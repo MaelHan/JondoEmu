@@ -126787,6 +126787,329 @@
         }
       ],
       "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
+    },
+    {
+      "npc": 4292,
+      "map": 220466176,
+      "opening": 54476,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688",
+          "message": 54476
+        }
+      ],
+      "lines": [
+        {
+          "message": 54476,
+          "choices": [
+            {
+              "reply": 73059,
+              "next": 54477,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688&PO!28697"
+            }
+          ]
+        },
+        {
+          "message": 54477,
+          "choices": [
+            {
+              "reply": 73058,
+              "next": 54478
+            }
+          ]
+        },
+        {
+          "message": 54478,
+          "choices": [
+            {
+              "reply": 73057,
+              "quest": 2488,
+              "marks": -2488050,
+              "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688&PO!28697"
+            }
+          ]
+        }
+      ],
+      "why": "Raval sets the challenge in the fourth Crimson Dawn room."
+    },
+    {
+      "npc": 4292,
+      "map": 220468224,
+      "opening": 54427,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688&Ue=-2488050",
+          "message": 54427
+        }
+      ],
+      "lines": [
+        {
+          "message": 54427,
+          "choices": [
+            {
+              "reply": 73013,
+              "next": 54452,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688&PO!28697&Ue=-2488050"
+            }
+          ]
+        },
+        {
+          "message": 54452,
+          "choices": [
+            {
+              "reply": 73012,
+              "next": 54453
+            }
+          ]
+        },
+        {
+          "message": 54453,
+          "choices": [
+            {
+              "reply": 72969,
+              "next": 54462
+            }
+          ]
+        },
+        {
+          "message": 54462,
+          "choices": [
+            {
+              "reply": 73041,
+              "next": 54463
+            },
+            {
+              "reply": 72985,
+              "next": 54463
+            }
+          ]
+        },
+        {
+          "message": 54463,
+          "choices": [
+            {
+              "reply": 72987,
+              "next": 54464,
+              "quest": 2488,
+              "completes": 18964,
+              "params": [
+                [
+                  30,
+                  18964
+                ]
+              ],
+              "takes": 14635,
+              "takesCount": 500,
+              "gives": 28697,
+              "criterion": "Qa=2488&Qo>18955&Qo<18964&PO=28688&PO!28697&Ue=-2488050&PO>14635,499"
+            },
+            {
+              "reply": 72988
+            }
+          ]
+        },
+        {
+          "message": 54464,
+          "choices": [
+            {
+              "reply": 72986
+            }
+          ]
+        }
+      ],
+      "why": "Raval demands 500 nuggets after the Crimson Dawn challenge; awards the authentic sigil only on payment. Reply order inferred."
+    },
+    {
+      "npc": 1286,
+      "map": 54161193,
+      "opening": 7706,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&Ue=-2488051",
+          "message": 53966
+        }
+      ],
+      "lines": [
+        {
+          "message": 7706,
+          "choices": [
+            {
+              "reply": 72350,
+              "next": 53965,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue!-2488051"
+            },
+            {
+              "reply": 7846
+            }
+          ]
+        },
+        {
+          "message": 53965,
+          "choices": [
+            {
+              "reply": 72349,
+              "next": 53966,
+              "quest": 2488,
+              "buyPrice": 1000,
+              "marks": -2488051,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue!-2488051"
+            },
+            {
+              "reply": 72351
+            }
+          ]
+        },
+        {
+          "message": 53966,
+          "choices": [
+            {
+              "reply": 72348
+            }
+          ]
+        }
+      ],
+      "why": "Sakai agent takes the actual 1000-kama fee once, with a persistent commission."
+    },
+    {
+      "npc": 4128,
+      "map": 54161193,
+      "opening": 54297,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&Ue=-2488052&PO=29011",
+          "message": 54300
+        },
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&Ue=-2488051",
+          "message": 54297
+        }
+      ],
+      "lines": [
+        {
+          "message": 54297,
+          "choices": [
+            {
+              "reply": 72786,
+              "next": 54298
+            },
+            {
+              "reply": 72785,
+              "next": 54298
+            }
+          ]
+        },
+        {
+          "message": 54298,
+          "choices": [
+            {
+              "reply": 72784,
+              "next": 54299
+            }
+          ]
+        },
+        {
+          "message": 54299,
+          "choices": [
+            {
+              "reply": 72787,
+              "quest": 2488,
+              "marks": -2488052,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488051"
+            },
+            {
+              "reply": 72783,
+              "quest": 2488,
+              "marks": -2488052,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488051"
+            }
+          ]
+        },
+        {
+          "message": 54300,
+          "choices": [
+            {
+              "reply": 72791,
+              "next": 54301,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488052&Ue=-2488053&PO=29011"
+            }
+          ]
+        },
+        {
+          "message": 54301,
+          "choices": [
+            {
+              "reply": 72790,
+              "next": 54302,
+              "quest": 2488,
+              "completes": 18958,
+              "params": [
+                [
+                  30,
+                  18958
+                ]
+              ],
+              "takes": 29011,
+              "gives": 28691,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488052&Ue=-2488053&PO=29011"
+            }
+          ]
+        },
+        {
+          "message": 54302,
+          "choices": [
+            {
+              "reply": 72789
+            }
+          ]
+        }
+      ],
+      "why": "Ulgrude only rewards a successfully used storm-hunter fairy after the village consultation."
+    },
+    {
+      "npc": 388,
+      "map": 14421249,
+      "opening": 1697,
+      "openings": [
+        {
+          "quest": 2488,
+          "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&Ue=-2488052",
+          "message": 1697
+        }
+      ],
+      "lines": [
+        {
+          "message": 1697,
+          "choices": [
+            {
+              "reply": 72793,
+              "next": 54305,
+              "quest": 2488,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488052"
+            }
+          ]
+        },
+        {
+          "message": 54305,
+          "choices": [
+            {
+              "reply": 72792,
+              "quest": 2488,
+              "marks": -2488053,
+              "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488052"
+            }
+          ]
+        }
+      ],
+      "why": "Village pyrotechnician directs the character to the real native recipe."
     }
   ]
 }

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Text.Json;
 using System.IO;
 using Jondo.Unity.Launcher;
@@ -71,5 +71,45 @@ public sealed class AmaknaProtectorContinuationTests
         Assert.Equal(28690,reward.GetProperty("gives").GetInt32());
         Assert.Equal(18957,reward.GetProperty("completes").GetInt32());
         for(int j=0;j<4;j++)Assert.Contains($"PO={29420+j}",reward.GetProperty("criterion").GetString()!);
+    }
+    [Fact]
+    public void Ulgrude_requires_paid_summons_and_real_used_fairy()
+    {
+        var fee=Choice(1286,54161193,53965,72349);
+        Assert.Equal(1000,fee.GetProperty("buyPrice").GetInt32());
+        Assert.Equal(-2488051,fee.GetProperty("marks").GetInt32());
+        var reward=Choice(4128,54161193,54301,72790);
+        Assert.Equal(29011,reward.GetProperty("takes").GetInt32());
+        Assert.Equal(28691,reward.GetProperty("gives").GetInt32());
+        Assert.Equal(18958,reward.GetProperty("completes").GetInt32());
+        Assert.Contains("Ue=-2488053",reward.GetProperty("criterion").GetString()!);
+        var bench=Assert.Single(Rows("interactives/workshops.json","stations"),r=>r.GetProperty("map").GetInt64()==14421249 && r.GetProperty("element").GetInt32()==455978);
+        Assert.Contains(bench.GetProperty("skills").EnumerateArray(),x=>x.GetInt32()==151);
+    }
+
+    [Fact]
+    public void Storm_fairy_gives_its_actual_marker_but_unknown_visual_items_are_not_consumed()
+    {
+        var effects=new Jondo.Unity.Server.DatabaseManager.ItemEffectData[] {
+            new(){EffectId=237,DiceSide=28523}, new(){EffectId=209,DiceSide=1,Value=29011}, new(){EffectId=350}, new(){EffectId=3003} };
+        Assert.Equal(new[]{(29011,1)},Jondo.Unity.Server.Handlers.BonusItemHandler.GivenItems(effects,29010));
+        Assert.Null(Jondo.Unity.Server.Handlers.BonusItemHandler.GivenItems(effects,29012));
+    }
+
+    [Fact]
+    public void Raval_requires_challenge_and_five_hundred_nuggets_after_boss()
+    {
+        var challenge=Choice(4292,220466176,54478,73057);
+        Assert.Equal(-2488050,challenge.GetProperty("marks").GetInt32());
+        var reward=Choice(4292,220468224,54463,72987);
+        Assert.Equal(14635,reward.GetProperty("takes").GetInt32());
+        Assert.Equal(500,reward.GetProperty("takesCount").GetInt32());
+        Assert.Equal(28697,reward.GetProperty("gives").GetInt32());
+        Assert.Equal(18964,reward.GetProperty("completes").GetInt32());
+        Assert.Contains("Ue=-2488050",reward.GetProperty("criterion").GetString()!);
+        Assert.Contains("PO>14635,499",reward.GetProperty("criterion").GetString()!);
+        var exit=Assert.Single(Rows("world/dungeon_exits.json","exits"),r=>r.GetProperty("dungeon").GetInt32()==136);
+        Assert.Equal(220467200,exit.GetProperty("bossRoom").GetInt32());
+        Assert.Equal(220468224,exit.GetProperty("room").GetInt32());
     }
 }
