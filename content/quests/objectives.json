@@ -13659,10 +13659,10 @@
    "objective": 9152,
    "quest": 1593,
    "kind": "click",
-   "elements": [{"map": 145489920, "element": 475976}],
+   "elements": [{"map": 145489920, "element": 486714}],
    "gives": [{"item": 15873, "count": 1}],
    "afterObjectives": [9151],
-   "why": "«Recupera la hoja de leyenda» (885431): «cliquez sur l'appareil au fond du temple» (Dofus pour les noobs, «Prisonniers du temps»); the device 475976 (the element 9151 names; 9151 itself is the visit to the Temple of Time at [4,2], closed on arrival) hands over the Lame de Legende (15873) and closes the objective."
+   "why": "«Recupera la hoja de leyenda» (885431): «cliquez sur l'appareil au fond du temple» (Dofus pour les noobs, «Prisonniers du temps»); the native device 486714 at cell 329 (the older objective data names 475976; 9151 itself is the visit to the Temple of Time at [4,2], closed on arrival) hands over the Lame de Legende (15873) and closes the objective."
   },
   {
    "objective": 9131,
