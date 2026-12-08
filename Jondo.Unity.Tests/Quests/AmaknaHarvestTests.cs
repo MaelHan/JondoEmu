@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using Jondo.Unity.Launcher;
@@ -37,6 +38,8 @@ public sealed class AmaknaHarvestTests
         var site = Site();
         Assert.True(state.TryReserve(11,site));
         state.BindFight(11,5,site);
+        Assert.Equal(site,state.ForFight(11,5));
+        Assert.Null(state.ForFight(12,5));
         Assert.Null(state.TakeFight(12,5));
         Assert.Equal(site,state.TakeFight(11,5));
         Assert.Null(state.TakeFight(11,5));
@@ -46,6 +49,23 @@ public sealed class AmaknaHarvestTests
         Assert.Equal(site,state.TakeFight(11,6));
         state.Complete(11,site);
         Assert.False(state.Available(11,site));
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void Protector_reward_replaces_the_native_drop_instead_of_stacking(int count)
+    {
+        var loot = new Dictionary<int,int> { [28437] = 1, [23891] = 2 };
+        var own = new Dictionary<int,int> { [28437] = 1, [23891] = 2 };
+        NpcHarvests.ApplyReward(Site(),loot,own,count);
+        Assert.Equal(count,loot[28437]);
+        Assert.Equal(count,own[28437]);
+        Assert.Equal(2,loot[23891]);
+        Assert.Equal(2,own[23891]);
+        NpcHarvests.ApplyReward(Site(),loot,own,count);
+        Assert.Equal(count,loot[28437]);
     }
 
     [Fact]
@@ -77,4 +97,3 @@ public sealed class AmaknaHarvestTests
         Assert.True(NpcHarvests.Visible(1,1,0));
     }
 }
-
