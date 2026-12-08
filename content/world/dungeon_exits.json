@@ -712,6 +712,7 @@
    "npc": 798,
    "replies": [2946],
    "why": "The Sandy Castle: after Mob the Sponge the winners stand in «Sandy Castle - Exit» (193730560), where Yglu (798) congratulates them (3290, 3291) and «Salir corriendo» (2946) leaves. The win went straight to the entrance and the exit room (objective 5525 of 896) was never seen. INFERRED cell: next to him. Dofus pour les noobs («Donjon en mousse»)."
-  }
+  },
+    {"dungeon": 136, "bossRoom": 220467200, "room": 220468224, "cell": 314, "npc": 6382, "replies": [65837], "why": "Native sixth map of Crimson Dawn and catalogue exit reply; boss victory leads to the post-boss room."}
   ]
 }

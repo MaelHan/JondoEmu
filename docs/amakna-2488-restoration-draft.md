@@ -42,3 +42,13 @@ Test setup: dedicated boosted QA character, admin travel, ordinary lunar pebble 
 - All target quest objectives and sigils were acquired via native game interactions, not admin grants. The QA client was driven without taking foreground. Ordinary QA preparation items and travel shortcuts are disclosed above.
 
 Quest 2488 is now 9/24 native objectives, not completed. Kingdom of Amakna remains 37/38; no coverage increase.
+
+
+## Native continuation (8 December 2026, 20:07)
+
+- Ulgrude: restored the agent's persistent 1,000-kama commission, the protector briefing, Fedar Tifis's consultation and the native pyrotechnic bench (map 14421249, element 455978). All three conversations were played; the fee was deducted exactly once. The protector appeared after re-entering the map. Using the actual workshop, the QA character crafted item 29010 and spent all five ingredient quantities (12/12/12/2/2). The storm-fairy item conversion handler is implemented and covered by a focused test; the actual use and sigil handover remain unverified. The visual firework effect is not yet reproduced.
+- Raval: restored the challenge and 500-nugget exchange plus the catalogue's post-boss room. Entered Crimson Dawn through the guardian using real key 26039; won rooms 1-4 and observed their native transitions. Accepted Raval's challenge in room 4. The final boss fight exceeded the pilot's bounded attempt; no final victory or sigil credited. The post-boss route, exact inferred dialogue variants and nugget exchange still need native validation.
+- QA shortcuts: ordinary crafting materials, key and nuggets provided to the dedicated QA character; map travel shortcuts used outside the dungeon. No quest objective or sigil was granted. Native input stayed in the background.
+- 12/12 targeted Amakna protector tests passed. The full publish regression reported GiftTests.A_gift_is_listed_and_handed_to_whoever_takes_it failing; the new executable has not been deployed. Authored content was hot-reloaded after backup. No claim of full regression success.
+
+Quest 2488 remains 9/24 objectives verified, with no completion credit. Amakna remains 37/38. No README coverage increase. Draft only.
