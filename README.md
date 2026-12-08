@@ -747,6 +747,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood quest 1954: native two-client party verified; QA-only party clock correction (8 December 2026).** The second real native client joined Solar fight #1011 successfully, but the existing solo-only turn policy caused both background clients to auto-pass and lose. The new opt-in clock protects only the exact configured local PvM QA party (and preserves the original solo behavior); normal/mixed/remote/PvP fights remain unchanged. All 44 targeted regressions and all 7,955 release-gate tests passed. The corrected server binary is deployed. Native boss victories and rewards remain unverified, so the area/global counts stay 17/18 and 733/1976.
 
+**Brotherhood quest 1954: Solar defeated and Bethel rooms 1-4 cleared in the native client (8 December 2026).** Both QA clients displayed victory against Solar in fight #1001 after Necronyx and the Nadir phase. The heart interaction and Sram dialogue persisted; the Bethel entrance consumed its key, and all four preliminary rooms were won with verified map transitions. Bethel boss fight #1006 ended in defeat after the allied Dagon died; a second attempt was started. The final boss, heart, report and rewards are not yet certified. Validated counts remain 17/18 and 733/1976.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
