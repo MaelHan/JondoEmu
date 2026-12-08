@@ -115,3 +115,11 @@ Quest 2488 now has 16/24 persisted objectives, all twelve sigils and a blessed s
 - Regression: 59 targeted tests passed including 8 new Flovoraison content checks. Full 8,256-suite passed earlier in the same session before later content changes; not claimed for the final draft. All played interactions and victories used the dedicated boosted background QA client; travel shortcuts and ordinary key/gear/profession/material fixtures only, no target objective, quest-item reward or victory injection. Source content and live content differ in the untested final draft.
 
 Saved native journal: 2488 17/24, 2489 4/8. Quest 2446 complete, verified rewards; historical overlap uncertain. Amakna remains 37/38; global 848/1976. No premature count or reward credit.
+
+
+## Belladone regression and Flovoraison handover (8 December 2026, 22:53)
+
+- Reproduced the lethal island swap from the preceding native defeat using the real arena 223875078, player cell 233, boss cell 165. The existing grade-2 phase spell 23793 could not leave the island when the direct path was obstructed. A regression test failed before the fix (boss remained at 165).
+- Restricted the correction to Belladone's phase teleport: select an available adjacent cell in clockwise priority around the targeted opponent (247 in the reproduced scenario), retain the player's position and ordinary end-of-turn vulnerability. No invulnerability or instant-kill glyph was removed.
+- 36/36 focused combat and quest tests passed after the correction. The first full publish attempt then exposed an authored dialogue failure: Elya Wood's quest 2489 handover was only available on 54575, rather than also on the declared line 54708. Added the declared alternate re-entry line with the same guarded quest start; preserved the already-played initial dialogue. 32/32 authored dialogue, binding and Flovoraison tests passed afterward.
+- Clockwise landing and alternate dialogue are tested in the engine/content, not yet replayed live. The first full release attempt is not green; deployment requires a new complete passing gate and native replay. Coverage remains 848/1976 globally, Amakna 37/38. No final quest or reward claim.

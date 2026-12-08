@@ -29973,6 +29973,22 @@
         ]
       },
       {
+        "message": 54708,
+        "choices": [
+          {
+            "reply": 73183,
+            "startsQuest": 2489,
+            "criterion": "Qa=2488&Qo>18969&Qo<18970&Qa!2489&Qf!2489&PO=737&PO=694&PO=739&PO=7754&PO=7114&PO=7115&PO=27803",
+            "params": [
+              [
+                34,
+                2489
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "message": 54593,
         "choices": []
       }
@@ -29985,7 +30001,7 @@
       },
       {
         "criterion": "Qa=2488&Qo>18969&Qo<18970&Qa!2489&Qf!2489&PO=737&PO=694&PO=739&PO=7754&PO=7114&PO=7115&PO=27803",
-        "message": 54575
+        "message": 54708
       },
       {
         "criterion": "Qa=2489&Qo<18983&PO=27803",
