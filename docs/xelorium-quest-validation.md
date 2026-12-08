@@ -101,3 +101,12 @@ Native Vortex replies 23381, 23392, 23391, 23389, 23390, 23388, 23387 reached ma
 The upstream content lock already counted 26 other Xelorium quests; 1582 and 1601 were the only absent IDs. Add only the completed 1582, leaving 1601 pending a continuous replay.
 
 Regression gate: 30 focused PlayedQuestContent, XeloriumQuestContent and DimensionDungeon tests passed, zero failed. No server executable or combat timer was changed for this run.
+
+
+## Continuous native replay of quest 1601 (8 December 2026)
+
+**Xelorium complete (8 December 2026): 28/28 (100%).** Quest 1601 (Les sables du temps) replayed from acceptance through all 21 objectives, including a new Vortex victory in fight #1024 on round 47, the actual dungeon exit and the Elvis solo fight, then the final reward. Both formerly missing quests 1582 and 1601 now have continuous native completion evidence. Total validated coverage: **736/1976 (37.2%)**.
+
+Only the dedicated QA character’s prior segmented 1601 completion was reset via the existing GM forget command; other completed quests were preserved. All 21 objectives were replayed in order using real conversations, the pedestal and hiding-place interactions, a normal key-consuming Vortex entry, five waves and a real victory (fight #1024, round 47), automatic arrival at the exit map, its dialogue passage and the native solo fight against monster 3877. Returned via the dialogue and received 5,249,999 XP, 87,960 kamas, 50 Orichors (15206) and five reward items (15717). Completion persisted at 2026-12-08T11:23:21. The dedicated QA character was boosted and one ordinary key was supplied; QA travel shortcuts were used between ordinary quest locations, not to the Vortex exit. No quest objectives, completion or rewards were injected. The exact official boss-phase timing remains a separate combat-fidelity review item.
+
+Final replay regression gate: 30 focused PlayedQuestContent, XeloriumQuestContent and DimensionDungeon tests passed, zero failed. No server executable or combat timer was changed for this run.

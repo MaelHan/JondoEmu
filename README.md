@@ -632,7 +632,7 @@ played through.
 | Srambad | `█████████░` **94%** | 31/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
 | Wanted Notices | `███░░░░░░░` **32%** | 26/82 |
-| Xelorium | `██████████` **96%** | 27/28 |
+| Xelorium | `██████████` **100%** | 28/28 |
 | Enurado | `████████░░` **76%** | 25/33 |
 | Incarnam | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
@@ -655,7 +655,7 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.2%** | **735/1976** |
+| **All quests** | **37.2%** | **736/1976** |
 <!-- quest-status:end -->
 
 **Xelorium native validation checkpoint (8 December 2026):** quests 1591, 1592, 1595 and 1596 replayed through rewards. Quest 1601 completed all 21 objectives including its solo scripted fight and rewards in segmented native QA; the Vortex dungeon victory is still unverified because the exit was reached with a QA travel shortcut. Quest 1582 remains pending. Fully validated coverage stays **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
@@ -669,6 +669,8 @@ played through.
 **Xelorium final-chain checkpoint (8 December 2026):** quest 1582 accepted and first three of eight objectives verified. Entered the Eye of Vortex through Tessie Oude using one ordinary key. Vortex victory and final rewards remain unverified; coverage stays **26/28 (93%)** and **734/1976 (37.1%)** overall.
 
 **Xelorium quest 1582 completed (8 December 2026): 27/28 (96%).** La verite est au fond du puits, all eight objectives and final rewards verified. The native Vortex fight #1023 was won on round 30 after five waves, followed by the actual exit, well passage and god Xelor dialogue. Global coverage increases to **735/1976 (37.2%)**. Quest 1601 has prior segmented objective/reward evidence and the shared Vortex victory now verified, but a continuous quest replay remains outstanding.
+
+**Xelorium complete (8 December 2026): 28/28 (100%).** Quest 1601 (Les sables du temps) replayed from acceptance through all 21 objectives, including a new Vortex victory in fight #1024 on round 47, the actual dungeon exit and the Elvis solo fight, then the final reward. Both formerly missing quests 1582 and 1601 now have continuous native completion evidence. Total validated coverage: **736/1976 (37.2%)**.
 
 **Xelorium continuation (8 December 2026):** four additional historically credited prerequisites (1583, 1584, 1585, 1586; 25 objectives) were completed in the native client, including the five XLII waves and final rewards. Quest 1579 is active at 1/4; its laboratory NPC is missing. Coverage remains **26/28 (93%)** and **734/1976 (37.1%)**. [Validation details](docs/xelorium-quest-validation.md).
 
