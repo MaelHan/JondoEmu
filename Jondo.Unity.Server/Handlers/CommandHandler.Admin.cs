@@ -161,6 +161,7 @@ namespace Jondo.Unity.Server.Handlers
             {
                 case ".who": await WhoAsync(stream, channel); break;
                 case ".whoami": await WhoisAsync(stream, SessionContext.Current, channel); break;
+                case ".staffform": await StaffFormAsync(stream, rest, channel); break;
                 case ".whois": await WithPlayerAsync(stream, command, rest, channel, (s, name) => WhoisAsync(stream, s, channel)); break;
                 case ".where": await WhereAsync(stream, rest, channel); break;
                 case ".mapinfo": await MapInfoAsync(stream, channel); break;

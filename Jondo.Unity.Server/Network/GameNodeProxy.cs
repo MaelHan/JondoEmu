@@ -342,7 +342,7 @@ namespace Jondo.Unity.Server.Network
                             // A monster group shared goes as its id alone: what it is goes with the
                             // line, for the clients that draw the link (ChatLinks).
                             byte[] linea = ConnectionProtocol.Push(Op.Kti,
-                                ConnectionProtocol.BuildChatLine(GameState.CharacterName,
+                                ConnectionProtocol.BuildChatLine(StaffIdentity.DisplayName(GameState.CharacterName, StaffIdentity.RankOf(sessionAccountId)),
                                     GameState.CharacterId, sessionAccountId, text, channel,
                                     ChatLinks.Of(text, GameState.MapId)));
                             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream, linea);

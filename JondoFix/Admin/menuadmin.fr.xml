@@ -18,6 +18,10 @@
 
     <!-- ═══ Modération ═══ -->
     <item type="menu" label="&lt;color=#7fd0ff&gt;Modération&lt;/color&gt;">
+      <item type="menu" label="Apparence du staff (sur soi)">
+        <item type="sendcommand" label="Activer la forme du grade" command="staffform on @%p"/>
+        <item type="sendcommand" label="Revenir a mon apparence normale" command="staffform off @%p"/>
+      </item>
       <item type="static" label="Déplacements"/>
       <item type="sendcommand" label="Me téléporter vers %p" command="goto @%p" help="Va sur la carte et la case de %p"/>
       <item type="sendcommand" label="Amener %p vers moi" command="summon @%p" help="Téléporte %p sur ma case"/>
