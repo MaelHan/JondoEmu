@@ -1,4 +1,6 @@
-# Evil Forest native-client validation — 2026-12-07
+# Evil Forest native-client validation — 2026-12-07 to 2026-12-08
+
+The chronological report below records tests performed on Dofus Infinite before porting to JondoEmu main. This upstream contribution excludes local QA-only clock and client-input changes. Fork totals in the historical entries include Sidimote; the proposed upstream tally adds only one Evil Forest quest to its 3/4 baseline.
 
 ## Persistent journal and rewards
 
@@ -201,3 +203,7 @@ Director Grunob 6903 was defeated at 16:06:05; dialogue completed 18462 and awar
 **Quest 2451 evidence:** 00:13:48 capture and objective 18571; 00:13:52 arrival 18572; 00:13:56 key 26333 consumed and dungeon entry 18573; objective 18581 persisted; room victories 1-5 at 00:15:24, 00:15:54, 00:16:13, 00:16:21 and 00:20:10; boss objective 18575 persisted; dialogue replies 68023/68024/68025 completed 18576 at 00:20:11. The parent quest 2446 objective 18502 was also verified by the native runner. The dedicated test client played the actual fight, including the six-elemental-Rage unlock and ordinary spell casts, using a local boosted QA character. The earlier capture net and initial encounter-state fixes were already published, and now the capture is confirmed in-game.
 
 **Limits:** normal travel was shortened and the ordinary net/key supplied in earlier QA; the quest itself, capture, combat wins, journal completion and final rewards were earned in the client. Corrected the QA controller spellbar page selection and elemental state mapping during this run; these are local test-harness fixes, not player-facing server changes. The previously noted same-map refresh defect remains in the historical Ocre chain. Exact official parity and upstream acceptance are not implied. The background QA-only turn implementation remains on contrib/evil-forest; the main documentation does not merge divergent engine changes. Historical partial checkpoints above are retained and superseded by this completion.
+
+## Upstream integration validation (2026-12-08)
+
+Ported onto JondoEmu main at `5efc61810830300c0d56269717039e576c7b441b`, without the local QA clock or input modifications. 292 selected quest and regression tests plus 39 MapInformationService tests passed (331 total, no failures or skips). The original four native-client completions were recorded on Dofus Infinite; they were not replayed end-to-end on the port. The README proposes a net increase of one quest on the upstream baseline.

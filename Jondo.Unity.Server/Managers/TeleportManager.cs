@@ -21,6 +21,8 @@ namespace Jondo.Unity.Server.Managers
         public int InteractiveType { get; init; }
         public int SkillId { get; init; }
 
+        public IReadOnlyList<int>? MarkerSkills { get; init; }
+
         /// <summary>
         /// What the client calls the skill, a row of its SkillNamesDataRoot -- "Pasar al pasillo",
         /// "Dirigirse a los calabozos" -- instead of the skill's own name; 0 for the skill's.
@@ -29,6 +31,7 @@ namespace Jondo.Unity.Server.Managers
 
         public long DestinationMapId { get; init; }
         public int DestinationCellId { get; init; }
+        public bool AllowBorderLanding { get; init; }
         public string SourceVersion { get; init; } = "";
         public string Confidence { get; init; } = "";
 
@@ -520,34 +523,45 @@ namespace Jondo.Unity.Server.Managers
                 quitados++;
             }
 
+            static InteractiveTeleport Route(Passage passage) => new()
+            {
+                SourceMapId = passage.SourceMapId,
+                ElementId = (int)passage.ElementId,
+                NpcId = passage.NpcId,
+                SourceCellId = passage.SourceCell,
+                GfxId = passage.GfxId,
+                InteractiveType = passage.InteractiveType,
+                SkillId = passage.SkillId,
+                MarkerSkills = passage.MarkerSkills,
+                DestinationMapId = passage.DestinationMapId,
+                DestinationCellId = passage.DestinationCell,
+                AllowBorderLanding = passage.AllowBorderLanding,
+                Criterion = passage.Criterion ?? "",
+                InsteadMapId = passage.InsteadMapId,
+                InsteadCellId = passage.InsteadCell,
+                InsteadWhen = passage.InsteadWhen ?? "",
+                Refusal = passage.Refusal,
+                RefusalType = passage.RefusalType,
+                SourceVersion = "Jondo Studio",
+                Confidence = "authored",
+            };
+
             foreach (var fila in nuestros.Rows)
             {
                 var passage = fila.Value.Value;
                 int elemento = (int)passage.ElementId;
 
-                Descolgar(passage.SourceMapId, elemento);
+                var ruta = Route(passage);
 
-                var ruta = new InteractiveTeleport
+                // The element's further rows, each with its criterion: the first that holds leads.
+                var cola = ruta;
+                foreach (var otra in passage.Alternatives ?? Array.Empty<Passage>())
                 {
-                    SourceMapId = passage.SourceMapId,
-                    ElementId = elemento,
-                    NpcId = passage.NpcId,
-                    SourceCellId = passage.SourceCell,
-                    GfxId = passage.GfxId,
-                    InteractiveType = passage.InteractiveType,
-                    SkillId = passage.SkillId,
-                    DestinationMapId = passage.DestinationMapId,
-                    DestinationCellId = passage.DestinationCell,
-                    Criterion = passage.Criterion ?? "",
-                    InsteadMapId = passage.InsteadMapId,
-                    InsteadCellId = passage.InsteadCell,
-                    InsteadWhen = passage.InsteadWhen ?? "",
-                    Refusal = passage.Refusal,
-                    RefusalType = passage.RefusalType,
-                    SourceVersion = "Jondo Studio",
-                    Confidence = "authored",
-                };
+                    cola.Otherwise = Route(otra);
+                    cola = cola.Otherwise;
+                }
 
+                Descolgar(ruta.SourceMapId, elemento);
                 byElement[(ruta.SourceMapId, ruta.ElementId)] = ruta;
 
                 if (!byMap.TryGetValue(ruta.SourceMapId, out var lista))

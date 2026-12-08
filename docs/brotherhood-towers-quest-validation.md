@@ -1,5 +1,7 @@
 # Brotherhood Towers: native-client validation
 
+This chronological report documents Dofus Infinite native gameplay before the upstream port. Earlier checkpoints are superseded by the final completion of quest 1954. Seventeen quests were already counted upstream; five of those were replayed locally, and the final missing quest was completed. The upstream contribution excludes the local QA-only launcher, clock and synthetic input modifications described in historical entries. The historical fork total is not the current upstream total.
+
 **Towers of the Brotherhood of the Forgotten (8 December 2026): native QA started.** Quest 1938 (La colère des dieux) is completed, 4/4 objectives, 656,249 XP received. The existing 17/18 (94%) legacy count is unchanged until its unidentified quest IDs are reconciled. The final goddess dialogue required leaving and re-entering the map; same-map conditional NPC refresh is still a defect to investigate. [Native validation report](docs/brotherhood-towers-quest-validation.md).
 
 Quest 1938: Elya Wood replies 36151/36147, temple statue element 511686 (map 183763970) to map 188219392, objectives 13470, 13471 and 13472, then goddess Feca replies 36239/36238/36236 after re-entry. Completion persisted at 00:24:40 local time; observed XP delta 656249, kamas delta 0. No forced completion or reward injection. Dedicated boosted QA character and travel shortcuts used.
@@ -121,3 +123,7 @@ The primary client was restarted and its normal character-selection flow complet
 - The new single-target heal regression verifies that healing the Dagon adjacent to invulnerable Bethel does not damage Bethel or its owner. All 30 focused tests passed. The previously deployed release gate passed 7,960 tests.
 - The dedicated boosted QA character played the final retry solo in the background. The auxiliary client could not be restored and was not necessary. Staff travel shortcuts were limited to already won rooms during retries; no victory, quest flag or reward was injected.
 - The upstream lock at 23dbb40316668876865a18b097cd59cab556da2f identifies 1954 as the sole missing category-42 quest. All 17 previous entries are retained, with exactly one addition: area 18/18, global 734/1976. Earlier checkpoint notes are superseded by this final result.
+
+## Upstream integration validation (2026-12-08)
+
+Ported to upstream main at `beb30e9`, preserving existing upstream content. The selected quest, Solar/Bethel combat and played-quest content tests passed: 338 passed, zero failures or skips. The local-only launcher, QA clock and input changes are excluded. Native completion of the missing quest 1954 and the five replayed quests was recorded on Dofus Infinite; the upstream port has not been replayed end-to-end in the native client. Current upstream progress moves from 820/1976 to 821/1976, with the Brotherhood Towers category moving from 17/18 to 18/18.

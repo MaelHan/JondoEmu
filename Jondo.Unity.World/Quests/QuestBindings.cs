@@ -82,6 +82,14 @@ namespace Jondo.Unity.World.Quests
         /// («anyOrder»), for a type the engine closes on its own (go and see, bring).
         /// </summary>
         Order,
+
+        /// <summary>
+        /// Any quest in <see cref="QuestBinding.Quests"/> finishing closes this objective; with
+        /// <see cref="QuestBinding.Starts"/> set, starting any of those quests also launches that
+        /// quest when the character may take it (Frigost's daily village harvest and craft
+        /// meta-quests 1268 and 1269).
+        /// </summary>
+        Quests,
     }
 
     /// <summary>
@@ -119,8 +127,14 @@ namespace Jondo.Unity.World.Quests
         /// only drives the quest marker; talking never completes the fight or reply.</summary>
         public int NpcId { get; init; }
 
+        /// <summary>One of these personal consequences is rolled after a successful click.</summary>
+        public IReadOnlyList<QuestClickOutcome> ClickOutcomes { get; init; } = Array.Empty<QuestClickOutcome>();
+
         /// <summary>The map to arrive on, for <see cref="QuestBindingKind.Enter"/>.</summary>
         public long MapId { get; init; }
+
+        /// <summary>Exact native dungeon combat maps for a multi-room beat objective.</summary>
+        public IReadOnlyList<long> FightMaps { get; init; } = Array.Empty<long>();
 
         /// <summary>The monster to beat, for <see cref="QuestBindingKind.Beat"/>.</summary>
         public int MonsterId { get; init; }
@@ -131,9 +145,15 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public IReadOnlyList<int> AnyOfMonsters { get; init; } = System.Array.Empty<int>();
 
-        /// <summary>Whether one of the monsters this fight objective names is among those beaten.</summary>
+        /// <summary>When true, the entire specified encounter must be beaten in one fight, not any one of its members.</summary>
+        public bool AllMonsters { get; init; }
+
+        /// <summary>Whether the specified monster or set of monsters matches the encounter.</summary>
         public bool NamesOneOf(System.Func<int, bool> beaten)
-            => MonsterId != 0 ? beaten(MonsterId) : System.Linq.Enumerable.Any(AnyOfMonsters, beaten);
+            => MonsterId != 0 ? beaten(MonsterId)
+                : AnyOfMonsters.Count > 0 && (AllMonsters
+                    ? System.Linq.Enumerable.All(AnyOfMonsters, beaten)
+                    : System.Linq.Enumerable.Any(AnyOfMonsters, beaten));
 
         /// <summary>
         /// The elements that finish it. Any one of them, not all.
@@ -287,6 +307,31 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public bool Lost { get; init; }
 
+        /// <summary>
+        /// A fight that advances the quest either way («orDefeat»): winning or losing against
+        /// <see cref="MonsterId"/> both close the objective, and <see cref="WinMarks"/> /
+        /// <see cref="LoseMarks"/> record which outcome happened so later dialogues can branch on it.
+        /// </summary>
+        public bool OrDefeat { get; init; }
+
+        /// <summary>
+        /// A mark recorded among the character's used elements when this beat binding closes on a win
+        /// («winMarks»). Unlike <see cref="Marks"/>, the objective still ticks.
+        /// </summary>
+        public int WinMarks { get; init; }
+
+        /// <summary>
+        /// A mark recorded among the character's used elements when this beat binding closes on a
+        /// defeat («loseMarks»), with <see cref="Lost"/> or <see cref="OrDefeat"/>.
+        /// </summary>
+        public int LoseMarks { get; init; }
+
+        /// <summary>Whether a won fight can close this beat binding.</summary>
+        public bool ClosesOnWin => Kind == QuestBindingKind.Beat && !Lost;
+
+        /// <summary>Whether a lost fight can close this beat binding.</summary>
+        public bool ClosesOnDefeat => Kind == QuestBindingKind.Beat && (Lost || OrDefeat);
+
         /// <summary>The quest this element HANDS OUT, when an NPC does not give it.</summary>
         /// <remarks>
         /// There are quests that start by pressing something, not by talking: «Mort au rat» starts at the
@@ -305,10 +350,23 @@ namespace Jondo.Unity.World.Quests
         public int ThenStarts { get; init; }
 
         /// <summary>
+        /// The quests whose finish closes this objective and, when <see cref="Starts"/> is set,
+        /// whose start launches <see cref="Starts"/>, for <see cref="QuestBindingKind.Quests"/>.
+        /// </summary>
+        public IReadOnlyList<int> Quests { get; init; } = Array.Empty<int>();
+
+        /// <summary>
         /// The item gathered, for <see cref="QuestBindingKind.Gather"/>; the book read, for a
         /// <see cref="QuestBindingKind.Read"/> with no element.
         /// </summary>
         public int ItemId { get; init; }
+
+        /// <summary>
+        /// How many of the gathered quest item must be in the inventory before the free-text
+        /// objective closes. Usually one; Champallucination needs twenty fungus remains.
+        /// A single kill must not count as collecting all twenty.
+        /// </summary>
+        public int GatherCount { get; init; } = 1;
 
         /// <summary>
         /// The objectives whose being done closes it, for <see cref="QuestBindingKind.Objectives"/>;
@@ -441,6 +499,13 @@ namespace Jondo.Unity.World.Quests
         public bool OverridesMap { get; init; }
 
         /// <summary>
+        /// A talk whose NPC is gone from the map the objective carries: «Ve a ver a Ripley Scott» sends
+        /// the player to a cabin he has vanished from, so arriving there closes it. The engine would
+        /// close a talk on its own, so without the word a row on one is taken for a second way to end it.
+        /// </summary>
+        public bool NpcAway { get; init; }
+
+        /// <summary>
         /// The fight pressing one of its elements starts, for a «beat» row whose monsters are not
         /// on the map («fight»), or null: the Purple Dofus's stele of «Como alma en pena» takes the
         /// character to a labyrinth room as the soulless mummy, to face the age-old minogolem.
@@ -564,6 +629,21 @@ namespace Jondo.Unity.World.Quests
     /// </summary>
     public sealed record QuestBindingLots(int Token, int Count, int Each, IReadOnlyList<int> AnyOf);
 
+    /// <summary>A single consequence of a completed personal click. Exactly one action per outcome.</summary>
+    public sealed record QuestClickOutcome(int Item, int Monster, int Grade, long ToMap, int ToCell)
+    {
+        public bool Valid => (Item > 0 ? 1 : 0) + (Monster > 0 ? 1 : 0) + (ToMap > 0 ? 1 : 0) == 1
+                             && Item >= 0 && Monster >= 0 && ToMap >= 0
+                             && (Monster == 0 || Grade >= 1)
+                             && (ToMap == 0 || ToCell is >= 0 and < 560);
+
+        public static QuestClickOutcome? Pick(IReadOnlyList<QuestClickOutcome> outcomes, Func<int,int> roll)
+        {
+            if (outcomes.Count == 0) return null;
+            return outcomes[roll(outcomes.Count)];
+        }
+    }
+
     /// <summary>What pressing an element of a trail («within») does.</summary>
     public enum QuestTrail
     {
@@ -625,7 +705,21 @@ namespace Jondo.Unity.World.Quests
                 ? rows
                 : (IReadOnlyList<QuestBinding>)Array.Empty<QuestBinding>();
 
+        /// <summary>The «quests» rows whose companion quest launches when <paramref name="questId"/> starts.</summary>
+        public IReadOnlyList<QuestBinding> StartedByQuest(int questId)
+            => _startedByQuest.TryGetValue(questId, out var rows)
+                ? rows
+                : (IReadOnlyList<QuestBinding>)Array.Empty<QuestBinding>();
+
+        /// <summary>The «quests» rows whose objective closes when <paramref name="questId"/> finishes.</summary>
+        public IReadOnlyList<QuestBinding> ClosedByQuest(int questId)
+            => _closedByQuest.TryGetValue(questId, out var rows)
+                ? rows
+                : (IReadOnlyList<QuestBinding>)Array.Empty<QuestBinding>();
+
         private readonly Dictionary<long, List<QuestBinding>> _startedOn = new Dictionary<long, List<QuestBinding>>();
+        private readonly Dictionary<int, List<QuestBinding>> _startedByQuest = new Dictionary<int, List<QuestBinding>>();
+        private readonly Dictionary<int, List<QuestBinding>> _closedByQuest = new Dictionary<int, List<QuestBinding>>();
 
         public void Add(QuestBinding binding)
         {
@@ -643,6 +737,24 @@ namespace Jondo.Unity.World.Quests
                 if (!_startedOn.TryGetValue(binding.MapId, out var starting))
                     _startedOn[binding.MapId] = starting = new List<QuestBinding>();
                 starting.Add(binding);
+            }
+
+            if (binding.Kind == QuestBindingKind.Quests && binding.Quests.Count > 0)
+            {
+                foreach (int sibling in binding.Quests)
+                {
+                    if (sibling == 0) continue;
+                    if (!_closedByQuest.TryGetValue(sibling, out var closing))
+                        _closedByQuest[sibling] = closing = new List<QuestBinding>();
+                    if (!closing.Contains(binding)) closing.Add(binding);
+
+                    if (binding.Starts != 0)
+                    {
+                        if (!_startedByQuest.TryGetValue(sibling, out var starting))
+                            _startedByQuest[sibling] = starting = new List<QuestBinding>();
+                        if (!starting.Contains(binding)) starting.Add(binding);
+                    }
+                }
             }
 
             // Only an element to click is the quest's own, drawn and pressed as such; the elements
@@ -848,12 +960,17 @@ namespace Jondo.Unity.World.Quests
                 Kind = Kind(row),
                 NpcId = Int(row, "npc"),
                 MapId = Long(row, "map"),
+                FightMaps = row.TryGetProperty("fightMaps", out var fightMaps) && fightMaps.ValueKind == JsonValueKind.Array
+                    ? fightMaps.EnumerateArray().Where(v => v.TryGetInt64(out _)).Select(v => v.GetInt64()).ToArray()
+                    : Array.Empty<long>(),
                 MonsterId = Int(row, "monster"),
                 AnyOfMonsters = row.TryGetProperty("monsters", out var anyOf) && anyOf.ValueKind == JsonValueKind.Array
                     ? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(
                         System.Linq.Enumerable.Where(anyOf.EnumerateArray(), m => m.ValueKind == JsonValueKind.Number),
                         m => m.GetInt32()))
                     : System.Array.Empty<int>(),
+                AllMonsters = row.TryGetProperty("allMonsters", out var allMonsters) && allMonsters.ValueKind == JsonValueKind.True,
+                ClickOutcomes = ReadClickOutcomes(row),
                 Elements = elements,
                 Props = props,
                 AfterElement = Int(row, "afterElement"),
@@ -878,8 +995,12 @@ namespace Jondo.Unity.World.Quests
                 Unarmed = row.TryGetProperty("unarmed", out var unarmed) && unarmed.ValueKind == JsonValueKind.True,
                 Alone = row.TryGetProperty("alone", out var aloneRow) && aloneRow.ValueKind == JsonValueKind.True,
                 Lost = row.TryGetProperty("lost", out var lost) && lost.ValueKind == JsonValueKind.True,
+                OrDefeat = row.TryGetProperty("orDefeat", out var orDefeat) && orDefeat.ValueKind == JsonValueKind.True,
+                WinMarks = Int(row, "winMarks"),
+                LoseMarks = Int(row, "loseMarks"),
                 Starts = Int(row, "starts"),
                 ThenStarts = Int(row, "thenStarts"),
+                Quests = Ints(row, "quests"),
                 AfterObjectives = Ints(row, "afterObjectives"),
                 Criterion = row.TryGetProperty("criterion", out var criterion) && criterion.ValueKind == JsonValueKind.String
                     ? criterion.GetString() ?? ""
@@ -905,7 +1026,9 @@ namespace Jondo.Unity.World.Quests
                 AllMaps = row.TryGetProperty("all", out var allMaps) && allMaps.ValueKind == JsonValueKind.True,
                 OverridesMap = row.TryGetProperty("overridesMap", out var overrides)
                                && overrides.ValueKind == JsonValueKind.True,
+                NpcAway = row.TryGetProperty("npcAway", out var away) && away.ValueKind == JsonValueKind.True,
                 ItemId = Int(row, "item"),
+                GatherCount = Math.Max(1, Int(row, "count")),
                 SkillId = skill == 0 ? QuestBinding.DefaultSkill : skill,
                 Fight = row.TryGetProperty("fight", out var fight) && fight.ValueKind == JsonValueKind.Object
                     ? new QuestBindingFight(
@@ -934,6 +1057,21 @@ namespace Jondo.Unity.World.Quests
         /// The kind a row declares. Click when it says nothing, because it is the commonest and
         /// because the field was added after the first rows were written.
         /// </summary>
+        private static IReadOnlyList<QuestClickOutcome> ReadClickOutcomes(JsonElement row)
+        {
+            if (!row.TryGetProperty("clickOutcomes", out var list) || list.ValueKind != JsonValueKind.Array)
+                return Array.Empty<QuestClickOutcome>();
+            var result = new List<QuestClickOutcome>();
+            foreach (var value in list.EnumerateArray())
+            {
+                if (value.ValueKind != JsonValueKind.Object) continue;
+                var outcome = new QuestClickOutcome(Int(value, "item"), Int(value, "monster"),
+                    Math.Max(1, Int(value, "grade")), Long(value, "toMap"), Int(value, "toCell"));
+                if (outcome.Valid) result.Add(outcome);
+            }
+            return result;
+        }
+
         private static QuestBindingKind Kind(JsonElement row)
         {
             if (!row.TryGetProperty("kind", out var value) || value.ValueKind != JsonValueKind.String)
@@ -951,6 +1089,7 @@ namespace Jondo.Unity.World.Quests
                 "reply" => QuestBindingKind.Reply,
                 "use" => QuestBindingKind.Use,
                 "order" => QuestBindingKind.Order,
+                "quests" => QuestBindingKind.Quests,
                 _ => QuestBindingKind.Click,
             };
         }

@@ -97,6 +97,7 @@ namespace Jondo.Unity.Server.Handlers
         public static async Task InteractAsync(GameSession session, Game.NpcGenericActionRequest request)
         {
             using var context = SessionContext.Push(session);
+            session.State.CloseDocument();
             var stream = session.Stream;
             if (await MarketplaceHandler.ModeAsync(session, request)) return;
             var (action, mapId, contextualId) = request;
@@ -129,6 +130,17 @@ namespace Jondo.Unity.Server.Handlers
 
             if (action == Npcs.Trade || action == Npcs.TradeCosmetics)
             {
+                // Hel Munster's native client defaults to his first (trade) action even with
+                // the Cours Forestiere objective active. Make the quest conversation reachable
+                // through that action only while his interview is actually pending; the next
+                // click after the interview opens the usual shop again.
+                if (action == Npcs.Trade && npc.NpcId == 176 && mapId == 149946368L
+                    && Quests.Log?.Active(1879) == true
+                    && Quests.Log.ObjectiveDone(12657) == false)
+                {
+                    await OpenDialogAsync(session, npc, mapId);
+                    return;
+                }
                 await OpenShopAsync(stream, npc);
                 return;
             }
@@ -1056,6 +1068,9 @@ namespace Jondo.Unity.Server.Handlers
         /// </summary>
         private static bool ItsQuestIsOpenToHim(Jondo.Unity.World.Content.DialogueChoice choice)
         {
+            // A reply that draws one of several quests is open while any of them is: Darwin
+            // Chester's volunteer reply, hidden once none of his five hunts can be taken.
+            if (choice.StartsQuestOneOf.Count > 0) return choice.DrawQuest(Managers.Quests.MayTake) != 0;
             int quest = choice.StartsQuest != 0 ? choice.StartsQuest : choice.BeforeQuest;
             if (quest == 0) return true;
             var diario = SessionContext.State.Quests;
@@ -1385,6 +1400,8 @@ namespace Jondo.Unity.Server.Handlers
             var stream = session.Stream;
             long reply = request.ReplyId;
 
+            if (await ReadingItemHandler.ReplyToNoticeAsync(session, request.ReplyId)) return;
+
             if (await DungeonHandler.TryResumeAsync(stream, reply)) return;
             if (await DungeonHandler.TryCallPartyAsync(stream, reply)) return;
 
@@ -1424,6 +1441,8 @@ namespace Jondo.Unity.Server.Handlers
                 // And the quest it hands over, first: the prince of Wey's «À votre service» starts
                 // «Le Pwince Monseigneuw» and the fight against the fat tofu at once, and the fight's
                 // first objective has to be in hand when the fight ends.
+                if (fightChoice != null && fightChoice.StartsQuestOneOf.Count > 0)
+                    fightChoice = fightChoice.Drawn(fightChoice.DrawQuest(Managers.Quests.MayTake));
                 if (fightChoice != null && fightChoice.StartsQuest != 0)
                     await Managers.Quests.StartAsync(session, fightChoice.StartsQuest);
                 // Or the quest it ends there and then, with nothing paid: Gobatchef's goblins called
@@ -1436,7 +1455,7 @@ namespace Jondo.Unity.Server.Handlers
                 await CloseAsync(session);
                 // The fight itself, started as every written fight is: at his level when the row
                 // says so, with its incarnation, waves and quest rules, and what it chains to.
-                await ScriptedFightHandler.StartAsync(stream, npcFight, SessionContext.State.MapId);
+                await ScriptedFightHandler.StartAsync(session, npcFight, session.MapId);
                 return;
             }
 
@@ -1487,7 +1506,7 @@ namespace Jondo.Unity.Server.Handlers
                 if (sentence == 0)
                 {
                     await CloseAsync(session);
-                    if (then is { } where) await TeleportHandler.ToMapAsync(stream, where.Map, where.Cell);
+                    if (then is { } where) await TeleportHandler.ToMapAsync(session, where.Map, where.Cell);
                     return;
                 }
                 SessionContext.State.OpenDialogueMessage = sentence;
@@ -1560,7 +1579,7 @@ namespace Jondo.Unity.Server.Handlers
             if (banker != null && reply == banker.Consult)
             {
                 CerrarConversacion();
-                await BankHandler.OpenAsync(stream);
+                await BankHandler.OpenAsync(session);
                 return;
             }
 
@@ -1591,7 +1610,7 @@ namespace Jondo.Unity.Server.Handlers
                         await GiveFromReplyAsync(stream, exitChoice);
                 }
                 await CloseAsync(session);
-                await TeleportHandler.ToMapAsync(stream, dungeonExit);
+                await TeleportHandler.ToMapAsync(session, dungeonExit);
                 return;
             }
 
@@ -1617,51 +1636,43 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
-            // Is it the answer that accepts an offer that was read? Then there is no NPC involved:
-            // the question was asked by a notice, and accepting it is what records having read it. It
-            // is checked here because the ioy arrives loose, without saying where it came from.
-            var oferta = Readables.ByAcceptReply(reply);
-            if (oferta != null)
+            // A reply that hands over one of several quests draws it now, among those this character
+            // may take, and goes on as if it named that one: Darwin Chester's random hunt.
+            if (elegidaAhora != null && elegidaAhora.StartsQuestOneOf.Count > 0)
             {
-                if (SessionContext.State.ElementsUsed.Add(oferta.Value.Element))
-                {
-                    DatabaseManager.RememberElement(GameState.CharacterId, oferta.Value.Element);
-                }
+                int drawn = elegidaAhora.DrawQuest(Managers.Quests.MayTake);
+                Console.WriteLine($"[NPC] Reply {reply} draws quest {drawn} out of {string.Join(",", elegidaAhora.StartsQuestOneOf)}.");
+                elegidaAhora = elegidaAhora.Drawn(drawn);
+            }
 
-                Console.WriteLine($"[Readables] Offer of element {oferta.Value.Element} accepted.");
-                await CloseAsync(stream);
+            // What the reply hands over all at once (Nibe Lula's samples): check all of them before
+            // charging kamas or leaving any mark, so a refused payment never consumes items or marks.
+            if (elegidaAhora != null && elegidaAhora.TakesAll.Count > 0
+                && elegidaAhora.TakesAll.Any(i => Managers.Equipment.HowMany(i) < elegidaAhora.TakesCount))
+            {
+                var falta = elegidaAhora.RefusedNext == 0 ? null
+                    : NpcDialogues.For(SessionContext.State.OpenDialogueNpcId, SessionContext.State.OpenDialogueMapId)
+                                  ?.Line(elegidaAhora.RefusedNext);
+                if (falta == null)
+                {
+                    await CloseAsync(stream);
+                    return;
+                }
+                SessionContext.State.OpenDialogueMessage = falta.Message;
+                await PreguntarAsync(session, falta.Message, LasQueTocan(falta),
+                                     Npcs.TemplateOf(SessionContext.State.OpenDialogueNpcId), falta);
+                Console.WriteLine($"[NPC] Reply {reply}: something to hand over is missing; line {falta.Message}.");
                 return;
             }
 
-            // What the reply hands over all at once (Nibe Lula's samples): all of them, or the line
-            // that says one is missing and nothing else -- no objective, no quest.
-            if (elegidaAhora != null && elegidaAhora.TakesAll.Count > 0)
+            // A reply that both charges kamas and takes an item must verify the item (and its quest
+            // gate, if any) before charging kamas.
+            if (elegidaAhora != null && elegidaAhora.Takes != 0
+                && (Managers.Equipment.HowMany(elegidaAhora.Takes) < elegidaAhora.TakesCount
+                    || (elegidaAhora.StartsQuest != 0 && !ItsQuestIsOpenToHim(elegidaAhora))))
             {
-                if (elegidaAhora.TakesAll.Any(i => Managers.Equipment.HowMany(i) < elegidaAhora.TakesCount))
-                {
-                    var falta = elegidaAhora.RefusedNext == 0 ? null
-                        : NpcDialogues.For(SessionContext.State.OpenDialogueNpcId, SessionContext.State.OpenDialogueMapId)
-                                      ?.Line(elegidaAhora.RefusedNext);
-                    if (falta == null)
-                    {
-                        await CloseAsync(stream);
-                        return;
-                    }
-                    SessionContext.State.OpenDialogueMessage = falta.Message;
-                    await PreguntarAsync(session, falta.Message, LasQueTocan(falta),
-                                         Npcs.TemplateOf(SessionContext.State.OpenDialogueNpcId), falta);
-                    Console.WriteLine($"[NPC] Reply {reply}: something to hand over is missing; line {falta.Message}.");
-                    return;
-                }
-                // A door's reply hands them over only once the door has opened, below: Lorkos keeps
-                // the two relics with the key, and a door that stays shut -- no key, the week's
-                // keyring entry spent -- must not keep them.
-                if (elegidaAhora.Door.Length == 0) await TakeAllAsync(stream, elegidaAhora);
+                return;
             }
-
-            // The mark the reply leaves («marks»): the heap of filings that has given its handful.
-            if (elegidaAhora != null && elegidaAhora.Marks != 0 && SessionContext.State.ElementsUsed.Add(elegidaAhora.Marks))
-                DatabaseManager.RememberElement(GameState.CharacterId, elegidaAhora.Marks);
 
             // A paid passage that leads nowhere from here is not paid for: the reply is wrong for this
             // map (Capitã Isabella Utissier's «Pagar 100 kamas e embarcar.» offered again in Albuera
@@ -1677,8 +1688,8 @@ namespace Jondo.Unity.Server.Handlers
                 }
             }
 
-            // Does the answer buy something? Before the quest, because a purchase that fails must not
-            // leave the conversation halfway with the quest already started.
+            // Does the answer buy something? Before the quest, takesAll consumption and marks, because
+            // a purchase that fails must not leave marks, take items or start the quest.
             bool sinPagar = false;
             if (elegidaAhora != null && (elegidaAhora.BuysItem != 0 || elegidaAhora.BuysPrice > 0))
             {
@@ -1705,6 +1716,16 @@ namespace Jondo.Unity.Server.Handlers
                     return;
                 }
             }
+
+            // A door's reply hands them over only once the door has opened, below: Lorkos keeps
+            // the two relics with the key, and a door that stays shut -- no key, the week's
+            // keyring entry spent -- must not keep them.
+            if (elegidaAhora != null && elegidaAhora.TakesAll.Count > 0 && elegidaAhora.Door.Length == 0)
+                await TakeAllAsync(stream, elegidaAhora);
+
+            // The mark the reply leaves («marks»): the heap of filings that has given its handful.
+            if (elegidaAhora != null && elegidaAhora.Marks != 0 && SessionContext.State.ElementsUsed.Add(elegidaAhora.Marks))
+                DatabaseManager.RememberElement(GameState.CharacterId, elegidaAhora.Marks);
 
             // Does the answer touch the dream points? It is the fountain's shop, which has no protocol
             // of its own: it is this same dialogue, and what it buys is written in the answer.
@@ -1925,7 +1946,7 @@ namespace Jondo.Unity.Server.Handlers
                 }
 
                 await CloseAsync(session);
-                await TeleportHandler.ToMapAsync(stream, passage.DestinationMapId, passage.DestinationCellId);
+                    await TeleportHandler.ToMapAsync(session, passage.DestinationMapId, passage.DestinationCellId);
                 return;
             }
 
@@ -1971,7 +1992,7 @@ namespace Jondo.Unity.Server.Handlers
                 if (elegidaAhora.PhantomPhoenix != 0) await PhantomHandler.TellAsync(SessionContext.Current);
 
                 // The orbalantir's, after the map change: the mutation taken away or given.
-                if (elegidaAhora.EndsMutation) await MutationHandler.EndAsync(stream);
+                if (elegidaAhora.EndsMutation) await MutationHandler.EndAsync(session);
                 if (elegidaAhora.GivesMutation != 0) await MutationHandler.GiveAsync(stream, elegidaAhora.GivesMutation);
                 return;
             }
@@ -2439,13 +2460,11 @@ namespace Jondo.Unity.Server.Handlers
         /// single khd. That is why it closes at the first and the second falls away by itself: with no shop
         /// open any more, GameNodeProxy takes it to the zaap and that one has nothing open either.
         /// </summary>
-        public static async Task CloseShopAsync(NetworkStream stream)
+        public static Task CloseShopAsync(GameSession session)
         {
-            OpenShop = 0;
-            OpenShopNpc = 0;
-
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Khd, ConnectionProtocol.BuildShopClosed()));
+            session.State.OpenNpcShopId = 0;
+            session.State.OpenNpcShopNpcId = 0;
+            return session.SendAsync(new Game.ExchangeLeaveEvent(false, Game.DialogType.DialogExchange));
         }
 
         /// <summary>

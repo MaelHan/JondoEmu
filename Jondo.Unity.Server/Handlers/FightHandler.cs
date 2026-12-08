@@ -868,7 +868,7 @@ namespace Jondo.Unity.Server.Handlers
             // and whoever came with him ("Les compagnons et les invocations profiteront également
             // de ces bonus"); only the owner got them.
             // A camouflage lasts «hasta que entres en algún combate» (SlotLookHandler).
-            SlotLookHandler.TakeOffForFight();
+            SlotLookHandler.TakeOffForFight(SessionContext.Current);
 
             // A mutated character fights as his monster, at its grade (Mutations).
             if (Managers.Mutations.Current() is { } mutation)
@@ -4505,7 +4505,7 @@ namespace Jondo.Unity.Server.Handlers
                 // Walking into your own wall can now kill you, so this is a real way for a fight
                 // to end, and it was ending nowhere: the check only ran after a cast, after a
                 // monster turn and on quitting.
-                await CheckFightOverAsync(stream, fight);
+                if (!await CheckFightOverAsync(stream, fight)) await TurnOfTheDeadPassesAsync(stream, fight);
                 return;
             }
 
@@ -4515,7 +4515,23 @@ namespace Jondo.Unity.Server.Handlers
             // Not only his own death: the trap he walked into hits its whole area, and a Sram
             // stepping on his own trap killed the last enemy with the fight still waiting for
             // the end of his turn to notice.
-            await CheckFightOverAsync(stream, fight);
+            if (!await CheckFightOverAsync(stream, fight)) await TurnOfTheDeadPassesAsync(stream, fight);
+        }
+
+        /// <summary>
+        /// The one whose turn it is died in it, by his own hand -- a monster taken over by a foe
+        /// that blew itself up (the Cascasuario's 2174), a trap or wall walked into -- with the
+        /// fight still on: the turn passes at once, as it does for one dying on starting it. Left
+        /// waiting, it ran down its clock: a taken monster is no longer its taker's once dead, so
+        /// his «Pasar turno» was refused. True when it passed.
+        /// </summary>
+        private static async Task<bool> TurnOfTheDeadPassesAsync(NetworkStream stream, FightInstance fight)
+        {
+            if (fight.State != Jondo.Unity.World.Fights.FightState.Ongoing || fight.FinPendiente != 0) return false;
+            if (fight.CurrentFighter is not { IsAlive: false } dead) return false;
+            Program.LogDebug($"[Fight] {dead.Id} died in their own turn; the turn is passed.");
+            await PassTurnAsync(stream);
+            return true;
         }
 
         /// <summary>
@@ -5656,6 +5672,8 @@ namespace Jondo.Unity.Server.Handlers
 
             if (await EffectEndedTheFightAsync(stream, fight)) return;
             if (await CheckFightOverAsync(stream, fight, cierre)) return;
+
+            if (await TurnOfTheDeadPassesAsync(stream, fight)) return;
 
             // A chess piece's move: on its cell, it is placed (GuildRaidEfedra).
             await Managers.GuildRaidEfedra.AfterCastAsync(stream, fight, caster);
@@ -7186,12 +7204,20 @@ namespace Jondo.Unity.Server.Handlers
             // Sentencia capture.
             await DentroDeUnaSecuenciaAsync(fight, quien, async () =>
             {
+                var goneOffBySpell = new Dictionary<(int Spell, int Grade), int>();
                 foreach (var enganche in new List<Jondo.Unity.World.Fights.Buffs.ActiveSpell>(quien.Buffs.ActiveSpells))
                 {
                     // A spell he holds as an attitude fires as one, in ActitudesAsync; hooked as well,
                     // its rows went off twice -- a boss's behaviour spell, cast at the start, left a
                     // row on him and was hooked on top.
                     if (quien.Buffs.Actitudes.Contains(enganche.Hechizo)) continue;
+
+                    // A spell's rows armed on him by several casters go off no more times than its
+                    // level's stack cap (SpellLevels.MaxStack): every Tower of Bethel monster casts
+                    // Aquazomb (9450, cap 1) at the start and each hooks its turn-end check on every
+                    // player, and the guide's penalty is «2PM et 1PO», not that once per monster.
+                    // The other casters' hooks stay, so the rule outlives the one that went off.
+                    if (!WithinTheStackCap(fight, enganche, disparador, goneOffBySpell)) continue;
 
                     // Not from what a hook of the same spell for the same trigger on the same
                     // bearer, still resolving, has set off: a reaction does not answer itself
@@ -7217,6 +7243,25 @@ namespace Jondo.Unity.Server.Handlers
                     }
                 }
             });
+        }
+
+        /// <summary>
+        /// Whether an armed hook may still go off on this trigger under its spell level's stack cap,
+        /// counting it when it does. Only the engine's armed rows (<c>Filas</c>), one hook per
+        /// caster: a class spell's hook keeps its own stacking (ActiveSpell.Veces).
+        /// </summary>
+        private static bool WithinTheStackCap(FightInstance fight, Jondo.Unity.World.Fights.Buffs.ActiveSpell enganche,
+                                              string disparador, Dictionary<(int Spell, int Grade), int> goneOff)
+        {
+            if (enganche.Filas == null || !enganche.Vivo(fight.RoundNumber)) return true;
+            var rows = Managers.SpellEffects.De(enganche.Hechizo, enganche.Grado);
+            int cap = rows.Count > 0 ? rows[0].MaxStack : 0;
+            if (cap <= 0 || FilasArmadas(enganche, disparador).Count == 0) return true;
+            var key = (enganche.Hechizo, enganche.Grado);
+            int times = goneOff.TryGetValue(key, out int n) ? n : 0;
+            if (times >= cap) return false;
+            goneOff[key] = times + 1;
+            return true;
         }
 
         /// <summary>One hook of <paramref name="quien"/>'s going off on <paramref name="disparador"/>: see <see cref="EngancheAsync"/>.</summary>
@@ -8900,7 +8945,7 @@ namespace Jondo.Unity.Server.Handlers
                         c.DamageElement, c.Sobre, damageRoll, c.DamageDistance,
                         c.CriticalDamage, c.DamageSpellBonus,
                         fromTurnTrigger: disparador != Managers.EffectEngine.AlLanzar,
-                        turnTrigger: disparador);
+                        turnTrigger: disparador, unshieldedSelfHit: c.UnshieldedSelfHit);
                     if (c.Sobre.IsAlive && c.Sobre.CurrentHP != lifeBefore)
                         await RefrescarLaVidaAsync(stream, fight, c.Sobre, quienLanza);
                     continue;
@@ -10624,7 +10669,7 @@ namespace Jondo.Unity.Server.Handlers
                                                Fighter target, int sacadoDelDado, int lejosDelCentro,
                                                bool critical, int? capturedSpellBonus = null,
                                                bool fulmina = false, bool fromTurnTrigger = false,
-                                               string turnTrigger = null)
+                                               string turnTrigger = null, bool unshieldedSelfHit = false)
         {
             // A copy goes at the first point of damage and takes none; a poison, which arrives
             // on a turn trigger, does not count. And the original's copies all go when HE is
@@ -10937,7 +10982,11 @@ namespace Jondo.Unity.Server.Handlers
 
             // INVULNERABLE, now that the blow is worked out (see the state's note above): the
             // damage it would have done is what its "initial damage" triggers read.
-            if (!fulmina && Managers.SpellStates.ShieldsFromBlow(target, lejos))
+            // The authored self-debit between a state removal and its reapplication must
+            // retain the state at its own row, not the state after the entire nested spell.
+            // Never bypass another fighter's immunity, including a redirected blow.
+            if (!fulmina && !(unshieldedSelfHit && ReferenceEquals(caster, target))
+                && Managers.SpellStates.ShieldsFromBlow(target, lejos))
             {
                 await ChallengeWatcher.CountMaxiluboHitAsync(stream, fight, caster, target);
                 await ATodosAsync(fight, CombatActions.Damage(caster.Id, efecto.EffectId, target.Id, 0, elemento));
@@ -11669,7 +11718,8 @@ namespace Jondo.Unity.Server.Handlers
             // And a spell a guide says the monster only gains while an enemy carries a state
             // (MonsterSpellGates): the Waddicts' Twagón, once somebody is in Chocomatose.
             bool Allowed(Managers.MonsterTactics.Spell s) => !refused.Contains(s.Id) && Managers.SpellCriteria.Allows(monster, s.Id, s.Grade)
-                                                             && Managers.MonsterSpellGates.Open(fight, monster, s.Id);
+                                                             && Managers.MonsterSpellGates.Open(fight, monster, s.Id)
+                                                             && Managers.MonsterBehaviours.MayCast(monster);
 
             for (int step = 0; step < TopeDeLanzamientosPorTurno; step++)
             {
@@ -11848,6 +11898,7 @@ namespace Jondo.Unity.Server.Handlers
                 double heal = 0, pickedDamage = 0;
                 var masks = new Dictionary<int, string>();
                 var mechanicMasks = new List<string>();
+                var damageMasks = new List<string>();
                 foreach (var effect in Managers.SpellEffects.De(spell, grade))
                 {
                     string mask = effect.TargetMask ?? "";
@@ -11858,7 +11909,7 @@ namespace Jondo.Unity.Server.Handlers
                     if (effect.EffectId >= Jondo.Unity.World.Combat.EffectSupport.FirstDamage &&
                         effect.EffectId <= Jondo.Unity.World.Combat.EffectSupport.LastDamage)
                     {
-                        if (enemies || (!own && !HasMask(mask, "C"))) damages = true;
+                        if (enemies || (!own && !HasMask(mask, "C"))) { damages = true; if (enemies || !own) damageMasks.Add(mask); }
                         if (own) hurtsAllies = true;
                         if (effect.Forma != 'P' && (zoneRow == null || effect.Tamano > zone)) zoneRow = effect;
                         if (effect.Forma != 'P') zone = Math.Max(zone, effect.Tamano);
@@ -11869,7 +11920,7 @@ namespace Jondo.Unity.Server.Handlers
                         // A blow or a steal whose element is picked at the blow -- the best, the
                         // worst --: a blow all the same. Weighed as nothing, the arponera's Espadon
                         // (2828 only) was a utility spell, cast once a turn on one enemy of three.
-                        if (enemies || (!own && !HasMask(mask, "C"))) damages = true;
+                        if (enemies || (!own && !HasMask(mask, "C"))) { damages = true; if (enemies || !own) damageMasks.Add(mask); }
                         if (own) hurtsAllies = true;
                         if (effect.Forma != 'P' && (zoneRow == null || effect.Tamano > zone)) zoneRow = effect;
                         if (effect.Forma != 'P') zone = Math.Max(zone, effect.Tamano);
@@ -11995,6 +12046,7 @@ namespace Jondo.Unity.Server.Handlers
                     Id = spell,
                     Grade = grade,
                     Strips = StrippingRows(spell, grade),
+                    DamageMasks = damageMasks,
                     StripsThroughChild = StrippingRowsThroughChild(spell, grade),
                     Cost = data.APCost,
                     MinRange = data.MinRange,
@@ -12105,7 +12157,11 @@ namespace Jondo.Unity.Server.Handlers
         /// the spirit, and they spent it on the empty cells round them before walking up; row by
         /// row it is worth the lives it takes, so they walk up first. A sub-cast beside the kill
         /// does not change that: the Hungry Sunflower's Atiborramiento (28837) eats the enemy at
-        /// his contact and casts its second grade, a shield and MP, on himself.
+        /// his contact and casts its second grade, a shield and MP, on himself. The kill may name
+        /// only some of the enemies: Kordis's Carnivora (1961) kills an enemy summon («J») within
+        /// six cells and puts him in his glyph phase (64) -- «OS une invocation à 6PO maximum»,
+        /// Dofus pour les noobs, quest 603. Read as «A» only, it was weighed as a mechanic worth
+        /// nothing, he never cast it, and his white glyph never came.
         /// </summary>
         internal static bool KillsEnemiesOnly(int spell, int grade)
         {
@@ -12113,7 +12169,8 @@ namespace Jondo.Unity.Server.Handlers
                 .Where(e => !Managers.EffectEngine.EsMarcadorDeGuion(e.EffectId) && !e.ForClientOnly)
                 .ToList();
             bool Kills(Managers.SpellEffect e) => e.EffectId == Jondo.Unity.World.Combat.EffectSupport.Kill
-                                       && HasMask(e.TargetMask ?? "", "A") && !HasMask(e.TargetMask ?? "", "a")
+                                       && (HasMask(e.TargetMask ?? "", "A") && !HasMask(e.TargetMask ?? "", "a")
+                                           || NamesEnemiesOnly(e.TargetMask ?? ""))
                                        && string.Equals(e.Triggers ?? "I", Managers.EffectEngine.AlLanzar, StringComparison.OrdinalIgnoreCase);
             // What the caster gives himself beside the kill -- Zampavoro's Zampada (6077) heals him and
             // gives him a movement point -- is the kill's reward and does not make it a mechanic:
@@ -12165,6 +12222,24 @@ namespace Jondo.Unity.Server.Handlers
             return working.Count > 0
                    && working.All(e => e.EffectId == Jondo.Unity.World.Combat.EffectSupport.Visibility
                                        && NamesItsSideOnly(e.TargetMask ?? ""));
+        }
+
+        /// <summary>
+        /// Whether a mask names somebody of the other side -- an uppercase class, «A», «J», «L» --
+        /// and nobody of the caster's, a lowercase one. «c» and «C» are the caster; longer parts
+        /// are conditions on whoever the classes name.
+        /// </summary>
+        private static bool NamesEnemiesOnly(string mask)
+        {
+            bool enemy = false;
+            foreach (var raw in mask.Split(','))
+            {
+                string part = raw.Trim();
+                if (part.Length != 1 || part is "c" or "C") continue;
+                if (!char.IsUpper(part[0])) return false;
+                enemy = true;
+            }
+            return enemy;
         }
 
         /// <summary>
@@ -13298,7 +13373,7 @@ namespace Jondo.Unity.Server.Handlers
             {
                 if (yaLasTenia.Contains(pieza.Uid))
                 {
-                    await session.SendAsync(new Game.ObjectQuantityEvent(Game.ObjectOrigin.OriginUndefined, new(checked((int)pieza.Uid), pieza.Quantity)));
+                    await session.SendAsync(new Game.ObjectQuantityEvent(Game.ObjectOrigin.OriginUndefined, new(checked((int)pieza.Uid), pieza.Quantity), []));
                     continue;
                 }
                 await session.SendAsync(new Game.ObjectAddedEvent(Game.ObjectOrigin.OriginUndefined,
@@ -13511,10 +13586,7 @@ namespace Jondo.Unity.Server.Handlers
                 await session.SendAsync(new Game.TextInformationEvent(Game.TextInformationType.TextInformationMessage,
                     InfoMessages.FreeText, [avisoDelSueno]));
             // And the dream's result window, with its code to copy.
-#if !JONDO_PROTOCOL_3_8_1_2
-            // The dream result's seed, route, bonuses and owner are used but not mapped.
             if (resultadoDelSueno != null) await session.SendAsync(resultadoDelSueno);
-#endif
 
             await session.SendAsync(new Game.ContextDestroyEvent());
             await session.SendAsync(new Game.ContextCreationEvent(Game.GameContext.RolePlay));

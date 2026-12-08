@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.Launcher;
+using Jondo.Unity.Launcher;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -738,6 +738,9 @@ namespace Jondo.Unity.Server
                 // The weapon is saved on the bar now; the bars saved without it get it once.
                 if (WeaponOnSpellBarMigration.Apply(worldConnection))
                     Console.WriteLine("[SQLite] Migration: the weapon is on every saved spell bar.");
+
+                if (ShortcutRowsMigration.Apply(worldConnection))
+                    Console.WriteLine("[SQLite] Migration: general shortcuts are stored in typed rows.");
 
                 // Complete the colour migration before inserting any new characters:
                 // old databases still have a NOT NULL Look column to backfill and remove.
@@ -2752,6 +2755,16 @@ namespace Jondo.Unity.Server
                 // from happening again; this cleans the sheets that already have it stored, which would
                 // otherwise enter invisible until taking a step.
                 var suyo = Jondo.Unity.Server.Network.SessionContext.State;
+                // An older border arrival could select a valid but disconnected cage.
+                // Repair only documented saved traps, on the same map, and never interfere
+                // with the jail's own prisoner restrictions.
+                if (Managers.MeasuredArrivals.TryRecover(suyo.MapId, suyo.CellId,
+                        Managers.Jail.IsJailed(characterId), out int recovered)
+                    && MapManager.IsCellWalkable(suyo.MapId, recovered))
+                {
+                    Console.WriteLine($"[SQLite] {suyo.CharacterName} was stranded on {suyo.MapId}/{suyo.CellId}; recovered on {recovered}.");
+                    suyo.CellId = recovered;
+                }
                 if (suyo.CellId > 0 && MapManager.WalkableCells.Count > 0
                     && !MapManager.IsCellWalkable(suyo.MapId, suyo.CellId))
                 {

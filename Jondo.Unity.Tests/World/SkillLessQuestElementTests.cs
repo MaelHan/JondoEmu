@@ -24,6 +24,7 @@ namespace Jondo.Unity.Tests.World
         [Theory]
         [InlineData(1541, 8773, 134218754L, 485439)]
         [InlineData(1554, 9038, 135267841L, 485612)]
+        [InlineData(2486, 18921, 60035079L, 534890)]
         [InlineData(1595, 9158, 145228295L, 486662)]
         [InlineData(1595, 9164, 145228295L, 486662)]
         [InlineData(1595, 9170, 145228295L, 486662)]

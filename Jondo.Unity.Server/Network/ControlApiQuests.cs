@@ -184,7 +184,7 @@ namespace Jondo.Unity.Server.Network
             {
                 uid = Managers.Equipment.All.FirstOrDefault(i => i.Template == template && i.Quantity > 0)?.Uid ?? 0;
                 if (uid != 0)
-                    await ItemUseHandler.UseAsync(session, ClientFrame(Op.Iuu, Pb.New().Var(3, uid).Build()));
+                    await ItemUseHandler.UseAsync(session, new(checked((int)uid)));
             });
             if (uid == 0) return Mal(404, $"item {template} not carried");
             return Bien(new { item = template, uid, lines = lines.Select(l => l.Length > 220 ? l[..220] : l).ToList() });
@@ -245,8 +245,7 @@ namespace Jondo.Unity.Server.Network
             // A quest's element travels in the character's own jss, not in the registry
             // (MapInteractiveMessages.Snapshot), with the instance every element has.
             if (skill == 0) skill = Interactives.SkillInstanceOf(element);
-            var lines = RunInSession(session, _ => InteractiveActionHandler.UseAsync(session,
-                ClientFrame(Op.Iwo, Pb.New().Var(1, skill).Var(2, element).Build())));
+            var lines = RunTypedRequest(session, new Jondo.Unity.Protocol.Game.InteractiveUseRequest(skill, element, null));
             return Bien(new { element, skill, dialogue = DialogueNow(session), lines = lines.Select(l => l.Length > 220 ? l[..220] : l).ToList() });
         }
 
@@ -260,9 +259,8 @@ namespace Jondo.Unity.Server.Network
             if (FightHandler.FightOf(session.State.CharacterId) != null) return Mal(409, "in a fight");
             int landed = -1;
             int cell = cuerpo.Contains("\"cell\"") ? (int)Numero(cuerpo, "cell") : -1;
-            var lines = RunInSession(session, async stream => landed = cell >= 0
-                ? await TeleportHandler.ToMapAsync(stream, map, cell)
-                : await TeleportHandler.ToMapAsync(stream, map));
+            var lines = RunInSession(session, async _ => landed = await TeleportHandler.ToMapAsync(session, map,
+                cell >= 0 ? cell : TeleportHandler.MapCentre));
             return Bien(new { map = session.State.MapId, cell = session.State.CellId, landed, lines = lines.Where(l => l.Contains("[Quest")).ToList() });
         }
 
@@ -373,6 +371,44 @@ namespace Jondo.Unity.Server.Network
                 events = new[] { Managers.SeasonalEvents.Kwismas, Managers.SeasonalEvents.Halouine, Managers.SeasonalEvents.Vulkania, Managers.SeasonalEvents.SainBallotin, Managers.SeasonalEvents.Pwak, Managers.SeasonalEvents.Ripate }
                     .Select(e => new { id = e, mode = settings.ModeOf(e).ToString(), on = Managers.SeasonalEvents.IsOn(e, Managers.Almanax.Clock()) }),
                 settings.EventMonsters, settings.EventMonsterChance,
+            });
+        }
+
+        /// <summary>
+        /// { at } or { reset }: the server's clock (QuestCriterion.Clock, which Almanax.Clock, the
+        /// hour «SH»/«Sh», the date «Sd»/«SG»/«SD», the almanax day «Ad», the yearly events «Sc» and
+        /// the world events «WE» all read) moved to «at», a Paris local time such as
+        /// "2026-12-16T19:05:00", and left ticking from there; «reset» puts it back on the real
+        /// time. Never saved: a restart resets it too. Answers the clock's Paris time and the shift.
+        /// </summary>
+        private static Respuesta TestClock(string cuerpo)
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(cuerpo.Length == 0 ? "{}" : cuerpo);
+                var root = doc.RootElement;
+                if (root.TryGetProperty("reset", out var reset) && reset.ValueKind == System.Text.Json.JsonValueKind.True)
+                    Jondo.Unity.World.Quests.QuestCriterion.ClockShift = TimeSpan.Zero;
+                else if (root.TryGetProperty("at", out var at))
+                {
+                    if (!DateTime.TryParse(at.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var paris))
+                        return Mal(400, "at: a Paris local time, yyyy-MM-ddTHH:mm:ss");
+                    Jondo.Unity.World.Quests.QuestCriterion.ShiftClockTo(paris);
+                }
+            }
+            catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidOperationException or ArgumentException)
+            {
+                return Mal(400, ex.Message);
+            }
+            var shift = Jondo.Unity.World.Quests.QuestCriterion.ClockShift;
+            var now = Jondo.Unity.World.Quests.QuestCriterion.OnParisClock(Managers.Almanax.Clock());
+            Console.WriteLine($"[Clock] Test: the server's clock reads {now:yyyy-MM-dd HH:mm:ss} Paris (shift {(long)shift.TotalSeconds} s).");
+            return Bien(new
+            {
+                paris = now.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture),
+                shiftSeconds = (long)Math.Round(shift.TotalSeconds),
+                shifted = shift != TimeSpan.Zero,
+                almanaxDay = Managers.Almanax.Today()?.Id,
             });
         }
 

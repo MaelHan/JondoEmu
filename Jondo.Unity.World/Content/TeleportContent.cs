@@ -36,9 +36,15 @@ namespace Jondo.Unity.World.Content
 
         public int SkillId { get; init; }
 
+        /// <summary>Client display skills in the order they precede the traversal skill.</summary>
+        public IReadOnlyList<int>? MarkerSkills { get; init; }
+
         public long DestinationMapId { get; init; }
 
         public int DestinationCell { get; init; }
+
+        /// <summary>Allow this passage to land on a walkable edge connected to the map interior.</summary>
+        public bool AllowBorderLanding { get; init; }
 
         /// <summary>
         /// What whoever takes it has to meet, in the criterion language; empty for anybody. A
@@ -69,6 +75,13 @@ namespace Jondo.Unity.World.Content
         /// error (1), Bonta's 811 as information (0, the default). Measured 2026-11-21.
         /// </summary>
         public int RefusalType { get; init; }
+
+        /// <summary>
+        /// Further rows on the same element, each with its own criterion, in the file's order: one
+        /// element that leads to a different place at each step (Yova Etna's crystal ball, a vision
+        /// per step of «Los senderos de la guerra»). The first whose criterion holds leads.
+        /// </summary>
+        public IReadOnlyList<Passage>? Alternatives { get; init; }
 
         public override string ToString()
             => $"{SourceMapId}/{ElementId} → {DestinationMapId}@{DestinationCell}";
@@ -145,7 +158,9 @@ namespace Jondo.Unity.World.Content
                         continue;
                     }
 
-                    store.Put(key, new Passage
+                    int skillId = entry.TryGetProperty("skill", out var skill) && skill.TryGetInt32(out int id)
+                        ? id : DefaultSkill;
+                    var passage = new Passage
                     {
                         SourceMapId = map,
                         ElementId = element,
@@ -153,10 +168,12 @@ namespace Jondo.Unity.World.Content
                         SourceCell = (int)Long(entry, "cell"),
                         GfxId = (int)Long(entry, "gfx"),
                         InteractiveType = (int)Long(entry, "type"),
-                        SkillId = entry.TryGetProperty("skill", out var skill) && skill.TryGetInt32(out int id)
-                            ? id : DefaultSkill,
+                        SkillId = skillId,
+                        MarkerSkills = ReadMarkerSkills(entry, skillId),
                         DestinationMapId = Long(entry, "toMap"),
                         DestinationCell = (int)Long(entry, "toCell"),
+                        AllowBorderLanding = entry.TryGetProperty("allowBorderLanding", out var border)
+                            && border.ValueKind == JsonValueKind.True,
                         Criterion = entry.TryGetProperty("criterion", out var criterion) &&
                                     criterion.ValueKind == JsonValueKind.String ? criterion.GetString() ?? "" : "",
                         InsteadMapId = Long(entry, "insteadToMap"),
@@ -165,7 +182,19 @@ namespace Jondo.Unity.World.Content
                                       instead.ValueKind == JsonValueKind.String ? instead.GetString() ?? "" : "",
                         Refusal = (int)Long(entry, "refusal"),
                         RefusalType = (int)Long(entry, "refusalType"),
-                    }, from);
+                    };
+
+                    // A second row on an element, both with a criterion, is another way the same
+                    // element leads, not a replacement of the first.
+                    if (store.TryGet(key, out var held) && held.Value is var first
+                        && !string.IsNullOrEmpty(first.Criterion) && !string.IsNullOrEmpty(passage.Criterion))
+                    {
+                        var more = new List<Passage>(first.Alternatives ?? Array.Empty<Passage>()) { passage };
+                        store.Put(key, first with { Alternatives = more }, from);
+                        continue;
+                    }
+
+                    store.Put(key, passage, from);
                 }
             }
             catch (Exception ex)
@@ -202,6 +231,20 @@ namespace Jondo.Unity.World.Content
         /// </remarks>
         public const int DefaultSkill = 184;
 
+        private static IReadOnlyList<int>? ReadMarkerSkills(JsonElement entry, int traversalSkill)
+        {
+            if (!entry.TryGetProperty("markerSkills", out var values) || values.ValueKind != JsonValueKind.Array)
+                return null;
+            var markers = new List<int>();
+            foreach (var value in values.EnumerateArray())
+            {
+                if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out int id)
+                    && id > 0 && id != traversalSkill && !markers.Contains(id))
+                    markers.Add(id);
+            }
+            return markers;
+        }
+
         /// <summary>
         /// The interactive type: <b>-1</b>, meaning the element has no special type.
         /// </summary>
@@ -217,7 +260,12 @@ namespace Jondo.Unity.World.Content
         public static void Save(string path, IEnumerable<Passage> passages,
                                 IEnumerable<PassageKey> removed, IEnumerable<string>? comment = null)
         {
-            var ordered = new List<Passage>(passages);
+            var ordered = new List<Passage>();
+            foreach (var passage in passages)
+            {
+                ordered.Add(passage with { Alternatives = null });
+                if (passage.Alternatives != null) ordered.AddRange(passage.Alternatives);
+            }
             ordered.Sort((a, b) =>
             {
                 int byMap = a.SourceMapId.CompareTo(b.SourceMapId);
@@ -258,8 +306,15 @@ namespace Jondo.Unity.World.Content
                     if (passage.GfxId != 0) writer.WriteNumber("gfx", passage.GfxId);
                     writer.WriteNumber("type", passage.InteractiveType);
                     writer.WriteNumber("skill", passage.SkillId);
+                    if (passage.MarkerSkills is { Count: > 0 } markers)
+                    {
+                        writer.WriteStartArray("markerSkills");
+                        foreach (int marker in markers) writer.WriteNumberValue(marker);
+                        writer.WriteEndArray();
+                    }
                     writer.WriteNumber("toMap", passage.DestinationMapId);
                     writer.WriteNumber("toCell", passage.DestinationCell);
+                    if (passage.AllowBorderLanding) writer.WriteBoolean("allowBorderLanding", true);
                     if (!string.IsNullOrEmpty(passage.Criterion)) writer.WriteString("criterion", passage.Criterion);
                     if (passage.InsteadMapId != 0)
                     {

@@ -70,6 +70,8 @@ internal static class ServerSettingsTexts
                       "Place packages and DLLs in the mods folder.",
                       "Placez les paquets et les DLL dans le dossier mods."),
         ["Hardcore"] = ("Modo hardcore", "Hardcore mode", "Mode hardcore"),
+        ["Lottery"] = ("Lotería de la merkasako", "Haven bag lottery", "Loterie du havre-sac"),
+        ["LotteryHint"] = ("Sin límite, saca un equipo con efectos desmesurados (+3 PA, +3 PM...). Apagada, la máquina se niega.", "Unlimited, it draws a piece of equipment with outsized effects (+3 AP, +3 MP...). Off, the machine refuses.", "Sans limite, elle tire un équipement aux effets démesurés (+3 PA, +3 PM...). Éteinte, la machine refuse."),
         ["HardcoreHint"] = ("Monstruos al doble de tamaño, con el triple de vida y características.", "Monsters at twice their size, with three times their life and characteristics.", "Monstres deux fois plus grands, avec trois fois leur vie et leurs caractéristiques."),
         ["Welcome"] = ("BIENVENIDA", "WELCOME", "BIENVENUE"),
         ["WelcomeHint"] = ("Una línea en el chat al entrar al mundo. Vacío = ninguna.", "A chat line on entering the world. Empty = none.", "Une ligne dans le chat en entrant dans le monde. Vide = aucune."),
@@ -172,6 +174,8 @@ internal static class ServerSettingsTexts
         ["CharacterSlotsHint"] = ("El servidor oficial tiene cinco.", "The official server allows five.", "Le serveur officiel en autorise cinq."),
         ["RequireZaap"] = ("Descubrir los zaaps", "Discover the zaaps", "Découvrir les zaaps"),
         ["RequireZaapHint"] = ("Hay que visitar un zaap antes de viajar a él.", "A zaap must be visited before travelling to it.", "Il faut visiter un zaap avant d'y voyager."),
+        ["OpenWorld"] = ("Mundo abierto (experimental)", "Open world (experimental)", "Monde ouvert (expérimental)"),
+        ["OpenWorldHint"] = ("EXPERIMENTAL: puede tener fallos visuales y gastar más memoria y procesador. Los jugadores reciben el mod JondoOpenWorld: se ven los mapas de alrededor con sus monstruos, PNJ y jugadores en vivo. Ctrl+F9 lo apaga y lo enciende en el juego.", "EXPERIMENTAL: it may show visual glitches and use more memory and CPU. Players get the JondoOpenWorld mod: the maps around are drawn with their live monsters, NPCs and players. Ctrl+F9 turns it off and on in game.", "EXPÉRIMENTAL : des défauts visuels sont possibles et il consomme plus de mémoire et de processeur. Les joueurs reçoivent le mod JondoOpenWorld : les cartes alentour s'affichent avec leurs monstres, PNJ et joueurs en direct. Ctrl+F9 l'éteint et le rallume en jeu."),
     };
 
     /// <summary>Whether the table has that key (the event names, keyed by event).</summary>

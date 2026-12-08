@@ -3836,7 +3836,7 @@
      "npc": 4821,
      "cell": 439,
      "orientation": 3,
-     "criterion": "(Qa=2064&Qo<14882)|(Qa=2064&Qo>14892&Qo<14893)|(Qa=2133&Qo>16080&Qo<16081)",
+     "criterion": "(Qa=2064&Qo<14882)|(Qa=2064&Qo>14892&Qo<14893)|(Qa=2133&Qo>16080&Qo<16081)|(Qf=2133&Qf!2135&Qa!2135)|(Qa=2135&Qo<16124)",
      "name": "Entropix",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
@@ -12412,7 +12412,7 @@
      "npc": 981,
      "cell": 287,
      "orientation": 1,
-     "criterion": "Qa=299",
+     "criterion": "Qa=299|(Qa=313&Qo<1165)",
      "name": "Espião fugitivo",
      "kept": "quest [299] sends the player to it on this map"
     }
@@ -16987,7 +16987,7 @@
      "npc": 4418,
      "cell": 330,
      "orientation": 1,
-     "criterion": "Qa=1960&Qo<13940",
+     "criterion": "Qa=1960&Qo>13939&Qo<13940",
      "name": "Rathrosk",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
@@ -21041,7 +21041,7 @@
      "npc": 4455,
      "cell": 441,
      "orientation": 7,
-     "criterion": "(Qa=1987&Qo>14140)|Qf=1987",
+     "criterion": "Qa=1987&Qo>14140",
      "name": "Vangey",
      "kept": "authored in Jondo, not shown to the capturing character"
     }

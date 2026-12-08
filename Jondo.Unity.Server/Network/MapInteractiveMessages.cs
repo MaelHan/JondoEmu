@@ -42,7 +42,26 @@ internal static class MapInteractiveMessages
             Add(elementId, binding.SkillId, binding.TypeId);
         }
         foreach (int elementId in Readables.OnMap(mapId))
-            Add(elementId, Readables.Skill, Readables.Of(mapId, elementId)?.Type is int own && own != 0 ? own : QuestBinding.DefaultType);
+        {
+            var reading = Readables.Of(mapId, elementId);
+            int type = reading?.Type is int own && own != 0 ? own : QuestBinding.DefaultType;
+            if (reading is not { Views.Length: > 0 })
+            {
+                Add(elementId, Readables.Skill, type);
+                continue;
+            }
+            // A spyglass offers each sight by its own skill, «Look Towards Astrub» (311) and the rest,
+            // in place of the bare declaration the registry or a quest gave it: the quest still hears
+            // the click (InteractiveActionHandler), whichever sight is picked.
+            var spyglass = Interactives.ByElementId(mapId, elementId);
+            if (spyglass.Id == 0) continue;
+            elements.RemoveAll(e => e.ElementId == elementId);
+            states.RemoveAll(s => s.ElementId == elementId);
+            elements.Add(Declaration(elementId, type,
+                reading.Views.Select((view, i) => new InteractiveElementSkill(view.Skill, Readables.ViewInstance(elementId, i), null)).ToArray(),
+                true));
+            states.Add(Placement(spyglass, (int)ResourceState.Full));
+        }
         // What only speaks when pressed, unless a quest or the registry has declared it already with
         // something to do. A declaration with no skill enabled -- the registry's decor, like the
         // Astrub bank's 515346, which the official server offers «Usar» on -- is replaced.
@@ -87,7 +106,7 @@ internal static class MapInteractiveMessages
 
     internal static StatedElement Placement(Interactives.Element element, int state) => new(element.Id, element.Cell, state, true);
 
-    private static (InteractiveElement Element, StatedElement? State) Registered(RegisteredInteractive interactive, long viewerAccountId)
+    internal static (InteractiveElement Element, StatedElement? State) Registered(RegisteredInteractive interactive, long viewerAccountId)
     {
         bool gathering = Resources.Is(interactive.MapId, interactive.Element.Id);
         var resourceState = gathering ? Resources.StateOf(interactive.MapId, interactive.Element.Id) : ResourceState.Full;

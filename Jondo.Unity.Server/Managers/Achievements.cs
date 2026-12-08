@@ -755,8 +755,7 @@ namespace Jondo.Unity.Server.Managers
 
                 if (payout.Experience > 0 || payout.Kamas > 0) CharacterRewards.Save();
 
-                await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                    ConnectionProtocol.Push(Op.Mfs, AchievementProtocol.BuildRewarded(id)));
+                await session.SendAsync(new Jondo.Unity.Protocol.Game.AchievementRewardResultEvent(true, id));
 
                 Console.WriteLine($"[Achievements] {state.CharacterName} claims {id}: {payout.Experience} " +
                                   $"experience, {payout.Kamas} kamas, {(itemsTaken ? 0 : payout.Items.Count)} item(s), " +
@@ -817,8 +816,8 @@ namespace Jondo.Unity.Server.Managers
 
                 // The date on the server's clock, Paris's, the client's DayCriterion and
                 // MonthCriterion: «SG=08&Sd>18&Sd<27», the end of August.
-                "Sd" => OsavoraSeasons.InParis(DateTimeOffset.UtcNow).Day,
-                "SG" => OsavoraSeasons.InParis(DateTimeOffset.UtcNow).Month,
+                "Sd" => QuestCriterion.OnParisClock(Almanax.Clock()).Day,
+                "SG" => QuestCriterion.OnParisClock(Almanax.Clock()).Month,
                 // Uppercase SD is a discrete day of week, Sunday=1 through Saturday=7.
                 "SD" => (int)OsavoraSeasons.InParis(new DateTimeOffset(Almanax.Clock())).DayOfWeek + 1,
 
@@ -850,7 +849,7 @@ namespace Jondo.Unity.Server.Managers
                 "EA" or "Ea" or "NT" => Tally(op, 0),
 
                 // The hour on the server's clock, Paris's: «SH>19|SH<8», the night.
-                "SH" => OsavoraSeasons.InParis(DateTimeOffset.UtcNow).Hour,
+                "SH" => QuestCriterion.ServerHour(Almanax.Clock()),
                 "lB" => BestLeague(),
                 AchievementCatalogue.CraftKey => Tally(AchievementCatalogue.CraftKey, 0),
                 Almanax.DayOperator => Almanax.Scalar(op),
@@ -864,7 +863,7 @@ namespace Jondo.Unity.Server.Managers
                 "POE" => Equipment.HowManyWorn((int)key),
 
                 // A world event going on (WorldEvents): «WE=230», Osavora's Repos.
-                "WE" => WorldEvents.IsActive((int)key, DateTimeOffset.UtcNow) ? 1 : 0,
+                "WE" => WorldEvents.IsActive((int)key, new DateTimeOffset(Almanax.Clock())) ? 1 : 0,
 
                 // Keep Sv unresolved until its world-quest event ID and state are mapped; guessing
                 // here could turn the Grozilla and Grasmera door requirement into a false match.

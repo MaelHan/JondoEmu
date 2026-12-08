@@ -149,22 +149,22 @@ public sealed class TebesOcreAmberTests
             foreach (var (item, count) in ingredients) Add(item, count);
             await WorkshopHandler.OpenAsync(p.Session, 524200, 401);
             Assert.NotNull(p.Session.State.Workshop);
-            var recipe = ConnectionProtocol.Push(Op.Kew, Pb.New().Var(2, Amber).Build());
-            await WorkshopHandler.SelectRecipeAsync(p.ToClient, recipe);
+            var recipe = Amber;
+            await WorkshopHandler.SelectRecipeAsync(p.Session, recipe);
             Assert.Equal(5, p.Session.State.Workshop!.Slots.Count);
             // The instruction item is a real condition of the client recipe.
-            await WorkshopHandler.CraftAsync(p.Session, RecyclingTests.Kep());
+            await WorkshopHandler.CraftAsync(p.Session, true);
             Assert.Equal(0, Equipment.HowMany(Amber));
             foreach (var (item, count) in ingredients) Assert.Equal(count, Equipment.HowMany(item));
             Add(26685, 1);
             // The actual craft packet cannot create an item if any required material is missing.
             await Equipment.TakeAsync(p.ToClient, 2540, 1);
-            await WorkshopHandler.SelectRecipeAsync(p.ToClient, recipe);
-            await WorkshopHandler.CraftAsync(p.Session, RecyclingTests.Kep());
+            await WorkshopHandler.SelectRecipeAsync(p.Session, recipe);
+            await WorkshopHandler.CraftAsync(p.Session, true);
             Assert.Equal(0, Equipment.HowMany(Amber));
             Add(2540, 1);
-            await WorkshopHandler.SelectRecipeAsync(p.ToClient, recipe);
-            Assert.True(await WorkshopHandler.CraftAsync(p.Session, RecyclingTests.Kep()));
+            await WorkshopHandler.SelectRecipeAsync(p.Session, recipe);
+            Assert.True(await WorkshopHandler.CraftAsync(p.Session, true));
             Assert.Equal(1, Equipment.HowMany(Amber));
             foreach (var (item, _) in ingredients) Assert.Equal(0, Equipment.HowMany(item));
             Assert.False(log.ObjectiveDone(18578));
@@ -194,7 +194,7 @@ public sealed class TebesOcreAmberTests
             Add(Amber, 1);
             Add(26366, 1);
             long uid = Equipment.All.Single(i => i.Template == Amber).Uid;
-            var use = ConnectionProtocol.Push(Op.Iuu, Pb.New().Var(3, uid).Build());
+            var use = new Game.ObjectUseRequest(checked((int)uid));
             await ItemUseHandler.UseAsync(p.Session, use);
             Assert.False(log.ObjectiveDone(18484));
             Assert.Equal(1, Equipment.HowMany(Amber));
@@ -240,7 +240,7 @@ public sealed class TebesOcreAmberTests
             await Equipment.TakeAsync(p.ToClient, 26715, 1);
             Add(26710, 1);
             var uid = Equipment.All.Single(i => i.Template == 26710).Uid;
-            await ItemUseHandler.UseAsync(p.Session, ConnectionProtocol.Push(Op.Iuu, Pb.New().Var(3, uid).Build()));
+            await ItemUseHandler.UseAsync(p.Session, new Game.ObjectUseRequest(checked((int)uid)));
             Assert.True(Alterations.Has(Character, 80));
             Assert.Equal(0, Equipment.HowMany(26710));
             Assert.True(Npcs.VisibleNow(seal));
@@ -265,8 +265,7 @@ public sealed class TebesOcreAmberTests
             var log = QuestEngine.Log!;
             log.Restore(2446, 3102, "18501,18502,18503,18505", finished: false);
             Add(26716, 1); Add(26710, 1);
-            await ItemUseHandler.UseAsync(p.Session, ConnectionProtocol.Push(Op.Iuu,
-                Pb.New().Var(3, Equipment.All.Single(i => i.Template == 26710).Uid).Build()));
+            await ItemUseHandler.UseAsync(p.Session, new Game.ObjectUseRequest(checked((int)Equipment.All.Single(i => i.Template == 26710).Uid)));
             Add(26367, 1); Add(26370, 1);
             var seal = Assert.Single(Npcs.OnMap(map), n => n.NpcId == 6680);
             var talk = new Game.NpcGenericActionRequest(Npcs.Talk, map, (int)seal.ContextualId);

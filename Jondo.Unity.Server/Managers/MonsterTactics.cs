@@ -353,6 +353,17 @@ namespace Jondo.Unity.Server.Managers
             public IReadOnlyList<SpellEffect> Strips { get; init; } = Array.Empty<SpellEffect>();
 
             /// <summary>
+            /// The masks of the rows that deal its damage. A blow is worth something only against one
+            /// of them: Artand's 10290 hurts "A,F5271", the Bear-Man's summon, and nobody else.
+            /// Empty (a spell made by hand, a class spell weighed by its rows): any target.
+            /// </summary>
+            public IReadOnlyList<string> DamageMasks { get; init; } = Array.Empty<string>();
+
+            /// <summary>Whether one of its damage rows admits the target, as the effect engine reads the mask.</summary>
+            public bool DamagesByMask(Fighter caster, Fighter target)
+                => DamageMasks.Count == 0 || DamageMasks.Any(m => EffectEngine.CumpleLaMascara(caster, target, m));
+
+            /// <summary>
             /// The same rows when a spell the cast throws (792) carries them, with the mask the throw
             /// asks of the one aimed at. Artand's The Dice Are Cast (10287) hurts nobody: thrown at
             /// the Bear-Man's summon (5271) it casts its own second grade, which takes the Bear-Man's
@@ -850,7 +861,21 @@ namespace Jondo.Unity.Server.Managers
 
             bool dying = monster.MaxHP > 0 && monster.CurrentHP * 100 / monster.MaxHP < 25
                          && !spells.Any(s => s.Heal > 0);
-            var attack = spells.Where(s => s.Damage > 0 && !s.OnSelf).OrderByDescending(s => s.Damage / Math.Max(1, s.Cost)).FirstOrDefault();
+            // Close-range self-centred blows (MaxRange 0 with a zone of 1 to 3 cells, not an
+            // inverted circle) count as melee attacks: excluding every OnSelf spell hid melee
+            // AoEs like the Zombruto's Cumul des Mandales (9452, G1) and left a weaker ranged
+            // spell to pull the monster away. Likewise, a spell whose DamageMasks currently
+            // match no living enemy (such as the Macrab's 9464 on "A,E872") is passed over while
+            // another blow can deal damage now, so the monster does not kite to an inert range.
+            bool MeleeAroundSelf(Spell s) => s.OnSelf && s.Zone is > 0 and <= 3 && s.ZoneRow?.Forma != 'I';
+            bool DamagesSomeoneNow(Spell s)
+                => s.DamageMasks.Count == 0
+                   || s.DamageMasks.Any(m => EffectEngine.CasterQualifies(monster, m)
+                                             && enemies.Any(e => EffectEngine.CumpleLaMascara(monster, e, m)));
+            var attacks = spells.Where(s => s.Damage > 0 && (!s.OnSelf || MeleeAroundSelf(s))).ToList();
+            var activeAttacks = attacks.Where(DamagesSomeoneNow).ToList();
+            var attack = (activeAttacks.Count > 0 ? activeAttacks : attacks)
+                .OrderByDescending(s => s.Damage / Math.Max(1, s.Cost)).FirstOrDefault();
             bool ranged = attack != null && (attack.MinRange >= 2 || attack.MaxRange >= 4);
 
             IEnumerable<KeyValuePair<int, List<int>>> cells = reach;
@@ -1339,7 +1364,10 @@ namespace Jondo.Unity.Server.Managers
         }
 
         private static double Worth(Spell spell, Fighter monster, Fighter enemy)
-            => WorthOfBlow(Blow(spell, monster, enemy), enemy);
+            // Nothing gets through an invulnerability: a blow at the Bear-Man of «Woodcutters in
+            // Distress» (state 56) was weighed at its full damage, with a kill on top, and Artand
+            // spent every turn on it instead of casting the spell that takes the state off.
+            => SpellStates.IsInvulnerable(enemy) || !spell.DamagesByMask(monster, enemy) ? 0 : WorthOfBlow(Blow(spell, monster, enemy), enemy);
 
         private static double WorthOfBlow(double blow, Fighter enemy)
         {

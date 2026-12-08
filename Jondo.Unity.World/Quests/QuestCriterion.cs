@@ -266,15 +266,75 @@ namespace Jondo.Unity.World.Quests
 
         /// <summary>Whether this engine knows what an operator means.</summary>
         /// <summary>
-        /// The server's clock, read by <c>Sh</c>. One clock for the whole server: the almanax and
+        /// The server's clock, read by <c>SH</c> and <c>Sh</c>. One clock for the whole server: the almanax and
         /// the seasonal events read it through <c>Almanax.Clock</c>, which forwards here, so a test
         /// that sets the hour sets it for every criterion at once.
         /// </summary>
-        public static Func<DateTime> Clock { get; set; } = () => DateTime.Now;
+        /// <remarks>
+        /// The default clock is the real one moved by <see cref="ClockShift"/>, so the test harness
+        /// can play a quest that waits for 19:00 or the 16th of the month at any time of day.
+        /// </remarks>
+        public static Func<DateTime> Clock { get; set; } = () => DateTime.UtcNow.AddTicks(System.Threading.Interlocked.Read(ref _shiftTicks)).ToLocalTime();
+
+        private static long _shiftTicks;
+
+        /// <summary>
+        /// How far the server's default <see cref="Clock"/> runs ahead of (or behind) the real one.
+        /// Zero unless the test harness moved it; process-wide, never saved, so a restart resets it.
+        /// The shifted clock keeps ticking.
+        /// </summary>
+        public static TimeSpan ClockShift
+        {
+            get => TimeSpan.FromTicks(System.Threading.Interlocked.Read(ref _shiftTicks));
+            set => System.Threading.Interlocked.Exchange(ref _shiftTicks, value.Ticks);
+        }
+
+        /// <summary>
+        /// Moves the default clock so that it reads <paramref name="parisTime"/> on Paris's clock
+        /// now, and keeps ticking from there. Throws <see cref="ArgumentException"/> for an hour
+        /// Paris skips when the clocks go forward.
+        /// </summary>
+        public static void ShiftClockTo(DateTime parisTime)
+        {
+            var utc = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(parisTime, DateTimeKind.Unspecified), Paris);
+            ClockShift = utc - DateTime.UtcNow;
+        }
+
+        /// <summary>
+        /// <paramref name="moment"/> on Paris's clock: UTC and local instants converted, unspecified
+        /// ones taken as already on it (see <see cref="ServerHour"/>).
+        /// </summary>
+        public static DateTime OnParisClock(DateTime moment) => moment.Kind switch
+        {
+            DateTimeKind.Utc => TimeZoneInfo.ConvertTimeFromUtc(moment, Paris),
+            DateTimeKind.Local => TimeZoneInfo.ConvertTime(new DateTimeOffset(moment), Paris).DateTime,
+            _ => moment,
+        };
+
+        private static readonly TimeZoneInfo Paris = FindParis();
+
+        private static TimeZoneInfo FindParis()
+        {
+            foreach (string id in new[] { "Europe/Paris", "Romance Standard Time" })
+            {
+                try { return TimeZoneInfo.FindSystemTimeZoneById(id); }
+                catch (TimeZoneNotFoundException) { }
+                catch (InvalidTimeZoneException) { }
+            }
+            return TimeZoneInfo.Utc;
+        }
+
+        /// <summary>
+        /// The hour (0 to 23) of <paramref name="moment"/> on Paris's clock (Ankama's server time).
+        /// UTC and local instants are converted to Europe/Paris; unspecified instants are treated as
+        /// already on Paris's clock so tests constructing plain <see cref="DateTime"/> values do not
+        /// depend on the host machine's timezone.
+        /// </summary>
+        public static int ServerHour(DateTime moment) => OnParisClock(moment).Hour;
 
         public static bool Understands(string op) => op switch
         {
-            "PL" or "Qf" or "Qa" or "Qc" or "Qo" or "Pm" or "OA" or "Sh" => true,
+            "PL" or "Qf" or "Qa" or "Qc" or "Qo" or "Pm" or "OA" or "SH" or "Sh" => true,
             _ => false,
         };
 
@@ -523,6 +583,14 @@ namespace Jondo.Unity.World.Quests
                     // but (OA=8518) and (OA=8519) — a badge for having the two badges.
                     case "OA":
                         return Truth(_facts.AchievementDone((int)value), comparison);
+
+                    // SH is Ankama's server-clock hour, 0 to 23 on Paris's clock: quest 679's
+                    // «(Pm=54171466&(SH>19|SH<8))|(Pm=54171978&SH>7&SH<20)» (night 20h-8h / day
+                    // 8h-20h) and world-graph passages' «SH=1|SH=13». Not in the client's
+                    // ItemCriterionFactory (mw.ood), where DayCriterion (Sd) and MonthCriterion (SG)
+                    // read server wall-clock time via TimeManager (elc.zga).
+                    case "SH":
+                        return Compare(ServerHour(Clock()), comparison, value);
 
                     // Sh is the server's hour, 0 to 23. It is not one of the client's operators --
                     // its criterion factory has no hour -- and it is only ever written on spawns,
