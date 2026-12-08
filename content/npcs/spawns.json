@@ -13988,12 +13988,12 @@
       "why": "Jiva invoked by the sphere, before her sigil is granted. Native placement inferred."
     },
     {
-      "map": 129501184,
+      "cell": 342,
+      "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694&Ue=-2488097",
+      "map": 129500160,
       "npc": 6663,
-      "cell": 270,
       "orientation": 1,
-      "criterion": "Qa=2488&Qo>18955&Qo<18961&PO=28688&PO!28694",
-      "why": "Sumens in Nidas exit room; normal dungeon progression required. Native placement inferred."
+      "why": "Sumens appears only following the actual Nidas victory, in the room the server keeps winners in. Inferred walkable cell."
     },
     {
       "map": 147590151,

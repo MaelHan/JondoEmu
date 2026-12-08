@@ -11576,13 +11576,24 @@ namespace Jondo.Unity.Server.Handlers
                 // it armed never goes off (the Tofu Noroshi's «Chispa», a kill of every enemy
                 // around it two turns on, is stopped by putting the fire out first).
                 bool armadoPorInvocado = muerto.EsInvocado;
+                // Reflets Placides (Levitrof 3655, spell 4521): the delayed execution
+                // must vanish when its source dies. Other delayed spells keep their
+                // existing lifetime; this is not a blanket removal of delayed damage.
+                bool levitrof = muerto.IsMonster && muerto.MonsterId == 3655;
                 bool leSobrevive(Jondo.Unity.World.Fights.Buff fila)
-                    => (porSuMuerte is int antes && fila.Numero > antes)
-                       || (!(fila.Pendiente && armadoPorInvocado) && Jondo.Unity.World.Fights.Buffs.OutlivesItsCaster(fila));
+                {
+                    if (levitrof && fila.Pendiente && fila.HechizoOrigen == 4521
+                        && fila.EffectId == Managers.EffectEngine.MataAlObjetivo)
+                        return false;
+                    if (porSuMuerte is int antes && fila.Numero > antes) return true;
+                    if (fila.Pendiente && !armadoPorInvocado) return true;
+                    return !(fila.Pendiente && armadoPorInvocado)
+                           && Jondo.Unity.World.Fights.Buffs.OutlivesItsCaster(fila);
+                }
                 foreach (var otro in TodosLosCombatientes(fight).ToList())
                 {
                     if (otro == null || otro == muerto || !otro.IsAlive) continue;
-                    var quitados = otro.Buffs.QuitarLoDe(muerto.Id, leSobrevive, waitingToo: armadoPorInvocado);
+                    var quitados = otro.Buffs.QuitarLoDe(muerto.Id, leSobrevive, waitingToo: armadoPorInvocado || levitrof);
                     var refrescos = new List<(int Characteristic, long Base, long Gear, long Buff)>();
                     foreach (var quitado in quitados)
                     {

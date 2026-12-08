@@ -16571,14 +16571,20 @@
       "why": "Protector sigils may be acquired in independent order."
     },
     {
-      "quest": 2488,
-      "objective": 18961,
-      "kind": "order",
-      "anyOrder": true,
       "afterObjectives": [
         18955
       ],
-      "why": "Protector sigils may be acquired in independent order."
+      "anyOrder": true,
+      "kind": "beat",
+      "objective": 18961,
+      "quest": 2488,
+      "why": "Nidas victory records only the witness mark; Sumens must still award the sigil by dialogue. A soul-stone arena victory cannot satisfy fightMaps.",
+      "monster": 3648,
+      "map": 129500160,
+      "fightMaps": [
+        129500160
+      ],
+      "marks": -2488097
     },
     {
       "quest": 2488,
@@ -16633,9 +16639,7 @@
     {
       "quest": 2488,
       "objective": 18967,
-      "kind": "gather",
-      "map": 183763984,
-      "item": 29110,
+      "kind": "order",
       "afterObjectives": [
         18956,
         18957,
@@ -16649,8 +16653,7 @@
         18965,
         18966
       ],
-      "criterion": "Ue=-2488090&Ue=-2488091",
-      "why": "The genuine Menologium workshop output closes the crafting objective after all twelve sigils; ordinary ingredients are consumed by the recipe engine."
+      "why": "All eleven protector objectives precede the forge; Maimane validates the crafted shield in the final forge dialogue."
     }
   ]
 }

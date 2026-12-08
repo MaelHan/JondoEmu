@@ -54,8 +54,16 @@ public sealed class AmaknaProtectorForgeTests
         var station=Assert.Single(Rows("interactives/workshops.json","stations"),r=>r.GetProperty("map").GetInt64()==183763984 && r.GetProperty("element").GetInt32()==534982);
         Assert.Equal(417,Assert.Single(station.GetProperty("skills").EnumerateArray()).GetInt32());
         var binding=Assert.Single(Rows("quests/objectives.json","bindings"),r=>r.GetProperty("objective").GetInt32()==18967);
-        Assert.Equal("gather",binding.GetProperty("kind").GetString());
-        Assert.Equal(29110,binding.GetProperty("item").GetInt32());
+        Assert.Equal("order",binding.GetProperty("kind").GetString());
+        foreach(int reply in new[]{72711,72718})
+        {
+            var after=Choice(6354,183763984,54239,reply);
+            Assert.Equal(18967,after.GetProperty("completes").GetInt32());
+            Assert.Contains("PO=29110",after.GetProperty("criterion").GetString()!);
+            Assert.Contains("Qo<18967",after.GetProperty("criterion").GetString()!);
+            Assert.Contains("Ue=-2488091",after.GetProperty("criterion").GetString()!);
+            Assert.Equal(-2488092,after.GetProperty("marks").GetInt32());
+        }
         Assert.Equal(Enumerable.Range(18956,11),binding.GetProperty("afterObjectives").EnumerateArray().Select(x=>x.GetInt32()));
     }
 
