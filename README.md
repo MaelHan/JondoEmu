@@ -659,7 +659,7 @@ played through.
 | **All quests** | **37.1%** | **734/1976** |
 <!-- quest-status:end -->
 
-**Xelorium native validation checkpoint (8 December 2026):** quests 1591 and 1592 replayed from acceptance through rewards; quest 1595 restored through its first five objectives (crate, Rita, Elvis and prison). The two outstanding quests (1582 and 1601) are not yet completed, so the area remains **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
+**Xelorium native validation checkpoint (8 December 2026):** quests 1591, 1592, 1595 and 1596 replayed through rewards. Quest 1601 completed all 21 objectives including its solo scripted fight and rewards in segmented native QA; the Vortex dungeon victory is still unverified because the exit was reached with a QA travel shortcut. Quest 1582 remains pending. Fully validated coverage stays **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
 
 <!-- fork-quest-qa:start -->
 **Fork validation update (7 December 2026): Sidimote 24/24 (100%)**.

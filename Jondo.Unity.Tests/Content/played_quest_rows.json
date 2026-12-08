@@ -6820,7 +6820,7 @@
   {"file":"npcs/dialogues.json","npc":2688,"map":145229323,"line":19124,"reply":22806},
   {"file":"npcs/dialogues.json","npc":2688,"map":145229323,"line":19124,"reply":22814},
   {"file":"npcs/dialogues.json","npc":2688,"map":145229323,"line":19124,"reply":22813},
-  {"file":"npcs/spawns.json","npc":2688,"map":145229323,"cell":357,"_list":"spawns"},
+  {"file":"npcs/spawns.json","npc":2688,"map":145229323,"cell":400,"_list":"spawns"},
   {"file":"quests/objectives.json","objective":9158,"quest":1595,"kind":"click","_list":"bindings"},
   {"file":"quests/objectives.json","objective":9164,"quest":1595,"kind":"click","_list":"bindings"},
   {"file":"quests/objectives.json","objective":9170,"quest":1595,"kind":"click","_list":"bindings"},

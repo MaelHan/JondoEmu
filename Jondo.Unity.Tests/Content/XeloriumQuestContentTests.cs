@@ -60,4 +60,22 @@ public sealed class XeloriumQuestContentTests
         Assert.True(fight.GetProperty("solo").GetBoolean());
         Assert.Equal(3877, Assert.Single(fight.GetProperty("monsters").EnumerateArray()).GetProperty("monster").GetInt32());
     }
+
+    [Fact]
+    public void Rita_spawn_is_separate_and_actor_passage_matches_her_cell()
+    {
+        using var spawns = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("npcs/spawns.json")));
+        var rows = spawns.RootElement.GetProperty("spawns").EnumerateArray()
+            .Where(x => x.GetProperty("map").GetInt64() == 145229323).ToArray();
+        var rita = Assert.Single(rows, x => x.GetProperty("npc").GetInt32() == 2688);
+        var cell = rita.GetProperty("cell").GetInt32();
+        Assert.Equal(400, cell);
+        Assert.DoesNotContain(rows, x => x.GetProperty("npc").GetInt32() != 2688 && x.GetProperty("cell").GetInt32() == cell);
+        using var passages = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("interactives/teleports.json")));
+        var route = Assert.Single(passages.RootElement.GetProperty("passages").EnumerateArray(), x =>
+            x.GetProperty("map").GetInt64() == 145229323 && x.TryGetProperty("element", out var id) && id.GetInt32() == 15950003);
+        Assert.Equal(2688, route.GetProperty("npc").GetInt32());
+        Assert.Equal(cell, route.GetProperty("cell").GetInt32());
+        Assert.Equal(145228295, route.GetProperty("toMap").GetInt32());
+    }
 }

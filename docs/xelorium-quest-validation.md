@@ -1,4 +1,4 @@
-﻿# Xelorium native validation — 8 December 2026
+# Xelorium native validation — 8 December 2026
 
 The existing ledger remains **26/28 (93%)** in Xelorium and **734/1976 (37.1%)** overall. This checkpoint does not count already credited quests twice, nor count incomplete quests as completed.
 
@@ -28,3 +28,15 @@ Quest **1592 (Retour vers le present)** completed 5/5. A normal return to charac
 Quest **1595 (Aujourd'hui a jamais)**: five of 22 objectives (9158?9162) validated. The previous bindings put all three arms-crate inspections on the soap/explosives workbench 486770. The [walkthrough screenshot](https://www.dofuspourlesnoobs.com/aujourdhui-agrave-jamais.html) and the native map catalogue instead locate the crate at element 486662, cell 444. The server content was backed up and reloaded (1561 ms); the native map declared the crate with skill 114 and the first actual click completed 9158. Rita's dialogue, Elvis's report, the prison passage and the skeleton then completed 9159?9162. The second and third inspection bindings point to the same crate but still need their own native replay.
 
 Unrelated roaming mobs were repeatedly present in the supposedly peaceful outpost rooms, intercepting NPC clicks and causing real fights. The map data labels those interiors as outdoor. A source change adds explicit spawn vetoes to four outpost rooms (145228295, 145228299, 145229319, 145229323), without suppressing outdoor hunting or scripted encounters. All 40 targeted tests passed; the veto is not yet verified in the primary native client. Xelorium remains 26/28; global coverage remains 734/1976.
+
+
+## Follow-up native validation (8 December, 08:39?09:06)
+
+- **1595, Aujourd'hui ? jamais:** all 22 objectives, including all three crate inspections, prison and portal interactions, reports and final rewards, completed in the native client. Rita (2688) overlapped Collector Sup on cell 357; moved to free cell 400, with matching actor passage 15950003 and played-content lock. Journal persisted; 2,355,863 XP, 32,280 kamas, 35 Orichors (15206), five pixels (15723).
+- **1596, Tout ce qu'il te faut, c'est tuer:** all 16 objectives, both actual scripted battles, neutralizer consumption and final Elvis dialogue completed; 2,355,863 XP, 32,280 kamas, 35 Orichors and five pixels (15724). Both prerequisites were already credited; do not increment the ledger.
+- **1601, Les sables du temps:** all 21 quest objectives and journal completion recorded at 09:05:45. Native quest acceptance, reports, pedestal and hiding-place interactions, the normal dungeon entry with a QA-supplied key, final solo fight against Elvis's temporal creature (3877), report and reward transfer all ran in the client. Reward delta: 5,249,999 XP, 87,960 kamas, 50 Orichors and five pixels (15717). **Segmented validation only:** Vortex fight #1003 was abandoned normally after the character became surrounded and repeatedly Pacifist. For testing the final segment, the dedicated QA character used its map travel command to discover the exit (9222); no boss victory was manufactured, and no quest flags or quest rewards were directly granted. This is not a continuous full-dungeon walkthrough, so 1601 is not yet added to the validated count.
+- **1582, La v?rit? est au fond du puits:** still requires the separate prerequisite chain through 1581 and an actual victory against Vortex. Not credited.
+
+### Deployment and regression
+
+Full build gate: 8,183 passing tests before the last Rita passage regression. Fifteen subsequent focused tests passed after synchronizing Rita's spawn, passage, played-content lock and the crate/workbench test. The primary server was restarted with the corrected build and content, then the native QA client was reconnected. The outpost no longer presents the unwanted monster groups on map 145229323. The server start initially rejected the stale Rita passage referencing cell 357; updating it to 400 restored startup. No player other than the dedicated QA client was disconnected. Xelorium remains **26/28 (93%)** and the global fully validated ledger remains **734/1976 (37.1%)**.
