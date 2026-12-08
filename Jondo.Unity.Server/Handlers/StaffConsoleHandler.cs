@@ -45,10 +45,22 @@ namespace Jondo.Unity.Server.Handlers
 
             // The chat's administrator commands, typed without their dot. What they say back still
             // goes to the chat, where they have always answered.
+            string verb = CommandHandler.FirstWord(line, out string rest);
+            bool eagleDenied = EagleDenied(verb, rest, role);
             bool handled = await CommandHandler.TryHandleAsync(stream, "." + line, 0, SessionContext.Current.AccountId);
+            if (eagleDenied)
+            {
+                await AnswerAsync(stream, id, line, CommandTexts.Get("staffform.eagle_admin_only"), 1);
+                return;
+            }
             await AnswerAsync(stream, id, line, handled ? $"Done: .{line} (see the chat)" : $"Unknown command: {line}. Type help.",
                               handled ? 0 : 1);
         }
+
+        internal static bool EagleDenied(string verb, string rest, int role)
+            => verb.Equals("staffform", StringComparison.OrdinalIgnoreCase)
+                && Managers.StaffAppearance.Parse(CommandHandler.FirstWord(rest, out _).ToLowerInvariant()) == Managers.StaffForm.Eagle
+                && !Managers.StaffAppearance.MayUse(StaffIdentity.Rank(role), Managers.StaffForm.Eagle);
 
         private static async Task AnswerAsync(NetworkStream stream, long requestId, string line, string text, int kind)
         {

@@ -12,6 +12,11 @@ public static partial class CommandHandler
         var rank = StaffIdentity.RankOf(session.AccountId);
         var requested = StaffAppearance.Parse(FirstWord(rest, out var target).ToLowerInvariant());
         string name = target.Length == 0 ? session.State.CharacterName : target.TrimStart('@');
+        if (requested == StaffForm.Eagle && !StaffAppearance.MayUse(rank, StaffForm.Eagle))
+        {
+            await NotifyAsync(stream, T("staffform.eagle_admin_only"), channel, 0);
+            return;
+        }
         if (requested is not StaffForm form || !StaffAppearance.MayUse(rank, form) || !session.IsInWorld || !session.HasCharacter ||
             !StaffAppearance.MayChange(rank, session.State.CharacterName, name, session.State.IsInFight))
         {
