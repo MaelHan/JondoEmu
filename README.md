@@ -737,6 +737,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood quest 1955 (La quête sous l’eau) completed in the native client:** 6/6 objectives, ten ocean shards earned and delivered, water spirit defeated, Rimanda visited, final reward 5,249,999 XP, 87,960 kamas and item 19412 x1. Duplicate pearl loot fixed and deployed by content reload; seven focused tests passed. Four distinct Brotherhood quests have now been replayed locally. Quest 1954 remains pending, so totals stay 17/18 (94%) and 733/1976.
 
+**Brotherhood ritual gates (quest 1956):** four encounters now require the correct active objective; deployed via content reload. The full quest/content regression run passed 910 tests (including the new ritual scenario). Native replay remains blocked at the first shaman dialogue (client sends movement rather than NPC interaction); 1956 is still at 2/12 objectives and 1954 remains pending. Area and global validated totals are unchanged (17/18; 733/1976).
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
