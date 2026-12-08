@@ -43,7 +43,9 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
-            if (await IncarnamViewpointHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;
+            // When the upstream readable declares the telescope, its advertised skill instances take precedence.
+            if (Readables.Of(mapId, elementId) is not { Views.Length: > 0 } &&
+                await IncarnamViewpointHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;
 
             var lectura = Readables.Of(mapId, elementId);
             var said = InteractiveMessages.Of(mapId, elementId);

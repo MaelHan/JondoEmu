@@ -29,8 +29,8 @@ namespace Jondo.Unity.Tests.Quests
         }
 
         [Theory]
-        [InlineData(896,1577,188743687L,11444,36715,928,193729536L,193730560L,188743687L,12718,5524,5525)]
-        [InlineData(2005,4370,192937992L,30441,36696,799,190318592L,190318594L,192413696L,36703,13795,13796)]
+        [InlineData(896,1577,188743687L,11445,12709,928,193729536L,193730560L,188743687L,12718,5524,5525)]
+        [InlineData(2005,4370,192937992L,30440,36698,799,190318592L,190318594L,192413696L,36703,13795,13796)]
         public async Task First_dungeon_missions_require_a_real_victory_then_return(int quest,int npc,long giver,int message,int accept,int boss,long bossMap,long exit,long endMap,int report,int killObjective,int exitObjective)
         {
             Prepare();
@@ -53,7 +53,7 @@ namespace Jondo.Unity.Tests.Quests
                 pipe.Session.State.MapId=exit;
                 await QuestEngine.OnMapEnteredAsync(pipe.Session,exit,0);
                 Assert.True(log.ObjectiveDone(exitObjective));
-                await Reply(pipe,npc,endMap,npc==1577?11439:30437,report);
+                await Reply(pipe,npc,endMap,npc==1577?11444:30443,report);
                 Assert.True(log.Finished(quest));
             }
             finally{Clean();}

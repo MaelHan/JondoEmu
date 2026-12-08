@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -225,13 +225,13 @@ namespace Jondo.Unity.Tests.World
         }
 
         [Theory]
-        [InlineData(8,190318592L,190318594L,192937992L,780,15920L)]
-        [InlineData(19,193729536L,193730560L,190056961L,0,0L)]
+        [InlineData(8,190318592L,190318594L,192937992L,780,15920L,316)]
+        [InlineData(19,193729536L,193730560L,190056961L,798,2946L,246)]
         public void First_dungeon_missions_reach_the_native_post_boss_room(
-            int id,long boss,long exit,long outside,int npc,long leave)
+            int id,long boss,long exit,long outside,int npc,long leave,int cell)
         {
             Load();
-            Assert.Equal((exit,315),DungeonHandler.AfterAWinIn(boss));
+            Assert.Equal((exit,cell),DungeonHandler.AfterAWinIn(boss));
             var room=Assert.IsType<DungeonExitRooms.ExitRoom>(DungeonExitRooms.At(exit));
             Assert.Equal(id,room.Dungeon);
             Assert.Equal(outside,DungeonManager.WayOut(DungeonManager.Get(id)!));
