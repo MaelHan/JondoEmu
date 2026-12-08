@@ -2425,6 +2425,16 @@ namespace Jondo.Unity.Server.Handlers
                     if (suyo == spell) return LimitesDeGrado(spell, grado);
                 }
             }
+            // The grade announced in the fight bar is authoritative for equipment-lent spells.
+            // Some spells have higher grades reserved for their own triggered sub-casts.
+            // Never use another character's equipment while resolving a summoned/AI caster.
+            if (!caster.IsMonster && Network.SessionContext.Actual?.CharacterId == caster.Id)
+            {
+                foreach (var (lent, grade) in Managers.ItemLentSpells.OfWornItems())
+                {
+                    if (lent == spell) return LimitesDeGrado(spell, grade);
+                }
+            }
             return LimitesDe(spell, caster.Level);
         }
 

@@ -3,6 +3,8 @@ using System.Threading.Tasks;
 using Jondo.Unity.Server;
 using Jondo.Unity.Server.Handlers;
 using Jondo.Unity.Server.Managers;
+using Jondo.Unity.Server.Network;
+using Jondo.Unity.Protocol.Game.Wire;
 using Jondo.Unity.World.Fights;
 using Xunit;
 
@@ -36,6 +38,20 @@ namespace Jondo.Unity.Tests.Combat
             p.CellId = 301; boss.CellId = 300;
             fight.StartFight();
             return (fight, p, boss);
+        }
+
+        [Fact]
+        public void Equipped_verdant_spell_uses_its_announced_grade_and_real_range()
+        {
+            var (fight, player, boss) = Scene();
+            var session = new GameSession(new GameCodec(), _ => Task.CompletedTask);
+            session.State.CharacterId = player.Id;
+            session.State.EquipmentItems[1] = new Equipment.Item { Uid = 1, Template = 29135, Position = 9 };
+            using var context = SessionContext.Push(session);
+            Assert.Equal(1, FightHandler.CastingGradeOf(player, Verdant));
+            Assert.Equal(4, FightHandler.ReachOf(fight, player, Verdant).Max);
+            session.State.EquipmentItems[1].Position = Equipment.Bag;
+            Assert.NotEqual(1, FightHandler.CastingGradeOf(player, Verdant));
         }
 
         [Fact]
