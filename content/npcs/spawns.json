@@ -14428,7 +14428,7 @@
     {
       "map": 232259586,
       "npc": 7206,
-      "cell": 259,
+      "cell": 235,
       "orientation": 1,
       "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue=-2489104&Ue!-2489105",
       "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
@@ -14436,7 +14436,7 @@
     {
       "map": 232259586,
       "npc": 7367,
-      "cell": 261,
+      "cell": 319,
       "orientation": 1,
       "criterion": "Qa=2489&Qo>18977&Qo<18983&Ue=-2489105",
       "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
