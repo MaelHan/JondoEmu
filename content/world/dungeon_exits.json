@@ -477,9 +477,9 @@
       "cell": 282,
       "npc": 6946,
       "replies": [
-        73343
+        69743
       ],
-      "why": "The Cámara de los Maleficios: after the boss the winners are in the «Salida» room, where NPC 6946 offers to leave; the reply leaves the dungeon through its way out, the entrance map."
+      "why": "Native template reply 69743 says Leave the Chamber of Malefices. 73343 belongs to the Flovoraison collar handover and must not trigger the dungeon exit."
     },
     {
       "dungeon": 141,

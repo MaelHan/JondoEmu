@@ -14452,8 +14452,7 @@
       "npc": 6946,
       "cell": 342,
       "orientation": 1,
-      "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489129&POE7114,1&Ue!-2489130",
-      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+      "why": "Belladone is present for every dungeon winner. Her Flovoraison branch is gated in the dialogue, not the spawn."
     },
     {
       "map": 224790021,

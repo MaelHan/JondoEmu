@@ -130479,9 +130479,25 @@
     {
       "npc": 6946,
       "map": 223875074,
-      "opening": 54692,
+      "opening": 51962,
       "openings": [],
       "lines": [
+        {
+          "message": 51962,
+          "choices": [
+            {
+              "reply": 69743
+            },
+            {
+              "reply": 69744
+            },
+            {
+              "reply": 73338,
+              "next": 54692,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489129&POE7114,1&Ue!-2489130"
+            }
+          ]
+        },
         {
           "message": 54692,
           "choices": [
@@ -130559,7 +130575,7 @@
           ]
         }
       ],
-      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+      "why": "Native template 6946: ordinary greeting 51962; 69743 leaves the dungeon. Quest-only reply 73338 leads into the Flovoraison collar conversation. 73343 hands over collars, not a generic dungeon exit."
     },
     {
       "npc": 7196,
