@@ -20079,194 +20079,414 @@
       "why": "Tronky Tranky in the Ancestral Domain's exit room: well done against the drowsy Ancestral Treechnid (11972); «Salir del Territorio Ancestral» leaves (dungeon_exits.json)."
     },
   {
-      "npc": 2854,
-      "map": 0,
-      "opening": 20550,
-      "openings": [
-        { "canStart": 2445, "message": 50674 },
-        { "quest": 2444, "objective": 18485, "pending": 18486, "message": 50667 },
-        { "after": 1621, "holds": 16206, "message": 20595 },
-        { "quest": 1621, "objective": 9582, "pending": 9583, "message": 20592 },
-        { "quest": 1621, "objective": 9578, "pending": 9579, "message": 20563 },
-        { "canStart": 1621, "message": 20558 }
-      ],
-      "lines": [
-        {
-          "message": 20550,
-          "choices": [
-            { "reply": 24601, "next": 20551, "quest": 1620, "beforeObjective": 9571 },
-            { "reply": 24610, "next": 20562, "quest": 1621, "beforeObjective": 9578, "gives": 16334 }
-          ]
-        },
-        {
-          "message": 20551,
-          "choices": [
-            { "reply": 24600, "next": 20552 }
-          ]
-        },
-        {
-          "message": 20552,
-          "names": true,
-          "choices": [
-            { "reply": 24598, "next": 20553 }
-          ]
-        },
-        {
-          "message": 20553,
-          "choices": [
-            { "reply": 24599, "next": 20554 }
-          ]
-        },
-        {
-          "message": 20554,
-          "names": true,
-          "choices": [
-            { "reply": 24597, "quest": 1620, "completes": 9571, "params": [[30, 9571]], "next": 20555 }
-          ]
-        },
-        {
-          "message": 20555,
-          "choices": [
-            { "reply": 24596 }
-          ]
-        },
-        {
-          "message": 20558,
-          "choices": [
-            { "reply": 24606, "next": 20559 }
-          ]
-        },
-        {
-          "message": 20559,
-          "choices": [
-            { "reply": 24607, "next": 20560 }
-          ]
-        },
-        {
-          "message": 20560,
-          "choices": [
-            { "reply": 24605, "startsQuest": 1621, "params": [[34, 1621]], "next": 20561, "gives": 16334 },
-            { "reply": 24603, "startsQuest": 1621, "params": [[34, 1621]], "next": 20562, "gives": 16334 },
-            { "reply": 24608 }
-          ]
-        },
-        {
-          "message": 20561,
-          "choices": [
-            { "reply": 24604 }
-          ]
-        },
-        {
-          "message": 20562,
-          "choices": [
-            { "reply": 24602 }
-          ]
-        },
-        {
-          "message": 20563,
-          "choices": [
-            { "reply": 24613, "next": 20564 }
-          ]
-        },
-        {
-          "message": 20564,
-          "choices": [
-            { "reply": 24612, "next": 20565 }
-          ]
-        },
-        {
-          "message": 20565,
-          "choices": [
-            { "reply": 24611 }
-          ]
-        },
-        {
-          "message": 20592,
-          "names": true,
-          "choices": [
-            { "reply": 24647, "next": 20593 }
-          ]
-        },
-        {
-          "message": 20593,
-          "choices": [
-            { "reply": 24642, "next": 20594, "gives": 16206 }
-          ]
-        },
-        {
-          "message": 20594,
-          "choices": [
-            { "reply": 24641 }
-          ]
-        },
-        {
-          "message": 20595,
-          "choices": [
-            { "reply": 24649, "next": 20596 }
-          ]
-        },
-        {
-          "message": 20596,
-          "choices": [
-            { "reply": 24648, "next": 20597, "takes": 16206 }
-          ]
-        },
-        {
-          "message": 20597,
-          "choices": [
-            { "reply": 24646, "next": 20598 }
-          ]
-        },
-        {
-          "message": 20598,
-          "names": true,
-          "choices": [
-            { "reply": 24645 }
-          ]
-        },
-        {
-          "message": 50667,
-          "choices": [
-            { "reply": 67924, "next": 50668 }
-          ]
-        },
-        {
-          "message": 50668,
-          "choices": [
-            { "reply": 67930, "next": 50669 }
-          ]
-        },
-        {
-          "message": 50669,
-          "choices": [
-            { "reply": 67922, "next": 50670 }
-          ]
-        },
-        {
-          "message": 50670,
-          "choices": [
-            { "reply": 67921, "next": 50671 }
-          ]
-        },
-        {
-          "message": 50671,
-          "choices": []
-        },
-        {
-          "message": 50674,
-          "choices": [
-            { "reply": 67929, "next": 50672 }
-          ]
-        },
-        {
-          "message": 50672,
-          "choices": [
-            { "reply": 67929, "startsQuest": 2445, "params": [[34, 2445]] }
-          ]
-        }
-      ],
-      "why": "Silvosse, protector of the month of Flovor, in the Dark Forest's clearing [-11,-13]: this forest was here before the twelvers (20550). «Munster lève le mystère» of Dofus pour les noobs: «was it you who asked to meet me?», it was (20551, «Presentarte»), he knows who you are (20552), Lasoberaña will never leave the forest, no soldiers (20553), he keeps the arakhais from Amakna if Allister keeps away (20554, «Sí, les transmitiré el mensaje»: 9571), the Tree of Life's sap protect you (20555). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «Muchos cuerboks en la cabeza» (2444): Silvosse's warning about the evil of the Dark Forest. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). «Bien plantados» (2445): Silvosse sends the visitor to meditate in the forest of Plantala for the spiritual amber. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies)."
-    },
+    "npc": 2854,
+    "map": 0,
+    "opening": 20550,
+    "openings": [
+      {
+        "message": 54214,
+        "criterion": "Qa=2488&Qo>18975&Qo<18976"
+      },
+      {
+        "canStart": 2445,
+        "message": 50674
+      },
+      {
+        "quest": 2444,
+        "objective": 18485,
+        "pending": 18486,
+        "message": 50667
+      },
+      {
+        "after": 1621,
+        "holds": 16206,
+        "message": 20595
+      },
+      {
+        "quest": 1621,
+        "objective": 9582,
+        "pending": 9583,
+        "message": 20592
+      },
+      {
+        "quest": 1621,
+        "objective": 9578,
+        "pending": 9579,
+        "message": 20563
+      },
+      {
+        "canStart": 1621,
+        "message": 20558
+      }
+    ],
+    "lines": [
+      {
+        "message": 20550,
+        "choices": [
+          {
+            "reply": 24601,
+            "next": 20551,
+            "quest": 1620,
+            "beforeObjective": 9571
+          },
+          {
+            "reply": 24610,
+            "next": 20562,
+            "quest": 1621,
+            "beforeObjective": 9578,
+            "gives": 16334
+          }
+        ]
+      },
+      {
+        "message": 20551,
+        "choices": [
+          {
+            "reply": 24600,
+            "next": 20552
+          }
+        ]
+      },
+      {
+        "message": 20552,
+        "names": true,
+        "choices": [
+          {
+            "reply": 24598,
+            "next": 20553
+          }
+        ]
+      },
+      {
+        "message": 20553,
+        "choices": [
+          {
+            "reply": 24599,
+            "next": 20554
+          }
+        ]
+      },
+      {
+        "message": 20554,
+        "names": true,
+        "choices": [
+          {
+            "reply": 24597,
+            "quest": 1620,
+            "completes": 9571,
+            "params": [
+              [
+                30,
+                9571
+              ]
+            ],
+            "next": 20555
+          }
+        ]
+      },
+      {
+        "message": 20555,
+        "choices": [
+          {
+            "reply": 24596
+          }
+        ]
+      },
+      {
+        "message": 20558,
+        "choices": [
+          {
+            "reply": 24606,
+            "next": 20559
+          }
+        ]
+      },
+      {
+        "message": 20559,
+        "choices": [
+          {
+            "reply": 24607,
+            "next": 20560
+          }
+        ]
+      },
+      {
+        "message": 20560,
+        "choices": [
+          {
+            "reply": 24605,
+            "startsQuest": 1621,
+            "params": [
+              [
+                34,
+                1621
+              ]
+            ],
+            "next": 20561,
+            "gives": 16334
+          },
+          {
+            "reply": 24603,
+            "startsQuest": 1621,
+            "params": [
+              [
+                34,
+                1621
+              ]
+            ],
+            "next": 20562,
+            "gives": 16334
+          },
+          {
+            "reply": 24608
+          }
+        ]
+      },
+      {
+        "message": 20561,
+        "choices": [
+          {
+            "reply": 24604
+          }
+        ]
+      },
+      {
+        "message": 20562,
+        "choices": [
+          {
+            "reply": 24602
+          }
+        ]
+      },
+      {
+        "message": 20563,
+        "choices": [
+          {
+            "reply": 24613,
+            "next": 20564
+          }
+        ]
+      },
+      {
+        "message": 20564,
+        "choices": [
+          {
+            "reply": 24612,
+            "next": 20565
+          }
+        ]
+      },
+      {
+        "message": 20565,
+        "choices": [
+          {
+            "reply": 24611
+          }
+        ]
+      },
+      {
+        "message": 20592,
+        "names": true,
+        "choices": [
+          {
+            "reply": 24647,
+            "next": 20593
+          }
+        ]
+      },
+      {
+        "message": 20593,
+        "choices": [
+          {
+            "reply": 24642,
+            "next": 20594,
+            "gives": 16206
+          }
+        ]
+      },
+      {
+        "message": 20594,
+        "choices": [
+          {
+            "reply": 24641
+          }
+        ]
+      },
+      {
+        "message": 20595,
+        "choices": [
+          {
+            "reply": 24649,
+            "next": 20596
+          }
+        ]
+      },
+      {
+        "message": 20596,
+        "choices": [
+          {
+            "reply": 24648,
+            "next": 20597,
+            "takes": 16206
+          }
+        ]
+      },
+      {
+        "message": 20597,
+        "choices": [
+          {
+            "reply": 24646,
+            "next": 20598
+          }
+        ]
+      },
+      {
+        "message": 20598,
+        "names": true,
+        "choices": [
+          {
+            "reply": 24645
+          }
+        ]
+      },
+      {
+        "message": 50667,
+        "choices": [
+          {
+            "reply": 67924,
+            "next": 50668
+          }
+        ]
+      },
+      {
+        "message": 50668,
+        "choices": [
+          {
+            "reply": 67930,
+            "next": 50669
+          }
+        ]
+      },
+      {
+        "message": 50669,
+        "choices": [
+          {
+            "reply": 67922,
+            "next": 50670
+          }
+        ]
+      },
+      {
+        "message": 50670,
+        "choices": [
+          {
+            "reply": 67921,
+            "next": 50671
+          }
+        ]
+      },
+      {
+        "message": 50671,
+        "choices": []
+      },
+      {
+        "message": 50674,
+        "choices": [
+          {
+            "reply": 67929,
+            "next": 50672
+          }
+        ]
+      },
+      {
+        "message": 50672,
+        "choices": [
+          {
+            "reply": 67929,
+            "startsQuest": 2445,
+            "params": [
+              [
+                34,
+                2445
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 54214,
+        "choices": [
+          {
+            "reply": 72689,
+            "next": 54215
+          }
+        ]
+      },
+      {
+        "message": 54215,
+        "choices": [
+          {
+            "reply": 72688,
+            "next": 54216
+          }
+        ]
+      },
+      {
+        "message": 54216,
+        "choices": [
+          {
+            "reply": 72687,
+            "next": 54217
+          }
+        ]
+      },
+      {
+        "message": 54217,
+        "choices": [
+          {
+            "reply": 72686,
+            "next": 54218
+          }
+        ]
+      },
+      {
+        "message": 54218,
+        "choices": [
+          {
+            "reply": 72685,
+            "next": 54219
+          }
+        ]
+      },
+      {
+        "message": 54219,
+        "choices": [
+          {
+            "reply": 72683,
+            "next": 54220
+          }
+        ]
+      },
+      {
+        "message": 54220,
+        "choices": [
+          {
+            "reply": 72682,
+            "quest": 2488,
+            "completes": 18976,
+            "params": [
+              [
+                30,
+                18976
+              ]
+            ],
+            "criterion": "Qa=2488&Qo>18975&Qo<18976"
+          }
+        ]
+      }
+    ],
+    "why": "Silvosse, protector of the month of Flovor, in the Dark Forest's clearing [-11,-13]: this forest was here before the twelvers (20550). «Munster lève le mystère» of Dofus pour les noobs: «was it you who asked to meet me?», it was (20551, «Presentarte»), he knows who you are (20552), Lasoberaña will never leave the forest, no soldiers (20553), he keeps the arakhais from Amakna if Allister keeps away (20554, «Sí, les transmitiré el mensaje»: 9571), the Tree of Life's sap protect you (20555). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «Muchos cuerboks en la cabeza» (2444): Silvosse's warning about the evil of the Dark Forest. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). «Bien plantados» (2445): Silvosse sends the visitor to meditate in the forest of Plantala for the spiritual amber. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies)."
+  },
   {
       "npc": 2855,
       "map": 0,
@@ -29491,61 +29711,202 @@
       "why": "Filgar Feel, master of the class-6 temple: «Faire preuve de son dévouement» (Dofus pour les noobs, Dévotion) once the Envoyée has sent the character, and the line that sends the character to the temple's book (quest 763, objective 4849). «Protección divina» (2194), for the class-6 temple's own: «Estoy de camino al Bosque Maléfico» (52932), madness to go without protection, train against a dopeul and pray to the statue (40636); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40637); then Trimpize at the forest's edge (40638), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52929) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36163), the towers' lair (30076), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36159) starts the quest and sends the character to pray before the class statue (30077, «Encontrar la estatua»); under level 50 he is told to wait (30078) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»)."
     },
   {
-      "npc": 46,
-      "map": 0,
-      "opening": 91,
-      "lines": [
-        {
-          "message": 91,
-          "choices": [
-            { "reply": 10132, "quest": 764, "afterObjective": 4852, "completes": 4853, "params": [[30, 4853]], "next": 9653 },
-            { "reply": 52916, "quest": 2194, "beforeObjective": 16292, "criterion": "PG=7", "next": 40623 },
-            { "reply": 36151, "next": 30070, "criterion": "PL>49&Qa!1938&Qf!1938" },
-            { "reply": 36151, "next": 30072, "criterion": "PL<50" }
-          ]
-        },
-        {
-          "message": 9653,
-          "choices": []
-        },
-        {
-          "message": 40623,
-          "choices": [
-            { "reply": 52915, "quest": 2194, "next": 40624 }
-          ]
-        },
-        {
-          "message": 40624,
-          "choices": [
-            { "reply": 52914, "quest": 2194, "next": 40625 }
-          ]
-        },
-        {
-          "message": 40625,
-          "choices": [
-            { "reply": 52913, "quest": 2194, "completes": 16292, "params": [[30, 16292]] }
-          ]
-        },
-        {
-          "message": 30070,
-          "choices": [
-            { "reply": 36147, "next": 30071, "startsQuest": 1938, "params": [[34, 1938]] },
-            { "reply": 36150 }
-          ]
-        },
-        {
-          "message": 30071,
-          "choices": [
-            { "reply": 36146 }
-          ]
-        },
-        {
-          "message": 30072,
-          "choices": []
-        }
-      ],
-      "why": "Elya Wood, master of the class-7 temple: «Faire preuve de son dévouement» (Dofus pour les noobs, Dévotion) once the Envoyée has sent the character, and the line that sends the character to the temple's book (quest 764, objective 4853). «Protección divina» (2194), for the class-7 temple's own: «Estoy de camino al Bosque Maléfico» (52916), madness to go without protection, train against a dopeul and pray to the statue (40623); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40624); then Trimpize at the forest's edge (40625), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52913) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36151), the towers' lair (30070), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36147) starts the quest and sends the character to pray before the class statue (30071, «Encontrar la estatua»); under level 50 he is told to wait (30072) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»)."
-    },
+    "npc": 46,
+    "map": 0,
+    "opening": 91,
+    "lines": [
+      {
+        "message": 91,
+        "choices": [
+          {
+            "reply": 10132,
+            "quest": 764,
+            "afterObjective": 4852,
+            "completes": 4853,
+            "params": [
+              [
+                30,
+                4853
+              ]
+            ],
+            "next": 9653
+          },
+          {
+            "reply": 52916,
+            "quest": 2194,
+            "beforeObjective": 16292,
+            "criterion": "PG=7",
+            "next": 40623
+          },
+          {
+            "reply": 36151,
+            "next": 30070,
+            "criterion": "PL>49&Qa!1938&Qf!1938"
+          },
+          {
+            "reply": 36151,
+            "next": 30072,
+            "criterion": "PL<50"
+          }
+        ]
+      },
+      {
+        "message": 9653,
+        "choices": []
+      },
+      {
+        "message": 40623,
+        "choices": [
+          {
+            "reply": 52915,
+            "quest": 2194,
+            "next": 40624
+          }
+        ]
+      },
+      {
+        "message": 40624,
+        "choices": [
+          {
+            "reply": 52914,
+            "quest": 2194,
+            "next": 40625
+          }
+        ]
+      },
+      {
+        "message": 40625,
+        "choices": [
+          {
+            "reply": 52913,
+            "quest": 2194,
+            "completes": 16292,
+            "params": [
+              [
+                30,
+                16292
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 30070,
+        "choices": [
+          {
+            "reply": 36147,
+            "next": 30071,
+            "startsQuest": 1938,
+            "params": [
+              [
+                34,
+                1938
+              ]
+            ]
+          },
+          {
+            "reply": 36150
+          }
+        ]
+      },
+      {
+        "message": 30071,
+        "choices": [
+          {
+            "reply": 36146
+          }
+        ]
+      },
+      {
+        "message": 30072,
+        "choices": []
+      },
+      {
+        "message": 54572,
+        "choices": [
+          {
+            "reply": 73187,
+            "next": 54573,
+            "quest": 2488,
+            "completes": 18969,
+            "params": [
+              [
+                30,
+                18969
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 54573,
+        "choices": [
+          {
+            "reply": 73186,
+            "next": 54574
+          }
+        ]
+      },
+      {
+        "message": 54574,
+        "choices": [
+          {
+            "reply": 73185,
+            "next": 54576
+          }
+        ]
+      },
+      {
+        "message": 54576,
+        "choices": [
+          {
+            "reply": 73192,
+            "next": 54575,
+            "criterion": "PO=737&PO=694&PO=739&PO=7754&PO=7114&PO=7115&PO=27803"
+          }
+        ]
+      },
+      {
+        "message": 54575,
+        "choices": [
+          {
+            "reply": 73183,
+            "startsQuest": 2489,
+            "criterion": "Qa=2488&Qo>18969&Qo<18970&Qa!2489&Qf!2489&PO=737&PO=694&PO=739&PO=7754&PO=7114&PO=7115&PO=27803",
+            "params": [
+              [
+                34,
+                2489
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 54593,
+        "choices": []
+      }
+    ],
+    "why": "Elya Wood, master of the class-7 temple: «Faire preuve de son dévouement» (Dofus pour les noobs, Dévotion) once the Envoyée has sent the character, and the line that sends the character to the temple's book (quest 764, objective 4853). «Protección divina» (2194), for the class-7 temple's own: «Estoy de camino al Bosque Maléfico» (52916), madness to go without protection, train against a dopeul and pray to the statue (40623); the creatures' aggressiveness the blessing lowers and Wally Oluconom's notes (40624); then Trimpize at the forest's edge (40625), and «Tomar buena nota y marcharte a ver al adiestrador de dopeuls» (52913) is 16292 (Dofus pour les noobs, «Protection divine»). «La colère des dieux» (1938): the temple master's «Hablar de las torres de la Hermandad de los Olvidados.» (36151), the towers' lair (30070), «Estoy listo para enfrentarme a los soldados de la Hermandad.» (36147) starts the quest and sends the character to pray before the class statue (30071, «Encontrar la estatua»); under level 50 he is told to wait (30072) (Dofus pour les noobs («La colère des dieux»): «La quête se lance auprès du maître de votre temple de classe en lui parlant Évoquer les Tours de la Fratrie des Oubliés puis Répondre que vous êtes prêt»).",
+    "openings": [
+      {
+        "criterion": "Qa=2488&Qo>18968&Qo<18969",
+        "message": 54572
+      },
+      {
+        "criterion": "Qa=2488&Qo>18969&Qo<18970&Qa!2489&Qf!2489&PO=737&PO=694&PO=739&PO=7754&PO=7114&PO=7115&PO=27803",
+        "message": 54575
+      },
+      {
+        "criterion": "Qa=2489&Qo<18983&PO=27803",
+        "message": 54575
+      },
+      {
+        "criterion": "Qa=2488&Qo>18970&Qo<18971&PO=29134",
+        "message": 54593
+      }
+    ]
+  },
   {
       "npc": 38,
       "map": 0,
@@ -128999,6 +129360,1433 @@
         }
       ],
       "why": "Quest 2488: Mahiya transforms the authentic crafted shield only after all four season prayers."
+    },
+    {
+      "npc": 7333,
+      "map": 232259586,
+      "opening": 54707,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54707,
+          "choices": [
+            {
+              "reply": 73355,
+              "teleport": 183763970
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7023,
+      "map": 232259586,
+      "opening": 54597,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue=-2489103&Ue!-2489104",
+          "message": 54594
+        },
+        {
+          "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo<18978",
+          "message": 54597
+        }
+      ],
+      "lines": [
+        {
+          "message": 54597,
+          "choices": [
+            {
+              "reply": 73216,
+              "next": 54598
+            }
+          ]
+        },
+        {
+          "message": 54598,
+          "choices": [
+            {
+              "reply": 73215,
+              "next": 54599
+            }
+          ]
+        },
+        {
+          "message": 54599,
+          "choices": [
+            {
+              "reply": 73214,
+              "next": 54600
+            }
+          ]
+        },
+        {
+          "message": 54600,
+          "choices": [
+            {
+              "reply": 73213,
+              "next": 54601
+            }
+          ]
+        },
+        {
+          "message": 54601,
+          "choices": [
+            {
+              "reply": 73212,
+              "next": 54602
+            }
+          ]
+        },
+        {
+          "message": 54602,
+          "choices": [
+            {
+              "reply": 73211,
+              "quest": 2489,
+              "marks": -2489101
+            }
+          ]
+        },
+        {
+          "message": 54594,
+          "choices": [
+            {
+              "reply": 73208,
+              "next": 54595
+            }
+          ]
+        },
+        {
+          "message": 54595,
+          "choices": [
+            {
+              "reply": 73210,
+              "next": 54596
+            }
+          ]
+        },
+        {
+          "message": 54596,
+          "choices": [
+            {
+              "reply": 73209,
+              "quest": 2489,
+              "marks": -2489104,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue=-2489103&Ue!-2489104"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7328,
+      "map": 232259586,
+      "opening": 54617,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue!-2489103",
+          "message": 54604
+        },
+        {
+          "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18979&Qo>18980&Qo>18981&Qo<18982",
+          "message": 54617
+        },
+        {
+          "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo<18978&Ue=-2489101",
+          "message": 54610
+        }
+      ],
+      "lines": [
+        {
+          "message": 54617,
+          "choices": [
+            {
+              "reply": 73237,
+              "next": 54618,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18979&Qo>18980&Qo>18981&Qo<18982"
+            }
+          ]
+        },
+        {
+          "message": 54618,
+          "choices": [
+            {
+              "reply": 73235,
+              "quest": 2489,
+              "marks": -2489102,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18979&Qo>18980&Qo>18981&Qo<18982"
+            }
+          ]
+        },
+        {
+          "message": 54610,
+          "choices": [
+            {
+              "reply": 73229,
+              "next": 54611
+            }
+          ]
+        },
+        {
+          "message": 54611,
+          "choices": [
+            {
+              "reply": 73234,
+              "next": 54612
+            }
+          ]
+        },
+        {
+          "message": 54612,
+          "choices": [
+            {
+              "reply": 73233,
+              "next": 54613
+            }
+          ]
+        },
+        {
+          "message": 54613,
+          "choices": [
+            {
+              "reply": 73232,
+              "next": 54614
+            }
+          ]
+        },
+        {
+          "message": 54614,
+          "choices": [
+            {
+              "reply": 73230,
+              "next": 54615
+            }
+          ]
+        },
+        {
+          "message": 54615,
+          "choices": [
+            {
+              "reply": 73231,
+              "quest": 2489,
+              "completes": 18978,
+              "params": [
+                [
+                  30,
+                  18978
+                ]
+              ],
+              "criterion": "Ue=-2489101"
+            }
+          ]
+        },
+        {
+          "message": 54604,
+          "choices": [
+            {
+              "reply": 73228,
+              "next": 54605
+            }
+          ]
+        },
+        {
+          "message": 54605,
+          "choices": [
+            {
+              "reply": 73227,
+              "next": 54606
+            }
+          ]
+        },
+        {
+          "message": 54606,
+          "choices": [
+            {
+              "reply": 73226,
+              "next": 54607
+            }
+          ]
+        },
+        {
+          "message": 54607,
+          "choices": [
+            {
+              "reply": 73225,
+              "next": 54608
+            }
+          ]
+        },
+        {
+          "message": 54608,
+          "choices": [
+            {
+              "reply": 73224,
+              "next": 54609
+            }
+          ]
+        },
+        {
+          "message": 54609,
+          "choices": [
+            {
+              "reply": 73223,
+              "quest": 2489,
+              "marks": -2489103,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue!-2489103"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7206,
+      "map": 232259586,
+      "opening": 54619,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54619,
+          "choices": [
+            {
+              "reply": 73241,
+              "next": 54620,
+              "criterion": "POE7115,1"
+            }
+          ]
+        },
+        {
+          "message": 54620,
+          "choices": [
+            {
+              "reply": 73240,
+              "quest": 2489,
+              "marks": -2489105,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue=-2489104&Ue!-2489105"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7367,
+      "map": 232259586,
+      "opening": 54722,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54722,
+          "choices": [
+            {
+              "reply": 73382,
+              "quest": 2489,
+              "completes": 18983,
+              "params": [
+                [
+                  30,
+                  18983
+                ]
+              ],
+              "gives": 29134,
+              "criterion": "Qa=2489&Qo>18977&Qo<18983&Ue=-2489105"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7202,
+      "map": 223350028,
+      "opening": 54621,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489111",
+          "message": 54622
+        }
+      ],
+      "lines": [
+        {
+          "message": 54621,
+          "choices": [
+            {
+              "reply": 73247,
+              "next": 54622
+            }
+          ]
+        },
+        {
+          "message": 54622,
+          "choices": [
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "completes": 18979,
+              "params": [
+                [
+                  30,
+                  18979
+                ]
+              ],
+              "gives": 29165,
+              "marks": -2489111,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489111&Ue=-2489112&Ue=-2489113&Ue=-2489114"
+            },
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "gives": 29165,
+              "marks": -2489111,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489111&(Ue!-2489112|Ue!-2489113|Ue!-2489114)"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7202,
+      "map": 223348487,
+      "opening": 54621,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489112",
+          "message": 54622
+        }
+      ],
+      "lines": [
+        {
+          "message": 54621,
+          "choices": [
+            {
+              "reply": 73247,
+              "next": 54622
+            }
+          ]
+        },
+        {
+          "message": 54622,
+          "choices": [
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "completes": 18979,
+              "params": [
+                [
+                  30,
+                  18979
+                ]
+              ],
+              "gives": 29165,
+              "marks": -2489112,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489112&Ue=-2489111&Ue=-2489113&Ue=-2489114"
+            },
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "gives": 29165,
+              "marks": -2489112,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489112&(Ue!-2489111|Ue!-2489113|Ue!-2489114)"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7202,
+      "map": 225971971,
+      "opening": 54621,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489113",
+          "message": 54622
+        }
+      ],
+      "lines": [
+        {
+          "message": 54621,
+          "choices": [
+            {
+              "reply": 73247,
+              "next": 54622
+            }
+          ]
+        },
+        {
+          "message": 54622,
+          "choices": [
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "completes": 18979,
+              "params": [
+                [
+                  30,
+                  18979
+                ]
+              ],
+              "gives": 29165,
+              "marks": -2489113,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489113&Ue=-2489111&Ue=-2489112&Ue=-2489114"
+            },
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "gives": 29165,
+              "marks": -2489113,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489113&(Ue!-2489111|Ue!-2489112|Ue!-2489114)"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7202,
+      "map": 226232835,
+      "opening": 54621,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489114&Ue=-2489115",
+          "message": 54622
+        }
+      ],
+      "lines": [
+        {
+          "message": 54621,
+          "choices": [
+            {
+              "reply": 73244,
+              "quest": 2489,
+              "marks": -2489110,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489114&Ue!-2489115"
+            }
+          ]
+        },
+        {
+          "message": 54622,
+          "choices": [
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "completes": 18979,
+              "params": [
+                [
+                  30,
+                  18979
+                ]
+              ],
+              "gives": 29165,
+              "marks": -2489114,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489114&Ue=-2489115&Ue=-2489111&Ue=-2489112&Ue=-2489113"
+            },
+            {
+              "reply": 73243,
+              "quest": 2489,
+              "gives": 29165,
+              "marks": -2489114,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489114&Ue=-2489115&(Ue!-2489111|Ue!-2489112|Ue!-2489113)"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7203,
+      "map": 226232835,
+      "opening": 54624,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54624,
+          "choices": [
+            {
+              "reply": 73249,
+              "next": 54625
+            }
+          ]
+        },
+        {
+          "message": 54625,
+          "choices": [
+            {
+              "reply": 73248,
+              "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue=-2489110&Ue!-2489115"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 6852,
+      "map": 223217173,
+      "opening": 54636,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489122&Ue!-2489123",
+          "message": 54634
+        },
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489120&PO=29172&Ue!-2489121",
+          "message": 54640
+        }
+      ],
+      "lines": [
+        {
+          "message": 54636,
+          "choices": [
+            {
+              "reply": 73267,
+              "next": 54637
+            }
+          ]
+        },
+        {
+          "message": 54637,
+          "choices": [
+            {
+              "reply": 73265,
+              "next": 54638
+            }
+          ]
+        },
+        {
+          "message": 54638,
+          "choices": [
+            {
+              "reply": 73264,
+              "next": 54639
+            }
+          ]
+        },
+        {
+          "message": 54639,
+          "choices": [
+            {
+              "reply": 73263,
+              "quest": 2489,
+              "marks": -2489120,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue!-2489120"
+            }
+          ]
+        },
+        {
+          "message": 54640,
+          "choices": [
+            {
+              "reply": 73270,
+              "next": 54641
+            }
+          ]
+        },
+        {
+          "message": 54641,
+          "choices": [
+            {
+              "reply": 73269,
+              "next": 54642
+            }
+          ]
+        },
+        {
+          "message": 54642,
+          "choices": [
+            {
+              "reply": 73278,
+              "next": 54645
+            }
+          ]
+        },
+        {
+          "message": 54645,
+          "choices": [
+            {
+              "reply": 73277,
+              "next": 54646
+            }
+          ]
+        },
+        {
+          "message": 54646,
+          "choices": [
+            {
+              "reply": 73276,
+              "next": 54647
+            }
+          ]
+        },
+        {
+          "message": 54647,
+          "choices": [
+            {
+              "reply": 73275,
+              "next": 54648
+            }
+          ]
+        },
+        {
+          "message": 54648,
+          "choices": [
+            {
+              "reply": 73274,
+              "quest": 2489,
+              "marks": -2489121,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489120&PO=29172&Ue!-2489121"
+            }
+          ]
+        },
+        {
+          "message": 54634,
+          "choices": [
+            {
+              "reply": 73261,
+              "next": 54635
+            }
+          ]
+        },
+        {
+          "message": 54635,
+          "choices": [
+            {
+              "reply": 73260,
+              "quest": 2489,
+              "marks": -2489123,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489122&POE7754,1&Ue!-2489123"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 6920,
+      "map": 227278852,
+      "opening": 54653,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54653,
+          "choices": [
+            {
+              "reply": 73288,
+              "next": 54654
+            }
+          ]
+        },
+        {
+          "message": 54654,
+          "choices": [
+            {
+              "reply": 73287,
+              "next": 54655
+            }
+          ]
+        },
+        {
+          "message": 54655,
+          "choices": [
+            {
+              "reply": 73286,
+              "next": 54656
+            }
+          ]
+        },
+        {
+          "message": 54656,
+          "choices": [
+            {
+              "reply": 73285,
+              "next": 54657
+            }
+          ]
+        },
+        {
+          "message": 54657,
+          "choices": [
+            {
+              "reply": 73284,
+              "quest": 2489,
+              "gives": 29172,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489120&PO!29172&Ue!-2489122"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7194,
+      "map": 223217173,
+      "opening": 54667,
+      "openings": [
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489124",
+          "message": 54658
+        },
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489123&Ue!-2489124",
+          "message": 54663
+        },
+        {
+          "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489122&Ue!-2489123",
+          "message": 54673
+        }
+      ],
+      "lines": [
+        {
+          "message": 54667,
+          "choices": [
+            {
+              "reply": 73307,
+              "next": 54668
+            }
+          ]
+        },
+        {
+          "message": 54668,
+          "choices": [
+            {
+              "reply": 73306,
+              "next": 54669,
+              "criterion": "PO=29172"
+            }
+          ]
+        },
+        {
+          "message": 54669,
+          "choices": [
+            {
+              "reply": 73305,
+              "next": 54670
+            }
+          ]
+        },
+        {
+          "message": 54670,
+          "choices": [
+            {
+              "reply": 73304,
+              "next": 54671
+            }
+          ]
+        },
+        {
+          "message": 54671,
+          "choices": [
+            {
+              "reply": 73303,
+              "next": 54672
+            }
+          ]
+        },
+        {
+          "message": 54672,
+          "choices": [
+            {
+              "reply": 73302,
+              "next": 54673
+            }
+          ]
+        },
+        {
+          "message": 54673,
+          "choices": [
+            {
+              "reply": 73301,
+              "quest": 2489,
+              "marks": -2489122,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489121&Ue!-2489122&PO=29172",
+              "takes": 29172
+            }
+          ]
+        },
+        {
+          "message": 54663,
+          "choices": [
+            {
+              "reply": 73299,
+              "next": 54664
+            }
+          ]
+        },
+        {
+          "message": 54664,
+          "choices": [
+            {
+              "reply": 73298,
+              "next": 54665
+            }
+          ]
+        },
+        {
+          "message": 54665,
+          "choices": [
+            {
+              "reply": 73296,
+              "next": 54666
+            }
+          ]
+        },
+        {
+          "message": 54666,
+          "choices": [
+            {
+              "reply": 73295,
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489123&POE7754,1&Ue!-2489124"
+            }
+          ]
+        },
+        {
+          "message": 54658,
+          "choices": [
+            {
+              "reply": 73293,
+              "next": 54659
+            }
+          ]
+        },
+        {
+          "message": 54659,
+          "choices": [
+            {
+              "reply": 73292,
+              "next": 54660
+            }
+          ]
+        },
+        {
+          "message": 54660,
+          "choices": [
+            {
+              "reply": 73291,
+              "next": 54661
+            }
+          ]
+        },
+        {
+          "message": 54661,
+          "choices": [
+            {
+              "reply": 73290,
+              "quest": 2489,
+              "completes": 18980,
+              "params": [
+                [
+                  30,
+                  18980
+                ]
+              ],
+              "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489124&POE7754,1"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 6946,
+      "map": 223875074,
+      "opening": 54692,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54692,
+          "choices": [
+            {
+              "reply": 73342,
+              "next": 54693
+            }
+          ]
+        },
+        {
+          "message": 54693,
+          "choices": [
+            {
+              "reply": 73341,
+              "next": 54694
+            }
+          ]
+        },
+        {
+          "message": 54694,
+          "choices": [
+            {
+              "reply": 73340,
+              "next": 54695
+            }
+          ]
+        },
+        {
+          "message": 54695,
+          "choices": [
+            {
+              "reply": 73339,
+              "next": 54696
+            }
+          ]
+        },
+        {
+          "message": 54696,
+          "choices": [
+            {
+              "reply": 73346,
+              "next": 54697
+            }
+          ]
+        },
+        {
+          "message": 54697,
+          "choices": [
+            {
+              "reply": 73345,
+              "next": 54698
+            }
+          ]
+        },
+        {
+          "message": 54698,
+          "choices": [
+            {
+              "reply": 73344,
+              "next": 54699
+            }
+          ]
+        },
+        {
+          "message": 54699,
+          "choices": [
+            {
+              "reply": 73343,
+              "quest": 2489,
+              "gives": 29188,
+              "givesCount": 2,
+              "marks": -2489130,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489129&POE7114,1&Ue!-2489130"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7196,
+      "map": 224790021,
+      "opening": 54674,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54674,
+          "choices": [
+            {
+              "reply": 73314,
+              "next": 54675
+            }
+          ]
+        },
+        {
+          "message": 54675,
+          "choices": [
+            {
+              "reply": 73313,
+              "next": 54676
+            }
+          ]
+        },
+        {
+          "message": 54676,
+          "choices": [
+            {
+              "reply": 73312,
+              "next": 54677
+            }
+          ]
+        },
+        {
+          "message": 54677,
+          "choices": [
+            {
+              "reply": 73311,
+              "next": 54678
+            }
+          ]
+        },
+        {
+          "message": 54678,
+          "choices": [
+            {
+              "reply": 73310,
+              "next": 54679
+            }
+          ]
+        },
+        {
+          "message": 54679,
+          "choices": [
+            {
+              "reply": 73309,
+              "next": 54680
+            }
+          ]
+        },
+        {
+          "message": 54680,
+          "choices": [
+            {
+              "reply": 73308,
+              "quest": 2489,
+              "completes": 18981,
+              "params": [
+                [
+                  30,
+                  18981
+                ]
+              ],
+              "takes": 29188,
+              "marks": -2489131,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489131&POE7114,1&PO=29188&Ue=-2489132"
+            },
+            {
+              "reply": 73308,
+              "quest": 2489,
+              "takes": 29188,
+              "marks": -2489131,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489131&POE7114,1&PO=29188&Ue!-2489132"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 7196,
+      "map": 224923648,
+      "opening": 54674,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54674,
+          "choices": [
+            {
+              "reply": 73314,
+              "next": 54675
+            }
+          ]
+        },
+        {
+          "message": 54675,
+          "choices": [
+            {
+              "reply": 73313,
+              "next": 54676
+            }
+          ]
+        },
+        {
+          "message": 54676,
+          "choices": [
+            {
+              "reply": 73312,
+              "next": 54677
+            }
+          ]
+        },
+        {
+          "message": 54677,
+          "choices": [
+            {
+              "reply": 73311,
+              "next": 54678
+            }
+          ]
+        },
+        {
+          "message": 54678,
+          "choices": [
+            {
+              "reply": 73310,
+              "next": 54679
+            }
+          ]
+        },
+        {
+          "message": 54679,
+          "choices": [
+            {
+              "reply": 73309,
+              "next": 54680
+            }
+          ]
+        },
+        {
+          "message": 54680,
+          "choices": [
+            {
+              "reply": 73308,
+              "quest": 2489,
+              "completes": 18981,
+              "params": [
+                [
+                  30,
+                  18981
+                ]
+              ],
+              "takes": 29188,
+              "marks": -2489132,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489132&POE7114,1&PO=29188&Ue=-2489131"
+            },
+            {
+              "reply": 73308,
+              "quest": 2489,
+              "takes": 29188,
+              "marks": -2489132,
+              "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489132&POE7114,1&PO=29188&Ue!-2489131"
+            }
+          ]
+        }
+      ],
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "npc": 6354,
+      "map": 147850754,
+      "opening": 54230,
+      "openings": [
+        {
+          "message": 54233,
+          "criterion": "Qa=2488&Qo>18972&Qo<18973&PO=29135&PO=29133&Ue!-2488140"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54230,
+          "choices": [
+            {
+              "reply": 72703,
+              "next": 54231
+            }
+          ]
+        },
+        {
+          "message": 54231,
+          "choices": [
+            {
+              "reply": 72702,
+              "next": 54232
+            }
+          ]
+        },
+        {
+          "message": 54232,
+          "choices": [
+            {
+              "reply": 72707,
+              "next": 54233
+            }
+          ]
+        },
+        {
+          "message": 54233,
+          "choices": [
+            {
+              "reply": 72700,
+              "quest": 2488,
+              "completes": 18972,
+              "params": [
+                [
+                  30,
+                  18972
+                ]
+              ],
+              "criterion": "Qa=2488&Qo>18971&Qo<18972&PO=29135&PO=29133",
+              "teleport": 232260610
+            },
+            {
+              "reply": 72700,
+              "teleport": 232260610,
+              "criterion": "Qa=2488&Qo>18972&Qo<18973&PO=29135&PO=29133&Ue!-2488140"
+            }
+          ]
+        }
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "npc": 7225,
+      "map": 232260610,
+      "opening": 54187,
+      "openings": [
+        {
+          "message": 54181,
+          "criterion": "Qa=2488&Qo>18972&Qo<18973&Ue=-2488140"
+        },
+        {
+          "message": 54181,
+          "criterion": "Qa=2488&Qo>18973&Qo<18974"
+        }
+      ],
+      "lines": [
+        {
+          "message": 54187,
+          "choices": [
+            {
+              "reply": 72649,
+              "criterion": "Qa=2488&Qo>18972&Qo<18973&POE29135,1&POE29133,1"
+            }
+          ]
+        },
+        {
+          "message": 54181,
+          "choices": [
+            {
+              "reply": 72644,
+              "next": 54182,
+              "quest": 2488,
+              "completes": 18973,
+              "params": [
+                [
+                  30,
+                  18973
+                ]
+              ],
+              "criterion": "Qa=2488&Qo>18972&Qo<18973&Ue=-2488140"
+            }
+          ]
+        },
+        {
+          "message": 54182,
+          "choices": [
+            {
+              "reply": 72643,
+              "next": 54183
+            }
+          ]
+        },
+        {
+          "message": 54183,
+          "choices": [
+            {
+              "reply": 72647,
+              "next": 54184
+            }
+          ]
+        },
+        {
+          "message": 54184,
+          "choices": [
+            {
+              "reply": 72646,
+              "next": 54185
+            }
+          ]
+        },
+        {
+          "message": 54185,
+          "choices": [
+            {
+              "reply": 72642,
+              "quest": 2488,
+              "completes": 18974,
+              "params": [
+                [
+                  30,
+                  18974
+                ]
+              ],
+              "criterion": "Qa=2488&Qo>18973&Qo<18974"
+            }
+          ]
+        }
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "npc": 7179,
+      "map": 232260610,
+      "opening": 54173,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54173,
+          "choices": [
+            {
+              "reply": 72635,
+              "next": 54174
+            }
+          ]
+        },
+        {
+          "message": 54174,
+          "choices": [
+            {
+              "reply": 72634,
+              "next": 54175
+            }
+          ]
+        },
+        {
+          "message": 54175,
+          "choices": [
+            {
+              "reply": 72633,
+              "next": 54176
+            }
+          ]
+        },
+        {
+          "message": 54176,
+          "choices": [
+            {
+              "reply": 72631,
+              "next": 54177,
+              "quest": 2488,
+              "completes": 18975,
+              "params": [
+                [
+                  30,
+                  18975
+                ]
+              ],
+              "takes": 29135,
+              "criterion": "Qa=2488&Qo>18974&Qo<18975&PO=29135"
+            }
+          ]
+        },
+        {
+          "message": 54177,
+          "choices": [
+            {
+              "reply": 72628,
+              "teleport": 147850754
+            }
+          ]
+        }
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "npc": 6354,
+      "map": 232260610,
+      "opening": 54227,
+      "openings": [],
+      "lines": [
+        {
+          "message": 54227,
+          "choices": [
+            {
+              "reply": 72697,
+              "teleport": 147850754
+            }
+          ]
+        }
+      ],
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
     }
   ]
 }

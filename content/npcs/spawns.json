@@ -507,7 +507,7 @@
     {
       "map": 224660233,
       "npc": 6929,
-      "cell": 343,
+      "cell": 255,
       "orientation": 3
     },
     {
@@ -7312,7 +7312,7 @@
       "npc": 2854,
       "cell": 285,
       "orientation": 3,
-      "criterion": "(Qa=1620&Qo>9570)|Qf=1620|(Qa=2444&Qo>18484)|Qf=2444",
+      "criterion": "((Qa=1620&Qo>9570)|Qf=1620|(Qa=2444&Qo>18484)|Qf=2444)|(Qa=2488&Qo>18975&Qo<18976)",
       "why": "Silvosse in the Dark Forest's clearing [-11,-13], brought by the statue (Munster lifts the mystery) and waiting there at the end of the amber quest (2444, Dofus pour les noobs), then on. INFERRED cell."
     },
     {
@@ -14400,6 +14400,166 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18967&Qo<18968&PO=29110&Ue=-2488092&Ue=-2488093&Ue=-2488094&Ue=-2488095&Ue=-2488096",
       "why": "Mahiya appears on the fourth season altar map; position inferred."
+    },
+    {
+      "map": 232259586,
+      "npc": 7023,
+      "cell": 285,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18977&Qo<18983",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 232259586,
+      "npc": 7328,
+      "cell": 343,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18977&Qo<18983",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 232259586,
+      "npc": 7333,
+      "cell": 366,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18977",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 232259586,
+      "npc": 7206,
+      "cell": 259,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18977&Qo<18983&Qo>18982&Ue=-2489104&Ue!-2489105",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 232259586,
+      "npc": 7367,
+      "cell": 261,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18977&Qo<18983&Ue=-2489105",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 223350028,
+      "npc": 7202,
+      "cell": 299,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489111",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 223348487,
+      "npc": 7202,
+      "cell": 302,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489112",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 225971971,
+      "npc": 7202,
+      "cell": 354,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489113",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 226232835,
+      "npc": 7202,
+      "cell": 416,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue!-2489114",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 226232835,
+      "npc": 7203,
+      "cell": 430,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue=-2489110&Ue!-2489115",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 226232835,
+      "npc": 7204,
+      "cell": 457,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue=-2489110&Ue!-2489115",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 226232835,
+      "npc": 7205,
+      "cell": 471,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18979&POE27803,1&Ue=-2489110&Ue!-2489115",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 223217173,
+      "npc": 7194,
+      "cell": 330,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489121",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 223875074,
+      "npc": 6946,
+      "cell": 342,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489129&POE7114,1&Ue!-2489130",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 224790021,
+      "npc": 7196,
+      "cell": 300,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489131&POE7114,1&PO=29188",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 224923648,
+      "npc": 7196,
+      "cell": 301,
+      "orientation": 1,
+      "criterion": "Qa=2489&Qo>18978&Qo<18981&Ue=-2489130&Ue!-2489132&POE7114,1&PO=29188",
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {
+      "map": 147850754,
+      "npc": 6354,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "(Qa=2488&Qo>18971&Qo<18972&PO=29135&PO=29133)|(Qa=2488&Qo>18972&Qo<18973&PO=29135&PO=29133&Ue!-2488140)",
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "map": 232260610,
+      "npc": 7225,
+      "cell": 300,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18972&Qo<18974",
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "map": 232260610,
+      "npc": 7179,
+      "cell": 342,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18974&Qo<18975&PO=29135",
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
+    },
+    {
+      "map": 232260610,
+      "npc": 6354,
+      "cell": 370,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18972&Qo<18973",
+      "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
     }
   ]
 }

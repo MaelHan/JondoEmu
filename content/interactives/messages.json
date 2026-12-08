@@ -1687,6 +1687,16 @@
       ],
       "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&Ue=-2488091&PO!29117&PO!29110&PO!29133&PO>13367,1&PO>19916,0&PO>750,5&PO>13988,3&PO>29379,23&PO>397,2&PO>21217,0",
       "why": "The chest on the lower platform (cell 478) supplies twelve Menologium pieces after delivery and recipe check."
+    },
+    {
+      "map": 183763970,
+      "element": 511686,
+      "skill": 184,
+      "message": 0,
+      "criterion": "Qa=2489&Qo<18983&(PO=27803|Qo>18982)",
+      "toMap": 232259586,
+      "toCell": 324,
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
     }
   ]
 }
