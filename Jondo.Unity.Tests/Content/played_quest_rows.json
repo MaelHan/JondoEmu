@@ -3029,6 +3029,13 @@
   {"file":"npcs/dialogues.json","npc":1600,"map":0,"line":11930,"reply":13487},
   {"file":"npcs/dialogues.json","npc":1600,"map":0,"line":12006,"reply":13481}
   ],
+  "943": [
+  {"file":"npcs/dialogues.json","npc":1598,"map":0,"line":11917,"reply":13490},
+  {"file":"npcs/dialogues.json","npc":1598,"map":0,"line":12012,"reply":13491},
+  {"file":"npcs/dialogues.json","npc":1598,"map":0,"line":12013,"reply":13497},
+  {"file":"npcs/dialogues.json","npc":1598,"map":0,"line":11917,"reply":13509},
+  {"file":"quests/harvest_drops.json","resource":533,"item":13288,"_list":"drops"}
+  ],
   "949": [
   {"file":"npcs/dialogues.json","npc":1601,"map":0,"line":11918,"reply":13515},
   {"file":"npcs/dialogues.json","npc":1601,"map":0,"line":12021,"reply":13512}
