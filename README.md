@@ -636,7 +636,7 @@ played through.
 | Enurado | `████████░░` **76%** | 25/33 |
 | Incarnam | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
-| Cania | `█████████░` **88%** | 23/26 |
+| Cania | `█████████░` **92%** | 24/26 |
 | Vigilantes | `██████████` **100%** | 21/21 |
 | Ohwymi | `█████░░░░░` **53%** | 19/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
@@ -655,8 +655,10 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.6%** | **742/1976** |
+| **All quests** | **37.6%** | **743/1976** |
 <!-- quest-status:end -->
+
+**Cania native validation (8 December 2026): 24/26 (92%).** Manitou quests 2484 and 494 replayed through real victories, item consumption and rewards. Fixed Bob the Enutrof selecting a finished predecessor over active quest 494. One new credit (494); 2484 was already recorded. Global coverage **743/1976 (37.6%)**. [Validation report](docs/cania-quest-validation.md).
 
 **Sufokia native validation (8 December 2026): 57/57 (100%).** Profession quests 948 completed through actual collection and reward; total 742/1976. [Validation report](docs/sufokia-quest-validation.md).
 

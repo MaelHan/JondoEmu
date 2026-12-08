@@ -45668,8 +45668,9 @@
       "map": 166855168,
       "opening": 7593,
       "openings": [
-        { "after": 2484, "message": 7599 },
-        { "quest": 2484, "message": 7601 }
+        { "quest": 494, "message": 7601 },
+        { "quest": 2484, "message": 7601 },
+        { "after": 2484, "message": 7599 }
       ],
       "lines": [
         {
@@ -45710,6 +45711,7 @@
           "choices": [
             { "reply": 70388 },
             { "reply": 70392, "quest": 2484, "next": 7598, "completes": 18913, "params": [[30, 18913]] },
+            { "reply": 70392, "quest": 494, "next": 7598, "completes": 3532, "params": [[30, 3532]] },
             { "reply": 70389 }
           ]
         },
@@ -45722,6 +45724,7 @@
         {
           "message": 7599,
           "choices": [
+            { "reply": 7602, "startsQuest": 494, "params": [[34, 494]], "next": 7597, "criterion": "Qf=2484&Qf!494&Qa!494" },
             { "reply": 7603 }
           ]
         },
