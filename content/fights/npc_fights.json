@@ -3130,6 +3130,284 @@
     {"map": 225972993, "element": 529098, "solo": false, "criterion": "Qa=2463&Qo>18621&Qo<18622", "monsters": [{"monster": 7256, "grade": 0}, {"monster": 7256, "grade": 0}, {"monster": 7256, "grade": 0}], "why": "'Barre el suelo del aserradero': the top-left sawdust pile attacks with three montones de serrin (7256); it may be done in a group (Dofus pour les noobs, Dis scierie ?)."},
     { "npc": 105, "map": 0, "reply": 41048, "solo": true,
       "monsters": [ { "monster": 5693, "grade": 0 } ],
-      "why": "«La crisis de fe» (2056): Djonz's challenge (41048, «Aceptar el desafío»); Dofus pour les noobs («La crise de foi»): «Un combat se lance, il s'effectue seul»." }
+      "why": "«La crisis de fe» (2056): Djonz's challenge (41048, «Aceptar el desafío»); Dofus pour les noobs («La crise de foi»): «Un combat se lance, il s'effectue seul»." },
+    {
+      "allies": [
+        {
+          "grade": 0,
+          "monster": 7392
+        }
+      ],
+      "alliesMustLive": true,
+      "criterion": "Qa=2487&Qo>18931&Qo<18932",
+      "map": 88083730,
+      "monsters": [
+        {
+          "grade": 0,
+          "monster": 7391
+        },
+        {
+          "grade": 0,
+          "monster": 7391
+        },
+        {
+          "grade": 0,
+          "monster": 7391
+        }
+      ],
+      "npc": 7159,
+      "reply": 72469,
+      "solo": true,
+      "waves": [
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 2
+        },
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 2
+        },
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 3
+        }
+      ],
+      "why": "Quest 2487 native monster templates; field defense. Round-12 scripted ally behavior and placement require native confirmation."
+    },
+    {
+      "allies": [
+        {
+          "grade": 0,
+          "monster": 7392
+        }
+      ],
+      "alliesMustLive": true,
+      "criterion": "Qa=2487&Qo>18933&Qo<18934",
+      "map": 88085777,
+      "monsters": [
+        {
+          "grade": 0,
+          "monster": 7393
+        },
+        {
+          "grade": 0,
+          "monster": 7393
+        },
+        {
+          "grade": 0,
+          "monster": 7393
+        },
+        {
+          "grade": 0,
+          "monster": 7393
+        }
+      ],
+      "npc": 7159,
+      "reply": 72460,
+      "solo": true,
+      "waves": [
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7393
+            },
+            {
+              "grade": 0,
+              "monster": 7393
+            },
+            {
+              "grade": 0,
+              "monster": 7393
+            },
+            {
+              "grade": 0,
+              "monster": 7393
+            }
+          ],
+          "turns": 2
+        }
+      ],
+      "why": "Quest 2487 native monster templates; field defense. Round-12 scripted ally behavior and placement require native confirmation."
+    },
+    {
+      "allies": [
+        {
+          "grade": 0,
+          "monster": 7392
+        }
+      ],
+      "alliesMustLive": true,
+      "criterion": "Qa=2487&Qo>18931&Qo<18932",
+      "map": 88083730,
+      "monsters": [
+        {
+          "grade": 0,
+          "monster": 7391
+        },
+        {
+          "grade": 0,
+          "monster": 7391
+        },
+        {
+          "grade": 0,
+          "monster": 7391
+        }
+      ],
+      "npc": 7159,
+      "reply": 72468,
+      "solo": true,
+      "waves": [
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 2
+        },
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 2
+        },
+        {
+          "monsters": [
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            },
+            {
+              "grade": 0,
+              "monster": 7391
+            }
+          ],
+          "turns": 3
+        }
+      ],
+      "why": "Quest 2487 native monster templates; field defense. Round-12 scripted ally behavior and placement require native confirmation."
+    },
+    {
+      "allies": [
+        {
+          "grade": 0,
+          "monster": 7396
+        }
+      ],
+      "alliesPlayed": true,
+      "criterion": "Qa=2487&Qo>18948&Qo<18949",
+      "map": 88083730,
+      "monsters": [
+        {
+          "grade": 0,
+          "monster": 7397
+        }
+      ],
+      "npc": 7161,
+      "reply": 72621,
+      "solo": true,
+      "why": "Garden gnome native encounter; verify placement and ally control."
+    },
+    {
+      "allies": [
+        {
+          "grade": 0,
+          "monster": 7396
+        }
+      ],
+      "alliesPlayed": true,
+      "criterion": "Qa=2487&Qo>18948&Qo<18949",
+      "map": 88083730,
+      "monsters": [
+        {
+          "grade": 0,
+          "monster": 7397
+        }
+      ],
+      "npc": 7161,
+      "reply": 72627,
+      "solo": true,
+      "why": "Garden gnome native encounter; verify placement and ally control."
+    }
   ]
 }

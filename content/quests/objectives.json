@@ -16427,6 +16427,120 @@
    "kind": "order",
    "anyOrder": true,
    "why": "«La crisis de fe» (2056): Djonz's fight (14793) must not hold back the other interviewees, who can be visited in any order (Dofus pour les noobs)."
-  }
+  },
+    {
+      "afterObjectives": [
+        18931
+      ],
+      "kind": "beat",
+      "map": 88083730,
+      "monsters": [
+        7391
+      ],
+      "objective": 18932,
+      "quest": 2487,
+      "why": "Win the first escort battle; the scripted fight requires the ally to survive."
+    },
+    {
+      "afterObjectives": [
+        18933
+      ],
+      "kind": "beat",
+      "map": 88085777,
+      "monsters": [
+        7393
+      ],
+      "objective": 18934,
+      "quest": 2487,
+      "why": "Win the second escort battle; the scripted fight requires the ally to survive."
+    },
+    {
+      "afterObjectives": [
+        18938
+      ],
+      "elements": [
+        {
+          "element": 534911,
+          "map": 206831621
+        }
+      ],
+      "kind": "click",
+      "objective": 18987,
+      "quest": 2487,
+      "why": "Candidate hut prop from map catalogue (cell 88); exact graphic needs native confirmation."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18939,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18940,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18941,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18942,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18943,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18987
+      ],
+      "anyOrder": true,
+      "kind": "order",
+      "objective": 18944,
+      "quest": 2487,
+      "why": "Independent regional ingredient delivery."
+    },
+    {
+      "afterObjectives": [
+        18948
+      ],
+      "kind": "beat",
+      "map": 88083730,
+      "monsters": [
+        7397
+      ],
+      "objective": 18949,
+      "quest": 2487,
+      "why": "Defeat the garden gnome in its solo scripted fight."
+    }
   ]
 }

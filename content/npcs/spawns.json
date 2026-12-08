@@ -13664,6 +13664,326 @@
       "orientation": 1,
       "criterion": "Qa=2069&Qo>14907&Qo<14909",
       "why": "The east bell flees one map to the right, [-3,-2], where the last leap lands it beside Ketin (Dofus pour les noobs). INFERRED cell, walkable; the guide gives only the map coordinates."
+    },
+    {
+      "cell": 286,
+      "criterion": "(Qa=2487&Qo>18930&Qo<18933)|(Qa=2487&Qo>18945&Qo<18949&Ue=-2487005)|(Qa=2487&Qo>18949&Qo<18951&Ue!-2487007)",
+      "map": 88083730,
+      "npc": 7159,
+      "orientation": 1,
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18932&Qo<18935",
+      "map": 88085777,
+      "npc": 7159,
+      "orientation": 1,
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18934&Qo<18936",
+      "map": 88081673,
+      "npc": 7159,
+      "orientation": 1,
+      "why": "Quest 2487 escort stage; INFERRED walkable cell, requires native placement confirmation."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18936&Qo<18937&Ue!-2487001",
+      "map": 88081674,
+      "npc": 5188,
+      "orientation": 1,
+      "why": "Quest-only placement; exact native cell to verify."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18936&Qo<18937&Ue=-2487001",
+      "map": 88081674,
+      "npc": 7147,
+      "orientation": 1,
+      "why": "Transformation branch; persistent per-character state."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2487&Qo>18936&Qo<18938&Ue!-2487003",
+      "map": 88081674,
+      "npc": 7159,
+      "orientation": 1,
+      "why": "Simple after the orchard (walkable cell inferred; verify in native client)."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2487&Qo>18945&Qo<18946&Ue!-2487005",
+      "map": 88083730,
+      "npc": 2851,
+      "orientation": 1,
+      "why": "Arbabra calls Simple (walkable cell inferred; verify in native client)."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2487&Qo>18946&Qo<18947",
+      "map": 88083730,
+      "npc": 7160,
+      "orientation": 1,
+      "why": "Unrevealed garden spirit (walkable cell inferred; verify in native client)."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2487&Qo>18947&Qo<18949",
+      "map": 88083730,
+      "npc": 7161,
+      "orientation": 1,
+      "why": "Revealed garden gnome (walkable cell inferred; verify in native client)."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2487&Qo>18949&Qo<18951",
+      "map": 88083730,
+      "npc": 2854,
+      "orientation": 1,
+      "why": "Silvosse judgement (walkable cell inferred; verify in native client)."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18939&Ue=-2487004",
+      "map": 205520898,
+      "npc": 7153,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 226,
+      "criterion": "Qa=2487&Qo>18987&Qo<18939&Ue=-2487004",
+      "map": 205521409,
+      "npc": 7153,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 328,
+      "criterion": "Qa=2487&Qo>18987&Qo<18939&Ue=-2487004",
+      "map": 205521923,
+      "npc": 7153,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18939&Ue=-2487004",
+      "map": 205521413,
+      "npc": 7153,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18939&Ue=-2487004",
+      "map": 205521927,
+      "npc": 7153,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 270,
+      "criterion": "Qa=2487&Qo>18987&Qo<18940&Ue=-2487004",
+      "map": 205260545,
+      "npc": 7154,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18940&Ue=-2487004",
+      "map": 205259264,
+      "npc": 7154,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18940&Ue=-2487004",
+      "map": 205259778,
+      "npc": 7154,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18940&Ue=-2487004",
+      "map": 205260291,
+      "npc": 7154,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 342,
+      "criterion": "Qa=2487&Qo>18987&Qo<18940&Ue=-2487004",
+      "map": 207619084,
+      "npc": 7154,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 290,
+      "criterion": "Qa=2487&Qo>18987&Qo<18941&Ue=-2487004",
+      "map": 204999680,
+      "npc": 7155,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 270,
+      "criterion": "Qa=2487&Qo>18987&Qo<18941&Ue=-2487004",
+      "map": 204999681,
+      "npc": 7155,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2487&Qo>18987&Qo<18941&Ue=-2487004",
+      "map": 204998146,
+      "npc": 7155,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 87,
+      "criterion": "Qa=2487&Qo>18987&Qo<18941&Ue=-2487004",
+      "map": 204997633,
+      "npc": 7155,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 89,
+      "criterion": "Qa=2487&Qo>18987&Qo<18941&Ue=-2487004",
+      "map": 204998913,
+      "npc": 7155,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 270,
+      "criterion": "Qa=2487&Qo>18987&Qo<18942&Ue=-2487004",
+      "map": 206045702,
+      "npc": 7156,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2487&Qo>18987&Qo<18942&Ue=-2487004",
+      "map": 206045191,
+      "npc": 7156,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 270,
+      "criterion": "Qa=2487&Qo>18987&Qo<18942&Ue=-2487004",
+      "map": 206177796,
+      "npc": 7156,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 86,
+      "criterion": "Qa=2487&Qo>18987&Qo<18942&Ue=-2487004",
+      "map": 206176770,
+      "npc": 7156,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18942&Ue=-2487004",
+      "map": 206045697,
+      "npc": 7156,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18943&Ue=-2487004",
+      "map": 209191683,
+      "npc": 7157,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18943&Ue=-2487004",
+      "map": 209191424,
+      "npc": 7157,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18943&Ue=-2487004",
+      "map": 209192194,
+      "npc": 7157,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18943&Ue=-2487004",
+      "map": 209192709,
+      "npc": 7157,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2487&Qo>18987&Qo<18943&Ue=-2487004",
+      "map": 209193220,
+      "npc": 7157,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
+      "map": 206832132,
+      "npc": 7158,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 300,
+      "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
+      "map": 206832643,
+      "npc": 7158,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 314,
+      "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
+      "map": 206833154,
+      "npc": 7158,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
+      "map": 207094274,
+      "npc": 7158,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
+    },
+    {
+      "cell": 286,
+      "criterion": "Qa=2487&Qo>18987&Qo<18944&Ue=-2487004",
+      "map": 207094273,
+      "npc": 7158,
+      "orientation": 1,
+      "why": "Quest 2487 resource location; exact native cell inferred."
     }
   ]
 }
