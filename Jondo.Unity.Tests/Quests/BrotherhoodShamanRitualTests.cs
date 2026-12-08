@@ -35,7 +35,11 @@ public sealed class BrotherhoodShamanRitualTests
                 (Map:Second,Arrival:13717,Win:13718,Count:2,Line:30227,Before:new[]{36401,36402},Attack:36400,AfterLine:30225,AfterReply:36399),
                 (Map:Third,Arrival:13719,Win:13720,Count:4,Line:30226,Before:new[]{36395,36406,36405},Attack:36397,AfterLine:30228,AfterReply:36404)
             };
-            foreach(var r in rituals) Assert.Null(NpcFights.For(4287,r.Map,r.Attack));
+            foreach(var r in rituals)
+            {
+                Assert.Null(NpcFights.For(4287,r.Map,r.Attack));
+                Assert.DoesNotContain(Q,QuestEngine.InProgressWith(4287,r.Map));
+            }
             Assert.Null(NpcFights.For(4291,Third,36410));
             log.Restore(1954,2587,"13590,13591,13592,13593,13694",false);
             Assert.True(await QuestEngine.StartAsync(p.Session,Q));
@@ -45,10 +49,14 @@ public sealed class BrotherhoodShamanRitualTests
             foreach(var r in rituals)
             {
                 Assert.Null(NpcFights.For(4287,r.Map,r.Attack));
+                Assert.DoesNotContain(Q,QuestEngine.InProgressWith(4287,r.Map));
                 p.Session.State.MapId=r.Map;
                 await QuestEngine.OnMapEnteredAsync(p.Session,r.Map,0);
                 Assert.True(log.ObjectiveDone(r.Arrival));
+                Assert.Contains(Q,QuestEngine.InProgressWith(4287,r.Map));
+                Assert.DoesNotContain(Q,QuestEngine.InProgressWith(4287,Domain));
                 await Talk(p,4287,r.Map,r.Line);
+                Assert.False(log.ObjectiveDone(r.Win));
                 await Choose(p,r.Before);
                 Assert.Contains((long)r.Attack,p.Session.State.LastNpcReplies);
                 var configured=Assert.IsType<NpcFights.Fight>(NpcFights.For(4287,r.Map,r.Attack));
@@ -63,8 +71,11 @@ public sealed class BrotherhoodShamanRitualTests
                 await QuestWatcher.FightEndedAsync(p.Session,Fight(r.Map,r.Count,5202),true);
                 Assert.True(log.ObjectiveDone(r.Win));
                 Assert.Null(NpcFights.For(4287,r.Map,r.Attack));
+                if(r.Map==Third) Assert.Contains(Q,QuestEngine.InProgressWith(4287,r.Map));
+                else Assert.DoesNotContain(Q,QuestEngine.InProgressWith(4287,r.Map));
                 await Talk(p,4287,r.Map,r.AfterLine);
                 await Choose(p,r.AfterReply);
+                Assert.DoesNotContain(Q,QuestEngine.InProgressWith(4287,r.Map));
             }
             Assert.True(log.ObjectiveDone(13721));
             await Talk(p,4291,Third,30237);
