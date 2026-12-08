@@ -112,4 +112,3 @@ public sealed class TebesGisgoulWageQuestTests
         cmd.Parameters.AddWithValue("$c",Character);cmd.ExecuteNonQuery();
     }
 }
-

@@ -189,7 +189,7 @@ public sealed class SidimoteCemeteryTests
     private static async Task UseDisguise(ClientPipe p,int remaining)
     {
         var potion=Assert.Single(Equipment.All,i=>i.Template==18836);
-        Assert.True(await BonusItemHandler.TryUseAsync(p.ToClient,potion));
+        Assert.True(await BonusItemHandler.TryUseAsync(p.Session,potion));
         Assert.Equal(remaining,Equipment.HowMany(18836));
         var disguise=Equipment.InSlot(SlotLooks.RoleplayBuffer);
         Assert.NotNull(disguise);

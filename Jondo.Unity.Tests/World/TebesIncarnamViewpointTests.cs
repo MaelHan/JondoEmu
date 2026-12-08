@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.Protocol;
@@ -64,13 +64,13 @@ namespace Jondo.Unity.Tests.World
 
                 // The panorama is available even without a quest.
                 await InteractiveActionHandler.UseAsync(wire.Session,
-                    ConnectionProtocol.Push(Op.Iwo, Pb.New().Var(1, action.SkillInstanceUid).Var(2, element).Build()));
+                    new Jondo.Unity.Protocol.Game.InteractiveUseRequest(action.SkillInstanceUid, element, null));
                 var frames = await wire.Drain();
                 Assert.Contains(frames, f => f.Op == Op.Iwn);
                 var payload = Assert.Single(frames, f => f.Op == Op.Kkt).Payload;
                 Assert.Equal((long)document, ProtoMessage.Parse(payload).Fields.Single(f => f.FieldNumber == 2).VarIntValue);
                 Assert.Null(QuestEngine.Log!.Run(1641));
-                Assert.True(await ReadingItemHandler.CloseAsync(wire.Session.Stream!));
+                Assert.True(await ReadingItemHandler.CloseAsync(wire.Session));
                 Assert.Contains(await wire.Drain(), f => f.Op == Op.Kld);
             }
             finally { Clean(); }
@@ -97,7 +97,7 @@ namespace Jondo.Unity.Tests.World
                 await Use(instance);
                 Assert.DoesNotContain(objective, run.Done);
                 Assert.Contains(await wire.Drain(), f => f.Op == Op.Kkt);
-                await ReadingItemHandler.CloseAsync(wire.Session.Stream!);
+                await ReadingItemHandler.CloseAsync(wire.Session);
                 await wire.Drain();
 
                 run.Done.Add(talk);
@@ -110,7 +110,7 @@ namespace Jondo.Unity.Tests.World
                 Assert.Contains(await wire.Drain(), f => f.Op == Op.Kkt);
 
                 Task Use(int id) => InteractiveActionHandler.UseAsync(wire.Session,
-                    ConnectionProtocol.Push(Op.Iwo, Pb.New().Var(1, id).Var(2, element).Build()));
+                    new Jondo.Unity.Protocol.Game.InteractiveUseRequest(id, element, null));
             }
             finally { Clean(); }
         }

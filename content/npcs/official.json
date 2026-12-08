@@ -3836,7 +3836,7 @@
      "npc": 4821,
      "cell": 439,
      "orientation": 3,
-     "criterion": "(Qa=2064&Qo<14882)|(Qa=2064&Qo>14892&Qo<14893)",
+     "criterion": "(Qa=2064&Qo<14882)|(Qa=2064&Qo>14892&Qo<14893)|(Qa=2133&Qo>16080&Qo<16081)|(Qf=2133&Qf!2135&Qa!2135)|(Qa=2135&Qo<16124)",
      "name": "Entropix",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
@@ -16987,7 +16987,7 @@
      "npc": 4418,
      "cell": 330,
      "orientation": 1,
-     "criterion": "Qa=1960&Qo<13940",
+     "criterion": "Qa=1960&Qo>13939&Qo<13940",
      "name": "Rathrosk",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
@@ -21041,7 +21041,7 @@
      "npc": 4455,
      "cell": 441,
      "orientation": 7,
-     "criterion": "(Qa=1987&Qo>14140)|Qf=1987",
+     "criterion": "Qa=1987&Qo>14140",
      "name": "Vangey",
      "kept": "authored in Jondo, not shown to the capturing character"
     }
@@ -21117,9 +21117,9 @@
      "npc": 4325,
      "cell": 356,
      "orientation": 1,
-     "criterion": "Qa=1960|Qa=1962|(Qf=1962&PZ=1)|Qa=2192|Qf=2192",
+     "criterion": "(Qf=1962&PZ=1)|Qa=2192|Qf=2192|Qa=1424|Qa=1725|Qa=1728|Qa=1960|Qa=1962|Qa=2420|Qa=2479",
      "name": "Fallanster",
-     "kept": "gives quest [2192] here; shown once it can be started (its start criterion), under way or done"
+     "kept": "gives quest [2192] here; shown once it can be started (its start criterion), under way or done; also while a quest that sends the player to talk to him here is under way (1424, 1725, 1728, 1960, 1962, 2420, 2479)"
     }
    ]
   },

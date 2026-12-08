@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.Protocol;
 using Jondo.Unity.Protocol.Game;
+using Jondo.Unity.World.Maps;
 
 namespace Jondo.Unity.Server.Handlers
 {
@@ -63,10 +64,8 @@ namespace Jondo.Unity.Server.Handlers
         /// actor falls back to when nothing has told the client otherwise — and nothing had,
         /// because we never confirmed the walk.
         ///
-        /// The path travels back as the client sent it, cell by cell, which is not what the real
-        /// server does: it expands the straight runs into every cell walked. Ours is the client's
-        /// own keyframes, and since the client has already walked them it has nothing left to
-        /// interpolate.
+        /// The request contains only turns; the event contains every cell walked. Clients time
+        /// one crossing per pair of cells and choose their gait from the expanded path length.
         /// </summary>
         public static async Task ConfirmMovementAsync(GameSession session, MapMovementRequest request)
         {
@@ -112,10 +111,8 @@ namespace Jondo.Unity.Server.Handlers
                 return new();
             }
 
-            // Each step carries its cell in the low twelve bits and the way the character is
-            // facing on that step above them.
-            var cells = new List<int>();
-            foreach (int step in steps) cells.Add(step & 0xFFF);
+            var cells = ExpandRoleplayPath(steps);
+            if (cells.Count == 0) return cells;
 
             long last = steps[steps.Count - 1];
             int cell = (int)(last & 0xFFF);
@@ -127,6 +124,34 @@ namespace Jondo.Unity.Server.Handlers
             state.PendingMovementCellId = cell;
             DatabaseManager.SaveCurrentCharacter();
 
+            return cells;
+        }
+
+        // Clockwise from visual east, in MapGeometry's (x, y) coordinates. Roleplay
+        // permits all eight directions, unlike the four-neighbour combat pathfinder.
+        private static readonly (int X, int Y)[] RunSteps =
+            [(1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1)];
+
+        private static List<int> ExpandRoleplayPath(IReadOnlyList<int> keys)
+        {
+            int cell = keys[0] & 0xFFF;
+            if (!MapGeometry.IsValid(cell)) return [];
+            var cells = new List<int> { cell };
+            for (int i = 1; i < keys.Count; i++)
+            {
+                // The previous key labels the outgoing run. The final key's direction
+                // is only the arrival facing; it never adds another step.
+                int direction = keys[i - 1] >> 12, end = keys[i] & 0xFFF;
+                if ((uint)direction >= RunSteps.Length || !MapGeometry.IsValid(end)) return [];
+                var (dx, dy) = RunSteps[direction];
+                var (x, y) = MapGeometry.CellToPoint(cell);
+                while (cell != end)
+                {
+                    cell = MapGeometry.PointToCell(x += dx, y += dy);
+                    if (!MapGeometry.IsValid(cell) || cells.Count >= MapGeometry.MaxCells) return [];
+                    cells.Add(cell);
+                }
+            }
             return cells;
         }
 
@@ -183,9 +208,9 @@ namespace Jondo.Unity.Server.Handlers
             // A plate of a gate that wants characters on all its plates at once.
             await Managers.PlateGates.SteppedAsync(mapId, cellId);
             // A puzzle's cell: the lockpick under the vent, a riddle's numbered tiles.
-            if (await PuzzleHandler.SteppedAsync(stream, mapId, cellId))
+            if (await PuzzleHandler.SteppedAsync(session, mapId, cellId))
                 return;
-            if (await AlmanaxTempleHandler.WalkAsync(stream, mapId, cellId))
+            if (await AlmanaxTempleHandler.WalkAsync(session, mapId, cellId))
                 return;
             if (!Managers.TeleportManager.TryGetCellTrigger(mapId, cellId, out var found))
                 return;
@@ -201,7 +226,7 @@ namespace Jondo.Unity.Server.Handlers
                 return;
 
             var (toMap, toCell) = TeleportHandler.ResolveDestination(route, Managers.ItemCriteria.Holds);
-            int landed = await TeleportHandler.ToMapAsync(stream, toMap, toCell);
+            int landed = await TeleportHandler.ToMapAsync(session, toMap, toCell);
             if (landed >= 0)
             {
                 Console.WriteLine($"[Teleport] Cell {cellId}, element {route.ElementId}: " +
@@ -233,6 +258,17 @@ namespace Jondo.Unity.Server.Handlers
             using var context = SessionContext.Push(session);
             long asked = request.MapId;
             if (asked <= 0) return;
+            // The map he is already on: the client sometimes asks twice for the map it is going
+            // to. The autopilot did, a second after the first request, and so does a follower when
+            // the leader walks on while it is still loading the map (the ikv of that walk reaches a
+            // client that has not arrived yet). The cell it landed on is a border, so the request
+            // read as the way back out, and the client, loading the map it had asked for, was left
+            // on another one than the server's and dropped.
+            if (asked == session.State.MapId)
+            {
+                Console.WriteLine($"[Move] The client asked again for map {asked}, where it already is; it stays.");
+                return;
+            }
             if (session.Stream == null) throw new InvalidOperationException("Map travel requires a connected game session.");
             if (Managers.Jail.HoldNotice(session) is { } jailNotice)
             {
@@ -249,8 +285,7 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
             int graphLanding = -1;
-            // A border the world graph sends elsewhere (BorderPassages: the Pandala bridge) goes
-            // first; it is only written down where MapScrolls names a map that does not exist.
+            // A border with a graph or authored destination goes before the usual neighbours.
             long target = Managers.BorderPassages.TryFind(here, WayName(way), SessionContext.State.CellId,
                                                           criterion => Managers.PlayerCriteria.Met(criterion, here),
                                                           out long passage, out graphLanding)
@@ -648,8 +683,11 @@ namespace Jondo.Unity.Server.Handlers
                 _ => cell,
             };
 
-            if (arrival < 0 || arrival > 559) arrival = cell;
+            return SafeBorderLanding(map, arrival is >= 0 and < 560 ? arrival : cell);
+        }
 
+        internal static int SafeBorderLanding(long map, int arrival)
+        {
             var fightWalkable = MapManager.GetFightWalkable(map);
             if (fightWalkable == null) return arrival;
 

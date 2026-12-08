@@ -1,5 +1,4 @@
 using System;
-using System.Net.Sockets;
 using System.Threading.Tasks;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
@@ -44,9 +43,10 @@ namespace Jondo.Unity.Server.Handlers
         /// gone. Closing the use, putting it back to available and declaring it again makes the cycle
         /// repeatable.
         /// </summary>
-        public static async Task UseAsync(NetworkStream stream, int elementId, int skillId)
+        public static async Task UseAsync(GameSession session, int elementId, int skillId)
         {
-            long sourceMapId = SessionContext.State.MapId;
+            using var scope = SessionContext.Push(session);
+            long sourceMapId = session.MapId;
             if (!TeleportManager.TryGet(sourceMapId, elementId, out var route))
             {
                 Console.WriteLine($"[Teleport] Unknown route: map {sourceMapId}, element {elementId}.");
@@ -56,22 +56,26 @@ namespace Jondo.Unity.Server.Handlers
             // A door of the abyssal base lets through only while its lights are lit.
             if (!Managers.AbyssalBase.MayPass(sourceMapId, elementId))
             {
-                await Managers.AbyssalBase.TellShutAsync(stream);
+                await Managers.AbyssalBase.TellShutAsync(session);
                 Console.WriteLine($"[Teleport] Element {elementId} on {sourceMapId}: its door is shut.");
-                await RefuseAsync(stream, elementId, skillId, route.SourceCellId, route.InteractiveType);
+                await RefuseAsync(session, elementId, skillId, route.SourceCellId, route.InteractiveType);
                 return;
             }
 
             // Nor a plate gate that is itself the passage, while it stands shut: the Kralamoure's.
             if (!Managers.PlateGates.MayPass(sourceMapId, elementId))
             {
-                await Managers.PlateGates.TellShutAsync(stream, sourceMapId);
+                await Managers.PlateGates.TellShutAsync(session, sourceMapId);
                 Console.WriteLine($"[Teleport] Element {elementId} on {sourceMapId}: its gate is shut.");
-                await RefuseAsync(stream, elementId, skillId, route.SourceCellId, route.InteractiveType,
+                await RefuseAsync(session, elementId, skillId, route.SourceCellId, route.InteractiveType,
                                    Managers.PlateGates.IsGateElement(sourceMapId, elementId)
                                        ? Managers.PlateGates.StateOf(sourceMapId, elementId) : 0);
                 return;
             }
+
+            // Several passages on one element, each with its criterion: the first that holds leads.
+            while (route.Criterion.Length > 0 && !Managers.ItemCriteria.Holds(route.Criterion) && route.Otherwise != null)
+                route = route.Otherwise;
 
             // A passage with a criterion opens only for whoever meets it: a vilinsekt's hideout to
             // the rikiki wand worn. Refused, the client hears why, as for an item's criterion.
@@ -80,28 +84,26 @@ namespace Jondo.Unity.Server.Handlers
             // put on after a refusal, Ilyzaelle's portal stayed deaf.
             if (route.Criterion.Length > 0 && !Managers.ItemCriteria.Holds(route.Criterion))
             {
-                await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                    ConnectionProtocol.Push(Op.Lqn, route.Refusal != 0
-                        ? ConnectionProtocol.BuildInfoMessage(route.RefusalType, route.Refusal)
-                        : ConnectionProtocol.BuildInfoMessage(
-                            Managers.InfoMessages.Warning, Managers.ItemCriteria.RefusalOf(route.Criterion))));
+                await session.SendAsync(new Game.TextInformationEvent(
+                    route.Refusal != 0 ? (Game.TextInformationType)route.RefusalType : Game.TextInformationType.TextInformationError,
+                    route.Refusal != 0 ? route.Refusal : ItemCriteria.RefusalOf(route.Criterion), []));
                 Console.WriteLine($"[Teleport] Element {elementId} on {sourceMapId}: «{route.Criterion}» not met.");
-                await RefuseAsync(stream, elementId, skillId, route.SourceCellId, route.InteractiveType);
+                await RefuseAsync(session, elementId, skillId, route.SourceCellId, route.InteractiveType);
                 return;
             }
 
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwn, ConnectionProtocol.BuildElementInUse(
-                    elementId, skillId, SessionContext.State.CharacterId)));
+            await session.SendAsync(InteractiveUseMessages.Started(session, elementId, skillId));
             // A gate's element is put back as it stands -- open --, not as an element at rest.
-            await ReleaseAsync(stream, elementId, skillId, route.SourceCellId, route.InteractiveType,
+            await InteractiveUseMessages.ReleaseAsync(session, elementId, skillId, route.SourceCellId, route.InteractiveType,
                                Managers.PlateGates.IsGateElement(sourceMapId, elementId)
                                    ? Managers.PlateGates.StateOf(sourceMapId, elementId) : 0);
 
             // The same door to somewhere else while a quest says so: the smoke-filled bank.
             var (toMap, toCell) = ResolveDestination(route, Managers.ItemCriteria.Holds);
 
-            int landed = await ToMapAsync(stream, toMap, toCell);
+            bool allowBorderLanding = route.AllowBorderLanding && toMap == route.DestinationMapId
+                && toCell == route.DestinationCellId;
+            int landed = await ToMapAsync(session, toMap, toCell, admitted: null, allowBorderLanding: allowBorderLanding);
             if (landed >= 0)
                 Console.WriteLine($"[Teleport] Element {elementId}: {sourceMapId} -> " +
                                   $"{toMap}, cell {landed}.");
@@ -120,55 +122,31 @@ namespace Jondo.Unity.Server.Handlers
         /// sees it used; left without that, it never asks for that element again until the map
         /// is loaded anew.
         /// </summary>
-        internal static async Task RefuseAsync(NetworkStream stream, int elementId, int skillId, int cellId, int type,
+        internal static async Task RefuseAsync(GameSession session, int elementId, int skillId, int cellId, int type,
                                                int state = 0)
         {
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwn, ConnectionProtocol.BuildElementInUse(
-                    elementId, skillId, SessionContext.State.CharacterId)));
-            await ReleaseAsync(stream, elementId, skillId, cellId, type, state);
-        }
-
-        /// <summary>
-        /// A passage's use closed before the map changes: the use ended (iwi), the element available
-        /// again (iwf) and declared anew (iwm), so its graphic is still there on coming back.
-        /// </summary>
-        internal static async Task ReleaseAsync(NetworkStream stream, int elementId, int skillId, int cellId, int type,
-                                                int state = 0)
-        {
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwi,
-                    ConnectionProtocol.BuildInteractiveUseEnded(elementId, skillId)));
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwf,
-                    ConnectionProtocol.BuildElementState(cellId, elementId, state: state)));
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwm,
-                    ConnectionProtocol.BuildElementRedeclared(
-                        Interactives.SkillInstanceOf(elementId), skillId,
-                        elementId, type, usable: true)));
+            await session.SendAsync(InteractiveUseMessages.Started(session, elementId, skillId));
+            await InteractiveUseMessages.ReleaseAsync(session, elementId, skillId, cellId, type, state);
         }
 
         /// <summary>
         /// Leaves the character on that map and tells the client. Returns the cell he landed on, or -1 if
         /// the map is no good.
         /// </summary>
-        public static Task<int> ToMapAsync(NetworkStream stream, long mapId, int targetCell = MapCentre)
-            => ToMapAsync(SessionContext.Current, mapId, targetCell);
-
         public static Task<int> ToMapAsync(GameSession session, long mapId, int targetCell = MapCentre)
             => ToMapAsync(session, mapId, targetCell, admitted: null);
 
         internal static async Task<int> ToMapAsync(GameSession session, long mapId, int targetCell,
-            IReadOnlyList<Jondo.Unity.ServerMods.ICompanion>? admitted)
+            IReadOnlyList<Jondo.Unity.ServerMods.ICompanion>? admitted, bool allowBorderLanding = false)
         {
             if (!await CanTeleportAsync(session, mapId)) return -1;
-            return await MoveToMapAsync(session, mapId, targetCell, admitted);
+            return await MoveToMapAsync(session, mapId, targetCell, admitted, allowBorderLanding);
         }
 
         internal static async Task<bool> CanTeleportAsync(GameSession session, long mapId)
         {
             if (mapId <= 0) return false;
+            using var scope = SessionContext.Push(session);
 
             // A prisoner goes nowhere until his time is up: see Managers.Jail. Every road that
             // ends in a teleport ends here, so this is the one that cannot be forgotten.
@@ -191,11 +169,15 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         internal static async Task<int> MoveToMapAsync(GameSession session, long mapId, int targetCell,
-            IReadOnlyList<Jondo.Unity.ServerMods.ICompanion>? admitted = null)
+            IReadOnlyList<Jondo.Unity.ServerMods.ICompanion>? admitted = null, bool allowBorderLanding = false)
         {
+            using var scope = SessionContext.Push(session);
             var previousMap = session.Map;
             session.State.MapId = mapId;
-            session.State.CellId = MapManager.GetNearestWalkableCell(mapId, targetCell);
+            session.State.CellId = allowBorderLanding && targetCell is >= 0 and < 560
+                && MapManager.GetFightWalkable(mapId) != null
+                ? WorldMoveHandler.SafeBorderLanding(mapId, targetCell)
+                : MapManager.GetNearestWalkableCell(mapId, targetCell);
             DatabaseManager.SaveCharacter(session.State);
 
             // The other two maps involved: the one he leaves and the one he enters. Without this,

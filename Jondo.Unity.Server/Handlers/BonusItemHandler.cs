@@ -111,7 +111,11 @@ namespace Jondo.Unity.Server.Handlers
 
         /// <summary>
         /// The items an item gives and how many of each, or null when it does anything else besides.
-        /// <paramref name="own"/> is the item's own template, for a 192 that uses it up.
+        /// <paramref name="own"/> is the item's own template, for a 192 that uses it up. An alteration set
+        /// or taken beside the items (2892, 2893) is done on use too (<see cref="GiveItemsAsync"/>): a
+        /// sidekick's relic -- «Relique de Ténèbre», 9544, «This relic contains the signal and ceremonial
+        /// weapon of the sidekick of the same name» -- gives its signal (27579) and its ceremonial weapon
+        /// (28217) and sets its marker alteration (152, «[!] Ténèbre (Marqueur)»).
         /// </summary>
         internal static List<(int Template, int Quantity)>? GivenItems(IReadOnlyList<DatabaseManager.ItemEffectData> effects,
                                                                      int own = 0)
@@ -122,7 +126,7 @@ namespace Jondo.Unity.Server.Handlers
             {
                 if (Markers.Contains(effect.EffectId) || Shown.Contains(effect.EffectId)) continue;
                 if (effect.EffectId == UsedUp && own != 0 && effect.DiceNum == own) continue;
-                if (effect.EffectId == Dismounts) continue;
+                if (effect.EffectId is Dismounts or GainAlteration or LoseAlteration) continue;
                 if (effect.EffectId is not (GainItem or GainItems)) return null;
                 int template = effect.EffectId == GainItem ? effect.DiceNum : effect.Value;
                 if (template > 0) given.Add((template, Math.Max(1, effect.DiceSide)));
@@ -149,11 +153,12 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         /// <summary>Such an item used: false when the item is no such thing, or one this server does not place.</summary>
-        public static async Task<bool> TryUseAsync(NetworkStream stream, Equipment.Item item)
+        public static async Task<bool> TryUseAsync(GameSession session, Equipment.Item item)
         {
+            using var context = SessionContext.Push(session);
             var effects = DatabaseManager.GetItemEffectsData(DatabaseManager.GetItemTemplatePossibleEffects(item.Template));
             if (GivesAlterations(effects, item.Template))
-                return await SetAlterationsAsync(stream, item, effects, KeepsItself(effects, item.Template));
+                return await SetAlterationsAsync(session, item, effects, KeepsItself(effects, item.Template));
 
             var given = GivenItems(effects, item.Template) ?? DrawnToSlots(effects, item.Template);
             if (given == null || given.Count == 0) return false;
@@ -164,7 +169,7 @@ namespace Jondo.Unity.Server.Handlers
                 Console.WriteLine($"[Items] Using item {item.Template} is not handled: item {template} {why}.");
                 return false;
             }
-            return await GiveItemsAsync(stream, item, given);
+            return await GiveItemsAsync(session, item, given);
         }
 
         /// <summary>
@@ -184,13 +189,14 @@ namespace Jondo.Unity.Server.Handlers
         /// The alterations set and taken: lzs for each, then the item spent -- not when it
         /// <paramref name="kept"/> itself --, the kub and the weight.
         /// </summary>
-        private static async Task<bool> SetAlterationsAsync(NetworkStream stream, Equipment.Item item,
+        private static async Task<bool> SetAlterationsAsync(GameSession session, Equipment.Item item,
                                                             IReadOnlyList<DatabaseManager.ItemEffectData> effects,
                                                             bool kept = false)
         {
-            var me = SessionContext.State;
+            var me = session.State;
+            var stream = session.Stream!;
             if (me.IsInFight || me.FightId != 0) return true;
-            if (!await ItemUseHandler.CriterionHoldsAsync(stream, item)) return true;
+            if (!await ItemUseHandler.CriterionHoldsAsync(session, item)) return true;
 
             var gains = effects.Where(e => e.EffectId == GainAlteration).Select(e => e.DiceNum)
                                .Where(id => AlterationCatalogue.Of(id) != null).ToList();
@@ -201,17 +207,17 @@ namespace Jondo.Unity.Server.Handlers
             foreach (int alteration in losses) await AlterationHandler.LoseAsync(stream, alteration);
             foreach (int alteration in gains) await AlterationHandler.GainAsync(stream, alteration);
 
-            if (!kept && !await ItemUseHandler.SpendOneAsync(SessionContext.Current, item.Uid, weigh: false)) return true;
-            await CharacteristicsMessages.Live.SendAsync(SessionContext.Current);
-            await ItemUseHandler.WeighAsync(stream);
+            if (!kept && !await ItemUseHandler.SpendOneAsync(session, item.Uid, weigh: false)) return true;
+            await CharacteristicsMessages.Live.SendAsync(session);
+            await InventoryMessages.WeighAsync(session);
 
             // And the objective it validates, with the alteration already in place for it.
             var objectives = effects.Where(e => e.EffectId == ItemUseHandler.QuestObjectiveEffect && e.Value > 0)
                                     .Select(e => (int)e.Value).ToList();
-            if (objectives.Count > 0) await ItemUseHandler.TickQuestObjectivesAsync(SessionContext.Current, objectives);
+            if (objectives.Count > 0) await ItemUseHandler.TickQuestObjectivesAsync(session, objectives);
             // Or the one a binding ties to using it: the Élixir des Trépasseurs has no effect 30.
-            await Quests.OnItemUsedAsync(SessionContext.Current, item.Template);
-            await CriterionActors.RefreshAlterationsAsync(SessionContext.Current, gains.Concat(losses).Distinct().ToArray());
+            await Quests.OnItemUsedAsync(session, item.Template);
+            await CriterionActors.RefreshAlterationsAsync(session, gains.Concat(losses).Distinct().ToArray());
 
             Console.WriteLine($"[Items] {me.CharacterName} uses {item.Template}: alteration(s) " +
                               string.Join(", ", gains) + (losses.Count > 0 ? $", lost {string.Join(", ", losses)}" : "") + ".");
@@ -220,23 +226,32 @@ namespace Jondo.Unity.Server.Handlers
 
         /// <summary>
         /// The items given: a boost food or a blessing to its slot, anything else to the bag with its
-        /// «Has conseguido» line; the item spent first, the kub when a slot was filled, the weight.
+        /// «Has conseguido» line; the item spent first, then the alterations it sets or takes beside them
+        /// (a sidekick relic's marker), the kub when a slot was filled, the weight.
         /// </summary>
-        private static async Task<bool> GiveItemsAsync(NetworkStream stream, Equipment.Item item,
+        private static async Task<bool> GiveItemsAsync(GameSession session, Equipment.Item item,
                                                        IReadOnlyList<(int Template, int Quantity)> given)
         {
-            var me = SessionContext.State;
+            var me = session.State;
+            var stream = session.Stream!;
             if (me.IsInFight || me.FightId != 0) return true;
-            if (!await ItemUseHandler.CriterionHoldsAsync(stream, item)) return true;
+            if (!await ItemUseHandler.CriterionHoldsAsync(session, item)) return true;
+
+            var own = DatabaseManager.GetItemEffectsData(DatabaseManager.GetItemTemplatePossibleEffects(item.Template));
+            var gains = own.Where(e => e.EffectId == GainAlteration).Select(e => e.DiceNum)
+                           .Where(id => AlterationCatalogue.Of(id) != null).ToList();
+            var losses = own.Where(e => e.EffectId == LoseAlteration).Select(e => e.DiceNum).ToList();
 
             var typed = given.Select(g => (g.Template, g.Quantity, Type: DatabaseManager.GetItemTemplateType(g.Template)))
                              .ToList();
-            if (await BlessingRefusedAsync(stream, item, typed.Select(g => g.Type), Array.Empty<int>())) return true;
-            if (!await ItemUseHandler.SpendOneAsync(SessionContext.Current, item.Uid, weigh: false)) return true;
-            if (typed.Any(g => g.Type == BonusSlots.BoostFoodType)) await AlterationHandler.DropCandyEffectsAsync(stream);
-            if (DatabaseManager.GetItemEffectsData(DatabaseManager.GetItemTemplatePossibleEffects(item.Template))
-                               .Any(e => e.EffectId == Dismounts))
-                await GetOffAsync(stream);
+            if (await BlessingRefusedAsync(stream, item, typed.Select(g => g.Type), gains)) return true;
+            if (!await ItemUseHandler.SpendOneAsync(session, item.Uid, weigh: false)) return true;
+            if (typed.Any(g => g.Type == BonusSlots.BoostFoodType) || gains.Any(AlterationCatalogue.IsCandy))
+                await AlterationHandler.DropCandyEffectsAsync(stream);
+            if (own.Any(e => e.EffectId == Dismounts))
+                await GetOffAsync(session);
+            foreach (int alteration in losses) await AlterationHandler.LoseAsync(stream, alteration);
+            foreach (int alteration in gains) await AlterationHandler.GainAsync(stream, alteration);
 
             bool placed = false, redraw = false;
             foreach (var (template, quantity, type) in typed)
@@ -259,12 +274,15 @@ namespace Jondo.Unity.Server.Handlers
                     ConnectionProtocol.BuildSystemMessage(InfoMessages.ItemGained, quantity.ToString(), template.ToString())));
             }
 
-            if (placed) await CharacteristicsMessages.Live.SendAsync(SessionContext.Current);
-            await ItemUseHandler.WeighAsync(stream);
-            if (redraw) await SlotLookHandler.RedrawAsync(stream);
+            if (placed || gains.Count > 0 || losses.Count > 0)
+                await CharacteristicsMessages.Live.SendAsync(session);
+            await InventoryMessages.WeighAsync(session);
+            if (redraw) await SlotLookHandler.RedrawAsync(session);
 
             Console.WriteLine($"[Items] {me.CharacterName} uses {item.Template}: " +
-                              string.Join(", ", typed.Select(g => $"{g.Quantity} x {g.Template}")) + ".");
+                              string.Join(", ", typed.Select(g => $"{g.Quantity} x {g.Template}"))
+                              + (gains.Count > 0 ? $", alteration(s) {string.Join(", ", gains)}" : "")
+                              + (losses.Count > 0 ? $", lost {string.Join(", ", losses)}" : "") + ".");
             return true;
         }
 
@@ -307,7 +325,7 @@ namespace Jondo.Unity.Server.Handlers
 
             if (placed) await CharacteristicsMessages.Live.SendAsync(SessionContext.Current);
             await ItemUseHandler.WeighAsync(stream);
-            if (redraw) await SlotLookHandler.RedrawAsync(stream);
+            if (redraw) await SlotLookHandler.RedrawAsync(SessionContext.Current);
             Console.WriteLine($"[Items] {me.CharacterName}: the fight's {string.Join(", ", pending)} to their slots.");
         }
 
@@ -327,7 +345,7 @@ namespace Jondo.Unity.Server.Handlers
                 var weakest = Equipment.All.Where(i => slots.Contains(i.Position))
                                            .OrderBy(i => FightsLeftOf(i)).First();
                 slot = weakest.Position;
-                await AlterationHandler.RemoveSlotItemAsync(stream, character, weakest);
+                await AlterationHandler.RemoveSlotItemAsync(SessionContext.Current, weakest);
             }
 
             var created = Equipment.Create(template, 1, BonusSlots.Fresh(Equipment.ParseEffects(json)));
@@ -339,7 +357,8 @@ namespace Jondo.Unity.Server.Handlers
             Equipment.RememberWorn(created.Uid, slot, created.Effects);
             SlotLooks.Current();
 
-            await WriteAsync(stream, ConnectionProtocol.Push(Op.Iua, AlterationProtocol.BuildSlotItemPlaced(created)));
+            await SessionContext.Current.SendAsync(new Jondo.Unity.Protocol.Game.ObjectAddedEvent(Jondo.Unity.Protocol.Game.ObjectOrigin.OriginUndefined,
+                InventoryMessages.FromCatalogue.InventoryItem(created)));
             return created;
         }
 
@@ -365,11 +384,11 @@ namespace Jondo.Unity.Server.Handlers
             => Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream, frame);
 
         /// <summary>The mount ridden, back to the bag: what «Subir/Bajar de una montura» asks of a rider.</summary>
-        private static async Task GetOffAsync(NetworkStream stream)
+        private static async Task GetOffAsync(GameSession session)
         {
             var ridden = Equipment.All.FirstOrDefault(i => i.Position == Mounts.Slot && Mounts.Of(i.Template) != null);
             if (ridden == null) return;
-            await EquipmentHandler.MoveItemAsync(stream, ridden.Uid, Equipment.Bag);
+            await EquipmentHandler.MoveItemAsync(session, ridden.Uid, Equipment.Bag);
         }
     }
 }

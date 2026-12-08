@@ -216,7 +216,7 @@ namespace Jondo.Unity.Tests.Quests
                 await Reply(pipe,2561,doctor,18124,21731);
                 Assert.True(log.Active(quest));
                 Assert.Equal(1,Equipment.HowMany(15569));
-                await ItemUseHandler.UseAsync(pipe.Session,ConnectionProtocol.Push(Op.Iuu,Pb.New().Var(3,Equipment.All.Single(i=>i.Template==15569).Uid).Build()));
+                await ItemUseHandler.UseAsync(pipe.Session,new Jondo.Unity.Protocol.Game.ObjectUseRequest(checked((int)Equipment.All.Single(i=>i.Template==15569).Uid)));
                 Assert.False(log.ObjectiveDone(8872));
                 Assert.Equal(1,Equipment.HowMany(15569));
                 int collected=0;
@@ -226,7 +226,7 @@ namespace Jondo.Unity.Tests.Quests
                 {
                     pipe.Session.State.MapId=map;
                     long uid=Equipment.All.Single(i=>i.Template==flask).Uid;
-                    await ItemUseHandler.UseAsync(pipe.Session,ConnectionProtocol.Push(Op.Iuu,Pb.New().Var(3,uid).Build()));
+                    await ItemUseHandler.UseAsync(pipe.Session,new Jondo.Unity.Protocol.Game.ObjectUseRequest(checked((int)uid)));
                     Assert.True(log.ObjectiveDone(objective));
                     Assert.Equal(0,Equipment.HowMany(flask));
                     Assert.Equal(++collected,Equipment.HowMany(15570));

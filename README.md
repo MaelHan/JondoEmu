@@ -90,7 +90,7 @@ chained sub-spells against what each spell's sheet says.
 
 - 🔎 &nbsp;**Tools** &nbsp;— &nbsp;[Admin window (F10)](#-admin-window-f10) · [Jondo Studio](#%EF%B8%8F-jondo-studio) · [Surviving the next patch](#-surviving-the-next-patch)
 
-- 🤝 &nbsp;**Community** &nbsp;— &nbsp;[Community projects](#-community-projects)
+- 🤝 &nbsp;**Community** &nbsp;— &nbsp;[Community projects](#-community-projects) · [Disclaimer](#%EF%B8%8F-disclaimer)
 
 - 🧱 &nbsp;**Under the hood** &nbsp;— &nbsp;[Tests](#-tests) · [Source layout](#-source-layout) · [Database and persistence](#-database-and-persistence)
 
@@ -124,9 +124,11 @@ For client mods, see [Mods on Linux](docs/linux-desktop.md#mods-on-linux).
 
 When it is done the launcher opens on its sign-in screen with the server online. Sign in or **CREATE ACCOUNT**, tick one or several accounts of the team and press play. Up to eight Dofus clients can run at once.
 
-**Updates.** Each time it starts, the launcher looks at the releases of its GitHub repository. When a newer one is out, the game cannot be played until you press **UPDATE TO vX.Y.Z**: it stops the server, downloads only the files that changed (the whole release when most did) and puts them in place. Accounts, characters and settings stay: `bases/`, `config/` and `logs/` are never touched. The mods reach the client the next time it starts.
+**Updates.** Each time it starts, the launcher checks its configured GitHub or GitLab repository for releases. When a newer one is out, the game cannot be played until you press **UPDATE TO vX.Y.Z**: it stops the server, downloads only the files that changed (the whole release when most did) and puts them in place. Accounts, characters and settings stay: `bases/`, `config/` and `logs/` are never touched. The mods reach the client the next time it starts.
 
-**Settings** holds the same choices for later: the server (this computer or another machine's address), the update repository (`owner/name`, this one by default, for forks), the installed version with **Check for updates**, and **Uninstall**, which can take the client along or leave it.
+**Settings** holds the same choices for later: the server (this computer or another machine's address), the update repository (GitHub `owner/name` or a full HTTPS GitLab project URL), the installed version with **Check for updates**, and **Uninstall**, which can take the client along or leave it.
+
+A GitLab project needs public releases whose links carry the same asset names and manifest as the GitHub ones.
 
 The launcher speaks Spanish, English, French and Portuguese and starts in the system's language; the game's own language is chosen apart in **Settings**.
 
@@ -299,6 +301,7 @@ See [Server desktop and Linux deployment](docs/server-desktop.md) for requiremen
 
 - ✅ Other players arriving and leaving
 - ✅ Everybody is drawn wearing their gear — on the map, in fights and on the selection screen
+- 🧪 Open world (experimental, off by default; *Settings* → *World*): the maps around are drawn too, with their live monsters, NPCs and players (Ctrl+F9 in game)
 
 ### 🌀 Travel
 
@@ -1161,3 +1164,15 @@ Projects other people build on top of Jondo. They live in their own repositories
 | [Jondo.Unity.WebClient](https://github.com/leonardo-spy/Jondo.Unity.WebClient) | [leonardo-spy](https://github.com/leonardo-spy) | The Dofus 3 client running in the browser (Unity, WebGL), connecting to Jondo over WebSocket. |
 
 Building something on Jondo? Open an issue or a pull request adding it to this table.
+
+## ⚖️ Disclaimer
+
+Jondo is a non-commercial community project for game preservation and research. The Jondo team does not run,
+endorse or promote any private server, and in particular none that charges players or sells in-game advantages.
+Anyone who hosts a server built from this code does so on their own and is solely responsible for it. Jondo is not
+affiliated with or endorsed by Ankama; Dofus and its assets are property of Ankama Games.
+
+Any use of Jondo, and of any server run with it, is entirely at the user's own risk and responsibility. The software
+is provided "as is", without warranty of any kind (see [LICENSE](LICENSE)); its authors and contributors accept no
+liability for how it is used, and no legal relationship of any kind with its users or with third parties arises
+from its use.

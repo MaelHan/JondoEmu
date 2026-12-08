@@ -1,9 +1,9 @@
 ﻿using System;
-using System.Net.Sockets;
 using System.Threading.Tasks;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.Protocol;
+using Game = Jondo.Unity.Protocol.Game;
 
 namespace Jondo.Unity.Server.Handlers
 {
@@ -18,8 +18,9 @@ namespace Jondo.Unity.Server.Handlers
     ///   server   jbs { f2: 406096900 }    with a prize
     ///   server   jbs { f3: 1 }            refused
     ///
-    /// f2 has the shape of an item identifier, so the prize's goes there. f3 is the refusal reason and
-    /// it is never used here: the machine does not run out.
+    /// f2 has the shape of an item identifier, so the prize's goes there. f3 is the refusal reason: the
+    /// machine does not run out here, so it only refuses when the server's settings turn it off
+    /// (<see cref="ServerSettings.HavenBagLottery"/>).
     ///
     /// After it the item goes to the bag, which is our business -- the real server delivers it by
     /// another road the capture does not get to show --, and the weight.
@@ -30,42 +31,42 @@ namespace Jondo.Unity.Server.Handlers
     /// </summary>
     public static class LotteryHandler
     {
-        public static async Task DrawAsync(NetworkStream stream, int elementId, int skillId)
+        public static async Task DrawAsync(GameSession session, int elementId, int skillId)
         {
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iwn, ConnectionProtocol.BuildElementInUse(
-                    elementId, skillId, Jondo.Unity.Server.Network.SessionContext.State.CharacterId)));
+            using var context = SessionContext.Push(session); // Lottery.Draw adds the prize through Equipment.
+            await session.SendAsync(InteractiveUseMessages.Started(session, elementId, skillId));
 
-            var prize = Lottery.Draw(Jondo.Unity.Server.Network.SessionContext.State.CharacterId);
+            // Turned off in the server's settings: the machine refuses, as the real one does once
+            // it has been used that day, and nothing comes out.
+            if (!ServerSettings.Current.HavenBagLottery)
+            {
+                Console.WriteLine("[Lottery] Off in the server's settings; the machine refuses.");
+                await session.SendAsync(ConnectionProtocol.Push(Op.Jbs, ConnectionProtocol.BuildLotteryRefused()));
+                return;
+            }
+
+            var prize = Lottery.Draw(session.CharacterId);
             if (prize == null)
             {
                 Console.WriteLine("[Lottery] The draw gave nothing.");
                 ActivityJournal.Current.Write("lottery.empty",
-                    Jondo.Unity.Server.Network.SessionContext.Current.AccountId,
-                    Jondo.Unity.Server.Network.SessionContext.State.CharacterId,
+                    session.AccountId, session.CharacterId,
                     new { elementId, skillId });
                 return;
             }
 
             ActivityJournal.Current.Write("lottery.prize",
-                Jondo.Unity.Server.Network.SessionContext.Current.AccountId,
-                Jondo.Unity.Server.Network.SessionContext.State.CharacterId,
+                session.AccountId, session.CharacterId,
                 new { elementId, skillId, uid = prize.Uid, gid = prize.Gid, quantity = prize.Quantity });
 
             // What the machine answers, in the capture's shape.
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Jbs, ConnectionProtocol.BuildLotteryResult(prize.Uid)));
+            await session.SendAsync(new Game.HavenBagLotteryResultEvent(prize.Uid));
 
             // And the prize to the BAG, which is the iua. The itd is the one that puts it in the chest,
             // and sending that one the item was created in the database but appeared nowhere.
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(ChestHandler.ArrivesInBag,
-                    ConnectionProtocol.BuildItemArrived(
-                        ChestHandler.FieldOf(ChestHandler.ArrivesInBag), prize)));
+            await session.SendAsync(new Game.ObjectAddedEvent(Game.ObjectOrigin.OriginUndefined, InventoryMessages.FromCatalogue.StoredItem(prize)));
 
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                ConnectionProtocol.Push(Op.Iun,
-                    ConnectionProtocol.BuildPods(ConnectionProtocol.Carried(Jondo.Unity.Server.Network.SessionContext.State), ConnectionProtocol.Capacity(Jondo.Unity.Server.Network.SessionContext.State))));
+            await session.SendAsync(new Game.InventoryWeightEvent(checked((int)ConnectionProtocol.Carried(session.State)), checked((int)ConnectionProtocol.Capacity(session.State))));
         }
     }
 }

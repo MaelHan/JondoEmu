@@ -755,8 +755,7 @@ namespace Jondo.Unity.Server.Managers
 
                 if (payout.Experience > 0 || payout.Kamas > 0) CharacterRewards.Save();
 
-                await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
-                    ConnectionProtocol.Push(Op.Mfs, AchievementProtocol.BuildRewarded(id)));
+                await session.SendAsync(new Jondo.Unity.Protocol.Game.AchievementRewardResultEvent(true, id));
 
                 Console.WriteLine($"[Achievements] {state.CharacterName} claims {id}: {payout.Experience} " +
                                   $"experience, {payout.Kamas} kamas, {(itemsTaken ? 0 : payout.Items.Count)} item(s), " +
@@ -850,7 +849,7 @@ namespace Jondo.Unity.Server.Managers
                 "EA" or "Ea" or "NT" => Tally(op, 0),
 
                 // The hour on the server's clock, Paris's: «SH>19|SH<8», the night.
-                "SH" => OsavoraSeasons.InParis(DateTimeOffset.UtcNow).Hour,
+                "SH" => QuestCriterion.ServerHour(Almanax.Clock()),
                 "lB" => BestLeague(),
                 AchievementCatalogue.CraftKey => Tally(AchievementCatalogue.CraftKey, 0),
                 Almanax.DayOperator => Almanax.Scalar(op),

@@ -35,4 +35,3 @@ public sealed class VolcanoFurnaceTests
         Assert.Equal(3400,furnace.CurrentHP);
     }
 }
-

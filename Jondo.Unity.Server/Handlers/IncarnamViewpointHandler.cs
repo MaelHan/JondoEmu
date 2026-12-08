@@ -25,13 +25,12 @@ namespace Jondo.Unity.Server.Handlers
             if (SessionContext.State.ElementsUsed.Add(element))
                 DatabaseManager.RememberElement(GameState.CharacterId, element);
 
-            await Jondo.Protocol.NetworkMessage.WriteFrameAsync(session.Stream, ConnectionProtocol.Push(Op.Iwn,
-                ConnectionProtocol.BuildElementInUse(element, action.SkillId, GameState.CharacterId)));
+            await session.SendAsync(InteractiveUseMessages.Started(session, element, action.SkillId));
 
             // The same ordinary objective and prerequisites as a normal click.
             // Looking through a telescope is also available without that quest.
             await Quests.OnInteractiveUsedAsync(session, map, element, skillInstance);
-            await ReadingItemHandler.OpenAsync(session.Stream, view.Document);
+            await ReadingItemHandler.OpenAsync(session, view.Document);
             return true;
         }
     }

@@ -159,13 +159,13 @@ namespace Jondo.Unity.Tests.Quests
                 var log = QuestEngine.Log!;
                 // Start after acceptance, independently of the seasonal opening date.
                 var run = log.Restore(quest, stepId, null, false);
-                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, river);
+                await HarvestDrops.OnGatheredAsync(pipe.Session, 289, river);
                 Assert.Equal(0, Equipment.HowMany(wheat));
                 Assert.False(log.ObjectiveDone(harvest));
-                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, field);
+                await HarvestDrops.OnGatheredAsync(pipe.Session, 289, field);
                 Assert.Equal(1, Equipment.HowMany(wheat));
                 Assert.True(log.ObjectiveDone(harvest));
-                await HarvestDrops.OnGatheredAsync(pipe.ToClient, 289, field);
+                await HarvestDrops.OnGatheredAsync(pipe.Session, 289, field);
                 Assert.Equal(1, Equipment.HowMany(wheat));
                 var uid = Equipment.All.Single(i => i.Template == wheat).Uid;
                 await Use(pipe, uid); // Wrong map: cannot summon.
@@ -227,7 +227,7 @@ namespace Jondo.Unity.Tests.Quests
         }
 
         private static Task Use(ClientPipe pipe, long uid) =>
-            ItemUseHandler.UseAsync(pipe.Session, ConnectionProtocol.Push(Op.Iuu, Pb.New().Var(3, uid).Build()));
+            ItemUseHandler.UseAsync(pipe.Session, new Jondo.Unity.Protocol.Game.ObjectUseRequest(checked((int)uid)));
 
         private static void Clean()
         {

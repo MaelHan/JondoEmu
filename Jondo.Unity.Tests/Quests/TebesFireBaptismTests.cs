@@ -51,4 +51,3 @@ public sealed class TebesFireBaptismTests
         Assert.Equal(0,finish.Takes);
     }
 }
-

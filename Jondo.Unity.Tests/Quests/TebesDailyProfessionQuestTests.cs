@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.IO;
 using System.Linq;
@@ -68,10 +68,10 @@ namespace Jondo.Unity.Tests.Quests
                 {
                     if(q>=943)
                     {
-                        await HarvestDrops.OnGatheredAsync(pipe.ToClient,resource,66061312L);
+                        await HarvestDrops.OnGatheredAsync(pipe.Session,resource,66061312L);
                         Assert.Equal(0,Equipment.HowMany(item));
                     }
-                    for(int i=0;i<count+2;i++)await HarvestDrops.OnGatheredAsync(pipe.ToClient,resource,field);
+                    for(int i=0;i<count+2;i++)await HarvestDrops.OnGatheredAsync(pipe.Session,resource,field);
                     Assert.Equal(count,Equipment.HowMany(item));
                 }
                 else

@@ -40,28 +40,58 @@
       "criterion": "Qo=551&PO<13153,20",
       "why": "Orquídea salvaje: «Vous en obtiendrez une pour chaque Orchidée Freyesque récoltée dans la zone du Territoire des Dragodindes Sauvages. Pour récolter ces plantes il faut être alchimiste niveau 80 minimum» (Dofus pour les noobs, «Des fleurs épineuses»), while Maskara's twenty are not all carried."
     },
-  {
+    {
    "resource": 17992,
    "item": 21196,
    "criterion": "Qa=2081&Qo=15028&PO<21196,20",
    "why": "Anemona de sangre: one for every salikronia gathered in the depths of Cocuzko's lake while the twenty for Chaklaplok's well are not all carried (Dofus pour les noobs, «La Nuit-qui-rugit»: «s'obtiennent automatiquement pour chaque Salikrone ou Quisnoa coupé ou fauché»). Area not restricted: INFERRED."
   },
-  {
+    {
    "resource": 17993,
    "item": 21196,
    "criterion": "Qa=2081&Qo=15028&PO<21196,20",
    "why": "Anemona de sangre: one for every quisnoa gathered in the depths of Cocuzko's lake while the twenty for Chaklaplok's well are not all carried (Dofus pour les noobs, «La Nuit-qui-rugit»: «s'obtiennent automatiquement pour chaque Salikrone ou Quisnoa coupé ou fauché»). Area not restricted: INFERRED."
   },
-  {"resource": 289, "item": 20828, "criterion": "Qa=2070&Qo=14919&PB=3&PO!20828", "why": "DPLN Et paf ca fait un Shokipik: obtain one rare wheat ear by reaping wheat in the Ingalsse fields, subarea 3. Exact drop chance unknown; first qualifying harvest is used."},
-  {"resource": 533, "item": 13288, "criterion": "Qa=943&PO<13288,15&(PB=170|PB=3)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 476, "item": 13290, "criterion": "Qa=944&PO<13290,15&(PB=4|PB=12)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 442, "item": 13289, "criterion": "Qa=945&PO<13289,10&(PB=8|PB=11|PB=29|PB=276|PB=528|PB=1034)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 395, "item": 13292, "criterion": "Qa=946&PO<13292,15&(PB=4|PB=5)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 1757, "item": 13291, "criterion": "Qa=947&PO<13291,10&(PB=490|PB=12)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 11109, "item": 13107, "criterion": "Qa=530&PO<13107,15", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 11102, "item": 13108, "criterion": "Qa=531&PO<13108,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 11106, "item": 13109, "criterion": "Qa=532&PO<13109,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 11110, "item": 13110, "criterion": "Qa=533&PO<13110,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
-  {"resource": 11107, "item": 13111, "criterion": "Qa=535&PO<13111,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."}
+    {
+   "resource": 11109,
+   "item": 13107,
+   "criterion": "Qo=3656&PO<13107,15",
+   "why": "Frostizz frescos: «Frostizz frescos» (13xxx quest item) comes with each Frostizz (farmer) gathered while quest 530's objective 3656 is in hand, until 15 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {
+   "resource": 11102,
+   "item": 13108,
+   "criterion": "Qo=3657&PO<13108,10",
+   "why": "Campanilla de invierno segada: «Campanilla de invierno segada» (13xxx quest item) comes with each winter bellflower (alchemist) gathered while quest 531's objective 3657 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {
+   "resource": 11106,
+   "item": 13109,
+   "criterion": "Qo=3658&PO<13109,10",
+   "why": "Inverluza fresca: «Inverluza fresca» (13xxx quest item) comes with each inverluza (fisher) gathered while quest 532's objective 3658 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {
+   "resource": 11110,
+   "item": 13110,
+   "criterion": "Qo=3659&PO<13110,10",
+   "why": "Obsidiana helada: «Obsidiana helada» (13xxx quest item) comes with each obsidian (miner) gathered while quest 533's objective 3659 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {
+   "resource": 11107,
+   "item": 13111,
+   "criterion": "Qo=3660&PO<13111,10",
+   "why": "Madera de álamo tembló recién talado: «Madera de álamo tembló recién talado» (13xxx quest item) comes with each poplar (lumberjack) gathered while quest 535's objective 3660 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {"resource": 289, "item": 20828, "criterion": "Qa=2070&Qo=14919&PB=3&PO!20828", "why": "DPLN Et paf ca fait un Shokipik: obtain one rare wheat ear by reaping wheat in the Ingalsse fields, subarea 3. Exact drop chance unknown; first qualifying harvest is used."},
+    {"resource": 533, "item": 13288, "criterion": "Qa=943&PO<13288,15&(PB=170|PB=3)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 476, "item": 13290, "criterion": "Qa=944&PO<13290,15&(PB=4|PB=12)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 442, "item": 13289, "criterion": "Qa=945&PO<13289,10&(PB=8|PB=11|PB=29|PB=276|PB=528|PB=1034)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 395, "item": 13292, "criterion": "Qa=946&PO<13292,15&(PB=4|PB=5)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 1757, "item": 13291, "criterion": "Qa=947&PO<13291,10&(PB=490|PB=12)", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 11109, "item": 13107, "criterion": "Qa=530&PO<13107,15", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 11102, "item": 13108, "criterion": "Qa=531&PO<13108,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 11106, "item": 13109, "criterion": "Qa=532&PO<13109,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 11110, "item": 13110, "criterion": "Qa=533&PO<13110,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."},
+    {"resource": 11107, "item": 13111, "criterion": "Qa=535&PO<13111,10", "why": "Dofus pour les Noobs daily profession quest; resource and quota from the native client."}
   ]
 }

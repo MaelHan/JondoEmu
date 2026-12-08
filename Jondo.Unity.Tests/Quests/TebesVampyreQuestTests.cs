@@ -54,4 +54,3 @@ public sealed class TebesVampyreQuestTests
         Assert.Equal(18887,report.Takes);
     }
 }
-

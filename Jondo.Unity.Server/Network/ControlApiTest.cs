@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using Jondo.Unity.Launcher;
 using Jondo.Unity.Protocol;
+using Game = Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Server.Handlers;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.World.Fights;
@@ -108,6 +109,8 @@ namespace Jondo.Unity.Server.Network
                 "align" => TestAlign(cuerpo),
                 "finish" => TestFinish(cuerpo),
                 "crit" => TestCrit(cuerpo),
+                "capture" => TestCapture(cuerpo),
+                "challenge" => TestChallenge(cuerpo),
                 "kill" => TestKill(cuerpo),
                 "world" => TestWorld(),
                 "talk" => TestTalk(cuerpo),
@@ -382,7 +385,7 @@ namespace Jondo.Unity.Server.Network
                 var mark = (fight.RoundNumber, fight.CurrentTurnIndex, current);
                 var driver = current == null ? null : HandsOnFor(session, current);
                 WaitTillItBegins(fight, current);
-                if (driver != null && fight.CurrentFighter == current) RunFightRequest(driver, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false));
+                if (driver != null && fight.CurrentFighter == current) RunTypedRequest(driver, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false));
                 var until = DateTime.UtcNow.AddSeconds(90);
                 while (DateTime.UtcNow < until && fight.State == FightState.Ongoing
                        && (fight.RoundNumber, fight.CurrentTurnIndex, fight.CurrentFighter) == mark)
@@ -559,7 +562,7 @@ namespace Jondo.Unity.Server.Network
             Op.Jwh, Op.Jwn, "jxy",
         };
 
-        private static List<string> RunFightRequest(GameSession session, Jondo.Unity.Protocol.Game.GameRequest request)
+        private static List<string> RunTypedRequest(GameSession session, Jondo.Unity.Protocol.Game.GameRequest request)
             => RunInSession(session, _ => GameNodeProxy.DispatchTypedAsync(session, new(request, -1),
                 new GameEntryService(session, new GameEntryBackend())));
 
@@ -595,41 +598,29 @@ namespace Jondo.Unity.Server.Network
                         else if (FightOps.Contains(op) || op == Op.Kaq || op == Op.Jzy || op == Op.Hqa || op == Op.Kme || op == "jwz")
                             await GameNodeProxy.DispatchTypedAsync(session, GameNodeProxy.DecodeRequest(session, frame),
                                 new GameEntryService(session, new GameEntryBackend()));
-                        else if (op == Op.Hmt) await SpellHandler.HandleVariantAsync(stream, frame);
-                        // A workshop's recipe chosen and crafted, as the craft window sends them: a
-                        // quest's «Fabricar» objective played without dragging items about the screen.
-                        else if (op == Op.Kew) await WorkshopHandler.SelectRecipeAsync(stream, frame);
-                        // In an NPC's barter, the ready button makes the swap.
-                        else if (op == Op.Kep && SessionContext.State.Workshop == null && SessionContext.State.Barter != null)
-                            await NpcBarterHandler.ReadyAsync(stream, frame);
-                        else if (op == Op.Kep) await WorkshopHandler.CraftAsync(session, frame);
+                        else if (GameNodeProxy.DecodeRequest(session, frame) is { Content: Game.SpellVariantActivationRequest or Game.ObjectUseRequest or Game.ObjectSetPositionRequest
+                            or Game.ExchangeSetCraftRecipeRequest or Game.ExchangeReadyRequest or Game.ExchangeMoveKamaRequest } itemFrame)
+                            await GameNodeProxy.DispatchTypedAsync(session, itemFrame, new GameEntryService(session, new GameEntryBackend()));
                         // An NPC clicked for one of its actions (Gobiere Trokeur's «Intercambiar»), and a
                         // stack laid on his barter's table.
                         else if (op == Op.Iov && GameNodeProxy.DecodeRequest(session, frame)?.Content is Jondo.Unity.Protocol.Game.NpcGenericActionRequest action)
                             await NpcHandler.InteractAsync(session, action);
                         // Or on a workshop's bench, the one opened last: a paper and a thing on the
                         // gift-wrapping table, though a harness never closed an earlier barter.
-                        else if (op == Op.Kcr)
+                        else if (op == Op.Kcr && GameNodeProxy.DecodeRequest(session, frame)?.Content is Jondo.Unity.Protocol.Game.ExchangeObjectMoveRequest move)
                         {
-                            if (SessionContext.State.Workshop != null) await WorkshopHandler.MoveAsync(stream, frame);
-                            else await NpcBarterHandler.MoveAsync(stream, frame);
+                            if (session.State.Workshop != null) await WorkshopHandler.MoveAsync(session, move.Quantity, move.ObjectUid);
+                            else await NpcBarterHandler.MoveAsync(session, move.Quantity, move.ObjectUid);
                         }
-                        // An item used from the bag: a quest's potion drunk before talking to someone.
-                        else if (op == Op.Iuu) await ItemUseHandler.UseAsync(session, frame);
-                        // An item put on or taken off, as dragging it to its slot sends: a quest's cannon
-                        // that asks for a helmet and wings worn.
-                        else if (op == Op.Iuk) await EquipmentHandler.MoveAsync(stream, frame);
                         // The characteristics window's confirm, its paid totals per characteristic:
                         // points spent while placing for a fight, which the fight has to start with.
                         else if (op == Op.Kum && GameNodeProxy.DecodeRequest(session, frame)?.Content is Jondo.Unity.Protocol.Game.CharacterCharacteristicUpgradeRequest upgrade)
                             await CharacteristicsHandler.Live.SpendAsync(session, upgrade);
                         // And its reset, which gives them all back.
                         else if (op == "kuh") await CharacteristicsHandler.Live.ResetAsync(session);
-                        // Kamas laid in a trade, as typing them in the exchange window sends: the
-                        // keyboard does not reach a harness client in the background.
-                        else if (op == Op.Kee) await TradeHandler.KamasAsync(stream, frame);
                         // A document's «start the quest» button (a wanted poster's), with the document open.
-                        else if (op == "ido") await QuestHandler.StartFromDocumentAsync(session, frame);
+                        else if (op == "ido" && GameNodeProxy.DecodeRequest(session, frame)?.Content is Jondo.Unity.Protocol.Game.QuestStartRequest start)
+                            await QuestHandler.StartFromDocumentAsync(session, start);
                         // The alliance editor's founding, without walking to the Temple's door.
                         else if (op == Op.Mdk) await AllianceHandler.CreateAsync(stream, frame);
                         else throw new InvalidOperationException($"op {op} is not one the harness sends");
@@ -776,7 +767,7 @@ namespace Jondo.Unity.Server.Network
                     .OrderBy(c => Jondo.Unity.World.Maps.MapGeometry.Distance(c, me.CellId)).DefaultIfEmpty(-1).First();
                 if (onRing >= 0) target = onRing;
             }
-            if (reach.FreeCell || cuerpo.Contains("\"free\":true"))
+            if (reach.FreeCell || BodyFlag(cuerpo, "free"))
             {
                 int aimed = target;
                 int free = Enumerable.Range(0, 560)
@@ -989,7 +980,7 @@ namespace Jondo.Unity.Server.Network
             if (me == null || error.Length > 0 && error != "not-played-here") return Mal(404, error);
             var lines = RunInSession(session, stream => FightHandler.FreshTurnAsync(stream, fight, me, keep, noSummons));
             // A heal to try: everybody down to 70% of his life first, or it has nothing to heal.
-            if (cuerpo.Contains("\"hurt\":true")) lines.AddRange(RunInSession(session, stream => FightHandler.TestHurtAsync(stream, fight, 70)));
+            if (BodyFlag(cuerpo, "hurt")) lines.AddRange(RunInSession(session, stream => FightHandler.TestHurtAsync(stream, fight, 70)));
             // Or down to the share asked ("hurtTo"): a blow that kills, to try what answers a death.
             int hurtTo = (int)Numero(cuerpo, "hurtTo");
             if (hurtTo is > 0 and < 100) lines.AddRange(RunInSession(session, stream => FightHandler.TestHurtAsync(stream, fight, hurtTo)));
@@ -1113,7 +1104,7 @@ namespace Jondo.Unity.Server.Network
             try
             {
                 WaitTillItBegins(fight, me);
-                lines = RunFightRequest(session, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false));
+                lines = RunTypedRequest(session, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false));
                 var until = DateTime.UtcNow.AddSeconds(150);
                 var handedOn = new HashSet<(int, int)>();
                 while (DateTime.UtcNow < until)
@@ -1149,7 +1140,7 @@ namespace Jondo.Unity.Server.Network
                         // ghost's tomb, on its timer) has handed it on already, and the pass
                         // would end the next one's.
                         if (fight.CurrentFighter == current && current.IsAlive)
-                            lines.AddRange(RunFightRequest(driver, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false)));
+                            lines.AddRange(RunTypedRequest(driver, new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false)));
                     }
                 }
             }
@@ -1190,7 +1181,7 @@ namespace Jondo.Unity.Server.Network
             int grade = FightHandler.CastingGradeOf(me, spell);
             var aimedAt = fight.Todos.FirstOrDefault(f => f.IsAlive && f.CellId == cell);
             var snapshot = Managers.FightInvariants.Snapshot(fight, me, spell);
-            var lines = RunFightRequest(driver, new Jondo.Unity.Protocol.Game.GameActionFightCastRequest(cell, spell));
+            var lines = RunTypedRequest(driver, new Jondo.Unity.Protocol.Game.GameActionFightCastRequest(cell, spell));
             // The rules every fight keeps, after this cast: a corpse left standing, a life over its
             // maximum, an unmovable one moved, an invulnerable one hurt...
             var invariants = Managers.FightInvariants.Check(fight, withTime: true)

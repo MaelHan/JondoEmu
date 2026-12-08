@@ -55,18 +55,18 @@
       "measured": "the tutorial capture, the jss after Ganymed's «Seguir a Ganymed» (jru 241443329)"
     },
     {
+      "map": 241443329,
+      "from": 241444353,
+      "cell": 461,
+      "orientation": 5,
+      "measured": "inferred from the client's border cells: walking back from the middle room: the middle of the Dofusarium's bottom-right edge (419-503)"
+    },
+    {
       "map": 241444353,
       "from": 241443329,
       "cell": 84,
       "orientation": 1,
       "measured": "inferred from the client's border cells: walking in from the Dofusarium: the middle of its top-left edge (56-112), as the tutorial's rooms"
-    },
-    {
-      "map": 241445377,
-      "from": 241444353,
-      "cell": 84,
-      "orientation": 1,
-      "measured": "inferred from the client's border cells: walking in from the middle room: the middle of its top-left edge (56-112)"
     },
     {
       "map": 241444353,
@@ -76,11 +76,11 @@
       "measured": "inferred from the client's border cells: walking back from the room of the exit: the middle of its bottom-right edge (447-503)"
     },
     {
-      "map": 241443329,
+      "map": 241445377,
       "from": 241444353,
-      "cell": 461,
-      "orientation": 5,
-      "measured": "inferred from the client's border cells: walking back from the middle room: the middle of the Dofusarium's bottom-right edge (419-503)"
+      "cell": 84,
+      "orientation": 1,
+      "measured": "inferred from the client's border cells: walking in from the middle room: the middle of its top-left edge (56-112)"
     },
     {
       "map": 154010883,
@@ -191,6 +191,12 @@
       "from": 203688196,
       "cell": 70,
       "measured": "the movement capture of the Sanctuary of Last Hope: crossing the right border of Martalo's room (walk ending on 419) loads the library, and the next walk starts on 70"
+    },
+    {
+      "map": 212600325,
+      "from": 212599811,
+      "cell": 246,
+      "measured": "Bonta: south from [-32,-56] to [-32,-55], verified in game."
     },
     {
       "map": 216663046,
