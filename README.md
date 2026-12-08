@@ -663,6 +663,8 @@ played through.
 
 **Xelorium follow-up (8 December 2026):** quests 1588 (14/14 objectives) and 1593 (8/8 objectives) replayed through their final rewards in the native client. The soap workshop and Temple of Time device were restored, and Fraktale was defeated through all five waves with normal entry and exit. Both quests were already included in the historical ledger; coverage remains **26/28 (93%)** and **734/1976 (37.1%)** overall. The two outstanding validations still require Vortex and the 1582 prerequisite chain.
 
+**Xelorium continuation (8 December 2026):** four additional historically credited prerequisites (1583, 1584, 1585, 1586; 25 objectives) were completed in the native client, including the five XLII waves and final rewards. Quest 1579 is active at 1/4; its laboratory NPC is missing. Coverage remains **26/28 (93%)** and **734/1976 (37.1%)**. [Validation details](docs/xelorium-quest-validation.md).
+
 <!-- fork-quest-qa:start -->
 **Fork validation update (7 December 2026): Sidimote 24/24 (100%)**.
 All 24 distinct Sidimote quest IDs are independently completed in our **real native game client**, with persisted quest journals and verified rewards. IDs: **1858, 1859, 1860, 1861, 1862, 1863, 1864, 1865, 1866, 1870, 1871, 1872, 1873, 1874, 1875, 1876, 1877, 1878, 1879, 1880, 1881, 1882, 1883, 1884**.
