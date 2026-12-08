@@ -741,6 +741,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 
 **Brotherhood quest 1956 (Craquements de cœur) completed in the native client (8 December 2026):** all 12 objectives, three successful shaman-defense encounters (3, 2 and 4 sentinels), ancestral craqueleur defeated, heart delivered to Iop, 2,624,999 XP, 43,980 kamas, items 543 and 545 x3 each. Explicit revealed-objective NPC markers were corrected, the full build passed 7,938 tests, and the dedicated QA client replay succeeded after deployment and a clean client restart. Quest 1954 advanced automatically to its next objective. Quest 1956 belongs to the historical 17/18 baseline and is not counted twice.
 
+**Quest 1954 (Les cœurs livides): native Solar tower checkpoint.** All prerequisite dialogues through objective 13727 are persisted (8 objectives), the Solar key was consumed at the actual entrance, and rooms 1–4 were won in the native client. Solar room 5 is reached, but boss victory and quest rewards are not yet verified. The learned Nécronyx spell (9348) was added to the dedicated QA spell bar and successfully applied to Solar; the installed spell data ends the caster’s turn, so the solo boss strategy needs further work. Area/global totals remain 17/18 and 733/1976.
+
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
 - ✅ Quest items dropped by monsters to whoever is on the quest, and hunters' meat
