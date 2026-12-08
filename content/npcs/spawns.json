@@ -11270,7 +11270,7 @@
     {
       "map": 145229323,
       "npc": 2688,
-      "cell": 357,
+      "cell": 400,
       "orientation": 1,
       "criterion": "Qa=1595&((Qo>9166&Qo<9168)|(Qo>9171&Qo<9175))",
       "why": "Rita Fulmetal (2688) threatened by the horademons on the corporal's map (1595 9167, 9173, 9174, Dofus pour les noobs, «Aujourd'hui à jamais»). Cell INFERRED."
