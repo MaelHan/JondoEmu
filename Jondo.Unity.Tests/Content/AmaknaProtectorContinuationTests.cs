@@ -112,4 +112,42 @@ public sealed class AmaknaProtectorContinuationTests
         Assert.Equal(220467200,exit.GetProperty("bossRoom").GetInt32());
         Assert.Equal(220468224,exit.GetProperty("room").GetInt32());
     }
+    [Fact]
+    public void Hecate_requires_forest_blessing_equipped_weapon_and_actual_victory()
+    {
+        var fight=Assert.Single(Rows("fights/npc_fights.json","fights"),r=>r.TryGetProperty("npc",out var n)&&n.GetInt32()==7171 && r.GetProperty("reply").GetInt32()==72862);
+        var criterion=fight.GetProperty("criterion").GetString()!;
+        Assert.Contains("Qf=2446",criterion);Assert.Contains("HA=80",criterion);Assert.Contains("POE29024",criterion);
+        Assert.Equal(-2488062,fight.GetProperty("marks").GetInt32());
+        Assert.All(fight.GetProperty("monsters").EnumerateArray(),m=>Assert.Equal(7608,m.GetProperty("monster").GetInt32()));
+        var reward=Choice(4133,220988422,54344,72841);
+        Assert.Contains("Ue=-2488062",reward.GetProperty("criterion").GetString()!);Assert.Contains("PO=28691",reward.GetProperty("criterion").GetString()!);
+        Assert.Equal(28695,reward.GetProperty("gives").GetInt32());Assert.Equal(18962,reward.GetProperty("completes").GetInt32());
+    }
+
+    [Theory]
+    [InlineData(0,29102,50,54532,73125,54546,73152)]
+    [InlineData(1,29104,100,54545,73140,54557,73165)]
+    [InlineData(2,29103,25,54538,73132,54552,73158)]
+    public void Djaul_uses_native_alignment_markers_and_exact_soul_quota(int alignment,int marker,int quota,int acceptMessage,int acceptReply,int deliveryMessage,int deliveryReply)
+    {
+        var pledge=Choice(3229,215744780,acceptMessage,acceptReply);
+        Assert.Equal(29100,pledge.GetProperty("gives").GetInt32());
+        Assert.Contains(pledge.GetProperty("alsoGives").EnumerateArray(),i=>i.GetInt32()==marker);
+        Assert.Contains($"Ps={alignment}",pledge.GetProperty("criterion").GetString()!);
+        var delivery=Choice(3229,215744780,deliveryMessage,deliveryReply);
+        Assert.Equal(29101,delivery.GetProperty("takes").GetInt32());Assert.Equal(quota,delivery.GetProperty("takesCount").GetInt32());
+        Assert.Contains($"PO={marker}",delivery.GetProperty("criterion").GetString()!);Assert.Contains($"PO>29101,{quota-1}",delivery.GetProperty("criterion").GetString()!);
+    }
+
+    [Fact]
+    public void Djaul_sigil_requires_solar_acknowledgement_and_consumes_pending_marker()
+    {
+        var witness=Choice(4301,187957516,54566,73172);
+        Assert.Equal(-2488070,witness.GetProperty("marks").GetInt32());
+        Assert.Contains("Ue=-2488071",witness.GetProperty("criterion").GetString()!);
+        var reward=Choice(3229,187957516,54518,73115);
+        Assert.Equal(29105,reward.GetProperty("takes").GetInt32());Assert.Equal(28699,reward.GetProperty("gives").GetInt32());
+        Assert.Contains("Ue=-2488070",reward.GetProperty("criterion").GetString()!);Assert.Equal(18966,reward.GetProperty("completes").GetInt32());
+    }
 }

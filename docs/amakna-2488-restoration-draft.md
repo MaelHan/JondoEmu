@@ -51,3 +51,13 @@ Quest 2488 is now 9/24 native objectives, not completed. Kingdom of Amakna remai
 - 12/12 targeted Amakna protector tests passed. The full publish regression reported GiftTests.A_gift_is_listed_and_handed_to_whoever_takes_it failing; the new executable has not been deployed. Authored content was hot-reloaded after backup. No claim of full regression success.
 
 Quest 2488 remains 9/24 objectives verified, with no completion credit. Amakna remains 37/38. No README coverage increase. Draft only.
+
+## Native continuation (8 December 2026, 20:28)
+
+- Raval: won all five dungeon rooms through native combat, including final fight 1052 against the Eternal Conflict. The two vulnerability counters reached their actual thresholds. Entered post-boss room 220468224, accepted the dialogue exchange, consumed exactly 500 nuggets and obtained sigil 28697. Objective 18964 was present in the native journal before shutdown; the actor disappeared after award so the optional goodbye was not replayed.
+- Hecate: authored forest prerequisite and blessing, equipped genuine weapon 29024, scripted mosquito victory and thunder-sigil condition for the actual reward 28695. Exact mosquito composition is provisional; no native completion credit.
+- Djaul: authored all three alignment pledges and authentic soul-stone/marker rewards, 50/100/25 soul handovers, persistent pending mark and Solar witness dialogue before final sigil 28699. Native dialogue and combat route remain unverified.
+- Sumens: actual guardian dialogue request returned the expected replies on map 129499136, but the client did not render the dialogue. No entry or victory credit.
+- Release retry: all 8,247 tests passed (7,001 + 36 + 232 + 978), including the previously failing gift test; the later Hecate/Djaul content passed all 17 focused protector tests. Primary executable and new authored content deployed after file and SQLite backups. Server health and replacement hashes checked. The isolated QA client hung on graceful shutdown and was terminated before restart. No unrelated client was targeted.
+
+Quest 2488: 10/24 objectives verified, incomplete. No change to Amakna 37/38 or global coverage.

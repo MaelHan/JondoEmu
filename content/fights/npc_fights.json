@@ -3468,6 +3468,33 @@
         }
       ],
       "why": "Native monster has 29419 drop while quest and cutting criteria hold."
+    },
+    {
+      "npc": 7171,
+      "map": 220988422,
+      "reply": 72862,
+      "solo": true,
+      "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488061&Ue!-2488062&POE29024",
+      "marks": -2488062,
+      "monsters": [
+        {
+          "monster": 7608,
+          "grade": 1
+        },
+        {
+          "monster": 7608,
+          "grade": 1
+        },
+        {
+          "monster": 7608,
+          "grade": 1
+        },
+        {
+          "monster": 7608,
+          "grade": 1
+        }
+      ],
+      "why": "Native Moskito template, authentic starting spell and resistance. Provisional four-monster composition, to replay."
     }
   ]
 }

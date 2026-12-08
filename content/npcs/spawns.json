@@ -14216,6 +14216,46 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18955&Qo<18958&PO=28688&PO!28691&Ue=-2488052",
       "why": "Pyrotechnician near the native workbench."
+    },
+    {
+      "map": 220988422,
+      "npc": 4133,
+      "cell": 300,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695",
+      "why": "Hecate revealed by Enchanterelle alteration after quest 2446."
+    },
+    {
+      "map": 220988422,
+      "npc": 7171,
+      "cell": 385,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18955&Qo<18962&PO=28688&Qf=2446&HA=80&PO!28695&Ue=-2488061&Ue!-2488062",
+      "why": "Moskito challenge after perfume."
+    },
+    {
+      "map": 215744780,
+      "npc": 3229,
+      "cell": 286,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699",
+      "why": "Quest-specific Djaul in Brakmar tower."
+    },
+    {
+      "map": 187957516,
+      "npc": 3229,
+      "cell": 342,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105",
+      "why": "Djaul in native post-Solar room."
+    },
+    {
+      "map": 187957516,
+      "npc": 4301,
+      "cell": 356,
+      "orientation": 1,
+      "criterion": "Qa=2488&Qo>18955&Qo<18966&PO=28688&PO!28699&PO=29105&Ue!-2488070",
+      "why": "Solar witness after normal dungeon victory."
     }
   ]
 }
