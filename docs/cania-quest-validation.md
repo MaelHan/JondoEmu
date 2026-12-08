@@ -28,3 +28,12 @@ Regression gate: 7 CaniaManitouQuestContent and PlayedQuestContent tests passed,
 - Quest 1481 accepted, objectives 8324-8333 completed by real interactions. Gralahad (3356) was incorrectly grade 1 (zero-based 0), which lacked ritual spells 4438/4439 and initial invulnerability. Grade 2 (zero-based 1) confirmed initial behaviour 4440 and native ally casts of 4439; the boss and ally-must-live rule are unchanged. The final fight attempts were not victories; remaining objectives 8334-8336 and reward still need native validation.
 
 Regression gate: 14/14 CaniaQuestChainContent, PlayedQuestContent and CaniaManitouQuestContent tests passed (0 failures) after the two fixes.
+
+
+## Boulétisation: final native victory
+
+**Cania completed (8 December 2026): 26/26 (100%).** Quest 1481 (Boulétisation) completed with a native victory against Belxénobuth on round 6, Gralahad alive, all 13 objectives and final rewards verified. Global coverage **745/1976 (37.7%)**. [Validation report](docs/cania-quest-validation.md).
+
+Fight #1049 on 8 December 2026: Gralahad (3356, grade 2) used spell 4439 at 12:54:12, removing state 56 from Belxénobuth (3644) and himself for the vulnerability window. Round 6 began at 12:54:13; the boosted QA character used its equipped ranged weapon (native spell 0, 3 AP) at 12:54:14, dealing 19,000 actual damage; the server ended the fight as victory at 12:54:15. Objective 8334 was then recorded, and the final two NPC replies 20874 and 20876 completed the quest. Native quest rewards at 12:54:19: 2,282,027 XP, 28,780 kamas, item 15044 x1. The player kept Gralahad alive and used his real vulnerability spell; no boss stats, quest state, or rewards were injected. Earlier unsuccessful attempts remain documented. The same boosted QA character and administrative travel/ordinary ingredient provisioning were used for the earlier objectives.
+
+Final regression gate: 14/14 focused content tests passed (0 failures).
