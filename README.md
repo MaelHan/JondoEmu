@@ -658,7 +658,7 @@ played through.
 | **All quests** | **37.1%** | **734/1976** |
 <!-- quest-status:end -->
 
-**Xelorium native validation checkpoint (8 December 2026):** quest 1591 replayed from acceptance through rewards; quest 1592 unblocked at Major Qiu and verified in the client. The two outstanding quests (1582 and 1601) are not yet completed, so the area remains **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
+**Xelorium native validation checkpoint (8 December 2026):** quests 1591 and 1592 replayed from acceptance through rewards; quest 1595 restored through its first five objectives (crate, Rita, Elvis and prison). The two outstanding quests (1582 and 1601) are not yet completed, so the area remains **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
 
 <!-- fork-quest-qa:start -->
 **Fork validation update (7 December 2026): Sidimote 24/24 (100%)**.
