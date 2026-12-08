@@ -156,3 +156,18 @@ They touch no database.
    `HaceFalta` in `CommandHandler.cs`, and implement it in `CommandHandler.Admin.cs`.
 2. Add the `<item>` to `menuadmin.xml`; build JondoFix (`dotnet build JondoFix`); the client rewrites
    the file at its next start. `AdminMenuTests` fails if the command is unknown.
+
+
+### Local staff appearance
+
+On the character context menu, **Moderation > Staff appearance (self)** offers Lion,
+normal appearance and, for administrators, Eagle. Moderators cannot enable Eagle.
+Commands: `.staffform lion`, `.staffform eagle`, `.staffform off`.
+The server validates the live account rank and the selected character; it rejects
+other targets and transformations during combat. These are temporary roleplay
+appearances and do not change inventory or characteristics.
+
+The default eagle is the native Ma?tre Anemo NPC (4360), bone 705,
+look `{705||0=7274551}`, verified in the 3.6.10.11 client. An operator can override
+it via `config/staff_appearance.json` with `administratorEagleLook` for another
+compatible client. The referenced bone must be available in the installed client.

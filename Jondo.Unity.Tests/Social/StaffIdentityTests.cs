@@ -42,6 +42,14 @@ public sealed class StaffIdentityTests
     }
 
     [Fact]
+    public void Eagle_default_is_the_native_anemo_model()
+    {
+        Assert.Equal("{705||0=7274551}", StaffAppearance.AdministratorEagle);
+        Assert.Equal(705, MonsterMessages.Look(StaffAppearance.AdministratorEagle, false).Bones);
+        Assert.Null(StaffAppearance.LookFor(Hierarchy.RoleModerator, StaffForm.Eagle));
+    }
+
+    [Fact]
     public void Staff_names_and_titles_derive_from_the_rank_and_not_ownership_of_cosmetics()
     {
         Assert.Equal("Seth", StaffIdentity.DisplayName("Seth", Hierarchy.RolePlayer));
