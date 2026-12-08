@@ -662,6 +662,8 @@ played through.
 
 **Xelorium follow-up (8 December 2026):** quests 1588 (14/14 objectives) and 1593 (8/8 objectives) replayed through their final rewards in the native client. The soap workshop and Temple of Time device were restored, and Fraktale was defeated through all five waves with normal entry and exit. Both quests were already included in the historical ledger; coverage remains **26/28 (93%)** and **734/1976 (37.1%)** overall. The two outstanding validations still require Vortex and the 1582 prerequisite chain.
 
+**Xelorium quest 1579 replay (8 December 2026):** Juste une illusion, all four objectives and final rewards verified. Doctor Lebb now appears for both 1579 and 1580; five distinct root interactions and their consumption were verified. The 16 focused regressions passed. The primary content was backed up and reloaded. This prerequisite was already credited, so Xelorium stays **26/28 (93%)** and overall coverage **734/1976 (37.1%)**.
+
 **Xelorium continuation (8 December 2026):** four additional historically credited prerequisites (1583, 1584, 1585, 1586; 25 objectives) were completed in the native client, including the five XLII waves and final rewards. Quest 1579 is active at 1/4; its laboratory NPC is missing. Coverage remains **26/28 (93%)** and **734/1976 (37.1%)**. [Validation details](docs/xelorium-quest-validation.md).
 
 <!-- fork-quest-qa:start -->

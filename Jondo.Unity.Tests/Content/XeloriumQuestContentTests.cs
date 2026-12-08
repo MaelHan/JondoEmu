@@ -93,4 +93,17 @@ public sealed class XeloriumQuestContentTests
         Assert.Equal(486714, native.Id);
         Assert.Equal(329, native.Cell);
     }
+
+    [Theory]
+    [InlineData(1579, true)]
+    [InlineData(1580, true)]
+    [InlineData(1581, false)]
+    [InlineData(0, false)]
+    public void Doctor_Lebb_is_present_for_both_lab_quests(int active, bool expected)
+    {
+        var store = NpcSpawnContent.Load(null, Paths.ContentFile(NpcSpawnContent.AuthoredFile),
+            null, null, Paths.ContentFile(NpcSpawnContent.OfficialFile));
+        Assert.True(store.TryGet(new NpcSpawnKey(145752577, 2664, 356), out var spawn));
+        Assert.Equal(expected, QuestCriterion.Judge(spawn.Value.Criterion, new Facts(active)).Met);
+    }
 }

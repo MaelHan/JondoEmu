@@ -12218,7 +12218,7 @@
       "npc": 2664,
       "cell": 356,
       "orientation": 1,
-      "criterion": "Qa=1580",
+      "criterion": "Qa=1579|Qa=1580",
       "why": "Doctor Lebb in his lab while 1580 is under way, same cell as in 1579 (Dofus pour les noobs, «Maboul de cristal»; reply and message ids from the client's NPC templates (dialogReplies/dialogMessages), their order and the map cells INFERRED (the guide has only pictures).)."
     },
     {
