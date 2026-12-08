@@ -626,7 +626,7 @@ played through.
 | Frigost Island | `████░░░░░░` **37%** | 84/228 |
 | World Quests | `█████░░░░░` **52%** | 75/145 |
 | Astrub | `██████████` **100%** | 51/51 |
-| Sufokia | `█████████░` **89%** | 51/57 |
+| Sufokia | `█████████░` **91%** | 52/57 |
 | Class Temple | `██████████` **100%** | 39/39 |
 | Kingdom of Amakna | `█████████░` **89%** | 34/38 |
 | Srambad | `█████████░` **94%** | 31/33 |
@@ -655,8 +655,10 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.2%** | **736/1976** |
+| **All quests** | **37.3%** | **737/1976** |
 <!-- quest-status:end -->
+
+**Sufokia native validation (8 December 2026): 52/57 (91%).** Profession quests 943 completed through actual collection and reward; total 737/1976. [Validation report](docs/sufokia-quest-validation.md).
 
 **Xelorium native validation checkpoint (8 December 2026):** quests 1591, 1592, 1595 and 1596 replayed through rewards. Quest 1601 completed all 21 objectives including its solo scripted fight and rewards in segmented native QA; the Vortex dungeon victory is still unverified because the exit was reached with a QA travel shortcut. Quest 1582 remains pending. Fully validated coverage stays **26/28 (93%)**. [Native validation report](docs/xelorium-quest-validation.md).
 
