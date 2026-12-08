@@ -62,3 +62,11 @@ Quest 2488 remains 9/24 objectives verified, with no completion credit. Amakna r
 - Release retry: all 8,247 tests passed (7,001 + 36 + 232 + 978), including the previously failing gift test; the later Hecate/Djaul content passed all 17 focused protector tests. Primary executable and new authored content deployed after file and SQLite backups. Server health and replacement hashes checked. The isolated QA client hung on graceful shutdown and was terminated before restart. No unrelated client was targeted.
 
 Quest 2488: 10/24 objectives verified, incomplete. No change to Amakna 37/38 or global coverage.
+
+## Native continuation (8 December 2026, 20:35)
+
+- The QA client recovered on a bounded launcher retry, retaining the native Raval reward. Its input bridge reported focused=False. The primary server remained healthy.
+- Ulgrude: selected the quest-item inventory tab and used the previously crafted storm fairy 29010 natively at map 54161193. Verified fairy consumption and actual marker 29011 grant. Played replies 72791 and 72790; marker 29011 was consumed, sigil 28691 appeared in the bag, and objective 18958 was saved in the quest journal. The visual firework remains unverified. No direct sigil or objective grant.
+- Djaul: actor appeared on the intended map 215744780; its initial question 23560 returned the correct neutral reply 73131. After the preceding reward actor disappeared, the next dialogue window was not rendered by the client. The pledge, fee, soul capture and Solar route are not yet certified. The cause of the missing UI is not proven.
+
+Native quest 2488 is now 11/24 objectives, incomplete. The quest count remains 37/38 for Amakna and 848/1976 overall.
