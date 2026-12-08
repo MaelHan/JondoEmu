@@ -640,7 +640,7 @@ played through.
 | Vigilantes | `██████████` **100%** | 21/21 |
 | Ohwymi | `█████░░░░░` **53%** | 19/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
-| Towers of the Brotherhood of the Forgotten | `█████████░` **94%** | 17/18 |
+| Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Otomai Island | `██████████` **100%** | 14/14 |
 | Bwork and Goblin Camps | `██████████` **100%** | 12/12 |
 | Kwismas | `█░░░░░░░░░` **13%** | 10/79 |
@@ -655,7 +655,7 @@ played through.
 | Archipelago of Vulkania | `█░░░░░░░░░` **7%** | 4/60 |
 | Eliocalypse | `█░░░░░░░░░` **13%** | 4/30 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| **All quests** | **37.1%** | **733/1976** |
+| **All quests** | **37.1%** | **734/1976** |
 <!-- quest-status:end -->
 
 <!-- fork-quest-qa:start -->
@@ -758,6 +758,8 @@ See [the detailed native quest validation report](docs/evil-forest-quest-validat
 **Brotherhood quest 1954: native Necronyx and three neutralizations verified; controlled-summon QA build deployed (8 December 2026).** Fight #1008 confirmed Necronyx on Bethel and all three ordinary monsters, their marked deaths and neutralized resurrections, and the Monolith kill with allied Dagon summon. A mixed healing/damage area spell healed the Dagon but also struck invulnerable Bethel, triggering fatal reflected damage and a defeat. The full release gate passed 7,960 tests; the controlled-summon QA build was deployed after a QA-only restart. Native victory, reward and live summon-clock replay remain outstanding; 13 objectives persist and the counts remain 17/18 and 733/1976.
 
 **Brotherhood quest 1954: native solo Dagon control verified (8 December 2026).** Following a restart of the disconnected QA clients, the primary character successfully re-entered the game. Solo fight #1001 confirmed all three ordinary monsters marked and neutralized, Bethel marked, the Monolith defeated and Dagon summoned. Six actual Dagon turns (rounds 37-42) used the deployed QA-only 120-second clock and explicit native End Turn. A pure heal restored 1,410 HP to the Dagon, but Warm Breath was not cast in the client; erosion and subsequent boss damage caused defeat. The actual Dagon template, its two spells and its ability to damage invulnerable Bethel passed the added regression; 29 focused tests passed. Native victory and final quest rewards remain unverified. Coverage stays 17/18 and 733/1976.
+
+**Towers of the Brotherhood of the Forgotten completed (8 December 2026): 18/18 (100%).** Quest 1954 (Les c?urs livides), the last outstanding quest, is complete: all 18 objectives, all ten rooms of the Solar and Bethel towers, both boss victories, the heart and final dialogues, and actual rewards of 5,249,999 XP and 87,960 kamas. Native Bethel fight #1002 was won on round 65 using the allied Dagon's Warm Breath, single-target healing and N?cronyx. The persisted journal confirms completion; all 30 focused regressions passed. The reconciled ledger increases by exactly one quest to **734/1976 (37.1%)**. [Native validation report](docs/brotherhood-towers-quest-validation.md).
 
 - ✅ Quests handed over by NPCs
 - ✅ Objectives completed by clicking, by beating monsters and by bringing the souls they ask for in full soul stones
