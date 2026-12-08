@@ -28,15 +28,9 @@ namespace JondoFix
                 if (stream == null) { log.Warning($"[JondoFix] Admin menu: no embedded menuadmin.{language}.xml."); return; }
                 using var reader = new System.IO.StreamReader(stream);
                 string xml = reader.ReadToEnd();
-                // Client-side convenience only; StaffAppearance checks the live rank on the server.
-                if (!JondoFixMod.IsJondoAdministrator)
-                {
-                    var doc = System.Xml.Linq.XDocument.Parse(xml, System.Xml.Linq.LoadOptions.PreserveWhitespace);
-                    foreach (var item in System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(
-                        doc.Descendants("item"), e => (string)e.Attribute("command") == "staffform eagle @%p")))
-                        item.Remove();
-                    xml = doc.ToString(System.Xml.Linq.SaveOptions.DisableFormatting);
-                }
+                // The native menu file is shared by all clients in this Windows profile.
+                // Keep all labelled staff commands; the authenticated live rank is enforced
+                // by the server, not by a possibly stale launch-time account role.
                 string dir = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Admin");
                 System.IO.Directory.CreateDirectory(dir);
                 string path = System.IO.Path.Combine(dir, "menuadmin.xml");
