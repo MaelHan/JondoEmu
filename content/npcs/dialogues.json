@@ -86960,13 +86960,70 @@
         {
           "message": 26898,
           "choices": [
-            { "reply": 32338, "next": 26899, "quest": 1845, "afterObjective": 12249, "beforeObjective": 12250 }
+            {
+              "reply": 32702,
+              "quest": 1850,
+              "beforeObjective": 12243,
+              "holds": 18748,
+              "next": 27231
+            },
+            {
+              "reply": 32338,
+              "next": 26899,
+              "quest": 1845,
+              "afterObjective": 12249,
+              "beforeObjective": 12250
+            }
           ]
         },
         {
           "message": 26899,
           "choices": [
-            { "reply": 32337, "quest": 1845, "afterObjective": 12249, "beforeObjective": 12250 }
+            {
+              "reply": 32337,
+              "quest": 1845,
+              "afterObjective": 12249,
+              "beforeObjective": 12250
+            }
+          ]
+        },
+        {
+          "message": 27231,
+          "choices": [
+            {
+              "reply": 32701,
+              "quest": 1850,
+              "beforeObjective": 12243,
+              "next": 27232
+            }
+          ]
+        },
+        {
+          "message": 27232,
+          "choices": [
+            {
+              "reply": 32700,
+              "quest": 1850,
+              "beforeObjective": 12243,
+              "next": 27233
+            }
+          ]
+        },
+        {
+          "message": 27233,
+          "choices": [
+            {
+              "reply": 32699,
+              "quest": 1850,
+              "beforeObjective": 12243,
+              "completes": 12243,
+              "params": [
+                [
+                  30,
+                  12243
+                ]
+              ]
+            }
           ]
         }
       ],
@@ -131711,6 +131768,15 @@
     {"npc": 3810, "map": 179309059, "opening": 27216, "lines": [{"message": 27216, "choices": [{"reply": 32681, "quest": 1854, "beforeObjective": 12287, "completes": 12287, "params": [[30, 12287]], "afterObjective": 12286, "next": 27217}]}, {"message": 27217, "choices": [{"reply": 32679, "quest": 1854, "beforeObjective": 12288, "afterObjective": 12287}, {"reply": 32680, "quest": 1854, "beforeObjective": 12288}]}], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred.", "openings": [{"quest": 1854, "objective": 12287, "pending": 12288, "message": 27217}]},
     {"npc": 3821, "map": 179572736, "opening": 27222, "lines": [{"message": 27222, "choices": [{"reply": 32686, "quest": 1854, "beforeObjective": 12291, "completes": 12291, "params": [[30, 12291]], "afterObjective": 12290}]}], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred."},
     {"npc": 3748, "map": 179573760, "opening": 26896, "lines": [{"message": 26896, "choices": [{"reply": 32689, "quest": 1854, "beforeObjective": 12294, "afterObjective": 12293, "next": 27223}, {"reply": 32336, "next": 26897}, {"reply": 32335}]}, {"message": 26897, "choices": [{"reply": 32335}]}, {"message": 27223, "choices": [{"reply": 32687, "quest": 1854, "beforeObjective": 12294, "completes": 12294, "params": [[30, 12294]], "afterObjective": 12293}, {"reply": 32688, "quest": 1854, "beforeObjective": 12294}]}], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred."},
-    {"npc": 3823, "map": 179438083, "opening": 27226, "lines": [{"message": 27226, "choices": [{"reply": 32693, "quest": 1854, "beforeObjective": 12297, "afterObjective": 12296, "criterion": "DM<2,18772", "next": 27227}]}, {"message": 27227, "choices": [{"reply": 32692, "quest": 1854, "beforeObjective": 12297, "completes": 12297, "params": [[30, 12297]], "afterObjective": 12296, "criterion": "DM<2,18772", "gives": 18773}]}], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred."}
+    {"npc": 3823, "map": 179438083, "opening": 27226, "lines": [{"message": 27226, "choices": [{"reply": 32693, "quest": 1854, "beforeObjective": 12297, "afterObjective": 12296, "criterion": "DM<2,18772", "next": 27227}]}, {"message": 27227, "choices": [{"reply": 32692, "quest": 1854, "beforeObjective": 12297, "completes": 12297, "params": [[30, 12297]], "afterObjective": 12296, "criterion": "DM<2,18772", "gives": 18773}]}], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred."},
+    {"npc": 3793, "map": 179308033, "opening": 27079, "lines": [{"message": 27079, "choices": [{"reply": 32532, "beforeQuest": 1850, "criterion": "Qa!1850&Qf!1850&PL>169", "next": 27080}]}, {"message": 27080, "choices": [{"reply": 32531, "beforeQuest": 1850, "startsQuest": 1850, "criterion": "Qa!1850&Qf!1850&PL>169", "gives": 18748, "params": [[34, 1850]]}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3794, "map": 179308546, "opening": 27081, "lines": [{"message": 27081, "choices": [{"reply": 32583, "quest": 1850, "beforeObjective": 12311, "afterObjective": 12310, "holds": 18769, "next": 27126}, {"reply": 32606, "quest": 1850, "beforeObjective": 12321, "afterObjective": 12320, "holds": 18751, "next": 27151}, {"reply": 32542, "quest": 1850, "beforeObjective": 12300, "afterObjective": 12243, "holds": 18748, "next": 27083}, {"reply": 32569, "quest": 1850, "beforeObjective": 12303, "afterObjective": 12302, "next": 27111}, {"reply": 32533, "next": 27082}]}, {"message": 27082, "choices": [{"reply": 32542, "quest": 1850, "beforeObjective": 12300, "afterObjective": 12243, "holds": 18748, "next": 27083}]}, {"message": 27083, "choices": [{"reply": 32541, "quest": 1850, "beforeObjective": 12300, "next": 27084}]}, {"message": 27084, "choices": [{"reply": 32540, "quest": 1850, "beforeObjective": 12300, "next": 27085}]}, {"message": 27085, "choices": [{"reply": 32539, "quest": 1850, "beforeObjective": 12300, "next": 27086}]}, {"message": 27086, "choices": [{"reply": 32538, "quest": 1850, "beforeObjective": 12300, "next": 27087}]}, {"message": 27087, "choices": [{"reply": 32537, "quest": 1850, "beforeObjective": 12300, "next": 27088}]}, {"message": 27088, "choices": [{"reply": 32536, "quest": 1850, "beforeObjective": 12300, "next": 27089}]}, {"message": 27089, "choices": [{"reply": 32535, "quest": 1850, "beforeObjective": 12300, "next": 27090}]}, {"message": 27090, "choices": [{"reply": 32534, "quest": 1850, "beforeObjective": 12300, "completes": 12300, "params": [[30, 12300]], "afterObjective": 12243, "holds": 18748}, {"reply": 32545, "quest": 1850, "beforeObjective": 12300, "next": 27091}]}, {"message": 27091, "choices": [{"reply": 32544, "quest": 1850, "beforeObjective": 12300, "next": 27092}]}, {"message": 27092, "choices": [{"reply": 32543, "quest": 1850, "beforeObjective": 12300, "completes": 12300, "params": [[30, 12300]], "afterObjective": 12243, "holds": 18748}]}, {"message": 27111, "choices": [{"reply": 32568, "quest": 1850, "beforeObjective": 12303, "next": 27112}]}, {"message": 27112, "choices": [{"reply": 32567, "quest": 1850, "beforeObjective": 12303, "next": 27113}]}, {"message": 27113, "choices": [{"reply": 32566, "quest": 1850, "beforeObjective": 12303, "next": 27114}]}, {"message": 27114, "choices": [{"reply": 32565, "quest": 1850, "beforeObjective": 12303, "next": 27115}]}, {"message": 27115, "choices": [{"reply": 32564, "quest": 1850, "beforeObjective": 12303, "completes": 12303, "params": [[30, 12303]], "afterObjective": 12302}]}, {"message": 27126, "choices": [{"reply": 32582, "quest": 1850, "beforeObjective": 12311, "next": 27127}]}, {"message": 27127, "choices": [{"reply": 32581, "quest": 1850, "beforeObjective": 12311, "completes": 12311, "params": [[30, 12311]], "afterObjective": 12310, "holds": 18769}]}, {"message": 27151, "choices": [{"reply": 32605, "quest": 1850, "beforeObjective": 12321, "completes": 12321, "params": [[30, 12321]], "afterObjective": 12320, "holds": 18751, "next": 27152}]}, {"message": 27152, "choices": []}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3795, "map": 179307521, "opening": 27093, "lines": [{"message": 27093, "choices": [{"reply": 32555, "quest": 1850, "beforeObjective": 12301, "afterObjective": 12300, "next": 27094}]}, {"message": 27094, "choices": [{"reply": 32554, "quest": 1850, "beforeObjective": 12301, "next": 27095}]}, {"message": 27095, "choices": [{"reply": 32553, "quest": 1850, "beforeObjective": 12301, "next": 27096}]}, {"message": 27096, "choices": [{"reply": 32552, "quest": 1850, "beforeObjective": 12301, "next": 27097}]}, {"message": 27097, "choices": [{"reply": 32551, "quest": 1850, "beforeObjective": 12301, "next": 27098}]}, {"message": 27098, "choices": [{"reply": 32550, "quest": 1850, "beforeObjective": 12301, "next": 27099}]}, {"message": 27099, "choices": [{"reply": 32549, "quest": 1850, "beforeObjective": 12301, "next": 27100}]}, {"message": 27100, "choices": [{"reply": 32548, "quest": 1850, "beforeObjective": 12301, "next": 27101}]}, {"message": 27101, "choices": [{"reply": 32547, "quest": 1850, "beforeObjective": 12301, "next": 27102}]}, {"message": 27102, "choices": [{"reply": 32546, "quest": 1850, "beforeObjective": 12301, "completes": 12301, "params": [[30, 12301]], "afterObjective": 12300}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3796, "map": 179306496, "opening": 27103, "lines": [{"message": 27103, "choices": [{"reply": 32563, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27104}]}, {"message": 27104, "choices": [{"reply": 32562, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27105}]}, {"message": 27105, "choices": [{"reply": 32561, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27106}]}, {"message": 27106, "choices": [{"reply": 32560, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27107}]}, {"message": 27107, "choices": [{"reply": 32559, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27108}]}, {"message": 27108, "choices": [{"reply": 32558, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27109}]}, {"message": 27109, "choices": [{"reply": 32557, "quest": 1850, "beforeObjective": 12302, "afterObjective": 12301, "next": 27110}]}, {"message": 27110, "choices": [{"reply": 32556, "quest": 1850, "beforeObjective": 12302, "completes": 12302, "params": [[30, 12302]], "afterObjective": 12301}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3797, "map": 179308036, "opening": 27116, "lines": [{"message": 27116, "choices": [{"reply": 32580, "quest": 1850, "beforeObjective": 12308, "afterObjective": 12307, "criterion": "PO>18768,3&PO>18766,9&PO>18767,4", "next": 27122}, {"reply": 32575, "quest": 1850, "beforeObjective": 12304, "afterObjective": 12303, "next": 27117}]}, {"message": 27117, "choices": [{"reply": 32574, "quest": 1850, "beforeObjective": 12304, "next": 27118}]}, {"message": 27118, "choices": [{"reply": 32573, "quest": 1850, "beforeObjective": 12304, "next": 27119}]}, {"message": 27119, "choices": [{"reply": 32572, "quest": 1850, "beforeObjective": 12304, "next": 27120}]}, {"message": 27120, "choices": [{"reply": 32571, "quest": 1850, "beforeObjective": 12304, "next": 27121}]}, {"message": 27121, "choices": [{"reply": 32570, "quest": 1850, "beforeObjective": 12304, "completes": 12304, "params": [[30, 12304]], "afterObjective": 12303}]}, {"message": 27122, "choices": [{"reply": 32579, "quest": 1850, "beforeObjective": 12308, "criterion": "PO>18768,3&PO>18766,9&PO>18767,4", "next": 27123}]}, {"message": 27123, "choices": [{"reply": 32578, "quest": 1850, "beforeObjective": 12308, "criterion": "PO>18768,3&PO>18766,9&PO>18767,4", "next": 27124}]}, {"message": 27124, "choices": [{"reply": 32577, "quest": 1850, "beforeObjective": 12308, "criterion": "PO>18768,3&PO>18766,9&PO>18767,4", "next": 27125}]}, {"message": 27125, "choices": [{"reply": 32576, "quest": 1850, "beforeObjective": 12308, "criterion": "PO>18768,3&PO>18766,9&PO>18767,4", "completes": 12310, "completesAll": [12308, 12309, 12310], "params": [[30, 12308], [30, 12309], [30, 12310]], "gives": 18769}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3824, "map": 179307009, "opening": 27234, "lines": [{"message": 27234, "choices": [{"reply": 32703, "quest": 1850, "beforeObjective": 12305, "completes": 12305, "params": [[30, 12305]], "afterObjective": 12304}, {"reply": 32703, "quest": 1850, "beforeObjective": 12306, "afterObjective": 12305}, {"reply": 32704}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."},
+    {"npc": 3799, "map": 179308034, "opening": 27128, "lines": [{"message": 27128, "choices": [{"reply": 32590, "quest": 1850, "beforeObjective": 12313, "afterObjective": 12312, "next": 27129}]}, {"message": 27129, "choices": [{"reply": 32589, "quest": 1850, "beforeObjective": 12313, "next": 27130}]}, {"message": 27130, "choices": [{"reply": 32588, "quest": 1850, "beforeObjective": 12313, "next": 27131}]}, {"message": 27131, "choices": [{"reply": 32587, "quest": 1850, "beforeObjective": 12313, "next": 27132}]}, {"message": 27132, "choices": [{"reply": 32586, "quest": 1850, "beforeObjective": 12313, "next": 27133}]}, {"message": 27133, "choices": [{"reply": 32585, "quest": 1850, "beforeObjective": 12313, "next": 27134}]}, {"message": 27134, "choices": [{"reply": 32584, "quest": 1850, "beforeObjective": 12313, "completes": 12313, "params": [[30, 12313]], "afterObjective": 12312, "next": 27135}]}, {"message": 27135, "choices": []}, {"message": 27136, "choices": [{"reply": 32594, "quest": 1850, "beforeObjective": 12314, "afterObjective": 12313, "next": 27137}]}, {"message": 27137, "choices": [{"reply": 32593, "quest": 1850, "beforeObjective": 12314, "next": 27138}]}, {"message": 27138, "choices": [{"reply": 32592, "quest": 1850, "beforeObjective": 12314, "next": 27138}, {"reply": 32591, "quest": 1850, "beforeObjective": 12314, "completes": 12314, "params": [[30, 12314]], "afterObjective": 12313}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements.", "openings": [{"quest": 1850, "objective": 12313, "pending": 12314, "message": 27136}]},
+    {"npc": 3800, "map": 179309057, "opening": 27139, "lines": [{"message": 27139, "choices": [{"reply": 32598, "quest": 1850, "beforeObjective": 12317, "afterObjective": 12316, "next": 27140}]}, {"message": 27140, "choices": [{"reply": 32597, "quest": 1850, "beforeObjective": 12317, "next": 27141}]}, {"message": 27141, "choices": [{"reply": 32596, "quest": 1850, "beforeObjective": 12317, "next": 27142}]}, {"message": 27142, "choices": [{"reply": 32595, "quest": 1850, "beforeObjective": 12317, "completes": 12317, "params": [[30, 12317]], "afterObjective": 12316, "next": 27143}]}, {"message": 27143, "choices": []}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."},
+    {"npc": 3801, "map": 180094976, "opening": 27144, "lines": [{"message": 27144, "choices": [{"reply": 32601, "quest": 1850, "beforeObjective": 12319, "afterObjective": 12318, "criterion": "Ps=0", "next": 27145}, {"reply": 32604, "quest": 1850, "beforeObjective": 12319, "afterObjective": 12318, "criterion": "Ps=1", "next": 27146}, {"reply": 32601, "quest": 1850, "beforeObjective": 12320, "afterObjective": 12319, "criterion": "Ps=0", "next": 27145}, {"reply": 32604, "quest": 1850, "beforeObjective": 12320, "afterObjective": 12319, "criterion": "Ps=1", "next": 27146}]}, {"message": 27145, "choices": [{"reply": 32599, "quest": 1850, "beforeObjective": 12319, "completes": 12319, "params": [[30, 12319]], "afterObjective": 12318}, {"reply": 32599, "quest": 1850, "beforeObjective": 12320, "afterObjective": 12319}, {"reply": 32600, "quest": 1850, "beforeObjective": 12319}, {"reply": 32600, "quest": 1850, "beforeObjective": 12320}]}, {"message": 27146, "choices": [{"reply": 32602, "quest": 1850, "beforeObjective": 12319, "completes": 12319, "params": [[30, 12319]], "afterObjective": 12318}, {"reply": 32602, "quest": 1850, "beforeObjective": 12320, "afterObjective": 12319}, {"reply": 32603, "quest": 1850, "beforeObjective": 12319}, {"reply": 32603, "quest": 1850, "beforeObjective": 12320}]}], "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."}
   ]
 }

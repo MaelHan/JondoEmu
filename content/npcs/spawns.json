@@ -14558,6 +14558,12 @@
     {"npc": 3828, "map": 179308546, "cell": 300, "orientation": 1, "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown.", "criterion": "Qa=1849&Qo>12341&Qo<12342&SH>15"},
     {"npc": 3823, "map": 179438083, "cell": 299, "orientation": 1, "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred.", "criterion": "Qa=1854&Qo>12296&Qo<12297&PO=18772&DM<2,18772"},
     {"map": 179572736, "npc": 3821, "cell": 384, "remove": true, "why": "Move hidden overlapping dungeon NPC"},
-    {"map": 179572736, "npc": 3821, "cell": 326, "orientation": 1, "criterion": "Qa=1854", "why": "Minikrone visible away from dungeon combat group"}
+    {"map": 179572736, "npc": 3821, "cell": 326, "orientation": 1, "criterion": "Qa=1854", "why": "Minikrone visible away from dungeon combat group"},
+    {"npc": 3795, "map": 179307521, "cell": 302, "orientation": 1, "criterion": "Qa=1850", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3796, "map": 179306496, "cell": 301, "orientation": 1, "criterion": "Qa=1850", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html; initial investigation, WIP."},
+    {"npc": 3824, "map": 179307009, "cell": 297, "orientation": 1, "criterion": "Qa=1850&Qo>12304&Qo<12306", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."},
+    {"npc": 3798, "map": 179308034, "cell": 480, "orientation": 1, "criterion": "Qa=1850&Qo>12312&Qo<12314", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."},
+    {"npc": 3799, "map": 179308034, "cell": 343, "orientation": 1, "criterion": "Qa=1850&Qo>12312&Qo<12314", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."},
+    {"npc": 3801, "map": 180094976, "cell": 370, "orientation": 1, "criterion": "Qa=1850&Qo>12318&Qo<12320", "why": "Quest 1850 native catalogue and walkthrough https://www.dofuspourlesnoobs.com/shyriiwook.html. Inferred dialogue links and placements."}
   ]
 }
