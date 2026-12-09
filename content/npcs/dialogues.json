@@ -87443,6 +87443,29 @@
               "beforeObjective": 12226,
               "afterObjective": 12222,
               "next": 27200
+            },
+            {
+              "reply": 32727,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "completes": 12335,
+              "params": [
+                [
+                  30,
+                  12335
+                ]
+              ],
+              "afterObjective": 12334,
+              "afterElement": -1849001,
+              "next": 27262
+            },
+            {
+              "reply": 32727,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "afterObjective": 12334,
+              "beforeElement": -1849001,
+              "next": 27263
             }
           ]
         },
@@ -87522,6 +87545,10 @@
               "criterion": "PO>470,31&PO>7033,15"
             }
           ]
+        },
+        {
+          "message": 27262,
+          "choices": []
         }
       ],
       "why": "The grumpy sailor at the hunters' camp [-68,31] (179438083), «A la rescousse des magypus» (1853, Dofus pour les noobs («A la rescousse des magypus»): «Parlez au Marin bougon en vous faisant passer pour Gérard et renseignez vous sur les deux Magypus. Il vous confirme les avoir transportés vers Brâkmar et livrés à un Enutrof»): asking plainly (32610) gets 27263; in Gerard's clothes «Poner una voz grave y hacerte pasar por Gerard.» (32615) -> 27156, «¿Han llegado los dos magicorrincos a buen puerto?» (32614) is 12284 with 27157, «Exijo ver el albarán.» (32613) -> 27158 and «Agarrar el albarán.» (32612) gives the delivery note (18749) and is 12322. INFERRED order of the replies and that the disguise needs no criterion (the mutation is not testable from a reply)."
@@ -130996,7 +131023,99 @@
     {"npc": 4963, "map": 191105026, "opening": 35815, "lines": [{"message": 35815, "choices": [{"reply": 47372, "quest": 2087, "beforeObjective": 15128, "completes": 15128, "params": [[30, 15128]], "afterObjective": 15126}]}], "why": "Quest 2087 (Le sens du sacrifice): local 3.6.10.11 quest catalogue and native NPC/interactive IDs; walkthrough reference https://www.dofuspourlesnoobs.com/le-sens-du-sacrifice.html. Actor cells, dialogue edges and incorrect-ritual behavior inferred; pending native replay."},
     {"npc": 5011, "map": 197919748, "opening": 35863, "openings": [{"quest": 2088, "message": 35867}, {"after": 2088, "message": 35868}], "lines": [{"message": 35863, "choices": [{"reply": 47432, "next": 35864, "beforeQuest": 2088}]}, {"message": 35864, "choices": [{"reply": 47431, "next": 35865}]}, {"message": 35865, "choices": [{"reply": 47430, "next": 35866}]}, {"message": 35866, "choices": [{"reply": 47429, "next": 35867}]}, {"message": 35867, "choices": [{"reply": 47428, "startsQuest": 2088, "params": [[34, 2088]]}, {"reply": 47434, "quest": 2088, "afterObjectives": [15129, 15130, 15131, 15132], "beforeObjective": 15133, "completes": 15133, "params": [[30, 15133]], "next": 35868}, {"reply": 47435, "quest": 2088, "beforeObjective": 15133, "next": 35869}]}, {"message": 35868, "choices": [{"reply": 47433}]}, {"message": 35869, "choices": [{"reply": 47435}]}], "why": "Native goblin lines and four catalogue hunts for Le tort tue. Map-clear completion enforced server-side. Requires full native replay after the island access quest."},
     {"npc": 3767, "map": 179307525, "opening": 26947, "lines": [{"message": 26947, "choices": [{"reply": 32377, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169", "next": 26948}, {"reply": 32402, "quest": 1847, "beforeObjective": 12210, "afterObjective": 12209, "holds": 18742, "next": 26975}, {"reply": 32427, "quest": 1847, "beforeObjective": 12219, "afterObjective": 12218, "holds": 18754, "next": 26996}]}, {"message": 26948, "choices": [{"reply": 32376, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169&PO=361", "next": 26949}, {"reply": 32376, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169&PO!361", "next": 26952}]}, {"message": 26949, "choices": [{"reply": 32375, "beforeQuest": 1847, "startsQuest": 1847, "params": [[34, 1847]], "takes": 361, "next": 26950}]}, {"message": 26952, "choices": []}, {"message": 26950, "choices": [{"reply": 32374, "quest": 1847, "beforeObjective": 12205, "next": 26951}]}, {"message": 26951, "choices": [{"reply": 32373, "quest": 1847, "beforeObjective": 12205}]}, {"message": 26957, "choices": [{"reply": 32383, "quest": 1847, "beforeObjective": 12208, "next": 26958}]}, {"message": 26958, "choices": [{"reply": 32382, "quest": 1847, "beforeObjective": 12208, "next": 26959}]}, {"message": 26959, "choices": [{"reply": 32381, "quest": 1847, "beforeObjective": 12208, "completes": 12208, "params": [[30, 12208]], "afterObjective": 12207}]}, {"message": 26975, "choices": [{"reply": 32401, "quest": 1847, "beforeObjective": 12210, "next": 26976}]}, {"message": 26976, "choices": [{"reply": 32400, "quest": 1847, "beforeObjective": 12210, "completes": 12210, "params": [[30, 12210]], "afterObjective": 12209, "showsNpc": 3769, "leaves": true}]}, {"message": 26996, "choices": [{"reply": 32426, "quest": 1847, "beforeObjective": 12219, "next": 26997}]}, {"message": 26997, "choices": [{"reply": 32425, "quest": 1847, "beforeObjective": 12219, "completes": 12219, "params": [[30, 12219]], "afterObjective": 12218, "showsNpc": 3772, "leaves": true}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay.", "openings": [{"quest": 1847, "objective": 12207, "pending": 12208, "message": 26957}]},
-    {"npc": 3768, "map": 179306499, "opening": 26953, "lines": [{"message": 26953, "choices": [{"reply": 32379, "quest": 1847, "beforeObjective": 12205, "next": 26954}, {"reply": 32380, "quest": 1847, "beforeObjective": 12206, "completes": 12206, "params": [[30, 12206]], "afterObjective": 12205, "holds": 18741, "next": 26956}]}, {"message": 26954, "choices": [{"reply": 32378, "quest": 1847, "beforeObjective": 12205, "completes": 12205, "params": [[30, 12205]], "buyPrice": 100, "gives": 18738, "next": 26955}]}, {"message": 26955, "choices": []}, {"message": 26956, "choices": []}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
+    {
+      "npc": 3768,
+      "map": 179306499,
+      "opening": 26953,
+      "lines": [
+        {
+          "message": 26953,
+          "choices": [
+            {
+              "reply": 32379,
+              "quest": 1847,
+              "beforeObjective": 12205,
+              "next": 26954
+            },
+            {
+              "reply": 32380,
+              "quest": 1847,
+              "beforeObjective": 12206,
+              "completes": 12206,
+              "params": [
+                [
+                  30,
+                  12206
+                ]
+              ],
+              "afterObjective": 12205,
+              "holds": 18741,
+              "next": 26956
+            },
+            {
+              "reply": 32724,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "completes": 12335,
+              "params": [
+                [
+                  30,
+                  12335
+                ]
+              ],
+              "afterObjective": 12334,
+              "afterElement": 509888,
+              "next": 27257
+            },
+            {
+              "reply": 32724,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "afterObjective": 12334,
+              "beforeElement": 509888,
+              "next": 27258
+            }
+          ]
+        },
+        {
+          "message": 26954,
+          "choices": [
+            {
+              "reply": 32378,
+              "quest": 1847,
+              "beforeObjective": 12205,
+              "completes": 12205,
+              "params": [
+                [
+                  30,
+                  12205
+                ]
+              ],
+              "buyPrice": 100,
+              "gives": 18738,
+              "next": 26955
+            }
+          ]
+        },
+        {
+          "message": 26955,
+          "choices": []
+        },
+        {
+          "message": 26956,
+          "choices": []
+        },
+        {
+          "message": 27257,
+          "choices": []
+        },
+        {
+          "message": 27258,
+          "choices": []
+        }
+      ],
+      "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."
+    },
     {"npc": 3769, "map": 179307525, "opening": 26977, "lines": [{"message": 26977, "choices": [{"reply": 32406, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26978}]}, {"message": 26978, "choices": [{"reply": 32405, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26979}]}, {"message": 26979, "choices": [{"reply": 32404, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26980}]}, {"message": 26980, "choices": [{"reply": 32403, "quest": 1847, "beforeObjective": 12211, "completes": 12211, "params": [[30, 12211]], "afterObjective": 12210}]}, {"message": 26988, "choices": [{"reply": 32415, "quest": 1847, "beforeObjective": 12213, "completes": 12213, "params": [[30, 12213]], "afterObjective": 12212, "gives": 18744, "leaves": true}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay.", "openings": [{"quest": 1847, "objective": 12212, "pending": 12213, "message": 26988}]},
     {"npc": 3770, "map": 179307522, "opening": 26981, "lines": [{"message": 26981, "choices": [{"reply": 32412, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26984}, {"reply": 32417, "quest": 1847, "beforeObjective": 12214, "afterObjective": 12213, "holds": 18744, "next": 26989, "completes": 12214, "params": [[30, 12214]]}, {"reply": 32419, "quest": 1847, "beforeObjective": 12215, "completes": 12215, "params": [[30, 12215]], "afterObjective": 12214, "holds": 18743, "next": 26990, "showsNpc": 3771}, {"reply": 32424, "quest": 1847, "beforeObjective": 12217, "afterObjective": 12216, "next": 26993}, {"reply": 32414, "quest": 1847, "beforeObjective": 12215, "afterObjective": 12212, "criterion": "PO!18740&PO!18743", "next": 26987}, {"reply": 32408, "next": 26982}]}, {"message": 26982, "choices": [{"reply": 32407, "next": 26983}]}, {"message": 26983, "choices": []}, {"message": 26984, "choices": [{"reply": 32411, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26985}]}, {"message": 26985, "choices": [{"reply": 32410, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26986}]}, {"message": 26986, "choices": [{"reply": 32409, "quest": 1847, "beforeObjective": 12212, "completes": 12212, "params": [[30, 12212]], "afterObjective": 12211, "gives": 18740}]}, {"message": 26987, "choices": [{"reply": 32413, "quest": 1847, "beforeObjective": 12215, "afterObjective": 12212, "criterion": "PO!18740&PO!18743", "buyPrice": 1000, "gives": 18740}]}, {"message": 26989, "choices": [{"reply": 32419, "quest": 1847, "beforeObjective": 12215, "completes": 12215, "params": [[30, 12215]], "afterObjective": 12214, "holds": 18743, "next": 26990, "showsNpc": 3771}]}, {"message": 26990, "choices": [{"reply": 32418}]}, {"message": 26993, "choices": [{"reply": 32423, "quest": 1847, "beforeObjective": 12217, "afterObjective": 12216, "next": 26994}]}, {"message": 26994, "choices": [{"reply": 32422, "quest": 1847, "beforeObjective": 12217, "completes": 12217, "params": [[30, 12217]], "afterObjective": 12216, "next": 26995, "alsoLeaves": [3771]}]}, {"message": 26995, "choices": []}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
     {"npc": 3771, "map": 179307522, "opening": 26991, "lines": [{"message": 26991, "choices": [{"reply": 32421, "quest": 1847, "beforeObjective": 12216, "afterObjective": 12215, "next": 26992}]}, {"message": 26992, "choices": [{"reply": 32420, "quest": 1847, "beforeObjective": 12216, "completes": 12216, "params": [[30, 12216]], "afterObjective": 12215}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
@@ -131004,9 +131123,151 @@
     {"npc": 3779, "map": 179307010, "opening": 27030, "lines": [{"message": 27030, "choices": [{"reply": 32470, "startsQuest": 1848, "beforeQuest": 1848, "criterion": "Qa!1848&Qf!1848&PL>169", "params": [[34, 1848]]}, {"reply": 32470, "quest": 1848, "beforeObjective": 12220}]}, {"message": 27031, "choices": [{"reply": 32472, "startsQuest": 1848, "beforeQuest": 1848, "criterion": "Qa!1848&Qf!1848&PL>169", "params": [[34, 1848]]}, {"reply": 32472, "quest": 1848, "beforeObjective": 12220}, {"reply": 32471, "quest": 1848, "beforeObjective": 12220, "next": 27031}]}, {"message": 27033, "choices": [{"reply": 32474, "quest": 1848, "beforeObjective": 12221, "completes": 12221, "params": [[30, 12221]], "afterObjective": 12220}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required.", "openings": [{"quest": 1848, "pending": 12220, "message": 27031}, {"quest": 1848, "objective": 12220, "pending": 12221, "message": 27033}]},
     {"npc": 3780, "map": 179307010, "opening": 27032, "lines": [{"message": 27032, "choices": [{"reply": 32473, "quest": 1848, "beforeObjective": 12220}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
     {"npc": 3781, "map": 179307011, "opening": 27034, "lines": [{"message": 27034, "choices": [{"reply": 32480, "quest": 1848, "beforeObjective": 12222, "afterObjective": 12221, "holds": 18746, "next": 27036}, {"reply": 32489, "quest": 1848, "beforeObjective": 12227, "criterion": "Qo>12222&Qo>12223&Qo>12224&Qo>12225&Qo>12226&PO>18759,7&PO=18747&PO=18755&PO=18756&PO>18757,3", "next": 27047, "completes": 12231, "completesAll": [12227, 12228, 12229, 12230, 12231], "params": [[30, 12227], [30, 12228], [30, 12229], [30, 12230], [30, 12231]]}, {"reply": 32512, "quest": 1848, "beforeObjective": 12236, "afterObjective": 12235, "criterion": "PO=18761&PO>18760,3", "completes": 12237, "completesAll": [12236, 12237], "params": [[30, 12236], [30, 12237]], "next": 27059}, {"reply": 32530, "quest": 1848, "beforeObjective": 12241, "afterObjective": 12240, "next": 27074}, {"reply": 32475, "next": 27035}]}, {"message": 27035, "choices": [{"reply": 32480, "quest": 1848, "beforeObjective": 12222, "afterObjective": 12221, "holds": 18746, "next": 27036}]}, {"message": 27036, "choices": [{"reply": 32479, "quest": 1848, "beforeObjective": 12222, "afterObjective": 12221, "holds": 18746, "next": 27037}]}, {"message": 27037, "choices": [{"reply": 32478, "quest": 1848, "beforeObjective": 12222, "next": 27038}]}, {"message": 27038, "choices": [{"reply": 32477, "quest": 1848, "beforeObjective": 12222, "next": 27039}]}, {"message": 27039, "choices": [{"reply": 32476, "quest": 1848, "beforeObjective": 12222, "completes": 12222, "params": [[30, 12222]], "afterObjective": 12221, "takes": 18746}]}, {"message": 27047, "choices": [{"reply": 32488, "quest": 1848, "beforeObjective": 12232, "next": 27048}]}, {"message": 27048, "choices": [{"reply": 32487}]}, {"message": 27058, "choices": [{"reply": 32511, "quest": 1848, "beforeObjective": 12236, "next": 27059}]}, {"message": 27059, "choices": [{"reply": 32510, "quest": 1848, "beforeObjective": 12238, "afterObjective": 12237, "next": 27060}]}, {"message": 27060, "choices": [{"reply": 32509, "quest": 1848, "beforeObjective": 12238, "next": 27061}]}, {"message": 27061, "choices": [{"reply": 32508, "quest": 1848, "beforeObjective": 12238, "next": 27062}]}, {"message": 27062, "choices": [{"reply": 32507, "quest": 1848, "beforeObjective": 12238}]}, {"message": 27074, "choices": [{"reply": 32529, "quest": 1848, "beforeObjective": 12241, "next": 27075}]}, {"message": 27075, "choices": [{"reply": 32526, "quest": 1848, "beforeObjective": 12241, "completes": 12241, "params": [[30, 12241]], "afterObjective": 12240, "next": 27076}, {"reply": 32527, "quest": 1848, "beforeObjective": 12241, "completes": 12241, "params": [[30, 12241]], "afterObjective": 12240, "next": 27077}, {"reply": 32528, "quest": 1848, "beforeObjective": 12241, "completes": 12241, "params": [[30, 12241]], "afterObjective": 12240, "next": 27078}]}, {"message": 27076, "choices": []}, {"message": 27077, "choices": []}, {"message": 27078, "choices": []}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
-    {"npc": 3782, "map": 179306499, "opening": 27040, "lines": [{"message": 27040, "choices": [{"reply": 32486, "quest": 1848, "beforeObjective": 12223, "afterObjective": 12222, "next": 27041}]}, {"message": 27041, "choices": [{"reply": 32485, "quest": 1848, "beforeObjective": 12223, "next": 27042}]}, {"message": 27042, "choices": [{"reply": 32484, "quest": 1848, "beforeObjective": 12223, "next": 27043}]}, {"message": 27043, "choices": [{"reply": 32483, "quest": 1848, "beforeObjective": 12223, "next": 27044}]}, {"message": 27044, "choices": [{"reply": 32482, "quest": 1848, "beforeObjective": 12223, "next": 27044}, {"reply": 32481, "quest": 1848, "beforeObjective": 12223, "completes": 12223, "params": [[30, 12223]], "afterObjective": 12222, "buyPrice": 20, "gives": 18747, "next": 27045}]}, {"message": 27045, "choices": []}, {"message": 27046, "choices": []}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
+    {
+      "npc": 3782,
+      "map": 179306499,
+      "opening": 27040,
+      "lines": [
+        {
+          "message": 27040,
+          "choices": [
+            {
+              "reply": 32486,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "afterObjective": 12222,
+              "next": 27041
+            },
+            {
+              "reply": 32726,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "afterObjective": 12334,
+              "next": 27259
+            }
+          ]
+        },
+        {
+          "message": 27041,
+          "choices": [
+            {
+              "reply": 32485,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "next": 27042
+            }
+          ]
+        },
+        {
+          "message": 27042,
+          "choices": [
+            {
+              "reply": 32484,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "next": 27043
+            }
+          ]
+        },
+        {
+          "message": 27043,
+          "choices": [
+            {
+              "reply": 32483,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "next": 27044
+            }
+          ]
+        },
+        {
+          "message": 27044,
+          "choices": [
+            {
+              "reply": 32482,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "next": 27044
+            },
+            {
+              "reply": 32481,
+              "quest": 1848,
+              "beforeObjective": 12223,
+              "completes": 12223,
+              "params": [
+                [
+                  30,
+                  12223
+                ]
+              ],
+              "afterObjective": 12222,
+              "buyPrice": 20,
+              "gives": 18747,
+              "next": 27045
+            }
+          ]
+        },
+        {
+          "message": 27045,
+          "choices": []
+        },
+        {
+          "message": 27046,
+          "choices": []
+        },
+        {
+          "message": 27259,
+          "choices": [
+            {
+              "reply": 32725,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "completes": 12335,
+              "params": [
+                [
+                  30,
+                  12335
+                ]
+              ],
+              "afterObjective": 12334,
+              "afterElement": 509887,
+              "next": 27260
+            },
+            {
+              "reply": 32725,
+              "quest": 1849,
+              "beforeObjective": 12335,
+              "afterObjective": 12334,
+              "beforeElement": 509887,
+              "next": 27261
+            }
+          ]
+        },
+        {
+          "message": 27260,
+          "choices": []
+        },
+        {
+          "message": 27261,
+          "choices": []
+        }
+      ],
+      "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."
+    },
     {"npc": 3783, "map": 179307009, "opening": 27049, "lines": [{"message": 27049, "choices": [{"reply": 32490, "quest": 1848, "beforeObjective": 12233, "afterObjective": 12232, "criterion": "PO=18756"}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
     {"npc": 3784, "map": 179307010, "opening": 27050, "lines": [{"message": 27050, "choices": [{"reply": 32491, "quest": 1848, "beforeObjective": 12235, "afterObjective": 12234, "criterion": "PO>18759,7&PO>18757,3&PO=18747&PO=18755"}, {"reply": 32492, "quest": 1848, "beforeObjective": 12235}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
-    {"npc": 3792, "map": 180093952, "opening": 27063, "lines": [{"message": 27063, "choices": [{"reply": 32523, "quest": 1848, "beforeObjective": 12240, "afterObjective": 12239, "next": 27065}, {"reply": 32513, "next": 27064}]}, {"message": 27064, "choices": [{"reply": 32523, "quest": 1848, "beforeObjective": 12240, "afterObjective": 12239, "next": 27065}]}, {"message": 27065, "choices": [{"reply": 32522, "quest": 1848, "beforeObjective": 12240, "next": 27066}]}, {"message": 27066, "choices": [{"reply": 32521, "quest": 1848, "beforeObjective": 12240, "next": 27067}]}, {"message": 27067, "choices": [{"reply": 32520, "quest": 1848, "beforeObjective": 12240, "next": 27068}]}, {"message": 27068, "choices": [{"reply": 32519, "quest": 1848, "beforeObjective": 12240, "next": 27069}]}, {"message": 27069, "choices": [{"reply": 32515, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 27070}, {"reply": 32517, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 27071}, {"reply": 32518, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 57861}]}, {"message": 27070, "choices": [{"reply": 32514}]}, {"message": 27071, "choices": [{"reply": 32516}]}, {"message": 57861, "choices": [{"reply": 79073}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."}
+    {"npc": 3792, "map": 180093952, "opening": 27063, "lines": [{"message": 27063, "choices": [{"reply": 32523, "quest": 1848, "beforeObjective": 12240, "afterObjective": 12239, "next": 27065}, {"reply": 32513, "next": 27064}]}, {"message": 27064, "choices": [{"reply": 32523, "quest": 1848, "beforeObjective": 12240, "afterObjective": 12239, "next": 27065}]}, {"message": 27065, "choices": [{"reply": 32522, "quest": 1848, "beforeObjective": 12240, "next": 27066}]}, {"message": 27066, "choices": [{"reply": 32521, "quest": 1848, "beforeObjective": 12240, "next": 27067}]}, {"message": 27067, "choices": [{"reply": 32520, "quest": 1848, "beforeObjective": 12240, "next": 27068}]}, {"message": 27068, "choices": [{"reply": 32519, "quest": 1848, "beforeObjective": 12240, "next": 27069}]}, {"message": 27069, "choices": [{"reply": 32515, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 27070}, {"reply": 32517, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 27071}, {"reply": 32518, "quest": 1848, "beforeObjective": 12240, "completes": 12240, "params": [[30, 12240]], "afterObjective": 12239, "next": 57861}]}, {"message": 27070, "choices": [{"reply": 32514}]}, {"message": 27071, "choices": [{"reply": 32516}]}, {"message": 57861, "choices": [{"reply": 79073}]}], "why": "Quest 1848: native quest, NPC, monster and item catalogue; walkthrough https://www.dofuspourlesnoobs.com/nos-amies-les-betes.html. Dialogue links and placements inferred; native replay required."},
+    {"npc": 3826, "map": 179309058, "opening": 27251, "lines": [{"message": 27251, "choices": [{"reply": 32722, "beforeQuest": 1849, "criterion": "Qf=1848&PL>169", "next": 27252}, {"reply": 32728, "quest": 1849, "beforeObjective": 12337, "completes": 12337, "params": [[30, 12337]], "afterObjective": 12336, "next": 27264}, {"reply": 32748, "quest": 1849, "beforeObjective": 12340, "completes": 12340, "params": [[30, 12340]], "afterObjective": 12339, "gives": 18785, "next": 27277}, {"reply": 32748, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "PO!18785", "gives": 18785, "next": 27277}]}, {"message": 27252, "choices": [{"reply": 32721, "beforeQuest": 1849, "next": 27253}]}, {"message": 27253, "choices": [{"reply": 32720, "beforeQuest": 1849, "next": 27254}]}, {"message": 27254, "choices": [{"reply": 32719, "startsQuest": 1849, "beforeQuest": 1849, "criterion": "Qf=1848&PL>169", "params": [[34, 1849]]}]}, {"message": 27264, "choices": []}, {"message": 27277, "choices": [{"reply": 32747, "quest": 1849, "beforeObjective": 12341}]}, {"message": 27278, "choices": []}, {"message": 27290, "choices": [{"reply": 32763, "quest": 1849, "beforeObjective": 12343, "completes": 12343, "params": [[30, 12343]], "afterObjective": 12342, "holds": 18784}, {"reply": 32762}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown.", "openings": [{"quest": 1849, "objective": 12342, "pending": 12343, "message": 27290, "holds": 18784}]},
+    {"npc": 3827, "map": 179309058, "opening": 27255, "lines": [{"message": 27255, "choices": [{"reply": 32729, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH<8", "next": 27265}, {"reply": 32730, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>7&SH<16", "next": 27266}, {"reply": 32731, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>15", "next": 27267}, {"reply": 32749, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH<8", "next": 27279}, {"reply": 32750, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>7&SH<16", "next": 27280}, {"reply": 32751, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>15", "next": 27281}]}, {"message": 27265, "choices": []}, {"message": 27266, "choices": []}, {"message": 27267, "choices": []}, {"message": 27279, "choices": []}, {"message": 27280, "choices": []}, {"message": 27281, "choices": []}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3822, "map": 179438082, "opening": 27224, "lines": [{"message": 27224, "choices": [{"reply": 32723, "quest": 1849, "beforeObjective": 12334, "completes": 12334, "params": [[30, 12334]], "afterObjective": 12242, "next": 27256, "marks": -1849001}, {"reply": 32691, "next": 27225}]}, {"message": 27256, "choices": []}, {"message": 27225, "choices": [{"reply": 32690}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3830, "map": 179307523, "opening": 27268, "lines": [{"message": 27268, "choices": [{"reply": 32732, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>7&SH<16", "next": 27269}, {"reply": 32735, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH<8"}, {"reply": 32736, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>15"}]}, {"message": 27269, "choices": [{"reply": 32734, "quest": 1849, "beforeObjective": 12338, "next": 27270}]}, {"message": 27270, "choices": [{"reply": 32733, "quest": 1849, "beforeObjective": 12338, "completes": 12338, "params": [[30, 12338]], "afterObjective": 12337}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3831, "map": 179307011, "opening": 27271, "lines": [{"message": 27271, "choices": [{"reply": 32737, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>15", "next": 27272}, {"reply": 32738, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH<8"}, {"reply": 32741, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>7&SH<16"}]}, {"message": 27272, "choices": [{"reply": 32740, "quest": 1849, "beforeObjective": 12338, "next": 27273}]}, {"message": 27273, "choices": [{"reply": 32739, "quest": 1849, "beforeObjective": 12338, "completes": 12338, "params": [[30, 12338]], "afterObjective": 12337}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3832, "map": 179307012, "opening": 27274, "lines": [{"message": 27274, "choices": [{"reply": 32744, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH<8", "next": 27275}, {"reply": 32745, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>7&SH<16"}, {"reply": 32746, "quest": 1849, "beforeObjective": 12338, "afterObjective": 12337, "criterion": "SH>15"}]}, {"message": 27275, "choices": [{"reply": 32743, "quest": 1849, "beforeObjective": 12338, "next": 27276}]}, {"message": 27276, "choices": [{"reply": 32742, "quest": 1849, "beforeObjective": 12338, "completes": 12338, "params": [[30, 12338]], "afterObjective": 12337}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3829, "map": 179307013, "opening": 27282, "lines": [{"message": 27282, "choices": [{"reply": 32754, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH<8&PO=18785&PO=18786", "next": 27285}]}, {"message": 27285, "choices": [{"reply": 32755, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH<8&PO=18785&PO=18786", "takesAll": [18785, 18786], "completes": 12341, "params": [[30, 12341]]}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3829, "map": 179307524, "opening": 27282, "lines": [{"message": 27282, "choices": [{"reply": 32757, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>7&SH<16&PO=18785&PO=18787", "next": 27287}]}, {"message": 27287, "choices": [{"reply": 32758, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>7&SH<16&PO=18785&PO=18787", "takesAll": [18785, 18787], "completes": 12341, "params": [[30, 12341]]}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3829, "map": 179307525, "opening": 27282, "lines": [{"message": 27282, "choices": [{"reply": 32760, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>15&PO=18785&PO=18788", "next": 27288}]}, {"message": 27288, "choices": [{"reply": 32759, "quest": 1849, "beforeObjective": 12341, "afterObjective": 12340, "criterion": "SH>15&PO=18785&PO=18788", "takesAll": [18785, 18788], "completes": 12341, "params": [[30, 12341]]}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3828, "map": 179308035, "opening": 27289, "lines": [{"message": 27289, "choices": [{"reply": 32761, "quest": 1849, "beforeObjective": 12342, "completes": 12342, "params": [[30, 12342]], "afterObjective": 12341, "gives": 18784}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3828, "map": 179308547, "opening": 27289, "lines": [{"message": 27289, "choices": [{"reply": 32761, "quest": 1849, "beforeObjective": 12342, "completes": 12342, "params": [[30, 12342]], "afterObjective": 12341, "gives": 18784}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."},
+    {"npc": 3828, "map": 179308546, "opening": 27289, "lines": [{"message": 27289, "choices": [{"reply": 32761, "quest": 1849, "beforeObjective": 12342, "completes": 12342, "params": [[30, 12342]], "afterObjective": 12341, "gives": 18784}]}], "why": "Quest 1849: native NPC, quest, item, monster and interactive catalogue; route reference https://www.dofuspourlesnoobs.com/il-a-fui-il-a-tout-compris.html. Eight-hour rotation windows inferred; exact official schedule unknown."}
   ]
 }

@@ -660,11 +660,13 @@ played through.
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
-| Nimaltopia | `████░░░░░░` **43%** | 3/7 |
+| Nimaltopia | `██████░░░░` **57%** | 4/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.7%** | **863/1976** |
+| **All quests** | **43.7%** | **864/1976** |
 <!-- quest-status:end -->
+
+**Nimaltopia (9 December 2026): 4/7 (57%).** Quest 1849 (Il a fui, il a tout compris) reached all 11 native objectives and its actual final reward (1,263,485 XP, 19,940 kamas, item 18735 x1); the wrong-adventurer fight did not bypass the clue. Global coverage **864/1976 (43.7%)**. [Native validation report and remaining variant/lifecycle retest caveats](docs/nimaltopia-quest-validation.md).
 
 **Nimaltopia (9 December 2026): 3/7 (43%).** Quest 1848 (Nos amies les betes) completed all 22 native objectives, five scripted/ordinary combat stages, capture material exchanges, actual contract drop and laboratory entrance, and final rewards (2,526,971 XP, 39,880 kamas, item 18733 x5). Global coverage **863/1976 (43.7%)**. [Native validation report](docs/nimaltopia-quest-validation.md).
 
