@@ -661,11 +661,13 @@ played through.
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
-| Nimaltopia | `█████████░` **86%** | 6/7 |
+| Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.8%** | **866/1976** |
+| **All quests** | **43.9%** | **867/1976** |
 <!-- quest-status:end -->
+
+**Nimaltopia complete (9 December 2026): 7/7 (100%).** Quest 1846 (Frais de porc inclus) reached all 23 native objectives, including the witness investigation, actual victory, provisions exchange, disguise drop and equipment, camp infiltration and final rewards (2,526,971 XP, 39,880 kamas, item 18732 x5). Global coverage **867/1976 (43.9%)**. [Native validation report and caveats](docs/nimaltopia-quest-validation.md).
 
 **Nimaltopia (9 December 2026): 6/7 (86%).** Quest 1850 (Shyriiwook) reached all 23 native objectives, actual material exchanges, hidden passage, final hunter victory and final rewards (2,526,971 XP, 39,880 kamas, item 18731 x5). Global coverage **866/1976 (43.8%)**. [Native validation report and caveats](docs/nimaltopia-quest-validation.md).
 
