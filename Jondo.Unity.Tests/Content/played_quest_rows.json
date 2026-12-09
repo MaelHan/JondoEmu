@@ -1,5 +1,21 @@
 {"_": ["The content rows each played quest stands on (written by quest_rows.py lock).", "A test checks each is still there: an edit that drops another quest's row fails the suite.", "Remove a row here only when the quest was replayed without it."],
  "quests": {
+  "1838": [
+    {"file":"npcs/dialogues.json","npc":3597,"map":175112192,"line":25061,"reply":31853},
+    {"file":"npcs/dialogues.json","npc":3597,"map":175112192,"line":26528,"reply":31856},
+    {"file":"npcs/dialogues.json","npc":3597,"map":175112192,"line":26529,"reply":31854},
+    {"file":"npcs/dialogues.json","npc":3597,"map":175112192,"line":26529,"reply":31855},
+    {"file":"npcs/dialogues.json","npc":3597,"map":173277698,"line":25061,"reply":31857},
+    {"file":"npcs/dialogues.json","npc":3597,"map":173670912,"line":25061,"reply":31858},
+    {"file":"npcs/dialogues.json","npc":3597,"map":175112198,"line":25061,"reply":31859},
+    {"file":"npcs/spawns.json","_list":"spawns","npc":3597,"map":173277698,"cell":331},
+    {"file":"npcs/spawns.json","_list":"spawns","npc":3597,"map":173670912,"cell":359},
+    {"file":"npcs/spawns.json","_list":"spawns","npc":3597,"map":175112198,"cell":283},
+    {"file":"quests/objectives.json","_list":"bindings","objective":12162,"quest":1838,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","objective":12163,"quest":1838,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","objective":12164,"quest":1838,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","map":176163840,"objective":12165,"quest":1838,"kind":"walk"}
+  ],
   "1835": [
     {"file":"npcs/dialogues.json","npc":3691,"map":175112196,"line":26510,"reply":31828},
     {"file":"npcs/dialogues.json","npc":3691,"map":175112196,"line":26511,"reply":31829},
