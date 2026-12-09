@@ -34,3 +34,13 @@ Four successive native searches locate the key while the detector is held. Grogo
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/un-probleme-de-serre-ure.html.
 
 Area coverage: 23/36 (64%); project coverage: 870/1976 (44.0%).
+
+## Quest 1802: L'Etoile de la Mer - 8/8 objectives
+
+Native QA event timestamps (CET): 2026-12-09T19:13:26 to 2026-12-09T19:26:03. Acceptance and all objectives are recorded; the primary server journal persists completion. Final reward deltas: 3971945 XP and 38960 kamas. Additional reward: item 18358 x3.
+
+The native route includes Deks giving the decryption key, the recording and its replay, Ovee, ordinary dungeon entry and all five El Piko rooms, Airen rescued in the actual post-boss room, his return to the wreck, all six wrong blackbox answers rejected and retryable, the correct three-answer sequence and the final reward. The existing default NPC conversations remain available. El Piko guardian 3657 now exposes native key reply 31381 before keyring reply 31384; normal dungeon key checks and consumption remain in the existing door handler. An ordinary dungeon key (18422) was supplied to the QA character before entry; quest items were obtained through their native actions. Replaying the completed wreck conversation gives no duplicate quest reward. Native error texts are preserved; an unverified numerical electric-shock damage amount is not invented.
+
+The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/l-etoile-de-la-mer.html.
+
+Area coverage: 24/36 (67%); project coverage: 871/1976 (44.1%).
