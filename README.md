@@ -661,10 +661,12 @@ played through.
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
-| Archipelago of Scales | `████████░░` **83%** | 5/6 |
+| Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.5%** | **860/1976** |
+| **All quests** | **43.6%** | **861/1976** |
 <!-- quest-status:end -->
+
+**Archipelago of Scales (9 December 2026): 6/6 (100%).** Quest 2088 (Le tort tue) completed all four 20-monster hunts, the camp-clear prerequisite, the final goblin dialogue and actual rewards (4,199,999 XP, 70,368 kamas and item 21209 x5). Global coverage **861/1976 (43.6%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
 **Archipelago of Scales (9 December 2026): 5/6 (83%).** Quest 2087 (Le sens du sacrifice) completed all 18 native objectives: the sanctuary, captured albino frog, five algae, 8,000-energy ritual, goddess dialogue, paid Zaap escort and final rewards (5,249,999 XP, 87,960 kamas and item 21208 x3). Global coverage **860/1976 (43.5%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 

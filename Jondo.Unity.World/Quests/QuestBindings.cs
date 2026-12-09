@@ -760,6 +760,15 @@ namespace Jondo.Unity.World.Quests
                 }
             }
 
+            // Map-cleared dialogue objectives also keep the room free of respawned groups
+            // while players clear it. They need no fabricated clickable prop.
+            if (binding.MapCleared && binding.MapId != 0)
+            {
+                if (!_byMap.TryGetValue(binding.MapId, out var mapRows))
+                    _byMap[binding.MapId] = mapRows = new List<QuestBinding>();
+                if (!mapRows.Contains(binding)) mapRows.Add(binding);
+            }
+
             // Only an element to click is the quest's own, drawn and pressed as such; the elements
             // of a «read» binding are the world's readables (the Dofusarium's statues), already there.
             // A beat binding's element brings its monsters out (the old stump of «Restauración rápida»),

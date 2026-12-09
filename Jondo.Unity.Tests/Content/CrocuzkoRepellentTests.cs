@@ -96,5 +96,29 @@ namespace Jondo.Unity.Tests.Content
             Assert.True(tree.HasReplyFor(15148));
             Assert.Equal(new[] { 15143, 15144, 15145, 15146, 15147 }, tree.Line(35853)!.Choice(47427)!.AfterObjectives);
         }
+        [Fact]
+        public void Goblin_hunt_only_finishes_after_all_four_counts_and_the_correct_map_is_empty()
+        {
+            var book = QuestBindingContent.Load(Path.Combine(Paths.ContentDir, "quests", "objectives.json"));
+            foreach (int objective in Enumerable.Range(15129, 4))
+            {
+                var hunt = Assert.IsType<QuestBinding>(book.Of(objective));
+                Assert.Equal(2088, hunt.QuestId);
+                Assert.True(hunt.AnyOrder);
+                Assert.Equal(QuestBindingKind.Order, hunt.Kind);
+            }
+            var report = Assert.IsType<QuestBinding>(book.Of(15133));
+            Assert.Equal(197919748L, report.MapId);
+            Assert.True(report.MapCleared);
+            Assert.Contains(report, book.OnMap(197919748));
+            Assert.Equal(Enumerable.Range(15129, 4), report.AfterObjectives);
+            Assert.False(Jondo.Unity.Server.Managers.Quests.MapClearForReply(report, 197919748, _ => true));
+            Assert.False(Jondo.Unity.Server.Managers.Quests.MapClearForReply(report, 198447106, _ => false));
+            Assert.True(Jondo.Unity.Server.Managers.Quests.MapClearForReply(report, 197919748, _ => false));
+            Assert.True(Jondo.Unity.Server.Managers.Quests.MapClearForReply(null, 197919748, _ => true));
+            var tree = NpcDialogueContent.For(NpcDialogueContent.Load(Path.Combine(Paths.ContentDir, "npcs", "dialogues.json")), 5011, 197919748)!;
+            Assert.Equal(2088, tree.Line(35867)!.Choice(47428)!.StartsQuest);
+            Assert.True(tree.HasReplyFor(15133));
+        }
     }
 }
