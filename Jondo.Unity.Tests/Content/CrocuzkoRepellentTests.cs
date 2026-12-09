@@ -13,6 +13,17 @@ namespace Jondo.Unity.Tests.Content
     public class CrocuzkoRepellentTests
     {
         [Fact]
+        public void Skeleton_inspection_consumes_the_quest_click_without_taking_a_passage()
+        {
+            var book = QuestBindingContent.Load(Path.Combine(Paths.ContentDir, "quests", "objectives.json"));
+            var skeleton = Assert.IsType<QuestBinding>(book.Of(15095));
+            Assert.Equal(QuestBindingKind.Click, skeleton.Kind);
+            Assert.True(skeleton.StayOnMap);
+            Assert.Contains((197918724L, 517388), skeleton.Elements);
+            Assert.False(Assert.IsType<QuestBinding>(book.Of(15143)).StayOnMap);
+        }
+
+        [Fact]
         public void Ingredients_are_used_in_the_native_order_with_exact_amounts_and_persistent_marks()
         {
             var inventory = new Dictionary<int, int>

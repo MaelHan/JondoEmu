@@ -580,6 +580,9 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public bool MapCleared { get; init; }
 
+        /// <summary>A completed simple inspection consumes the click without taking an overlapping map passage.</summary>
+        public bool StayOnMap { get; init; }
+
         /// <summary>
         /// Each of the row's elements hands its item over once, up to the count the row gives -- the
         /// four bushes of sea enchalada of «Un parfum de vacances», a leaf each, four in all. With
@@ -1022,6 +1025,7 @@ namespace Jondo.Unity.World.Quests
                     : null,
                 OnlyGives = row.TryGetProperty("onlyGives", out var only) && only.ValueKind == JsonValueKind.True,
                 MapCleared = row.TryGetProperty("mapCleared", out var cleared) && cleared.ValueKind == JsonValueKind.True,
+                StayOnMap = row.TryGetProperty("stayOnMap", out var stay) && stay.ValueKind == JsonValueKind.True,
                 GivesEach = row.TryGetProperty("givesEach", out var each) && each.ValueKind == JsonValueKind.True,
                 AllMaps = row.TryGetProperty("all", out var allMaps) && allMaps.ValueKind == JsonValueKind.True,
                 OverridesMap = row.TryGetProperty("overridesMap", out var overrides)
