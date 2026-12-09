@@ -666,6 +666,10 @@ played through.
 | **All quests** | **44.3%** | **875/1976** |
 <!-- quest-status:end -->
 
+<!-- quest-title-engine-status:start -->
+**Quest-title reward fix (9 December 2026):** the generic payout now persists eligible titles. Native revalidation of quest 1838 is pending; it has not been added to the quest counters. [Engine validation report](docs/ohwymi-quest-validation.md).
+<!-- quest-title-engine-status:end -->
+
 **Ohwymi native validation (9 December 2026): 28/36 (78%).** Quests 1835 completed through native objectives and measured rewards. Project coverage **875/1976 (44.3%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
 **Ohwymi native validation (9 December 2026): 27/36 (75%).** Quests 1836 completed through native objectives and measured rewards. Project coverage **874/1976 (44.2%)**. [Native validation report](docs/ohwymi-quest-validation.md).

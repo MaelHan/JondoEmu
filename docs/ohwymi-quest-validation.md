@@ -94,3 +94,13 @@ The native route includes Christophe, Pikipak with the language prerequisite, th
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/saharach-territoire-verdoyant.html.
 
 Area coverage: 28/36 (78%); project coverage: 875/1976 (44.3%).
+
+## Generic quest-title reward payout: engine correction
+
+**Native validation status:** pending; quest 1838 is not credited by this engine-only publication.
+
+The first native route through quest 1838 paid XP and kamas but did not persist title 214 (Potdecolle). Reward 5610 already contains this title in the native catalogue and its parser was correct. The generic payout omitted title ownership. The existing eligible-reward loop now calls Titles.Grant for the explicit session character, using the existing idempotent ownership manager. XP, kamas, items, emotes and the wardrobe catalogue policy are unchanged.
+
+Five focused checks passed, including the actual final-walk trigger, ownership for the correct character despite an unrelated ambient session, an already-owned title and no repeated payment. The complete release gate passed 8,323 tests with no failures or skipped tests. The resulting binary was deployed by the session operator before this engine-only publication (SHA-256 0BECFB67E56BEDF1E4186D21E7102BF66853973F5414FAEDBE5A395C33725B7E). Native reconnection and the new completion proof remain pending at this commit, so quest 1838 receives no coverage credit here.
+
+The native wardrobe already displayed Potdecolle before ownership because it exposes the complete title catalogue. Seeing this label is not ownership proof. The final quest validation must measure absence before the native reward, persisted ownership afterward, and a repeated walk without a second payment.
