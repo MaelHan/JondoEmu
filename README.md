@@ -660,11 +660,13 @@ played through.
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
-| Nimaltopia | `███░░░░░░░` **29%** | 2/7 |
+| Nimaltopia | `████░░░░░░` **43%** | 3/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.6%** | **862/1976** |
+| **All quests** | **43.7%** | **863/1976** |
 <!-- quest-status:end -->
+
+**Nimaltopia (9 December 2026): 3/7 (43%).** Quest 1848 (Nos amies les betes) completed all 22 native objectives, five scripted/ordinary combat stages, capture material exchanges, actual contract drop and laboratory entrance, and final rewards (2,526,971 XP, 39,880 kamas, item 18733 x5). Global coverage **863/1976 (43.7%)**. [Native validation report](docs/nimaltopia-quest-validation.md).
 
 **Nimaltopia (9 December 2026): 2/7 (29%).** Quest 1847 (A armes egales) completed all 16 native objectives, three actual recipes, phase-specific dialogues, trap placement, escort, rifle collection and final rewards (2,526,971 XP, 39,880 kamas, item 18730 x5). Global coverage **862/1976 (43.6%)**. [Native validation report](docs/nimaltopia-quest-validation.md).
 
