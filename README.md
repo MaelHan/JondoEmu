@@ -661,11 +661,13 @@ played through.
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
-| Nimaltopia | `██████░░░░` **57%** | 4/7 |
+| Nimaltopia | `███████░░░` **71%** | 5/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.7%** | **864/1976** |
+| **All quests** | **43.8%** | **865/1976** |
 <!-- quest-status:end -->
+
+**Nimaltopia (9 December 2026): 5/7 (71%).** Quest 1854 (La valse des manuels) reached all 15 native objectives, five actual dungeon victories and final rewards (5,053,943 XP, 79,760 kamas, item 18729 x3). Global coverage **865/1976 (43.8%)**. [Native validation report and chase caveats](docs/nimaltopia-quest-validation.md).
 
 **Nimaltopia (9 December 2026): 4/7 (57%).** Quest 1849 (Il a fui, il a tout compris) reached all 11 native objectives and its actual final reward (1,263,485 XP, 19,940 kamas, item 18735 x1); the wrong-adventurer fight did not bypass the clue. Global coverage **864/1976 (43.7%)**. [Native validation report and remaining variant/lifecycle retest caveats](docs/nimaltopia-quest-validation.md).
 
