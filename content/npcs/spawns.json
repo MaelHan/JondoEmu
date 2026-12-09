@@ -12583,7 +12583,7 @@
       "criterion": "Qa=1859&Qo>12373&Qo<12374",
       "why": "1859: the Vampire Omaniac (3864) on the map right of Clikorn [-11,36] (Dofus pour les noobs, «Faire le mort»). INFERRED cell."
     },
-    {"map": 173937152, "npc": 3568, "cell": 300, "orientation": 1, "criterion": "Qa=1806&Qo<11791", "why": "Laura Yon in the Pikantina (1806, objective 11790 map 173937152; «dans la taverne»). INFERRED cell."},
+    {"map": 173937152, "npc": 3568, "cell": 354, "orientation": 1, "criterion": "Qa=1806&Qo<11791", "why": "Laura Yon in the Pikantina (1806, objective 11790 map 173937152; «dans la taverne»). INFERRED cell. 1806 native replay placement repair: cell300 is behind the clickable Immortano Piko actor3521 at cell328. Cell354 is native-walkable, clear of other declared actors and visibly free near (500,400) in the 1280x720 Pikantina capture. This is an inferred restoration placement, not an official measured NPC position; quest visibility is unchanged."},
     {"map": 173540865, "npc": 3568, "cell": 301, "orientation": 1, "criterion": "Qa=1806&Qo>11790&Qo<11800", "why": "Laura Yon at her mine [16,-64] (1806, objectives 11792 and 11799 map 173540865). INFERRED cell."},
     {
       "map": 172755456,

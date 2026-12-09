@@ -667,7 +667,7 @@ played through.
 | **All quests** | **44.3%** | **876/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (9 December 2026): 29/36 (81%).** Project coverage **876/1976 (44.3%)**. Corrective native replay of quest 1796 confirms the sniffer handover and all rewards; already-counted prerequisites are not recounted.
+**Ohwymi native validation (10 December 2026): 29/36 (81%).** Project coverage **876/1976 (44.3%)**. Corrective native replay of quest 1806 restores access to Laure Hion and its terminal dialogue, with measured rewards and a clean repeat; already-counted quests are not recounted.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

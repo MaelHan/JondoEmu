@@ -10816,13 +10816,14 @@
   {"file":"npcs/dialogues.json","npc":3576,"map":0,"line":25257,"reply":30300},
   {"file":"npcs/dialogues.json","npc":3568,"map":173540352,"line":26198,"reply":31434},
   {"file":"npcs/dialogues.json","npc":3568,"map":173540352,"line":26199,"reply":31435},
-  {"file":"npcs/spawns.json","npc":3568,"map":173937152,"cell":300,"_list":"spawns"},
+  {"file":"npcs/spawns.json","npc":3568,"map":173937152,"cell":354,"_list":"spawns"},
   {"file":"npcs/spawns.json","npc":3568,"map":173540865,"cell":301,"_list":"spawns"},
   {"file":"npcs/spawns.json","npc":3568,"map":173540352,"cell":285,"_list":"spawns"},
   {"file":"quests/objectives.json","objective":11783,"quest":1806,"kind":"reply","_list":"bindings"},
   {"file":"quests/objectives.json","map":173937152,"objective":11788,"quest":1806,"kind":"enter","_list":"bindings"},
   {"file":"quests/objectives.json","objective":11789,"quest":1806,"monster":4678,"kind":"beat","_list":"bindings"},
-  {"file":"quests/objectives.json","objective":11794,"quest":1806,"monster":4681,"kind":"beat","_list":"bindings"}
+  {"file":"quests/objectives.json","objective":11794,"quest":1806,"monster":4681,"kind":"beat","_list":"bindings"},
+  {"file": "npcs/dialogues.json", "npc": 3568, "map": 173540865, "line": 25260, "reply": 30303}
   ],
   "1807": [
   {"file":"npcs/dialogues.json","npc":3511,"map":0,"line":25062,"reply":31615},
