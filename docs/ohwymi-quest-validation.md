@@ -54,3 +54,13 @@ The native route includes the dynamite search, Desmond and the detonator, Luc an
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html.
 
 Area coverage: 25/36 (69%); project coverage: 872/1976 (44.1%).
+
+## Quest 1814: corrected investigation and native replay
+
+Native QA (CET): 2026-12-09T19:46:56 to 2026-12-09T20:08:53. All 13 objectives were replayed from the latest native acceptance, with persisted completion. Measured reward: 297485 XP, 3990 kamas and 3 x item 18368. Repeating the completed dialogue produced no additional gain.
+
+Investigation objective 11862 now requires talking to Ouroboulos Intrigant (NPC 3610) on map 173277698 and choosing native reply 30331 after the four testimonies, replacing the erroneous inspection of zaap 540297. Its actor and dialogue are restored. The trail, bag, Osmane fight with monsters 4692 and 4620, prison and final return were played. Four Bashar replies for quests 1814 and 1816 now accept the native prerequisite: objective 11754 of quest 1804 completed while that quest is active, or quest 1804 completed.
+
+The QA route included a prison re-entry to refresh its NPC snapshot after Osmane appeared through an incremental actor packet. The existing prison spawn was correct; this was a QA reader issue and required no further game-content change.
+
+Quest 1814 was already counted. Its obsolete binding lock is replaced and two actor/dialogue locks are added; the other 32 existing locks and both coverage counters remain unchanged. The dedicated native client ran in the background with admin travel and elevated combat stats. No objective or final reward was granted directly. Ordinary-level balance is not established.

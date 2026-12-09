@@ -666,6 +666,8 @@ played through.
 | **All quests** | **44.1%** | **872/1976** |
 <!-- quest-status:end -->
 
+**Ohwymi corrective replay (9 December 2026): quest 1814.** Investigation, full native completion and rewards rechecked. Already counted; coverage totals are unchanged. [Native validation report](docs/ohwymi-quest-validation.md).
+
 **Ohwymi native validation (9 December 2026): 25/36 (69%).** Quests 1828 completed through native objectives and measured rewards. Project coverage **872/1976 (44.1%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
 **Ohwymi native validation (9 December 2026): 24/36 (67%).** Quests 1802 completed through native objectives and measured rewards. Project coverage **871/1976 (44.1%)**. [Native validation report](docs/ohwymi-quest-validation.md).

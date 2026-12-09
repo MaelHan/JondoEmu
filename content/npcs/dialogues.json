@@ -73498,8 +73498,8 @@
           "choices": [
             { "reply": 30216, "next": 25171, "quest": 1804, "criterion": "Qa=1804&Qo>11755&Qo<11756" },
             { "reply": 30223, "next": 25176, "quest": 1804, "criterion": "Qa=1804&Qo>11759&Qo<11760" },
-            { "reply": 30323, "next": 25275, "criterion": "PL>59&Qf=1804&Qa!1814&Qf!1814" },
-            { "reply": 30664, "next": 25541, "criterion": "PL>59&Qf=1804&Qa!1816&Qf!1816" }
+            { "reply": 30323, "next": 25275, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1814&Qf!1814" },
+            { "reply": 30664, "next": 25541, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1816&Qf!1816" }
           ]
         },
         {
@@ -73521,7 +73521,7 @@
         {
           "message": 25275,
           "choices": [
-            { "reply": 30322, "startsQuest": 1814, "params": [[34, 1814]], "next": 25276, "criterion": "PL>59&Qf=1804&Qa!1814&Qf!1814" }
+            { "reply": 30322, "startsQuest": 1814, "params": [[34, 1814]], "next": 25276, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1814&Qf!1814" }
           ]
         },
         {
@@ -73531,7 +73531,7 @@
         {
           "message": 25541,
           "choices": [
-            { "reply": 30663, "startsQuest": 1816, "params": [[34, 1816]], "next": 25542, "criterion": "PL>59&Qf=1804&Qa!1816&Qf!1816" }
+            { "reply": 30663, "startsQuest": 1816, "params": [[34, 1816]], "next": 25542, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1816&Qf!1816" }
           ]
         },
         {
@@ -73539,7 +73539,7 @@
           "choices": []
         }
       ],
-      "why": "As the official server says it, with no quest under way. 1804: «Explain that Barbara Kis sent you.» (30216) -> 25171, «Volunteer.» (30215) -> 25172 closes 11756; after the fight «Talk about the battle with the Leopenas.» (30223) -> 25176, «Take advantage of the short reprieve to speak with the members of the Corporation.» (30222) closes 11760. Dofus pour les noobs («L'Épice rit») 1814: «Meterte el dedo en la nariz» (30323) -> 25275 (the pets that vanish), «Encogerte de hombros, limpiarte en la ropa y aceptar» (30322) starts it (25276, the list of names). Dofus pour les noobs («Désert de revanche») 1816: 30664 -> 25541 (the cries from the west lighthouse), 30663 starts the quest with its step line 25542. Dofus pour les noobs («Les bizarreries du Phare Ouest»)"
+      "why": "As the official server says it, with no quest under way. 1804: «Explain that Barbara Kis sent you.» (30216) -> 25171, «Volunteer.» (30215) -> 25172 closes 11756; after the fight «Talk about the battle with the Leopenas.» (30223) -> 25176, «Take advantage of the short reprieve to speak with the members of the Corporation.» (30222) closes 11760. Dofus pour les noobs («L'Épice rit») 1814: «Meterte el dedo en la nariz» (30323) -> 25275 (the pets that vanish), «Encogerte de hombros, limpiarte en la ropa y aceptar» (30322) starts it (25276, the list of names). Dofus pour les noobs («Désert de revanche») 1816: 30664 -> 25541 (the cries from the west lighthouse), 30663 starts the quest with its step line 25542. Dofus pour les noobs («Les bizarreries du Phare Ouest») Prerequisite correction: quests1814/1816 native catalogue permits active1804 after11754, also confirmed by the L Epice rit guide. Full1804 completion is not required."
     },
   {
       "npc": 3524,
@@ -132460,6 +132460,7 @@
     {"npc": 3671, "map": 174587904, "opening": 26675, "lines": [{"message": 26675, "choices": [{"reply": 32026}]}], "why": "Quest 1828: native 3.6.10.11 quest/NPC/item/monster/map catalogue; progression checked with https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html. Dialogue edges, NPC cells and grade-1 encounter composition reconstructed; native replay required. Existing reverse passages retained; entrances are gated by the two preparations."},
     {"npc": 3671, "map": 175115264, "opening": 26460, "lines": [{"message": 26460, "choices": [{"reply": 31769, "next": 26470, "quest": 1828, "beforeObjective": 12059, "afterObjective": 12058}, {"reply": 31768}]}, {"message": 26470, "choices": [{"reply": 31770, "next": 26471, "quest": 1828, "beforeObjective": 12059, "afterObjective": 12058}]}, {"message": 26471, "choices": [{"reply": 31771, "next": 26472, "quest": 1828, "beforeObjective": 12059, "afterObjective": 12058}]}, {"message": 26472, "choices": [{"reply": 31772, "quest": 1828, "beforeObjective": 12059, "afterObjective": 12058}]}], "why": "Quest 1828: native 3.6.10.11 quest/NPC/item/monster/map catalogue; progression checked with https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html. Dialogue edges, NPC cells and grade-1 encounter composition reconstructed; native replay required. Existing reverse passages retained; entrances are gated by the two preparations."},
     {"npc": 3671, "map": 174589185, "opening": 26472, "lines": [{"message": 26472, "choices": [{"reply": 31773, "next": 26473, "quest": 1828, "beforeObjective": 12060, "criterion": "PO>18545,9", "afterObjective": 12059}, {"reply": 31768}]}, {"message": 26473, "choices": [{"reply": 31774}]}], "why": "Quest 1828: native 3.6.10.11 quest/NPC/item/monster/map catalogue; progression checked with https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html. Dialogue edges, NPC cells and grade-1 encounter composition reconstructed; native replay required. Existing reverse passages retained; entrances are gated by the two preparations.", "openings": [{"quest": 1828, "objective": 12060, "message": 26473}, {"quest": 1828, "message": 26472}]},
-    {"npc": 3671, "map": 175114240, "opening": 26460, "lines": [{"message": 26460, "choices": [{"reply": 31775, "next": 26474, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}, {"reply": 31768}]}, {"message": 26474, "choices": [{"reply": 31776, "next": 26475, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}]}, {"message": 26475, "choices": [{"reply": 31777, "next": 26476, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}]}, {"message": 26476, "choices": [{"reply": 31778, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}, {"reply": 31768, "afterQuest": 1828}]}], "why": "Quest 1828: native 3.6.10.11 quest/NPC/item/monster/map catalogue; progression checked with https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html. Dialogue edges, NPC cells and grade-1 encounter composition reconstructed; native replay required. Existing reverse passages retained; entrances are gated by the two preparations.", "openings": [{"after": 1828, "message": 26476}]}
+    {"npc": 3671, "map": 175114240, "opening": 26460, "lines": [{"message": 26460, "choices": [{"reply": 31775, "next": 26474, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}, {"reply": 31768}]}, {"message": 26474, "choices": [{"reply": 31776, "next": 26475, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}]}, {"message": 26475, "choices": [{"reply": 31777, "next": 26476, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}]}, {"message": 26476, "choices": [{"reply": 31778, "quest": 1828, "beforeObjective": 12062, "afterObjective": 12061}, {"reply": 31768, "afterQuest": 1828}]}], "why": "Quest 1828: native 3.6.10.11 quest/NPC/item/monster/map catalogue; progression checked with https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html. Dialogue edges, NPC cells and grade-1 encounter composition reconstructed; native replay required. Existing reverse passages retained; entrances are gated by the two preparations.", "openings": [{"after": 1828, "message": 26476}]},
+    {"npc": 3610, "map": 173277698, "opening": 25282, "lines": [{"message": 25282, "choices": [{"reply": 30331, "quest": 1814, "beforeObjective": 11862, "afterObjective": 11861, "criterion": "Qa=1814&Qo>11858&Qo>11859&Qo>11860&Qo>11861&Qo<11862"}]}], "why": "Quest1814 Desert de revanche: native NPC3610/nameId695623, message25282 and reply30331; https://www.dofuspourlesnoobs.com/desert-de-revanche.html asks to speak to Ouroboulos Intrigant at [14,-58]. Replace the erroneous inspection of zaap540297 (gfx301199/type16). Native reply completes the inspection; movement to [13,-58] remains objective11863."}
   ]
 }
