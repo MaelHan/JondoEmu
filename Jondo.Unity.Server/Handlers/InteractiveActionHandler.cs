@@ -27,6 +27,12 @@ namespace Jondo.Unity.Server.Handlers
                 if (action.Kind == InteractiveActionKind.PassageMarker) return;
                 elementId = interactive.Element.Id;
             }
+            // The rock is a real multi-action recipe, not a generic quest-prop click.
+            if (resolved && action.Kind == InteractiveActionKind.RepellentRecipe)
+            {
+                await CrocuzkoRepellent.UseAsync(session, interactive, action);
+                return;
+            }
             // A door's destination belongs to the dream, not the roleplay map. Resolve an
             // omitted element ID first, but let the active room consume the click before scenery.
             if ((!resolved || action.Kind == InteractiveActionKind.DreamDoor) &&

@@ -661,10 +661,12 @@ played through.
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
-| Archipelago of Scales | `███░░░░░░░` **33%** | 2/6 |
+| Archipelago of Scales | `█████░░░░░` **50%** | 3/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.4%** | **857/1976** |
+| **All quests** | **43.4%** | **858/1976** |
 <!-- quest-status:end -->
+
+**Archipelago of Scales (9 December 2026): 3/6 (50%).** Quest 2090 (Oeufs dans l eau) completed 7/7 objectives in the native client: real repellent preparation, five clutches, final dialogue and persisted reward of 1,312,499 XP, 21,990 kamas and item 21211 x5. Wrong-side input is safely rejected; exact official penalty remains unverified. Global coverage **858/1976 (43.4%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
 **Archipelago of Scales (9 December 2026): 2/6 (33%).** Quest 2085 (Perdu dans le temps) completed all 19 objectives in the native client, including two victories, the book and quiz, and travel through the anomaly to Crocuzko. Final rewards: 2,624,999 XP, 43,980 kamas, item 21206 x2. One new credit; global coverage **857/1976 (43.4%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
