@@ -139,3 +139,10 @@ Saved native journal: 2488 17/24, 2489 4/8. Quest 2446 complete, verified reward
 - Full release gate passed 8,271/8,271 (7,025 general + 36 connection + 232 game protocol + 978 server). Deployed to primary PID 389288, backed up world DB and prior executable in Maintenance/Backups/silvosse-grade-20261208-234321; verified deployed hash and API health. Client relaunched unfocused.
 - Native Silvosse fight #1001: spell 28357 now has actual range 0–4; at 23:44:25 it restored 6,000 life for 2 AP. Defeating corrupted Gnaul 7685 spawned allied purified Gnaul 7728. Its real controlled spell 28409 restored 10,000 life for 5 AP at 23:45:24, then sacrificed itself. Repeated healing/purification casts succeeded.
 - Victory is not yet demonstrated: periodic losses of life remain significant (e.g. at 23:46:05, 2,560 and 8,000). Investigate additional conditional Verdoyant subcasts and seasonal tactics before claiming completion. At 23:46:37 the QA pilot was stopped; quest journals still show 20/24 and 7/8, both items equipped, client unfocused. No objective or reward injected. Coverage unchanged.
+
+
+## Native completion (9 December 2026, 02:53)
+
+- 200,000/200,000 HP healing encounter, actual native victory, followed by both final dialogues and both completed journals. Final rewards: 2488 +87,960 kamas/+5,249,999 XP; 2489 +105,552 kamas/+6,299,999 XP.
+- Retaining purified Gnauls rather than sacrificing them every turn resolved the earlier tactical blocker; no new boss nerf or quest bypass was required. The native background driver used the opt-in explicit turn handling for controlled summons with its same-turn private click fallback. The equipped spell grade fix was already deployed and verified.
+- Supersedes the previous incomplete checkpoints. See the final validation report for QA boundaries and exact coverage: 38/38 Amakna, 80/145 World Quests, 850/1976 globally.
