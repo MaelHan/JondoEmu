@@ -660,11 +660,13 @@ played through.
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
-| Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
+| Nimaltopia | `███░░░░░░░` **29%** | 2/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.6%** | **861/1976** |
+| **All quests** | **43.6%** | **862/1976** |
 <!-- quest-status:end -->
+
+**Nimaltopia (9 December 2026): 2/7 (29%).** Quest 1847 (A armes egales) completed all 16 native objectives, three actual recipes, phase-specific dialogues, trap placement, escort, rifle collection and final rewards (2,526,971 XP, 39,880 kamas, item 18730 x5). Global coverage **862/1976 (43.6%)**. [Native validation report](docs/nimaltopia-quest-validation.md).
 
 **Archipelago of Scales (9 December 2026): 6/6 (100%).** Quest 2088 (Le tort tue) completed all four 20-monster hunts, the camp-clear prerequisite, the final goblin dialogue and actual rewards (4,199,999 XP, 70,368 kamas and item 21209 x5). Global coverage **861/1976 (43.6%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 

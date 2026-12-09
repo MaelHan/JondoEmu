@@ -21877,40 +21877,144 @@
       "map": 0,
       "opening": 2154,
       "openings": [
-        { "quest": 18, "step": 58, "message": 987 },
-        { "quest": 18, "step": 57, "message": 988 },
-        { "quest": 18, "message": 11404 },
-        { "quest": 920, "objective": 5601, "pending": 5604, "message": 11570 }
+        {
+          "quest": 18,
+          "step": 58,
+          "message": 987
+        },
+        {
+          "quest": 18,
+          "step": 57,
+          "message": 988
+        },
+        {
+          "quest": 18,
+          "message": 11404
+        },
+        {
+          "quest": 920,
+          "objective": 5601,
+          "pending": 5604,
+          "message": 11570
+        }
       ],
       "lines": [
         {
           "message": 2154,
           "choices": [
-            { "reply": 12891, "quest": 920, "completes": 5601, "params": [[30, 5601]], "holds": 13201, "next": 11570, "afterObjective": 5600 },
-            { "reply": 68350, "next": 985, "beforeQuest": 18 },
-            { "reply": 68349 },
-            { "reply": 7806, "next": 7787, "quest": 554, "completes": 3730, "params": [[30, 3730]], "criterion": "Qa=554&Qo=3730" },
-            { "reply": 7811, "next": 7788, "quest": 554, "completes": 3735, "params": [[30, 3735]], "completesAll": [3731, 3732, 3733, 3734, 3735], "gives": 11218, "criterion": "Qa=554" },
-            { "reply": 7815, "next": 7790, "quest": 554, "completes": 3737, "params": [[30, 3737]], "criterion": "Qa=554&Qo=3737" }
+            {
+              "reply": 12891,
+              "quest": 920,
+              "completes": 5601,
+              "params": [
+                [
+                  30,
+                  5601
+                ]
+              ],
+              "holds": 13201,
+              "next": 11570,
+              "afterObjective": 5600
+            },
+            {
+              "reply": 68350,
+              "next": 985,
+              "beforeQuest": 18
+            },
+            {
+              "reply": 68349
+            },
+            {
+              "reply": 7806,
+              "next": 7787,
+              "quest": 554,
+              "completes": 3730,
+              "params": [
+                [
+                  30,
+                  3730
+                ]
+              ],
+              "criterion": "Qa=554&Qo=3730"
+            },
+            {
+              "reply": 7811,
+              "next": 7788,
+              "quest": 554,
+              "completes": 3735,
+              "params": [
+                [
+                  30,
+                  3735
+                ]
+              ],
+              "completesAll": [
+                3731,
+                3732,
+                3733,
+                3734,
+                3735
+              ],
+              "gives": 11218,
+              "criterion": "Qa=554"
+            },
+            {
+              "reply": 7815,
+              "next": 7790,
+              "quest": 554,
+              "completes": 3737,
+              "params": [
+                [
+                  30,
+                  3737
+                ]
+              ],
+              "criterion": "Qa=554&Qo=3737"
+            },
+            {
+              "reply": 32387,
+              "quest": 1847,
+              "beforeObjective": 12209,
+              "afterObjective": 12208,
+              "next": 26960
+            }
           ]
         },
         {
           "message": 985,
           "choices": [
-            { "reply": 68348, "next": 986 },
-            { "reply": 68349 }
+            {
+              "reply": 68348,
+              "next": 986
+            },
+            {
+              "reply": 68349
+            }
           ]
         },
         {
           "message": 986,
           "choices": [
-            { "reply": 68346, "startsQuest": 18, "params": [[34, 18]], "gives": 1745 }
+            {
+              "reply": 68346,
+              "startsQuest": 18,
+              "params": [
+                [
+                  34,
+                  18
+                ]
+              ],
+              "gives": 1745
+            }
           ]
         },
         {
           "message": 11404,
           "choices": [
-            { "reply": 68347, "next": 986 }
+            {
+              "reply": 68347,
+              "next": 986
+            }
           ]
         },
         {
@@ -21924,38 +22028,61 @@
         {
           "message": 11570,
           "choices": [
-            { "reply": 12890, "next": 11571 }
+            {
+              "reply": 12890,
+              "next": 11571
+            }
           ]
         },
         {
           "message": 11571,
           "choices": [
-            { "reply": 12889, "next": 11572 }
+            {
+              "reply": 12889,
+              "next": 11572
+            }
           ]
         },
         {
           "message": 11572,
           "choices": [
-            { "reply": 12888, "next": 11573 }
+            {
+              "reply": 12888,
+              "next": 11573
+            }
           ]
         },
         {
           "message": 11573,
           "choices": [
-            { "reply": 12887, "next": 11574, "criterion": "PO!13202", "gives": 13202 },
-            { "reply": 12887, "next": 11574, "criterion": "PO=13202" }
+            {
+              "reply": 12887,
+              "next": 11574,
+              "criterion": "PO!13202",
+              "gives": 13202
+            },
+            {
+              "reply": 12887,
+              "next": 11574,
+              "criterion": "PO=13202"
+            }
           ]
         },
         {
           "message": 11574,
           "choices": [
-            { "reply": 12886, "next": 11575 }
+            {
+              "reply": 12886,
+              "next": 11575
+            }
           ]
         },
         {
           "message": 11575,
           "choices": [
-            { "reply": 12885 }
+            {
+              "reply": 12885
+            }
           ]
         },
         {
@@ -21968,6 +22095,43 @@
         },
         {
           "message": 7790,
+          "choices": []
+        },
+        {
+          "message": 26960,
+          "choices": [
+            {
+              "reply": 32386,
+              "quest": 1847,
+              "beforeObjective": 12209,
+              "afterObjective": 12208,
+              "next": 26961
+            }
+          ]
+        },
+        {
+          "message": 26961,
+          "choices": [
+            {
+              "reply": 32385,
+              "quest": 1847,
+              "beforeObjective": 12209,
+              "completes": 12209,
+              "params": [
+                [
+                  30,
+                  12209
+                ]
+              ],
+              "afterObjective": 12208,
+              "buyPrice": 100,
+              "gives": 18739,
+              "next": 26962
+            }
+          ]
+        },
+        {
+          "message": 26962,
           "choices": []
         }
       ],
@@ -130770,6 +130934,12 @@
     {"npc": 4951, "map": 198709250, "opening": 35808, "lines": [{"message": 35808, "choices": [{"reply": 47362, "quest": 2087, "afterObjective": 15121, "beforeObjective": 15122, "next": 35809}, {"reply": 47365, "quest": 2087, "afterObjective": 15121, "beforeObjective": 15122, "next": 35809}]}, {"message": 35809, "choices": [{"reply": 47364, "quest": 2087, "afterObjective": 15121, "beforeObjective": 15122, "next": 35810}]}, {"message": 35810, "choices": [{"reply": 47363, "quest": 2087, "beforeObjective": 15122, "completes": 15122, "params": [[30, 15122]], "afterObjective": 15121}]}], "why": "Quest 2087 (Le sens du sacrifice): local 3.6.10.11 quest catalogue and native NPC/interactive IDs; walkthrough reference https://www.dofuspourlesnoobs.com/le-sens-du-sacrifice.html. Actor cells, dialogue edges and incorrect-ritual behavior inferred; pending native replay."},
     {"npc": 4951, "map": 197918722, "opening": 35811, "lines": [{"message": 35811, "choices": [{"reply": 47368, "quest": 2087, "afterObjective": 15122, "beforeObjective": 15123, "next": 35812}, {"reply": 47367, "quest": 2087, "afterObjective": 15122, "beforeObjective": 15123, "next": 35812}]}, {"message": 35812, "choices": [{"reply": 47366, "quest": 2087, "beforeObjective": 15123, "completes": 15123, "params": [[30, 15123]], "afterObjective": 15122}]}], "why": "Quest 2087 (Le sens du sacrifice): local 3.6.10.11 quest catalogue and native NPC/interactive IDs; walkthrough reference https://www.dofuspourlesnoobs.com/le-sens-du-sacrifice.html. Actor cells, dialogue edges and incorrect-ritual behavior inferred; pending native replay."},
     {"npc": 4963, "map": 191105026, "opening": 35815, "lines": [{"message": 35815, "choices": [{"reply": 47372, "quest": 2087, "beforeObjective": 15128, "completes": 15128, "params": [[30, 15128]], "afterObjective": 15126}]}], "why": "Quest 2087 (Le sens du sacrifice): local 3.6.10.11 quest catalogue and native NPC/interactive IDs; walkthrough reference https://www.dofuspourlesnoobs.com/le-sens-du-sacrifice.html. Actor cells, dialogue edges and incorrect-ritual behavior inferred; pending native replay."},
-    {"npc": 5011, "map": 197919748, "opening": 35863, "openings": [{"quest": 2088, "message": 35867}, {"after": 2088, "message": 35868}], "lines": [{"message": 35863, "choices": [{"reply": 47432, "next": 35864, "beforeQuest": 2088}]}, {"message": 35864, "choices": [{"reply": 47431, "next": 35865}]}, {"message": 35865, "choices": [{"reply": 47430, "next": 35866}]}, {"message": 35866, "choices": [{"reply": 47429, "next": 35867}]}, {"message": 35867, "choices": [{"reply": 47428, "startsQuest": 2088, "params": [[34, 2088]]}, {"reply": 47434, "quest": 2088, "afterObjectives": [15129, 15130, 15131, 15132], "beforeObjective": 15133, "completes": 15133, "params": [[30, 15133]], "next": 35868}, {"reply": 47435, "quest": 2088, "beforeObjective": 15133, "next": 35869}]}, {"message": 35868, "choices": [{"reply": 47433}]}, {"message": 35869, "choices": [{"reply": 47435}]}], "why": "Native goblin lines and four catalogue hunts for Le tort tue. Map-clear completion enforced server-side. Requires full native replay after the island access quest."}
+    {"npc": 5011, "map": 197919748, "opening": 35863, "openings": [{"quest": 2088, "message": 35867}, {"after": 2088, "message": 35868}], "lines": [{"message": 35863, "choices": [{"reply": 47432, "next": 35864, "beforeQuest": 2088}]}, {"message": 35864, "choices": [{"reply": 47431, "next": 35865}]}, {"message": 35865, "choices": [{"reply": 47430, "next": 35866}]}, {"message": 35866, "choices": [{"reply": 47429, "next": 35867}]}, {"message": 35867, "choices": [{"reply": 47428, "startsQuest": 2088, "params": [[34, 2088]]}, {"reply": 47434, "quest": 2088, "afterObjectives": [15129, 15130, 15131, 15132], "beforeObjective": 15133, "completes": 15133, "params": [[30, 15133]], "next": 35868}, {"reply": 47435, "quest": 2088, "beforeObjective": 15133, "next": 35869}]}, {"message": 35868, "choices": [{"reply": 47433}]}, {"message": 35869, "choices": [{"reply": 47435}]}], "why": "Native goblin lines and four catalogue hunts for Le tort tue. Map-clear completion enforced server-side. Requires full native replay after the island access quest."},
+    {"npc": 3767, "map": 179307525, "opening": 26947, "lines": [{"message": 26947, "choices": [{"reply": 32377, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169", "next": 26948}, {"reply": 32402, "quest": 1847, "beforeObjective": 12210, "afterObjective": 12209, "holds": 18742, "next": 26975}, {"reply": 32427, "quest": 1847, "beforeObjective": 12219, "afterObjective": 12218, "holds": 18754, "next": 26996}]}, {"message": 26948, "choices": [{"reply": 32376, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169&PO=361", "next": 26949}, {"reply": 32376, "beforeQuest": 1847, "criterion": "Qa!1847&Qf!1847&PL>169&PO!361", "next": 26952}]}, {"message": 26949, "choices": [{"reply": 32375, "beforeQuest": 1847, "startsQuest": 1847, "params": [[34, 1847]], "takes": 361, "next": 26950}]}, {"message": 26952, "choices": []}, {"message": 26950, "choices": [{"reply": 32374, "quest": 1847, "beforeObjective": 12205, "next": 26951}]}, {"message": 26951, "choices": [{"reply": 32373, "quest": 1847, "beforeObjective": 12205}]}, {"message": 26957, "choices": [{"reply": 32383, "quest": 1847, "beforeObjective": 12208, "next": 26958}]}, {"message": 26958, "choices": [{"reply": 32382, "quest": 1847, "beforeObjective": 12208, "next": 26959}]}, {"message": 26959, "choices": [{"reply": 32381, "quest": 1847, "beforeObjective": 12208, "completes": 12208, "params": [[30, 12208]], "afterObjective": 12207}]}, {"message": 26975, "choices": [{"reply": 32401, "quest": 1847, "beforeObjective": 12210, "next": 26976}]}, {"message": 26976, "choices": [{"reply": 32400, "quest": 1847, "beforeObjective": 12210, "completes": 12210, "params": [[30, 12210]], "afterObjective": 12209, "showsNpc": 3769, "leaves": true}]}, {"message": 26996, "choices": [{"reply": 32426, "quest": 1847, "beforeObjective": 12219, "next": 26997}]}, {"message": 26997, "choices": [{"reply": 32425, "quest": 1847, "beforeObjective": 12219, "completes": 12219, "params": [[30, 12219]], "afterObjective": 12218, "showsNpc": 3772, "leaves": true}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay.", "openings": [{"quest": 1847, "objective": 12207, "pending": 12208, "message": 26957}]},
+    {"npc": 3768, "map": 179306499, "opening": 26953, "lines": [{"message": 26953, "choices": [{"reply": 32379, "quest": 1847, "beforeObjective": 12205, "next": 26954}, {"reply": 32380, "quest": 1847, "beforeObjective": 12206, "completes": 12206, "params": [[30, 12206]], "afterObjective": 12205, "holds": 18741, "next": 26956}]}, {"message": 26954, "choices": [{"reply": 32378, "quest": 1847, "beforeObjective": 12205, "completes": 12205, "params": [[30, 12205]], "buyPrice": 100, "gives": 18738, "next": 26955}]}, {"message": 26955, "choices": []}, {"message": 26956, "choices": []}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
+    {"npc": 3769, "map": 179307525, "opening": 26977, "lines": [{"message": 26977, "choices": [{"reply": 32406, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26978}]}, {"message": 26978, "choices": [{"reply": 32405, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26979}]}, {"message": 26979, "choices": [{"reply": 32404, "quest": 1847, "beforeObjective": 12211, "afterObjective": 12210, "next": 26980}]}, {"message": 26980, "choices": [{"reply": 32403, "quest": 1847, "beforeObjective": 12211, "completes": 12211, "params": [[30, 12211]], "afterObjective": 12210}]}, {"message": 26988, "choices": [{"reply": 32415, "quest": 1847, "beforeObjective": 12213, "completes": 12213, "params": [[30, 12213]], "afterObjective": 12212, "gives": 18744, "leaves": true}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay.", "openings": [{"quest": 1847, "objective": 12212, "pending": 12213, "message": 26988}]},
+    {"npc": 3770, "map": 179307522, "opening": 26981, "lines": [{"message": 26981, "choices": [{"reply": 32412, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26984}, {"reply": 32417, "quest": 1847, "beforeObjective": 12214, "afterObjective": 12213, "holds": 18744, "next": 26989, "completes": 12214, "params": [[30, 12214]]}, {"reply": 32419, "quest": 1847, "beforeObjective": 12215, "completes": 12215, "params": [[30, 12215]], "afterObjective": 12214, "holds": 18743, "next": 26990, "showsNpc": 3771}, {"reply": 32424, "quest": 1847, "beforeObjective": 12217, "afterObjective": 12216, "next": 26993}, {"reply": 32414, "quest": 1847, "beforeObjective": 12215, "afterObjective": 12212, "criterion": "PO!18740&PO!18743", "next": 26987}, {"reply": 32408, "next": 26982}]}, {"message": 26982, "choices": [{"reply": 32407, "next": 26983}]}, {"message": 26983, "choices": []}, {"message": 26984, "choices": [{"reply": 32411, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26985}]}, {"message": 26985, "choices": [{"reply": 32410, "quest": 1847, "beforeObjective": 12212, "afterObjective": 12211, "next": 26986}]}, {"message": 26986, "choices": [{"reply": 32409, "quest": 1847, "beforeObjective": 12212, "completes": 12212, "params": [[30, 12212]], "afterObjective": 12211, "gives": 18740}]}, {"message": 26987, "choices": [{"reply": 32413, "quest": 1847, "beforeObjective": 12215, "afterObjective": 12212, "criterion": "PO!18740&PO!18743", "buyPrice": 1000, "gives": 18740}]}, {"message": 26989, "choices": [{"reply": 32419, "quest": 1847, "beforeObjective": 12215, "completes": 12215, "params": [[30, 12215]], "afterObjective": 12214, "holds": 18743, "next": 26990, "showsNpc": 3771}]}, {"message": 26990, "choices": [{"reply": 32418}]}, {"message": 26993, "choices": [{"reply": 32423, "quest": 1847, "beforeObjective": 12217, "afterObjective": 12216, "next": 26994}]}, {"message": 26994, "choices": [{"reply": 32422, "quest": 1847, "beforeObjective": 12217, "completes": 12217, "params": [[30, 12217]], "afterObjective": 12216, "next": 26995, "alsoLeaves": [3771]}]}, {"message": 26995, "choices": []}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
+    {"npc": 3771, "map": 179307522, "opening": 26991, "lines": [{"message": 26991, "choices": [{"reply": 32421, "quest": 1847, "beforeObjective": 12216, "afterObjective": 12215, "next": 26992}]}, {"message": 26992, "choices": [{"reply": 32420, "quest": 1847, "beforeObjective": 12216, "completes": 12216, "params": [[30, 12216]], "afterObjective": 12215}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."},
+    {"npc": 3772, "map": 179307525, "opening": 26998, "lines": [{"message": 26998, "choices": [{"reply": 32428, "quest": 1847, "beforeObjective": 12245, "completes": 12245, "params": [[30, 12245]], "afterObjective": 12219}]}], "why": "Quest 1847 (A armes egales), native 3.6.10.10 dialogue, quest, item and recipe catalogue; gameplay reference https://www.dofuspourlesnoobs.com/a-armes-egales.html. NPC placement and exact interactive mapping inferred; requires native client replay."}
   ]
 }
