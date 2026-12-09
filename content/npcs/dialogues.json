@@ -119042,16 +119042,14 @@
         },
         {
           "message": 25259,
-          "choices": [
-            { "reply": 30304, "next": 25260, "quest": 1806, "completes": 11799, "params": [[30, 11799]], "afterObjective": 11798, "beforeObjective": 11799 }
-          ]
+          "choices": [{"reply": 30304, "next": 25260, "quest": 1806, "afterObjective": 11798, "beforeObjective": 11799}]
         },
         {
           "message": 25260,
-          "choices": []
+          "choices": [{"reply": 30303, "quest": 1806, "completes": 11799, "params": [[30, 11799]], "afterObjective": 11798, "beforeObjective": 11799}]
         }
       ],
-      "why": "1806: Laury at her mine: «Prepararte» (30290) closes 11792; after the first thugs 25245; after Hippie Hoppie 25259, «Te pido el pago acordado» (30304) closes 11799 (25260). Reply order INFERRED from the message ids and the walkthrough. Dofus pour les noobs («Ne pas payer de mine»)"
+      "why": "1806: Laury at her mine: «Prepararte» (30290) closes 11792; after the first thugs 25245; after Hippie Hoppie 25259, «Te pido el pago acordado» (30304) opens the payment acknowledgement25260 without completing the quest; native farewell30303 («Ir a la cueva de El Piko») closes the dialogue before completing11799, so Laure cannot despawn with a question still open. Reply order INFERRED from the message ids and the walkthrough. Dofus pour les noobs («Ne pas payer de mine»)"
     },
   {
       "npc": 3569,
