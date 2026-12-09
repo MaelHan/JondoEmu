@@ -1,0 +1,3 @@
+# Shyriiwook (1850): work in progress
+
+Native acceptance from the suspicious grass yielded item 18748. Mama Wawa, Armelle, Dentel Castor, the disguised bird and the return to Armelle all advanced the journal; the conversation with Pacyssureur Dellila completed the sixth objective at 11:50:43 CET, 9 December 2026. Persisted objectives: 12243, 12300-12304 (6/22). No quest item or objective was injected. QA travel and inferred NPC cells were used. The remaining 16 objectives, material collection, final fights and quest reward have not been tested or implemented in this checkpoint. The main coverage counter remains 865/1976 and Nimotopia 5/7. This branch is not a finished quest.
