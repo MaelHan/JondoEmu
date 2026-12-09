@@ -114,3 +114,13 @@ The native route records all three Droupik conversations, ordinary key18544 cons
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/sur-la-piste-de-droupik.html.
 
 Area coverage: 29/36 (81%); project coverage: 876/1976 (44.3%).
+
+## Quest 1796: Forti gives the sniffer before the talk objective closes
+
+Native QA (CET): 2026-12-09T22:20:51 to 2026-12-09T22:21:37. All 11 objectives were replayed from the new acceptance after the repair. Measured reward: 594971 XP, 7980 kamas and 5 x item 18368; repeating the completed dialogue measured [0,0,0].
+
+Opening Forti's conversation previously auto-completed the native talk objective 11721. That immediately hid reply 30089, whose condition requires 11721 to remain pending, before Renyfleur 18330 could be obtained. Reply 30090 simply closes the conversation and was not an alternative path. The new explicit Reply binding closes 11721 on 30088, the existing native item handout. No conversation text, gift amount or engine behavior is changed. The native replay obtained exactly one sniffer, followed the five successive sand traces, won the Louis Malandrin 4672 encounter, returned the sniffer once and completed the final Ovee dialogue. The old partial acceptance is excluded from this proof.
+
+Its already-counted prerequisite 1794 was also replayed through all 15 objectives, the timed trail, actual cave entrance, bone interactions, bait exchange, Ombre Blanche fight and final return. Its measured reward was 594971 XP, 7980 kamas and 5 x item 18411, followed by a repeat with no gain. No new game-content change is attributed to 1794.
+
+Both quests were already counted. The 1796 played lock gains the one explicit Forti binding; all previous locks and both coverage totals remain unchanged. The native client ran in the background with QA travel and elevated combat stats. Quest items came from their actual route actions; no objective or final reward was granted directly. Ordinary-level combat balance is not established. Route references: the local native catalogue, https://www.dofuspourlesnoobs.com/filouterie-epicee.html and https://www.dofuspourlesnoobs.com/l-allegorie-de-la-taverne.html.

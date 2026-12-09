@@ -667,25 +667,9 @@ played through.
 | **All quests** | **44.3%** | **876/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (9 December 2026): 29/36 (81%).** Quests 1838 completed through native objectives and measured rewards. Project coverage **876/1976 (44.3%)**. [Native validation report](docs/ohwymi-quest-validation.md).
+**Ohwymi native validation (9 December 2026): 29/36 (81%).** Project coverage **876/1976 (44.3%)**. Corrective native replay of quest 1796 confirms the sniffer handover and all rewards; already-counted prerequisites are not recounted.
 
-**Ohwymi native validation (9 December 2026): 28/36 (78%).** Quests 1835 completed through native objectives and measured rewards. Project coverage **875/1976 (44.3%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 27/36 (75%).** Quests 1836 completed through native objectives and measured rewards. Project coverage **874/1976 (44.2%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 26/36 (72%).** Quests 1815 completed through native objectives and measured rewards. Project coverage **873/1976 (44.2%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi corrective replay (9 December 2026): quest 1814.** Investigation, full native completion and rewards rechecked. Already counted; coverage totals are unchanged. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 25/36 (69%).** Quests 1828 completed through native objectives and measured rewards. Project coverage **872/1976 (44.1%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 24/36 (67%).** Quests 1802 completed through native objectives and measured rewards. Project coverage **871/1976 (44.1%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 23/36 (64%).** Quests 1827 completed through native objectives and measured rewards. Project coverage **870/1976 (44.0%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 22/36 (61%).** Quest 1844 (Le bout du tunnel) restored and validated through all six objectives, four actual combat victories, trophy handover, both passages, final rewards and permanent passage reuse without a duplicate reward. Project coverage **869/1976 (44.0%)**. [Native validation report](docs/ohwymi-quest-validation.md).
-
-**Ohwymi native validation (9 December 2026): 21/36 (58%).** Quest 1839 (La cité des truites) validated from acceptance through twenty dropped entrails, item handover, Zigg victory and final reward. Project coverage **868/1976 (43.9%)**. [Native validation report](docs/ohwymi-quest-validation.md).
+[Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 
 **Nimaltopia complete (9 December 2026): 7/7 (100%).** Quest 1846 (Frais de porc inclus) reached all 23 native objectives, including the witness investigation, actual victory, provisions exchange, disguise drop and equipment, camp infiltration and final rewards (2,526,971 XP, 39,880 kamas, item 18732 x5). Global coverage **867/1976 (43.9%)**. [Native validation report and caveats](docs/nimaltopia-quest-validation.md).
 

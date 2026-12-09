@@ -10595,7 +10595,8 @@
   {"file":"quests/objectives.json","objective":11808,"quest":1796,"_list":"bindings"},
   {"file":"quests/objectives.json","objective":11809,"quest":1796,"_list":"bindings"},
   {"file":"quests/objectives.json","objective":11810,"quest":1796,"_list":"bindings"},
-  {"file":"quests/objectives.json","objective":11811,"quest":1796,"_list":"bindings"}
+  {"file":"quests/objectives.json","objective":11811,"quest":1796,"_list":"bindings"},
+  {"file": "quests/objectives.json", "objective": 11721, "quest": 1796, "kind": "reply", "npc": 3537, "map": 173277700, "_list": "bindings"}
   ],
   "1797": [
   {"file":"fights/npc_fights.json","npc":3539,"map":173277697,"reply":81589,"_list":"fights"},
