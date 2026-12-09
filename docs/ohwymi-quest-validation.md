@@ -84,3 +84,13 @@ The native route includes the blocked climb, borrowed equipment, cliff ascent, o
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/perche-la-haut.html.
 
 Area coverage: 27/36 (75%); project coverage: 874/1976 (44.2%).
+
+## Quest 1835: Saharach, territoire verdoyant ? - 10/10 objectives
+
+Native QA event timestamps (CET): 2026-12-09T21:01:12 to 2026-12-09T21:03:58. Acceptance and all objectives are recorded; the primary server journal persists completion. Final reward deltas: 2355863 XP and 32280 kamas. Additional reward: item 18563 x5.
+
+The native route includes Christophe, Pikipak with the language prerequisite, the handover of twenty salaces, Sylvester, the greenhouse barrel encounter, the native document drop and its handover, a native walk completing objective 12141 inside the greenhouse, seeds collected through element 509673, and the final seed handover. The observed seed-stage walk was cell 442 to 443 and continued through the real exit 509652; native re-entry then allowed the seed search. A repeated final dialogue gives no duplicate reward.
+
+The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/saharach-territoire-verdoyant.html.
+
+Area coverage: 28/36 (78%); project coverage: 875/1976 (44.3%).
