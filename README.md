@@ -625,11 +625,11 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `█████░░░░░` **52%** | 119/228 |
-| World Quests | `█████░░░░░` **54%** | 79/145 |
+| World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
-| Kingdom of Amakna | `██████████` **97%** | 37/38 |
+| Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
@@ -664,12 +664,12 @@ played through.
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
 | Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **42.9%** | **848/1976** |
+| **All quests** | **43.0%** | **850/1976** |
 <!-- quest-status:end -->
 
 **Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
-**Amakna continuation (8 December 2026, 23:46):** Native quest 2488: 20/24 objectives; Flovoraison (2489): 7/8. Belladone dungeon victory, collars, both spirit exchanges, ritual, Sylvestre and Verdoyant verified. Latest equipped-spell fix passed **8,271/8,271** tests and was deployed to the primary server. Verdoyant restored 6,000 life and a purified Gnaul restored 10,000 life to Silvosse in the native client. The finale's victory and both final rewards remain pending. Historical overlap prevents duplicate credit for 2446. Coverage remains **37/38 Amakna, 848/1976 globally**. [Detailed report](docs/amakna-2488-restoration-draft.md).
+**Kingdom of Amakna complete (9 December 2026): 38/38 (100%).** Native quest 2488 (Qui nous protege du Protecteur ?) completed all 24 objectives, including Silvosse restored to 200,000/200,000 life and a real victory. Final rewards: 87,960 kamas and 5,249,999 XP. Linked World Quest 2489 (Flovoraison) completed all 8 objectives, with 105,552 kamas and 6,299,999 XP. Two newly credited IDs: 2488 in Amakna and 2489 in World Quests (80/145). Quest 2446 was already counted. Global coverage **850/1976 (43.0%)**. [Native validation report](docs/amakna-quest-validation.md).
 
 **Dofus Infinite integration baseline (8 December 2026):** JondoEmu release v1.0.61 reports 843/1976 played quests. The four additional locally validated IDs are 1582 and 1601 (Xelorium), 494 and 1481 (Cania); Sufokia and Brotherhood overlap with upstream and are not counted twice. The combined coverage is 847/1976 (42.9%); this is inherited upstream evidence plus documented native local completions, not a claim that every upstream quest was replayed on the updated local build. The chronological native QA totals below describe their original pre-integration baseline.
 
