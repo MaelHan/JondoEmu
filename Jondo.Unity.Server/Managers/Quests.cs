@@ -2875,7 +2875,7 @@ namespace Jondo.Unity.Server.Managers
         /// Hands over what a finished step promised.
         /// </summary>
         /// <remarks>
-        /// Items with their quantity, emotes, and the experience and kamas the reward's ratios are
+        /// Items with their quantity, titles, emotes, and the experience and kamas the reward's ratios are
         /// ratios of. The base is the client's own formula (<see cref="RewardFormula"/>), with the
         /// step's optimal level and duration: the tutorial's quest 1629 pays 141 experience at
         /// level 2 in the capture, and that is what it gives here.
@@ -2910,6 +2910,7 @@ namespace Jondo.Unity.Server.Managers
                 kamas += RewardFormula.Kamas(reward.KamasScale ? level : step.OptimalLevel,
                                              reward.KamasRatio, step.Duration);
                 items.AddRange(reward.Items);
+                if (reward.Titles.Count > 0) Titles.Grant(session.State.CharacterId, reward.Titles);
                 foreach (int emote in reward.Emotes) await Emotes.LearnAsync(session, emote);
             }
 
