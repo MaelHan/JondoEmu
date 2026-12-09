@@ -632,7 +632,7 @@ played through.
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████░░░░░` **55%** | 30/55 |
-| Enurado | `████████░░` **82%** | 27/33 |
+| Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
 | Incarnam | `██████████` **100%** | 24/24 |
@@ -663,8 +663,10 @@ played through.
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
 | Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.0%** | **850/1976** |
+| **All quests** | **43.3%** | **856/1976** |
 <!-- quest-status:end -->
+
+**Enutrosor complete (9 December 2026): 33/33 (100%).** Six previously uncredited quests (1500, 1492–1496) completed in the native client, including the full Phossile and King Nidas encounters, royal mine investigation and private audiences. Verified final rewards total 18,868,494 XP and 292,850 kamas. Global coverage **856/1976 (43.3%)**. [Native validation report](docs/enutrosor-quest-validation.md).
 
 **Kingdom of Amakna (8 December 2026): 37/38 (97%).** Quest 2487 (Cultures et turpitudes) completed in the native client: 24 objectives, three scripted victories, 120 collected and delivered ingredients, and final rewards of 87,960 kamas and 5,249,999 XP. One newly credited quest; global coverage **848/1976 (42.9%)**. Quest 2488 remains incomplete. [Validation report](docs/amakna-quest-validation.md).
 
