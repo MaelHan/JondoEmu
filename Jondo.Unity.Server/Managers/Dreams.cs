@@ -913,6 +913,10 @@ namespace Jondo.Unity.Server.Managers
         public static bool IsDreamMap(long mapId)
         {
             if (_mapasDelSueno != null) return _mapasDelSueno.Contains(mapId);
+            // Interactives publishes complete tables at once. Do not start a scan against the
+            // initial empty tables: publication between that scan and the readiness check below
+            // could otherwise keep only the entrance forever.
+            if (!Interactives.MapIds.Any()) return mapId == MapaDeEntrada;
             var todos = new HashSet<long>(TodosLosMapasDeSala());
             // Kept only once the interactives are read -- the fountain and end rooms are known by
             // their elements. Asked before (a test of another collection, a call at start-up), the
@@ -1996,6 +2000,7 @@ namespace Jondo.Unity.Server.Managers
         internal static List<long> MapasDeFavor()
         {
             if (_mapasDeFavor != null) return _mapasDeFavor;
+            if (!Interactives.MapIds.Any()) return new List<long>();
             var salen = MapasDeLaSubarea()
                 .Where(m => DoorsOf(m).Count == PuertasPorSala
                             && Interactives.ElementsOf(m).Count == PuertasPorSala + 1
@@ -2009,6 +2014,7 @@ namespace Jondo.Unity.Server.Managers
         private static List<long> MapasDeFinal()
         {
             if (_mapasDeFinal != null) return _mapasDeFinal;
+            if (!Interactives.MapIds.Any()) return new List<long>();
             var salen = MapasDeLaSubarea()
                 .Where(m => m != MapaDeEntrada && DoorsOf(m).Count == 1 && Interactives.ElementsOf(m).Count == 1)
                 .OrderBy(m => m).ToList();
@@ -2020,6 +2026,7 @@ namespace Jondo.Unity.Server.Managers
         private static List<long> MapasDeFuente()
         {
             if (_mapasDeFuente != null) return _mapasDeFuente;
+            if (!Interactives.MapIds.Any()) return new List<long>();
             var salen = MapasDeLaSubarea()
                 .Where(m => DoorsOf(m).Count >= PuertasPorSala
                             && Interactives.ElementsOf(m).Any(e => e.Gfx == FountainGfx))
@@ -2077,6 +2084,9 @@ namespace Jondo.Unity.Server.Managers
         private static List<long> MapasDeSala()
         {
             if (_mapasDeSala != null) return _mapasDeSala;
+            // As above, beginning after publication also keeps a first scan from caching only
+            // the tail of the room list when startup finishes halfway through the iteration.
+            if (!Interactives.MapIds.Any()) return new List<long>();
 
             var deLaSubarea = MapasDeLaSubarea();
             var salen = new List<long>();

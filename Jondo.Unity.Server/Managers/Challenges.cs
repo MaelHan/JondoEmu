@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using Jondo.Unity.World.Content;
 
 namespace Jondo.Unity.Server.Managers
 {
@@ -444,21 +445,21 @@ namespace Jondo.Unity.Server.Managers
         /// count.
         /// </summary>
         public static bool FitsParty(Challenge challenge, int players, int monsters)
-        {
-            foreach (System.Text.RegularExpressions.Match match in _fighterCount.Matches(challenge.Activation))
+            => Criterion.Met(challenge.Activation, condition =>
             {
-                int count = match.Groups[3].Value == "0" ? players : monsters;
-                int wanted = int.Parse(match.Groups[2].Value);
-                bool fits = match.Groups[1].Value switch
+                // Keep the criterion's alternatives: Distribution and Each His Own Monster
+                // have a separate GN branch for each party size, not seven simultaneous sizes.
+                if (condition.Code != "GN" || condition.Args.Count < 2
+                    || !int.TryParse(condition.Args[0], out int wanted))
+                    return Answer.Unknown;
+                int count = condition.Args[1] switch
                 {
-                    "<" => count < wanted,
-                    ">" => count > wanted,
-                    _ => count == wanted,
+                    "0" => players,
+                    "1" => monsters,
+                    _ => -1,
                 };
-                if (!fits) return false;
-            }
-            return true;
-        }
+                return count < 0 ? Answer.Unknown : Criterion.Compare(condition.Operator, count, wanted);
+            }, unknownCounts: true);
 
         private static readonly Dictionary<int, Challenge> _byId = new();
         private static readonly List<Challenge> _offerable = new();
@@ -674,12 +675,13 @@ namespace Jondo.Unity.Server.Managers
         /// is what is already LOCKED IN: against that the list does rule.
         /// </summary>
         public static IReadOnlyList<Challenge> Pair(int groupLevel, IReadOnlyCollection<int> alreadyFixed,
-                                                    Random dado)
+                                                    Random dado, int players, int monsters)
         {
             var pool = new List<Challenge>();
             foreach (var reto in _offerable)
             {
                 if (groupLevel <= reto.MinGroupLevel) continue;
+                if (!FitsParty(reto, players, monsters)) continue;
                 if (alreadyFixed.Contains(reto.Id)) continue;
                 if (ClashesWithFixed(reto, alreadyFixed)) continue;
                 pool.Add(reto);

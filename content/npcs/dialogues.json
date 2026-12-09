@@ -12595,6 +12595,7 @@
       "npc": 4467,
       "map": 0,
       "opening": 31502,
+      "openings": [ {"quest": 1992, "objective": 14154, "pending": 14205, "criterion": "PO!6768", "message": 31596} ],
       "lines": [
         {
           "message": 31502,
@@ -12629,7 +12630,7 @@
         {
           "message": 31597,
           "choices": [
-            { "reply": 38175, "gives": 6768 }
+            {"reply": 38175, "gives": 6768, "quest": 1992, "afterObjective": 14154, "beforeObjective": 14205, "criterion": "PO!6768"}
           ]
         },
         {
@@ -13347,6 +13348,7 @@
         {
           "message": 30614,
           "choices": [
+            {"reply": 36951, "params": [905], "quest": 2008, "afterObjective": 14195, "beforeObjective": 14191},
             { "reply": 36951, "params": [905], "quest": 2008, "completes": 14195, "afterObjective": 14190 },
             { "reply": 36952 }
           ]

@@ -1,3 +1,4 @@
+using Jondo.Unity.Server;
 using Jondo.Unity.Server.Managers;
 using Xunit;
 
@@ -27,6 +28,24 @@ namespace Jondo.Unity.Tests.Content
         public void The_Royal_Gobball_Cape_shows()
         {
             Assert.Equal(122, EquipmentSkins.SkinOf(2445));
+        }
+
+        /// <summary>
+        /// Discord hat v2: the client icon 16707 and skin 4455 contain the same orange cap,
+        /// cream plume and violet ears. Its correct mapping was excluded as awaiting review.
+        /// Exercise the equipment loader and complete look, including the reported Steamer breed.
+        /// </summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void Director_Grunobs_hat_is_present_in_the_Steamer_equipment_look(int sex)
+        {
+            var look = CharacterLookBuilder.Build(new DbCharacter { Breed = 16, Sex = sex },
+                CharacterLookPurpose.PresetEquipment, new()
+                {
+                    Equipment = new[] { (6, 26336) },
+                });
+            Assert.Contains(4455, look.Skins);
         }
 
         [Fact]

@@ -821,7 +821,7 @@
    "monster": 5296,
    "map": 192676864,
    "afterObjectives": [14206],
-   "why": "«Encuentra raratones en los alrededores de la biblioteca»: the mice of the cellar (5296). Found by beating them once; the cheese for 14208 (19763) falls from them after that, its own row wanting this objective done (Qo>14207), as the loot is rolled before the fight ticks it."
+   "why": "«Encuentra raratones en los alrededores de la biblioteca»: the mice of the cellar (5296). Found by beating them once. The fight_drops override awards the mouse for 14208 (19763) on that first win while 14207 is still pending, because loot is rolled before this objective is credited."
   },
   {
    "objective": 13858,

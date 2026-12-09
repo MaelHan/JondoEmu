@@ -1242,8 +1242,8 @@
       "npc": 4467,
       "cell": 300,
       "orientation": 1,
-      "criterion": "Qa!1992|Qo<14154|Qo>14205",
-      "why": "Soki at [7,-20], except while he follows the character on his walk (fed, 14154, until back, 14205). The cell is the derived layer's."
+      "criterion": "Qa!1992|Qo<14154|Qo>14205|PO!6768",
+      "why": "Soki at [7,-20], hidden only while the fed character carries his follower item (6768) and has not brought him back (14205). Without that item he remains available to resume an interrupted feeding conversation or a lost walk. The cell is the derived layer's."
     },
     {
       "map": 188746754,

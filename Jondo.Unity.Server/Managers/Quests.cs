@@ -2401,8 +2401,10 @@ namespace Jondo.Unity.Server.Managers
         /// is the same message with an empty list — that is how the captures do it, and 235 of the
         /// 380 of them are exactly that.
         ///
-        /// Only NPCs with offered or in-progress quests are named. An empty replacement clears
-        /// the index; NPC appearances carry their own markers separately.
+        /// Only NPCs with offered or in-progress quests are named. The native iom handler clears
+        /// current NPC quest decorators, then reapplies this replacement for the current map by
+        /// contextual actor ID. An empty replacement clears the index and those live markers;
+        /// NPC appearance records supply the initial markers when actors enter the map.
         ///
         /// The question asked per NPC is the real one — <see cref="QuestLog.CanStart"/> — so a
         /// quest whose level or prerequisite is not met does not light the mark up.
@@ -2424,11 +2426,10 @@ namespace Jondo.Unity.Server.Managers
             if (log == null || _book == null || mapId == 0) return null;
 
             var here = Npcs.OnMap(mapId);
-            // Only the ones that have something. The iom is an index, not a census: in the 145 real
-            // frames there is not one named actor with an empty list. Whoever stops having anything
-            // disappears from the index, and that is what removes his mark.
-            // With the quests under way that want something from each, as the captures carry them
-            // (f3). The question mark over the head is the actor list's, drawn as the map loads.
+            // Include only NPCs with offered or in-progress quests, as in the captured iom frames.
+            // This replaces the index and refreshes overhead markers on the current map: the native
+            // handler clears old decorators before applying these rows by contextual actor ID.
+            // Omitting an NPC that no longer wants anything therefore removes its existing mark.
             var marks = new List<(long Actor, IReadOnlyList<int> Offers, IReadOnlyList<int> InProgress)>(here.Count);
             foreach (var npc in here)
             {
@@ -2444,10 +2445,9 @@ namespace Jondo.Unity.Server.Managers
         /// What this NPC can hand over to THIS character right now, conditions included.
         /// </summary>
         /// <remarks>
-        /// Two callers and they must never disagree: the green mark travels in the NPC's own actor
-        /// record inside the jss -- see <c>MapActorMessages.Npc</c>, which is what actually
-        /// draws it -- and the iom carries the same list again as a sub-area index. Two copies of
-        /// this filter would be two chances to drift.
+        /// Two callers must agree: the NPC's actor record supplies its initial marker (see
+        /// <c>MapActorMessages.Npc</c>), and iom carries the same list for the sub-area index and
+        /// live marker replacement on the current map. Sharing this filter keeps both consistent.
         /// </remarks>
         public static List<int> OfferedRightNowBy(int npcId, long mapId)
         {

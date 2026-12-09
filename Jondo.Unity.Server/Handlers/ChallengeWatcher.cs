@@ -505,7 +505,7 @@ namespace Jondo.Unity.Server.Handlers
 
             if (quien.TeamId == 0)
             {
-                if (Vivo(fight, Intocable))
+                if (!quien.EsInvocado && Vivo(fight, Intocable))
                     await BreakAsync(stream, fight, Intocable, $"{quien.Name} has lost {cuanto} life");
                 return;
             }
@@ -524,10 +524,11 @@ namespace Jondo.Unity.Server.Handlers
 
             if (quienPega == null || quienPega.TeamId != 0) return;
 
-            // Clean hands: «sin causarles daños directos». Traps, glyphs, poisons, pushes, reflected
-            // damage and summons are allowed; an ally's own spell or weapon is not.
-            if (direct && !quienPega.EsInvocado && Vivo(fight, ManosLimpias))
-                await BreakAsync(stream, fight, ManosLimpias, $"{quienPega.Name} hits {quien.Name} directly");
+            // Clean hands judges the finishing blow, not damage used to weaken the enemy.
+            // Damage is reported after TakeDamage: only a direct hit that leaves its target dead
+            // fails. Traps, glyphs, poisons, pushes, reflected damage and summons remain allowed.
+            if (direct && !quien.IsAlive && !quienPega.EsInvocado && Vivo(fight, ManosLimpias))
+                await BreakAsync(stream, fight, ManosLimpias, $"{quienPega.Name} finishes {quien.Name} directly");
 
             // Each his own monster: «Cuando un luchador aliado ataca a un enemigo, ningún otro luchador
             // aliado debe atacar a dicho enemigo». A summon's blows are its master's.
@@ -778,7 +779,7 @@ namespace Jondo.Unity.Server.Handlers
                                      $"{quien.Name} falls in round {fight.RoundNumber}, before round 6");
             }
 
-            if (Vivo(fight, Superviviente))
+            if (!quien.EsInvocado && Vivo(fight, Superviviente))
                 await BreakAsync(stream, fight, Superviviente, $"{quien.Name} has fallen");
         }
 
@@ -1098,12 +1099,12 @@ namespace Jondo.Unity.Server.Handlers
 
             // These two can only be judged at the end, because until it is over it cannot be known.
 
-            // Distribution: every ally has to have finished somebody off.
+            // Distribution: each non-summoned ally finishes an enemy, himself or by his summon.
             if (won && Vivo(fight, Reparto))
             {
                 foreach (var aliado in fight.Azul)
                 {
-                    if (fight.Killers.Contains(aliado.Id)) continue;
+                    if (aliado.EsInvocado || Notes(fight).KillOwners.Contains(aliado.Id)) continue;
                     await BreakAsync(stream, fight, Reparto, $"{aliado.Name} has not finished anybody off", record: end.Frames);
                     break;
                 }
@@ -1325,7 +1326,7 @@ namespace Jondo.Unity.Server.Handlers
             foreach (var (id, percent) in fight.ChallengesFixed)
             {
                 if (fight.ChallengesBroken.Contains(id) && !fight.ChallengesMet.Contains(id)) continue;
-                if (id == Reparto && fight.Azul.Any(a => !fight.Killers.Contains(a.Id))) continue;
+                if (id == Reparto && fight.Azul.Any(a => !a.EsInvocado && !Notes(fight).KillOwners.Contains(a.Id))) continue;
                 if (id == CadaUnoConSuMonstruo && fight.Azul.Any(a => !a.EsInvocado && !Notes(fight).KillOwners.Contains(a.Id))) continue;
                 if (id == DosPorUno && Notes(fight).TurnKills == 1) continue;
                 if (id == Dum && fight.KilledOnRound.Values.Distinct().Count() > 1) continue;
