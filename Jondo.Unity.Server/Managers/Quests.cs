@@ -410,6 +410,7 @@ namespace Jondo.Unity.Server.Managers
         {
             if (_book == null || objectiveId == 0) return true;
             if (Log?.ObjectiveDone(objectiveId) == true) return true;
+            if (!MapClearForReply(Bindings.Of(objectiveId), SessionContext.State.MapId, MobSpawnManager.HasGroups)) return false;
             var objective = _book.Objective(objectiveId);
             if (objective == null) return true;
             if (objective.SoulMonster != 0) return SoulsCarried(objective.SoulMonster) >= objective.SoulCount;
@@ -1074,12 +1075,19 @@ namespace Jondo.Unity.Server.Managers
                    && Revealed(step, objective, run);
         }
 
+        /// <summary>A map-clear reply is only valid on the authored map with no remaining roleplay group.</summary>
+        public static bool MapClearForReply(QuestBinding? binding, long mapId, Func<long, bool> hasGroups)
+            => binding == null || !binding.MapCleared || binding.Kind is not (QuestBindingKind.Reply or QuestBindingKind.Order)
+                || (binding.MapId != 0 && binding.MapId == mapId && !hasGroups(mapId));
+
         private static async Task<bool> CloseAsync(GameSession session, QuestBinding binding,
                                                    Func<Task<bool>>? team = null)
         {
             var stream = session.Stream;
             var log = Log;
             if (log == null || _book == null) return false;
+
+            if (!MapClearForReply(binding, session.MapId, MobSpawnManager.HasGroups)) return false;
 
             // What has to be carried: if it is not met, the element does NOTHING -- neither hands out,
             // nor marks, nor brings out the creature --, which is the difference between «pressing the
@@ -1653,6 +1661,7 @@ namespace Jondo.Unity.Server.Managers
             {
                 if (objective.Id != objectiveId) continue;
                 if (!Revealed(step, objective, run)) return false;
+                if (!MapClearForReply(Bindings.Of(objectiveId), session.MapId, MobSpawnManager.HasGroups)) return false;
                 if (objective.ItemId != 0 && !await HandOverAsync(session, objective)) return false;
                 if (objective.SoulMonster != 0 && !await HandOverSoulsAsync(session, objective)) return false;
                 if (!await UsedWithWhatItTakesAsync(session, objectiveId)) return false;
