@@ -14559,6 +14559,12 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18972&Qo<18973",
       "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
-    }
+    },
+    {"map": 131859969, "npc": 2366, "cell": 384, "remove": true, "why": "Move inferred spawn away from overlapping ordinary monster groups in the mine."},
+    {"map": 131859969, "npc": 2366, "cell": 283, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."},
+    {"map": 131859969, "npc": 2367, "cell": 370, "remove": true, "why": "Move inferred spawn away from overlapping ordinary monster groups in the mine."},
+    {"map": 131859969, "npc": 2367, "cell": 312, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."},
+    {"map": 131859969, "npc": 2368, "cell": 371, "remove": true, "why": "Move inferred spawn away from overlapping ordinary monster groups in the mine."},
+    {"map": 131859969, "npc": 2368, "cell": 341, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."}
   ]
 }
