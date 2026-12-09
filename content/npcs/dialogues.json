@@ -89091,42 +89091,7 @@
       ],
       "why": "Pacific klutist (3349), «Fhtagn !» (1765, Dofus pour les noobs): the start (24388-24391, 29301/29300/29297/29298), the hand-over once the nine tasks are ticked (29302) and the answer while they are not (29307, 24392); the order of the replies is inferred. Pacific klutist (3349), «Fhtagn !» (1765, Dofus pour les noobs): the start (24388-24391, 29301/29300/29297/29298), the hand-over once the nine tasks are ticked (29302) and the answer while they are not (29307, 24392); the order of the replies is inferred."
     },
-  {
-      "npc": 3724,
-      "map": 176422914,
-      "opening": 26805,
-      "lines": [
-        {
-          "message": 26805,
-          "choices": [
-            { "reply": 33204, "next": 27655, "quest": 1868, "beforeObjective": 12458 }
-          ]
-        },
-        {
-          "message": 27655,
-          "choices": [
-            { "reply": 33203, "next": 27656 }
-          ]
-        },
-        {
-          "message": 27656,
-          "choices": [
-            { "reply": 33201, "next": 27657, "gives": 18830, "completes": 12458, "params": [[30, 12458]] }
-          ]
-        },
-        {
-          "message": 27657,
-          "choices": [
-            { "reply": 33200, "next": 27658 }
-          ]
-        },
-        {
-          "message": 27658,
-          "choices": []
-        }
-      ],
-      "why": "«La voix des morts» (1868, Dofus pour les noobs («La voix des morts»)): Nosya la Roa outside the temple [9,-66]. «Pretendo llevar a Imaguni al templo para que la interroguen.» (33204) -> she doubts it (27655), «Imaguni no me da miedo.» (33203) -> she gives the enchanted whistle (27656, 18830; «Tomar el silbato.» 33201 is 12458) -> 27657 -> 27658 sends the character to Cronan. INFERRED reply order."
-    },
+  {"npc": 3724, "map": 176422914, "opening": 26805, "lines": [{"message": 26805, "choices": [{"reply": 33204, "next": 27655, "quest": 1868, "beforeObjective": 12458}, {"reply": 32210, "next": 26807, "beforeQuest": 1844, "criterion": "PL>149"}]}, {"message": 27655, "choices": [{"reply": 33203, "next": 27656}]}, {"message": 27656, "choices": [{"reply": 33201, "next": 27657, "gives": 18830, "completes": 12458, "params": [[30, 12458]]}]}, {"message": 27657, "choices": [{"reply": 33200, "next": 27658}]}, {"message": 27658, "choices": []}, {"message": 26807, "choices": [{"reply": 32209, "next": 26808, "beforeQuest": 1844, "criterion": "PL>149"}]}, {"message": 26808, "choices": [{"reply": 32207, "next": 26809, "beforeQuest": 1844, "criterion": "PL>149"}, {"reply": 32208}]}, {"message": 26809, "choices": [{"reply": 32205, "startsQuest": 1844, "params": [[34, 1844]], "beforeQuest": 1844, "criterion": "PL>149"}, {"reply": 32215, "quest": 1844, "criterion": "PO=18641&PO=18642&PO=18643", "completesAll": [12194, 12195, 12196], "params": [[30, 12196]], "next": 26811}, {"reply": 32206}]}, {"message": 26811, "choices": [{"reply": 32213, "quest": 1844, "afterObjectives": [12194, 12195, 12196], "beforeObjective": 12197, "completes": 12197, "params": [[30, 12197]], "passage": 1844001}, {"reply": 32212, "criterion": "Qf=1844|(Qa=1844&Qo>12197)", "passage": 1844001}, {"reply": 32214}]}], "why": "«La voix des morts» (1868, Dofus pour les noobs («La voix des morts»)): Nosya la Roa outside the temple [9,-66]. «Pretendo llevar a Imaguni al templo para que la interroguen.» (33204) -> she doubts it (27655), «Imaguni no me da miedo.» (33203) -> she gives the enchanted whistle (27656, 18830; «Tomar el silbato.» 33201 is 12458) -> 27657 -> 27658 sends the character to Cronan. INFERRED reply order.", "openings": [{"quest": 1844, "objective": 12196, "message": 26811}, {"quest": 1844, "message": 26809}, {"after": 1844, "message": 26811}]},
   {
       "npc": 3724,
       "map": 179176718,
@@ -132519,6 +132484,9 @@
     {"npc": 3775, "map": 212730374, "opening": 27023, "lines": [{"message": 27023, "choices": []}], "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
     {"npc": 3776, "map": 212730374, "opening": 27024, "lines": [{"message": 27024, "choices": [{"reply": 32460, "quest": 1846, "beforeObjective": 12265, "completes": 12265, "params": [[30, 12265]], "afterObjective": 12264}]}], "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
     {"npc": 3777, "map": 212730374, "opening": 27025, "lines": [{"message": 27025, "choices": [{"reply": 32461, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}, {"reply": 32462, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}]}], "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
-    {"npc": 3778, "map": 212730374, "opening": 27026, "lines": [{"message": 27026, "choices": [{"reply": 32463, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}, {"reply": 32464, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}]}], "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."}
+    {"npc": 3778, "map": 212730374, "opening": 27026, "lines": [{"message": 27026, "choices": [{"reply": 32463, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}, {"reply": 32464, "quest": 1846, "beforeObjective": 12266, "afterObjective": 12265}]}], "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
+    {"npc": 3728, "map": 171967495, "opening": 26804, "lines": [{"message": 26804, "choices": [{"reply": 32203, "quest": 1844, "criterion": "Qa=1844&Qo<12197&PO!18641"}, {"reply": 32204}]}], "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."},
+    {"npc": 3728, "map": 171705867, "opening": 26804, "lines": [{"message": 26804, "choices": [{"reply": 32203, "quest": 1844, "criterion": "Qa=1844&Qo<12197&PO!18642"}, {"reply": 32204}]}], "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."},
+    {"npc": 3728, "map": 171706379, "opening": 26804, "lines": [{"message": 26804, "choices": [{"reply": 32203, "quest": 1844, "criterion": "Qa=1844&Qo<12197&PO!18643"}, {"reply": 32204}]}], "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."}
   ]
 }
