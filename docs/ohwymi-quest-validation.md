@@ -74,3 +74,13 @@ The native route includes the letter handed to Ammar, the trash bag received fro
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/le-quiki-de-tous-les-quikis.html.
 
 Area coverage: 26/36 (72%); project coverage: 873/1976 (44.2%).
+
+## Quest 1836: Perche la-haut - 15/15 objectives
+
+Native QA event timestamps (CET): 2026-12-09T19:26:43 to 2026-12-09T21:00:50. Acceptance and all objectives are recorded; the primary server journal persists completion. Final reward deltas: 5249999 XP and 87960 kamas. Additional reward: item 18565 x5.
+
+The native route includes the blocked climb, borrowed equipment, cliff ascent, observation and return, equipment handover, Jeanne in the cave, elemental fight and final plateau ride. The initial inspection and later cliff passage share element509620. Its pending stayOnMap quest click keeps the native stated element in the map snapshot, so inspection remains available before the route opens without changing the route criterion. Combat evidence records 14 spawned children (15 enemies: 1 -> 2 -> 4 -> 8). Fragments become independent enemies before cleanup and victory evaluation. The encounter uses its roleplay origin (175113220), including when combat moves to battle map 175244804. The native Jeanne attitude 7792 keeps its other effects, including invulnerability 56; only its redundant allied elemental family is suppressed while the authored hostile family is present. The successful encounter followed several interrupted or unsuccessful QA attempts. The final native fight used explicit movement to position the cross, circle and crown spells around the fragments; no extra AP boost or further combat-rule change was introduced for that retry. The native handover created and then consumed orb 18602. Later passage reuse measured zero XP and kamas change. The deployed code had passed all 8,320 tests before the native completion.
+
+The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/perche-la-haut.html.
+
+Area coverage: 27/36 (75%); project coverage: 874/1976 (44.2%).
