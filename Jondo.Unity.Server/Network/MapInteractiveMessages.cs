@@ -40,7 +40,22 @@ internal static class MapInteractiveMessages
         {
             // Named repellent props must not fall back to an unnamed action when hidden.
             if (binding.QuestId == CrocuzkoRepellent.Quest && InteractiveRegistry.HasActionsAt(mapId, elementId)) continue;
-            if (elements.Any(e => e.ElementId == elementId && e.EnabledSkills.Count > 0)) continue;
+            if (elements.Any(e => e.ElementId == elementId && e.EnabledSkills.Count > 0))
+            {
+                // An inspection may share a later passage. Its quest-only declaration had a
+                // placement before the route was restored; keep that placement while the
+                // pending click explicitly stays on this map, without declaring its skill twice.
+                // Ordinary travel objectives keep the passive route's map drawing.
+                if (binding.Kind == QuestBindingKind.Click && binding.StayOnMap
+                    && binding.Elements.Contains((mapId, elementId))
+                    && TeleportManager.TryGet(mapId, elementId, out var route) && route.NpcId == 0
+                    && !states.Any(state => state.ElementId == elementId))
+                {
+                    var source = Interactives.ByElementId(mapId, elementId);
+                    if (source.Id != 0) states.Add(Placement(source, (int)ResourceState.Full));
+                }
+                continue;
+            }
             Add(elementId, binding.SkillId, binding.TypeId);
         }
         foreach (int elementId in Readables.OnMap(mapId))
