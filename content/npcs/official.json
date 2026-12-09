@@ -14397,7 +14397,7 @@
      "npc": 3582,
      "cell": 300,
      "orientation": 1,
-     "criterion": "Qa=1815",
+     "criterion": "Qa=1815&Qo>11875",
      "name": "Anne Cadiss",
      "kept": "quest [1815] sends the player to it on this map"
     }
