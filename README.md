@@ -662,10 +662,13 @@ played through.
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
-| Archipelago of Scales | `██░░░░░░░░` **17%** | 1/6 |
+| Archipelago of Scales | `███░░░░░░░` **33%** | 2/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.3%** | **856/1976** |
+| **All quests** | **43.4%** | **857/1976** |
 <!-- quest-status:end -->
+
+**Archipelago of Scales (9 December 2026): 2/6 (33%).** Quest 2085 (Perdu dans le temps) completed all 19 objectives in the native client, including two victories, the book and quiz, and travel through the anomaly to Crocuzko. Final rewards: 2,624,999 XP, 43,980 kamas, item 21206 x2. One new credit; global coverage **857/1976 (43.4%)**. [Native validation report](docs/crocuzko-quest-validation.md).
+
 
 **Enutrosor complete (9 December 2026): 33/33 (100%).** Six previously uncredited quests (1500, 1492–1496) completed in the native client, including the full Phossile and King Nidas encounters, royal mine investigation and private audiences. Verified final rewards total 18,868,494 XP and 292,850 kamas. Global coverage **856/1976 (43.3%)**. [Native validation report](docs/enutrosor-quest-validation.md).
 

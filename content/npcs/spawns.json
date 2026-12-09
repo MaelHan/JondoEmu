@@ -14565,6 +14565,11 @@
     {"map": 131859969, "npc": 2367, "cell": 370, "remove": true, "why": "Move inferred spawn away from overlapping ordinary monster groups in the mine."},
     {"map": 131859969, "npc": 2367, "cell": 312, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."},
     {"map": 131859969, "npc": 2368, "cell": 371, "remove": true, "why": "Move inferred spawn away from overlapping ordinary monster groups in the mine."},
-    {"map": 131859969, "npc": 2368, "cell": 341, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."}
+    {"map": 131859969, "npc": 2368, "cell": 341, "orientation": 1, "criterion": "Qa=1493&Qo>8395&Qo<8401", "why": "Quest bandit placement on a separate walkable cell; accessible until the three bandits are defeated."},
+    {"map": 191105026, "npc": 4964, "cell": 327, "orientation": 1, "criterion": "Qa=2085&Qo>15075&Qo<15089", "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."},
+    {"map": 192416778, "npc": 4965, "cell": 342, "orientation": 1, "criterion": "Qa=2085&Qo>15077", "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."},
+    {"map": 190841347, "npc": 4966, "cell": 272, "orientation": 3, "criterion": "Qa=2085&Qo>15085&Qo<15087", "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."},
+    {"map": 196086794, "npc": 4963, "cell": 302, "orientation": 1, "criterion": "Qa=2085&Qo>15089", "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."},
+    {"map": 196085770, "npc": 4964, "cell": 260, "orientation": 1, "criterion": "Qa=2085&Qo>15089", "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."}
   ]
 }

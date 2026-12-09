@@ -3614,6 +3614,8 @@
       "criterion": "Qa=2488&Qo>18972&Qo<18973&POE29135,1&POE29133,1",
       "marks": -2488140,
       "why": "Draft reconstruction: native 3.6.10.11 catalogue and Dofus Pour Les Noobs, Qui nous protege du Protecteur partie 2. Requires native replay."
-    }
+    },
+    {"npc": 4966, "map": 190841347, "reply": 46932, "monsters": [{"monster": 5824, "grade": 0}], "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."},
+    {"npc": 4963, "map": 196086794, "reply": 46940, "monsters": [{"monster": 5826, "grade": 0}, {"monster": 5827, "grade": 0}], "allies": [{"monster": 5828, "grade": 0}], "why": "Crocuzko quest 2085: native 3.6.10.11 IDs and Dofus pour les noobs, Perdu dans le temps. Dialogue ordering and unmeasured actor cells inferred; native replay required."}
   ]
 }
