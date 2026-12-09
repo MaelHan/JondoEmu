@@ -11718,13 +11718,15 @@ namespace Jondo.Unity.Server.Handlers
                 invocado.CurrentHP = 0;
                 if (!fight.Muertos.Contains(invocado)) fight.Muertos.Add(invocado);
                 await ATodosAsync(fight, CombatActions.Death(muerto.Id, invocado.Id));
-                if (invocado.MonsterId == Managers.ForgelanceCombat.Lance && Managers.ForgelanceCombat.Is(muerto))
-                    await RemoveLanceMarksAsync(stream, fight, invocado);
             }
 
             Program.LogDebug($"[Fight] With {muerto.Id} its {suyos.Count} summon(s) fall: " +
                              $"{string.Join(", ", suyos.ConvertAll(f => f.Id.ToString()))}.");
-            foreach (var invocado in suyos) await SusInvocadosCaenAsync(stream, fight, invocado);
+            // A summon that falls with its owner also loses the rows and marks it put on the
+            // living. In Torkelonia's room, the Lunorbe's 14048 grants 1277 to all monsters;
+            // dropping its HP alone leaves the survivors invulnerable with no ray to lift it.
+            // Use the ordinary death cleanup, including the recursive cleanup of its own summons.
+            foreach (var invocado in suyos) await CaenSusInvocadosAsync(stream, fight, invocado);
             return true;
         }
 
