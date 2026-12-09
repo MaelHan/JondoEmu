@@ -130,12 +130,20 @@ changes, without the local QA/staff history or unrelated restored content.
 - Repeat mandatory publish gate: 7,117 general, 36 connection protocol,
   232 game protocol and 978 server tests passed (8,363 total; zero failures or
   skips). A preparation build was published outside the primary runtime.
-  This precedes integration of five newer upstream report fixes; that combined
-  revision will receive its own gate before delivery.
+  This run preceded integration of the five newer upstream report fixes; the
+  combined revision is covered by the final gate below.
 - Post-integration focused run: 357 general tests plus 6 NPC-marker protocol
   contracts passed (363 total; zero failures or skips), including all three
-  actual water-use flows and six map-marker transitions. The combined full
-  publish gate is the next required check.
+  actual water-use flows and six map-marker transitions.
+- Final integrated mandatory publish gate: 7,129 general, 36 connection protocol,
+  232 game protocol and 978 server tests passed: **8,375 total, zero failures
+  and zero skips**. The Windows preparation build completed with exit code 0.
+  Runtime source: `d74bd32f138cbba8af2948efbeb65d181c8d2f64`; all data remained
+  in the isolated worktree. No active server deployment was performed.
+- Independent contribution checkout, based exactly on upstream `e5db25f`: Release
+  build and **348 targeted tests passed**, with zero failures. Its code commit
+  `25cea12837f342183cd639851c70180e379109e8` has the same stable patch ID as the
+  local complementary commit. Local QA/staff history is not part of that branch.
 - New native scripts were parsed and checked against the installed catalogue.
   They have not been executed. They require explicit client release, check the
   dedicated background process/account before input, use read-only DB snapshots,
