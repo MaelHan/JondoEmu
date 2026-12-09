@@ -662,10 +662,12 @@ played through.
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
-| Archipelago of Scales | `███████░░░` **67%** | 4/6 |
+| Archipelago of Scales | `████████░░` **83%** | 5/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.5%** | **859/1976** |
+| **All quests** | **43.5%** | **860/1976** |
 <!-- quest-status:end -->
+
+**Archipelago of Scales (9 December 2026): 5/6 (83%).** Quest 2087 (Le sens du sacrifice) completed all 18 native objectives: the sanctuary, captured albino frog, five algae, 8,000-energy ritual, goddess dialogue, paid Zaap escort and final rewards (5,249,999 XP, 87,960 kamas and item 21208 x3). Global coverage **860/1976 (43.5%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
 **Archipelago of Scales (9 December 2026): 4/6 (67%).** Quest 2086 (Plongee dans un bain de sang) completed all 14 native objectives, including inspection, quest-item reading, the escort passage, priest and wave victories, and final rewards of 2,624,999 XP, 43,980 kamas and item 21210 x5. The overlapping skeleton passage was corrected and independently replayed without an unintended map transition. Global coverage **859/1976 (43.5%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
