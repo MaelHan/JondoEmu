@@ -639,7 +639,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `███████░░░` **69%** | 25/36 |
+| Ohwymi | `███████░░░` **72%** | 26/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -663,8 +663,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **44.1%** | **872/1976** |
+| **All quests** | **44.2%** | **873/1976** |
 <!-- quest-status:end -->
+
+**Ohwymi native validation (9 December 2026): 26/36 (72%).** Quests 1815 completed through native objectives and measured rewards. Project coverage **873/1976 (44.2%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
 **Ohwymi corrective replay (9 December 2026): quest 1814.** Investigation, full native completion and rewards rechecked. Already counted; coverage totals are unchanged. [Native validation report](docs/ohwymi-quest-validation.md).
 
