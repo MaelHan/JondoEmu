@@ -10873,7 +10873,8 @@
   {"file":"npcs/spawns.json","npc":3568,"map":173540865,"cell":301,"_list":"spawns"},
   {"file":"npcs/spawns.json","npc":3568,"map":173540352,"cell":285,"_list":"spawns"},
   {"file":"npcs/spawns.json","npc":3568,"map":174071808,"cell":298,"_list":"spawns"},
-  {"file":"quests/objectives.json","objective":11972,"quest":1807,"kind":"click","_list":"bindings"}
+  {"file":"quests/objectives.json","objective":11972,"quest":1807,"kind":"click","_list":"bindings"},
+  {"file": "npcs/dialogues.json", "npc": 3568, "map": 174071808, "line": 26332, "reply": 31576}
   ],
   "1810": [
   {"file":"npcs/dialogues.json","npc":3517,"map":0,"line":25000,"reply":30952},
