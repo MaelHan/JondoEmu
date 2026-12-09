@@ -24,3 +24,13 @@ Preserved Nosya's existing quest 1868 dialogue. Reconstructed unmeasured NPC/lan
 Targeted existing regression suite: 69 passed, 1 failed (pre-existing AuthoredDialoguesTests start-line mismatch on Nimaltopia quest 1847). No claim of a fully green suite.
 
 Area coverage: 22/36 (61%); project coverage: 869/1976 (44.0%).
+
+## Quest 1827: Un probleme de serre-ure - 8/8 objectives
+
+Native QA event timestamps (CET): 2026-12-09T18:40:44 to 2026-12-09T19:01:34. Acceptance and all objectives are recorded; the primary server journal persists completion. Final reward deltas: 2624999 XP and 43980 kamas. Additional reward: item 18538 x5.
+
+Four successive native searches locate the key while the detector is held. Grogor acknowledges it, the greenhouse door opens, and the plant triggers one red and two blue guardians. The native victory drops the flower. The final dialogue completes the quest and awards the five-item reward; reopening the dialogue and both greenhouse passages gives no duplicate reward. The greenhouse-entry binding now declares prop 509645 so the normal quest redraw exposes the plant after objective 12160; the fight still requires Qo>12160.
+
+The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/un-probleme-de-serre-ure.html.
+
+Area coverage: 23/36 (64%); project coverage: 870/1976 (44.0%).
