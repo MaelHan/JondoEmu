@@ -1020,6 +1020,10 @@
    "orientation": 1,
    "members": [{"monster": 2822, "grade": 0}],
    "why": "Kordis (2822) on the secret map of the Petrified Forest at [-74,-67], fought for «¿Monstruo o planta?» (603, objective 4146); Dofus pour les noobs («Monstre aux plantes»: he is on the map, up to 8 players may fight). INFERRED cell and grade."
-  }
+  },
+  {"map": 128974850, "group": -2497001, "cell": 327, "orientation": 3, "members": [{"monster": 3683, "grade": 0}], "criterion": "Qa=1497&Qo<8420", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."},
+  {"map": 128975876, "group": -2497002, "cell": 327, "orientation": 3, "members": [{"monster": 3684, "grade": 0}, {"monster": 3684, "grade": 0}, {"monster": 3684, "grade": 0}], "criterion": "Qa=1497&Qo<8421", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."},
+  {"map": 128976898, "group": -2497003, "cell": 327, "orientation": 3, "members": [{"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}], "criterion": "Qa=1497&Qo<8422", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."}
+
   ]
 }
