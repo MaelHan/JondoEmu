@@ -44,3 +44,13 @@ The native route includes Deks giving the decryption key, the recording and its 
 The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/l-etoile-de-la-mer.html.
 
 Area coverage: 24/36 (67%); project coverage: 871/1976 (44.1%).
+
+## Quest 1828: L'archeologie, c'est facile - 9/9 objectives
+
+Native QA event timestamps (CET): 2026-12-09T19:49:54 to 2026-12-09T19:53:44. Acceptance and all objectives are recorded; the primary server journal persists completion. Final reward deltas: 5249999 XP and 87960 kamas. Additional reward: item 18537 x5.
+
+The native route includes the dynamite search, Desmond and the detonator, Luc and the device handover, the explosion, the first ruin encounter, ten bandages obtained in ordinary native Bandleth fights and consumed in their handover, the second gated ruin and its encounter, then the final dialogue. The initial crate issue was a QA pointer offset: clicking the visible crate at (1046,395) in the 1280-pixel reference image naturally awarded dynamite18520 and objective12054 without a content change. The Desmond spawn is gated by Qa=1828|Qf=1828 so the official whole-map capture merge retains this quest actor. Luc at the starting map remains present until objective12057 is completed, allowing his post-handover question26469 to close normally. Previously, the objective12056 boundary sent ActorRemoved before that following question and left the native dialogue interface in an invalid state. Both guarded rooms were won in the native client. A repeated final dialogue and passages produced no duplicate reward.
+
+The dedicated QA character used the native primary client in the background, admin travel and elevated combat stats. No direct objective or final reward grants were used. Exact official actor/arrival cells, ordinary-level balance and all alternate replies are not established. Reconstruction uses the local client catalogue and https://www.dofuspourlesnoobs.com/l-archeologie-c-est-facile.html.
+
+Area coverage: 25/36 (69%); project coverage: 872/1976 (44.1%).
