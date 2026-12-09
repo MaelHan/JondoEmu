@@ -74703,8 +74703,7 @@
         {"message": 25996, "choices": [{"reply": 31169, "quest": 1815, "beforeObjective": 11877, "next": 25997, "afterObjective": 11876}]},
         {"message": 25997, "choices": [{"reply": 31168, "quest": 1815, "beforeObjective": 11877, "afterObjective": 11876}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1819: «¿Cuál es el alcohol más fuerte que tienes?» (31050) -> 25885, «Suponer que está hablando de kamas y darle 50 kamas» (31049) buys the cacterran drink 18405 for 50 kamas and closes 11957. Dofus pour les noobs («Sans chair et en os») 1807 Pikmama (Pikantina [15,-64]): «Hablar de Scytus.» (31596) -> 26350 -> 31600 -> 26351 -> 31599 -> 26352 -> 31598 -> 26353 -> «Gracias por la información y por tu franqueza.» (31597) closes 11966; after Paul's plan, «Ser sincero y explicarle el plan de Pol Íglota.» (31602) -> 26354 (fetch an orange) -> «Acepto.» (31601) closes 11971; «Darle la naranja.» (31604, hands over 18445, 11973) -> 26355 -> «Tomar el plato y darle las gracias.» (31603) gives the dish 18446 -> 26356. Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus») Quest 1815: native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/le-quiki-de-tous-les-quikis.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Battle roster read visually from the guide image 63_3_orig.png: eight abominations (one fennec, one leolhyene, two ourobulos, two paolourdes, two scorpions) versus the player plus five Quikis and the Shall siblings."
-    },
+      "why": "As the official server says it, with no quest under way. 1819: «¿Cuál es el alcohol más fuerte que tienes?» (31050) -> 25885, «Suponer que está hablando de kamas y darle 50 kamas» (31049) buys the cacterran drink 18405 for 50 kamas and closes 11957. Dofus pour les noobs («Sans chair et en os») 1807 Pikmama (Pikantina [15,-64]): «Hablar de Scytus.» (31596) -> 26350 -> 31600 -> 26351 -> 31599 -> 26352 -> 31598 -> 26353 -> «Gracias por la información y por tu franqueza.» (31597) closes 11966; after Paul's plan, «Ser sincero y explicarle el plan de Pol Íglota.» (31602) -> 26354 (fetch an orange) -> «Acepto.» (31601) closes 11971; «Darle la naranja.» (31604, hands over 18445, 11973) -> 26355 -> «Tomar el plato y darle las gracias.» (31603) gives the dish 18446 -> 26356. Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus») Quest 1815: native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/le-quiki-de-tous-les-quikis.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Battle roster read visually from the guide image 63_3_orig.png: eight abominations (one fennec, one leolhyene, two ourobulos, two paolourdes, two scorpions) versus the player plus five Quikis and the Shall siblings. Quest1807 resume: after the orange was handed over, opening26355 returns only while11973 is complete,11974 is pending and dish18446 is absent. Closing before31603 can no longer lose the dish handover; its existing item-absence guard prevents a second dish.", "openings": [{"criterion": "Qa=1807&Qo>11973&Qo<11974&PO!18446", "message": 26355}]},
   {
       "npc": 3619,
       "map": 0,
@@ -119898,18 +119897,14 @@
       "lines": [
         {
           "message": 26331,
-          "choices": [
-            { "reply": 31577, "next": 26332, "quest": 1807, "criterion": "Qa=1807&Qo>11963&Qo<11964", "completes": 11964, "params": [[30, 11964]] }
-          ]
+          "choices": [{"reply": 31577, "next": 26332, "quest": 1807, "criterion": "Qa=1807&Qo>11963&Qo<11964"}]
         },
         {
           "message": 26332,
-          "choices": [
-            { "reply": 31576 }
-          ]
+          "choices": [{"reply": 31576, "quest": 1807, "criterion": "Qa=1807&Qo>11963&Qo<11964", "completes": 11964, "params": [[30, 11964]]}]
         }
       ],
-      "why": "1807 objective 11964: after El Piko, Laury Hion in the cavern's last room: 26331 «Scytus no debe de tardar ya...» -> «Gracias de nuevo.» (31577) closes it with 26332 (the covered passage by the cavern entrance) -> «Tomo nota, adiós.» (31576). Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus»)"
+      "why": "1807 objective 11964: after El Piko, Laury Hion in the cavern's last room: 26331 «Scytus no debe de tardar ya...» -> «Gracias de nuevo.» (31577) opens 26332 without completing 11964 (the covered passage by the cavern entrance) -> «Tomo nota, adiós.» (31576). Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus») Native terminal reply 31576 owns completion 11964 and closes the dialogue first, so Laure cannot disappear while question 26332 is still open; spawn criteria are unchanged."
     },
   {
       "npc": 3515,
