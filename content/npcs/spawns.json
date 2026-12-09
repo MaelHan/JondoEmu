@@ -8654,14 +8654,7 @@
       "criterion": "Qa=1867&Qo>12455&Qo<12457",
       "why": "Relik the necromancer in the dead god's room of the Uginak temple, on the floor in front of the bone (cell 273 put him behind the bone's decor) (Dofus pour les noobs, «Dernier contact»). INFERRED cell."
     },
-    {
-      "map": 176422914,
-      "npc": 3724,
-      "cell": 358,
-      "orientation": 3,
-      "criterion": "Qa=1868&Qo<12458",
-      "why": "Nosya la Roa outside the Uginak temple [9,-66] until she gives the whistle (Dofus pour les noobs («La voix des morts»)). INFERRED cell."
-    },
+    {"map": 176422914, "npc": 3724, "cell": 358, "orientation": 3, "criterion": "(Qa=1868&Qo<12458)|Qa=1844|Qf=1844|(PL>149&Qa!1868)", "why": "Nosya la Roa outside the Uginak temple [9,-66] until she gives the whistle (Dofus pour les noobs («La voix des morts»)). INFERRED cell. Also visible for eligible/active/completed quest 1844 at the temple."},
     {
       "map": 179176718,
       "npc": 3724,
@@ -14568,6 +14561,9 @@
     {"npc": 3775, "map": 212730374, "cell": 324, "orientation": 3, "criterion": "Qa=1846&Qo>12264&Qo<12265", "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
     {"npc": 3776, "map": 212730374, "cell": 325, "orientation": 3, "criterion": "Qa=1846&Qo>12264&Qo<12265", "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
     {"npc": 3777, "map": 212730374, "cell": 338, "orientation": 3, "criterion": "Qa=1846&Qo>12265&Qo<12266", "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
-    {"npc": 3778, "map": 212730374, "cell": 339, "orientation": 3, "criterion": "Qa=1846&Qo>12265&Qo<12266", "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."}
+    {"npc": 3778, "map": 212730374, "cell": 339, "orientation": 3, "criterion": "Qa=1846&Qo>12265&Qo<12266", "why": "Quest 1846 (Frais de porc inclus): native catalogue and walkthrough https://www.dofuspourlesnoobs.com/frais-de-porc-inclus.html. Conditional actor cells and dialogue edges inferred; native replay required."},
+    {"npc": 3728, "map": 171967495, "cell": 300, "orientation": 3, "criterion": "Qa=1844&Qo<12197&PO!18641", "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."},
+    {"npc": 3728, "map": 171705867, "cell": 301, "orientation": 3, "criterion": "Qa=1844&Qo<12197&PO!18642", "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."},
+    {"npc": 3728, "map": 171706379, "cell": 300, "orientation": 3, "criterion": "Qa=1844&Qo<12197&PO!18643", "why": "Quest 1844: native 3.6.10.11 quest, NPC, monster and drop catalogue; route cross-checked with https://www.dofuspourlesnoobs.com/le-bout-du-tunnel.html. Unmeasured NPC/landing cells and dialogue graph reconstructed; native replay required."}
   ]
 }

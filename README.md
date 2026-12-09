@@ -639,7 +639,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `██████░░░░` **58%** | 21/36 |
+| Ohwymi | `██████░░░░` **61%** | 22/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -663,8 +663,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.9%** | **868/1976** |
+| **All quests** | **44.0%** | **869/1976** |
 <!-- quest-status:end -->
+
+**Ohwymi native validation (9 December 2026): 22/36 (61%).** Quest 1844 (Le bout du tunnel) restored and validated through all six objectives, four actual combat victories, trophy handover, both passages, final rewards and permanent passage reuse without a duplicate reward. Project coverage **869/1976 (44.0%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
 **Ohwymi native validation (9 December 2026): 21/36 (58%).** Quest 1839 (La cité des truites) validated from acceptance through twenty dropped entrails, item handover, Zigg victory and final reward. Project coverage **868/1976 (43.9%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
