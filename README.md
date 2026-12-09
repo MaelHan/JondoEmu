@@ -640,7 +640,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `██████░░░░` **56%** | 20/36 |
+| Ohwymi | `██████░░░░` **58%** | 21/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -664,8 +664,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.9%** | **867/1976** |
+| **All quests** | **43.9%** | **868/1976** |
 <!-- quest-status:end -->
+
+**Ohwymi native validation (9 December 2026): 21/36 (58%).** Quest 1839 (La cité des truites) validated from acceptance through twenty dropped entrails, item handover, Zigg victory and final reward. Project coverage **868/1976 (43.9%)**. [Native validation report](docs/ohwymi-quest-validation.md).
 
 **Nimaltopia complete (9 December 2026): 7/7 (100%).** Quest 1846 (Frais de porc inclus) reached all 23 native objectives, including the witness investigation, actual victory, provisions exchange, disguise drop and equipment, camp infiltration and final rewards (2,526,971 XP, 39,880 kamas, item 18732 x5). Global coverage **867/1976 (43.9%)**. [Native validation report and caveats](docs/nimaltopia-quest-validation.md).
 
