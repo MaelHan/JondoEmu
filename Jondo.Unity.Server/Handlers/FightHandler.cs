@@ -5072,7 +5072,11 @@ namespace Jondo.Unity.Server.Handlers
                     // the line points. Rainikron's direction glyphs (8918-8921) aim at the board's
                     // corners and lie next to the Minikron; judged from the corner, their state
                     // reached nobody on the glyph.
-                    desde = glifo.Centro >= 0 && glifo.ZoneShape != 'l' ? glifo.Centro : -1;
+                    // Lunorbe's ray covers a line across the board, but its child 14065
+                    // consists of point effects. They belong to the fighter on the ray,
+                    // not the orb at its origin; otherwise no player receives state 1279.
+                    bool lunorbeRay = glifo.Hechizo == 14065 && glifo.Grado == 1;
+                    desde = glifo.Centro >= 0 && glifo.ZoneShape != 'l' && !lunorbeRay ? glifo.Centro : -1;
                 }
                 // Set off by its owner (Trashumancia, Posicion Defensiva), a glyph that hurts goes off
                 // over its ground: "danos inmediatos a todos los enemigos en su interior". Cast on the
@@ -6781,6 +6785,8 @@ namespace Jondo.Unity.Server.Handlers
                                                       bool critico = false, int rondaDelEnganche = -1,
                                                       bool soloAlObjetivo = false, bool conducta = false)
         {
+            filas = Managers.EffectEngine.SelectLunarPhaseRows(caster, hechizo, grado, filas);
+
             // A delayed blow is no blow at the cast: the engine registers it to wait.
             bool EsGolpe(Managers.SpellEffect f)
                 => Managers.EffectEngine.EsDeDano(f.EffectId)
