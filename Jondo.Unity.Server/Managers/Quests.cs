@@ -527,7 +527,7 @@ namespace Jondo.Unity.Server.Managers
         ///
         /// Returns whether anything happened, so the caller knows whether the click was answered.
         /// </remarks>
-        public static async Task<bool> OnInteractiveUsedAsync(GameSession session, long mapId, int elementId, int skillInstanceId = 0)
+        public static async Task<bool> OnInteractiveUsedAsync(GameSession session, long mapId, int elementId, int skillInstanceId = 0, Action<QuestBinding>? completedInspection = null)
         {
             using var context = SessionContext.Push(session);
             var stream = session.Stream;
@@ -679,6 +679,7 @@ namespace Jondo.Unity.Server.Managers
                 if (await CloseSharedAsync(session, binding,
                     () => binding.AfterElement == 0 || SessionContext.State.ElementsUsed.Contains(binding.AfterElement)))
                 {
+                    completedInspection?.Invoke(binding);
                     moved = true;
                     break;
                 }

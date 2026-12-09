@@ -662,10 +662,12 @@ played through.
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `█░░░░░░░░░` **14%** | 1/7 |
-| Archipelago of Scales | `█████░░░░░` **50%** | 3/6 |
+| Archipelago of Scales | `███████░░░` **67%** | 4/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **43.4%** | **858/1976** |
+| **All quests** | **43.5%** | **859/1976** |
 <!-- quest-status:end -->
+
+**Archipelago of Scales (9 December 2026): 4/6 (67%).** Quest 2086 (Plongee dans un bain de sang) completed all 14 native objectives, including inspection, quest-item reading, the escort passage, priest and wave victories, and final rewards of 2,624,999 XP, 43,980 kamas and item 21210 x5. The overlapping skeleton passage was corrected and independently replayed without an unintended map transition. Global coverage **859/1976 (43.5%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 
 **Archipelago of Scales (9 December 2026): 3/6 (50%).** Quest 2090 (Oeufs dans l eau) completed 7/7 objectives in the native client: real repellent preparation, five clutches, final dialogue and persisted reward of 1,312,499 XP, 21,990 kamas and item 21211 x5. Wrong-side input is safely rejected; exact official penalty remains unverified. Global coverage **858/1976 (43.4%)**. [Native validation report](docs/crocuzko-quest-validation.md).
 

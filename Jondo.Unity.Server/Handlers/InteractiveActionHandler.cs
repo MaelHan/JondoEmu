@@ -106,7 +106,9 @@ namespace Jondo.Unity.Server.Handlers
             // tick only once the right explosive goes off.
             if (await TimeExplosivesHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;
 
-            if (await Managers.Quests.OnInteractiveUsedAsync(session, mapId, elementId, skillInstanceId))
+            bool stayOnMap = false;
+            if (await Managers.Quests.OnInteractiveUsedAsync(session, mapId, elementId, skillInstanceId,
+                binding => stayOnMap = binding.StayOnMap))
             {
                 // A statue prayed at no longer offers «Rezar».
                 if (InteractiveWays.Has(mapId, elementId)) await InteractiveWaysHandler.RefreshAsync(session, mapId);
@@ -115,7 +117,7 @@ namespace Jondo.Unity.Server.Handlers
                 // So does a named way: the statue's «Hacia el territorio de los dioses» (48) is what
                 // «La colère des dieux» asks to take, and it leads to the gods' territory
                 // (content/interactives/ways.json); a way that leads nowhere, «Rezar», stays put.
-                if (resolved)
+                if (resolved && !stayOnMap)
                 {
                     if (action.Kind == InteractiveActionKind.Teleport)
                         await TeleportHandler.UseAsync(session, interactive.Element.Id, action.SkillId);
