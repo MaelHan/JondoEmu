@@ -49,6 +49,10 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // Optional linked cooperative controls own only their explicitly configured
+            // native levers. They acknowledge/release every pull and never tick a quest.
+            if (await LinkedPlateCircuits.TryUseAsync(session, mapId, elementId)) return;
+
             // When the upstream readable declares the telescope, its advertised skill instances take precedence.
             if (Readables.Of(mapId, elementId) is not { Views.Length: > 0 } &&
                 await IncarnamViewpointHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;

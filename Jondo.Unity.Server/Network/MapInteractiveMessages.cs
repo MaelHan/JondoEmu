@@ -121,6 +121,24 @@ internal static class MapInteractiveMessages
             if (target.Id != 0 && elements.Any(element => element.ElementId == target.Id))
                 states.Add(Placement(target, 0));
         }
+        // A linked control is explicitly configured with its reviewed native skill/type.
+        // Faces share one window, including the initial placement for a new map visitor.
+        foreach (var lever in LinkedPlateCircuits.LeversOn(mapId))
+        {
+            elements.RemoveAll(element => element.ElementId == lever.Lever);
+            states.RemoveAll(state => state.ElementId == lever.Lever);
+            Add(lever.Lever, lever.Skill, lever.Type);
+        }
+        foreach (var face in LinkedPlateCircuits.FacesOn(mapId))
+            foreach (int id in face.Drawn)
+            {
+                var native = Interactives.ByElementId(mapId, id);
+                if (native.Id == 0) continue;
+                if (!elements.Any(element => element.ElementId == id))
+                    elements.Add(Declaration(id, Interactives.TypeOfGfx(native.Gfx), [], true));
+                states.RemoveAll(state => state.ElementId == id);
+                if (LinkedPlateCircuits.TryState(mapId, id, out int faceState)) states.Add(Placement(native, faceState));
+            }
         return (elements.ToArray(), states.ToArray());
     }
 
@@ -182,6 +200,10 @@ internal static class MapInteractiveMessages
         var skills = visible.Select(action => new InteractiveElementSkill(action.SkillId, action.SkillInstanceId,
             action.SkillNameId == 0 ? null : action.SkillNameId)).ToArray();
         var declaration = Declaration(elementId, interactive.Type, skills, usable, gathering && usable ? 0 : null);
+
+        if (LinkedPlateCircuits.IsGateElement(map, elementId))
+            return (declaration, LinkedPlateCircuits.TryState(map, elementId, out int linkedState)
+                ? Placement(interactive.Element, linkedState) : null);
 
         // A gate that also offers a passage still needs its open/closed placement.
         if (PlateGates.IsGateElement(map, elementId)) return (declaration, Placement(interactive.Element, PlateGates.StateOf(map, elementId)));
