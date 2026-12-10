@@ -179,6 +179,12 @@ namespace Jondo.Unity.Server.Handlers
                     var row = Quests.Bindings?.Of(objective.Id);
                     if (row != null && row.Worn.Any(w => Equipment.HowManyWorn(w.Item) < w.Count)) continue;
 
+                    // Native monster objectives also honour authored prerequisites: generic
+                    // ordering permits talks in any order, but an explicit instruction must
+                    // precede the kill (Valonia2466, talk18656 before dungeon boss18657).
+                    if (row != null && row.AfterObjectives.Any(before =>
+                        !run.Done.Contains(before) && !log.ObjectiveDone(before))) continue;
+
                     // Type 16 wants it done on one particular map. Exact match first; if the kill
                     // was on another room of the same dungeon (boss placed on the wrong hall while
                     // the catalogue still names the real one), credit it anyway.

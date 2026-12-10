@@ -72,6 +72,13 @@ namespace Jondo.Unity.Server.Managers
             /// </summary>
             public int Marks { get; init; }
 
+            /// <summary>Opt-in element encounter that owns its use before any quest click is credited.</summary>
+            public bool BeforeQuest { get; init; }
+
+            /// <summary>The original element use to credit on map return after its persisted victory.
+            /// Only a distinct-element binding is replayed, so reconnects cannot count it twice.</summary>
+            public int WinElement { get; init; }
+
             /// <summary>A mark a lost fight leaves on the character («loseMarks»), as «marks» does for a win.</summary>
             public int LoseMarks { get; init; }
 
@@ -314,6 +321,8 @@ namespace Jondo.Unity.Server.Managers
                 LoseMapId = Long(row, "loseMap"),
                 LoseCellId = (int)Long(row, "loseCell"),
                 Marks = (int)Long(row, "marks"),
+                BeforeQuest = row.TryGetProperty("beforeQuest", out var beforeQuest) && beforeQuest.ValueKind == JsonValueKind.True,
+                WinElement = (int)Long(row, "winElement"),
                 LoseMarks = (int)Long(row, "loseMarks"),
                 WinItems = ItemList(row, "winItems"),
                 ByLevel = row.TryGetProperty("byLevel", out var byLevel) && byLevel.ValueKind == JsonValueKind.True,

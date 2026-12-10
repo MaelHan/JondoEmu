@@ -613,10 +613,17 @@ namespace Jondo.Unity.Server.Managers
                     if (await FollowTrailAsync(session, binding, mapId, elementId)) { moved = true; break; }
                     continue;
                 }
-                // Each distinct element must be collected exactly once, including across relogs.
+                // Some objectives require distinct props even on the same map, and must survive a relog.
                 if (binding.AllElements)
                 {
-                    if (await UseDistinctElementAsync(session, binding, mapId, elementId)) { moved = true; break; }
+                    if (await UseDistinctElementAsync(session, binding, mapId, elementId))
+                    {
+                        if (Log?.ObjectiveDone(binding.ObjectiveId) == true) completedInspection?.Invoke(binding);
+                        else continuedInspection?.Invoke(binding);
+                        await ReleaseInspectionAsync(session, binding, mapId, elementId, skillInstanceId);
+                        moved = true;
+                        break;
+                    }
                     continue;
                 }
                 // One item per element, up to the row's count: a leaf from each of the four bushes.
@@ -829,7 +836,8 @@ namespace Jondo.Unity.Server.Managers
         /// </summary>
         private static async Task<bool> UseDistinctElementAsync(GameSession session, QuestBinding binding, long mapId, int elementId)
         {
-            if (!InHand(binding) || binding.Requires.Any(r => Equipment.HowMany(r.Item) < r.Count)) return false;
+            if (!InHand(binding) || binding.Requires.Any(r => Equipment.HowMany(r.Item) < r.Count)
+                || binding.Worn.Any(w => Equipment.HowManyWorn(w.Item) < w.Count)) return false;
             var run = Log?.Run(binding.QuestId);
             if (run == null) return false;
             var elements = binding.Elements.Distinct().OrderBy(e => e.MapId).ThenBy(e => e.ElementId).ToArray();
