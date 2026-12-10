@@ -639,7 +639,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `█████████░` **86%** | 31/36 |
+| Ohwymi | `█████████░` **89%** | 32/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -663,10 +663,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **44.4%** | **878/1976** |
+| **All quests** | **44.5%** | **879/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (10 December 2026): 31/36 (86%).** Project coverage **878/1976 (44.4%)**. The validated1831 ending now preserves Mahandos's native next-quest offer under its original prerequisite and level criterion; no quest is recounted.
+**Ohwymi native validation (10 December 2026): 32/36 (89%).** Project coverage **879/1976 (44.5%)**. Quest 1817 is newly validated through native objectives and measured rewards; quest 1816 is corrected and fully replayed without being counted again.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

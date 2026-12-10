@@ -273,7 +273,55 @@ namespace Jondo.Unity.Tests.Quests
             var required = binding.Requires.Where(r => r.Item == objective.ItemId).ToArray();
             return objective.ItemCount > 0 && required.Length == 1
                 && required[0].Count == objective.ItemCount
-                && binding.SpendsRequired == objective.ConsumesItems;
+                && (binding.SpendsRequired == objective.ConsumesItems || ReturnsWillfreysShownDaggers(objective, binding));
+        }
+
+        // Native11900 is "show the used daggers", but its final native reply30671
+        // explicitly returns them. Keep that documented return exact, without relaxing
+        // consumption for any other show-item objective.
+        private static bool ReturnsWillfreysShownDaggers(QuestObjective objective, QuestBinding binding)
+            => objective.Id == 11900 && objective.TypeId == QuestCatalogue.ShowItems
+                && objective.NpcId == 3592 && objective.MapId == 173938178
+                && objective.ItemId == 18414 && objective.ItemCount == 1
+                && binding.QuestId == 1816 && binding.ObjectiveId == 11900
+                && binding.Kind == QuestBindingKind.Reply && binding.NpcId == 3592
+                && binding.MapId == 173938178 && !binding.OverridesMap
+                && binding.Replies.SequenceEqual(new[] { 30671 })
+                && binding.AfterObjectives.SequenceEqual(new[] { 11899 })
+                && binding.Requires.Count == 1 && binding.Requires[0] == (18414, 1)
+                && binding.SpendsRequired && !binding.OnlyGives && binding.Gives.Count == 0
+                && binding.Worn.Count == 0 && binding.Starts == 0 && binding.ThenStarts == 0
+                && binding.ShowsNpc == 0 && binding.SpawnsMonster == 0;
+
+        [Fact]
+        public void Willfreys_show_then_return_exception_is_bounded_to_the_exact_native_handover()
+        {
+            var objective = new QuestObjective { Id = 11900, TypeId = QuestCatalogue.ShowItems,
+                MapId = 173938178, Parameters = new[] { 3592, 18414, 1 } };
+            QuestBinding Reply(int quest = 1816, int objectiveId = 11900, int npc = 3592,
+                long map = 173938178, int reply = 30671, int item = 18414, int count = 1,
+                int after = 11899, bool overrides = false, bool extra = false) => new()
+            {
+                Kind = QuestBindingKind.Reply, QuestId = quest, ObjectiveId = objectiveId,
+                NpcId = npc, MapId = map, Replies = new[] { reply }, AfterObjectives = new[] { after },
+                Requires = extra ? new[] { (item, count), (18415, 1) } : new[] { (item, count) },
+                SpendsRequired = true, OverridesMap = overrides,
+            };
+            long[] offered = { 30671, 30672 };
+            Assert.True(PreservesNativeNpcObjective(objective, Reply(), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(quest: 1817), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(objectiveId: 11901), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(npc: 3593), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(map: 173938179), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(reply: 30672), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(item: 18415), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(count: 2), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(after: 11898), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(overrides: true), offered));
+            Assert.False(PreservesNativeNpcObjective(objective, Reply(extra: true), offered));
+            Assert.False(PreservesNativeNpcObjective(new QuestObjective { Id = 11901,
+                TypeId = QuestCatalogue.ShowItems, MapId = 173938178,
+                Parameters = new[] { 3592, 18414, 1 } }, Reply(), offered));
         }
 
         // Some multi-NPC objectives intentionally expose no client reply id: a dialogue
