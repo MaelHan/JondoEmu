@@ -6,6 +6,7 @@ Le kit distribue un lanceur autonome et les deux modules de démarrage. Il ne di
 
 - `build-pts-release.ps1`, `package-pts-release.py` et `BUILD-RELEASE.md` : compilation depuis un commit complet et isolé.
 - `package-pts-portable.py` : assemblage du ZIP joueurs depuis cette compilation.
+- `test-portable-guard.ps1` : sept contrôles ciblés du refus d'un autre launcher, sans démarrage ni accès au profil.
 - `portable-templates/Lancer-PTS.ps1.in`, `Lancer-PTS.cmd.in` et `LIRE-MOI.txt.in` : scripts et notice distribués.
 - `inspect-dotnet-bundle.py` : inspection en lecture seule du bundle .NET Windows, sans lancer l'application.
 - `GUIDE-JOUEUR-PTS.md` : texte prêt à envoyer pour la version actuellement publiée.
@@ -50,11 +51,11 @@ Le dossier racine `DofusInfinite-PTS/` contient seulement :
 7. `LIRE-MOI.txt`
 8. `release.json`
 
-Cette liste est explicite. Même si le kit a déjà servi à un test natif, les logs, caches et profils ne sont pas aspirés dans le ZIP. Les liens de fichiers sont refusés. L'assembleur relit le ZIP, vérifie son CRC et toutes les tailles/empreintes, puis produit `manifest-pts-windows.json` avec le SHA-256 de l'archive.
+Cette liste est explicite. Même si le kit a déjà servi à un test natif, les logs, caches et profils ne sont pas aspirés dans le ZIP. Les liens de fichiers sont refusés. L'assembleur relit le ZIP, vérifie son CRC et toutes les tailles/empreintes, puis produit `manifest-pts-windows.json` (ou `manifest-pts-windows-rN.json` pour une révision supérieure à 1) avec le SHA-256 de l'archive.
 
 ## Premier lancement et profil
 
-Le joueur extrait tout le ZIP puis ouvre `Lancer-PTS.cmd`. L'adresse HTTPS et le français sont déjà préparés ; aucun fichier de configuration à éditer.
+Le joueur extrait tout le ZIP, ferme les autres lanceurs Jondo puis ouvre `Lancer-PTS.cmd`. L'adresse HTTPS et le français sont déjà préparés ; aucun fichier de configuration à éditer.
 
 Le profil est `%LOCALAPPDATA%\DofusInfinite\PTS`. Au premier lancement, le script le crée. Aux lancements suivants, il préserve les comptes mémorisés, leur clé locale et le chemin du client. Le profil demeure hors du ZIP et survit à son extraction dans un autre dossier. La langue n'est initialisée que lorsqu'elle est absente ; l'adresse du PTS est imposée à chaque lancement.
 
@@ -74,9 +75,30 @@ La correction PowerShell 5.1 de remplacement atomique utilise `[NullString]::Val
 
 Après validation, transférer le ZIP versionné et son manifeste dans `/var/www/dofus-pts-public/downloads/`, comparer les SHA-256 côté serveur et vérifier le téléchargement HTTPS. Actualiser le lien exact de la page et du guide joueur. Ne pas joindre de profil de test.
 
-Version publiée au 10 décembre 2026 : `pts-20261210-tls-c731cbaffc8b`, commit `c731cbaffc8b7005662b0783703369bba5799c70`.
+Version applicative publiée au 10 décembre 2026 : `pts-20261210-tls-c731cbaffc8b`, commit applicatif `c731cbaffc8b7005662b0783703369bba5799c70`, révision du packaging **r2**.
 
-- ZIP : `DofusInfinite-PTS-20261210-tls-c731cbaffc8b-win-x64.zip`.
-- Taille : 54 770 469 octets.
-- SHA-256 : `2d30ead77d8d5a654e97a0a4ce621dcc08adae069dd49b16e478ba316bde09f8`.
+- ZIP : `DofusInfinite-PTS-20261210-tls-c731cbaffc8b-r2-win-x64.zip`.
+- Taille : 54 771 388 octets.
+- SHA-256 : `ded6406369c3f40febd30e0500f670cf4d2bc4d0d542bff7cb2d515828365ded`.
 - Build : 8 442 tests réussis, zéro échec et zéro ignoré, d'après les trois journaux de tests conservés sous `PTS-build/c731cbaffc8b/logs/`.
+
+## Révision r2 du packaging : conflit avec un ancien launcher
+
+Un launcher Jondo déjà ouvert utilise le même mutex Windows que le kit PTS. Ouvrir le kit pouvait donc réactiver l'ancien launcher installé dans Program Files, qui ne prend pas en charge ce profil HTTPS.
+
+Le script r2 vérifie les processus Jondo de la même session Windows **avant d'écrire le profil ou de lancer l'application**. Une instance provenant d'un autre dossier bloque avec son PID, son chemin et une demande claire de fermeture. Aucun processus n'est arrêté. Une instance du même kit reste activable normalement ; une autre session Windows est ignorée. Un chemin inaccessible bloque avec le PID au lieu de supposer qu'il s'agit du bon kit. `-PrepareOnly` reste disponible sans démarrage.
+
+La révision r2 modifie les scripts, la notice et les métadonnées ; elle réutilise exactement les binaires c731 validés. Le commit `source_commit` identifie l'application. `packaging_revision: 2` identifie cette révision de distribution. Aucune recompilation ni relance de la suite applicative n'a été nécessaire.
+
+Pour réassembler une révision de packaging, conserver les paramètres du build applicatif et fournir :
+
+```powershell
+--packaging-revision 2
+--archive-name DofusInfinite-PTS-20261210-tls-c731cbaffc8b-r2-win-x64.zip
+```
+
+Ces arguments s'ajoutent à l'appel complet de l'assembleur ; utiliser un **nouveau dossier de kit**, par exemple `portable/pts-20261210-tls-c731cbaffc8b-r2/DofusInfinite-PTS`. L'assembleur écrit `manifest-pts-windows-r2.json`. L'ancien ZIP et son manifeste restent inchangés.
+
+Les sept contrôles de `test-portable-guard.ps1` couvrent absence d'instance, même kit, casse du chemin, ancien launcher, autre session, chemin inaccessible et mélange de processus. Ils chargent seulement la fonction de contrôle. Le passage du vrai launcher ouvert depuis `D:\DofusInfinite\PTS-Joueurs` a également été vérifié sans l'exécuter à nouveau.
+
+La copie stable `D:\DofusInfinite\PTS-Joueurs` a reçu uniquement `Lancer-PTS.ps1`, `Lancer-PTS.cmd`, `LIRE-MOI.txt` et `release.json`. Son EXE c731 en cours d'exécution et son profil n'ont pas été modifiés.
