@@ -162,3 +162,17 @@ The initial defense roster/ally is sourced; exact turn delays were undocumented.
 The publication adds only the selected1829 dialogue branches, eight conditional placements, nineteen bindings and seven fight triggers. Eole and Mahandos retain every pre-existing branch. The sole official-actor change appends the active1829 clause to Mahandos3678 on174854152; cell300 and the pre-existing criterion are preserved. Supplemental cells are reconstruction placements, not claimed official captures. The dedicated client ran in the background with QA hub travel and elevated combat statistics; ordinary-level balance is not established. Quest1829 receives one new coverage credit; its already-counted prerequisite1807 is not recounted.
 
 Area coverage: 30/36; project coverage: 877/1976.
+
+## Quest 1831: Le mystere des vers
+
+Native QA (Paris): 2026-12-10T01:48:35 to 2026-12-10T01:54:42. All 18 objectives and persisted completion follow the latest native acceptance. Measured reward: 4711727 XP, 64560 kamas and 3 x item18566; the completed Mahandos conversation paid nothing again.
+
+The native route includes Sedierta's rescue against the configured Masticroc4729 and Morsquale4730, four distinct sample interactions and one-item receipts, their exact four-item handover, real admission to the five-room Pere Ver dungeon and five actual victories. The boss4726 provided suc18534 through its native drop; the authored post-boss exit175903232 and guardian reply31737 were used before returning it. The transformed Gobball4746 encounter was won with an observed allied actor; its authored ally is Sedierta4769. Template identities for these two scripted rosters are configured, while the proof independently observes hostile/allied actor IDs and teams. These are two scripted encounters and five dungeon battles, not five different fights merely because five reply triggers are authored.
+
+Bento18346 was received through the native dialogue and observed in follower slot27. The escort used 22 consecutive actual client map transitions from173277700 to174852100 with the follower retained at each step, then the handover removed him. No privileged move into the escort destination, quest-item grant, objective grant or direct reward grant is part of this replay. The four sample graphics and source maps come from the native catalogue; additional NPC and landing cells are inferred restoration placements. The dungeon exit map and keeper dialogue are native, while arrival428 and keeper300 are inferred walkable positions. The client ran in the background with QA travel between independent hubs and elevated combat statistics; ordinary-level balance is not established.
+
+QA supplied the recorded ordinary dungeon key18552; actual admission and any key consumption are recorded separately. No quest object was supplied.
+
+Only the selected 1831 dialogue branches, six placements, ten bindings, five scripted-fight reply triggers and dungeon102 exit are added. Existing Mahandos1829/1832/1833 branches and other quests are preserved. Quest1831 receives one new coverage credit; its already-validated prerequisite1829 is not counted again. Sources are the local native quest/item/NPC/dungeon catalogues and the route guides https://www.dofuspourlesnoobs.com/le-mystere-des-vers.html and https://dofus.jeuxonline.info/article/14282/quetes-saharach-deuxieme-partie.
+
+Area coverage: 31/36; project coverage: 878/1976.
