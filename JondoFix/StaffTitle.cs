@@ -1,8 +1,12 @@
 using System;
+using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using Il2CppCore.DataCenter;
 using Il2CppCore.DataCenter.Metadata.Appearance;
 using Il2CppCore.Localization.Utils;
+using Il2CppCore.Localization;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Jondo.Shared;
 using MelonLoader;
 
@@ -13,7 +17,26 @@ namespace JondoFix
     internal static class StaffTitle
     {
         private static bool _warned;
+        private static bool _nameResolved;
         internal static bool Registered { get; private set; }
+
+        // IL2CPP inlines the lower LocalizationAccessor on several native call paths.
+        // Resolve the reserved key at the public facade too, before search/sort/tooltip use it.
+        internal static bool ResolveName(string key, ref string value)
+        {
+            if (!JondoFixMod.UseLocalRedirect || key != InfiniteStaffCosmetics.TitleNameKey) return false;
+            value = InfiniteStaffCosmetics.TitleName;
+            if (!_nameResolved)
+            {
+                _nameResolved = true;
+                MelonLogger.Msg("[JondoFix] Staff title name resolved through LocalizedStringUtilities.");
+            }
+            return true;
+        }
+
+        internal static bool ResolveName(long key, ref string value)
+            => key == InfiniteStaffCosmetics.TitleNameId
+                && ResolveName(InfiniteStaffCosmetics.TitleNameKey, ref value);
 
         private static void Postfix(TitlesDataRoot __result)
         {
@@ -85,5 +108,44 @@ namespace JondoFix
             __result = true;
             return false;
         }
+    }
+
+    // Patch only actual native overloads. The extra System.String[] overloads in the
+    // interop assembly are generated managed conveniences, not independent native methods.
+    [HarmonyPatch]
+    internal static class StaffTitleStringFacade
+    {
+        private static IEnumerable<MethodBase> TargetMethods()
+        {
+            var type = typeof(LocalizedStringUtilities);
+            yield return AccessTools.Method(type, "Localized", new[] { typeof(string) });
+            yield return AccessTools.Method(type, "Localized", new[] { typeof(string), typeof(Il2CppStringArray) });
+            yield return AccessTools.Method(type, "GetLocalized", new[] { typeof(string) });
+            yield return AccessTools.Method(type, "GetLocalized", new[] { typeof(string), typeof(Il2CppStringArray) });
+        }
+
+        private static bool Prefix(string __0, ref string __result)
+            => !StaffTitle.ResolveName(__0, ref __result);
+    }
+
+    [HarmonyPatch]
+    internal static class StaffTitleIntegerFacade
+    {
+        private static IEnumerable<MethodBase> TargetMethods()
+        {
+            var type = typeof(LocalizedStringUtilities);
+            yield return AccessTools.Method(type, "GetLocalized", new[] { typeof(int) });
+            yield return AccessTools.Method(type, "GetLocalized", new[] { typeof(int), typeof(Il2CppStringArray) });
+        }
+
+        private static bool Prefix(int __0, ref string __result)
+            => !StaffTitle.ResolveName(__0, ref __result);
+    }
+
+    [HarmonyPatch(typeof(LocalizedStringUtilities), "GetLocalized", new[] { typeof(uint) })]
+    internal static class StaffTitleUnsignedFacade
+    {
+        private static bool Prefix(uint __0, ref string __result)
+            => !StaffTitle.ResolveName(__0, ref __result);
     }
 }
