@@ -14761,8 +14761,16 @@
       "map": 223346688,
       "cell": 148,
       "orientation": 3,
-      "criterion": "Qa=2471&Qo>18757&Qo<18711",
+      "criterion": "(Qa=2471&Qo>18757&Qo<18711)|((Qf=2471&Qa!2472&Qf!2472)|Qa=2472)",
       "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+    },
+    {
+      "npc": 6849,
+      "map": 223085059,
+      "cell": 329,
+      "orientation": 3,
+      "criterion": "Qa=2472&Qo<18713",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Supplemental placement is a native walkable cell, not a captured official NPC cell."
     }
   ]
 }

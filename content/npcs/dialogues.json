@@ -134820,6 +134820,14 @@
       "opening": 51666,
       "openings": [
         {
+          "canStart": 2472,
+          "message": 51666
+        },
+        {
+          "quest": 2472,
+          "message": 51666
+        },
+        {
           "quest": 2471,
           "message": 51666,
           "objective": 18757,
@@ -134849,11 +134857,263 @@
               "quest": 2471,
               "afterObjective": 18757,
               "beforeObjective": 18711
+            },
+            {
+              "reply": 69359,
+              "beforeQuest": 2472,
+              "criterion": "Qf=2471",
+              "startsQuest": 2472,
+              "params": [
+                [
+                  34,
+                  2472
+                ]
+              ],
+              "teleport": 227278848
+            },
+            {
+              "reply": 69359,
+              "quest": 2472,
+              "criterion": "Qa=2472",
+              "teleport": 227278848
+            },
+            {
+              "reply": 69360,
+              "quest": 2472
             }
           ]
         }
       ],
-      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed."
+    },
+    {
+      "npc": 6849,
+      "map": 223085059,
+      "opening": 51549,
+      "openings": [
+        {
+          "quest": 2472,
+          "message": 51554,
+          "objective": 18712,
+          "pending": 18713
+        },
+        {
+          "quest": 2472,
+          "message": 51549,
+          "pending": 18712
+        }
+      ],
+      "lines": [
+        {
+          "message": 51549,
+          "choices": [
+            {
+              "reply": 69178,
+              "quest": 2472,
+              "next": 51550,
+              "beforeObjective": 18712
+            }
+          ]
+        },
+        {
+          "message": 51550,
+          "choices": [
+            {
+              "reply": 69177,
+              "quest": 2472,
+              "next": 51551,
+              "beforeObjective": 18712
+            }
+          ]
+        },
+        {
+          "message": 51551,
+          "choices": [
+            {
+              "reply": 69176,
+              "quest": 2472,
+              "next": 51552,
+              "beforeObjective": 18712
+            }
+          ]
+        },
+        {
+          "message": 51552,
+          "choices": [
+            {
+              "reply": 69175,
+              "quest": 2472,
+              "next": 51553,
+              "beforeObjective": 18712
+            }
+          ]
+        },
+        {
+          "message": 51553,
+          "choices": [
+            {
+              "reply": 69174,
+              "quest": 2472,
+              "next": 51554,
+              "beforeObjective": 18712,
+              "completes": 18712,
+              "params": [
+                [
+                  30,
+                  18712
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51554,
+          "choices": [
+            {
+              "reply": 69173,
+              "quest": 2472,
+              "afterObjective": 18712,
+              "beforeObjective": 18713
+            },
+            {
+              "reply": 69172,
+              "quest": 2472,
+              "afterObjective": 18712,
+              "beforeObjective": 18713
+            }
+          ]
+        }
+      ],
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed."
+    },
+    {
+      "npc": 6847,
+      "map": 225185794,
+      "opening": 51562,
+      "openings": [
+        {
+          "quest": 2472,
+          "message": 51562,
+          "objective": 18722,
+          "pending": 18723
+        }
+      ],
+      "lines": [
+        {
+          "message": 51562,
+          "choices": [
+            {
+              "reply": 69192,
+              "quest": 2472,
+              "next": 51563,
+              "afterObjective": 18722,
+              "beforeObjective": 18723
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51563,
+          "choices": [
+            {
+              "reply": 69191,
+              "quest": 2472,
+              "next": 51564,
+              "afterObjective": 18722,
+              "beforeObjective": 18723
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51564,
+          "choices": [
+            {
+              "reply": 69190,
+              "quest": 2472,
+              "next": 51565,
+              "afterObjective": 18722,
+              "beforeObjective": 18723,
+              "criterion": "PO=27727"
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51565,
+          "choices": [
+            {
+              "reply": 69189,
+              "quest": 2472,
+              "next": 51566,
+              "afterObjective": 18722,
+              "beforeObjective": 18723
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51566,
+          "choices": [
+            {
+              "reply": 69188,
+              "quest": 2472,
+              "next": 51567,
+              "afterObjective": 18722,
+              "beforeObjective": 18723
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51567,
+          "choices": [
+            {
+              "reply": 69187,
+              "quest": 2472,
+              "next": 51568,
+              "afterObjective": 18722,
+              "beforeObjective": 18723
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        },
+        {
+          "message": 51568,
+          "choices": [
+            {
+              "reply": 69186,
+              "quest": 2472,
+              "afterObjective": 18722,
+              "beforeObjective": 18723,
+              "completes": 18723,
+              "params": [
+                [
+                  30,
+                  18723
+                ]
+              ],
+              "criterion": "PO=27727"
+            },
+            {
+              "reply": 69193
+            }
+          ]
+        }
+      ],
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed."
     }
   ]
 }

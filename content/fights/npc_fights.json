@@ -3763,6 +3763,98 @@
       "defeatFree": true,
       "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Two native Flamme crépitante7282 are visible in guide screenshot10a24. Winning or losing is accepted by18698; active Flamiche350 remains mandatory.",
       "activeSpell": 350
+    },
+    {
+      "npc": 6849,
+      "map": 223085059,
+      "reply": 69173,
+      "type": 4,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7230,
+          "grade": 1
+        },
+        {
+          "monster": 7230,
+          "grade": 1
+        },
+        {
+          "monster": 7232,
+          "grade": 1
+        },
+        {
+          "monster": 7232,
+          "grade": 1
+        },
+        {
+          "monster": 7232,
+          "grade": 1
+        },
+        {
+          "monster": 7233,
+          "grade": 1
+        },
+        {
+          "monster": 7233,
+          "grade": 1
+        },
+        {
+          "monster": 7233,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2472&Qo>18712&Qo<18713",
+      "marks": -2472001,
+      "winMap": 227279872,
+      "winCell": 315,
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Eight-member composition matched to guide image10b12 and native looks. Forest awakening follows an actual victory, never a dialogue-only completion."
+    },
+    {
+      "map": 227280644,
+      "enter": true,
+      "type": 4,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7242,
+          "grade": 1
+        },
+        {
+          "monster": 7243,
+          "grade": 1
+        },
+        {
+          "monster": 7243,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2472&Qo>18713&Qo<18715&Ue!-2472002",
+      "marks": -2472002,
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. One Barbrule and two Zombrules observed in guide images10b18/10b25; native level190 versions, no altered resistances or drop grants."
+    },
+    {
+      "map": 227280132,
+      "enter": true,
+      "type": 4,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7242,
+          "grade": 1
+        },
+        {
+          "monster": 7243,
+          "grade": 1
+        },
+        {
+          "monster": 7243,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2472&Qo>18713&Qo<18715&Ue=-2472002&Ue!-2472003",
+      "marks": -2472003,
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. One Barbrule and two Zombrules observed in guide images10b18/10b25; native level190 versions, no altered resistances or drop grants."
     }
   ]
 }

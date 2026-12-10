@@ -2789,6 +2789,39 @@
       "toMap": 226492929,
       "toCell": 436,
       "why": "Restores the public Forgelance temple entrance: current Unity world-graph.asset vertex7447 to6869 explicitly names element529079, source cell468, skill184, destination226492929 and an empty criterion. Native interactive_elements gives gfx69821. The native reverse edge goes west from226492929 cell434 to223481613. Arrival cell436 is a nearby native-walkable reconstruction; the graph does not provide the arrival cell. Type-1 uses TeleportContent.DefaultType for a generic passage, not an official captured type for this door. No class or quest restriction is added."
+    },
+    {
+      "map": 223216145,
+      "element": 529181,
+      "cell": 166,
+      "gfx": 44035,
+      "type": -1,
+      "skill": 184,
+      "toMap": 225313792,
+      "toCell": 398,
+      "why": "Current installed Unity world-graph.asset explicitly gives source map223216145, source cell166, element529181, skill184, empty criterion and destination map225313792. Native interactive_elements gives gfx44035. Display type-1 is the generic TeleportContent default, not a captured type. Arrival cell398 is a reconstructed native-walkable landing; the graph supplies no arrival cell. Native replay is still required."
+    },
+    {
+      "map": 223217160,
+      "element": 529292,
+      "cell": 452,
+      "gfx": 71169,
+      "type": -1,
+      "skill": 184,
+      "toMap": 223217169,
+      "toCell": 165,
+      "why": "Current installed Unity world-graph.asset explicitly gives source map223217160, source cell452, element529292, skill184, empty criterion and destination map223217169. Native interactive_elements gives gfx71169. Display type-1 is the generic TeleportContent default, not a captured type. Arrival cell165 is a reconstructed native-walkable landing; the graph supplies no arrival cell. Native replay is still required. This authored override replaces legacy WorldGraph-2.73 skill114/type0 and an unwalkable reverse-element landing; it does not edit the database."
+    },
+    {
+      "map": 223217169,
+      "element": 529293,
+      "cell": 152,
+      "gfx": 71171,
+      "type": -1,
+      "skill": 184,
+      "toMap": 223217160,
+      "toCell": 438,
+      "why": "Current installed Unity world-graph.asset explicitly gives source map223217169, source cell152, element529293, skill184, empty criterion and destination map223217160. Native interactive_elements gives gfx71171. Display type-1 is the generic TeleportContent default, not a captured type. Arrival cell438 is a reconstructed native-walkable landing; the graph supplies no arrival cell. Native replay is still required. This authored override replaces legacy WorldGraph-2.73 skill114/type0 and an unwalkable reverse-element landing; it does not edit the database."
     }
   ]
 }

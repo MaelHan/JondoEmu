@@ -662,13 +662,13 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `████░░░░░░` **38%** | 6/16 |
-| **All quests** | **44.9%** | **888/1976** |
+| Archipelago of Valonia | `████░░░░░░` **44%** | 7/16 |
+| **All quests** | **45.0%** | **889/1976** |
 <!-- quest-status:end -->
 
-**Valonia native validation (10 December 2026): 6/16 (38%).** Quest 2471 adds one validation after selected Flamiche, the real two-minute reading, Nascherite’s required losing phase, three forge interactions, departure, measured rewards and zero repeated payout. Three duplicate NPC placements and the missing temple entrance were corrected during the preserved native attempt. One Ardonite was supplied as an explicit test fixture; its natural acquisition was not tested. Earlier 2463–2468 proofs, including the ordinary key fixture, remain in the [native validation report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 7/16 (44%).** Quest 2472 adds one validation through all ten objectives, three scripted encounters, the real disguise fight and five Bastion dungeon victories. The original forged amulet is retained through its native use, the cage is shown, the reward is measured and a fresh repeat pays nothing. One ordinary dungeon key was supplied as an explicit native QA fixture; its natural acquisition was not tested. Earlier validations and their limits remain in the [native validation report](docs/valonia-quest-validation.md).
 
-**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **888/1976 (44.9%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
+**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **889/1976 (45.0%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

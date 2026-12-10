@@ -17687,6 +17687,124 @@
         }
       ],
       "thenStarts": 2472
+    },
+    {
+      "quest": 2472,
+      "objective": 18712,
+      "kind": "reply",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "map": 223085059,
+      "npc": 6849,
+      "replies": [
+        69174
+      ]
+    },
+    {
+      "quest": 2472,
+      "objective": 18713,
+      "kind": "beat",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "map": 223085059,
+      "afterObjectives": [
+        18712
+      ],
+      "monsters": [
+        7230,
+        7232,
+        7233
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2472,
+      "objective": 18715,
+      "kind": "objectives",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "afterObjectives": [
+        18713
+      ],
+      "criterion": "Ue=-2472002&Ue=-2472003&PO=27727"
+    },
+    {
+      "quest": 2472,
+      "objective": 18716,
+      "kind": "enter",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "map": 223085059,
+      "afterObjectives": [
+        18715
+      ]
+    },
+    {
+      "quest": 2472,
+      "objective": 18717,
+      "kind": "objectives",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "afterObjectives": [
+        18716
+      ],
+      "criterion": "PB=1027&(POE27639,1|POE27640,1|POE27641,1|POE27642,1)"
+    },
+    {
+      "quest": 2472,
+      "objective": 18718,
+      "kind": "objectives",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "afterObjectives": [
+        18717
+      ],
+      "criterion": "Pm=223217169&(POE27639,1|POE27640,1|POE27641,1|POE27642,1)"
+    },
+    {
+      "quest": 2472,
+      "objective": 18719,
+      "kind": "objectives",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "afterObjectives": [
+        18718
+      ],
+      "criterion": "Pm=225313792&(POE27639,1|POE27640,1|POE27641,1|POE27642,1)"
+    },
+    {
+      "quest": 2472,
+      "objective": 18721,
+      "kind": "objectives",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "afterObjectives": [
+        18719
+      ],
+      "criterion": "Pm=225181696&(POE27639,1|POE27640,1|POE27641,1|POE27642,1)"
+    },
+    {
+      "quest": 2472,
+      "objective": 18722,
+      "kind": "order",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "map": 225185792,
+      "afterObjectives": [
+        18721
+      ]
+    },
+    {
+      "quest": 2472,
+      "objective": 18723,
+      "kind": "reply",
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed.",
+      "map": 225185794,
+      "afterObjectives": [
+        18722
+      ],
+      "npc": 6847,
+      "replies": [
+        69186
+      ],
+      "requires": [
+        {
+          "item": 27727,
+          "count": 1
+        }
+      ],
+      "spends": false
     }
   ]
 }
