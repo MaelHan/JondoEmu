@@ -52,7 +52,10 @@ def main():
     parser.add_argument("--source-sha", required=True)
     parser.add_argument("--endpoint", required=True)
     parser.add_argument("--archive-name", required=True)
+    parser.add_argument("--packaging-revision", type=int, default=1)
     args = parser.parse_args()
+    if not 1 <= args.packaging_revision <= 9999:
+        raise ValueError("Packaging revision must be an integer between 1 and 9999")
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}", args.version):
         raise ValueError("Invalid release version")
     if not re.fullmatch(r"[a-f0-9]{40}", args.source_sha):
@@ -84,8 +87,10 @@ def main():
         content = (templates / (filename + ".in")).read_bytes()
         content = content.replace(b"__PTS_ENDPOINT__", authority.encode("ascii"))
         content = content.replace(b"__PTS_VERSION__", args.version.encode("ascii"))
+        content = content.replace(b"__PTS_PACKAGING_REVISION__", str(args.packaging_revision).encode("ascii"))
         write_if_new(kit / filename, content)
     metadata = {"version": args.version, "source_commit": args.source_sha, "endpoint": authority,
+                "packaging_revision": args.packaging_revision,
                 "kind": "portable-windows-launcher", "game_client_included": False,
                 "profile": "%LOCALAPPDATA%/DofusInfinite/PTS"}
     write_if_new(kit / "release.json", (json.dumps(metadata, indent=2) + "\n").encode("utf-8"))
@@ -121,7 +126,11 @@ def main():
     manifest = {**metadata, "platform": "win-x64", "full": archive.name,
                 "archive_sha256": digest(archive), "archive_bytes": archive.stat().st_size,
                 "entry_point": "DofusInfinite-PTS/Lancer-PTS.cmd", "files": files}
-    manifest_path = release / "manifest-pts-windows.json"
+    manifest_name = ("manifest-pts-windows.json" if args.packaging_revision == 1
+                     else f"manifest-pts-windows-r{args.packaging_revision}.json")
+    manifest_path = release / manifest_name
+    if manifest_path.exists():
+        raise FileExistsError("A versioned manifest already exists: " + str(manifest_path))
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"archive": str(archive), "manifest": str(manifest_path),
                       "sha256": manifest["archive_sha256"], "bytes": manifest["archive_bytes"],

@@ -11,6 +11,34 @@ $launcher = Join-Path $kitRoot 'Jondo Emulator Launcher.exe'
 if (-not (Test-Path -LiteralPath $launcher) -or -not (Test-Path -LiteralPath (Join-Path $kitRoot '.jondo-root'))) {
     throw 'Extraire tout le ZIP PTS avant de lancer Lancer-PTS.cmd.'
 }
+
+function Assert-PtsLauncherSession {
+    param([Parameter(Mandatory=$true)][string] $ExpectedLauncher)
+    $expectedPath = [IO.Path]::GetFullPath($ExpectedLauncher)
+    $sessionId = [Diagnostics.Process]::GetCurrentProcess().SessionId
+    $conflicts = @()
+    $runningLaunchers = @(Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($expectedPath)) -ErrorAction SilentlyContinue)
+    foreach ($running in $runningLaunchers) {
+        if ($running.SessionId -ne $sessionId) { continue }
+        $runningPath = ''
+        try { $runningPath = $running.Path } catch { }
+        if (-not [string]::IsNullOrWhiteSpace($runningPath) -and
+            [IO.Path]::GetFullPath($runningPath).Equals($expectedPath,[StringComparison]::OrdinalIgnoreCase)) {
+            continue
+        }
+        $displayPath = if ([string]::IsNullOrWhiteSpace($runningPath)) { 'chemin inaccessible' } else { $runningPath }
+        $conflicts += ('PID ' + $running.Id + ' : ' + $displayPath)
+    }
+    if ($conflicts.Count -gt 0) {
+        throw ("Un autre lanceur Jondo est deja ouvert dans cette session Windows. Ferme-le, puis relance Lancer-PTS.cmd." +
+            [Environment]::NewLine + ($conflicts -join [Environment]::NewLine) +
+            [Environment]::NewLine + "Le PTS n'a pas ete demarre. Aucun processus n'a ete ferme automatiquement.")
+    }
+}
+# A second launcher uses the application's shared mutex and would activate the wrong installation.
+# Preparing a profile alone never activates a launcher and does not need this check.
+if (-not $PrepareOnly) { Assert-PtsLauncherSession -ExpectedLauncher $launcher }
+
 $profileRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'DofusInfinite\PTS'
 $profileRoot = [IO.Path]::GetFullPath($profileRoot)
 $configDirectory = Join-Path $profileRoot 'Roaming\Jondo'

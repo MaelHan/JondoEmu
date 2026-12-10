@@ -1,18 +1,24 @@
 DOFUS INFINITE — SERVEUR DE TEST PUBLIC (PTS)
-Version : __PTS_VERSION__
+Version de l'application : __PTS_VERSION__
+Révision du kit : r__PTS_PACKAGING_REVISION__
 
 Ce kit contient le lanceur Windows et ses deux modules requis.
-LE JEU DOFUS N’EST PAS INCLUS.
+LE JEU DOFUS ET MELONLOADER NE SONT PAS INCLUS.
 Il faut un client Dofus compatible avec ce PTS, avec MelonLoader déjà installé.
 Le lanceur lui-même contient son runtime .NET.
 
 POUR JOUER
 1. Extrais entièrement ce ZIP dans un dossier de ton choix.
-2. Ouvre Lancer-PTS.cmd.
-3. Si ton client n’est pas détecté, ouvre les paramètres du lanceur
-   et sélectionne le fichier Dofus.exe de ton client compatible.
+2. Ferme les autres lanceurs Jondo déjà ouverts, puis ouvre Lancer-PTS.cmd.
+   Si un autre lanceur est encore ouvert, le script indique son chemin
+   et te demande de le fermer. Il n'arrête aucun processus lui-même.
+3. Si ton client n'est pas détecté, ouvre OPTIONS dans le lanceur.
+   Dans la carte du client, clique sur « Dofus.exe est introuvable —
+   indique où il est », puis sélectionne ton Dofus.exe compatible.
 4. Connecte-toi ou crée ton compte de test dans le lanceur, puis lance le jeu.
-   Accepte la synchronisation des modules du PTS lorsqu’elle est proposée.
+   Accepte la synchronisation des modules du PTS lorsqu'elle est proposée.
+5. Dans le jeu, sélectionne le serveur Tal Kasha.
+   Garde le lanceur ouvert pendant la partie : il assure la connexion au PTS.
 
 Le serveur PTS est déjà configuré :
 __PTS_ENDPOINT__
@@ -24,14 +30,21 @@ Les comptes mémorisés et le chemin de ton client sont conservés dans :
 %LOCALAPPDATA%\DofusInfinite\PTS
 Ce profil est séparé de celui de ton installation de développement.
 Le ZIP ne contient aucun compte, mot de passe, jeton ou clé.
-N’envoie jamais ton dossier de profil avec un rapport de bug.
+N'envoie jamais ton dossier de profil avec un rapport de bug.
 
 MISES À JOUR
 Les modules demandés par le serveur sont synchronisés par le lanceur.
-Si une mise à jour du lanceur est annoncée, télécharge le nouveau kit depuis
-la page HTTPS du PTS, extrais-le, puis ouvre son Lancer-PTS.cmd.
+Si une mise à jour du lanceur ou du kit est annoncée, ferme le lanceur,
+télécharge le nouveau kit depuis la page HTTPS du PTS, extrais-le,
+puis ouvre son Lancer-PTS.cmd.
 Ton profil est hors du kit : tes comptes et ton choix de client sont conservés.
-Le kit portable n’installe aucune release automatiquement depuis GitHub.
+Le kit portable n'installe aucune release automatiquement depuis GitHub.
 
-Pour un bug, indique la version ci-dessus, ce que tu faisais, le résultat
-attendu et ce qui s’est passé. Ajoute une capture si elle aide à comprendre.
+SIGNALER UN BUG
+https://github.com/MaelHan/JondoEmu/issues
+Indique la version et la révision ci-dessus, ce que tu faisais, le résultat
+attendu et ce qui s'est passé. Ajoute une capture si elle aide à comprendre.
+
+PROTECTION AU DÉMARRAGE
+Le script empêche qu'un autre lanceur Jondo déjà ouvert intercepte
+le démarrage du PTS. Il indique quel lanceur fermer avant de recommencer.

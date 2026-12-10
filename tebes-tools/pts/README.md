@@ -113,3 +113,14 @@ bash -n bootstrap.sh pts-access.sh pts-peer.sh pts-public-prepare.sh pts-public-
 Le builder possède aussi `test_release_builder.py`. Les tests d'accès couvrent les erreurs nft, écritures/déplacements de marqueurs, arrêts de secours, reprise au démarrage et compatibilité WireGuard. Les scripts `bootstrap.sh`, `pts-public-prepare.sh` et `pts-public-activate.sh` servent au provisionnement d'une nouvelle instance ; les releases courantes passent par le builder et le déployeur.
 
 Les joueurs peuvent signaler un bug sur **<https://github.com/MaelHan/JondoEmu/issues>**. Utiliser [bug-report.md](bug-report.md) : version/commit PTS, étapes, résultat attendu et observé, personnage/carte/quête pertinents, capture ou extrait de journal anonymisé. Retirer les mots de passe, jetons et données personnelles des pièces jointes.
+
+## Raccourcis installés sur Thragg
+
+Dans `D:\DofusInfinite` :
+
+- **`PTS-Serveur.bat`** ouvre le menu pour démarrer, arrêter, redémarrer le serveur sur le VPS et afficher son état. Une nouvelle demande de démarrage laisse un serveur déjà ouvert et sain en marche.
+- **`Jouer-PTS.bat`** ouvre le launcher PTS installé dans `PTS-Joueurs`, avec son adresse HTTPS et son profil séparé. Fermer les autres launchers Dofus avant de l'utiliser.
+
+Le launcher standard installé dans `C:\Program Files\JondoEmu` ne contient pas les adaptations HTTPS de cette version du PTS. Saisir l'adresse du PTS dans cette ancienne version ne suffit pas. La révision r2 du kit explique ce conflit si un autre launcher est déjà ouvert.
+
+Le kit ne comprend pas le jeu ni MelonLoader. Le client compatible déjà installé doit être sélectionné dans **OPTIONS** ; le launcher mémorise ce choix. Garder le launcher ouvert pendant la partie.
