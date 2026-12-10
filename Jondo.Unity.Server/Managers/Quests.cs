@@ -822,7 +822,14 @@ namespace Jondo.Unity.Server.Managers
             if ((old & bit) != 0) return false;
             if (binding.GivesEach && !await GiveEachAsync(session, binding, mapId, elementId)) return false;
             int next = old | bit;
-            if (next == (1 << elements.Length) - 1)
+            if (binding.GivesEach && binding.OnlyGives)
+            {
+                // Gathering sites are personal and persisted even after the last prop.
+                // The native bring-item objective stays pending until its actual hand-in.
+                run.Counted[binding.ObjectiveId] = next;
+                Save(run.QuestId, run);
+            }
+            else if (next == (1 << elements.Length) - 1)
             {
                 if (binding.GivesEach && !CarriesEveryOne(binding)) return false;
                 run.Counted.Remove(binding.ObjectiveId);
@@ -877,9 +884,10 @@ namespace Jondo.Unity.Server.Managers
                 : binding.Gives.ToArray();
             foreach (var (item, count) in gives)
             {
-                if (Equipment.HowMany(item) >= count) continue;
-                if (!await QuestFollowers.GiveAsync(stream, item, 1)) continue;
-                await session.SendAsync(InfoMessages.ItemChange(InfoMessages.ItemGained, 1, item));
+                int amount = Math.Min(binding.EachCount, count - Equipment.HowMany(item));
+                if (amount <= 0) continue;
+                if (!await QuestFollowers.GiveAsync(stream, item, amount)) continue;
+                await session.SendAsync(InfoMessages.ItemChange(InfoMessages.ItemGained, amount, item));
                 gave = true;
             }
             // What the place says when it gives: each of the goblin's four hiding places has its own line.
