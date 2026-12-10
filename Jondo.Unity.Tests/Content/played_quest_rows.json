@@ -1,5 +1,10 @@
 {"_": ["The content rows each played quest stands on (written by quest_rows.py lock).", "A test checks each is still there: an edit that drops another quest's row fails the suite.", "Remove a row here only when the quest was replayed without it."],
  "quests": {
+  "2084": [
+    {"file": "npcs/dialogues.json", "npc": 4954, "map": 173278211, "line": 35490, "reply": 46917},
+    {"file": "npcs/dialogues.json", "npc": 4954, "map": 173278211, "line": 35490, "reply": 46918},
+    {"file": "fights/npc_fights.json", "_list": "fights", "npc": 4954, "map": 173278211, "reply": 46917}
+  ],
   "1833": [
     {"file": "npcs/dialogues.json", "npc": 3555, "map": 0, "line": 26624, "reply": 31966},
     {"file": "npcs/dialogues.json", "npc": 3555, "map": 0, "opening": 26624},
