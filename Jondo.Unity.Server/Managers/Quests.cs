@@ -610,6 +610,19 @@ namespace Jondo.Unity.Server.Managers
                     if (await FollowTrailAsync(session, binding, mapId, elementId)) { moved = true; break; }
                     continue;
                 }
+                // Some objectives require distinct props even on the same map, and must survive a relog.
+                if (binding.AllElements)
+                {
+                    if (await UseDistinctElementAsync(session, binding, mapId, elementId))
+                    {
+                        if (Log?.ObjectiveDone(binding.ObjectiveId) == true) completedInspection?.Invoke(binding);
+                        else continuedInspection?.Invoke(binding);
+                        await ReleaseInspectionAsync(session, binding, mapId, elementId, skillInstanceId);
+                        moved = true;
+                        break;
+                    }
+                    continue;
+                }
                 // One item per element, up to the row's count: a leaf from each of the four bushes.
                 if (binding.GivesEach)
                 {
@@ -793,6 +806,45 @@ namespace Jondo.Unity.Server.Managers
         /// Whether every item a «givesEach» row hands over is in the bag: one of each element's own,
         /// or the row's count of what it gives.
         /// </summary>
+        private static async Task<bool> UseDistinctElementAsync(GameSession session, QuestBinding binding, long mapId, int elementId)
+        {
+            if (!InHand(binding) || binding.Requires.Any(r => Equipment.HowMany(r.Item) < r.Count)
+                || binding.Worn.Any(w => Equipment.HowManyWorn(w.Item) < w.Count)) return false;
+            var run = Log?.Run(binding.QuestId);
+            if (run == null) return false;
+            var elements = binding.Elements.Distinct().OrderBy(e => e.MapId).ThenBy(e => e.ElementId).ToArray();
+            // Signed int masks are intentionally limited to 30 elements. Malformed content cannot count anything.
+            if (elements.Length == 0 || elements.Length > 30) return false;
+            int index = Array.FindIndex(elements, e => e.MapId == mapId && e.ElementId == elementId);
+            if (index < 0) return false;
+            int bit = 1 << index;
+            int old = run.Counted.GetValueOrDefault(binding.ObjectiveId);
+            if ((old & bit) != 0) return false;
+            if (binding.GivesEach && !await GiveEachAsync(session, binding, mapId, elementId)) return false;
+            int next = old | bit;
+            if (next == (1 << elements.Length) - 1)
+            {
+                if (binding.GivesEach && !CarriesEveryOne(binding)) return false;
+                run.Counted.Remove(binding.ObjectiveId);
+                if (binding.GivesEach)
+                    await TickAsync(session, binding.QuestId, binding.ObjectiveId);
+                else if (!await CloseAsync(session, binding))
+                {
+                    if (old != 0) run.Counted[binding.ObjectiveId] = old;
+                    return false;
+                }
+            }
+            else
+            {
+                run.Counted[binding.ObjectiveId] = next;
+                Save(run.QuestId, run);
+            }
+            if (binding.GivesEach && binding.SpawnAt(mapId, elementId) is { } wakes
+                && (wakes.Chance == 0 || Random.Shared.Next(100) < wakes.Chance))
+                await SpawnAsync(session, binding, wakes);
+            return true;
+        }
+
         private static bool CarriesEveryOne(QuestBinding binding)
             => binding.ElementItems.Count > 0
                 ? binding.ElementItems.Values.Distinct().All(item => Equipment.HowMany(item) >= 1)

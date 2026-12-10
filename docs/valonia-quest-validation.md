@@ -1,0 +1,33 @@
+# Valonia native quest validation
+
+Date: 10 December 2026. All displayed times use Europe/Paris.
+
+Publication gate: all three native proof chains passed. New coverage: **2 quests** (2464 and 2465); 2463 is a revalidation. Valonia **3/16**, project **885/1976**.
+
+| Quest | Native state | Reward (XP / kamas / items) | Repeat | Added credit |
+|---|---|---|---|---|
+| 2463 | Completed 17:53:04 | 203765 / 3480 / 3 (item 27364) | fresh native dialogue; delta 0 / 0 / 0 | 0 |
+| 2464 | Completed 18:13:04 | 203765 / 3480 / 3 (item 27363) | native phase NPC absent after completion; delta 0 / 0 / 0 | 1 |
+| 2465 | Completed 18:34:55 | 203765 / 3480 / 3 (item 27365) | fresh native dialogue; delta 0 / 0 / 0 | 1 |
+
+## What was observed
+
+Quest 2463 first exposed a regression: the third sawdust click completed objective 18620 without starting its fight. That original state and its traffic archive were retained. After the guarded fix and an explicit normal reconnect, the player actually fought the three 7256 monsters with the equipped broom, obtained victory mark -2463001, finished the remaining objectives and received the measured reward once. The repeated dialogue paid nothing. **This is a preserved-state recovery, not a fresh validation of all three piles after the fix.** The four focused sawdust tests separately cover the new all-elements/weapon/fight gate.
+
+Quest 2464 uses two distinct encounters: four pale birds (7246) and three blafard birds (7247), with native allies 7260/7261. The first encounter gives exactly one progress unit and is then unavailable; the second distinct victory finishes objective 18627. The guard follower item 27653 is obtained normally, displays two native follower looks and is returned at Leichaf. The bard tip costs one kama and the tavern payment costs exactly 120 kamas. The final native conversation gives the reward once. Its repeat check records whether the phase NPC remains visible; an absent NPC is never described as a reopened dialogue.
+
+Quest 2465 requires both separate trap interactives, the scratched tree, the real trapdoor 529067 into map 224919554, the Rakoopeur dialogue and a real victory against all four animals 7251/7252/7253/7254. The plan 27508 is collected through interactive 529095, shown through the subsequent reports and retained at completion. Final reward and a fresh starter dialogue are measured independently.
+
+## Reconstruction boundaries
+
+Quest IDs, objective order, eligibility criteria, text/reply IDs, monster/NPC templates and reward items come from the installed native catalogue. Dialogue edges, supplemental NPC cells, the encounter locations/composition and internal victory markers are authored reconstructions. The bird encounters use ordinary victories; no native nonlethal flee threshold is claimed. The existing general follower duration/decrement behaviour is outside this change.
+
+Six missing appearance mappings (2087/2088/2092/2093/2094/2095) reuse exact matching NPC and monster looks. The assignment of each appearance ID to its named actor follows the native item effect/description order and remains explicitly inferred; no official appearance-to-look capture is claimed. The two guard looks were verified in the native 2464 session. The other four mappings do not confer validation credit for any later quest. Cosmetics loads once per process; the reviewed content was followed by a normal server restart with unchanged tested executable.
+
+## Validation and selective publication
+
+The frozen runtime passed all four full suites: 7,181 + 36 + 232 + 978 = **8,427 tests**. A separate public-base projection, with its own database copy, passed **46/46 targeted tests** and compiled independently. Only its 15 reviewed files, the six appearance mappings, this report, sanitized proof metadata, README counts and played-row locks are selected. The runtime already contains later 2466 work, which is excluded from this publication. Pre-existing unrelated changes and BOM differences are not copied into the public projection.
+
+Historical native traffic is checked against the exact saved connection identity and bounded offsets. Every checkpoint event matches its original attempt-specific native JSONL event; explicit restart archives preserve the old state and identity. Actual fight rosters, results, enemy death events, payments, inventory deltas and repeat outcomes are replayed read-only. No live binding rule is weakened, and no completion or reward is synthesized by this publisher.
+
+The [sanitized proof manifest](proofs/valonia-2463-2465-20261210.json) records artifact hashes and public facts. Raw account/character identifiers, connection GUIDs, machine paths, process IDs and authentication data are not published.

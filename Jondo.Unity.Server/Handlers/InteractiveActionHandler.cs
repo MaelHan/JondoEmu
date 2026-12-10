@@ -106,6 +106,16 @@ namespace Jondo.Unity.Server.Handlers
             // tick only once the right explosive goes off.
             if (await TimeExplosivesHandler.TryAsync(session, mapId, elementId, skillInstanceId)) return;
 
+            // An explicit guard owns its original use before the quest sees it. A failed
+            // start must not turn a guarded pile into a free objective completion.
+            // Other scripted fights retain their existing dispatch order below.
+            if (NpcFights.ForElement(mapId, elementId, session.State.ElementsUsed.Contains)
+                is { BeforeQuest: true } questGuard)
+            {
+                await ScriptedFightHandler.StartAsync(session, questGuard, mapId);
+                return;
+            }
+
             bool stayOnMap = false, inspectionCompleted = false;
             if (await Managers.Quests.OnInteractiveUsedAsync(session, mapId, elementId, skillInstanceId,
                 binding => { stayOnMap = binding.StayOnMap; inspectionCompleted = true; },
