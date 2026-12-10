@@ -12,9 +12,11 @@
 
 La page HTTPS reste consultable en maintenance. Les API de jeu et les streams sont alors réservés à l'adresse du mainteneur configurée sur le VPS. Le launcher fourni est préconfiguré pour le PTS en TLS, sans VPN ni adresse de serveur à modifier. Architecture et preuves : [PUBLIC-ACCESS.md](PUBLIC-ACCESS.md).
 
+**Version actuellement publiée : `pts-20261210-ohwymi-cec6a77aa2b2`**, incluant Ohwymi / Saharach à **36/36**. Les 8 566 tests automatisés et les 20 contrôles de connexion ont réussi. Le [bilan du déploiement](../../docs/pts-ohwymi-deployment-20261210.md) précise les vérifications du VPS et le périmètre des tests natifs.
+
 ## Rejoindre le PTS
 
-[Télécharger le kit Windows](https://v2202612477912576572.luckysrv.de/downloads/DofusInfinite-PTS-20261210-tls-c731cbaffc8b-r2-win-x64.zip), le décompresser puis ouvrir `DofusInfinite-PTS\Lancer-PTS.cmd`. Le kit ne contient pas le jeu complet : un client Dofus compatible avec MelonLoader déjà installé est requis. S'il n'est pas détecté, sélectionner son `Dofus.exe` dans l'onglet **OPTIONS** du launcher. Voir le [guide joueur](GUIDE-JOUEUR-PTS.md).
+[Télécharger le kit Windows](https://v2202612477912576572.luckysrv.de/downloads/DofusInfinite-PTS-20261210-ohwymi-cec6a77aa2b2-win-x64.zip), le décompresser puis ouvrir `DofusInfinite-PTS\Lancer-PTS.cmd`. Le kit ne contient pas le jeu complet : un client Dofus compatible avec MelonLoader déjà installé est requis. S'il n'est pas détecté, sélectionner son `Dofus.exe` dans l'onglet **OPTIONS** du launcher. Voir le [guide joueur](GUIDE-JOUEUR-PTS.md).
 
 Créer un compte PTS ou se connecter, lancer le jeu et choisir **Tal Kasha**. Le launcher possède déjà la bonne destination ; aucune IP ni configuration réseau n'est à saisir. La progression de ce serveur de test peut être réinitialisée.
 
