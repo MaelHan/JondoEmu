@@ -18,7 +18,7 @@ PY
 for name in pts-index.html pts-i18n.js nginx-pts-acme.conf.in nginx-pts-web.conf.in; do
   [[ -f "$here/$name" ]] || { echo "Missing file: $name"; exit 1; }
 done
-for name in hero.webp scene-secondary.webp texture.jpg title-bold.ttf text.ttf; do
+for name in dofus-logo.webp hero.webp scene-secondary.webp texture.jpg title-bold.ttf text.ttf; do
   [[ -f "$here/web-assets/$name" ]] || { echo "Missing web asset: $name"; exit 1; }
 done
 [[ -d /opt/dofus-pts/shared ]] || { echo 'Install the PTS base kit first'; exit 1; }
