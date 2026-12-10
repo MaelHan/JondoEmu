@@ -7,6 +7,8 @@ using Il2CppCore.DataCenter.Metadata.Appearance;
 using Il2CppCore.Localization.Utils;
 using Il2CppCore.Localization;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using Il2CppCore.Services.Entities.EntityInformationServices;
+using Il2CppCore.UILogic.Components.Tooltips.Builder.Infos;
 using Jondo.Shared;
 using MelonLoader;
 
@@ -147,5 +149,57 @@ namespace JondoFix
     {
         private static bool Prefix(uint __0, ref string __result)
             => !StaffTitle.ResolveName(__0, ref __result);
+    }
+
+    // The native world constructor stores the equipped title in a signed Int16,
+    // then sign-extends it for the catalogue lookup. Our protocol/database ID60000
+    // consequently becomes -5536 there, although the collection uses the full Int32.
+    // Repair only this reserved ID after the native constructor; ordinary titles and
+    // explicit unequipped/preview values retain their normal handling.
+    [HarmonyPatch]
+    internal static class StaffTitleWorldTooltip
+    {
+        private static bool _resolved;
+        private static bool _warned;
+
+        private static MethodBase TargetMethod()
+            => AccessTools.Constructor(typeof(CharacterTooltipInformation), new[]
+            {
+                typeof(Il2Cpp.fev), typeof(EntityInfo), typeof(bool), typeof(int), typeof(int)
+            });
+
+        private static void Postfix(CharacterTooltipInformation __instance, EntityInfo __1, int __3)
+        {
+            if (!JondoFixMod.UseLocalRedirect || !StaffTitle.Registered || __instance == null) return;
+            try
+            {
+                // -1 asks the native constructor to read the entity's current equipment.
+                // Respect an explicit preview override (including 0) instead of showing
+                // the title still worn by the entity behind an unsaved cosmetic preview.
+                int titleId = __3;
+                if (titleId == -1)
+                {
+                    // Verified client field: dye.dxv.dkhk (3), read by the native world
+                    // constructor immediately before its TitlesDataRoot lookup.
+                    if (__1 == null || !__1.ydt(Il2Cpp.dye.dxv.dkhk, out short equippedTitle)) return;
+                    titleId = equippedTitle;
+                }
+                if (titleId != InfiniteStaffCosmetics.TitleId
+                    && titleId != unchecked((short)InfiniteStaffCosmetics.TitleId)) return;
+
+                __instance.titleName = InfiniteStaffCosmetics.TitleName;
+                if (!_resolved)
+                {
+                    _resolved = true;
+                    MelonLogger.Msg("[JondoFix] Staff world title resolved from native equipped ID60000 (signed Int16 -5536).");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_warned) return;
+                _warned = true;
+                MelonLogger.Warning("[JondoFix] Could not resolve the equipped staff world title: " + ex.Message);
+            }
+        }
     }
 }

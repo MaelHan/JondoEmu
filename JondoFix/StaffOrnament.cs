@@ -22,7 +22,7 @@ namespace JondoFix
         private const string SlotName = "JondoEquippedStaffOrnament";
         private const string IconName = "JondoStaffOrnamentIcon";
         private const string HiddenTitleClass = "jondo-staff-title-in-ornament";
-        private static bool _thumbnailTraced, _bindingTraced, _slotTraced;
+        private static bool _thumbnailTraced, _slotTraced;
         private static bool _loadTraced;
         // Reused unchanged from the existing staff mark, sourced from the client ankama.png.
         private const string Mark = "iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAEWklEQVR4nO2Y22scVRzHP+fMzm6y2Ww2JCbFG9qSQqPQPmjBy0tiUVCqEG1EKL6ItPRBfRAC4kv9AxqLPgiC+FD7EMFig6KiFrGtiD5FaGramthik7S5bLObzbqXGTlnZ7I7s7OT7ZMr+IPh7JnzOyff3/d3OxNhmqZNC4mkxUTSYiJpMZG0mEhaTCK1k32xJNujMWyhoNoIBdd5hLRBuL8r63pNuHP3sTffCQMKlsXklSwL6+XbB3Sws4fHE50QsREREBFba9SO6r27jrG1niVtLqYLLKxv3D6gvLQCwfyQzbBYKmIYQoNwmVAMKCZsCfGYYOieOMmI9IDOWxYlu1LqIhKefaCDqCn0vrNX8lxbLTUGpN0RYPH712/y61q4hV1Ryed9d9OVjFUZVKNVcauSNlMw/nwvHXGh11//dIkTP2UbA9IWB9AvhXNiiGiNWne6o+XEnvsHo2yuR836c3yAgmNBbI2noqMNqoLR55Sr+y0Lflv4m4TD0MJafaB7XeZjSDiH11oYCsrwgVHnUd2fK9qMfriIEAIpYHXd2gpQg2wSTfRfEQBGzVUJqDFobUOd1fi8gKCuT+2ibbO3p52XdnTpeTQi+PJali/mstzfZTJ3q7jJkAdMBCKGTcGyua83wlv7UxRtq5KlBkgDLvxV4L3JbFhQ19eZMjCYijI6kNQ7Jq+ucW4+x+E9KUZ2JTjw2XXKyjOGF4w65/JikT+Xi+zoNznwSLwuRr+dkuGAAoueQFfvsrR5d2qZjy6kObQnxWt7u5nNFqoO8IE5N7fB2KkVMvmK64ISRlXy0BgKrMACSti8/csNTvx+i/HhPl58MOlU4lqDqmBOTWU59MkSh4c7SW9YXJwv1ieM0lckeKPGNwtoB7GI4PRsholLaxwbqoLRespNTlAbpmLR4tiZNG9MLHPkiSRHX0jpyqy1/GD0GBLUUb2hvjgibAwpOL6vj2d2JuqySTdTldZli3e+WuXj8xmOjnTzyrDSrWm4fjBqHgbo/GqOFbuke5Pbs0wT5tdLPLStjacHOupT27BRLS6dt3j15E3+WCoxvKuNroTg5M9ZDANm5ktEHGM9YNQ7BbYRoA8ur9BIBu+IUZQV93lS22FI9U8FRsn303n91Mpjg9F6MC7DDWMoRGwRUPTcSt6MaJf5wDiMbQnoqXs72L894T1PNABjNInHX8kbMORNe2B0oJPxoX7yWLT/KJiYzlSh+8C4MdEMR0on8DIXxtDOVJQ3H+5BmtDRLjm4uxPT1VAM+WLAHZsBpK9FQTdLGcLQTLrA2NkbHH+yj0yuzNh3SxSt4Bhwx7t6DcZf7iZXshCGqFjs3igdVi1s7uyXwdfcrVx25mqOI18vspIvM32z4ImBaFt9YCbbJCOPVntUYGqH3LnjCe/dRjT7bb8tafDc7jixmFMFna8OHawhXyG6zrhz4Z2rbj8zW+L0NzWG///Phv/al6ukxUTSYiJpMZH/NgC//APoi7TdIzX/gwAAAABJRU5ErkJggg==";
@@ -146,28 +146,6 @@ namespace JondoFix
             MelonLogger.Msg("[JondoFix] Staff ornament LoadAndApplyOrnament hook active: argument=" + argument + ".");
         }
 
-        internal static void BindRow(CosmeticOrnamentsTab tab, VisualElement element)
-        {
-            var bindings = tab.GetOrGenerateOrnamentBinding(element);
-            Rebind(bindings.Item1);
-            Rebind(bindings.Item2);
-            Rebind(bindings.Item3);
-            Rebind(bindings.Item4);
-            if (!_bindingTraced)
-            {
-                _bindingTraced = true;
-                MelonLogger.Msg("[JondoFix] Staff ornament BindItem hook active (four native collection bindings).");
-            }
-        }
-
-        private static void Rebind(CosmeticOrnamentBinding binding)
-        {
-            if (binding == null) return;
-            // The native row already bound each catalogue item and its canonical name.
-            // This also covers native-inlined SetUpItem/LoadAndApplyOrnament calls.
-            BindThumbnail(binding, binding.ornamentName?.text == InfiniteStaffCosmetics.TitleName);
-        }
-
         internal static bool IsSlotSelected(Slot slot)
             => JondoFixMod.UseLocalRedirect && slot?.name == "slot_ornament" &&
                slot.data?.TryCast<Il2Cpp.hf>()?.dbpr?.id == InfiniteStaffCosmetics.OrnamentId;
@@ -239,8 +217,9 @@ namespace JondoFix
             try
             {
                 StaffOrnament.TraceLoad(__0);
-                if (__0 != InfiniteStaffCosmetics.OrnamentId &&
-                    __1?.ornamentName?.text != InfiniteStaffCosmetics.TitleName) return true;
+                // A recycled binding may still contain the previous ornament name here.
+                // Only the explicit custom ID may bypass the native asset loader.
+                if (__0 != InfiniteStaffCosmetics.OrnamentId) return true;
                 StaffOrnament.BindThumbnail(__1, true);
                 __result = default;
                 return false;
@@ -257,17 +236,6 @@ namespace JondoFix
             if (!JondoFixMod.UseLocalRedirect) return;
             try { StaffOrnament.BindThumbnail(__1, __1?.ornamentName?.text == InfiniteStaffCosmetics.TitleName); }
             catch (Exception ex) { MelonLogger.Warning("[JondoFix] Staff ornament item binding: " + ex.Message); }
-        }
-    }
-
-    [HarmonyPatch(typeof(CosmeticOrnamentsTab), nameof(CosmeticOrnamentsTab.BindItem))]
-    internal static class StaffOrnamentRowBinding
-    {
-        private static void Postfix(CosmeticOrnamentsTab __instance, VisualElement __0)
-        {
-            if (!JondoFixMod.UseLocalRedirect) return;
-            try { StaffOrnament.BindRow(__instance, __0); }
-            catch (Exception ex) { MelonLogger.Warning("[JondoFix] Staff ornament row binding: " + ex.Message); }
         }
     }
 
