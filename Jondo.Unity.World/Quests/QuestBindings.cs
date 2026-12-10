@@ -234,6 +234,9 @@ namespace Jondo.Unity.World.Quests
         /// <summary>Every distinct map and element must be used; saved progress survives relog.</summary>
         public bool AllElements { get; init; }
 
+        /// <summary>Units given by one eligible GivesEach prop; Gives.Count remains the inventory cap.</summary>
+        public int EachCount { get; init; } = 1;
+
         /// <summary>Items the click puts in the bag, if any: template and how many.</summary>
         public IReadOnlyList<(int Item, int Count)> Gives { get; init; }
             = Array.Empty<(int, int)>();
@@ -1102,6 +1105,7 @@ namespace Jondo.Unity.World.Quests
                 ElementSays = elementSays,
                 ElementSpawns = elementSpawns,
                 Gives = gives,
+                EachCount = Math.Max(1, Int(row, "eachCount")),
                 Requires = requires,
                 Worn = worn,
                 SpendsRequired = row.TryGetProperty("spends", out var spends)
