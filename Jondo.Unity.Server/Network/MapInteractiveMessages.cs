@@ -129,7 +129,7 @@ internal static class MapInteractiveMessages
             states.RemoveAll(state => state.ElementId == lever.Lever);
             Add(lever.Lever, lever.Skill, lever.Type);
         }
-        foreach (var face in LinkedPlateCircuits.FacesOn(mapId))
+        foreach (var face in LinkedPlateCircuits.FacesOn(mapId).Concat(VictoryRespawnGates.FacesOn(mapId)))
             foreach (int id in face.Drawn)
             {
                 var native = Interactives.ByElementId(mapId, id);
@@ -137,7 +137,8 @@ internal static class MapInteractiveMessages
                 if (!elements.Any(element => element.ElementId == id))
                     elements.Add(Declaration(id, Interactives.TypeOfGfx(native.Gfx), [], true));
                 states.RemoveAll(state => state.ElementId == id);
-                if (LinkedPlateCircuits.TryState(mapId, id, out int faceState)) states.Add(Placement(native, faceState));
+                if (LinkedPlateCircuits.TryState(mapId, id, out int faceState)
+                    || VictoryRespawnGates.TryState(mapId, id, out faceState)) states.Add(Placement(native, faceState));
             }
         return (elements.ToArray(), states.ToArray());
     }
@@ -200,6 +201,10 @@ internal static class MapInteractiveMessages
         var skills = visible.Select(action => new InteractiveElementSkill(action.SkillId, action.SkillInstanceId,
             action.SkillNameId == 0 ? null : action.SkillNameId)).ToArray();
         var declaration = Declaration(elementId, interactive.Type, skills, usable, gathering && usable ? 0 : null);
+
+        if (VictoryRespawnGates.IsGateElement(map, elementId))
+            return (declaration, VictoryRespawnGates.TryState(map, elementId, out int victoryState)
+                ? Placement(interactive.Element, victoryState) : null);
 
         if (LinkedPlateCircuits.IsGateElement(map, elementId))
             return (declaration, LinkedPlateCircuits.TryState(map, elementId, out int linkedState)

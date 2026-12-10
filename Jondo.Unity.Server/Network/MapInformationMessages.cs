@@ -83,7 +83,7 @@ internal sealed class MapInformationMessages(IMapInformationSource source)
         public IReadOnlyList<MapObstacle> Obstacles(long mapId)
             => (PlateGates.On(mapId) is { } gate && PlateGates.IsOpen(mapId)
                 ? gate.Obstacles.Select(cell => new MapObstacle(cell, MapObstacleState.ObstacleOpened)) : Enumerable.Empty<MapObstacle>())
-                .Concat(LinkedPlateCircuits.Obstacles(mapId)).ToArray();
+                .Concat(LinkedPlateCircuits.Obstacles(mapId)).Concat(VictoryRespawnGates.Obstacles(mapId)).ToArray();
         public IReadOnlyList<House> Houses(long mapId) => MapHouseMessages.OnMap(mapId);
         public (InteractiveElement[] Elements, StatedElement[] States) Interactives(GameSession session)
             => MapInteractiveMessages.Snapshot(session.MapId, session.AccountId);

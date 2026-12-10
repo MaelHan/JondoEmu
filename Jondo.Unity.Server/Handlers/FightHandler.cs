@@ -7001,6 +7001,30 @@ namespace Jondo.Unity.Server.Handlers
             return (null, -1);
         }
 
+        /// <summary>
+        /// Preserve only already-armed, non-expired rows which survive death (dispellable 3/4).
+        /// Keep their original caster, grade, critical list, timing and counts: re-arming would
+        /// refresh the hook. A mixed hook loses only its transient rows.
+        /// </summary>
+        internal static void KeepDeathPersistentHooks(Fighter fighter, int round)
+        {
+            foreach (var hook in fighter.Buffs.ActiveSpells.ToList())
+            {
+                if (!hook.Vivo(round) || hook.Filas is not { Count: > 0 })
+                {
+                    fighter.Buffs.ActiveSpells.Remove(hook);
+                    continue;
+                }
+                var rows = hook.Critico
+                    ? Managers.EffectEngine.EfectosDeLaTirada(hook.Hechizo, hook.Grado, true)
+                    : Managers.SpellEffects.De(hook.Hechizo, hook.Grado);
+                var persistent = rows.Where(row => row.Dispellable >= Jondo.Unity.World.Fights.Buffs.DispellableByStrongDispelOnly)
+                                     .Select(ClaveDeFila).ToHashSet();
+                hook.Filas.IntersectWith(persistent);
+                if (hook.Filas.Count == 0) fighter.Buffs.ActiveSpells.Remove(hook);
+            }
+        }
+
         /// <summary>The Zombi state a fighter brought back carries: 74, which the dungeons' spells read.</summary>
         private const int EstadoZombi = 74;
 
@@ -7054,11 +7078,10 @@ namespace Jondo.Unity.Server.Handlers
                 .GroupBy(b => b.Estado).Select(g => g.Last())
                 .ToList();
             muerto.Buffs.Vaciar();
-            // And the spells hooked on him: they died with him. Sylargh's Chambranle hooks a
-            // Nécromignon on each ally at the start, and the one revived gets his own again from
-            // the revival (3691); the first one kept, every zombie brought back two at once
-            // where the guide has one: «le prochain monstre qui joue va réinvoquer un monstre».
-            muerto.Buffs.ActiveSpells.Clear();
+            // Keep only armed rows the native catalogue says survive death. Tal Kasha's
+            // persistent EON74 must still hear the zombie state below; transient hooks, such
+            // as Sylargh's old Necromignon, still go before the revival re-arms them.
+            KeepDeathPersistentHooks(muerto, fight.RoundNumber);
             muerto.Muriendo = false;
             muerto.LastBuffBeforeHisDeath = null;
             if (!muerto.EsInvocado) muerto.RevivedGroupMember = true;
@@ -13496,7 +13519,9 @@ namespace Jondo.Unity.Server.Handlers
                 long muerto = GameState.CurrentFightMobId != 0
                     ? GameState.CurrentFightMobId
                     : fight.DefenderLeaderId;
+                var gateGroup = MobSpawnManager.GetMobGroupById(muerto);
                 MobSpawnManager.RemoveMobGroup(fight.RoleplayMapId, muerto);
+                bool gateOwnsRespawn = await Managers.VictoryRespawnGates.TryOpenAsync(fight, won, gateGroup);
                 Program.LogDebug($"[Fight] Group #{muerto} disappears from map {fight.RoleplayMapId}.");
 
                 // In a dream room it is NOT replaced: the room is cleared and stays cleared, which
@@ -13508,7 +13533,7 @@ namespace Jondo.Unity.Server.Handlers
                 // at once kept it full forever. It stays empty a while once its last group falls.
                 bool toClear = Managers.Quests.Bindings.OnMap(fight.RoleplayMapId).Any(b => b.MapCleared);
                 if (toClear) MobSpawnManager.LeaveClearedFor(fight.RoleplayMapId, TimeSpan.FromMinutes(10));
-                else if (!DreamHandler.SalaLimpiada(session.CharacterId, muerto, fight.RoleplayMapId)
+                else if (!gateOwnsRespawn && !DreamHandler.SalaLimpiada(session.CharacterId, muerto, fight.RoleplayMapId)
                     && !Managers.GuildRaidManager.IsRaidMap(fight.RoleplayMapId))
                 {
                     // A dungeon room comes back as itself -- its eight, its boss -- and not as a
