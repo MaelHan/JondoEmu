@@ -50,8 +50,12 @@ namespace Jondo.Unity.Launcher.Network
         /// something has been sent, so there is one per timeout. They are two objects for the whole life of the process,
         /// not one per request, which is what has to be avoided with HttpClient.
         /// </remarks>
-        private static readonly HttpClient ClienteDeSondeo = new HttpClient { Timeout = PlazoDeSondeo };
-        private static readonly HttpClient ClienteDeOrden = new HttpClient { Timeout = PlazoDeOrden };
+        private static readonly HttpClient ClienteDeSondeo = CreateHttpClient(PlazoDeSondeo);
+        private static readonly HttpClient ClienteDeOrden = CreateHttpClient(PlazoDeOrden);
+
+        // An API redirect must not forward credentials to another origin or downgrade TLS.
+        internal static HttpClient CreateHttpClient(TimeSpan timeout)
+            => new(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = timeout };
 
         /// <summary>The verbs that only ask, and that is why they go with the short timeout.</summary>
         private static readonly System.Collections.Generic.HashSet<string> SóloPreguntan =
@@ -83,7 +87,7 @@ namespace Jondo.Unity.Launcher.Network
         /// locally— and if not, the address put in the drop-down, which can be that of
         /// another computer over Hamachi or that of a VPS.
         /// </summary>
-        public static string Base => $"http://{UI.LauncherPreferences.ServerHost}:{Contract.Puerto}";
+        public static string Base => ServerEndpoint.Parse(UI.LauncherPreferences.ServerHost).Identity;
 
         /// <summary>What the server answered, or silence if nobody was there.</summary>
         public readonly struct Respuesta

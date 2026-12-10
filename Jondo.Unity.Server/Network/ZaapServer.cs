@@ -265,7 +265,8 @@ namespace Jondo.Unity.Server.Network
         {
             try
             {
-                Console.WriteLine($"\n[+] Client connected to Zaap! ({client.Client.RemoteEndPoint})");
+                await TrustedProxy.PrepareAsync(client, cancellationToken);
+                Console.WriteLine($"\n[+] Client connected to Zaap! ({ConnectionGuard.AddressOf(client.Client)})");
                 var stream = client.GetStream();
 
                 // Peek at first bytes to detect protocol

@@ -91,6 +91,7 @@ namespace Jondo.Unity.Server.Bots
             try
             {
                 await tcp.ConnectAsync(IPAddress.Loopback, Program.gamePort, stop);
+                await TrustedProxy.WriteLocalClientHeaderAsync(tcp, stop);
                 return tcp;
             }
             catch

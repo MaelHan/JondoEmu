@@ -20,6 +20,7 @@ namespace Jondo.Unity.Server.Network
 
         internal static void Start(int port, Func<ClientModCatalog> clientMods, ServerModControlRoutes? modRoutes = null)
         {
+            ServerBinding.Validate();
             if (_isRunning) return;
             _isRunning = true;
 
@@ -155,7 +156,26 @@ namespace Jondo.Unity.Server.Network
             var req = ctx.Request;
             var resp = ctx.Response;
             string path = req.Url?.AbsolutePath ?? "/";
-            string clientIp = req.RemoteEndPoint.Address.ToString();
+            string clientIp;
+            try
+            {
+                clientIp = TrustedProxy.HttpClientAddress(req.RemoteEndPoint?.Address,
+                    req.Headers.GetValues("X-Real-IP"), ServerBinding.TrustedGateway);
+            }
+            catch (InvalidDataException)
+            {
+                resp.StatusCode = 400;
+                resp.Close();
+                return;
+            }
+            // Even an accidentally configured QA key must not expose test commands
+            // through the public gateway. The local development mode is unchanged.
+            if (ServerBinding.TrustedGateway && path.StartsWith(Contract.Prefijo + "test", StringComparison.Ordinal))
+            {
+                resp.StatusCode = 404;
+                resp.Close();
+                return;
+            }
             bool latido = EsLatido(path);
             if (path != "/" && !latido)
             {

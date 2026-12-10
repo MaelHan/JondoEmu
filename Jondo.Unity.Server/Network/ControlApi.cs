@@ -459,6 +459,7 @@ namespace Jondo.Unity.Server.Network
             servicios = ServiciosEnPie(),
             version = Contract.Version,
             proceso = Environment.ProcessId,
+            publicGateway = ServerBinding.TrustedGateway,
         });
 
         private static bool BaseEnPie() => File.Exists(Paths.AuthDb) && File.Exists(Paths.WorldDb);

@@ -34,7 +34,21 @@ namespace Jondo.Unity.Server.Network
         }
 
         /// <summary>The address to bind to. Closed unless asked otherwise.</summary>
-        public static IPAddress TcpAddress => Public ? IPAddress.Any : IPAddress.Loopback;
+        public static IPAddress TcpAddress
+        {
+            get { Validate(); return Public ? IPAddress.Any : IPAddress.Loopback; }
+        }
+
+        /// <summary>Only an explicitly configured local TLS gateway may supply peer metadata.</summary>
+        public static bool TrustedGateway => Environment.GetEnvironmentVariable("JONDO_TRUSTED_GATEWAY") == "1";
+
+        internal static void Validate() => Validate(Public, TrustedGateway);
+
+        internal static void Validate(bool publicBind, bool trustedGateway)
+        {
+            if (publicBind && trustedGateway)
+                throw new InvalidOperationException("JONDO_TRUSTED_GATEWAY requires JONDO_PUBLIC_BIND=0 (loopback only).");
+        }
 
         /// <summary>For the server log, so it says which door it started with.</summary>
         public static string Description => Public ? "the whole network" : "this machine only";

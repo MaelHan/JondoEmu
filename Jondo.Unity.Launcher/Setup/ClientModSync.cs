@@ -10,7 +10,7 @@ internal static class ClientModSync
         bool hasMelonLoader = client.HasMelonLoader;
         if (!client.IsWindows && (!enableNativeMods || !hasMelonLoader)) return null;
 
-        var server = new UriBuilder(Uri.UriSchemeHttp, host, Contract.Puerto).Uri;
+        var server = Network.ServerEndpoint.Parse(host).ApiBase;
         string cache = Path.Combine(UserDirectories.Data, "Jondo", "client-mods");
         var plan = ClientModDeployment.Prepare(server, Paths.Root, cache, LauncherPreferences.TrustedModManifest(host),
             hasMelonLoader, approve);

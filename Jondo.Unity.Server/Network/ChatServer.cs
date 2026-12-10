@@ -205,6 +205,8 @@ namespace Jondo.Unity.Server.Network
                     // Disposing TLS closes its underlying socket before the catch block runs.
                     // Keep diagnostics independent of that socket, including early disposal races.
                     peer = client.Client?.RemoteEndPoint?.ToString() ?? peer;
+                    await TrustedProxy.PrepareAsync(client);
+                    if (TrustedProxy.IsForwarded(client.Client)) peer = ConnectionGuard.AddressOf(client.Client);
                     using var tls = new SslStream(client.GetStream(), false, (sender, cert, chain, errors) => true);
                     await tls.AuthenticateAsServerAsync(certificate);
                     await ServeAsync(tls);

@@ -77,10 +77,11 @@ namespace Jondo.Unity.Server.Network
             {
                 try
                 {
+                    await TrustedProxy.PrepareAsync(client, _cts?.Token ?? CancellationToken.None);
                     // A simulated player's connection says nothing (ConsoleLogBuffer.QuietFromHere).
                     if (Bots.SimulatedPlayers.IsBotSocket(client.Client.RemoteEndPoint))
                         ConsoleLogBuffer.QuietFromHere();
-                    Console.WriteLine($"[+] Client connected to Game Server ({client.Client.RemoteEndPoint})");
+                    Console.WriteLine($"[+] Client connected to Game Server ({ConnectionGuard.AddressOf(client.Client)})");
                     var clientStream = client.GetStream();
 
                     // Counted against its address until it says who it is, and given a time to say
@@ -132,8 +133,7 @@ namespace Jondo.Unity.Server.Network
         {
             try
             {
-                var punto = (stream.Socket?.RemoteEndPoint) as System.Net.IPEndPoint;
-                return punto?.Address.ToString() ?? "";
+                return ConnectionGuard.AddressOf(stream.Socket);
             }
             catch (Exception)
             {
@@ -159,7 +159,7 @@ namespace Jondo.Unity.Server.Network
             // Where he comes from, to be able to tell him the next time he logs in -- and before he
             // is registered, so that the sessions with no ticket of his address can be counted.
             session.State.ClientIp = RemoteIp(stream);
-            if (!ConnectionGuard.MayOpenSession(session.State.ClientIp))
+            if (!ConnectionGuard.MayOpenSession(session.State.ClientIp, !TrustedProxy.IsForwarded(stream.Socket)))
             {
                 Console.WriteLine($"[Game Server] Rejected {session.State.ClientIp}: too many sessions with no ticket.");
                 return;
