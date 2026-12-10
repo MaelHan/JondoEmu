@@ -1,0 +1,65 @@
+#requires -Version 5.1
+[CmdletBinding()]
+param(
+    [string] $ClientExecutable = '',
+    [switch] $PrepareOnly,
+    [switch] $Minimized
+)
+$ErrorActionPreference = 'Stop'
+$kitRoot = $PSScriptRoot
+$launcher = Join-Path $kitRoot 'Jondo Emulator Launcher.exe'
+if (-not (Test-Path -LiteralPath $launcher) -or -not (Test-Path -LiteralPath (Join-Path $kitRoot '.jondo-root'))) {
+    throw 'Extraire tout le ZIP PTS avant de lancer Lancer-PTS.cmd.'
+}
+$profileRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'DofusInfinite\PTS'
+$profileRoot = [IO.Path]::GetFullPath($profileRoot)
+$configDirectory = Join-Path $profileRoot 'Roaming\Jondo'
+$configPath = Join-Path $configDirectory 'lanzador.cfg'
+$settings = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::OrdinalIgnoreCase)
+if (Test-Path -LiteralPath $configPath) {
+    foreach ($line in [IO.File]::ReadAllLines($configPath)) {
+        $equals = $line.IndexOf('=')
+        if ($equals -gt 0) { $settings[$line.Substring(0,$equals).Trim()] = $line.Substring($equals+1).Trim() }
+    }
+}
+# Keep saved accounts, their encryption key and the existing client selection.
+# This entry point always uses the public PTS and never starts a local server.
+$settings['servidor'] = '__PTS_ENDPOINT__'
+if (-not $settings.ContainsKey('idioma')) { $settings['idioma'] = 'fr' }
+if (-not $settings.ContainsKey('idiomaJuego')) { $settings['idiomaJuego'] = 'fr' }
+if ($ClientExecutable.Length -gt 0) {
+    $ClientExecutable = [IO.Path]::GetFullPath($ClientExecutable)
+    if (-not (Test-Path -LiteralPath $ClientExecutable -PathType Leaf) -or
+        -not [IO.Path]::GetFileName($ClientExecutable).Equals('Dofus.exe',[StringComparison]::OrdinalIgnoreCase)) {
+        throw 'ClientExecutable doit designer un Dofus.exe compatible deja installe avec MelonLoader.'
+    }
+    $settings['cliente'] = $ClientExecutable
+}
+[IO.Directory]::CreateDirectory($configDirectory) | Out-Null
+$pending = $configPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
+try {
+    [IO.File]::WriteAllLines($pending, @($settings.GetEnumerator() | ForEach-Object { $_.Key + '=' + $_.Value }),
+        (New-Object Text.UTF8Encoding($false)))
+    if (Test-Path -LiteralPath $configPath) { [IO.File]::Replace($pending,$configPath,[NullString]::Value) }
+    else { [IO.File]::Move($pending,$configPath) }
+} finally { if (Test-Path -LiteralPath $pending) { Remove-Item -LiteralPath $pending } }
+if ($PrepareOnly) {
+    Write-Output ('Profil PTS prepare : ' + $profileRoot)
+    return
+}
+$names = @('JONDO_EMULATOR_ROOT','JONDO_CLIENT_EXECUTABLE','MMOPP_JONDO_PROFILE')
+$names += @(Get-ChildItem Env: | Where-Object { $_.Name -match '^JONDO_' } | ForEach-Object { $_.Name })
+$saved = @{}
+foreach ($name in ($names | Select-Object -Unique)) { $saved[$name] = [Environment]::GetEnvironmentVariable($name,'Process') }
+try {
+    foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name,$null,'Process') }
+    $env:JONDO_EMULATOR_ROOT = $kitRoot
+    $env:MMOPP_JONDO_PROFILE = $profileRoot
+    if ($ClientExecutable.Length -gt 0) { $env:JONDO_CLIENT_EXECUTABLE = $ClientExecutable }
+    $start = @{FilePath=$launcher;WorkingDirectory=$kitRoot;PassThru=$true}
+    if ($Minimized) { $start['WindowStyle'] = 'Minimized' }
+    $process = Start-Process @start
+    Write-Output ('Lanceur PTS demarre, PID ' + $process.Id + '. Le jeu demarre seulement apres votre choix dans le lanceur.')
+} finally {
+    foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name,$saved[$name],'Process') }
+}

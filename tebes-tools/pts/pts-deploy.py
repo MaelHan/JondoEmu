@@ -7,6 +7,7 @@ try:
 except ImportError:  # Package checks/tests also run on the Windows build machine.
     fcntl = None
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -35,6 +36,8 @@ RELEASE_RECORD = '.pts-release.json'
 MAX_ARCHIVE = 4 * 1024**3
 MAX_UNPACKED = 12 * 1024**3
 SPACE_MARGIN = 512 * 1024**2
+STATUS_LIMIT = 64 * 1024
+STATUS_FLAGS = ('publicGateway', 'enLinea', 'base_', 'servicios')
 
 
 def run(*args, check=True, capture=False):
@@ -211,22 +214,59 @@ def stop_cleanly():
         raise RuntimeError('Server did not stop cleanly (' + result + '); inspect it before backup')
 
 
+def gateway_ready(timeout):
+    # A direct connection neither follows redirects nor uses HTTP proxy settings.
+    connection = http.client.HTTPConnection('127.0.0.1', 8888, timeout=timeout)
+    try:
+        connection.request('GET', '/api/estado', headers={
+            'X-Real-IP': '127.0.0.1', 'Accept': 'application/json', 'Connection': 'close'})
+        response = connection.getresponse()
+        if response.status != 200:
+            return False
+        body = response.read(STATUS_LIMIT + 1)
+        if len(body) > STATUS_LIMIT:
+            return False
+        status = json.loads(body)
+        return isinstance(status, dict) and all(status.get(flag) is True for flag in STATUS_FLAGS)
+    finally:
+        connection.close()
+
+
 def healthy(seconds=240):
+    try:
+        access_mode = (ROOT / 'access-mode').read_text(encoding='ascii').strip()
+    except FileNotFoundError:
+        access_mode = 'wireguard'
+    except (OSError, UnicodeError):
+        return False
+    if access_mode not in ('wireguard', 'public-tls'):
+        return False
     deadline, stable = time.monotonic() + seconds, 0
     while time.monotonic() < deadline:
         if active():
             try:
                 for port in PORTS:
-                    with socket.create_connection(('127.0.0.1', port), timeout=1):
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        return False
+                    with socket.create_connection(('127.0.0.1', port), timeout=min(1, remaining)):
                         pass
+                if access_mode == 'public-tls':
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        return False
+                    if not gateway_ready(timeout=min(2, remaining)):
+                        raise ValueError('Public TLS status is not ready')
+                if time.monotonic() >= deadline:
+                    return False
                 stable += 1
                 if stable >= 3:
                     return True
-            except OSError:
+            except (OSError, ValueError, http.client.HTTPException):
                 stable = 0
         else:
             stable = 0
-        time.sleep(3)
+        time.sleep(min(3, max(0, deadline - time.monotonic())))
     return False
 
 
@@ -404,7 +444,7 @@ def deploy(version, package_file=None, manifest_file=None, source_sha=None):
         atomic_json(ROOT / 'last-deployment.json', transaction)
         run('systemctl', 'start', UNIT)
         if not healthy():
-            raise RuntimeError('New release failed TCP readiness checks')
+            raise RuntimeError('New release failed readiness checks (TCP and public TLS status when enabled)')
         run('systemctl', 'enable', UNIT)
         transaction.update(phase='ready-maintenance', completed_at=stamp())
         atomic_json(ROOT / 'last-deployment.json', transaction)

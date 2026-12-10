@@ -1,0 +1,10 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @HOST@;
+    root /var/www/dofus-pts-public;
+    server_tokens off;
+    charset utf-8;
+    location ^~ /.well-known/acme-challenge/ { try_files $uri =404; }
+    location / { try_files $uri $uri/ =404; }
+}

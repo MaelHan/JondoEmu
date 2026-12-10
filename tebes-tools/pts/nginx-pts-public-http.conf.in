@@ -1,0 +1,88 @@
+# Included in nginx's http context. Only the actual TCP peer may be a maintainer.
+geo $pts_admin {
+    default 0;
+    127.0.0.1/32 1;
+    ::1/128 1;
+    include /etc/nginx/dofus-pts-admin.conf;
+}
+# Keep authentication tokens in query strings out of the access log.
+log_format pts_private '$remote_addr [$time_local] "$request_method $uri $server_protocol" $status $body_bytes_sent';
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @HOST@;
+    root /var/www/dofus-pts-public;
+    server_tokens off;
+    charset utf-8;
+    access_log /var/log/nginx/dofus-pts-access.log pts_private;
+    location ^~ /.well-known/acme-challenge/ { try_files $uri =404; }
+    location / { return 301 https://@HOST@$request_uri; }
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name @HOST@;
+    root /var/www/dofus-pts-public;
+    index index.html;
+    server_tokens off;
+    charset utf-8;
+    access_log /var/log/nginx/dofus-pts-access.log pts_private;
+    ssl_certificate /etc/letsencrypt/live/dofus-pts/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dofus-pts/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:PTSWebTLS:10m;
+    ssl_session_timeout 1h;
+    ssl_session_tickets off;
+    client_header_timeout 10s;
+    client_body_timeout 15s;
+    keepalive_timeout 30s;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    error_page 503 =503 /pts-maintenance.json;
+    location = /pts-maintenance.json {
+        internal;
+        default_type application/json;
+        return 503 '{"erreur":"maintenance","message":"Le PTS est en maintenance. Réessayez dans quelques minutes."}';
+    }
+    location = /api/estado {
+        limit_except GET POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/api/(entrar|crear-cuenta|activos|personajes|recordar-token|lanzamiento|fin-de-lanzamiento|monsters/tooltip|staff/identity|palette/save)$ {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location = /api/mods {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/api/mods/[A-Za-z0-9][A-Za-z0-9_.-]*\.dll$ {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/api/heroes/(list|connect|disconnect|portrait|quests|autopass|loot|sheet|switch|create|name|preview)$ {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/api/headhunts/(status|board|take|abandon)$ {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location = /config/dofus3.json {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/json/Ankama/v5/(Account/GetAccount|Game/ServerList|Cms/PollInGame/Get|Cms/Items/GetFeeds)$ {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/json/Ankama/v5/(Api/Connect|Account/ApiKey|Account/CreateApiKey|Api/GameToken|Game/SelectServer|Game/SendEvent)$ {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    # Explicit regex deny comes after the allowed regex locations.
+    location ~ ^/(api|json/Ankama)/ { return 404; }
+    location ~ /\. { deny all; }
+    location / { try_files $uri $uri/ =404; }
+}

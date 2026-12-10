@@ -79,7 +79,7 @@ switch ($Action) {
     'Close' { Invoke-Remote '/usr/local/sbin/pts-access close' }
     'Status' {
         Invoke-Remote @'
-systemctl --no-pager --full status dofus-pts.service dofus-pts-backup.timer || true
+systemctl --no-pager --full --lines=0 status dofus-pts.service dofus-pts-backup.timer || true
 /usr/local/sbin/pts-access status
 df -h /opt/dofus-pts
 '@
@@ -110,14 +110,14 @@ PY
         $acl = [Security.AccessControl.DirectorySecurity]::new()
         $acl.SetAccessRuleProtection($true, $false)
         $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User
-        $acl.SetOwner($owner)
+        # Preserve owner and audit rules; only the DACL is changed.
         foreach ($sid in @($owner.Value, 'S-1-5-18', 'S-1-5-32-544')) {
             $principal = [Security.Principal.SecurityIdentifier]::new($sid)
             $rule = [Security.AccessControl.FileSystemAccessRule]::new($principal, 'FullControl',
                 'ContainerInherit,ObjectInherit', 'None', 'Allow')
             $acl.AddAccessRule($rule)
         }
-        Set-Acl -LiteralPath $folder -AclObject $acl
+        [IO.Directory]::SetAccessControl($folder, $acl)
         $target = Join-Path $folder $info.name
         $partial = "$target.partial"
         $jsonPartial = "$target.json.partial"
