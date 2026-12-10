@@ -1,5 +1,43 @@
 # Valonia native quest validation
 
+Latest update: 11 December 2026. Displayed times use Europe/Paris.
+
+**New native validation: 2472 (+1). Valonia 7/16 (44%); project 889/1976 (45.0%).**
+
+Quest 2472, “L’île maudite”, completed at 2026-12-11T00:08:30.334741+01:00. All ten native objectives are verified. Its measured final reward is 5053943 XP, 79760 kamas and five item 27438. The fresh post-completion dialogue has reward delta 0 / 0 / 0 and does not accept 2473.
+
+## Played route and item lifecycle
+
+Acceptance was performed natively by the preceding quest 2471 and is preserved from that published proof. The V10 attempt resumes its native step 3130 with no objective completed and the original forged amulet. No new acceptance or seeded quest progress is substituted for that history.
+The native route passes Vitkour, wins the eight-member ambush and both separate burned-dead encounters, and verifies that the first forest victory alone is insufficient. The quest then returns to the galleries before the original amulet is used.
+The genuine item use grants alteration 82 and the native pickaxe 27619. A separate ordinary battle earns the disguise. The native roleplay appearance is actually worn for the discreet exploration and dungeon admission. The original amulet UID and quantity remain intact throughout.
+Retaining amulet 27618 is explicitly reconstructed server behavior, inferred from the later 2477 dialogue that shows it. The native exported effects and criterion remain unchanged. No captured official non-consumption flag is claimed; later 2477 has not yet been validated. Unit tests cover refusal and loss/retry behavior, while any native guard observation that produced no request is identified in the proof and is not called a server refusal.
+The three restored transport edges 529181/529292/529293 use source maps, elements, cells, skill 184, empty criteria and destination maps confirmed from the installed native WorldGraph. Type -1 is the generic production default. Arrival cells 398/165/438 are reconstructed from native walkability.
+The actual floor route is recorded precisely: objective 18717 was validated after the first ordinary movement onto map 223085057, and objective 18718 on the first ordinary arrival on lower map 223217169. The real reverse stair 529293 then reached upper map 223217160. The subsequent genuine descent through 529292 was played with objective 18718 already complete and paid no duplicate objective credit. The cave passage 529181 separately validated its pending objective 18719.
+All five ordinary dungeon 141 rooms are played in their true combat arenas; room IDs are not confused with arena IDs. The actual boss 7219 is defeated. The original cage 27727 comes from native loot and is later shown to Barbéryl without being consumed. One ordinary dungeon key was supplied as an explicit native QA fixture; its natural acquisition was not tested.
+
+## Selected restoration and verification
+
+This publication contains the five selected content files, the narrow original-amulet retention change and its ten actual-handler tests. Existing shared dialogue branches, Selma’s prior visibility and every unrelated public row are preserved. The separate opt-in bounded-harvest engine/test change does not add any 2474 content or native quest credit.
+The selected seven-file public projection is compiled from 51bc495dfea1bbb0df4652865548370cd85b6c21 with private databases and passes 119/119 checks, including ten new amulet cases and 109 existing content/handler regressions. Its inputs remain unchanged. The deployed V10 runtime independently passes the complete normal four-suite gate: 8471/8471.
+The original post-gate certificate remains false because it treated generated screenshots as immutable inputs. A separate reviewed certificate classifies exactly 37 headless-test PNG products, ties each to its unchanged writer and actual Passed test, and verifies all 2382 other inputs unchanged. The gate is not rerun and no broad directory exception is used.
+The [sanitized native proof](proofs/valonia-2472-20261210.json) records the nine distinct victories, amulet and disguise lifecycle, native passages, cage, key setup, measured reward and repeat, with evidence hashes. Private account, character, session and machine identifiers are excluded.
+
+## Limits of this validation
+
+- Amulet retention is explicit narrative reconstruction; native effects/criteria are unchanged.
+- Retry after a lost disguise fight was not performed natively.
+- Two exact ordinary chat messages were observed during door interactions; their client-side trigger is not established.
+- One ordinary dungeon key was supplied through a native QA command; natural key acquisition was not tested.
+
+Optional flee alternatives, repeated mud-puddle aggression, all possible group scaling and later quests are not claimed as played. All previous proofs and qualifications remain verbatim below.
+
+---
+
+## Preserved earlier validation report
+
+# Valonia native quest validation
+
 Latest update: 10 December 2026. Displayed times use Europe/Paris.
 
 **New native validation: 2471 (+1). Valonia 6/16 (38%); project 888/1976 (44.9%).**
