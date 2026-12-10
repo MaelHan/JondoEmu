@@ -54,6 +54,7 @@ namespace Jondo.Unity.Server
         }
         internal void LeaveMap()
         {
+            System.Threading.Interlocked.Increment(ref _platePresenceRevision);
             CancelHarvest();
             TravelWindow = null;
             HouseDialog = null;
@@ -64,7 +65,18 @@ namespace Jondo.Unity.Server
             CloseDocument();
             TimedDoors.Clear();
         }
-        public int CellId { get; set; }
+        private long _platePresenceRevision;
+        internal long PlatePresenceRevision => System.Threading.Interlocked.Read(ref _platePresenceRevision);
+        public int CellId
+        {
+            get;
+            set
+            {
+                if (field == value) return;
+                field = value;
+                System.Threading.Interlocked.Increment(ref _platePresenceRevision);
+            }
+        }
         public int Orientation { get; set; } = 1;
 
         /// <summary>
@@ -76,7 +88,16 @@ namespace Jondo.Unity.Server
         /// to their cell and then confirms the end of the movement. This state must stay specific to
         /// the session, otherwise one player's confirmation could trigger another's exit.
         /// </remarks>
-        public long PendingMovementMapId { get; set; }
+        public long PendingMovementMapId
+        {
+            get;
+            set
+            {
+                if (field == value) return;
+                field = value;
+                System.Threading.Interlocked.Increment(ref _platePresenceRevision);
+            }
+        }
         public int PendingMovementCellId { get; set; } = -1;
 
         public long Kamas { get; set; }
@@ -92,7 +113,16 @@ namespace Jondo.Unity.Server
         public DateTime RegenerationStartedUtc { get; set; }
 
         // Combat State
-        public bool IsInFight { get; set; }
+        public bool IsInFight
+        {
+            get;
+            set
+            {
+                if (field == value) return;
+                field = value;
+                System.Threading.Interlocked.Increment(ref _platePresenceRevision);
+            }
+        }
 
         /// <summary>Whether the client was last told he cannot run for his weight (the kur's CannotRun).</summary>
         public bool ToldOverloaded { get; set; }
@@ -289,7 +319,16 @@ namespace Jondo.Unity.Server
         public bool WarnGuildConnections { get; set; }
 
         /// <summary>The fight he watches, or 0 (FightHandler, FightSpectators.cs).</summary>
-        public long SpectatingFightId { get; set; }
+        public long SpectatingFightId
+        {
+            get;
+            set
+            {
+                if (field == value) return;
+                field = value;
+                System.Threading.Interlocked.Increment(ref _platePresenceRevision);
+            }
+        }
 
         /// <summary>Whether his client still waits for the board of the fight he watches.</summary>
         public bool SpectatorBoardPending { get; set; }
