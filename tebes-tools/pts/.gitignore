@@ -1,0 +1,6 @@
+dist/
+backups/
+validation-temp/
+kit-backup-*/
+__pycache__/
+*.pyc
