@@ -147,7 +147,8 @@ namespace Jondo.Unity.Server.Managers
                 command.Parameters.AddWithValue("$id", characterId);
 
                 using var reader = command.ExecuteReader();
-                if (reader.Read()) return (reader.GetInt32(0), reader.GetInt32(1));
+                if (reader.Read()) return (StaffCosmetics.VisibleTitle(reader.GetInt32(0)),
+                    StaffCosmetics.VisibleOrnament(reader.GetInt32(1)));
             }
             catch (Exception ex)
             {
@@ -307,22 +308,10 @@ namespace Jondo.Unity.Server.Managers
         }
 
         public static void SaveTitle(long characterId, int titleId)
-        {
-            // Saved outfits and builds also come through here. A stale privileged
-            // cosmetic is left off after demotion, just like an unowned garment.
-            if (titleId == Jondo.Shared.InfiniteStaffCosmetics.TitleId
-                && !StaffCosmetics.MayChooseTitle(titleId, StaffCosmetics.RoleOfCharacter(characterId)))
-                titleId = None;
-            Save(characterId, "TitleId", titleId);
-        }
+            => Save(characterId, "TitleId", StaffCosmetics.VisibleTitle(titleId));
 
         public static void SaveOrnament(long characterId, int ornamentId)
-        {
-            if (ornamentId == Jondo.Shared.InfiniteStaffCosmetics.OrnamentId
-                && !StaffCosmetics.MayChooseOrnament(ornamentId, StaffCosmetics.RoleOfCharacter(characterId)))
-                ornamentId = None;
-            Save(characterId, "OrnamentId", ornamentId);
-        }
+            => Save(characterId, "OrnamentId", StaffCosmetics.VisibleOrnament(ornamentId));
 
         private static void Save(long characterId, string column, int value)
         {
