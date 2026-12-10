@@ -49,6 +49,10 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // Optional linked cooperative controls own only their explicitly configured
+            // native levers. They acknowledge/release every pull and never tick a quest.
+            if (await LinkedPlateCircuits.TryUseAsync(session, mapId, elementId)) return;
+
             var lectura = Readables.Of(mapId, elementId);
             var said = InteractiveMessages.Of(mapId, elementId);
             session.State.CloseDocument();
