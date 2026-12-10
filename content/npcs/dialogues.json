@@ -72811,7 +72811,8 @@
           "message": 25168,
           "choices": [
             { "reply": 30214, "next": 25169, "quest": 1804, "criterion": "Qa=1804&Qo>11754&Qo<11755" },
-            { "reply": 31555, "next": 26307, "quest": 1804, "criterion": "Qa=1804&Qo>11760&Qo<11761" }
+            { "reply": 31555, "next": 26307, "quest": 1804, "criterion": "Qa=1804&Qo>11760&Qo<11761" },
+            {"reply": 31457, "quest": 1818, "beforeObjective": 11983, "next": 26219, "afterObjective": 11982}
           ]
         },
         {
@@ -72831,16 +72832,16 @@
           "choices": [
             { "reply": 31553, "quest": 1804, "completes": 11761, "params": [[30, 11761]] }
           ]
-        }
+        },
+        {"message": 26219, "choices": [{"reply": 31456, "quest": 1818, "beforeObjective": 11983, "afterObjective": 11982}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1804: «Explain that Idarfen Madjika sent you.» (30214) -> 25169, «Go and find Bashar Daukar.» (30213) closes 11755; «Discuss the Umphialla Corporation's experiments.» (31555) -> 26307 -> 26308, closes 11761. Dofus pour les noobs («L'Épice rit»)"
-    },
+      "why": "As the official server says it, with no quest under way. 1804: «Explain that Idarfen Madjika sent you.» (30214) -> 25169, «Go and find Bashar Daukar.» (30213) closes 11755; «Discuss the Umphialla Corporation's experiments.» (31555) -> 26307 -> 26308, closes 11761. Dofus pour les noobs («L'Épice rit») Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": []},
   {
       "npc": 3538,
       "map": 0,
       "opening": 25102,
       "openings": [
-        { "quest": 1797, "pending": 11734, "message": 25103 }
+        {"quest": 1818, "pending": 11998, "message": 25102, "objective": 11997}, { "quest": 1797, "pending": 11734, "message": 25103 }
       ],
       "lines": [
         {
@@ -72853,7 +72854,8 @@
             { "reply": 30528, "next": 25446, "quest": 1812, "criterion": "Qa=1812&Qo>11849&Qo<11850" },
             { "reply": 30562, "next": 25472, "quest": 1812, "criterion": "Qa=1812&Qo>11854&Qo<11855", "completes": 11855, "params": [[30, 11855]] },
             {"reply": 31568, "quest": 1817, "beforeObjective": 11912, "next": 26319, "afterObjective": 11911},
-            {"reply": 31569, "quest": 1817, "beforeObjective": 11916, "next": 26322, "criterion": "PO>18361,2&PO=18357&PO=18363&PO>17146,9", "afterObjective": 11912}
+            {"reply": 31569, "quest": 1817, "beforeObjective": 11916, "next": 26322, "criterion": "PO>18361,2&PO=18357&PO=18363&PO>17146,9", "afterObjective": 11912},
+            {"reply": 31513, "quest": 1818, "beforeObjective": 11998, "next": 26264, "afterObjective": 11997}
           ]
         },
         {
@@ -72946,9 +72948,13 @@
         {"message": 26319, "choices": [{"reply": 31567, "quest": 1817, "beforeObjective": 11912, "next": 26320, "afterObjective": 11911}]},
         {"message": 26320, "choices": [{"reply": 31566, "quest": 1817, "beforeObjective": 11912, "next": 26321, "afterObjective": 11911}]},
         {"message": 26321, "choices": []},
-        {"message": 26322, "choices": []}
+        {"message": 26322, "choices": []},
+        {"message": 26264, "choices": [{"reply": 31512, "quest": 1818, "beforeObjective": 11998, "next": 26265, "afterObjective": 11997}]},
+        {"message": 26265, "choices": [{"reply": 31511, "quest": 1818, "beforeObjective": 11998, "next": 26266, "afterObjective": 11997}]},
+        {"message": 26266, "choices": [{"reply": 31510, "quest": 1818, "beforeObjective": 11998, "next": 26267, "afterObjective": 11997}]},
+        {"message": 26267, "choices": [{"reply": 31509, "quest": 1818, "beforeObjective": 11998, "afterObjective": 11997}]}
       ],
-      "why": "Charlot Darvin (1797): «What do you want?» (30120, 'Lui demander ce qu'il veut') -> the spice (25103); «Agree to help.» (30119) starts it; «Report your observations.» (30122) ends it (25105). Dofus pour les noobs («Faune pimentée») 1804: «Discuss the Umphialla Corporation's experiments.» (31549) -> 26301 -> 26302, «Thanks for the information.» (31547) closes 11762 (26303). Dofus pour les noobs («L'Épice rit») 1812: «Hablar de la criatura» (30512) -> 25434 -> «¿Hay algún modo de domar a la criatura?» (30513) -> 25435 -> «Acepto» (30514) -> 25441 hands over the Powerful Whip (18374); «Hablarle del resultado en la criatura» (30528) -> 25446 -> 30532 -> 25449 -> 30533 -> 25450 -> 30534 -> 25451 -> «Proponer un método basado en la cordialidad» (30535, closes 11850) -> 25452; after Cactool's love: «Hablar de la reacción positiva» (30562) -> 25472 closes 11855. The order inside each chain follows the message ids; 30514 hands the whip as DPLN says. Dofus pour les noobs («Donner l'amour, pas le fouet») 1812 fix: a reply that continues to another line hands nothing over, so the Powerful Whip (18374) comes with the closing reply «Coger el látigo y marcharte» (30524) of 25441 (Here, take this). Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."
+      "why": "Charlot Darvin (1797): «What do you want?» (30120, 'Lui demander ce qu'il veut') -> the spice (25103); «Agree to help.» (30119) starts it; «Report your observations.» (30122) ends it (25105). Dofus pour les noobs («Faune pimentée») 1804: «Discuss the Umphialla Corporation's experiments.» (31549) -> 26301 -> 26302, «Thanks for the information.» (31547) closes 11762 (26303). Dofus pour les noobs («L'Épice rit») 1812: «Hablar de la criatura» (30512) -> 25434 -> «¿Hay algún modo de domar a la criatura?» (30513) -> 25435 -> «Acepto» (30514) -> 25441 hands over the Powerful Whip (18374); «Hablarle del resultado en la criatura» (30528) -> 25446 -> 30532 -> 25449 -> 30533 -> 25450 -> 30534 -> 25451 -> «Proponer un método basado en la cordialidad» (30535, closes 11850) -> 25452; after Cactool's love: «Hablar de la reacción positiva» (30562) -> 25472 closes 11855. The order inside each chain follows the message ids; 30514 hands the whip as DPLN says. Dofus pour les noobs («Donner l'amour, pas le fouet») 1812 fix: a reply that continues to another line hands nothing over, so the Powerful Whip (18374) comes with the closing reply «Coger el látigo y marcharte» (30524) of 25441 (Here, take this). Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim. Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."
     },
   {
       "npc": 3533,
@@ -73135,7 +73141,8 @@
         {
           "message": 25983,
           "choices": [
-            { "reply": 31158, "next": 25984, "quest": 1814, "criterion": "Qa=1814&Qo>11858&Qo<11859" }
+            { "reply": 31158, "next": 25984, "quest": 1814, "criterion": "Qa=1814&Qo>11858&Qo<11859" },
+            {"reply": 31502, "quest": 1818, "beforeObjective": 11993, "next": 26256, "afterObjective": 11992}
           ]
         },
         {
@@ -73147,10 +73154,11 @@
         {
           "message": 25985,
           "choices": []
-        }
+        },
+        {"message": 26256, "choices": [{"reply": 31501, "quest": 1818, "beforeObjective": 11993, "next": 26257, "afterObjective": 11992}]},
+        {"message": 26257, "choices": []}
       ],
-      "why": "As the official server says it, with no quest under way. 1814 objective 11859: Rai Maturo (en: Jean-Kevin) lost his miaumiau: 31158 -> 25984, 31157 closes it (25985). Dofus pour les noobs («Désert de revanche»)"
-    },
+      "why": "As the official server says it, with no quest under way. 1814 objective 11859: Rai Maturo (en: Jean-Kevin) lost his miaumiau: 31158 -> 25984, 31157 closes it (25985). Dofus pour les noobs («Désert de revanche») Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": []},
   {
       "npc": 3517,
       "map": 0,
@@ -73289,8 +73297,9 @@
           "choices": [
             { "reply": 30486, "next": 25412 },
             { "reply": 31159, "next": 25986, "quest": 1814, "criterion": "Qa=1814&Qo>11859&Qo<11860", "completes": 11860, "params": [[30, 11860]] },
-            {"reply": 31119, "next": 26013, "criterion": "(Qa=1817&Qo>11908&Qo<11909)"},
-            {"reply": 31121, "quest": 1817, "beforeObjective": 11918, "next": 25944, "criterion": "PO=18407", "afterObjective": 11917}
+            {"reply": 31119, "next": 26013, "criterion": "(Qa=1817&Qo>11908&Qo<11909)|(Qa=1818&Qo>11993&Qo<11994)"},
+            {"reply": 31121, "quest": 1817, "beforeObjective": 11918, "next": 25944, "criterion": "PO=18407", "afterObjective": 11917},
+            {"reply": 31508, "quest": 1818, "beforeObjective": 11997, "criterion": "PO=18443", "next": 26261, "afterObjective": 11996}
           ]
         },
         {
@@ -73301,10 +73310,11 @@
           "message": 25986,
           "choices": []
         },
-        {"message": 26013, "choices": [{"reply": 31195, "buyPrice": 1000, "next": 26014, "refused": 26013, "criterion": "(Qa=1817&Qo>11908&Qo<11909)"}, {"reply": 31191}]},
-        {"message": 26014, "choices": [{"reply": 31194, "next": 26017, "criterion": "(Qa=1817&Qo>11908&Qo<11909)"}]},
-        {"message": 26017, "choices": [{"reply": 31196, "chance": 50, "next": 26015, "otherwise": 26018, "criterion": "(Qa=1817&Qo>11908&Qo<11909)"}]},
-        {"message": 26015, "choices": [{"reply": 31204, "quest": 1817, "beforeObjective": 11909, "next": 26020, "givesKamas": 2000, "marks": -1817001, "beforeElement": -1817001, "afterObjective": 11908}]},
+        {"message": 26013, "choices": [{"reply": 31195, "buyPrice": 1000, "next": 26014, "refused": 26013, "criterion": "(Qa=1817&Qo>11908&Qo<11909)|(Qa=1818&Qo>11993&Qo<11994)"}, {"reply": 31191}]},
+        {"message": 26014, "choices": [{"reply": 31194, "next": 26017, "criterion": "(Qa=1817&Qo>11908&Qo<11909)|(Qa=1818&Qo>11993&Qo<11994)"}]},
+        {"message": 26017, "choices": [{"reply": 31196, "chance": 50, "next": 26015, "otherwise": 26018, "criterion": "(Qa=1817&Qo>11908&Qo<11909)|(Qa=1818&Qo>11993&Qo<11994)"}]},
+        {"message": 26015, "choices": [{"reply": 31204, "quest": 1817, "beforeObjective": 11909, "next": 26020, "givesKamas": 2000, "marks": -1817001, "beforeElement": -1817001, "afterObjective": 11908},
+            {"reply": 31504, "quest": 1818, "beforeObjective": 11994, "beforeElement": -1818001, "givesKamas": 2000, "marks": -1818001, "next": 26258, "afterObjective": 11993}]},
         {"message": 26018, "choices": []},
         {"message": 26020, "choices": [{"reply": 31203, "quest": 1817, "beforeObjective": 11909, "next": 26021, "afterElement": -1817001, "afterObjective": 11908}]},
         {"message": 26021, "choices": [{"reply": 31202, "quest": 1817, "beforeObjective": 11909, "next": 26022, "afterElement": -1817001, "afterObjective": 11908}]},
@@ -73312,9 +73322,14 @@
         {"message": 26023, "choices": [{"reply": 31200, "quest": 1817, "beforeObjective": 11909, "next": 26024, "afterElement": -1817001, "afterObjective": 11908}]},
         {"message": 26024, "choices": [{"reply": 31199, "quest": 1817, "beforeObjective": 11909, "next": 26025, "afterElement": -1817001, "afterObjective": 11908}]},
         {"message": 26025, "choices": []},
-        {"message": 25944, "choices": [{"reply": 31120, "quest": 1817, "beforeObjective": 11918, "criterion": "PO=18407", "afterObjective": 11917}]}
+        {"message": 25944, "choices": [{"reply": 31120, "quest": 1817, "beforeObjective": 11918, "criterion": "PO=18407", "afterObjective": 11917}]},
+        {"message": 26258, "choices": [{"reply": 31503, "quest": 1818, "beforeObjective": 11994, "afterElement": -1818001, "next": 26259, "afterObjective": 11993}]},
+        {"message": 26259, "choices": []},
+        {"message": 26261, "choices": [{"reply": 31507, "quest": 1818, "beforeObjective": 11998, "next": 26262, "afterObjective": 11997}]},
+        {"message": 26262, "choices": [{"reply": 31506, "quest": 1818, "beforeObjective": 11998, "next": 26263, "afterObjective": 11997}]},
+        {"message": 26263, "choices": []}
       ],
-      "why": "As the official server says it, with no quest under way. 1814 objective 11860: Buck Ster's pet has already come back: «Hablar de la desaparición de su animal» (31159) closes it (25986). Dofus pour les noobs («Désert de revanche») Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim.", "openings": [{"message": 26020, "quest": 1817, "afterElement": -1817001, "objective": 11908, "pending": 11909}]},
+      "why": "As the official server says it, with no quest under way. 1814 objective 11860: Buck Ster's pet has already come back: «Hablar de la desaparición de su animal» (31159) closes it (25986). Dofus pour les noobs («Désert de revanche») Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim. Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": [{"quest": 1818, "pending": 11994, "message": 26258, "afterElement": -1818001, "objective": 11993}, {"quest": 1818, "pending": 11998, "message": 26261, "objective": 11997}, {"message": 26020, "quest": 1817, "afterElement": -1817001, "objective": 11908, "pending": 11909}]},
   {
       "npc": 3590,
       "map": 0,
@@ -73341,7 +73356,8 @@
             { "reply": 30237, "next": 25188, "quest": 1804, "criterion": "Qa=1804&Qo>11768&PO=18346", "takes": 18346 },
             { "reply": 30246, "next": 25194, "quest": 1805, "criterion": "Qa=1805&Qo<11770" },
             { "reply": 30266, "next": 25214, "quest": 1805, "completes": 11781, "params": [[30, 11781]], "afterObjective": 11780, "beforeObjective": 11781 },
-            { "reply": 31614, "next": 26364, "quest": 1807, "criterion": "Qa=1807&Qo>11975&Qo<11976", "completes": 11976, "params": [[30, 11976]] }
+            { "reply": 31614, "next": 26364, "quest": 1807, "criterion": "Qa=1807&Qo>11975&Qo<11976", "completes": 11976, "params": [[30, 11976]] },
+            {"reply": 31454, "quest": 1818, "beforeObjective": 11982, "next": 26214, "afterObjective": 11981}
           ]
         },
         {
@@ -73443,10 +73459,12 @@
           "choices": [
             { "reply": 31612, "quest": 1807 }
           ]
-        }
+        },
+        {"message": 26214, "choices": [{"reply": 31453, "quest": 1818, "beforeObjective": 11982, "next": 26215, "afterObjective": 11981}]},
+        {"message": 26215, "choices": [{"reply": 31452, "quest": 1818, "beforeObjective": 11982, "next": 26216, "afterObjective": 11981}]},
+        {"message": 26216, "choices": [{"reply": 31451, "quest": 1818, "beforeObjective": 11982, "afterObjective": 11981}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1804: «Offer your services.» (30212) -> 25166, «Relate your adventure.» (30211) -> 25167 closes 11754; «Find out more about Spice.» (30226) -> 25177 -> 25178, «Go find the entomologist.» (30224) closes 11764; «Announce the rescue of Bento Mology.» (30237) -> 25188 takes the follower item. Dofus pour les noobs («L'Épice rit») 1805: «¿Puedo ayudar en algo?» (30246) -> 25194 -> 25195, «Tomar los documentos» (30244) closes 11770 and gives the guidelines 18349; «Hacer un informe sobre la situación cerca del Cementerio de los Mastodontes» (30266) closes 11781 (25214). Dofus pour les noobs («Le roi scorpion») 1806: the start chain 30270 is offered only after 1805 and before 1806. 1807 objective 11976: Idarfen Madjika [15,-57], «Hacer un informe sobre El Piko y su tesorero.» (31614) -> 26364 (thanks for settling the matter) -> «¿Qué más hay que hacer?» (31613) -> 26365 (nothing for now) -> «Me voy.» (31612). Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus»)"
-    },
+      "why": "As the official server says it, with no quest under way. 1804: «Offer your services.» (30212) -> 25166, «Relate your adventure.» (30211) -> 25167 closes 11754; «Find out more about Spice.» (30226) -> 25177 -> 25178, «Go find the entomologist.» (30224) closes 11764; «Announce the rescue of Bento Mology.» (30237) -> 25188 takes the follower item. Dofus pour les noobs («L'Épice rit») 1805: «¿Puedo ayudar en algo?» (30246) -> 25194 -> 25195, «Tomar los documentos» (30244) closes 11770 and gives the guidelines 18349; «Hacer un informe sobre la situación cerca del Cementerio de los Mastodontes» (30266) closes 11781 (25214). Dofus pour les noobs («Le roi scorpion») 1806: the start chain 30270 is offered only after 1805 and before 1806. 1807 objective 11976: Idarfen Madjika [15,-57], «Hacer un informe sobre El Piko y su tesorero.» (31614) -> 26364 (thanks for settling the matter) -> «¿Qué más hay que hacer?» (31613) -> 26365 (nothing for now) -> «Me voy.» (31612). Reply order INFERRED. Dofus pour les noobs («Le monde entier est un cactus») Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": []},
   {
       "npc": 3516,
       "map": 0,
@@ -73473,7 +73491,9 @@
         {
           "message": 26235,
           "choices": [
-            { "reply": 31552, "next": 26304, "quest": 1804, "criterion": "Qa=1804&Qo>11762&Qo<11763" }
+            { "reply": 31552, "next": 26304, "quest": 1804, "criterion": "Qa=1804&Qo>11762&Qo<11763" },
+            {"reply": 31490, "quest": 1818, "beforeObjective": 11986, "next": 26240, "afterObjective": 11985},
+            {"reply": 31494, "quest": 1818, "beforeObjective": 11989, "criterion": "PO=18442&PO=18357", "next": 26246, "afterObjective": 11987}
           ]
         },
         {
@@ -73491,10 +73511,18 @@
         {
           "message": 26306,
           "choices": []
-        }
+        },
+        {"message": 26240, "choices": [{"reply": 31489, "quest": 1818, "beforeObjective": 11986, "next": 26241, "afterObjective": 11985}]},
+        {"message": 26241, "choices": [{"reply": 31488, "quest": 1818, "beforeObjective": 11986, "next": 26242, "afterObjective": 11985}]},
+        {"message": 26242, "choices": [{"reply": 31487, "quest": 1818, "beforeObjective": 11986, "next": 26243, "afterObjective": 11985}]},
+        {"message": 26243, "choices": [{"reply": 31486, "quest": 1818, "beforeObjective": 11986, "next": 26244, "afterObjective": 11985}]},
+        {"message": 26244, "choices": [{"reply": 31485, "quest": 1818, "beforeObjective": 11986, "next": 26245, "afterObjective": 11985}]},
+        {"message": 26245, "choices": [{"reply": 31484, "quest": 1818, "beforeObjective": 11986, "afterObjective": 11985}]},
+        {"message": 26246, "choices": [{"reply": 31493, "quest": 1818, "beforeObjective": 11990, "next": 26247, "afterObjective": 11989}]},
+        {"message": 26247, "choices": [{"reply": 31492, "quest": 1818, "beforeObjective": 11990, "next": 26248, "afterObjective": 11989}]},
+        {"message": 26248, "choices": [{"reply": 31491, "quest": 1818, "beforeObjective": 11990, "afterObjective": 11989}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1804: «Discuss the Umphialla Corporation's experiments.» (31552) -> 26304 -> 26305, «Try to stop their diatribe.» (31550) closes 11763 (26306). Dofus pour les noobs («L'Épice rit»)"
-    },
+      "why": "As the official server says it, with no quest under way. 1804: «Discuss the Umphialla Corporation's experiments.» (31552) -> 26304 -> 26305, «Try to stop their diatribe.» (31550) closes 11763 (26306). Dofus pour les noobs («L'Épice rit») Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": [{"quest": 1818, "pending": 11990, "message": 26246, "objective": 11989}]},
   {
       "npc": 3635,
       "map": 0,
@@ -73505,7 +73533,8 @@
           "message": 25980,
           "choices": [
             { "reply": 31156, "next": 25981, "quest": 1814, "criterion": "Qa=1814&Qo<11858" },
-            {"reply": 31173, "quest": 1817, "beforeObjective": 11961, "next": 25999, "afterObjective": 11932}
+            {"reply": 31173, "quest": 1817, "beforeObjective": 11961, "next": 25999, "afterObjective": 11932},
+            {"reply": 31437, "next": 26200, "beforeQuest": 1818, "criterion": "Qf=1815&Qf=1817&Qf=1796"}
           ]
         },
         {
@@ -73518,10 +73547,10 @@
           "message": 25982,
           "choices": []
         },
-        {"message": 25999, "choices": []}
+        {"message": 25999, "choices": []},
+        {"message": 26200, "choices": [{"reply": 31436, "startsQuest": 1818, "params": [[34, 1818]], "gives": 18440, "beforeQuest": 1818, "criterion": "Qf=1815&Qf=1817&Qf=1796"}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1814 objective 11858: Haycar Amba (en: Romain Salor) lost his sakochere: «Hablar de la desaparición de su animal» (31156) -> 25981, «¿Te acuerdas de algún detalle en particular?» (31155) closes it (25982: a urobolo was seen). Dofus pour les noobs («Désert de revanche») Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."
-    },
+      "why": "As the official server says it, with no quest under way. 1814 objective 11858: Haycar Amba (en: Romain Salor) lost his sakochere: «Hablar de la desaparición de su animal» (31156) -> 25981, «¿Te acuerdas de algún detalle en particular?» (31155) closes it (25982: a urobolo was seen). Dofus pour les noobs («Désert de revanche») Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim. Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": []},
   {
       "npc": 3557,
       "map": 0,
@@ -73535,7 +73564,8 @@
             { "reply": 30223, "next": 25176, "quest": 1804, "criterion": "Qa=1804&Qo>11759&Qo<11760" },
             { "reply": 30323, "next": 25275, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1814&Qf!1814" },
             { "reply": 30664, "next": 25541, "criterion": "PL>59&((Qa=1804&Qo>11754)|Qf=1804)&Qa!1816&Qf!1816" },
-            {"reply": 31094, "quest": 1817, "beforeObjective": 11907, "next": 25921, "afterObjective": 11906}
+            {"reply": 31094, "quest": 1817, "beforeObjective": 11907, "next": 25921, "afterObjective": 11906},
+            {"reply": 31481, "quest": 1818, "beforeObjective": 11984, "next": 26236, "afterObjective": 11983}
           ]
         },
         {
@@ -73575,10 +73605,12 @@
           "choices": []
         },
         {"message": 25921, "choices": [{"reply": 31093, "quest": 1817, "beforeObjective": 11907, "next": 25922, "afterObjective": 11906}]},
-        {"message": 25922, "choices": []}
+        {"message": 25922, "choices": []},
+        {"message": 26236, "choices": [{"reply": 31480, "quest": 1818, "beforeObjective": 11984, "next": 26237, "afterObjective": 11983}]},
+        {"message": 26237, "choices": [{"reply": 31479, "quest": 1818, "beforeObjective": 11984, "next": 26238, "afterObjective": 11983}]},
+        {"message": 26238, "choices": [{"reply": 31478, "quest": 1818, "beforeObjective": 11984, "afterObjective": 11983}]}
       ],
-      "why": "As the official server says it, with no quest under way. 1804: «Explain that Barbara Kis sent you.» (30216) -> 25171, «Volunteer.» (30215) -> 25172 closes 11756; after the fight «Talk about the battle with the Leopenas.» (30223) -> 25176, «Take advantage of the short reprieve to speak with the members of the Corporation.» (30222) closes 11760. Dofus pour les noobs («L'Épice rit») 1814: «Meterte el dedo en la nariz» (30323) -> 25275 (the pets that vanish), «Encogerte de hombros, limpiarte en la ropa y aceptar» (30322) starts it (25276, the list of names). Dofus pour les noobs («Désert de revanche») 1816: 30664 -> 25541 (the cries from the west lighthouse), 30663 starts the quest with its step line 25542. Dofus pour les noobs («Les bizarreries du Phare Ouest») Prerequisite correction: quests1814/1816 native catalogue permits active1804 after11754, also confirmed by the L Epice rit guide. Full1804 completion is not required. Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."
-    },
+      "why": "As the official server says it, with no quest under way. 1804: «Explain that Barbara Kis sent you.» (30216) -> 25171, «Volunteer.» (30215) -> 25172 closes 11756; after the fight «Talk about the battle with the Leopenas.» (30223) -> 25176, «Take advantage of the short reprieve to speak with the members of the Corporation.» (30222) closes 11760. Dofus pour les noobs («L'Épice rit») 1814: «Meterte el dedo en la nariz» (30323) -> 25275 (the pets that vanish), «Encogerte de hombros, limpiarte en la ropa y aceptar» (30322) starts it (25276, the list of names). Dofus pour les noobs («Désert de revanche») 1816: 30664 -> 25541 (the cries from the west lighthouse), 30663 starts the quest with its step line 25542. Dofus pour les noobs («Les bizarreries du Phare Ouest») Prerequisite correction: quests1814/1816 native catalogue permits active1804 after11754, also confirmed by the L Epice rit guide. Full1804 completion is not required. Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim. Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed.", "openings": []},
   {
       "npc": 3524,
       "map": 0,
@@ -118795,7 +118827,7 @@
       "map": 173542403,
       "opening": 25082,
       "openings": [
-        { "quest": 1796, "objective": 11722, "pending": 11723, "message": 25084 }
+        {"quest": 1818, "pending": 11991, "message": 26252, "objective": 11990}, { "quest": 1796, "objective": 11722, "pending": 11723, "message": 25084 }
       ],
       "lines": [
         {
@@ -118817,9 +118849,11 @@
             { "reply": 30094 },
             { "reply": 30095 }
           ]
-        }
+        },
+        {"message": 26252, "choices": [{"reply": 31498, "quest": 1818, "beforeObjective": 11991, "next": 26253, "afterObjective": 11990}]},
+        {"message": 26253, "choices": []}
       ],
-      "why": "Louis Picaroon (1796): the false-spice dealer at [19,-62]; «Hablarle de la especia falsa» (30092) -> 25083 and «¡Ya te estoy esperando!» (30091) starts the fight; 25084 / 30094 is the rematch. Dofus pour les noobs («Filouterie épicée»)"
+      "why": "Louis Picaroon (1796): the false-spice dealer at [19,-62]; «Hablarle de la especia falsa» (30092) -> 25083 and «¡Ya te estoy esperando!» (30091) starts the fight; 25084 / 30094 is the rematch. Dofus pour les noobs («Filouterie épicée») Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."
     },
   {
       "npc": 3863,
@@ -132558,12 +132592,26 @@
     {"npc": 3597, "map": 173277700, "opening": 25061, "lines": [{"message": 25061, "choices": [{"reply": 31112, "quest": 1817, "beforeObjective": 11917, "next": 25937, "criterion": "PO=18406", "afterObjective": 11916}]}, {"message": 25937, "choices": [{"reply": 31111, "quest": 1817, "beforeObjective": 11917, "criterion": "PO=18406", "afterObjective": 11916}]}], "openings": [], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3596, "map": 173278723, "opening": 25917, "lines": [{"message": 25917, "choices": [{"reply": 31090, "quest": 1817, "beforeObjective": 11904, "next": 25918, "afterObjective": 11903}]}, {"message": 25918, "choices": [{"reply": 31089, "quest": 1817, "beforeObjective": 11904, "afterObjective": 11903}]}], "openings": [{"message": 25917, "quest": 1817, "objective": 11903, "pending": 11904}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3596, "map": 173938178, "opening": 25919, "lines": [{"message": 25919, "choices": [{"reply": 31092, "quest": 1817, "beforeObjective": 11906, "next": 25920, "afterObjective": 11905}]}, {"message": 25920, "choices": [{"reply": 31091, "quest": 1817, "beforeObjective": 11906, "afterObjective": 11905}]}, {"message": 25929, "choices": [{"reply": 31105, "quest": 1817, "beforeObjective": 11910, "next": 25930, "afterObjective": 11909}, {"reply": 31128, "quest": 1817, "beforeObjective": 11919, "next": 25945, "afterObjective": 11918}]}, {"message": 25930, "choices": [{"reply": 31104, "quest": 1817, "beforeObjective": 11910, "next": 25931, "afterObjective": 11909}]}, {"message": 25931, "choices": [{"reply": 31103, "quest": 1817, "beforeObjective": 11910, "next": 25932, "afterObjective": 11909}]}, {"message": 25932, "choices": [{"reply": 31102, "quest": 1817, "beforeObjective": 11910, "next": 25933, "afterObjective": 11909}]}, {"message": 25933, "choices": [{"reply": 31101, "quest": 1817, "beforeObjective": 11910, "afterObjective": 11909}]}, {"message": 25945, "choices": [{"reply": 31127, "quest": 1817, "beforeObjective": 11919, "next": 25946, "afterObjective": 11918}]}, {"message": 25946, "choices": [{"reply": 31126, "quest": 1817, "beforeObjective": 11919, "next": 25947, "afterObjective": 11918}]}, {"message": 25947, "choices": [{"reply": 31125, "quest": 1817, "beforeObjective": 11919, "next": 25948, "afterObjective": 11918}]}, {"message": 25948, "choices": [{"reply": 31124, "quest": 1817, "beforeObjective": 11919, "next": 25949, "afterObjective": 11918}]}, {"message": 25949, "choices": [{"reply": 31123, "quest": 1817, "beforeObjective": 11919, "next": 25950, "afterObjective": 11918}]}, {"message": 25950, "choices": [{"reply": 31122, "quest": 1817, "beforeObjective": 11919, "afterObjective": 11918}]}], "openings": [{"message": 25929, "quest": 1817, "objective": 11918, "pending": 11919}, {"message": 25929, "quest": 1817, "objective": 11909, "pending": 11910}, {"message": 25919, "quest": 1817, "objective": 11905, "pending": 11906}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
-    {"npc": 3596, "map": 173278212, "opening": 25923, "lines": [{"message": 25923, "choices": [{"reply": 31096, "quest": 1817, "beforeObjective": 11908, "next": 25924, "afterObjective": 11907}]}, {"message": 25924, "choices": [{"reply": 31095, "quest": 1817, "beforeObjective": 11908, "afterObjective": 11907}]}, {"message": 25976, "choices": [{"reply": 31154, "quest": 1817, "beforeObjective": 11962, "next": 25977, "afterObjective": 11961}]}, {"message": 25977, "choices": [{"reply": 31153, "quest": 1817, "beforeObjective": 11962, "next": 25978, "afterObjective": 11961}]}, {"message": 25978, "choices": [{"reply": 31152, "quest": 1817, "beforeObjective": 11962, "next": 25979, "afterObjective": 11961}]}, {"message": 25979, "choices": [{"reply": 31151, "quest": 1817, "beforeObjective": 11962, "afterObjective": 11961}, {"reply": 31151, "quest": 1817, "afterQuest": true}]}], "openings": [{"message": 25976, "quest": 1817, "objective": 11961, "pending": 11962}, {"message": 25923, "quest": 1817, "objective": 11907, "pending": 11908}, {"after": 1817, "message": 25979}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
+    {"npc": 3596, "map": 173278212, "opening": 25923, "lines": [{"message": 25923, "choices": [{"reply": 31096, "quest": 1817, "beforeObjective": 11908, "next": 25924, "afterObjective": 11907}]}, {"message": 25924, "choices": [{"reply": 31095, "quest": 1817, "beforeObjective": 11908, "afterObjective": 11907}]}, {"message": 25976, "choices": [{"reply": 31154, "quest": 1817, "beforeObjective": 11962, "next": 25977, "afterObjective": 11961}]}, {"message": 25977, "choices": [{"reply": 31153, "quest": 1817, "beforeObjective": 11962, "next": 25978, "afterObjective": 11961}]}, {"message": 25978, "choices": [{"reply": 31152, "quest": 1817, "beforeObjective": 11962, "next": 25979, "afterObjective": 11961}]}, {"message": 25979, "choices": [{"reply": 31151, "quest": 1817, "beforeObjective": 11962, "afterObjective": 11961}, {"reply": 31151, "quest": 1817, "afterQuest": true}]},
+            {"message": 26201, "choices": [{"reply": 31439, "quest": 1818, "beforeObjective": 11933, "criterion": "PO=18440", "next": 26202}, {"reply": 31483, "quest": 1818, "beforeObjective": 11985, "next": 26239, "afterObjective": 11984}]},
+            {"message": 26202, "choices": [{"reply": 31438, "quest": 1818, "beforeObjective": 11978, "afterObjective": 11933}]},
+            {"message": 26239, "choices": [{"reply": 31482, "quest": 1818, "beforeObjective": 11985, "afterObjective": 11984}]}], "openings": [{"quest": 1818, "pending": 11985, "message": 26201, "objective": 11984}, {"quest": 1818, "pending": 11978, "message": 26202, "objective": 11933}, {"quest": 1818, "pending": 11933, "message": 26201}, {"message": 25976, "quest": 1817, "objective": 11961, "pending": 11962}, {"message": 25923, "quest": 1817, "objective": 11907, "pending": 11908}, {"after": 1817, "message": 25979}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim. Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
     {"npc": 3596, "map": 173670915, "opening": 25951, "lines": [{"message": 25951, "choices": [{"reply": 31472, "quest": 1817, "beforeObjective": 11922, "next": 26381, "afterObjective": 11921}]}, {"message": 26381, "choices": []}], "openings": [{"message": 25951, "quest": 1817, "objective": 11921, "pending": 11922}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3631, "map": 173938434, "opening": 25954, "lines": [{"message": 25954, "choices": [{"reply": 31131, "quest": 1817, "beforeObjective": 11925, "afterObjective": 11924}]}], "openings": [], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3596, "map": 173938434, "opening": 25952, "lines": [{"message": 25952, "choices": [{"reply": 31130, "quest": 1817, "beforeObjective": 11926, "next": 25953, "afterObjective": 11925}]}, {"message": 25953, "choices": [{"reply": 31129, "quest": 1817, "beforeObjective": 11926, "afterObjective": 11925}]}], "openings": [{"message": 25952, "quest": 1817, "objective": 11925, "pending": 11926}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3632, "map": 173937410, "opening": 25955, "lines": [{"message": 25955, "choices": [{"reply": 31132, "quest": 1817, "beforeObjective": 11928, "next": 25956, "afterObjective": 11927}]}, {"message": 25956, "choices": [{"reply": 31133, "quest": 1817, "beforeObjective": 11930, "afterObjective": 11929}]}, {"message": 25965, "choices": [{"reply": 31141, "quest": 1817, "beforeObjective": 11931, "next": 25966, "afterObjective": 11930}]}, {"message": 25966, "choices": []}], "openings": [{"message": 25965, "quest": 1817, "objective": 11930}, {"message": 25956, "quest": 1817, "objective": 11928, "pending": 11930}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
     {"npc": 3634, "map": 173937410, "opening": 25959, "lines": [{"message": 25959, "choices": [{"reply": 31136, "quest": 1817, "beforeObjective": 11928, "next": 25960, "afterObjective": 11927}]}, {"message": 25960, "choices": [{"reply": 31137, "quest": 1817, "beforeObjective": 11930, "afterObjective": 11929}]}, {"message": 25968, "choices": [{"reply": 31147, "quest": 1817, "beforeObjective": 11931, "next": 25969, "afterObjective": 11930}]}, {"message": 25969, "choices": [{"reply": 31146, "quest": 1817, "beforeObjective": 11931, "next": 25970, "afterObjective": 11930}]}, {"message": 25970, "choices": [{"reply": 31145, "quest": 1817, "beforeObjective": 11931, "next": 25971, "afterObjective": 11930}]}, {"message": 25971, "choices": [{"reply": 31144, "quest": 1817, "beforeObjective": 11931, "next": 25972, "afterObjective": 11930}]}, {"message": 25972, "choices": [{"reply": 31143, "quest": 1817, "beforeObjective": 11931, "afterObjective": 11930}]}], "openings": [{"message": 25968, "quest": 1817, "objective": 11930}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
-    {"npc": 3596, "map": 173937410, "opening": 25961, "lines": [{"message": 25961, "choices": [{"reply": 31140, "quest": 1817, "beforeObjective": 11929, "next": 25962, "afterObjective": 11928}]}, {"message": 25962, "choices": [{"reply": 31139, "quest": 1817, "beforeObjective": 11929, "next": 25963, "afterObjective": 11928}]}, {"message": 25963, "choices": [{"reply": 31138, "quest": 1817, "beforeObjective": 11929, "next": 25964, "afterObjective": 11928}]}, {"message": 25964, "choices": []}, {"message": 25973, "choices": [{"reply": 31150, "quest": 1817, "beforeObjective": 11932, "next": 25974, "afterObjective": 11931}]}, {"message": 25974, "choices": [{"reply": 31149, "quest": 1817, "beforeObjective": 11932, "next": 25975, "afterObjective": 11931}]}, {"message": 25975, "choices": [{"reply": 31148, "quest": 1817, "beforeObjective": 11932, "afterObjective": 11931}]}], "openings": [{"message": 25973, "quest": 1817, "objective": 11931, "pending": 11932}, {"message": 25961, "quest": 1817, "objective": 11928, "pending": 11929}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."}
+    {"npc": 3596, "map": 173937410, "opening": 25961, "lines": [{"message": 25961, "choices": [{"reply": 31140, "quest": 1817, "beforeObjective": 11929, "next": 25962, "afterObjective": 11928}]}, {"message": 25962, "choices": [{"reply": 31139, "quest": 1817, "beforeObjective": 11929, "next": 25963, "afterObjective": 11928}]}, {"message": 25963, "choices": [{"reply": 31138, "quest": 1817, "beforeObjective": 11929, "next": 25964, "afterObjective": 11928}]}, {"message": 25964, "choices": []}, {"message": 25973, "choices": [{"reply": 31150, "quest": 1817, "beforeObjective": 11932, "next": 25974, "afterObjective": 11931}]}, {"message": 25974, "choices": [{"reply": 31149, "quest": 1817, "beforeObjective": 11932, "next": 25975, "afterObjective": 11931}]}, {"message": 25975, "choices": [{"reply": 31148, "quest": 1817, "beforeObjective": 11932, "afterObjective": 11931}]}], "openings": [{"message": 25973, "quest": 1817, "objective": 11931, "pending": 11932}, {"message": 25961, "quest": 1817, "objective": 11928, "pending": 11929}], "why": "Quest 1817: native 3.6.10.11 quest, NPC, item, monster and map catalogue; route and one-half Buck win probability checked against https://www.dofuspourlesnoobs.com/une-mine-de-deterre.html. Dialogue edges and companion/miner cells reconstructed. Four different terrifying Cacterres (4711..4714), one each, inferred from the four native quest variants and the guide count; exact roster needs native validation. No played claim."},
+    {"npc": 3653, "map": 173935104, "opening": 26203, "lines": [{"message": 26203, "choices": [{"reply": 31445, "quest": 1818, "beforeObjective": 11980, "criterion": "PO=311", "takes": 311, "takesCount": 1, "marks": -1818002, "beforeElement": -1818002, "next": 26204, "afterObjective": 11979}]}, {"message": 26204, "choices": [{"reply": 31444, "quest": 1818, "beforeObjective": 11980, "afterElement": -1818002, "next": 26205, "afterObjective": 11979}]}, {"message": 26205, "choices": [{"reply": 31443, "quest": 1818, "beforeObjective": 11980, "afterElement": -1818002, "next": 26206, "afterObjective": 11979}]}, {"message": 26206, "choices": [{"reply": 31442, "quest": 1818, "beforeObjective": 11980, "afterElement": -1818002, "next": 26207, "afterObjective": 11979}]}, {"message": 26207, "choices": [{"reply": 31441, "quest": 1818, "beforeObjective": 11980, "afterElement": -1818002, "next": 26208, "afterObjective": 11979}]}, {"message": 26208, "choices": [{"reply": 31440, "quest": 1818, "beforeObjective": 11980, "afterElement": -1818002, "afterObjective": 11979}]}], "openings": [{"quest": 1818, "pending": 11980, "message": 26204, "afterElement": -1818002, "objective": 11979}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3596, "map": 173935104, "opening": 26202, "lines": [{"message": 26202, "choices": [{"reply": 31449, "quest": 1818, "beforeObjective": 11981, "next": 26209, "afterObjective": 11980}]}, {"message": 26209, "choices": [{"reply": 31448, "quest": 1818, "beforeObjective": 11981, "next": 26210, "afterObjective": 11980}]}, {"message": 26210, "choices": [{"reply": 31447, "quest": 1818, "beforeObjective": 11981, "next": 26211, "afterObjective": 11980}]}, {"message": 26211, "choices": [{"reply": 31446, "quest": 1818, "beforeObjective": 11981, "afterObjective": 11980}]}], "openings": [{"quest": 1818, "pending": 11981, "message": 26202, "objective": 11980}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3596, "map": 173937154, "opening": 26249, "lines": [{"message": 26249, "choices": [{"reply": 31497, "quest": 1818, "beforeObjective": 11990, "next": 26250, "afterObjective": 11989}]}, {"message": 26250, "choices": [{"reply": 31496, "quest": 1818, "beforeObjective": 11990, "next": 26251, "afterObjective": 11989}]}, {"message": 26251, "choices": [{"reply": 31495, "quest": 1818, "beforeObjective": 11990, "afterObjective": 11989}]}], "openings": [{"quest": 1818, "pending": 11990, "message": 26249, "objective": 11989}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3596, "map": 173542403, "opening": 26254, "lines": [{"message": 26254, "choices": [{"reply": 31500, "quest": 1818, "beforeObjective": 11992, "next": 26255, "afterObjective": 11991}]}, {"message": 26255, "choices": [{"reply": 31499, "quest": 1818, "beforeObjective": 11992, "afterObjective": 11991}]}], "openings": [{"quest": 1818, "pending": 11992, "message": 26254, "objective": 11991}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3659, "map": 173934340, "opening": 26260, "lines": [{"message": 26260, "choices": [{"reply": 31505, "quest": 1818, "beforeObjective": 11996, "afterObjective": 11995}]}], "openings": [], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3661, "map": 173278723, "opening": 26273, "lines": [{"message": 26273, "choices": [{"reply": 31520, "quest": 1818, "beforeObjective": 11999, "next": 26274, "afterObjective": 11998}]}, {"message": 26274, "choices": [{"reply": 31519, "quest": 1818, "beforeObjective": 11999, "next": 26275, "afterObjective": 11998}]}, {"message": 26275, "choices": [{"reply": 31518, "quest": 1818, "beforeObjective": 11999, "afterObjective": 11998}]}], "openings": [], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3656, "map": 173939202, "opening": 26276, "lines": [{"message": 26276, "choices": [{"reply": 31522, "quest": 1818, "beforeObjective": 12001, "next": 26277, "afterObjective": 12000}]}, {"message": 26277, "choices": [{"reply": 31521, "quest": 1818, "beforeObjective": 12001, "afterObjective": 12000}]}], "openings": [], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3661, "map": 173939202, "opening": 26278, "lines": [{"message": 26278, "choices": [{"reply": 31524, "quest": 1818, "beforeObjective": 12002, "next": 26279, "afterObjective": 12001}]}, {"message": 26279, "choices": [{"reply": 31523, "quest": 1818, "beforeObjective": 12002, "afterObjective": 12001}]}], "openings": [], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3596, "map": 173279233, "opening": 26280, "lines": [{"message": 26280, "choices": [{"reply": 31529, "quest": 1818, "beforeObjective": 12004, "next": 26281, "afterObjective": 12003}]}, {"message": 26281, "choices": [{"reply": 31528, "quest": 1818, "beforeObjective": 12004, "next": 26282, "afterObjective": 12003}]}, {"message": 26282, "choices": [{"reply": 31527, "quest": 1818, "beforeObjective": 12004, "next": 26283, "afterObjective": 12003}]}, {"message": 26283, "choices": [{"reply": 31526, "quest": 1818, "beforeObjective": 12004, "next": 26284, "afterObjective": 12003}]}, {"message": 26284, "choices": [{"reply": 31525, "quest": 1818, "beforeObjective": 12004, "afterObjective": 12003}]}], "openings": [{"quest": 1818, "pending": 12004, "message": 26280, "objective": 12003}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3654, "map": 173934080, "opening": 26285, "lines": [{"message": 26285, "choices": [{"reply": 31534, "quest": 1818, "beforeObjective": 12006, "next": 26286, "afterObjective": 12005}]}, {"message": 26286, "choices": [{"reply": 31533, "quest": 1818, "beforeObjective": 12006, "next": 26287, "afterObjective": 12005}]}, {"message": 26287, "choices": [{"reply": 31532, "quest": 1818, "beforeObjective": 12006, "next": 26288, "afterObjective": 12005}]}, {"message": 26288, "choices": [{"reply": 31531, "quest": 1818, "beforeObjective": 12006, "next": 26289, "afterObjective": 12005}]}, {"message": 26289, "choices": [{"reply": 31530, "quest": 1818, "beforeObjective": 12007, "completes": 12006, "params": [[30, 12006]], "afterObjective": 12005}]}, {"message": 26290, "choices": [{"reply": 31535, "quest": 1818, "beforeObjective": 12008, "passage": 1818003, "afterObjective": 12007}]}], "openings": [{"quest": 1818, "pending": 12008, "message": 26290, "objective": 12007}, {"quest": 1818, "pending": 12007, "message": 26289, "objective": 12006}], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."},
+    {"npc": 3655, "map": 173934080, "opening": 26291, "lines": [{"message": 26291, "choices": [{"reply": 31536, "quest": 1818, "beforeObjective": 12007, "afterObjective": 12006}]}], "openings": [], "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed."}
   ]
 }

@@ -14829,7 +14829,7 @@
      "npc": 3659,
      "cell": 356,
      "orientation": 1,
-     "criterion": "Qa=1818",
+     "criterion": "Qa=1818&Qo>11995&Qo<11997",
      "name": "Rafa Jeste",
      "kept": "quest [1818] sends the player to it on this map"
     }
