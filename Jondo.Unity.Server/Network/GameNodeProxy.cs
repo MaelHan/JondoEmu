@@ -73,7 +73,8 @@ namespace Jondo.Unity.Server.Network
             {
                 try
                 {
-                    Console.WriteLine($"[+] Client connected to Game Node! ({client.Client.RemoteEndPoint})");
+                    await TrustedProxy.PrepareAsync(client, _cts?.Token ?? CancellationToken.None);
+                    Console.WriteLine($"[+] Client connected to Game Node! ({ConnectionGuard.AddressOf(client.Client)})");
                     var stream = client.GetStream();
 
                     // The session of THIS connection, bound to the thread before reading anything.
@@ -91,7 +92,7 @@ namespace Jondo.Unity.Server.Network
                     // Counted against its address until it presents a ticket, and given a time to
                     // do it: a place in the registry is the server's capacity (ConnectionGuard).
                     sesion.State.ClientIp = ConnectionGuard.AddressOf(client.Client);
-                    if (!ConnectionGuard.MayOpenSession(sesion.State.ClientIp))
+                    if (!ConnectionGuard.MayOpenSession(sesion.State.ClientIp, !TrustedProxy.IsForwarded(client.Client)))
                     {
                         Console.WriteLine($"[Game Node] Rejected {sesion.State.ClientIp}: too many sessions with no ticket.");
                         return;

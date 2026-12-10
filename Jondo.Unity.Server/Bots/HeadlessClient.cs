@@ -179,8 +179,13 @@ namespace Jondo.Unity.Server.Bots
         private static async Task<TcpClient> DialAsync()
         {
             var tcp = new TcpClient { NoDelay = true };
-            await tcp.ConnectAsync(IPAddress.Loopback, Program.gamePort);
-            return tcp;
+            try
+            {
+                await tcp.ConnectAsync(IPAddress.Loopback, Program.gamePort);
+                await TrustedProxy.WriteLocalClientHeaderAsync(tcp);
+                return tcp;
+            }
+            catch { tcp.Dispose(); throw; }
         }
 
         /// <summary>The connection server's exchange: the token, the server picked, its ticket.</summary>

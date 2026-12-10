@@ -44,14 +44,7 @@ namespace Jondo.Unity.Server.Network
         /// <summary>The address at the socket's other end, or empty when it cannot be read.</summary>
         public static string AddressOf(Socket? socket)
         {
-            try
-            {
-                return (socket?.RemoteEndPoint as IPEndPoint)?.Address.ToString() ?? "";
-            }
-            catch (Exception)
-            {
-                return "";
-            }
+            return TrustedProxy.AddressOf(socket);
         }
 
         private static bool Exempt(string address)
@@ -64,7 +57,7 @@ namespace Jondo.Unity.Server.Network
         public static IDisposable? Enter(Socket? socket)
         {
             string address = AddressOf(socket);
-            if (Exempt(address)) return new Place(null);
+            if (!TrustedProxy.IsForwarded(socket) && Exempt(address)) return new Place(null);
 
             int waiting = _waiting.AddOrUpdate(address, 1, (_, n) => n + 1);
             if (waiting + UnauthenticatedSessionsOf(address) > PendingPerAddress)
@@ -76,8 +69,8 @@ namespace Jondo.Unity.Server.Network
         }
 
         /// <summary>Whether an address may have one more game session with no ticket yet.</summary>
-        public static bool MayOpenSession(string address)
-            => Exempt(address)
+        public static bool MayOpenSession(string address, bool allowLocalExemption = true)
+            => (allowLocalExemption && Exempt(address))
                || UnauthenticatedSessionsOf(address) + (_waiting.TryGetValue(address, out int n) ? n : 0) < PendingPerAddress;
 
         private static int UnauthenticatedSessionsOf(string address)
@@ -107,7 +100,7 @@ namespace Jondo.Unity.Server.Network
         /// </summary>
         public static void CloseUnless(Socket? socket, TimeSpan after, Func<bool> settled, string what)
         {
-            if (socket == null || Exempt(AddressOf(socket))) return;
+            if (socket == null || (!TrustedProxy.IsForwarded(socket) && Exempt(AddressOf(socket)))) return;
             _ = Task.Delay(after).ContinueWith(_ =>
             {
                 try

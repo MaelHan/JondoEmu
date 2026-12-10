@@ -16,7 +16,7 @@ namespace Jondo.Unity.Launcher.UI
     ///   idioma=es|en|fr     the launcher's language, and the game's while idiomaJuego is empty
     ///   idiomaJuego=de|...  the language the game starts in; empty means the launcher's
     ///   cliente=C:\...\Dofus.exe   where the client is, if it is not where it is supposed to be
-    ///   servidor=host-or-ip  the remote server; empty means this same machine
+    ///   servidor=host-or-ip|https://host  the remote server; HTTPS enables the public TLS gateway
     ///   web=https://...      the website one logs in on; empty means there is none yet
     ///   cuentas=...          the stored accounts, ENCRYPTED (see SecretStore)
     ///   packHd=0|1           start the client with --hdReady when the HD pack is installed
