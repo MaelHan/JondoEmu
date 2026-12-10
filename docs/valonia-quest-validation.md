@@ -2,6 +2,44 @@
 
 Latest update: 10 December 2026. Displayed times use Europe/Paris.
 
+**New native validation: 2471 (+1). Valonia 6/16 (38%); project 888/1976 (44.9%).**
+
+The nineteen native objectives are independently replayed against original JSONL records, bounded native traffic and the preserved session. Completion is 2026-12-10T20:59:54.565394+01:00. The reward is 2526971 XP, 39880 kamas and three item 27433. The later native repeat observation has delta 0 / 0 / 0.
+
+## Complete restored route
+
+The five-offer conversation begins after 2468 at native level 170 or above. Gidrud, Viggo and Erika retain their native dialogue sequence. The stove requires Flamiche 350 to be the active member of its spell pair. The actual encounter contains two 7282; its observed result is victory, followed by the separate interview.
+Selecting Flamiche inside the house did not refresh the stove skill advertised to the client. The played route leaves and re-enters the map through ordinary native movement to refresh that interaction. The separate generic refresh correction is not part of this publication or claimed as deployed by this proof.
+The ordinary temple door is restored from native WorldGraph vertex 7447 to 6869: source 223481613, element 529079, source cell 468, skill 184 and destination 226492929. The played route clicks that door and arrives at cell 436. Arrival cell 436 is reconstructed from native walkability; type -1 is the generic production default. Neither field is claimed as an official captured arrival or door type.
+The original letter 27622 is consumed into reading clock 27629. Native requests and recorded time establish at least 120 seconds before continuation. The original clock is consumed by training entry. The successful ordeal is a real defeat after the original Nascherite 7229 owns both the state 3661 from spell 24483 grade 2 and summoned Mani 7263. Mere defeat, a foreign caster, wrong spell/grade, a missing summon and an early death do not satisfy the added guard.
+Exactly one Ardonite 12728 is consumed. The three forge props 529185/529186/529187 are used individually before the amulet is awarded. The original amulet 27618, including its UID and effects, remains through the boat departure. Departure completes 2471, pays its native reward once and starts native step 3130 of 2472 afterwards.
+Return travel and repeat observation are measured separately. The return travel delta [XP, kamas, item27433] is [0, 0, 0]; XP and reward-item changes are zero and any kamas change is a non-positive travel cost. The subsequent repeat observation itself has zero change in all three values and leaves 2472 untouched.
+
+## Correction within the preserved native attempt
+
+The first map visit exposed three authored placements duplicating existing native-derived NPCs. After acceptance and before the first objective, exactly the added Gidrud 6842/cell 315, Viggo 6845/cell 312 and Erika 6846/cell 257 were removed. Their derived placements at cells 369, 371 and 384 remain. The five required new placements for Nascherite and Selma remain.
+The original eight events are preserved. The native reload and map re-entry are verified in the same session; no quest or inventory reset, database write or executable replacement occurred. The before/final spawn hashes and correction/reload evidence are recorded in the sanitized proof. This is a resumed attempt after a content correction, not a claim of an uninterrupted run on the original faulty placement file.
+
+The temple entrance was corrected later in the same attempt after preserving 45 native events. Only its authored route was appended; the native reload, ordinary map refresh, door use and destination arrival are verified. Inventory and quest progress were not reset. Source and Live have distinct raw formatting hashes, both recorded with the unchanged old rows and loader evidence.
+
+## Engine scope, tests and limits
+
+The two engine changes are: an opt-in active-spell prerequisite in NpcFights, and the earned-defeat predicate restricted to quest 2471/objective 18704 in QuestWatcher. Existing quest behavior and the broader learned-spell criterion retain their defaults. Unrelated tutorial, Frigost and seasonal engine changes from the working Source tree are excluded.
+The selected public projection compiled from 2a21818ae3f1f14c42a22bfb734adcb7e01635f7 using private database copies and passed 104/104 targeted tests with unchanged inputs. This includes 23 Nascherite/Flamiche cases, one real layered-NPC loader regression, two real temple loader/registry regressions, thirteen existing teleport-loader checks and all 65 selected checks from the preceding publication. The test projection and native runtime are distinct verification layers.
+The transport append does not run the global teleport saver. A separate Save/Load diagnostic preserved all old route values but found an existing unstable alternative ordering at 139992583/517940. Its before/after permutations differ and both global round-trip and identical-failure claims remain false; the new door itself round-trips exactly. This unrelated serializer behavior is not changed by this publication.
+The chosen route follows the calm interview with Viggo. Optional hostile branches and every recovery/failure branch are not claimed as played. The common-spell pair was already present on the test character; scroll acquisition was not tested. Initial Ardonite inventory was 0 unit(s). Exactly one unit was supplied as an explicitly measured native test fixture before its required hand-in. Natural Ardonite acquisition was not tested. Dialogue edges, timer assignment, transfers and supplemental cells remain reconstructions supported by native IDs and this played route.
+Quest 2472 is started by the native follow-up only. Its progression, rewards and later content are not validated or credited here. No 2473 or 2474 candidate content is included.
+The [sanitized proof manifest](proofs/valonia-2471-20261210.json) contains measured rewards, return/repeat deltas, the corrective continuation, fight evidence and test hashes. Private machine/account/character/session identifiers are omitted.
+
+---
+
+## Preserved earlier validation report
+
+The earlier report and its historical counts and limitations remain verbatim below.
+# Valonia native quest validation
+
+Latest update: 10 December 2026. Displayed times use Europe/Paris.
+
 **New native validations: 2466 and 2468 (+2). Valonia 5/16 (31%); project 887/1976 (44.9%).**
 Both checkpoint chains were independently replayed against saved connection identities, their original JSONL records and bounded native traffic. No completion or reward was manufactured by this publication.
 
