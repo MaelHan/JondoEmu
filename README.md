@@ -640,7 +640,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `██████████` **97%** | 35/36 |
+| Ohwymi | `██████████` **100%** | 36/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -664,10 +664,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **44.6%** | **882/1976** |
+| **All quests** | **44.7%** | **883/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (10 December 2026): 35/36 (97%).** Project coverage **882/1976 (44.6%)**. Quest1833 is validated through its complete native route, real escort, Tabasma gate, Tal Kasha glyph mechanism and measured rewards; quest2084 still requires its own complete achievement-gated validation.
+**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **883/1976 (44.7%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

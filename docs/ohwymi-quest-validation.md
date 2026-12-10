@@ -256,3 +256,15 @@ The portal graphic509650/cell318/gfx55608 and quest catalogues are native. Added
 Reviewed Tal V5 executable SHA256: 21862DD58EFB9293224463E1E003CC068B82CC69B1F96D17B485684711CD74D5. Historical Tabasma victory used the separately certified V4 executable B4800546F1EFF071D8F2F65EDDCE7D4BB992BBA09851EB57BD767AF1269E2C3B. Tabasma engine manifest: ec6a07dda77d9a2acdcc1fb63e7aa20e12aa224718a6fab9281c3a61772b19c4. Tal resurrection manifest: 2a876e10521a3e6571f560f3f96dc2c171695aab6bfe7d0cc522ef6c156cfe5c. Sources: native quest1833/step2473/reward5616, NPC/item/map/dungeon103 assets, https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html, https://www.dofuspourlesnoobs.com/chambre-de-tal-kasha.html and https://dofus.jeuxonline.info/article/14675/chambre-tal-kasha.
 
 Area coverage: 35/36; project coverage: 882/1976.
+
+## Quest 2084: L ombre du duel
+
+Native QA (Paris): 2026-12-10T14:59:26.142660+01:00 to 2026-12-10T14:59:36.947493+01:00. The nine native OA prerequisites and level>189 were observed before acceptance and all recursive dependencies persist. Fresh native challenge verdicts: [368, 369, 372, 375, 377, 378, 379, 1034, 1056, 1083]. Previously acquired challenges retained as baseline facts: [370, 371, 373, 374, 376, 1007]. All four wanted posters, actual captures/followers and Tokie handovers have native evidence. No prerequisite is credited twice.
+
+NPC4954 on173278211 offered35490/46917. Native acceptance and a genuine solo encounter against5821 were observed. Actual victory completed objective15035 and the persisted quest. Measured total fight/quest delta: [16238248, 1515, 1] (XP,kamas,item21220). The native quest reward6786 itself contains only one Chapeau de Lucra Lucky21220; combat XP/kamas are not presented as quest reward. The completed conversation offered46918 and no46917; the actual repeat changed XP,kamas and item count by zero.
+
+Only the selected NPC dialogue and NPC-fight row are added. Native eligibility, official spawn, monster statistics, objective and reward remain unchanged. One coverage credit is added from each current Git baseline; previously published1832/1833 content and report history remain intact. QA travel and elevated combat statistics establish functional progression, not ordinary-level encounter balance. Sources: installed native quest/NPC/monster/item catalogues and https://www.dofuspourlesnoobs.com/l-ombre-du-duel.html.
+
+The first native acceptance was at 2026-12-10T14:46:53.064684+01:00. Fight1016 ended in the observed defeat at 2026-12-10T14:50:35.122942+01:00 with zero XP, kamas or quest-item gain. Its complete checkpoint and native evidence remain archived (manifest SHA-256 03eab16c9057ab995beb39cc27216324bc68e11ce6574fb852a7b3368a37333b). The interval above covers retry attempt 1787cd4c-aa57-4661-b86e-06bf71d2efa5, fight1017, launched by reply46917 while quest2084 remained active at step2740. Only this complete winning attempt supplies the reward and repeat evidence. The defeated attempt adds no coverage credit.
+
+Area coverage: 36/36; project coverage: 883/1976.
