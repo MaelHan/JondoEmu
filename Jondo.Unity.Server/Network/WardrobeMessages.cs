@@ -26,13 +26,8 @@ internal sealed class WardrobeMessages(IWardrobeMessagesBackend backend)
     internal Outfit Outfit(DbCharacter character, StoredOutfit outfit, string? uuid = null)
     {
         var look = outfit.Kept ?? backend.Worn(character);
-        if (look.Title == Jondo.Shared.InfiniteStaffCosmetics.TitleId
-            || look.Ornament == Jondo.Shared.InfiniteStaffCosmetics.OrnamentId)
-        {
-            int role = DatabaseManager.GetAccountRole(character.AccountId);
-            look = look with { Title = StaffCosmetics.VisibleTitle(look.Title, role),
-                Ornament = StaffCosmetics.VisibleOrnament(look.Ornament, role) };
-        }
+        look = look with { Title = StaffCosmetics.VisibleTitle(look.Title),
+            Ornament = StaffCosmetics.VisibleOrnament(look.Ornament) };
         var colors = backend.Colors(character, look).Select(value => checked((int)value)).ToArray();
         // Tag 11 is the reviewed head ID, not the server's outfit sorting number.
         // See docs/populated-unmapped-fields.md#wardrobe-construction-policy.
@@ -48,7 +43,8 @@ internal sealed class WardrobeMessages(IWardrobeMessagesBackend backend)
     }
 
     internal static TitlesAndOrnamentsEvent Owned(IEnumerable<long> titles, IEnumerable<long> ornaments)
-        => new(titles.Select(id => checked((int)id)).ToArray(), ornaments.Select(id => checked((int)id)).ToArray());
+        => new(titles.Where(id => !StaffCosmetics.IsRetiredTitle(id)).Select(id => checked((int)id)).ToArray(),
+            ornaments.Where(id => !StaffCosmetics.IsRetiredOrnament(id)).Select(id => checked((int)id)).ToArray());
 
     internal static OutfitLookUpdatedEvent LookChanged(DbCharacter character)
         => new(ConnectionProtocol.LookIdOf(character.Id), CharacterLookBuilder.SemanticLook(character, paraLaVentana: true));

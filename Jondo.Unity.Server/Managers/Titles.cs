@@ -66,7 +66,8 @@ namespace Jondo.Unity.Server.Managers
 
                     INSERT OR IGNORE INTO CharacterTitles (CharacterId, TitleId)
                     SELECT CharacterId, TitleId FROM CharacterWardrobe
-                    WHERE TitleId != 0;";
+                    WHERE TitleId != 0 AND TitleId != $retired;";
+                command.Parameters.AddWithValue("$retired", Jondo.Shared.InfiniteStaffCosmetics.TitleId);
                 command.ExecuteNonQuery();
                 _ownershipReady = true;
             }
@@ -79,6 +80,7 @@ namespace Jondo.Unity.Server.Managers
         /// <summary>Whether this character knows a title; null means ownership data is unavailable.</summary>
         public static bool? Knows(long characterId, int titleId)
         {
+            if (StaffCosmetics.IsRetiredTitle(titleId)) return false;
             if (!_ownershipReady || characterId == 0 || titleId <= 0) return null;
             try
             {
@@ -108,7 +110,7 @@ namespace Jondo.Unity.Server.Managers
                 using var transaction = connection.BeginTransaction();
                 foreach (int titleId in titleIds)
                 {
-                    if (titleId <= 0) continue;
+                    if (titleId <= 0 || StaffCosmetics.IsRetiredTitle(titleId)) continue;
                     using var command = connection.CreateCommand();
                     command.Transaction = transaction;
                     command.CommandText = "INSERT OR IGNORE INTO CharacterTitles (CharacterId, TitleId) VALUES ($c, $t);";
@@ -134,8 +136,9 @@ namespace Jondo.Unity.Server.Managers
                 using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
                 connection.Open();
                 using var command = connection.CreateCommand();
-                command.CommandText = "SELECT TitleId FROM CharacterTitles WHERE CharacterId = $c ORDER BY TitleId;";
+                command.CommandText = "SELECT TitleId FROM CharacterTitles WHERE CharacterId = $c AND TitleId != $retired ORDER BY TitleId;";
                 command.Parameters.AddWithValue("$c", characterId);
+                command.Parameters.AddWithValue("$retired", Jondo.Shared.InfiniteStaffCosmetics.TitleId);
                 using var reader = command.ExecuteReader();
                 while (reader.Read()) owned.Add(reader.GetInt64(0));
             }
@@ -178,6 +181,8 @@ namespace Jondo.Unity.Server.Managers
                 using var doc = JsonDocument.Parse(File.ReadAllText(path));
                 Read(doc.RootElement, "titles", _titles);
                 Read(doc.RootElement, "ornaments", _ornaments);
+                _titles.RemoveAll(StaffCosmetics.IsRetiredTitle);
+                _ornaments.RemoveAll(StaffCosmetics.IsRetiredOrnament);
 
                 Console.WriteLine($"[Titles] {_titles.Count} titles and {_ornaments.Count} ornaments.");
             }
@@ -198,6 +203,7 @@ namespace Jondo.Unity.Server.Managers
 
         public static bool HasTitle(int id)
         {
+            if (StaffCosmetics.IsRetiredTitle(id)) return false;
             if (id == Wardrobe.None) return true;
             Ensure();
             return _titles.Contains(id);
@@ -205,6 +211,7 @@ namespace Jondo.Unity.Server.Managers
 
         public static bool HasOrnament(int id)
         {
+            if (StaffCosmetics.IsRetiredOrnament(id)) return false;
             if (id == Wardrobe.None) return true;
             Ensure();
             return _ornaments.Contains(id);

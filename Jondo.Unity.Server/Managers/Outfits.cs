@@ -135,7 +135,7 @@ namespace Jondo.Unity.Server.Managers
             if (outfits.Count >= MaxOutfits) return null;
 
             var outfit = new Outfit(Guid.NewGuid().ToString(), NextNumber(outfits), Clean(name), icon, false,
-                                    DateTime.UtcNow, look);
+                                    DateTime.UtcNow, WithoutRetiredCosmetics(look));
             return Insert(characterId, outfit) ? outfit : null;
         }
 
@@ -259,9 +259,13 @@ namespace Jondo.Unity.Server.Managers
 
         private sealed record StoredGarment(int Slot, long Uid, int Gid, bool Hidden);
 
+        private static Look WithoutRetiredCosmetics(Look look)
+            => look with { Title = StaffCosmetics.VisibleTitle(look.Title),
+                Ornament = StaffCosmetics.VisibleOrnament(look.Ornament) };
+
         private static string Serialize(Look? look)
             => look == null ? "" : JsonSerializer.Serialize(new Stored(look.Head, look.Body, look.Idle, look.Colors,
-                look.Title, look.Ornament,
+                StaffCosmetics.VisibleTitle(look.Title), StaffCosmetics.VisibleOrnament(look.Ornament),
                 look.Garments.Select(g => new StoredGarment(g.Slot, g.Uid, g.Gid, g.Hidden)).ToList(), look.Aura));
 
         private static Look? Parse(string text)
@@ -272,7 +276,7 @@ namespace Jondo.Unity.Server.Managers
                 var stored = JsonSerializer.Deserialize<Stored>(text);
                 if (stored == null) return null;
                 return new Look(stored.Head, stored.Body, stored.Idle, stored.Colors ?? new List<long>(),
-                                stored.Title, stored.Ornament,
+                                StaffCosmetics.VisibleTitle(stored.Title), StaffCosmetics.VisibleOrnament(stored.Ornament),
                                 (stored.Garments ?? new List<StoredGarment>())
                                     .Select(g => new Wardrobe.Worn(g.Slot, g.Uid, g.Gid, g.Hidden)).ToList(),
                                 stored.Aura);
