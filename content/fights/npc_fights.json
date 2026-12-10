@@ -3694,6 +3694,75 @@
       "marks": -2468001,
       "criterion": "Qa=2468&Qo>18668&Qo<18670&PO=27698",
       "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Three named POMS and Bentlaitue are native templates. Grade5 preserves native level50; grade selection is reconstructed, not captured. Ally startingSpellLevel63048/Testudo24782 preserved; no invulnerability/stat override and no dialogue victory."
+    },
+    {
+      "npc": 6845,
+      "map": 225968899,
+      "reply": 69124,
+      "type": 4,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7228,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2471&Qo>18698&Qo<18699",
+      "defeatFree": true,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Optional native hostile Viggö branch; outcome never completes the interview."
+    },
+    {
+      "npc": 6845,
+      "map": 225968899,
+      "reply": 69130,
+      "type": 4,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7228,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2471&Qo>18698&Qo<18699",
+      "defeatFree": true,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Optional native hostile Viggö branch; outcome never completes the interview."
+    },
+    {
+      "npc": 6843,
+      "map": 225968645,
+      "reply": 69144,
+      "type": 4,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7229,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2471&Qo>18703&Qo<18704",
+      "defeatFree": true,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Native10000HP/start level62436 preserved. No winState override, no stripped immunity, no arbitrary lose mark. Defeat only progresses after native proof gate."
+    },
+    {
+      "map": 225968899,
+      "element": 529206,
+      "type": 4,
+      "solo": true,
+      "beforeQuest": true,
+      "monsters": [
+        {
+          "monster": 7282,
+          "grade": 1
+        },
+        {
+          "monster": 7282,
+          "grade": 1
+        }
+      ],
+      "criterion": "Qa=2471&Qo>18697&Qo<18698&PT=350",
+      "defeatFree": true,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Two native Flamme crépitante7282 are visible in guide screenshot10a24. Winning or losing is accepted by18698; active Flamiche350 remains mandatory.",
+      "activeSpell": 350
     }
   ]
 }

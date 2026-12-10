@@ -132721,6 +132721,12 @@
               "reply": 68841,
               "next": 51286,
               "criterion": "Qa=2464&Qo>18628&Qo<18629"
+            },
+            {
+              "reply": 69102,
+              "beforeQuest": 2471,
+              "criterion": "PL>169&Qf=2468",
+              "next": 51494
             }
           ]
         },
@@ -133030,10 +133036,64 @@
               "criterion": "PO=27691"
             }
           ]
+        },
+        {
+          "message": 51494,
+          "choices": [
+            {
+              "reply": 69101,
+              "beforeQuest": 2471,
+              "criterion": "PL>169&Qf=2468",
+              "next": 51495
+            }
+          ]
+        },
+        {
+          "message": 51495,
+          "choices": [
+            {
+              "reply": 69100,
+              "beforeQuest": 2471,
+              "criterion": "PL>169&Qf=2468",
+              "next": 51496
+            }
+          ]
+        },
+        {
+          "message": 51496,
+          "choices": [
+            {
+              "reply": 69099,
+              "beforeQuest": 2471,
+              "criterion": "PL>169&Qf=2468",
+              "next": 51497
+            }
+          ]
+        },
+        {
+          "message": 51497,
+          "choices": [
+            {
+              "reply": 69098,
+              "beforeQuest": 2471,
+              "criterion": "PL>169&Qf=2468",
+              "startsQuest": 2471,
+              "params": [
+                [
+                  34,
+                  2471
+                ]
+              ]
+            }
+          ]
         }
       ],
-      "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim. Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required.",
+      "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim. Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
       "openings": [
+        {
+          "canStart": 2471,
+          "message": 51285
+        },
         {
           "quest": 2468,
           "message": 51782,
@@ -133754,6 +133814,1046 @@
         }
       ],
       "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6842,
+      "map": 225968897,
+      "opening": 51498,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51506,
+          "objective": 18700,
+          "pending": 18701,
+          "criterion": "PO!27622"
+        },
+        {
+          "quest": 2471,
+          "message": 51498,
+          "objective": 18699,
+          "pending": 18700
+        },
+        {
+          "quest": 2471,
+          "message": 51498,
+          "pending": 18694
+        }
+      ],
+      "lines": [
+        {
+          "message": 51498,
+          "choices": [
+            {
+              "reply": 69107,
+              "quest": 2471,
+              "next": 51499,
+              "beforeObjective": 18694
+            },
+            {
+              "reply": 69112,
+              "quest": 2471,
+              "next": 51503,
+              "afterObjective": 18699,
+              "beforeObjective": 18700
+            }
+          ]
+        },
+        {
+          "message": 51499,
+          "choices": [
+            {
+              "reply": 69106,
+              "quest": 2471,
+              "next": 51500,
+              "beforeObjective": 18694
+            }
+          ]
+        },
+        {
+          "message": 51500,
+          "choices": [
+            {
+              "reply": 69105,
+              "quest": 2471,
+              "next": 51501,
+              "beforeObjective": 18694
+            }
+          ]
+        },
+        {
+          "message": 51501,
+          "choices": [
+            {
+              "reply": 69104,
+              "quest": 2471,
+              "next": 51502,
+              "beforeObjective": 18694
+            }
+          ]
+        },
+        {
+          "message": 51502,
+          "choices": [
+            {
+              "reply": 69103,
+              "quest": 2471,
+              "next": 51788,
+              "beforeObjective": 18694
+            },
+            {
+              "reply": 69513,
+              "quest": 2471,
+              "beforeObjective": 18694
+            }
+          ]
+        },
+        {
+          "message": 51788,
+          "choices": [
+            {
+              "reply": 69512,
+              "quest": 2471,
+              "beforeObjective": 18694,
+              "completes": 18694,
+              "params": [
+                [
+                  30,
+                  18694
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51503,
+          "choices": [
+            {
+              "reply": 69111,
+              "quest": 2471,
+              "next": 51504,
+              "afterObjective": 18699,
+              "beforeObjective": 18700
+            }
+          ]
+        },
+        {
+          "message": 51504,
+          "choices": [
+            {
+              "reply": 69110,
+              "quest": 2471,
+              "next": 51505,
+              "afterObjective": 18699,
+              "beforeObjective": 18700
+            }
+          ]
+        },
+        {
+          "message": 51505,
+          "choices": [
+            {
+              "reply": 69109,
+              "quest": 2471,
+              "next": 51506,
+              "afterObjective": 18699,
+              "beforeObjective": 18700
+            }
+          ]
+        },
+        {
+          "message": 51506,
+          "choices": [
+            {
+              "reply": 69108,
+              "quest": 2471,
+              "afterObjective": 18699,
+              "beforeObjective": 18700,
+              "completes": 18700,
+              "params": [
+                [
+                  30,
+                  18700
+                ]
+              ],
+              "gives": 27622,
+              "criterion": "PO!27622"
+            },
+            {
+              "reply": 69108,
+              "quest": 2471,
+              "afterObjective": 18700,
+              "beforeObjective": 18701,
+              "gives": 27622,
+              "criterion": "PO!27622"
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6845,
+      "map": 225968899,
+      "opening": 51513,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51513,
+          "objective": 18698,
+          "pending": 18699
+        },
+        {
+          "quest": 2471,
+          "message": 51513,
+          "objective": 18695,
+          "pending": 18696
+        }
+      ],
+      "lines": [
+        {
+          "message": 51513,
+          "choices": [
+            {
+              "reply": 69122,
+              "quest": 2471,
+              "next": 51514,
+              "afterObjective": 18695,
+              "beforeObjective": 18696
+            },
+            {
+              "reply": 69123,
+              "quest": 2471,
+              "next": 51516,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51514,
+          "choices": [
+            {
+              "reply": 69121,
+              "quest": 2471,
+              "next": 51515,
+              "afterObjective": 18695,
+              "beforeObjective": 18696
+            }
+          ]
+        },
+        {
+          "message": 51515,
+          "choices": [
+            {
+              "reply": 69120,
+              "quest": 2471,
+              "afterObjective": 18695,
+              "beforeObjective": 18696,
+              "completes": 18696,
+              "params": [
+                [
+                  30,
+                  18696
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51516,
+          "choices": [
+            {
+              "reply": 69133,
+              "quest": 2471,
+              "next": 51517,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            },
+            {
+              "reply": 69124,
+              "quest": 2471,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51517,
+          "choices": [
+            {
+              "reply": 69132,
+              "quest": 2471,
+              "next": 51518,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51518,
+          "choices": [
+            {
+              "reply": 69131,
+              "quest": 2471,
+              "next": 51519,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51519,
+          "choices": [
+            {
+              "reply": 69129,
+              "quest": 2471,
+              "next": 51520,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            },
+            {
+              "reply": 69130,
+              "quest": 2471,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51520,
+          "choices": [
+            {
+              "reply": 69128,
+              "quest": 2471,
+              "next": 51521,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51521,
+          "choices": [
+            {
+              "reply": 69127,
+              "quest": 2471,
+              "next": 51522,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51522,
+          "choices": [
+            {
+              "reply": 69126,
+              "quest": 2471,
+              "next": 51523,
+              "afterObjective": 18698,
+              "beforeObjective": 18699
+            }
+          ]
+        },
+        {
+          "message": 51523,
+          "choices": [
+            {
+              "reply": 69125,
+              "quest": 2471,
+              "afterObjective": 18698,
+              "beforeObjective": 18699,
+              "completes": 18699,
+              "params": [
+                [
+                  30,
+                  18699
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6846,
+      "map": 225968899,
+      "opening": 51509,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51509,
+          "objective": 18696,
+          "pending": 18697
+        }
+      ],
+      "lines": [
+        {
+          "message": 51509,
+          "choices": [
+            {
+              "reply": 69119,
+              "quest": 2471,
+              "next": 51510,
+              "afterObjective": 18696,
+              "beforeObjective": 18697
+            }
+          ]
+        },
+        {
+          "message": 51510,
+          "choices": [
+            {
+              "reply": 69118,
+              "quest": 2471,
+              "next": 51511,
+              "afterObjective": 18696,
+              "beforeObjective": 18697
+            }
+          ]
+        },
+        {
+          "message": 51511,
+          "choices": [
+            {
+              "reply": 69117,
+              "quest": 2471,
+              "next": 51512,
+              "afterObjective": 18696,
+              "beforeObjective": 18697
+            }
+          ]
+        },
+        {
+          "message": 51512,
+          "choices": [
+            {
+              "reply": 69116,
+              "quest": 2471,
+              "afterObjective": 18696,
+              "beforeObjective": 18697,
+              "completes": 18697,
+              "params": [
+                [
+                  30,
+                  18697
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6843,
+      "map": 226492929,
+      "opening": 51524,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51530,
+          "objective": 18702,
+          "pending": 18703
+        },
+        {
+          "quest": 2471,
+          "message": 51525,
+          "objective": 18701,
+          "pending": 18702,
+          "criterion": "PO!27629"
+        },
+        {
+          "quest": 2471,
+          "message": 51526,
+          "objective": 18701,
+          "pending": 18702
+        },
+        {
+          "quest": 2471,
+          "message": 51524,
+          "objective": 18700,
+          "pending": 18701
+        }
+      ],
+      "lines": [
+        {
+          "message": 51524,
+          "choices": [
+            {
+              "reply": 69135,
+              "quest": 2471,
+              "next": 51525,
+              "afterObjective": 18700,
+              "beforeObjective": 18701,
+              "criterion": "PO=27622"
+            }
+          ]
+        },
+        {
+          "message": 51525,
+          "choices": [
+            {
+              "reply": 69134,
+              "quest": 2471,
+              "afterObjective": 18700,
+              "beforeObjective": 18701,
+              "completes": 18701,
+              "params": [
+                [
+                  30,
+                  18701
+                ]
+              ],
+              "takes": 27622,
+              "gives": 27629,
+              "criterion": "PO=27622&PO!27629"
+            },
+            {
+              "reply": 69134,
+              "quest": 2471,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "gives": 27629,
+              "criterion": "PO!27629"
+            }
+          ]
+        },
+        {
+          "message": 51526,
+          "choices": [
+            {
+              "reply": 69136,
+              "quest": 2471,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM<2,27629"
+            },
+            {
+              "reply": 69137,
+              "quest": 2471,
+              "next": 51527,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM>1,27629"
+            }
+          ]
+        },
+        {
+          "message": 51527,
+          "choices": [
+            {
+              "reply": 69141,
+              "quest": 2471,
+              "next": 51528,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM>1,27629"
+            }
+          ]
+        },
+        {
+          "message": 51528,
+          "choices": [
+            {
+              "reply": 69140,
+              "quest": 2471,
+              "next": 51529,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM>1,27629"
+            },
+            {
+              "reply": 69139,
+              "quest": 2471,
+              "next": 51530,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM>1,27629"
+            }
+          ]
+        },
+        {
+          "message": 51529,
+          "choices": [
+            {
+              "reply": 69139,
+              "quest": 2471,
+              "next": 51530,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "criterion": "PO=27629&DM>1,27629"
+            }
+          ]
+        },
+        {
+          "message": 51530,
+          "choices": [
+            {
+              "reply": 69138,
+              "quest": 2471,
+              "afterObjective": 18701,
+              "beforeObjective": 18702,
+              "completes": 18702,
+              "params": [
+                [
+                  30,
+                  18702
+                ]
+              ],
+              "criterion": "PO=27629&DM>1,27629",
+              "takes": 27629,
+              "teleport": 225968645
+            },
+            {
+              "reply": 69138,
+              "quest": 2471,
+              "afterObjective": 18702,
+              "beforeObjective": 18703,
+              "teleport": 225968645
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6843,
+      "map": 225968645,
+      "opening": 51531,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51533,
+          "objective": 18705,
+          "pending": 18706
+        },
+        {
+          "quest": 2471,
+          "message": 51531,
+          "objective": 18704,
+          "pending": 18705
+        },
+        {
+          "quest": 2471,
+          "message": 51531,
+          "objective": 18703,
+          "pending": 18704
+        }
+      ],
+      "lines": [
+        {
+          "message": 51531,
+          "choices": [
+            {
+              "reply": 69144,
+              "quest": 2471,
+              "afterObjective": 18703,
+              "beforeObjective": 18704
+            },
+            {
+              "reply": 69143,
+              "quest": 2471,
+              "afterObjective": 18703,
+              "beforeObjective": 18704
+            },
+            {
+              "reply": 69145,
+              "quest": 2471,
+              "next": 51532,
+              "afterObjective": 18704,
+              "beforeObjective": 18705
+            }
+          ]
+        },
+        {
+          "message": 51532,
+          "choices": [
+            {
+              "reply": 69147,
+              "quest": 2471,
+              "next": 51533,
+              "afterObjective": 18704,
+              "beforeObjective": 18705
+            }
+          ]
+        },
+        {
+          "message": 51533,
+          "choices": [
+            {
+              "reply": 69146,
+              "quest": 2471,
+              "afterObjective": 18704,
+              "beforeObjective": 18705,
+              "completes": 18705,
+              "params": [
+                [
+                  30,
+                  18705
+                ]
+              ],
+              "teleport": 226493185
+            },
+            {
+              "reply": 69146,
+              "quest": 2471,
+              "afterObjective": 18705,
+              "beforeObjective": 18706,
+              "teleport": 226493185
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6803,
+      "map": 223348994,
+      "opening": 51223,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51223,
+          "objective": 18705,
+          "pending": 18706
+        }
+      ],
+      "lines": [
+        {
+          "message": 51223,
+          "choices": [
+            {
+              "reply": 69115,
+              "quest": 2471,
+              "next": 51507,
+              "afterObjective": 18705,
+              "beforeObjective": 18706
+            }
+          ]
+        },
+        {
+          "message": 51507,
+          "choices": [
+            {
+              "reply": 69114,
+              "quest": 2471,
+              "next": 51508,
+              "afterObjective": 18705,
+              "beforeObjective": 18706
+            }
+          ]
+        },
+        {
+          "message": 51508,
+          "choices": [
+            {
+              "reply": 69113,
+              "quest": 2471,
+              "afterObjective": 18705,
+              "beforeObjective": 18706,
+              "completes": 18706,
+              "params": [
+                [
+                  30,
+                  18706
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6843,
+      "map": 226493185,
+      "opening": 51524,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51665,
+          "objective": 18757,
+          "pending": 18711,
+          "criterion": "PO!27618"
+        },
+        {
+          "quest": 2471,
+          "message": 51535,
+          "objective": 18707,
+          "pending": 18708
+        },
+        {
+          "quest": 2471,
+          "message": 51524,
+          "objective": 18706,
+          "pending": 18707
+        }
+      ],
+      "lines": [
+        {
+          "message": 51524,
+          "choices": [
+            {
+              "reply": 69150,
+              "quest": 2471,
+              "next": 51534,
+              "afterObjective": 18706,
+              "beforeObjective": 18707,
+              "completes": 18707,
+              "params": [
+                [
+                  30,
+                  18707
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51534,
+          "choices": [
+            {
+              "reply": 69149,
+              "quest": 2471,
+              "next": 51535,
+              "afterObjective": 18707,
+              "beforeObjective": 18708
+            }
+          ]
+        },
+        {
+          "message": 51535,
+          "choices": [
+            {
+              "reply": 69148,
+              "quest": 2471,
+              "afterObjective": 18707,
+              "beforeObjective": 18708,
+              "teleport": 226496003
+            }
+          ]
+        },
+        {
+          "message": 51665,
+          "choices": [
+            {
+              "reply": 69352,
+              "quest": 2471,
+              "afterObjective": 18757,
+              "beforeObjective": 18711,
+              "gives": 27618,
+              "criterion": "PO!27618"
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6843,
+      "map": 226496003,
+      "opening": 51658,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51665,
+          "objective": 18757,
+          "pending": 18711
+        },
+        {
+          "quest": 2471,
+          "message": 51659,
+          "objective": 18756,
+          "pending": 18757
+        },
+        {
+          "quest": 2471,
+          "message": 51658,
+          "objective": 18708,
+          "pending": 18710
+        }
+      ],
+      "lines": [
+        {
+          "message": 51658,
+          "choices": [
+            {
+              "reply": 69351,
+              "quest": 2471,
+              "next": 51659,
+              "afterObjective": 18708,
+              "beforeObjective": 18710
+            }
+          ]
+        },
+        {
+          "message": 51659,
+          "choices": [
+            {
+              "reply": 69350,
+              "quest": 2471,
+              "afterObjective": 18708,
+              "beforeObjective": 18710,
+              "completes": 18710,
+              "params": [
+                [
+                  30,
+                  18710
+                ]
+              ]
+            },
+            {
+              "reply": 69358,
+              "quest": 2471,
+              "next": 51660,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51660,
+          "choices": [
+            {
+              "reply": 69357,
+              "quest": 2471,
+              "next": 51661,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51661,
+          "choices": [
+            {
+              "reply": 69356,
+              "quest": 2471,
+              "next": 51662,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51662,
+          "choices": [
+            {
+              "reply": 69355,
+              "quest": 2471,
+              "next": 51663,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51663,
+          "choices": [
+            {
+              "reply": 69354,
+              "quest": 2471,
+              "next": 51664,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51664,
+          "choices": [
+            {
+              "reply": 69353,
+              "quest": 2471,
+              "next": 51665,
+              "afterObjective": 18756,
+              "beforeObjective": 18757
+            }
+          ]
+        },
+        {
+          "message": 51665,
+          "choices": [
+            {
+              "reply": 69352,
+              "quest": 2471,
+              "afterObjective": 18756,
+              "beforeObjective": 18757,
+              "completes": 18757,
+              "params": [
+                [
+                  30,
+                  18757
+                ]
+              ],
+              "gives": 27618,
+              "criterion": "PO!27618",
+              "teleport": 226493185
+            },
+            {
+              "reply": 69352,
+              "quest": 2471,
+              "afterObjective": 18757,
+              "beforeObjective": 18711,
+              "gives": 27618,
+              "criterion": "PO!27618",
+              "teleport": 226493185
+            },
+            {
+              "reply": 69352,
+              "quest": 2471,
+              "afterObjective": 18757,
+              "beforeObjective": 18711,
+              "criterion": "PO=27618",
+              "teleport": 226493185
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
+    },
+    {
+      "npc": 6883,
+      "map": 223346688,
+      "opening": 51666,
+      "openings": [
+        {
+          "quest": 2471,
+          "message": 51666,
+          "objective": 18757,
+          "pending": 18711
+        }
+      ],
+      "lines": [
+        {
+          "message": 51666,
+          "choices": [
+            {
+              "reply": 69359,
+              "quest": 2471,
+              "afterObjective": 18757,
+              "beforeObjective": 18711,
+              "criterion": "PO=27618",
+              "teleport": 227278848,
+              "params": [
+                [
+                  30,
+                  18711
+                ]
+              ]
+            },
+            {
+              "reply": 69360,
+              "quest": 2471,
+              "afterObjective": 18757,
+              "beforeObjective": 18711
+            }
+          ]
+        }
+      ],
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim."
     }
   ]
 }

@@ -2778,6 +2778,17 @@
     {"npc": 3680, "map": 175114244, "element": -1833002, "cell": 329, "type": -1, "skill": 114, "toMap": 175115268, "toCell": 338, "criterion": "Qa=1833&Qo>12123&Qo<12125", "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim."},
     {"npc": 3596, "map": 175115268, "element": -1833003, "cell": 353, "type": -1, "skill": 114, "toMap": 174854152, "toCell": 315, "criterion": "Qa=1833&Qo>12125", "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim."},
     {"map": 175640579, "element": 509638, "cell": 192, "gfx": 55657, "type": -1, "skill": 184, "toMap": 175637508, "toCell": 481, "criterion": "", "why": "Tabasma front passage; ALWAYS guarded by VictoryRespawnGates. Native front element/geometry, reverse native graph proves the paired sector; forward landing481 reconstructed on native/exported walkable terrain near back door535. No quest criterion substitutes for genuine world victory."},
-    {"map": 175637508, "element": 509668, "cell": 260, "gfx": 54722, "type": -1, "skill": 184, "toMap": 175640579, "toCell": 219, "criterion": "", "why": "Native world-graph one-way exit to Ses-Mar, element509668/skill184. Arrival219 reconstructed walkable near the front arch. This upper-map exit is spatially distinct from the drawn back door535 and remains an exit after respawn; it cannot grant entry into the third sector."}
+    {"map": 175637508, "element": 509668, "cell": 260, "gfx": 54722, "type": -1, "skill": 184, "toMap": 175640579, "toCell": 219, "criterion": "", "why": "Native world-graph one-way exit to Ses-Mar, element509668/skill184. Arrival219 reconstructed walkable near the front arch. This upper-map exit is spatially distinct from the drawn back door535 and remains an exit after respawn; it cannot grant entry into the third sector."},
+    {
+      "map": 223481613,
+      "element": 529079,
+      "cell": 468,
+      "gfx": 69821,
+      "type": -1,
+      "skill": 184,
+      "toMap": 226492929,
+      "toCell": 436,
+      "why": "Restores the public Forgelance temple entrance: current Unity world-graph.asset vertex7447 to6869 explicitly names element529079, source cell468, skill184, destination226492929 and an empty criterion. Native interactive_elements gives gfx69821. The native reverse edge goes west from226492929 cell434 to223481613. Arrival cell436 is a nearby native-walkable reconstruction; the graph does not provide the arrival cell. Type-1 uses TeleportContent.DefaultType for a generic passage, not an official captured type for this door. No class or quest restriction is added."
+    }
   ]
 }

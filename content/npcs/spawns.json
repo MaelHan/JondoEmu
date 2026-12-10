@@ -14631,7 +14631,7 @@
       "map": 223346946,
       "cell": 315,
       "orientation": 1,
-      "criterion": "(PL>39&Qf=2465&Qa!2466&Qf!2466)|(Qa=2464&Qo>18628&Qo<18633)|(Qa=2465&Qo>18641&Qo<18644)|(Qa=2466)|(Qa=2468&Qo>18672&Qo<18673)",
+      "criterion": "(PL>169&Qf=2468&Qa!2471&Qf!2471)|(PL>39&Qf=2465&Qa!2466&Qf!2466)|(Qa=2464&Qo>18628&Qo<18633)|(Qa=2465&Qo>18641&Qo<18644)|(Qa=2466)|(Qa=2468&Qo>18672&Qo<18673)|(Qa=2471)",
       "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."
     },
     {"npc": 6802, "map": 225970947, "cell": 384, "orientation": 1, "criterion": "Qa=2464&Qo>18633", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
@@ -14723,6 +14723,46 @@
       "orientation": 3,
       "criterion": "Qa=2468&Qo>18672&Qo<18673&PO=27691",
       "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6843,
+      "map": 226492929,
+      "cell": 313,
+      "orientation": 3,
+      "criterion": "Qa=2471&Qo>18700&Qo<18703",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+    },
+    {
+      "npc": 6843,
+      "map": 225968645,
+      "cell": 315,
+      "orientation": 3,
+      "criterion": "Qa=2471&Qo>18702&Qo<18706",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+    },
+    {
+      "npc": 6843,
+      "map": 226493185,
+      "cell": 315,
+      "orientation": 3,
+      "criterion": "Qa=2471&Qo>18705&Qo<18711",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+    },
+    {
+      "npc": 6843,
+      "map": 226496003,
+      "cell": 358,
+      "orientation": 3,
+      "criterion": "Qa=2471&Qo>18708&Qo<18711",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+    },
+    {
+      "npc": 6883,
+      "map": 223346688,
+      "cell": 148,
+      "orientation": 3,
+      "criterion": "Qa=2471&Qo>18757&Qo<18711",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
     }
   ]
 }

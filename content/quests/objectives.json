@@ -17406,6 +17406,287 @@
       ],
       "spends": true,
       "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2471,
+      "objective": 18694,
+      "kind": "reply",
+      "map": 225968897,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "npc": 6842,
+      "replies": [
+        69512
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18695,
+      "kind": "order",
+      "map": 225968899,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18694
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18696,
+      "kind": "reply",
+      "map": 225968899,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18695
+      ],
+      "npc": 6845,
+      "replies": [
+        69120
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18697,
+      "kind": "reply",
+      "map": 225968899,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18696
+      ],
+      "npc": 6846,
+      "replies": [
+        69116
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18698,
+      "kind": "beat",
+      "map": 225968899,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18697
+      ],
+      "monster": 7282,
+      "orDefeat": true
+    },
+    {
+      "quest": 2471,
+      "objective": 18699,
+      "kind": "reply",
+      "map": 225968899,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18698
+      ],
+      "npc": 6845,
+      "replies": [
+        69125
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18700,
+      "kind": "reply",
+      "map": 225968897,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18699
+      ],
+      "npc": 6842,
+      "replies": [
+        69108
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18701,
+      "kind": "reply",
+      "map": 226492929,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18700
+      ],
+      "npc": 6843,
+      "replies": [
+        69134
+      ],
+      "requires": [
+        {
+          "item": 27622,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2471,
+      "objective": 18702,
+      "kind": "reply",
+      "map": 226492929,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18701
+      ],
+      "npc": 6843,
+      "replies": [
+        69138
+      ],
+      "criterion": "PO=27629&DM>1,27629"
+    },
+    {
+      "quest": 2471,
+      "objective": 18703,
+      "kind": "enter",
+      "map": 225968645,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18702
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18704,
+      "kind": "beat",
+      "map": 225968645,
+      "monster": 7229,
+      "alone": true,
+      "lost": true,
+      "afterObjectives": [
+        18703
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18705,
+      "kind": "reply",
+      "map": 225968645,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18704
+      ],
+      "npc": 6843,
+      "replies": [
+        69146
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18706,
+      "kind": "reply",
+      "map": 223348994,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18705
+      ],
+      "npc": 6803,
+      "replies": [
+        69113
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18707,
+      "kind": "reply",
+      "map": 226493185,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Preserve native BringItems objective18707: exactly one Ardonite12728 is required and consumed on reply69150.",
+      "afterObjectives": [
+        18706
+      ],
+      "npc": 6843,
+      "replies": [
+        69150
+      ],
+      "requires": [
+        {
+          "item": 12728,
+          "count": 1
+        }
+      ],
+      "spends": true
+    },
+    {
+      "quest": 2471,
+      "objective": 18708,
+      "kind": "order",
+      "map": 226496003,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18707
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18710,
+      "kind": "reply",
+      "map": 226496003,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18708
+      ],
+      "npc": 6843,
+      "replies": [
+        69350
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18756,
+      "kind": "click",
+      "map": 226496003,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18710
+      ],
+      "elements": [
+        {
+          "map": 226496003,
+          "element": 529185
+        },
+        {
+          "map": 226496003,
+          "element": 529186
+        },
+        {
+          "map": 226496003,
+          "element": 529187
+        }
+      ],
+      "allElements": true,
+      "stayOnMap": true
+    },
+    {
+      "quest": 2471,
+      "objective": 18757,
+      "kind": "reply",
+      "map": 226496003,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18756
+      ],
+      "npc": 6843,
+      "replies": [
+        69352
+      ]
+    },
+    {
+      "quest": 2471,
+      "objective": 18711,
+      "kind": "reply",
+      "map": 223346688,
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim.",
+      "afterObjectives": [
+        18757
+      ],
+      "npc": 6883,
+      "replies": [
+        69359
+      ],
+      "requires": [
+        {
+          "item": 27618,
+          "count": 1
+        }
+      ],
+      "thenStarts": 2472
     }
   ]
 }
