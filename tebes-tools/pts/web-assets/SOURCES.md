@@ -55,3 +55,7 @@ Exemple de déclaration :
 Les noms d'origine, URL exactes, tailles, transformations et SHA-256 sont conservés dans `provenance.json`. La copie du kit et celle du worktree ont été comparées octet pour octet.
 
 Le portail garde l'identité Dofus Infinite PTS et indique son caractère communautaire indépendant. Crédit prévu : « Univers et visuels DOFUS : © Ankama ».
+
+## Logo fourni
+
+Le logo de l’en-tête, `dofus-logo.webp`, est l’image `image(1).webp` fournie directement par le propriétaire du projet le 10 décembre 2026 pour remplacer le symbole provisoire. Le fichier WebP est conservé à l’identique (435 × 397 pixels, 42 518 octets), avec sa transparence ; seule sa taille d’affichage est adaptée par CSS sur ordinateur et mobile.

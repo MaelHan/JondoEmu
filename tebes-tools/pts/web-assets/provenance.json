@@ -109,6 +109,19 @@
       "transform": "License text retained.",
       "bytes": 4436,
       "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "file": "dofus-logo.webp",
+      "role": "User-provided DOFUS header logo",
+      "source_type": "user-upload",
+      "source_filename": "image(1).webp",
+      "received_on": "2026-12-10",
+      "width": 435,
+      "height": 397,
+      "transform": "Unmodified user-supplied image; original dimensions and transparency preserved.",
+      "bytes": 42518,
+      "sha256": "bb308f60d81e47fcf38d72a69ac15377aa732ac2661a341d8ea677f115f7c82a",
+      "source_sha256": "bb308f60d81e47fcf38d72a69ac15377aa732ac2661a341d8ea677f115f7c82a"
     }
   ]
 }
