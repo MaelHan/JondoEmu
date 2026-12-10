@@ -307,10 +307,22 @@ namespace Jondo.Unity.Server.Managers
         }
 
         public static void SaveTitle(long characterId, int titleId)
-            => Save(characterId, "TitleId", titleId);
+        {
+            // Saved outfits and builds also come through here. A stale privileged
+            // cosmetic is left off after demotion, just like an unowned garment.
+            if (titleId == Jondo.Shared.InfiniteStaffCosmetics.TitleId
+                && !StaffCosmetics.MayChooseTitle(titleId, StaffCosmetics.RoleOfCharacter(characterId)))
+                titleId = None;
+            Save(characterId, "TitleId", titleId);
+        }
 
         public static void SaveOrnament(long characterId, int ornamentId)
-            => Save(characterId, "OrnamentId", ornamentId);
+        {
+            if (ornamentId == Jondo.Shared.InfiniteStaffCosmetics.OrnamentId
+                && !StaffCosmetics.MayChooseOrnament(ornamentId, StaffCosmetics.RoleOfCharacter(characterId)))
+                ornamentId = None;
+            Save(characterId, "OrnamentId", ornamentId);
+        }
 
         private static void Save(long characterId, string column, int value)
         {

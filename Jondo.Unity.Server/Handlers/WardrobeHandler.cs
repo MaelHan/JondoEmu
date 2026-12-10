@@ -50,9 +50,9 @@ namespace Jondo.Unity.Server.Handlers
                 }
             }
 
-            if (!Titles.HasTitle(title))
+            if (!StaffCosmetics.MayChooseTitle(title, DatabaseManager.GetAccountRole(SessionContext.Actual.AccountId)))
             {
-                Console.WriteLine($"[Appearances] Title {title} is not in the catalogue.");
+                Console.WriteLine($"[Appearances] Title {title} is unavailable to this account.");
                 return;
             }
 
@@ -77,9 +77,9 @@ namespace Jondo.Unity.Server.Handlers
                 }
             }
 
-            if (!Titles.HasOrnament(ornament))
+            if (!StaffCosmetics.MayChooseOrnament(ornament, DatabaseManager.GetAccountRole(SessionContext.Actual.AccountId)))
             {
-                Console.WriteLine($"[Appearances] Ornament {ornament} is not in the catalogue.");
+                Console.WriteLine($"[Appearances] Ornament {ornament} is unavailable to this account.");
                 return;
             }
 
@@ -96,6 +96,15 @@ namespace Jondo.Unity.Server.Handlers
             EnsureDraft();
 
             long who = Jondo.Unity.Server.Network.SessionContext.State.CharacterId;
+            int role = DatabaseManager.GetAccountRole(owner.AccountId);
+            // Recheck at Save: a draft can outlive a role change.
+            if (!StaffCosmetics.MayChooseTitle(SessionContext.State.WardrobeDraftTitle, role)
+                || !StaffCosmetics.MayChooseOrnament(SessionContext.State.WardrobeDraftOrnament, role))
+            {
+                await owner.SendAsync(ConnectionProtocol.Answer(Op.Lyu, Pb.New().Var(1, 0).Build(),
+                    ConnectionProtocol.RequestId(frame)));
+                return;
+            }
             Wardrobe.SaveTitle(who, SessionContext.State.WardrobeDraftTitle);
             Wardrobe.SaveOrnament(who, SessionContext.State.WardrobeDraftOrnament);
 

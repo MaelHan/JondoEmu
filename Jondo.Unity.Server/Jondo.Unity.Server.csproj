@@ -69,6 +69,7 @@
     <DefineConstants>$(DefineConstants);JONDO_SERVER</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\JondoFix\InfiniteStaffCosmetics.cs" Link="Managers\InfiniteStaffCosmetics.cs" />
     <Compile Include="..\Jondo.Unity.Launcher\UI\LauncherSkin.cs" Link="UI\Skin\LauncherSkin.cs" />
     <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\FlagIcon.cs" Link="UI\Skin\FlagIcon.cs" />
     <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\Icon.cs" Link="UI\Skin\Icon.cs" />

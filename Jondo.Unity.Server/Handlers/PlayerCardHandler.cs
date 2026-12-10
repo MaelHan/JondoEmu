@@ -257,6 +257,8 @@ namespace Jondo.Unity.Server.Handlers
         internal static byte[] Build(DbCharacter character)
         {
             var (_, ornament) = Wardrobe.Of(character.Id);
+            if (ornament == Jondo.Shared.InfiniteStaffCosmetics.OrnamentId)
+                ornament = StaffCosmetics.VisibleOrnament(ornament, DatabaseManager.GetAccountRole(character.AccountId));
             var card = Pb.New()
                 .VarIfNotZero(1, ornament)
                 .Var(2, character.AccountId)

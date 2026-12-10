@@ -32,14 +32,15 @@ internal static class StaffAppearance
         _ => null
     };
 
-    internal static string? LookFor(Hierarchy rank, StaffForm form)
+    internal static string? LookFor(Hierarchy rank, StaffForm form,
+        string? configurationFile = null, string? clientContentDirectory = null)
     {
         if (!MayUse(rank, form)) return null;
         if (form == StaffForm.Lion) return ModeratorLion;
         if (form != StaffForm.Eagle) return null;
         // Use the verified native NPC appearance by default. Operators may override the look
         // for another supported client version; an explicit invalid override fails closed.
-        string file = Path.Combine(Paths.Root, "config", "staff_appearance.json");
+        string file = configurationFile ?? Path.Combine(Paths.Root, "config", "staff_appearance.json");
         try
         {
             string? look = AdministratorEagle;
@@ -52,7 +53,10 @@ internal static class StaffAppearance
             if (string.IsNullOrWhiteSpace(look)) return null;
             var parsed = Npcs.Variantes(look);
             if (parsed.Count != 1 || parsed[0].Bones <= 0) return null;
-            string asset = Path.Combine(Paths.ClientContentDir, "Characters", "Bones",
+            // This canonical look is already verified for the supported client. A headless
+            // server need not install the client's graphics; custom overrides still require them.
+            if (string.Equals(look, AdministratorEagle, StringComparison.Ordinal)) return look;
+            string asset = Path.Combine(clientContentDirectory ?? Paths.ClientContentDir, "Characters", "Bones",
                 $"bones_assets_bone_{parsed[0].Bones}.bundle");
             return File.Exists(asset) ? look : null;
         }
