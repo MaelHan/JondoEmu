@@ -26928,20 +26928,218 @@
       "why": "D'Arratagnan waiting at the White Rat's Pantry [-34,-59]: «D'Arratagnan te esperará en la entrada»."
     },
   {
-      "npc": 6807,
-      "map": 224137218,
-      "opening": 51493,
-      "lines": [
-        {
-          "message": 51493,
-          "choices": [
-            { "reply": 69096 },
-            { "reply": 69097 }
-          ]
-        }
-      ],
-      "why": "Raccooper after his fight, in the Sylvan Refuge's last room: «This fight ends here. I won't risk standing up to you any longer.», then «Leave the Sylvan Refuge.» (content/world/dungeon_exits.json) or «Stay.»."
-    },
+    "npc": 6807,
+    "map": 224137218,
+    "opening": 51493,
+    "lines": [
+      {
+        "message": 51493,
+        "choices": [
+          {
+            "reply": 69096
+          },
+          {
+            "reply": 69097
+          }
+        ]
+      },
+      {
+        "message": 51388,
+        "choices": [
+          {
+            "reply": 68952,
+            "next": 51389,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658
+          }
+        ]
+      },
+      {
+        "message": 51389,
+        "choices": [
+          {
+            "reply": 68967,
+            "next": 51400,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658
+          }
+        ]
+      },
+      {
+        "message": 51400,
+        "choices": [
+          {
+            "reply": 68966,
+            "next": 51401,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658
+          }
+        ]
+      },
+      {
+        "message": 51401,
+        "choices": [
+          {
+            "reply": 68965,
+            "next": 51402,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658
+          }
+        ]
+      },
+      {
+        "message": 51402,
+        "choices": [
+          {
+            "reply": 68964,
+            "next": 51403,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658,
+            "criterion": "PO=27505"
+          }
+        ]
+      },
+      {
+        "message": 51403,
+        "choices": [
+          {
+            "reply": 68963,
+            "quest": 2466,
+            "afterObjective": 18657,
+            "beforeObjective": 18658,
+            "completes": 18658,
+            "criterion": "PO=27505",
+            "params": [
+              [
+                30,
+                18658
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51407,
+        "choices": [
+          {
+            "reply": 68973,
+            "next": 51408,
+            "quest": 2466,
+            "afterObjective": 18659,
+            "beforeObjective": 18660
+          }
+        ]
+      },
+      {
+        "message": 51408,
+        "choices": [
+          {
+            "reply": 68972,
+            "next": 51409,
+            "quest": 2466,
+            "afterObjective": 18659,
+            "beforeObjective": 18660
+          },
+          {
+            "reply": 68972,
+            "next": 51409,
+            "beforeQuest": 2468,
+            "criterion": "PL>39&Qf=2466"
+          }
+        ]
+      },
+      {
+        "message": 51409,
+        "choices": [
+          {
+            "reply": 68971,
+            "quest": 2466,
+            "afterObjective": 18659,
+            "beforeObjective": 18660,
+            "completes": 18660,
+            "params": [
+              [
+                30,
+                18660
+              ]
+            ]
+          },
+          {
+            "reply": 68971,
+            "next": 51412,
+            "beforeQuest": 2468,
+            "criterion": "PL>39&Qf=2466"
+          }
+        ]
+      },
+      {
+        "message": 51412,
+        "choices": [
+          {
+            "reply": 68976,
+            "quest": 2466,
+            "afterObjective": 18661,
+            "beforeObjective": 18662,
+            "completes": 18662,
+            "params": [
+              [
+                30,
+                18662
+              ]
+            ]
+          },
+          {
+            "reply": 68976,
+            "startsQuest": 2468,
+            "beforeQuest": 2468,
+            "criterion": "PL>39&Qf=2466",
+            "params": [
+              [
+                34,
+                2468
+              ]
+            ]
+          },
+          {
+            "reply": 69096
+          },
+          {
+            "reply": 69097
+          }
+        ]
+      }
+    ],
+    "why": "Raccooper after his fight, in the Sylvan Refuge's last room: «This fight ends here. I won't risk standing up to you any longer.», then «Leave the Sylvan Refuge.» (content/world/dungeon_exits.json) or «Stay.». Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required.",
+    "openings": [
+      {
+        "canStart": 2468,
+        "message": 51408
+      },
+      {
+        "quest": 2466,
+        "objective": 18661,
+        "pending": 18662,
+        "message": 51412
+      },
+      {
+        "quest": 2466,
+        "objective": 18659,
+        "pending": 18660,
+        "message": 51407
+      },
+      {
+        "quest": 2466,
+        "objective": 18657,
+        "pending": 18658,
+        "message": 51388
+      }
+    ]
+  },
   {
       "npc": 4975,
       "map": 199495682,
@@ -132504,19 +132702,1058 @@
     {"npc": 3596, "map": 175115268, "opening": 26665, "lines": [{"message": 26665, "choices": [{"reply": 32019, "quest": 1833, "beforeObjective": 12126, "next": 26666, "afterObjective": 12125}]}, {"message": 26666, "choices": [{"reply": 32018, "quest": 1833, "beforeObjective": 12126, "next": 26667, "afterObjective": 12125}]}, {"message": 26667, "choices": [{"reply": 32017, "quest": 1833, "beforeObjective": 12126, "next": 26668, "afterObjective": 12125}]}, {"message": 26668, "choices": [{"reply": 32016, "quest": 1833, "beforeObjective": 12126, "next": 26669, "afterObjective": 12125}]}, {"message": 26669, "choices": [{"reply": 32015, "quest": 1833, "beforeObjective": 12126, "passage": -1833003, "afterObjective": 12125}]}], "openings": [], "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim."},
     {"npc": 4954, "map": 173278211, "opening": 35490, "why": "Quest2084: native quest2084/step2740/objective15035/reward6786, NPC4954 question35490/replies46917 and46918, solo monster5821 at173278211. Single reply starts the quest before the scripted fight, as NpcHandler already supports. Guide: https://www.dofuspourlesnoobs.com/l-ombre-du-duel.html. No changed prerequisites, monster stats, reward or played claim; native replay required.", "lines": [{"message": 35490, "choices": [{"reply": 46917, "startsQuest": 2084, "beforeQuest": 2084, "params": [[34, 2084]], "criterion": "PL>189&OA=6172&OA=1535&OA=6199&OA=1542&OA=6221&OA=1561&OA=6248&OA=1568&OA=1661&Qa!2084&Qf!2084"}, {"reply": 46917, "quest": 2084, "beforeObjective": 15035, "criterion": "Qa=2084&Qo<15035"}, {"reply": 46918}]}]},
     {"npc": 6802, "map": 223348994, "opening": 51279, "lines": [{"message": 51279, "choices": [{"reply": 68839, "next": 51280, "criterion": "PL>39&Qf=2463&Qa!2464&Qf!2464"}]}, {"message": 51280, "choices": [{"reply": 68838, "next": 51281}]}, {"message": 51281, "choices": [{"reply": 68837, "next": 51282, "startsQuest": 2464, "params": [[34, 2464]]}]}, {"message": 51282, "choices": [{"reply": 68836, "next": 51283}]}, {"message": 51283, "choices": [{"reply": 68835, "next": 51284}]}, {"message": 51284, "choices": [{"reply": 68834}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim.", "openings": [{"criterion": "Qa=2464", "message": 51282}]},
-    {"npc": 6805, "map": 223480072, "opening": 51263, "lines": [{"message": 51264, "choices": [{"reply": 68819, "next": 51265}]}, {"message": 51265, "choices": [{"reply": 68818, "next": 51266}]}, {"message": 51266, "choices": [{"reply": 68821, "gives": 27653, "criterion": "Qa=2464&Qo<18627&PO!27653"}, {"reply": 68821, "criterion": "Qa=2464&Qo<18627&PO=27653"}]}, {"message": 51276, "choices": [{"reply": 68832}]}, {"message": 51263, "choices": [{"reply": 68820, "next": 51264, "criterion": "Qa=2464&Qo<18627"}, {"reply": 68831, "next": 51276, "takes": 27653, "criterion": "Qa=2464&Qo>18627&Qo<18628&PO=27653"}, {"reply": 68831, "next": 51276, "criterion": "Qa=2464&Qo>18627&Qo<18628&PO!27653"}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
+    {"npc": 6805, "map": 223480072, "opening": 51263, "lines": [{"message": 51264, "choices": [{"reply": 68819, "next": 51265}]}, {"message": 51265, "choices": [{"reply": 68818, "next": 51266}]}, {"message": 51266, "choices": [{"reply": 68821, "gives": 27653, "criterion": "Qa=2464&Qo<18627&PO!27653"}, {"reply": 68821, "criterion": "Qa=2464&Qo<18627&PO=27653"}]}, {"message": 51276, "choices": [{"reply": 68832}]}, {"message": 51263, "choices": [{"reply": 68820, "next": 51264, "criterion": "Qa=2464&Qo<18627"}, {"reply": 68831, "next": 51276, "takes": 27653, "criterion": "Qa=2464&Qo>18627&Qo<18628&PO=27653"}, {"reply": 68831, "next": 51276, "criterion": "Qa=2464&Qo>18627&Qo<18628&PO!27653"},
+            {"reply": 68945, "next": 51381, "quest": 2466, "afterObjective": 18652, "beforeObjective": 18653}]},
+            {"message": 51381, "choices": [{"reply": 68944, "quest": 2466, "afterObjective": 18652, "beforeObjective": 18653, "completes": 18653, "gives": 27506, "params": [[30, 18653]]}, {"reply": 68944, "quest": 2466, "afterObjective": 18653, "beforeObjective": 18654, "gives": 27506, "criterion": "PO!27506"}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim.", "openings": [{"quest": 2466, "objective": 18653, "pending": 18654, "message": 51381, "criterion": "PO!27506"}]},
     {"npc": 6811, "map": 223480072, "opening": 51269, "lines": [{"message": 51269, "choices": [{"reply": 68824, "next": 51270}]}, {"message": 51270, "choices": [{"reply": 68826, "next": 51271}, {"reply": 68828, "next": 51272}]}, {"message": 51271, "choices": [{"reply": 68825}]}, {"message": 51272, "choices": [{"reply": 68827}]}, {"message": 51277, "choices": [{"reply": 68833}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim.", "openings": [{"criterion": "Qa=2464&Qo>18627", "message": 51277}]},
     {"npc": 6812, "map": 223480072, "opening": 51273, "lines": [{"message": 51273, "choices": [{"reply": 68830, "next": 51274}]}, {"message": 51274, "choices": [{"reply": 68829, "next": 51275}]}, {"message": 51275, "choices": [{"reply": 69506}]}, {"message": 51278, "choices": [{"reply": 69507}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim.", "openings": [{"criterion": "Qa=2464&Qo>18627", "message": 51278}]},
     {"npc": 6871, "map": 223478536, "opening": 51491, "lines": [{"message": 51491, "choices": [{"reply": 69091, "criterion": "Qa=2464&Qo>18626&Qo<18627&PO=27653", "beforeElement": -2464001}, {"reply": 69092}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6872, "map": 223346954, "opening": 51492, "lines": [{"message": 51492, "choices": [{"reply": 69093, "criterion": "Qa=2464&Qo>18626&Qo<18627&PO=27653", "beforeElement": -2464002}, {"reply": 69094}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
-    {"npc": 6802, "map": 223346946, "opening": 51285, "lines": [{"message": 51285, "choices": [{"reply": 68841, "next": 51286, "criterion": "Qa=2464&Qo>18628&Qo<18629"}]}, {"message": 51286, "choices": [{"reply": 68840, "next": 51287}]}, {"message": 51287, "choices": [{"reply": 68842, "next": 51290}, {"reply": 68844, "next": 51288}]}, {"message": 51288, "choices": [{"reply": 68843, "next": 51289}]}, {"message": 51289, "choices": [{"reply": 68845}]}, {"message": 51290, "choices": [{"reply": 68846}]}, {"message": 51363, "choices": [{"reply": 68926, "next": 51364, "holds": 27508, "criterion": "Qa=2465&Qo>18641&Qo<18676"}]}, {"message": 51364, "choices": [{"reply": 68925}]}, {"message": 51368, "choices": [{"reply": 68931}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim.", "openings": [{"criterion": "Qa=2465&Qo>18641&Qo<18676", "message": 51363}, {"criterion": "Qa=2465&Qo>18642&Qo<18643", "message": 51368}, {"criterion": "Qa=2464&Qo>18629", "message": 51287}]},
+    {
+      "npc": 6802,
+      "map": 223346946,
+      "opening": 51285,
+      "lines": [
+        {
+          "message": 51285,
+          "choices": [
+            {
+              "reply": 68841,
+              "next": 51286,
+              "criterion": "Qa=2464&Qo>18628&Qo<18629"
+            }
+          ]
+        },
+        {
+          "message": 51286,
+          "choices": [
+            {
+              "reply": 68840,
+              "next": 51287
+            }
+          ]
+        },
+        {
+          "message": 51287,
+          "choices": [
+            {
+              "reply": 68842,
+              "next": 51290
+            },
+            {
+              "reply": 68844,
+              "next": 51288
+            }
+          ]
+        },
+        {
+          "message": 51288,
+          "choices": [
+            {
+              "reply": 68843,
+              "next": 51289
+            }
+          ]
+        },
+        {
+          "message": 51289,
+          "choices": [
+            {
+              "reply": 68845
+            }
+          ]
+        },
+        {
+          "message": 51290,
+          "choices": [
+            {
+              "reply": 68846
+            }
+          ]
+        },
+        {
+          "message": 51363,
+          "choices": [
+            {
+              "reply": 68926,
+              "next": 51364,
+              "holds": 27508,
+              "criterion": "Qa=2465&Qo>18641&Qo<18676"
+            }
+          ]
+        },
+        {
+          "message": 51364,
+          "choices": [
+            {
+              "reply": 68925
+            }
+          ]
+        },
+        {
+          "message": 51368,
+          "choices": [
+            {
+              "reply": 68931
+            }
+          ]
+        },
+        {
+          "message": 51370,
+          "choices": [
+            {
+              "reply": 68933,
+              "startsQuest": 2466,
+              "beforeQuest": 2466,
+              "criterion": "PL>39&Qf=2465",
+              "params": [
+                [
+                  34,
+                  2466
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51383,
+          "choices": [
+            {
+              "reply": 68951,
+              "next": 51384,
+              "quest": 2466,
+              "afterObjective": 18655,
+              "beforeObjective": 18656
+            }
+          ]
+        },
+        {
+          "message": 51384,
+          "choices": [
+            {
+              "reply": 68950,
+              "next": 51385,
+              "quest": 2466,
+              "afterObjective": 18655,
+              "beforeObjective": 18656
+            }
+          ]
+        },
+        {
+          "message": 51385,
+          "choices": [
+            {
+              "reply": 68949,
+              "next": 51386,
+              "quest": 2466,
+              "afterObjective": 18655,
+              "beforeObjective": 18656
+            }
+          ]
+        },
+        {
+          "message": 51386,
+          "choices": [
+            {
+              "reply": 68948,
+              "next": 51387,
+              "quest": 2466,
+              "afterObjective": 18655,
+              "beforeObjective": 18656
+            }
+          ]
+        },
+        {
+          "message": 51387,
+          "choices": [
+            {
+              "reply": 68947,
+              "quest": 2466,
+              "afterObjective": 18655,
+              "beforeObjective": 18656,
+              "completes": 18656,
+              "params": [
+                [
+                  30,
+                  18656
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51774,
+          "choices": [
+            {
+              "reply": 69492,
+              "quest": 2468,
+              "next": 51775,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51775,
+          "choices": [
+            {
+              "reply": 69491,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "marks": -2468010,
+              "thenNpc": 6814,
+              "thenLine": 51770,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51776,
+          "choices": [
+            {
+              "reply": 69496,
+              "quest": 2468,
+              "next": 51777,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468011,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51777,
+          "choices": [
+            {
+              "reply": 69495,
+              "quest": 2468,
+              "next": 51778,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468011,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51778,
+          "choices": [
+            {
+              "reply": 69494,
+              "quest": 2468,
+              "next": 51779,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468011,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51779,
+          "choices": [
+            {
+              "reply": 69493,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468011,
+              "marks": -2468012,
+              "thenNpc": 6899,
+              "thenLine": 51772,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51780,
+          "choices": [
+            {
+              "reply": 69498,
+              "quest": 2468,
+              "next": 51781,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468013,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51781,
+          "choices": [
+            {
+              "reply": 69497,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468013,
+              "marks": -2468014,
+              "thenNpc": 6899,
+              "thenLine": 51783,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51782,
+          "choices": [
+            {
+              "reply": 69502,
+              "quest": 2468,
+              "next": 51785,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468015,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51785,
+          "choices": [
+            {
+              "reply": 69501,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "completes": 18673,
+              "params": [
+                [
+                  30,
+                  18673
+                ]
+              ],
+              "afterElement": -2468015,
+              "criterion": "PO=27691"
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim. Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required.",
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51782,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468015
+        },
+        {
+          "quest": 2468,
+          "message": 51780,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468013
+        },
+        {
+          "quest": 2468,
+          "message": 51776,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468011
+        },
+        {
+          "quest": 2468,
+          "message": 51774,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691"
+        },
+        {
+          "quest": 2466,
+          "objective": 18655,
+          "pending": 18656,
+          "message": 51383
+        },
+        {
+          "canStart": 2466,
+          "message": 51370
+        },
+        {
+          "criterion": "Qa=2465&Qo>18641&Qo<18676",
+          "message": 51363
+        },
+        {
+          "criterion": "Qa=2465&Qo>18642&Qo<18643",
+          "message": 51368
+        },
+        {
+          "criterion": "Qa=2464&Qo>18629",
+          "message": 51287
+        }
+      ]
+    },
     {"npc": 6808, "map": 223347972, "opening": 51291, "lines": [{"message": 51291, "choices": [{"reply": 68863, "next": 51292, "buyPrice": 1, "criterion": "Qa=2464&Qo>18630&Qo<18631"}]}, {"message": 51292, "choices": [{"reply": 68862, "next": 51293}]}, {"message": 51293, "choices": [{"reply": 68861, "next": 51294}]}, {"message": 51294, "choices": [{"reply": 68860, "next": 51295}]}, {"message": 51295, "choices": [{"reply": 68849, "next": 51296}, {"reply": 68859, "next": 51298}]}, {"message": 51296, "choices": [{"reply": 68848, "next": 51297}]}, {"message": 51298, "choices": [{"reply": 68858, "next": 51299}]}, {"message": 51297, "choices": [{"reply": 68881, "next": 51314}]}, {"message": 51314, "choices": [{"reply": 68880, "next": 51315}]}, {"message": 51315, "choices": [{"reply": 68879, "next": 51316}]}, {"message": 51316, "choices": [{"reply": 68878, "next": 51317}]}, {"message": 51317, "choices": [{"reply": 68877, "next": 51318}]}, {"message": 51318, "choices": [{"reply": 68876, "next": 51319}]}, {"message": 51319, "choices": [{"reply": 68874, "next": 51320}, {"reply": 68875, "next": 51315}]}, {"message": 51320, "choices": [{"reply": 68873}]}, {"message": 51299, "choices": [{"reply": 68857, "next": 51300}]}, {"message": 51300, "choices": [{"reply": 68856, "next": 51301}]}, {"message": 51301, "choices": [{"reply": 68855, "next": 51302}]}, {"message": 51302, "choices": [{"reply": 68854, "next": 51303}]}, {"message": 51303, "choices": [{"reply": 68853, "next": 51304}]}, {"message": 51304, "choices": [{"reply": 68852, "next": 51305}]}, {"message": 51305, "choices": [{"reply": 68850, "next": 51306}]}, {"message": 51306, "choices": [{"reply": 68864}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6825, "map": 225970947, "opening": 51322, "lines": [{"message": 51322, "choices": [{"reply": 68885, "next": 51324, "criterion": "Qa=2464&Qo>18632&Qo<18633"}]}, {"message": 51324, "choices": [{"reply": 68884, "buyPrice": 120, "refusedNext": 51787, "criterion": "Qa=2464&Qo>18632&Qo<18633"}]}, {"message": 51787, "choices": [{"reply": 69511}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6802, "map": 225970947, "opening": 51325, "lines": [{"message": 51325, "choices": [{"reply": 68902, "next": 51326, "criterion": "Qa=2464&Qo>18633&Qo<18634"}]}, {"message": 51326, "choices": [{"reply": 68901, "next": 51327}]}, {"message": 51327, "choices": [{"reply": 68900, "next": 51328}]}, {"message": 51328, "choices": [{"reply": 68899, "next": 51329}]}, {"message": 51329, "choices": [{"reply": 68887, "next": 51390}, {"reply": 68898, "next": 51331}]}, {"message": 51390, "choices": [{"reply": 68962, "next": 51391}]}, {"message": 51391, "choices": [{"reply": 68961, "next": 51392}]}, {"message": 51392, "choices": [{"reply": 68960, "next": 51393}]}, {"message": 51393, "choices": [{"reply": 68959, "next": 51394}]}, {"message": 51394, "choices": [{"reply": 68958, "next": 51395}]}, {"message": 51395, "choices": [{"reply": 68957, "next": 51396}]}, {"message": 51396, "choices": [{"reply": 68956, "next": 51397}]}, {"message": 51397, "choices": [{"reply": 68955, "next": 51398}]}, {"message": 51398, "choices": [{"reply": 68954, "next": 51399}]}, {"message": 51331, "choices": [{"reply": 68897, "next": 51332}]}, {"message": 51332, "choices": [{"reply": 68896, "next": 51333}]}, {"message": 51333, "choices": [{"reply": 68895, "next": 51334}]}, {"message": 51334, "choices": [{"reply": 68894, "next": 51335}]}, {"message": 51335, "choices": [{"reply": 68893, "next": 51336}]}, {"message": 51336, "choices": [{"reply": 68892, "next": 51337}]}, {"message": 51337, "choices": [{"reply": 68891, "next": 51338}]}, {"message": 51338, "choices": [{"reply": 68890, "next": 51339}]}, {"message": 51339, "choices": [{"reply": 68889, "next": 51340}]}, {"message": 51399, "choices": [{"reply": 68953}]}, {"message": 51340, "choices": [{"reply": 68888}]}], "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6803, "map": 223346946, "opening": 51223, "lines": [{"message": 51223, "choices": [{"reply": 68922, "next": 51359, "criterion": "Qa=2465&Qo>18640&Qo<18641"}]}, {"message": 51359, "choices": [{"reply": 68921}]}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
     {"npc": 6807, "map": 224919554, "opening": 51352, "lines": [{"message": 51352, "choices": [{"reply": 68917, "next": 51353, "criterion": "Qa=2465&Qo>18637&Qo<18638"}]}, {"message": 51353, "choices": [{"reply": 68916, "next": 51354}, {"reply": 68915, "next": 51355}]}, {"message": 51354, "choices": [{"reply": 68919}]}, {"message": 51355, "choices": [{"reply": 68918}]}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
     {"npc": 6832, "map": 224919554, "opening": 51356, "lines": [{"message": 51356, "choices": [{"reply": 68920, "criterion": "Qa=2465&Qo>18638&Qo<18639"}, {"reply": 69095}]}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
-    {"npc": 6814, "map": 223346946, "opening": 51366, "lines": [{"message": 51366, "choices": [{"reply": 68930, "next": 51367, "criterion": "Qa=2465&Qo>18676&Qo<18642"}]}, {"message": 51367, "choices": [{"reply": 68929}]}, {"message": 51369, "choices": [{"reply": 68932}]}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "openings": [{"criterion": "Qa=2465&Qo>18643&Qo<18644", "message": 51369}]},
-    {"npc": 6813, "map": 224919554, "opening": 51404, "lines": [{"message": 51404, "choices": []}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."}
+    {
+      "npc": 6814,
+      "map": 223346946,
+      "opening": 51366,
+      "lines": [
+        {
+          "message": 51366,
+          "choices": [
+            {
+              "reply": 68930,
+              "next": 51367,
+              "criterion": "Qa=2465&Qo>18676&Qo<18642"
+            }
+          ]
+        },
+        {
+          "message": 51367,
+          "choices": [
+            {
+              "reply": 68929
+            }
+          ]
+        },
+        {
+          "message": 51369,
+          "choices": [
+            {
+              "reply": 68932
+            }
+          ]
+        },
+        {
+          "message": 51770,
+          "choices": [
+            {
+              "reply": 69488,
+              "quest": 2468,
+              "next": 51771,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468010,
+              "beforeElement": -2468011,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51771,
+          "choices": [
+            {
+              "reply": 69487,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468010,
+              "beforeElement": -2468011,
+              "marks": -2468011,
+              "thenNpc": 6802,
+              "thenLine": 51776,
+              "criterion": "PO=27691"
+            }
+          ]
+        }
+      ],
+      "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim. Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required.",
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51770,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468010
+        },
+        {
+          "criterion": "Qa=2465&Qo>18643&Qo<18644",
+          "message": 51369
+        }
+      ]
+    },
+    {"npc": 6813, "map": 224919554, "opening": 51404, "lines": [{"message": 51404, "choices": []}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
+    {"npc": 6804, "map": 223346948, "opening": 51372, "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards.", "openings": [{"quest": 2466, "pending": 18646, "message": 51372}], "lines": [{"message": 51372, "choices": [{"reply": 68935, "next": 51373, "quest": 2466, "beforeObjective": 18646}]}, {"message": 51373, "choices": [{"reply": 68936, "quest": 2466, "beforeObjective": 18646, "completes": 18646, "params": [[30, 18646]]}]}]},
+    {"npc": 6804, "map": 223479562, "opening": 51374, "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards.", "openings": [{"quest": 2466, "objective": 18655, "pending": 18659, "message": 51702, "criterion": "PO!27505"}, {"quest": 2466, "objective": 18654, "pending": 18655, "message": 51382}], "lines": [{"message": 51374, "choices": [{"reply": 68937, "quest": 2466, "afterObjective": 18647, "beforeObjective": 18648, "completes": 18648, "params": [[30, 18648]]}]}, {"message": 51382, "choices": [{"reply": 68946, "next": 51702, "quest": 2466, "afterObjective": 18654, "beforeObjective": 18655}]}, {"message": 51702, "choices": [{"reply": 69395, "quest": 2466, "afterObjective": 18654, "beforeObjective": 18655, "completes": 18655, "gives": 27505, "params": [[30, 18655]]}, {"reply": 69395, "quest": 2466, "afterObjective": 18655, "beforeObjective": 18659, "gives": 27505, "criterion": "PO!27505"}]}]},
+    {"npc": 6816, "map": 223479562, "opening": 51375, "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards.", "openings": [{"quest": 2466, "objective": 18651, "pending": 18652, "message": 51379}], "lines": [{"message": 51375, "choices": [{"reply": 68938, "quest": 2466, "afterObjective": 18648, "beforeObjective": 18649, "completes": 18649, "params": [[30, 18649]]}]}, {"message": 51379, "choices": [{"reply": 68942, "next": 51380, "quest": 2466, "afterObjective": 18651, "beforeObjective": 18652}]}, {"message": 51380, "choices": [{"reply": 68943, "quest": 2466, "afterObjective": 18651, "beforeObjective": 18652, "completes": 18652, "params": [[30, 18652]]}]}]},
+    {"npc": 6815, "map": 223479562, "opening": 51376, "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards.", "openings": [{"quest": 2466, "objective": 18651, "pending": 18652, "message": 51378}], "lines": [{"message": 51376, "choices": [{"reply": 68939, "next": 51377, "quest": 2466, "afterObjective": 18649, "beforeObjective": 18650}]}, {"message": 51377, "choices": [{"reply": 68940, "quest": 2466, "afterObjective": 18649, "beforeObjective": 18650, "completes": 18650, "params": [[30, 18650]]}]}, {"message": 51378, "choices": [{"reply": 68941, "quest": 2466, "afterObjective": 18651, "beforeObjective": 18652}]}]},
+    {"npc": 6813, "map": 224137218, "opening": 51404, "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards.", "openings": [], "lines": [{"message": 51404, "choices": [{"reply": 68970, "next": 51405, "quest": 2466, "afterObjective": 18658, "beforeObjective": 18659, "criterion": "PO=27505"}]}, {"message": 51405, "choices": [{"reply": 68969, "next": 51406, "quest": 2466, "afterObjective": 18658, "beforeObjective": 18659, "criterion": "PO=27505"}]}, {"message": 51406, "choices": [{"reply": 68968, "quest": 2466, "afterObjective": 18658, "beforeObjective": 18659, "completes": 18659, "criterion": "PO=27505", "params": [[30, 18659]]}]}]},
+    {
+      "npc": 6899,
+      "map": 224137218,
+      "opening": 51693,
+      "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required.",
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51694,
+          "pending": 18670,
+          "criterion": "PO!27698"
+        },
+        {
+          "quest": 2466,
+          "objective": 18661,
+          "pending": 18662,
+          "message": 51694,
+          "criterion": "PO!27698"
+        }
+      ],
+      "lines": [
+        {
+          "message": 51693,
+          "choices": [
+            {
+              "reply": 69388,
+              "next": 51694,
+              "quest": 2466,
+              "afterObjective": 18660,
+              "beforeObjective": 18661
+            }
+          ]
+        },
+        {
+          "message": 51694,
+          "choices": [
+            {
+              "reply": 69387,
+              "quest": 2466,
+              "afterObjective": 18660,
+              "beforeObjective": 18661,
+              "completes": 18661,
+              "gives": 27698,
+              "params": [
+                [
+                  30,
+                  18661
+                ]
+              ]
+            },
+            {
+              "reply": 69387,
+              "quest": 2466,
+              "afterObjective": 18661,
+              "beforeObjective": 18662,
+              "gives": 27698,
+              "criterion": "PO!27698"
+            },
+            {
+              "reply": 69387,
+              "quest": 2468,
+              "beforeObjective": 18670,
+              "beforeElement": -2468001,
+              "criterion": "PO!27698",
+              "gives": 27698
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "npc": 6816,
+      "map": 223346956,
+      "opening": 51413,
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51413,
+          "objective": 18665,
+          "pending": 18666
+        }
+      ],
+      "lines": [
+        {
+          "message": 51413,
+          "choices": [
+            {
+              "reply": 68977,
+              "quest": 2468,
+              "afterObjective": 18665,
+              "beforeObjective": 18666,
+              "completes": 18666,
+              "params": [
+                [
+                  30,
+                  18666
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6814,
+      "map": 224921600,
+      "opening": 51414,
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51769,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO!27691",
+          "afterElement": -2468001
+        },
+        {
+          "quest": 2468,
+          "message": 51768,
+          "objective": 18671,
+          "pending": 18672,
+          "afterElement": -2468002
+        },
+        {
+          "quest": 2468,
+          "message": 51769,
+          "objective": 18671,
+          "pending": 18672,
+          "afterElement": -2468003
+        },
+        {
+          "quest": 2468,
+          "message": 51762,
+          "objective": 18668,
+          "pending": 18670,
+          "afterElement": -2468001
+        },
+        {
+          "quest": 2468,
+          "message": 51416,
+          "objective": 18668,
+          "pending": 18670
+        },
+        {
+          "quest": 2468,
+          "message": 51414,
+          "objective": 18667,
+          "pending": 18668
+        }
+      ],
+      "lines": [
+        {
+          "message": 51414,
+          "choices": [
+            {
+              "reply": 68980,
+              "quest": 2468,
+              "next": 51415,
+              "afterObjective": 18667,
+              "beforeObjective": 18668
+            }
+          ]
+        },
+        {
+          "message": 51415,
+          "choices": [
+            {
+              "reply": 68979,
+              "quest": 2468,
+              "next": 51416,
+              "afterObjective": 18667,
+              "beforeObjective": 18668,
+              "completes": 18668,
+              "params": [
+                [
+                  30,
+                  18668
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51416,
+          "choices": [
+            {
+              "reply": 68978,
+              "quest": 2468,
+              "afterObjective": 18668,
+              "beforeObjective": 18670,
+              "beforeElement": -2468001,
+              "criterion": "PO=27698"
+            }
+          ]
+        },
+        {
+          "message": 51762,
+          "choices": [
+            {
+              "reply": 69480,
+              "quest": 2468,
+              "next": 51764,
+              "afterObjective": 18668,
+              "beforeObjective": 18670,
+              "afterElement": -2468001
+            },
+            {
+              "reply": 69479,
+              "quest": 2468,
+              "next": 51763,
+              "afterObjective": 18668,
+              "beforeObjective": 18670,
+              "afterElement": -2468001
+            }
+          ]
+        },
+        {
+          "message": 51764,
+          "choices": [
+            {
+              "reply": 69481,
+              "quest": 2468,
+              "afterObjective": 18668,
+              "beforeObjective": 18670,
+              "completes": 18670,
+              "params": [
+                [
+                  30,
+                  18670
+                ]
+              ],
+              "afterElement": -2468001
+            }
+          ]
+        },
+        {
+          "message": 51763,
+          "choices": [
+            {
+              "reply": 69478,
+              "quest": 2468,
+              "afterObjective": 18668,
+              "beforeObjective": 18670,
+              "completes": 18670,
+              "params": [
+                [
+                  30,
+                  18670
+                ]
+              ],
+              "afterElement": -2468001
+            }
+          ]
+        },
+        {
+          "message": 51768,
+          "choices": [
+            {
+              "reply": 69485,
+              "quest": 2468,
+              "afterObjective": 18671,
+              "beforeObjective": 18672,
+              "completes": 18672,
+              "params": [
+                [
+                  30,
+                  18672
+                ]
+              ],
+              "afterElement": -2468002,
+              "gives": 27691,
+              "criterion": "PO!27691&PO=27698",
+              "takes": 27698
+            },
+            {
+              "reply": 69485,
+              "quest": 2468,
+              "afterObjective": 18671,
+              "beforeObjective": 18672,
+              "completes": 18672,
+              "params": [
+                [
+                  30,
+                  18672
+                ]
+              ],
+              "afterElement": -2468002,
+              "gives": 27691,
+              "criterion": "PO!27691&PO!27698"
+            }
+          ]
+        },
+        {
+          "message": 51769,
+          "choices": [
+            {
+              "reply": 69486,
+              "quest": 2468,
+              "afterObjective": 18671,
+              "beforeObjective": 18672,
+              "completes": 18672,
+              "params": [
+                [
+                  30,
+                  18672
+                ]
+              ],
+              "afterElement": -2468003,
+              "gives": 27691,
+              "criterion": "PO!27691&PO=27698",
+              "takes": 27698
+            },
+            {
+              "reply": 69486,
+              "quest": 2468,
+              "afterObjective": 18671,
+              "beforeObjective": 18672,
+              "completes": 18672,
+              "params": [
+                [
+                  30,
+                  18672
+                ]
+              ],
+              "afterElement": -2468003,
+              "gives": 27691,
+              "criterion": "PO!27691&PO!27698"
+            },
+            {
+              "reply": 69486,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468001,
+              "gives": 27691,
+              "criterion": "PO!27691&PO=27698",
+              "takes": 27698
+            },
+            {
+              "reply": 69486,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468001,
+              "gives": 27691,
+              "criterion": "PO!27691&PO!27698"
+            }
+          ]
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6899,
+      "map": 224921600,
+      "opening": 51748,
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51765,
+          "objective": 18670,
+          "pending": 18671
+        },
+        {
+          "quest": 2468,
+          "message": 51694,
+          "objective": 18667,
+          "pending": 18670,
+          "criterion": "PO!27698"
+        }
+      ],
+      "lines": [
+        {
+          "message": 51748,
+          "choices": []
+        },
+        {
+          "message": 51694,
+          "choices": [
+            {
+              "reply": 69387,
+              "quest": 2468,
+              "afterObjective": 18667,
+              "beforeObjective": 18670,
+              "beforeElement": -2468001,
+              "criterion": "PO!27698",
+              "gives": 27698
+            }
+          ]
+        },
+        {
+          "message": 51765,
+          "choices": [
+            {
+              "reply": 69483,
+              "quest": 2468,
+              "afterObjective": 18670,
+              "beforeObjective": 18671,
+              "completes": 18671,
+              "params": [
+                [
+                  30,
+                  18671
+                ]
+              ],
+              "marks": -2468002
+            },
+            {
+              "reply": 69484,
+              "quest": 2468,
+              "afterObjective": 18670,
+              "beforeObjective": 18671,
+              "completes": 18671,
+              "params": [
+                [
+                  30,
+                  18671
+                ]
+              ],
+              "marks": -2468003
+            }
+          ]
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6815,
+      "map": 224921600,
+      "opening": 51688,
+      "openings": [],
+      "lines": [
+        {
+          "message": 51688,
+          "choices": []
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6816,
+      "map": 224921600,
+      "opening": 51689,
+      "openings": [],
+      "lines": [
+        {
+          "message": 51689,
+          "choices": []
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6899,
+      "map": 223346956,
+      "opening": 51694,
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51694,
+          "objective": 18663,
+          "pending": 18670,
+          "criterion": "PO!27698"
+        }
+      ],
+      "lines": [
+        {
+          "message": 51694,
+          "choices": [
+            {
+              "reply": 69387,
+              "quest": 2468,
+              "afterObjective": 18663,
+              "beforeObjective": 18670,
+              "beforeElement": -2468001,
+              "criterion": "PO!27698",
+              "gives": 27698
+            }
+          ]
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "npc": 6899,
+      "map": 223346946,
+      "opening": 51772,
+      "openings": [
+        {
+          "quest": 2468,
+          "message": 51783,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468014
+        },
+        {
+          "quest": 2468,
+          "message": 51772,
+          "objective": 18672,
+          "pending": 18673,
+          "criterion": "PO=27691",
+          "afterElement": -2468012
+        }
+      ],
+      "lines": [
+        {
+          "message": 51772,
+          "choices": [
+            {
+              "reply": 69490,
+              "quest": 2468,
+              "next": 51773,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468012,
+              "beforeElement": -2468013,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51773,
+          "choices": [
+            {
+              "reply": 69489,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468012,
+              "beforeElement": -2468013,
+              "marks": -2468013,
+              "thenNpc": 6802,
+              "thenLine": 51780,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51783,
+          "choices": [
+            {
+              "reply": 69500,
+              "quest": 2468,
+              "next": 51784,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468014,
+              "beforeElement": -2468015,
+              "criterion": "PO=27691"
+            }
+          ]
+        },
+        {
+          "message": 51784,
+          "choices": [
+            {
+              "reply": 69499,
+              "quest": 2468,
+              "afterObjective": 18672,
+              "beforeObjective": 18673,
+              "afterElement": -2468014,
+              "beforeElement": -2468015,
+              "marks": -2468015,
+              "thenNpc": 6802,
+              "thenLine": 51782,
+              "criterion": "PO=27691"
+            }
+          ]
+        }
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    }
   ]
 }

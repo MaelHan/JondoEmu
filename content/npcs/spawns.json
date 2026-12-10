@@ -14626,7 +14626,14 @@
     {"npc": 3680, "map": 175114244, "cell": 329, "orientation": 1, "criterion": "Qa=1833&Qo>12120&Qo<12124", "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim."},
     {"npc": 3596, "map": 175115268, "cell": 353, "orientation": 1, "criterion": "Qa=1833&Qo>12125", "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim."},
     {"npc": 6802, "map": 223348994, "cell": 274, "orientation": 1, "criterion": "Qf=2463&Qo<18628&Qf!2464", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
-    {"npc": 6802, "map": 223346946, "cell": 315, "orientation": 1, "criterion": "(Qa=2464&Qo>18628&Qo<18633)|(Qa=2465&Qo>18641&Qo<18644)", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
+    {
+      "npc": 6802,
+      "map": 223346946,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "(PL>39&Qf=2465&Qa!2466&Qf!2466)|(Qa=2464&Qo>18628&Qo<18633)|(Qa=2465&Qo>18641&Qo<18644)|(Qa=2466)|(Qa=2468&Qo>18672&Qo<18673)",
+      "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."
+    },
     {"npc": 6802, "map": 225970947, "cell": 384, "orientation": 1, "criterion": "Qa=2464&Qo>18633", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6811, "map": 223480072, "cell": 301, "orientation": 1, "criterion": "Qa=2464&Qo>18626&Qo<18629", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
     {"npc": 6812, "map": 223480072, "cell": 329, "orientation": 1, "criterion": "Qa=2464&Qo>18626&Qo<18629", "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim."},
@@ -14638,6 +14645,84 @@
     {"npc": 6807, "map": 224919554, "cell": 398, "orientation": 1, "criterion": "Qa=2465&Qo>18637&Qo<18639", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
     {"npc": 6813, "map": 224919554, "cell": 412, "orientation": 1, "criterion": "Qa=2465&Qo>18637&Qo<18639", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
     {"npc": 6832, "map": 224919554, "cell": 357, "orientation": 1, "criterion": "Qa=2465&Qo>18638&Qo<18639", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
-    {"npc": 6814, "map": 223346946, "cell": 329, "orientation": 1, "criterion": "Qa=2465&Qo>18676&Qo<18644", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."}
+    {"npc": 6814, "map": 223346946, "cell": 329, "orientation": 1, "criterion": "Qa=2465&Qo>18676&Qo<18644", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim."},
+    {"map": 223346948, "npc": 6804, "cell": 315, "orientation": 1, "criterion": "Qa=2466&Qo<18646", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {"map": 223479562, "npc": 6804, "cell": 414, "orientation": 1, "criterion": "Qa=2466&Qo>18646", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {"map": 223479562, "npc": 6816, "cell": 397, "orientation": 1, "criterion": "Qa=2466&Qo>18647&Qo<18656", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {"map": 223479562, "npc": 6815, "cell": 398, "orientation": 1, "criterion": "Qa=2466&Qo>18647&Qo<18656", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {"map": 224137218, "npc": 6813, "cell": 399, "orientation": 1, "criterion": "Qa=2466&Qo>18657&Qo<18659", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {"map": 224137218, "npc": 6899, "cell": 399, "orientation": 1, "criterion": "Qa=2466&Qo>18659&PO!27698", "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards. Supplemental conditional cell, native walkable but not an official placement capture."},
+    {
+      "npc": 6816,
+      "map": 223346956,
+      "cell": 314,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18665&Qo<18667",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6814,
+      "map": 224921600,
+      "cell": 402,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18667&Qo<18673",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6815,
+      "map": 224921600,
+      "cell": 400,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18667&Qo<18672",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6816,
+      "map": 224921600,
+      "cell": 416,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18667&Qo<18672",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6899,
+      "map": 224921600,
+      "cell": 417,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18667&Qo<18672",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6899,
+      "map": 224137218,
+      "cell": 399,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo<18670&PO!27698",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6899,
+      "map": 223346956,
+      "cell": 315,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo<18670&PO!27698",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    },
+    {
+      "npc": 6814,
+      "map": 223346946,
+      "cell": 316,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18672&Qo<18673&PO=27691",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement. Cell316 avoids the shared Thorbjarn6802 actor at315."
+    },
+    {
+      "npc": 6899,
+      "map": 223346946,
+      "cell": 329,
+      "orientation": 3,
+      "criterion": "Qa=2468&Qo>18672&Qo<18673&PO=27691",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Cell reconstructed from a native walkable cell, not a captured official placement."
+    }
   ]
 }

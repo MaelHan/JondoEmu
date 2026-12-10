@@ -1,5 +1,44 @@
 # Valonia native quest validation
 
+Latest update: 10 December 2026. Displayed times use Europe/Paris.
+
+**New native validations: 2466 and 2468 (+2). Valonia 5/16 (31%); project 887/1976 (44.9%).**
+Both checkpoint chains were independently replayed against saved connection identities, their original JSONL records and bounded native traffic. No completion or reward was manufactured by this publication.
+
+| Quest | Native completion | Reward XP / kamas / items | Repeat | Added credit |
+|---|---|---|---|---|
+| 2466 | 2026-12-10T19:13:45.957972+01:00 | 407531 / 6960 / 5 (item 27367) | fresh native dialogue; delta 0 / 0 / 0 | 1 |
+| 2468 | 2026-12-10T19:48:48.371137+01:00 | 203765 / 3480 / 4 (item 27366) | fresh native dialogue; delta 0 / 0 / 0 | 1 |
+
+## 2466: complete ordered dungeon quest
+
+The native offer 68933 starts step 3124 after 2465. All 17 objectives are observed in their original order. Beam inspection 529104 remains separate from the repair: glue 27506 is obtained then consumed once. Ointment 27505 is acquired before the dungeon and consumed once when healing Bentlaitue after the boss conversation.
+Dungeon 142 uses its ordinary key option 69085. The five roleplay rooms 224133120/224134144/224135168/224136192/224137216 resolve to the actual combat boards 224133126/224134150/224135174/224136198/224137222. Every recorded solo alternative contains four enemies, every room ends in a real victory with native enemy deaths, and the final room contains boss 7197. The boss objective waits for the earlier mission report.
+The following native sequence heals Bentlaitue, grants follower 27698 in slot 27, completes the quest through 68976, pays five 27367 plus measured XP and kamas once, and retains the follower for 2468. The repeated native dialogue pays nothing.
+**Fixture boundary:** one ordinary key 27374 was granted before this attempt as an explicit entry fixture. Its ordinary entry consumption was tested. Natural key acquisition and keyring entry were not tested. No quest state or quest reward was granted by that fixture.
+
+## 2468: actual hiding, doorway, fight and captive delivery
+
+The shared Rakoopeur offer follows native messages 51408→51409→51412 before acceptance 68976; the preceding 2466 reward branch remains separate. The clue is interactive 529105. Native movement requests, character paths and arrival acknowledgements establish the real hiding path 389→376→362. Only walkability of 362 and 376 is restored from the native map; fight and sight flags are unchanged.
+The real rock passages 529154 and 529443 connect outside 223346956 and inside 224921600. Objective 18667 explicitly uses the inside arrival map. The actual encounter on combat board 224921614 contains POMS 7257/7258/7259 and ally 7262. Native results and deaths establish victory and the ally’s survival; dialogue cannot create the victory mark.
+After the observed confession and verdict, follower 27698 is replaced once by captive item 27691. Four native follower appearances are observed during the return. All six speaking turns at camp precede final delivery 69501. Delivery consumes 27691, removes the follower appearances, and pays four 27366 plus measured XP and kamas. The repeat proof states whether a fresh dialogue was available or the completed phase NPC was absent, and measures zero extra payout.
+
+## Reconstruction and validation boundaries
+
+Native catalogue IDs, text/reply IDs, objective order, prerequisites, item rewards, models and the existing dungeon/WorldGraph routes are retained. Authored dialogue edges, supplemental NPC cells, the POMS grade selection and internal progress marks remain reconstructions. The native playthrough validates the selected restored route; it does not prove every optional dialogue or failure branch.
+The grouped projection compiled directly from public base d3d4439f16605fe073280bc5d98b8afb204cd52f with private database copies and passed 65/65 targeted tests. Existing authored-dialogue and played-content contracts were kept. The 2466-only projection exposed the shared 2468 offer dependency; its failing review is retained, and the complete two-quest projection resolves it without weakening that test.
+The XP transport test now uses an isolated fixture map so concurrent appearance broadcasts cannot alter its expected packet order. Its XP assertions and strict packet expectations are preserved. No production engine delta for later 2471 work is included.
+Publication selects five content JSON files, two focused quest regression test files, the XP test isolation, played-row locks, this report, sanitized proof metadata and the README counts. Later quest content 2471/2472/2473/2474 remains excluded.
+
+The [sanitized proof manifest](proofs/valonia-2466-2468-20261210.json) provides measured rewards, observed fight compositions, test hashes and evidence hashes. Raw account/character identifiers, machine paths, connection GUIDs and authentication data are excluded.
+
+---
+
+## Preserved earlier validation report
+
+The following report was published before these two new validations. Its historical counts and limitations are retained verbatim.
+# Valonia native quest validation
+
 Date: 10 December 2026. All displayed times use Europe/Paris.
 
 Publication gate: all three native proof chains passed. New coverage: **2 quests** (2464 and 2465); 2463 is a revalidation. Valonia **3/16**, project **885/1976**.

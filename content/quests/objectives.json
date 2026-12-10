@@ -17243,6 +17243,169 @@
     {"quest": 2465, "objective": 18676, "kind": "reply", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "npc": 6802, "map": 223346946, "replies": [68925], "afterObjectives": [18641], "requires": [{"item": 27508, "count": 1}]},
     {"quest": 2465, "objective": 18642, "kind": "reply", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "npc": 6814, "map": 223346946, "replies": [68929], "afterObjectives": [18676]},
     {"quest": 2465, "objective": 18643, "kind": "reply", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "npc": 6802, "map": 223346946, "replies": [68931], "afterObjectives": [18642]},
-    {"quest": 2465, "objective": 18644, "kind": "reply", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "npc": 6814, "map": 223346946, "replies": [68932], "afterObjectives": [18643]}
+    {"quest": 2465, "objective": 18644, "kind": "reply", "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim.", "npc": 6814, "map": 223346946, "replies": [68932], "afterObjectives": [18643]},
+    {"quest": 2466, "objective": 18646, "kind": "reply", "npc": 6804, "map": 223346948, "replies": [68936], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18647, "kind": "order", "map": 223479562, "afterObjectives": [18646], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18648, "kind": "reply", "npc": 6804, "map": 223479562, "replies": [68937], "afterObjectives": [18647], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18649, "kind": "reply", "npc": 6816, "map": 223479562, "replies": [68938], "afterObjectives": [18648], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18650, "kind": "reply", "npc": 6815, "map": 223479562, "replies": [68940], "afterObjectives": [18649], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18651, "kind": "click", "map": 223479562, "elements": [{"map": 223479562, "element": 529104}], "stayOnMap": true, "afterObjectives": [18650], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18652, "kind": "reply", "npc": 6816, "map": 223479562, "replies": [68943], "afterObjectives": [18651], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18653, "kind": "reply", "npc": 6805, "map": 223480072, "replies": [68944], "afterObjectives": [18652], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18654, "kind": "click", "map": 223479562, "elements": [{"map": 223479562, "element": 529104}], "stayOnMap": true, "requires": [{"item": 27506, "count": 1}], "spends": true, "afterObjectives": [18653], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18655, "kind": "reply", "npc": 6804, "map": 223479562, "replies": [69395], "afterObjectives": [18654], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18656, "kind": "reply", "npc": 6802, "map": 223346946, "replies": [68947], "afterObjectives": [18655], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18657, "kind": "order", "map": 224137216, "afterObjectives": [18656], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18658, "kind": "reply", "npc": 6807, "map": 224137218, "replies": [68963], "afterObjectives": [18657], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18659, "kind": "reply", "npc": 6813, "map": 224137218, "replies": [68968], "requires": [{"item": 27505, "count": 1}], "spends": true, "afterObjectives": [18658], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18660, "kind": "reply", "npc": 6807, "map": 224137218, "replies": [68971], "afterObjectives": [18659], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18661, "kind": "reply", "npc": 6899, "map": 224137218, "replies": [69387], "afterObjectives": [18660], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {"quest": 2466, "objective": 18662, "kind": "reply", "npc": 6807, "map": 224137218, "replies": [68976], "afterObjectives": [18661], "why": "Quest2466: native quest2466/step3124/reward6994, NPC text/reply IDs, item27505/27506/follower27698, dungeon142/boss7197 and map elements. Dialogue edges and supplemental actor cells reconstructed from native texts and https://www.dofuspourlesnoobs.com/association-de-fureteurs.html; native replay required. No changed catalogue, statistics, drops or rewards."},
+    {
+      "quest": 2468,
+      "objective": 18663,
+      "kind": "order",
+      "map": 223346956,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18664,
+      "kind": "click",
+      "map": 223346956,
+      "afterObjectives": [
+        18663
+      ],
+      "elements": [
+        {
+          "map": 223346956,
+          "element": 529105
+        }
+      ],
+      "stayOnMap": true,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18665,
+      "kind": "walk",
+      "map": 223346956,
+      "afterObjectives": [
+        18664
+      ],
+      "cells": [
+        362
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18666,
+      "kind": "reply",
+      "map": 223346956,
+      "afterObjectives": [
+        18665
+      ],
+      "npc": 6816,
+      "replies": [
+        68977
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18667,
+      "kind": "enter",
+      "map": 224921600,
+      "afterObjectives": [
+        18666
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Native objective names the outside rock223346956; successful entry is inside224921600. Explicit overridesMap retains this real doorway distinction.",
+      "overridesMap": true
+    },
+    {
+      "quest": 2468,
+      "objective": 18668,
+      "kind": "reply",
+      "map": 224921600,
+      "afterObjectives": [
+        18667
+      ],
+      "npc": 6814,
+      "replies": [
+        68979
+      ],
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18670,
+      "kind": "reply",
+      "map": 224921600,
+      "afterObjectives": [
+        18668
+      ],
+      "npc": 6814,
+      "replies": [
+        69481,
+        69478
+      ],
+      "afterElement": -2468001,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18671,
+      "kind": "reply",
+      "map": 224921600,
+      "afterObjectives": [
+        18670
+      ],
+      "npc": 6899,
+      "replies": [
+        69483,
+        69484
+      ],
+      "afterElement": -2468001,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18672,
+      "kind": "reply",
+      "map": 224921600,
+      "afterObjectives": [
+        18671
+      ],
+      "npc": 6814,
+      "replies": [
+        69485,
+        69486
+      ],
+      "afterElement": -2468001,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    },
+    {
+      "quest": 2468,
+      "objective": 18673,
+      "kind": "reply",
+      "map": 223346946,
+      "afterObjectives": [
+        18672
+      ],
+      "npc": 6802,
+      "replies": [
+        69501
+      ],
+      "afterElement": -2468015,
+      "requires": [
+        {
+          "item": 27691,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required."
+    }
   ]
 }

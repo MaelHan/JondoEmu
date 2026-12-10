@@ -3664,6 +3664,36 @@
     {"npc": 4954, "map": 173278211, "reply": 46917, "solo": true, "monsters": [{"monster": 5821, "grade": 1}], "criterion": "(PL>189&OA=6172&OA=1535&OA=6199&OA=1542&OA=6221&OA=1561&OA=6248&OA=1568&OA=1661&Qa!2084&Qf!2084)|(Qa=2084&Qo<15035)", "why": "Quest2084: native quest2084/step2740/objective15035/reward6786, NPC4954 question35490/replies46917 and46918, solo monster5821 at173278211. Single reply starts the quest before the scripted fight, as NpcHandler already supports. Guide: https://www.dofuspourlesnoobs.com/l-ombre-du-duel.html. No changed prerequisites, monster stats, reward or played claim; native replay required."},
     {"npc": 6871, "map": 223478536, "reply": 69091, "criterion": "Qa=2464&Qo>18626&Qo<18627&PO=27653", "monsters": [{"monster": 7246, "grade": 0}, {"monster": 7246, "grade": 0}, {"monster": 7246, "grade": 0}, {"monster": 7246, "grade": 0}], "allies": [{"monster": 7260, "grade": 0}, {"monster": 7261, "grade": 0}], "marks": -2464001, "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim. Standard victory as 'chase away' is an inferred restoration: no native flee threshold was found; do not claim a native nonlethal mechanic."},
     {"npc": 6872, "map": 223346954, "reply": 69093, "criterion": "Qa=2464&Qo>18626&Qo<18627&PO=27653", "monsters": [{"monster": 7247, "grade": 0}, {"monster": 7247, "grade": 0}, {"monster": 7247, "grade": 0}], "allies": [{"monster": 7260, "grade": 0}, {"monster": 7261, "grade": 0}], "marks": -2464002, "why": "Quest 2464: native quest/step/objectives/reward, NPC message and reply IDs, and monster templates from the 3.6.10.10 client catalogue. Dialogue edges and NPC cells are reconstructed. The two bird locations are a guide-coordinate/native MapPositions cross-match, not captured placements. Internal win marks are reconstructed persistence, not native element IDs. Requires native play; no coverage claim. Standard victory as 'chase away' is an inferred restoration: no native flee threshold was found; do not claim a native nonlethal mechanic."},
-    {"npc": 6832, "map": 224919554, "reply": 68920, "criterion": "Qa=2465&Qo>18638&Qo<18639", "monsters": [{"monster": 7251, "grade": 0}, {"monster": 7252, "grade": 0}, {"monster": 7253, "grade": 0}, {"monster": 7254, "grade": 0}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim. The guide placement image9x18 shows one of each of these four animal types. No extra passives or scaling are invented."}
+    {"npc": 6832, "map": 224919554, "reply": 68920, "criterion": "Qa=2465&Qo>18638&Qo<18639", "monsters": [{"monster": 7251, "grade": 0}, {"monster": 7252, "grade": 0}, {"monster": 7253, "grade": 0}, {"monster": 7254, "grade": 0}], "why": "Quest2465: native quest, objective, reward, item and NPC text IDs from the local client catalogue. Dialogue edges, action-to-element links and supplemental NPC cells are reconstructed. WorldGraph-2.73 already links trapdoor529067 to224919554. Quest-related map coordinates and the four-animal encounter were cross-checked against the Dofus pour les noobs guide. No played claim. The guide placement image9x18 shows one of each of these four animal types. No extra passives or scaling are invented."},
+    {
+      "npc": 6814,
+      "map": 224921600,
+      "reply": 68978,
+      "type": 4,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7257,
+          "grade": 5
+        },
+        {
+          "monster": 7258,
+          "grade": 5
+        },
+        {
+          "monster": 7259,
+          "grade": 5
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7262,
+          "grade": 5
+        }
+      ],
+      "marks": -2468001,
+      "criterion": "Qa=2468&Qo>18668&Qo<18670&PO=27698",
+      "why": "Quest2468 native catalogue, NPC messages/replies, models/items and WorldGraph passage. Dialogue edges, victory/epilogue marks, supplemental cells and explicit follower recovery are reconstructed; native replay required. Three named POMS and Bentlaitue are native templates. Grade5 preserves native level50; grade selection is reconstructed, not captured. Ally startingSpellLevel63048/Testudo24782 preserved; no invulnerability/stat override and no dialogue victory."
+    }
   ]
 }
