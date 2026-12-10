@@ -639,7 +639,7 @@ played through.
 | Sidimote | `██████████` **100%** | 24/24 |
 | Wabbit Islands | `██████████` **100%** | 23/23 |
 | Vigilantes | `██████████` **100%** | 21/21 |
-| Ohwymi | `████████░░` **81%** | 29/36 |
+| Ohwymi | `████████░░` **83%** | 30/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
 | Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
@@ -663,10 +663,10 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█░░░░░░░░░` **6%** | 1/16 |
-| **All quests** | **44.3%** | **876/1976** |
+| **All quests** | **44.4%** | **877/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (10 December 2026): 29/36 (81%).** Project coverage **876/1976 (44.3%)**. Corrective native replay of quest 1807 confirms the restored Laure farewell, orange pickup, resumed dish handover and all rewards; already-counted quests are not recounted.
+**Ohwymi native validation (10 December 2026): 30/36 (83%).** Project coverage **877/1976 (44.4%)**. Quest1829 is newly validated through native waves, item exchanges, prototype uses and measured rewards; already-counted prerequisites are not recounted.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 
