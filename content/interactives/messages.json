@@ -1697,6 +1697,7 @@
       "toMap": 232259586,
       "toCell": 324,
       "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
-    }
+    },
+    {"map": 173670915, "element": 509515, "message": 0, "skill": 114, "type": -1, "opens": 509514, "opensCell": 172, "opensState": 1, "criterion": "Qf=1817|(Qa=1817&Qo>11923)", "what": "Quest1817: native small rock54303 opens native boulder3787 in AnimState1, exposing mine mouth54917. Both graphics were extracted and visually checked. Requires the reviewed quest-inspection opening handler fix so the first successful inspection also plays this state, without transporting."}
   ]
 }

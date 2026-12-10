@@ -110,6 +110,17 @@ internal static class MapInteractiveMessages
             Add(altar, QuestBinding.DefaultSkill, QuestBinding.DefaultType);
         }
         else if (altar != 0 && AlmanaxOfferingHandler.MayPray()) Add(altar, QuestBinding.DefaultSkill, QuestBinding.DefaultType);
+        // A named animation target must exist in the client's state service before
+        // its first update. Only explicit local openings get the closed state;
+        // preserve dynamic placements and the map drawing of other passive routes.
+        foreach (int sourceId in InteractiveMessages.OnMap(mapId))
+        {
+            var said = InteractiveMessages.Of(mapId, sourceId);
+            if (said is not { Opens: > 0 } || states.Any(state => state.ElementId == said.Opens)) continue;
+            var target = Interactives.ByElementId(mapId, said.Opens);
+            if (target.Id != 0 && elements.Any(element => element.ElementId == target.Id))
+                states.Add(Placement(target, 0));
+        }
         return (elements.ToArray(), states.ToArray());
     }
 
