@@ -1,0 +1,13 @@
+[Unit]
+Description=Dofus PTS consistent daily backup (short maintenance)
+After=network.target dofus-pts-access.service
+ConditionPathExists=/opt/dofus-pts/current/.jondo-root
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pts-deploy --backup
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=15min

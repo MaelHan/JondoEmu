@@ -1,0 +1,12 @@
+# These files use append-and-close writes. The other game logs rotate internally.
+/opt/dofus-pts/shared/logs/emulator_console.log /opt/dofus-pts/shared/logs/simulated_players.log {
+    daily
+    maxsize 20M
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 dofuspts dofuspts
+    su dofuspts dofuspts
+}

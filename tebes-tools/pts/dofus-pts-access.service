@@ -1,0 +1,13 @@
+[Unit]
+Description=Dofus PTS persistent network access guard
+After=network-pre.target ufw.service nftables.service
+Before=dofus-pts.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pts-access apply
+ExecReload=/usr/local/sbin/pts-access apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

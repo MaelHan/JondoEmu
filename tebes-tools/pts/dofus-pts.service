@@ -1,0 +1,31 @@
+[Unit]
+Description=Dofus Infinite PTS
+After=network-online.target wg-quick@wg0.service dofus-pts-access.service
+Wants=network-online.target
+Requires=dofus-pts-access.service
+ConditionPathExists=/opt/dofus-pts/current/.jondo-root
+
+[Service]
+Type=simple
+User=dofuspts
+Group=dofuspts
+WorkingDirectory=/opt/dofus-pts/current
+ExecStart="/opt/dofus-pts/current/Jondo Server" --headless
+Environment=JONDO_EMULATOR_ROOT=/opt/dofus-pts/current
+Environment=JONDO_PUBLIC_BIND=1
+Environment=JONDO_RESTART_MODE=exit
+Environment=JONDO_SIN_REGISTRO_DE_TRAFICO=1
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/opt/dofus-pts/shared/bundle
+UnsetEnvironment=JONDO_TEST_KEY
+Restart=always
+RestartSec=5
+TimeoutStopSec=90
+UMask=0027
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/dofus-pts/shared
+
+[Install]
+WantedBy=multi-user.target
