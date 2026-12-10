@@ -225,7 +225,8 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             // A client retaining an old open drawing cannot walk through a closed
             // linked-circuit face. The existing local-gate behaviour is unchanged.
-            if (!Managers.LinkedPlateCircuits.MayPass(mapId, route.ElementId)) return;
+            if (!Managers.LinkedPlateCircuits.MayPass(mapId, route.ElementId)
+                || !Managers.VictoryRespawnGates.MayPass(mapId, route.ElementId)) return;
             // Nor through an abyssal base door that is shut.
             if (!Managers.AbyssalBase.MayPass(mapId, route.ElementId))
                 return;
@@ -324,7 +325,8 @@ namespace Jondo.Unity.Server.Handlers
             // Unrelated borders and every pre-existing local plate gate keep their behaviour.
             if (Managers.TeleportManager.On(here).Any(route =>
                     (route.DestinationMapId == target || route.InsteadMapId == target) &&
-                    !Managers.LinkedPlateCircuits.MayPass(here, route.ElementId)))
+                    (!Managers.LinkedPlateCircuits.MayPass(here, route.ElementId)
+                        || !Managers.VictoryRespawnGates.MayPass(here, route.ElementId))))
             {
                 Console.WriteLine($"[Move] Linked gate from {here} to {target} is shut; it stays.");
                 return;
