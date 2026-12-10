@@ -176,3 +176,11 @@ QA supplied the recorded ordinary dungeon key18552; actual admission and any key
 Only the selected 1831 dialogue branches, six placements, ten bindings, five scripted-fight reply triggers and dungeon102 exit are added. Existing Mahandos1829/1832/1833 branches and other quests are preserved. Quest1831 receives one new coverage credit; its already-validated prerequisite1829 is not counted again. Sources are the local native quest/item/NPC/dungeon catalogues and the route guides https://www.dofuspourlesnoobs.com/le-mystere-des-vers.html and https://dofus.jeuxonline.info/article/14282/quetes-saharach-deuxieme-partie.
 
 Area coverage: 31/36; project coverage: 878/1976.
+
+## Quest 1831 continuity: retain Mahandos's native next offer
+
+The1831 ending introduced Mahandos3678's line26564, also declared by the native catalogue as the offer for quest1832. Its authored tree contained only farewell31898, so the authored-dialogue guard correctly detected that the next quest could no longer be accepted. The correction adds only native reply31897 with startsQuest1832, params[[34,1832]], beforeQuest1832 and the catalogue criterion Qf=1831&PL>179. The existing farewell, all earlier1829/1831 lines, the opening selection and every other actor are unchanged. No test was suppressed or weakened.
+
+After reload, native observation at 2026-12-10T02:18:30 (Paris) confirms question26564 offers31897 and the original31898, while1832 is neither active nor completed. Normal dialogue closure leaves measured XP, kamas and item18566 unchanged. This checks the availability of the next offer; it does not claim a completed1832 route. The original1831 replay remains fully verified: all18 objectives, five Pere Ver dungeon victories, actual sample and suc transactions, the real Bento escort, reward 4711727 XP/64560 kamas/3x18566 and unchanged repetition.
+
+Both coverage totals and all played selectors remain unchanged. Quest1832 receives no validation credit. The independent pending1816 selector correction and all other working content/engine changes are preserved outside this commit.

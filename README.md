@@ -666,7 +666,7 @@ played through.
 | **All quests** | **44.4%** | **878/1976** |
 <!-- quest-status:end -->
 
-**Ohwymi native validation (10 December 2026): 31/36 (86%).** Project coverage **878/1976 (44.4%)**. Quest 1831 is newly validated through native samples, dungeon victories, a real escort and measured rewards; already-counted prerequisites are not recounted.
+**Ohwymi native validation (10 December 2026): 31/36 (86%).** Project coverage **878/1976 (44.4%)**. The validated1831 ending now preserves Mahandos's native next-quest offer under its original prerequisite and level criterion; no quest is recounted.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 
