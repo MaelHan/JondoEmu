@@ -43,7 +43,8 @@ internal static class MapActorMessages
             options.Add(new(new HumanOptionCaseFollowers(new(followers.Select((look, index) =>
                 new HumanIndexedEntityLook(MonsterMessages.Look(look, false), index)).ToArray()))));
         var (title, ornament) = Wardrobe.Of(characterId);
-        if (StaffIdentity.TitleFor(rank) is int staffTitle) title = staffTitle;
+        title = StaffCosmetics.MapTitle(title, rank);
+        ornament = StaffCosmetics.VisibleOrnament(ornament, (int)rank);
         if (title != Wardrobe.None) options.Add(new(new HumanOptionCaseTitleOption(new("", title))));
         if (ornament != Wardrobe.None) options.Add(new(new HumanOptionCaseOrnamentOption(new(level, null, null, ornament))));
         options.Add(new(new HumanOptionCaseSpeedMultiplier(1)));

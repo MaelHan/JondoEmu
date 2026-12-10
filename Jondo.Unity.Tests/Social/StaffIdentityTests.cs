@@ -58,6 +58,46 @@ public sealed class StaffIdentityTests
         Assert.Null(StaffAppearance.LookFor(Hierarchy.RoleModerator, StaffForm.Eagle));
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("{\"administratorEagleLook\":\"{705||0=7274551}\"}")]
+    public void Verified_eagle_is_available_on_a_headless_server(string? configuration)
+    {
+        var root = Directory.CreateTempSubdirectory("jondo-staff-eagle-");
+        try
+        {
+            string file = Path.Combine(root.FullName, "staff_appearance.json");
+            string content = Path.Combine(root.FullName, "absent-client-content");
+            if (configuration != null) File.WriteAllText(file, configuration);
+            Assert.False(Directory.Exists(content));
+            Assert.Equal(StaffAppearance.AdministratorEagle,
+                StaffAppearance.LookFor(Hierarchy.RoleAdmin, StaffForm.Eagle, file, content));
+            Assert.Null(StaffAppearance.LookFor(Hierarchy.RoleModerator, StaffForm.Eagle, file, content));
+        }
+        finally { root.Delete(recursive: true); }
+    }
+
+    [Theory]
+    [InlineData("{\"administratorEagleLook\":null}")]
+    [InlineData("{\"administratorEagleLook\":\"\"}")]
+    [InlineData("{\"administratorEagleLook\":\"{0}\"}")]
+    [InlineData("{\"administratorEagleLook\":\"{1150}\"}")]
+    [InlineData("{\"administratorEagleLook\":\"{705||0=1}\"}")]
+    [InlineData("not-json")]
+    public void Invalid_or_unavailable_custom_eagle_stays_refused(string configuration)
+    {
+        var root = Directory.CreateTempSubdirectory("jondo-staff-eagle-");
+        try
+        {
+            string file = Path.Combine(root.FullName, "staff_appearance.json");
+            string content = Path.Combine(root.FullName, "absent-client-content");
+            File.WriteAllText(file, configuration);
+            Assert.False(Directory.Exists(content));
+            Assert.Null(StaffAppearance.LookFor(Hierarchy.RoleAdmin, StaffForm.Eagle, file, content));
+        }
+        finally { root.Delete(recursive: true); }
+    }
+
     [Fact]
     public void Staff_names_and_titles_derive_from_the_rank_and_not_ownership_of_cosmetics()
     {

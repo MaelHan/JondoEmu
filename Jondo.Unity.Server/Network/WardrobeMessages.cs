@@ -26,6 +26,13 @@ internal sealed class WardrobeMessages(IWardrobeMessagesBackend backend)
     internal Outfit Outfit(DbCharacter character, StoredOutfit outfit, string? uuid = null)
     {
         var look = outfit.Kept ?? backend.Worn(character);
+        if (look.Title == Jondo.Shared.InfiniteStaffCosmetics.TitleId
+            || look.Ornament == Jondo.Shared.InfiniteStaffCosmetics.OrnamentId)
+        {
+            int role = DatabaseManager.GetAccountRole(character.AccountId);
+            look = look with { Title = StaffCosmetics.VisibleTitle(look.Title, role),
+                Ornament = StaffCosmetics.VisibleOrnament(look.Ornament, role) };
+        }
         var colors = backend.Colors(character, look).Select(value => checked((int)value)).ToArray();
         // Tag 11 is the reviewed head ID, not the server's outfit sorting number.
         // See docs/populated-unmapped-fields.md#wardrobe-construction-policy.

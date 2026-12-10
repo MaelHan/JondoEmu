@@ -48,7 +48,12 @@ internal sealed class WardrobeStateService(IWardrobeStateBackend backend, Wardro
 
     private sealed class LiveBackend : IWardrobeStateBackend
     {
-        public TitlesAndOrnamentsEvent Owned() => WardrobeMessages.Owned(Titles.All, Titles.AllOrnaments);
+        public TitlesAndOrnamentsEvent Owned()
+        {
+            var owner = SessionContext.Actual;
+            var offered = StaffCosmetics.Offered(owner.CharacterId, DatabaseManager.GetAccountRole(owner.AccountId));
+            return WardrobeMessages.Owned(offered.Titles, offered.Ornaments);
+        }
         public CosmeticInventoryLoadedEvent Cosmetics(long accountId) => CosmeticCollectionMessages.Live.ForAccount(accountId);
         public DbCharacter? Character(long characterId) => DatabaseManager.GetCharacterById(characterId);
         public IReadOnlyList<Outfits.Outfit> Outfits(long characterId) => Managers.Outfits.Of(characterId);
