@@ -1,4 +1,5 @@
 """Real temporary SQLite/tar data with mocked systemd/network; never touches a real service."""
+from contextlib import contextmanager
 import importlib.util
 import json
 import os
@@ -6,12 +7,36 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 spec = importlib.util.spec_from_file_location('pts_operations', Path(__file__).with_name('pts-deploy.py'))
 pts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pts)
+
+
+READY_STATUS = {'publicGateway': True, 'enLinea': True, 'base_': True, 'servicios': True}
+
+
+@contextmanager
+def readiness_network(body, status=200, error=None):
+    """No real network or sleeps: exercise the production HTTP/JSON readiness path."""
+    state = SimpleNamespace(now=0.0, response=Mock(status=status), connection=Mock())
+    def read_body(_limit):
+        value = body() if callable(body) else body
+        return value if isinstance(value, bytes) else json.dumps(value).encode('utf-8')
+    def sleep(seconds):
+        state.now += seconds
+    state.response.read.side_effect = read_body
+    state.connection.getresponse.return_value = state.response
+    state.connection.getresponse.side_effect = error
+    with patch.object(pts.http.client, 'HTTPConnection', return_value=state.connection) as http, \
+            patch.object(pts.socket, 'create_connection') as tcp, \
+            patch.object(pts.time, 'monotonic', side_effect=lambda: state.now), \
+            patch.object(pts.time, 'sleep', side_effect=sleep):
+        state.http, state.tcp = http, tcp
+        yield state
 
 
 class OperationTests(unittest.TestCase):
@@ -122,6 +147,39 @@ class OperationTests(unittest.TestCase):
             pts.daily_backup()
         self.assertFalse((self.root / '.access-open').exists())
 
+    def test_public_tls_deploy_missing_gateway_flag_rolls_back_and_keeps_access_closed(self):
+        (self.root / 'access-mode').write_text('public-tls\n')
+        def status():
+            if (self.root / 'current').resolve() == self.old:
+                return READY_STATUS
+            return {key: value for key, value in READY_STATUS.items() if key != 'publicGateway'}
+        with patch.object(pts, 'stage', self.fake_stage), readiness_network(status):
+            with self.assertRaisesRegex(RuntimeError, 'readiness checks'):
+                pts.deploy('without-gateway')
+        self.assertEqual((self.root / 'current').resolve(), self.old)
+        self.assertEqual(self.value(), 'before')
+        self.assertFalse((self.root / '.access-open').exists())
+        self.assertEqual(json.loads((self.root / 'last-deployment.json').read_text())['phase'],
+                         'rolled-back-maintenance')
+
+    def test_public_tls_backup_reopens_only_after_healthy_gateway_status(self):
+        (self.root / 'access-mode').write_text('public-tls\n')
+        with readiness_network(READY_STATUS) as network:
+            pts.daily_backup()
+        self.assertEqual(network.http.call_count, 3)
+        self.assertTrue(self.running)
+        self.assertTrue((self.root / '.access-open').exists())
+
+    def test_public_tls_backup_keeps_closed_when_gateway_status_is_false(self):
+        (self.root / 'access-mode').write_text('public-tls\n')
+        with readiness_network(dict(READY_STATUS, publicGateway=False)):
+            with self.assertRaisesRegex(RuntimeError, 'access remains closed'):
+                pts.daily_backup()
+        self.assertTrue(self.running)
+        self.assertFalse((self.root / '.access-open').exists())
+        self.assertNotIn(('/usr/local/sbin/pts-access', 'open'), self.calls)
+        self.assertEqual(len(list((self.root / 'backups').glob('daily-*.tar.gz'))), 1)
+
     def test_first_install_failure_restores_empty_state_and_allows_retry(self):
         (self.root / 'current').unlink()
         with patch.object(pts, 'stage', self.fake_stage), patch.object(pts, 'healthy', return_value=False):
@@ -216,6 +274,91 @@ class OperationTests(unittest.TestCase):
         pts.prune_backups()
         self.assertEqual(len(list((self.root / 'backups').glob('daily-*.tar.gz'))), 7)
         self.assertEqual(len(list((self.root / 'backups').glob('before-*.tar.gz'))), 5)
+
+
+class HealthTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.mode = self.root / 'access-mode'
+        self.mode.write_text('public-tls\n')
+        root_patch = patch.object(pts, 'ROOT', self.root)
+        active_patch = patch.object(pts, 'active', return_value=True)
+        root_patch.start()
+        active_patch.start()
+        self.addCleanup(root_patch.stop)
+        self.addCleanup(active_patch.stop)
+
+    def test_public_tls_requires_all_boolean_flags_and_direct_loopback_get(self):
+        with readiness_network(READY_STATUS) as network:
+            self.assertTrue(pts.healthy(seconds=7))
+        self.assertEqual(network.http.call_args_list,
+                         [call('127.0.0.1', 8888, timeout=2),
+                          call('127.0.0.1', 8888, timeout=2),
+                          call('127.0.0.1', 8888, timeout=1)])
+        self.assertEqual(network.connection.request.call_args_list, [call(
+            'GET', '/api/estado', headers={'X-Real-IP': '127.0.0.1',
+                                         'Accept': 'application/json', 'Connection': 'close'})] * 3)
+        self.assertEqual(network.connection.close.call_count, 3)
+        self.assertEqual(network.tcp.call_count, len(pts.PORTS) * 3)
+
+    def test_wireguard_and_missing_mode_keep_tcp_only_readiness(self):
+        for mode in (None, 'wireguard\n'):
+            with self.subTest(mode=mode):
+                if mode is None:
+                    self.mode.unlink(missing_ok=True)
+                else:
+                    self.mode.write_text(mode)
+                with readiness_network({}) as network:
+                    self.assertTrue(pts.healthy(seconds=7))
+                network.http.assert_not_called()
+                self.assertEqual(network.tcp.call_count, len(pts.PORTS) * 3)
+
+    def test_missing_false_or_non_boolean_status_flags_are_rejected(self):
+        for key in READY_STATUS:
+            for value in ('missing', False, None, 1, 'true'):
+                with self.subTest(flag=key, value=value):
+                    status = dict(READY_STATUS)
+                    if value == 'missing':
+                        del status[key]
+                    else:
+                        status[key] = value
+                    with readiness_network(status):
+                        self.assertFalse(pts.healthy(seconds=7))
+
+    def test_http_failure_redirect_malformed_json_and_timeout_are_rejected(self):
+        cases = ((503, READY_STATUS, None), (302, READY_STATUS, None),
+                 (200, b'{not-json', None), (200, [], None),
+                 (200, READY_STATUS, TimeoutError('simulated response timeout')),
+                 (200, READY_STATUS, pts.http.client.BadStatusLine('invalid')))
+        for code, body, error in cases:
+            with self.subTest(status=code, body=body, error=error):
+                with readiness_network(body, status=code, error=error) as network:
+                    self.assertFalse(pts.healthy(seconds=7))
+                self.assertEqual(network.connection.close.call_count, network.http.call_count)
+
+    def test_readiness_requires_three_consecutive_good_http_samples(self):
+        samples = iter((READY_STATUS, READY_STATUS, {}, READY_STATUS, READY_STATUS, READY_STATUS))
+        with readiness_network(lambda: next(samples)) as network:
+            self.assertTrue(pts.healthy(seconds=16))
+        self.assertEqual(network.http.call_count, 6)
+
+    def test_health_timeouts_and_response_size_are_bounded(self):
+        with readiness_network(READY_STATUS) as network:
+            self.assertFalse(pts.healthy(seconds=0.25))
+        network.http.assert_called_once_with('127.0.0.1', 8888, timeout=0.25)
+        self.assertEqual(network.now, 0.25)
+        with readiness_network(b' ' * (pts.STATUS_LIMIT + 1)) as network:
+            self.assertFalse(pts.healthy(seconds=7))
+        self.assertEqual(network.response.read.call_args_list, [call(pts.STATUS_LIMIT + 1)] * 3)
+
+    def test_unknown_access_mode_cannot_silently_skip_gateway_validation(self):
+        self.mode.write_text('public-tls-misspelled\n')
+        with readiness_network(READY_STATUS) as network:
+            self.assertFalse(pts.healthy(seconds=7))
+        network.http.assert_not_called()
+        network.tcp.assert_not_called()
 
 
 if __name__ == '__main__':

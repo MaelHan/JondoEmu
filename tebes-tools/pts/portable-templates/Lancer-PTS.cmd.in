@@ -1,0 +1,7 @@
+@echo off
+setlocal
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Lancer-PTS.ps1" %*
+if errorlevel 1 (
+  echo Le lanceur PTS ne peut pas demarrer. Consultez le message ci-dessus.
+  pause
+)

@@ -1,0 +1,30 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @HOST@;
+    root /var/www/dofus-pts-public;
+    server_tokens off;
+    charset utf-8;
+    location ^~ /.well-known/acme-challenge/ { try_files $uri =404; }
+    location / { return 301 https://@HOST@$request_uri; }
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name @HOST@;
+    root /var/www/dofus-pts-public;
+    index index.html;
+    server_tokens off;
+    charset utf-8;
+    ssl_certificate /etc/letsencrypt/live/dofus-pts/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dofus-pts/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:PTSWebTLS:10m;
+    ssl_session_timeout 1h;
+    ssl_session_tickets off;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    location / { try_files $uri $uri/ =404; }
+    location ~ /\. { deny all; }
+}
