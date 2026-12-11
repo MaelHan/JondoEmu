@@ -3183,6 +3183,17 @@
       "toMap": 226494977,
       "toCell": 485,
       "why": "Quest2478 ordinary native navigation: current Unity world-graph.asset from 226494979 to 226494977, element529161, cell242, skill184. Native criterion ''; repeated identical OR clauses reduce to ''. Arrival cell485 is reconstructed as a native-walkable cell nearest the destination reverse exit541; not claimed as a captured official landing. Default generic passage type-1. No quest flag or inventory change."
+    },
+    {
+      "map": 183632898,
+      "element": 511239,
+      "cell": 273,
+      "gfx": 59669,
+      "type": -1,
+      "skill": 184,
+      "toMap": 183500802,
+      "toCell": 436,
+      "why": "Route to Ilyzaelle. Native interaction 511239 was used on map 183632898 and reached map 183500802 at the reconstructed walkable landing."
     }
   ]
 }
