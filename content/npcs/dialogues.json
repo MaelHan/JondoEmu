@@ -50338,7 +50338,8 @@
         {
           "message": 8167,
           "choices": [
-            { "reply": 7846 }
+            { "reply": 7846 },
+            {"reply": 8173, "teleport": 54790159}
           ]
         },
         {
@@ -50358,12 +50359,15 @@
             { "reply": 8196, "startsQuest": 669, "params": [[34, 669]], "next": 8188, "gives": 11542, "criterion": "PO>11540,119&Qf=668&Qf!669" },
             { "reply": 8196, "startsQuest": 670, "params": [[34, 670]], "next": 8188, "gives": 11542, "criterion": "PO>11540,129&Qf=669&Qf!670" },
             { "reply": 8196, "startsQuest": 671, "params": [[34, 671]], "next": 8188, "gives": 11542, "criterion": "PO>11540,139&Qf=670&Qf!671" },
-            { "reply": 7846 }
+            { "reply": 7846 },
+            {"reply": 8173, "teleport": 54790159}
           ]
         },
         {
           "message": 8188,
-          "choices": []
+          "choices": [
+                        {"reply": 8173, "teleport": 54790159}
+                      ]
         }
       ],
       "why": "Chuck 'Niuk' Palah in the Taverne du Paradis Frigostien's cellar [-77,-38]: «Primer envío» to «Decimocuarto envío» (658-671, Dofus pour les noobs «Premier postage» ... «Quatorzième postage»): with ten more soaps of the fight club (Jabón de Frigost 11540) than the last time, he asks (8187) for a letter to be delivered in person; «Vale.» (8196) starts the next one of the series and gives the letter (11542), 8188 is his whisper. The soaps come from «El club de la pelea» (656), whose bets and fights are not authored here. Review fix: «Hasta luego.» (7846) on lines 8167 and 8187 so the talk is never left without a reply."
@@ -139917,6 +139921,40 @@
         }
       ],
       "why": "Rompehielos taponano on [-70,-69] for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the talk 31818 -> ... -> 31822, «Mostrarle que eres un terror absoluto» (38474) starts the fight (npc_fights); after it 31817 sends the player to the tavern. INFERRED: the wiring of replies to lines."
+    },
+  {
+      "npc": 1365,
+      "map": 54790159,
+      "opening": 8167,
+      "openings": [
+        {
+          "criterion": "PO=11195&PO!11198",
+          "message": 7704
+        }
+      ],
+      "lines": [
+        {
+          "message": 8167,
+          "choices": [
+            {
+              "reply": 8164,
+              "teleport": 54791183
+            },
+            {
+              "reply": 7846
+            }
+          ]
+        },
+        {
+          "message": 7704,
+          "choices": [
+            {
+              "reply": 7846
+            }
+          ]
+        }
+      ],
+      "why": "Chuck takes visitors from the main room of the Frigostian Paradise Tavern into the cellar. The existing cellar dialogue continues to handle the postal quests."
     }
   ]
 }

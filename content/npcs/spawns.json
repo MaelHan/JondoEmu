@@ -15216,6 +15216,7 @@
       "cell": 325,
       "orientation": 1,
       "why": "Second Rompehielos taponano (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
-    }
+    },
+    {"map": 54790159, "npc": 1365, "cell": 346, "orientation": 1, "why": "Chuck is by the tables in the tavern main room and offers the cellar visit."}
   ]
 }
