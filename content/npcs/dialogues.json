@@ -62489,7 +62489,7 @@
       "map": 54162757,
       "opening": 7706,
       "lines": [
-        {"message": 7706, "choices": [{"reply": 72347, "next": 53963, "quest": 2486, "afterObjective": 18918, "beforeObjective": 18919}, {"reply": 7846}, {"reply": 17741, "next": 15105}, {"reply": 17514, "next": 14937, "criterion": "Qf=581&Qf=582&Qf=619&Qf=620&Qf=589&Sc=703&Qa!1287&Qf!1287"}, {"reply": 17526, "next": 14944, "quest": 1287, "criterion": "Qa=1287&Qo>7432&Qo<7434"}]},
+        {"message": 7706, "choices": [{"reply": 17741, "quest": 1288, "criterion": "Qa=1288&Qo>7445&Qo<7446", "completes": 7446, "params": [[30, 7446]], "next": 15105}, {"reply": 72347, "next": 53963, "quest": 2486, "afterObjective": 18918, "beforeObjective": 18919}, {"reply": 7846}, {"reply": 17741, "next": 15105}, {"reply": 17514, "next": 14937, "criterion": "Qf=581&Qf=582&Qf=619&Qf=620&Qf=589&Sc=703&Qa!1287&Qf!1287"}, {"reply": 17526, "next": 14944, "quest": 1287, "criterion": "Qa=1287&Qo>7432&Qo<7434"}]},
         {
           "message": 53963,
           "choices": [
@@ -142932,7 +142932,18 @@
     {"npc": 4547, "map": 194773252, "opening": 32186, "lines": [{"message": 32186, "choices": [{"reply": 38947, "next": 32187, "quest": 2016, "criterion": "Qa=2016&Qo=14379"}]}, {"message": 32187, "choices": [{"reply": 38946, "quest": 2016, "criterion": "Qa=2016", "completes": 14379, "params": [[30, 14379]]}]}], "why": "Use the native suspect reactions. Only the disguised adventurers start fights."},
     {"npc": 4546, "map": 194777090, "opening": 32188, "lines": [{"message": 32188, "choices": [{"reply": 38948, "next": 60408, "quest": 2016, "criterion": "Qa=2016&Qo=14381", "completes": 14380, "params": [[30, 14380]]}]}, {"message": 60408, "choices": [{"reply": 83098, "quest": 2016, "criterion": "Qa=2016", "afterObjective": 14380}]}], "why": "Use the native suspect reactions. Only the disguised adventurers start fights."},
     {"npc": 1363, "map": 57939713, "opening": 8154, "lines": [{"message": 8154, "choices": [{"reply": 8147, "teleport": 54159661, "quest": 648, "completes": 4009, "params": [[30, 4009]]}, {"reply": 8147, "teleport": 54159661}]}], "why": "The native dungeon guard offers the way out after victory."},
-    {"npc": 1246, "map": 54534167, "opening": 7728, "_source": "official server packet captures, 2026-11-17 to 11-21", "lines": [{"message": 7728, "choices": [{"reply": 8447, "startsQuest": 655, "params": [[34, 655]], "next": 8423, "criterion": "Qf=650&Sc=702", "beforeQuest": 655}, {"reply": 8445, "startsQuest": 653, "params": [[34, 653]], "next": 8421, "criterion": "Qf=650&Sc=702", "beforeQuest": 653}, {"reply": 8445, "quest": 653, "criterion": "Qa=653&Qo>4240&Qo>4241&Qo>4242&Qo>4243&Qo>4244&Qo>4245&Qo>4246&Qo>4247", "completes": 4014, "next": 8422, "params": [[30, 4014]]}, {"reply": 8448, "quest": 655, "completes": 4235, "params": [[30, 4235]], "next": 8424, "criterion": "Qa=655&Qo>4224&Qo>4225&Qo>4226&Qo>4227&Qo>4228&Qo>4229&Qo>4230&Qo>4231&Qo>4232&Qo>4233&Qo>4234"}, {"reply": 7846}, {"reply": 7973, "next": 7974, "criterion": "Qa=635&Qo<3893", "quest": 635, "completes": 3893, "params": [[30, 3893]]}, {"reply": 17401, "startsQuest": 654, "params": [[34, 654]], "next": 14846, "criterion": "Qf=649&Sc=703", "beforeQuest": 654}, {"reply": 8443, "startsQuest": 652, "next": 8419, "params": [[34, 652]], "criterion": "Qf=650&Sc=702"}, {"reply": 8444, "quest": 652, "completes": 4013, "next": 8420, "params": [[30, 4013]], "criterion": "Qa=652&Qo>4236&Qo<4013"}, {"reply": 12868, "next": 11557, "beforeQuest": 919, "criterion": "Qf=653&PL>169"}, {"reply": 12871, "next": 11558, "quest": 919, "afterObjectives": [5594, 5595], "beforeObjective": 5596, "completes": 5596}]}, {"message": 8423, "choices": []}, {"message": 8424, "choices": []}, {"message": 8421, "choices": []}, {"message": 7974, "choices": []}, {"message": 14846, "choices": []}, {"message": 8419, "choices": []}, {"message": 8420, "choices": []}, {"message": 8422, "choices": []}, {"message": 11557, "choices": [{"reply": 12869, "startsQuest": 919}, {"reply": 12870}]}, {"message": 11558, "choices": []}], "why": "As the official server says it, with no quest under way. «Frigost, una isla que no es como las demás» (655, Dofus pour les noobs «Frigost, une île pas comme les autres»): «¿Me das una guía turística?» (8447) starts it and she answers its step line 8423; the eleven map visits tick on entering them; once all are done the reply 8448 («¿Me das otra guía turística?», INFERRED as the reply that returns to her; the guide only says talk to her again) closes 4235 and she answers 8424. 06/12 (client text 8421, Dofus pour les noobs «Donjons et trouffions»): reply 8445 «What can you tell me about the dungeons?» starts 653 and, once the eight dungeon bosses are down, closes its last objective (4014) by the same reply; Lucette answers with line 8422 after the report. For 652, reply 8443 offers the research and 8444 delivers the report once a research branch is complete."},
+    {"npc": 1246, "map": 54534167, "opening": 7728, "_source": "official server packet captures, 2026-11-17 to 11-21", "lines": [{"message": 7728, "choices": [{"reply": 17757, "quest": 1288, "criterion": "Qa=1288&Qo>7453&Qo<7454", "completes": 7454, "params": [[30, 7454]], "next": 15127}, {"reply": 8447, "startsQuest": 655, "params": [[34, 655]], "next": 8423, "criterion": "Qf=650&Sc=702", "beforeQuest": 655}, {"reply": 8445, "startsQuest": 653, "params": [[34, 653]], "next": 8421, "criterion": "Qf=650&Sc=702", "beforeQuest": 653}, {"reply": 8445, "quest": 653, "criterion": "Qa=653&Qo>4240&Qo>4241&Qo>4242&Qo>4243&Qo>4244&Qo>4245&Qo>4246&Qo>4247", "completes": 4014, "next": 8422, "params": [[30, 4014]]}, {"reply": 8448, "quest": 655, "completes": 4235, "params": [[30, 4235]], "next": 8424, "criterion": "Qa=655&Qo>4224&Qo>4225&Qo>4226&Qo>4227&Qo>4228&Qo>4229&Qo>4230&Qo>4231&Qo>4232&Qo>4233&Qo>4234"}, {"reply": 7846}, {"reply": 7973, "next": 7974, "criterion": "Qa=635&Qo<3893", "quest": 635, "completes": 3893, "params": [[30, 3893]]}, {"reply": 17401, "startsQuest": 654, "params": [[34, 654]], "next": 14846, "criterion": "Qf=649&Sc=703", "beforeQuest": 654}, {"reply": 8443, "startsQuest": 652, "next": 8419, "params": [[34, 652]], "criterion": "Qf=650&Sc=702"}, {"reply": 8444, "quest": 652, "completes": 4013, "next": 8420, "params": [[30, 4013]], "criterion": "Qa=652&Qo>4236&Qo<4013"}, {"reply": 12868, "next": 11557, "beforeQuest": 919, "criterion": "Qf=653&PL>169"}, {"reply": 12871, "next": 11558, "quest": 919, "afterObjectives": [5594, 5595], "beforeObjective": 5596, "completes": 5596}]},
+                                                                                                                             {"message": 8423, "choices": []},
+                                                                                                                             {"message": 8424, "choices": []},
+                                                                                                                             {"message": 8421, "choices": []},
+                                                                                                                             {"message": 7974, "choices": []},
+                                                                                                                             {"message": 14846, "choices": []},
+                                                                                                                             {"message": 8419, "choices": []},
+                                                                                                                             {"message": 8420, "choices": []},
+                                                                                                                             {"message": 8422, "choices": []},
+                                                                                                                             {"message": 11557, "choices": [{"reply": 12869, "startsQuest": 919}, {"reply": 12870}]},
+                                                                                                                             {"message": 11558, "choices": []},
+                                                                                                                             {"message": 15127, "choices": []}], "why": "As the official server says it, with no quest under way. «Frigost, una isla que no es como las demás» (655, Dofus pour les noobs «Frigost, une île pas comme les autres»): «¿Me das una guía turística?» (8447) starts it and she answers its step line 8423; the eleven map visits tick on entering them; once all are done the reply 8448 («¿Me das otra guía turística?», INFERRED as the reply that returns to her; the guide only says talk to her again) closes 4235 and she answers 8424. 06/12 (client text 8421, Dofus pour les noobs «Donjons et trouffions»): reply 8445 «What can you tell me about the dungeons?» starts 653 and, once the eight dungeon bosses are down, closes its last objective (4014) by the same reply; Lucette answers with line 8422 after the report. For 652, reply 8443 offers the research and 8444 delivers the report once a research branch is complete."},
     {"npc": 1250, "map": 54534171, "opening": 8066, "lines": [{"message": 8066, "choices": [{"reply": 8057}, {"reply": 8056, "next": 8067}]}, {"message": 8067, "choices": [{"reply": 8058, "startsQuest": 646, "params": [[34, 646]]}]}, {"message": 11559, "choices": []}, {"message": 11560, "choices": [{"reply": 12872, "next": 11559, "quest": 919, "afterObjective": 5596, "beforeObjective": 5597, "completes": 5597}]}], "why": "As the official server says it, with no quest under way.", "_source": "official server packet captures, 2026-11-17 to 11-21", "openings": [{"quest": 919, "pending": 5597, "message": 11560}]},
     {"npc": 4498, "map": 194776070, "opening": 32087, "lines": [{"message": 32087, "choices": [{"reply": 38840, "next": 32088, "beforeQuest": 2017, "criterion": "Qf=2010&Qf=625&PL>179"}, {"reply": 38841, "gives": 19955, "criterion": "Qa=2017&PO!19955"}]}, {"message": 32088, "choices": [{"reply": 38839, "next": 32089}]}, {"message": 32089, "choices": [{"reply": 38838, "next": 32090}]}, {"message": 32090, "choices": [{"reply": 38837, "next": 32091}]}, {"message": 32091, "choices": [{"reply": 38836, "next": 32092}]}, {"message": 32092, "choices": [{"reply": 38835, "next": 32093}]}, {"message": 32093, "choices": [{"reply": 38834, "startsQuest": 2017, "gives": 19955, "params": [[34, 2017]]}]}], "why": "Dundivad offers to join and rejoins after a defeat if lost."},
     {"npc": 4498, "map": 194775048, "opening": 32083, "openings": [
@@ -142941,6 +142952,148 @@
                                                   "lines": [{"message": 32083, "choices": [{"reply": 38832, "next": 32084}]}, {"message": 32084, "choices": [{"reply": 38831, "next": 32085}]}, {"message": 32085, "choices": [{"reply": 38833, "next": 32086}]}, {"message": 32110, "choices": [{"reply": 38863, "next": 32111}]}, {"message": 32111, "choices": [{"reply": 38862, "next": 32112}]}, {"message": 32112, "choices": [{"reply": 38861, "next": 32113}]}, {"message": 32086, "choices": [{"reply": 38830, "quest": 2017, "completes": 14347, "params": [[30, 14347]]}]}, {"message": 32113, "choices": [{"reply": 38860, "quest": 2017, "completes": 14350, "params": [[30, 14350]]}]}], "why": "Dundivad identifies the suspicious miner and follows up after the fight."},
     {"npc": 4534, "map": 194775048, "opening": 32104, "lines": [{"message": 32104, "choices": [{"reply": 38856, "next": 32105, "quest": 2017, "completes": 14348, "params": [[30, 14348]]}]}, {"message": 32105, "choices": [{"reply": 38855, "next": 32106}]}, {"message": 32106, "choices": [{"reply": 38853, "criterion": "Qa=2017&PO=19955&Qo>14348&Qo=14349"}]}], "why": "The accused miner attacks after being confronted."},
     {"npc": 4497, "map": 54168390, "opening": 32114, "lines": [{"message": 32114, "choices": [{"reply": 38870, "next": 32115, "quest": 2017, "completes": 14352, "params": [[30, 14352]]}]}, {"message": 32115, "choices": [{"reply": 38869, "next": 32116}]}, {"message": 32116, "choices": [{"reply": 38868, "next": 32117}]}, {"message": 32117, "choices": [{"reply": 38867, "next": 32118}]}, {"message": 32118, "choices": [{"reply": 38866, "next": 32119}]}, {"message": 32119, "choices": [{"reply": 38865, "criterion": "Qa=2017&PO=19955&Qo>14352&Qo=14353"}]}], "why": "Monsieur Glace reveals his role, then attacks with Dundivad present."},
-    {"npc": 4498, "map": 54168390, "opening": 32108, "lines": [{"message": 32108, "choices": [{"reply": 38859, "takes": 19955, "next": 32109, "quest": 2017, "completes": 14354, "params": [[30, 14354]]}]}, {"message": 32109, "choices": []}], "why": "Dundivad returns home after the final encounter."}
+    {"npc": 4498, "map": 54168390, "opening": 32108, "lines": [{"message": 32108, "choices": [{"reply": 38859, "takes": 19955, "next": 32109, "quest": 2017, "completes": 14354, "params": [[30, 14354]]}]}, {"message": 32109, "choices": []}], "why": "Dundivad returns home after the final encounter."},
+    {
+  "npc": 1998,
+  "map": 54161209,
+  "opening": 14951,
+  "openings": [
+    {"criterion": "Qf=1287&Qa!1288&Qf!1288", "message": 14956},
+    {"criterion": "Qa=1287&Qo>7442&Qo<7443", "message": 14955}
+  ],
+  "lines": [
+    {"message": 14951, "choices": [{"reply": 17533, "next": 14952}]},
+    {"message": 14952, "choices": [{"reply": 17536, "quest": 1287, "afterObjective": 7441, "beforeObjective": 7442}, {"reply": 17535}]},
+    {"message": 14955, "choices": [{"reply": 17543, "next": 14956, "quest": 1287, "completes": 7443, "params": [[30, 7443]]}]},
+    {"message": 14956, "choices": [{"reply": 17544, "startsQuest": 1288, "next": 14957, "criterion": "Qf=1287", "params": [[34, 1288]]}]},
+    {"message": 14957, "choices": []}
+  ],
+  "why": "Dolores Kimal for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the accusation (17533 -> 14952), «Obligarla a hablar por la fuerza» (17536) starts the fight, «Exijo que me expliques...» (17543) ends the quest after it. INFERRED: the wiring. The post-fight opening is gated on the objectives (7442 ticked, 7443 not), not on pending, which also matched before the fight."
+},
+    {
+  "npc": 1276,
+  "map": 54164282,
+  "opening": 7826,
+  "openings": [
+    {"quest": 580, "message": 7866},
+    {"quest": 581, "message": 7882}
+  ],
+  "lines": [
+    {"message": 7826, "choices": [{"reply": 17759, "quest": 1288, "criterion": "Qa=1288&Qo>7455&Qo<7456", "completes": 7456, "params": [[30, 7456]], "next": 15129}, {"reply": 17739, "quest": 1288, "criterion": "Qa=1288&Qo=7444", "completes": 7444, "params": [[30, 7444]], "next": 15101}, {"reply": 7879, "next": 7865, "beforeQuest": 580, "criterion": "PL>99"}, {"reply": 7879, "next": 7865, "criterion": "Qf=580&PL>99&(PO!11267|DD>6,11267)"}, {"reply": 7897, "next": 7882, "criterion": "Qf=580&PL>109"}, {"reply": 7846}, {"reply": 7843, "quest": 591, "completes": 3758, "params": [[30, 3758]], "next": 7827, "criterion": "Qa=591&Qo=3758"}, {"reply": 7874, "quest": 579, "completes": 3791, "params": [[30, 3791]], "next": 7856, "takes": 11265, "criterion": "Qa=579&Qo>3790&Qo<3791"}, {"reply": 17529, "next": 14947, "criterion": "Qa=1287&Qo>7437&Qo<7440"}]},
+    {"message": 7865, "choices": [{"reply": 7880, "next": 7866}]},
+    {"message": 7866, "choices": [{"reply": 7881, "startsQuest": 580, "params": [[34, 580]], "criterion": "PL>99"}, {"reply": 7882, "quest": 580, "completes": 3795, "params": [[30, 3795]], "next": 7867, "completesAll": [3795, 3796], "holds": 11107, "holdsCount": 70, "criterion": "PO>16496,0"}]},
+    {"message": 7867, "choices": []},
+    {"message": 7882, "choices": [{"reply": 7898, "startsQuest": 581, "params": [[34, 581]], "criterion": "PL>109"}, {"reply": 7899, "quest": 581, "completes": 3806, "params": [[30, 3806]], "next": 7883, "completesAll": [3806, 3807, 3808, 3809], "holds": 11279, "holdsCount": 5, "criterion": "PO>11280,4&PO>11281,4&PO>11282,4"}]},
+    {"message": 7883, "choices": []},
+    {"message": 7827, "choices": []},
+    {"message": 7856, "choices": []},
+    {"message": 14947, "choices": []},
+    {"message": 15101, "choices": []},
+    {"message": 15129, "choices": []}
+  ],
+  "why": "Aurora Boreal at the frozen lake [-61,-58]: «Vacaciones en el hielo» (580) and «Hotel de hielo» (581, Dofus pour les noobs «Vacances sur glace»). «¿Qué proyectos tenéis?» (7879) leads to the ice village and its hotel (7865), «Hablar de las soluciones para remediar a la penuria.» (7880) to the wood she needs (7866: 70 maderas de álamo temblón and a tabla de grabado), «Aceptar.» (7881) is 580 and «Toma la madera y las tablas.» (7882) hands both over (3795, 3796) for her thanks (7867, the hotel discount). Once it is done «Saber más acerca del hotel.» (7897) offers the steam blowtorches (7882: sierra de hielo, plancha de acero, máscara de protección and guantes de protección, five each), «Aceptar.» (7898) is 581 and «Toma las herramientas para la construcción del hotel.» (7899) the hand-in (3806-3809, thanks 7883). Review fix: a finished 580 keeps Finished in the log, which hides the beforeQuest reply 7879; a second 7879 gated by the quest's own repeat condition (Qf=580 and the item 11267 not held or held more than 6 days) keeps the weekly redo reachable. «Los cazadores» (591; Dofus pour les noobs («Les chasseurs»)): «¿Has visto a Gerard, el cazador?» (7843) at the ice village closes 3758 (7827). «Get Your Fresh Snapper Here!» (579): «Toma las inverluzas.» (7874) hands over the pingwobble (11265, taken) to close 3791; her thanks are 7856 (7857, the spoiled-fish line, is for a late delivery and never reachable because the follower leaves its slot after 30 minutes). INFERRED reply/line pairing."
+},
+    {
+  "npc": 1291,
+  "map": 54164282,
+  "opening": 7792,
+  "lines": [
+    {"message": 7792, "choices": [{"reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795}, {"reply": 81633}]},
+    {"message": 7795, "choices": []},
+    {"message": 15102, "choices": [{"reply": 17740, "quest": 1288, "criterion": "Qa=1288&Qo>7444&Qo<7445", "completes": 7445, "params": [[30, 7445]], "next": 15103}]},
+    {"message": 15103, "choices": []}
+  ],
+  "why": "As the official server says it, with no quest under way.",
+  "_source": "official server packet captures, 2026-11-17 to 11-21",
+  "openings": [
+    {"criterion": "Qa=1288&Qo>7444&Qo<7445", "message": 15102}
+  ]
+},
+    {
+  "npc": 1291,
+  "map": 54162757,
+  "opening": 7792,
+  "lines": [
+    {"message": 7792, "choices": [{"reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795}, {"reply": 81633}]},
+    {"message": 7795, "choices": []},
+    {"message": 15106, "choices": [{"reply": 17742, "quest": 1288, "criterion": "Qa=1288&Qo>7446&Qo<7447", "completes": 7447, "params": [[30, 7447]], "next": 15107}]},
+    {"message": 15107, "choices": []}
+  ],
+  "why": "As the official server says it, with no quest under way.",
+  "_source": "official server packet captures, 2026-11-17 to 11-21",
+  "openings": [
+    {"criterion": "Qa=1288&Qo>7446&Qo<7447", "message": 15106}
+  ]
+},
+    {
+  "npc": 2062,
+  "map": 56885760,
+  "opening": 15109,
+  "lines": [
+    {"message": 15109, "choices": [{"reply": 17743, "quest": 1288, "criterion": "Qa=1288&Qo>7447&Qo<7448", "completes": 7448, "params": [[30, 7448]], "next": 15110}]},
+    {"message": 15112, "choices": [{"reply": 17745, "quest": 1288, "criterion": "Qa=1288&Qo>7449&Qo<7450", "completes": 7450, "params": [[30, 7450]], "next": 15113}]},
+    {"message": 15110, "choices": []},
+    {"message": 15113, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=1288&Qo>7449&Qo<7450", "message": 15112}
+  ]
+},
+    {
+  "npc": 2070,
+  "map": 56885760,
+  "opening": 15111,
+  "lines": [
+    {"message": 15111, "choices": [{"reply": 17744, "criterion": "Qa=1288&Qo>7448&Qo<7449"}]}
+  ]
+},
+    {
+  "npc": 1286,
+  "map": 56885760,
+  "opening": 15115,
+  "lines": [
+    {"message": 15115, "choices": [{"reply": 17747, "quest": 1288, "criterion": "Qa=1288&Qo>7450&Qo<7451", "completes": 7451, "params": [[30, 7451]], "next": 15116}]},
+    {"message": 15116, "choices": [{"reply": 17746, "teleport": 54171946, "criterion": "Qa=1288&Qo>7451&Qo<7452"}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=1288&Qo>7451&Qo<7452", "message": 15116}
+  ]
+},
+    {
+  "npc": 1253,
+  "map": 54534159,
+  "opening": 7684,
+  "lines": [
+    {"message": 7684, "choices": [{"reply": 17758, "quest": 1288, "criterion": "Qa=1288&Qo>7454&Qo<7455", "completes": 7455, "params": [[30, 7455]], "next": 15128}, {"reply": 17749, "quest": 1288, "criterion": "Qa=1288&Qo>7451&Qo<7452", "completes": 7452, "params": [[30, 7452]], "next": 15118}, {"reply": 7705, "startsQuest": 536, "params": [[34, 536]], "next": 7687, "criterion": "PL>89&Qf!536"}, {"reply": 7705, "startsQuest": 537, "params": [[34, 537]], "next": 7687, "criterion": "PL>89&Qf=536&Qf!537"}, {"reply": 7705, "startsQuest": 538, "params": [[34, 538]], "next": 7687, "criterion": "PL>89&Qf=537&Qf!538"}, {"reply": 7706, "quest": 536, "completes": 3650, "params": [[30, 3650]], "next": 7688, "holds": 11123, "holdsCount": 50}, {"reply": 7706, "quest": 537, "completes": 3651, "params": [[30, 3651]], "next": 7688, "holds": 11124, "holdsCount": 50}, {"reply": 7706, "quest": 538, "completes": 3652, "params": [[30, 3652]], "next": 7688, "holds": 11125, "holdsCount": 50}, {"reply": 7707, "startsQuest": 539, "params": [[34, 539]], "next": 7689, "criterion": "PL>139&Qf=538&Qf!539"}, {"reply": 7707, "startsQuest": 540, "params": [[34, 540]], "next": 7689, "criterion": "PL>139&Qf=539&Qf!540"}, {"reply": 7707, "startsQuest": 541, "params": [[34, 541]], "next": 7689, "criterion": "PL>139&Qf=540&Qf!541"}, {"reply": 7706, "quest": 539, "completes": 3653, "params": [[30, 3653]], "next": 7688, "holds": 11126, "holdsCount": 50}, {"reply": 7706, "quest": 540, "completes": 3654, "params": [[30, 3654]], "next": 7688, "holds": 11127, "holdsCount": 50}, {"reply": 7706, "quest": 541, "completes": 3655, "params": [[30, 3655]], "next": 7688, "holds": 11128, "holdsCount": 40}, {"reply": 81647, "next": 59685}, {"reply": 7720, "next": 7707}, {"reply": 81681}, {"reply": 7946, "quest": 543, "completes": 3857, "params": [[30, 3857]], "gives": 11196, "givesCount": 2, "next": 7933, "criterion": "Qa=543&Qo>3856&Qo=3857"}, {"reply": 7839, "next": 7821, "criterion": "PL>114&Qf=590&Qa!591&Qf!591"}, {"reply": 7845, "quest": 591, "completes": 3762, "params": [[30, 3762]], "holds": 11245, "next": 7830, "criterion": "Qa=591&Qo=3762"}]},
+    {"message": 7687, "choices": []},
+    {"message": 7688, "choices": []},
+    {"message": 7689, "choices": []},
+    {"message": 59685, "choices": [{"reply": 81648, "startsQuest": 536, "params": [[34, 536]], "next": 7687}]},
+    {"message": 7707, "choices": []},
+    {"message": 7933, "choices": []},
+    {"message": 7821, "choices": [{"reply": 7721, "startsQuest": 591, "params": [[34, 591]]}]},
+    {"message": 7830, "choices": []},
+    {"message": 15118, "choices": [{"reply": 17750, "teleport": 54533137, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15128, "choices": []}
+  ],
+  "why": "Clyde Parker at the Frigost village [-76,-42] hands out the three first hunts one after the other (Dofus pour les noobs «Michel Shel enquille un Bouftonmouth»/«Espèce Menacée»/«Pied joyeux»: «vous devez obligatoirement les effectuer dans l'ordre»): «Cazar los animales que viven en las regiones cercanas al burgo.» (7705) starts 536, then 537 once 536 is done, then 538; he gives the list (7687, the three quests' step dialog) and «*Mostrar los siniestros trofeos.*» (7706) hands the 50 trophies (jalamut molars 11123, frozen guts 11124, mansot feet 11125) over: 3650, 3651, 3652; the reward line is 7688. The repeat after the whole series (random one of the three) is not authored. Clyde Parker second part of the hunts (Dofus pour les noobs «La mort vous va si bien»/«Passe ta larme à gauche»/«Une mine patibulaire», done in order after 538): «Cazar los monstruos un poco más peligrosos.» (7707) starts 539, then 540, then 541, line 7689 is their step dialog; «*Mostrar los siniestros trofeos.*» (7706) hands 50, 50 and 40 trophies (11126, 11127, 11128): 3653, 3654, 3655, reward line 7688. The random repeat is not authored. «La marche de l'impératrice» (543; Dofus pour les noobs («La marche de l'impératrice»)): «Denunciar a Ken Tucky» (7946) at Clyde Parker closes the choice (3857) and gives 2 ice kamas; 7933 is his answer. «Los cazadores» (591; Dofus pour les noobs («Les chasseurs»)): «¿Me das otro tipo de misión?» (7839) leads to the missing hunter Gerard (7821, the step line; «Vale» 7721 starts the quest); «Aquí tienes los restos de Gerard» (7845) hands the family jewels over (3762; 7830). INFERRED order of the replies: the client carries sentences and answers but not which go together.",
+  "openings": [
+    {"criterion": "Qa=1288&Qo>7452&Qo<7453", "message": 15118}
+  ]
+},
+    {
+  "npc": 2062,
+  "map": 54533137,
+  "opening": 15119,
+  "lines": [
+    {"message": 15119, "choices": [{"reply": 17756, "next": 15120, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15120, "choices": [{"reply": 17755, "next": 15121, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15121, "choices": [{"reply": 17754, "next": 15122, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15122, "choices": [{"reply": 17753, "next": 15123, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15123, "choices": [{"reply": 17752, "next": 15124, "criterion": "Qa=1288&Qo>7452&Qo<7453"}]},
+    {"message": 15124, "choices": [{"reply": 17751, "quest": 1288, "criterion": "Qa=1288&Qo>7452&Qo<7453", "completes": 7453, "params": [[30, 7453]], "next": 15125}]},
+    {"message": 15125, "choices": []}
+  ]
+}
   ]
 }

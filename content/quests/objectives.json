@@ -19796,6 +19796,7 @@
     {"quest": 2017, "objective": 14353, "kind": "beat", "map": 54168390, "monster": 5338, "why": "Win the dedicated encounter with Dundivad."},
     {"quest": 2017, "objective": 14342, "kind": "enter", "map": 54164293, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [], "why": "Dundivad must be with the player when they reach the destination."},
     {"quest": 2017, "objective": 14346, "kind": "enter", "map": 194775048, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14345], "why": "Dundivad must be with the player when they reach the destination."},
-    {"quest": 2017, "objective": 14351, "kind": "enter", "map": 54168390, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14350], "why": "Dundivad must be with the player when they reach the destination."}
+    {"quest": 2017, "objective": 14351, "kind": "enter", "map": 54168390, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14350], "why": "Dundivad must be with the player when they reach the destination."},
+    {"quest": 1288, "objective": 7449, "kind": "order", "afterObjectives": [7448], "why": "Fight both creatures after speaking to the engineers."}
   ]
 }

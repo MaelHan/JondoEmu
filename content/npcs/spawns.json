@@ -15377,14 +15377,7 @@
       "criterion": "Qa=1287&Qo>7433&Qo<7438",
       "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy waits in front of the pipes [-59,-71]. INFERRED cell."
     },
-    {
-      "map": 54161209,
-      "npc": 1998,
-      "cell": 244,
-      "orientation": 1,
-      "criterion": "Qa=1287&Qo>7439&Qo<7444",
-      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."
-    },
+    {"map": 54161209, "npc": 1998, "cell": 244, "orientation": 1, "criterion": "(Qa=1287&Qo>7439&Qo<7444)|(Qf=1287&Qa!1288&Qf!1288)", "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."},
     {"map": 62128648, "npc": 1394, "cell": 329, "orientation": 1, "criterion": "Qa=606&Qo>4325&Qo<4326", "why": "Willy offers the passage out of the Serlecc chamber after the creature is fed."},
     {"map": 56365058, "npc": 1357, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
     {"map": 57157377, "npc": 1358, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
@@ -15518,6 +15511,13 @@
     {"npc": 4498, "map": 194775048, "cell": 286, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14346&Qo<14350", "why": "Native Dundivad quest actor. Placement inferred from the map."},
     {"npc": 4534, "map": 194775048, "cell": 330, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14347&Qo<14349", "why": "Native Dundivad quest actor. Placement inferred from the map."},
     {"npc": 4497, "map": 54168390, "cell": 316, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14351&Qo<14353", "why": "Native Dundivad quest actor. Placement inferred from the map."},
-    {"npc": 4498, "map": 54168390, "cell": 330, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14353&Qo=14354", "why": "Native Dundivad quest actor. Placement inferred from the map."}
+    {"npc": 4498, "map": 54168390, "cell": 330, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14353&Qo=14354", "why": "Native Dundivad quest actor. Placement inferred from the map."},
+    {"npc": 1291, "map": 54164282, "cell": 274, "orientation": 1, "criterion": "Qa=1288&Qo>7444&Qo<7445", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1291, "map": 54162757, "cell": 171, "orientation": 1, "criterion": "Qa=1288&Qo>7445&Qo<7447", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2062, "map": 56885760, "cell": 272, "orientation": 1, "criterion": "Qa=1288&Qo>7447&Qo<7451", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2070, "map": 56885760, "cell": 300, "orientation": 1, "criterion": "Qa=1288&Qo>7448&Qo<7449", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2070, "map": 56885760, "cell": 301, "orientation": 1, "criterion": "Qa=1288&Qo>7448&Qo<7449", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1286, "map": 56885760, "cell": 257, "orientation": 1, "criterion": "Qa=1288&Qo>7449&Qo<7452", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2062, "map": 54533137, "cell": 312, "orientation": 1, "criterion": "Qa=1288&Qo>7452&Qo<7454", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }
