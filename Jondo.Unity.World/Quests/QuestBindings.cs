@@ -584,6 +584,10 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public int SkillName { get; init; }
 
+        /// <summary>Specific interactions required by individual elements of a mixed inspection.</summary>
+        public IReadOnlyDictionary<(long MapId, int ElementId), (int SkillName, bool Read)> ElementActions { get; init; }
+            = new Dictionary<(long, int), (int, bool)>();
+
         /// <summary>
         /// The element only hands its items over, the objective stays: the blue pickaxe outside the
         /// quarry is picked up while «Libera a Rathrosk» is to do, and freeing him is his reply.
@@ -899,6 +903,7 @@ namespace Jondo.Unity.World.Quests
             var elementItems = new Dictionary<(long, int), int>();
             var elementSays = new Dictionary<(long, int), int>();
             var elementSpawns = new Dictionary<(long, int), QuestSpawn>();
+            var elementActions = new Dictionary<(long, int), (int, bool)>();
             if (row.TryGetProperty("elements", out var list) && list.ValueKind == JsonValueKind.Array)
             {
                 foreach (var one in list.EnumerateArray())
@@ -911,6 +916,9 @@ namespace Jondo.Unity.World.Quests
                     if (own != 0) elementItems[(map, element)] = own;
                     int says = Int(one, "says");
                     if (says != 0) elementSays[(map, element)] = says;
+                    int actionName = Int(one, "skillName");
+                    bool read = one.TryGetProperty("read", out var reading) && reading.ValueKind == JsonValueKind.True;
+                    if (actionName != 0 || read) elementActions[(map, element)] = (actionName, read);
                     if (one.TryGetProperty("spawns", out var wakes) && wakes.ValueKind == JsonValueKind.Object
                         && QuestSpawn.Read(wakes) is { } woken)
                         elementSpawns[(map, element)] = woken;
@@ -1015,6 +1023,7 @@ namespace Jondo.Unity.World.Quests
                 AfterElement = Int(row, "afterElement"),
                 Marks = Int(row, "marks"),
                 SkillName = Int(row, "skillName"),
+                ElementActions = elementActions,
                 ElementItems = elementItems,
                 ElementSays = elementSays,
                 ElementSpawns = elementSpawns,

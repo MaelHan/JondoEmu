@@ -176,7 +176,8 @@ internal static class MapInteractiveMessages
             if (!Quests.ShouldSee(binding)) continue;
             bool ready = binding.AfterElement == 0 || SessionContext.State.ElementsUsed.Contains(binding.AfterElement);
             foreach (var (where, elementId) in ready ? binding.Elements.Concat(binding.Props) : binding.Props)
-                if (where == mapId && Interactives.ByElementId(mapId, elementId).Id != 0)
+                if (where == mapId && !binding.ElementActions.ContainsKey((where, elementId))
+                    && Interactives.ByElementId(mapId, elementId).Id != 0)
                     yield return (binding, elementId);
         }
     }

@@ -581,9 +581,12 @@ namespace Jondo.Unity.Server.Managers
                 }
                 if (binding.Kind != QuestBindingKind.Click) continue;
                 // Only the named action counts: «Ir a Astrub.» of a temple's statue is a way, not a prayer.
-                if (binding.SkillName != 0
+                var elementAction = binding.ElementActions.GetValueOrDefault((mapId, elementId));
+                if (elementAction.Read) continue;
+                int skillName = elementAction.SkillName == 0 ? binding.SkillName : elementAction.SkillName;
+                if (skillName != 0
                     && (!InteractiveRegistry.TryResolveUse(mapId, elementId, skillInstanceId, out _, out var picked)
-                        || picked.SkillNameId != binding.SkillName)) continue;
+                        || picked.SkillNameId != skillName)) continue;
                 // These personal consequences (e.g. Ougah's blessed mushroom) are rolled
                 // only after an eligible click actually validates its own pending objective.
                 // Neither a teammate nor a replay of an already-completed objective can roll.
@@ -828,7 +831,7 @@ namespace Jondo.Unity.Server.Managers
             if (index < 0) return false;
             int bit = 1 << index;
             int old = run.Counted.GetValueOrDefault(binding.ObjectiveId);
-            if ((old & bit) != 0) return false;
+            if ((old & bit) != 0) return binding.ElementActions.Count > 0;
             if (binding.GivesEach && !await GiveEachAsync(session, binding, mapId, elementId)) return false;
             int next = old | bit;
             if (binding.GivesEach && binding.OnlyGives)
@@ -1604,11 +1607,18 @@ namespace Jondo.Unity.Server.Managers
         /// A document has been read: an objective bound to reading every one of its elements closes
         /// once the last is read (the Dofusarium's statues, the temple's book).
         /// </summary>
-        public static async Task OnReadAsync(GameSession session, long mapId)
+        public static async Task OnReadAsync(GameSession session, long mapId, int elementId = 0)
         {
             using var context = SessionContext.Push(session);
             // Read beside him by the companions who followed him from one to the next.
             foreach (var binding in ReadObjectivesReady()) await CloseSharedAsync(session, binding);
+            if (elementId == 0) return;
+            foreach (var binding in Bindings.At(mapId, elementId))
+            {
+                if (binding.Kind == QuestBindingKind.Click && binding.AllElements
+                    && binding.ElementActions.GetValueOrDefault((mapId, elementId)).Read)
+                    await UseDistinctElementAsync(session, binding, mapId, elementId);
+            }
         }
 
         private static IEnumerable<QuestBinding> ReadObjectivesReady()
