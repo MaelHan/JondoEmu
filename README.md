@@ -662,8 +662,8 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `████████░░` **75%** | 12/16 |
-| **All quests** | **45.7%** | **903/1976** |
+| Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
+| **All quests** | **45.7%** | **904/1976** |
 
 **Pandala Island (11 December 2026): 39/55 (71%).** Quest 2199 (Pour que son cœur batte comme des ailes) was completed in the native client. The player examined the broken crate, looted Fougo's delivery, returned the paper, won two further quest fights, folded and released the cranes, and spoke with the freed crane. The quest paid 2,624,999 XP, 43,980 kamas and five Pandako cranes. The dedicated test used a prepared prerequisite, travel shortcuts and boosted combat statistics. The final crane was verified on reentering the map from the saved transformation checkpoint.
 
@@ -684,7 +684,7 @@ played through.
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
-**Valonia native validation (11 December 2026): 12/16 (75%).** Project coverage is **898/1976 (45.4%)**. Quest 2482, Les risques du métier, now completes its twelve objectives in the native client: the natural ten-fibre collection, rope crafting at the real camp workshop, well rescue, Marthos escort and final reward all passed. The isolated quest payout was 2,624,999 XP, 43,980 kamas and five each of items 27398 and 27400; a real camp exit and return paid nothing further. The duplicate derived captain was removed and the workshop entrance cleared. Three preserved native sessions and reconstruction limits are documented in the [2482 validation report](docs/valonia-2482-native-validation.md); earlier validations remain in the [Valonia report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 13/16 (81.3%).** Project coverage is **904/1976 (45.7%)**. Quest 2478, La graine de la révolte, now completes all eighteen objectives in the native client, including the archive documents, book handover, Bibliophiles and Rathrosk fights, Arthodan scene and actual elixir use before Karon. Its isolated payout is 2,624,999 XP, 43,980 kamas, one item 27718 and five each of items 27397 and 27399. A real Lance exit and return awards nothing further. See the [2478 native validation](docs/valonia-2478-native-validation.md) and the earlier [2482 validation](docs/valonia-2482-native-validation.md); earlier results remain in the [Valonia report](docs/valonia-quest-validation.md).
 
 **Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 

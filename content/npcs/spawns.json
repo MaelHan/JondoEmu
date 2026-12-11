@@ -12043,7 +12043,14 @@
       "why": "Draconiros in his human form beside his dragon form (5130, native at cell 262) before the Horlemar (Dofus pour les noobs, «Cauchemars prémonitoires»). INFERRED cell."
     },
     {"map": 206832133, "npc": 5823, "cell": 288, "orientation": 1, "criterion": "Qa=2198&Qo>16784", "why": "Lantern of Externam at the start of the road of the dead [35,-40] (2198 16785). INFERRED cell. INFERRED cell."},
-    {"map": 207094272, "npc": 5824, "cell": 290, "orientation": 1, "criterion": "Qa=2198&Qo>16787", "why": "Karon le Trépasseur at the misty pontoon [37,-47] (2198 16789). INFERRED cell. INFERRED cell."},
+    {
+      "map": 207094272,
+      "npc": 5824,
+      "cell": 290,
+      "orientation": 1,
+      "criterion": "(Qa=2198&Qo>16787)|(Qa=2478&Qo>18795&Qo<18798&Qf=2198&HA=88)",
+      "why": "Karon le Trépasseur at the misty pontoon [37,-47] (2198 16789). INFERRED cell. INFERRED cell. Quest2478 extends visibility only with Qf2198 and HA88; the historical clause remains verbatim."
+    },
     {
       "map": 192413704,
       "npc": 5260,
@@ -14771,8 +14778,8 @@
       "map": 226492929,
       "cell": 313,
       "orientation": 3,
-      "criterion": "(Qa=2471&Qo>18700&Qo<18703)|(Qa=2474|Qf=2474)",
-      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
+      "criterion": "((Qa=2471&Qo>18700&Qo<18703)|(Qa=2474|Qf=2474))|(Qf=2475&Qf!2478&Qo<18781)",
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location. Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. OR this phase into the existing shared Nascherite spawn; preserve2471/2473/2475/2477 conditions."
     },
     {
       "npc": 6843,
@@ -15380,6 +15387,126 @@
     },
     {"map": 62128648, "npc": 1394, "cell": 329, "orientation": 1, "criterion": "Qa=606&Qo>4325&Qo<4326", "why": "Willy offers the passage out of the Serlecc chamber after the creature is fed."},
     {"map": 56365058, "npc": 1357, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
-    {"map": 57157377, "npc": 1358, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."}
+    {"map": 57157377, "npc": 1358, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
+    {
+      "npc": 6843,
+      "map": 226494977,
+      "cell": 358,
+      "orientation": 3,
+      "criterion": "Qa=2478",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Cell358 is natively walkable; position is reconstructed."
+    },
+    {
+      "npc": 6909,
+      "map": 225969667,
+      "cell": 384,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18782&Qo<18789&Ue!-2478010",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Upper librarian returns after the briefing; actor placement reconstructed."
+    },
+    {
+      "npc": 6909,
+      "map": 225970691,
+      "cell": 315,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18783&Qo<18784&Ue!-2478002",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Cell315 is natively walkable; actor placement reconstructed. Disappears after the native departure line."
+    },
+    {
+      "npc": 6938,
+      "map": 224658185,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18788&Qo<18790&Ue=-2478010",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Floating book on the confirmed central native lectern; prop-cell placement is intentional."
+    },
+    {
+      "npc": 6941,
+      "map": 224923656,
+      "cell": 220,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Reconstructed native-walkable cell; native dragon look unchanged. Keep a safe exit if the scene completed just before a disconnect."
+    },
+    {
+      "npc": 6939,
+      "map": 224923656,
+      "cell": 203,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Reconstructed native-walkable cell; disappears after the ash scene."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 185,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 186,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 187,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 188,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 199,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 200,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 201,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "cell": 202,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18789&Qo<18790&Ue!-2478024",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Decorative ranks use the native knight template; count/cells reconstructed, not captured placements."
+    },
+    {
+      "npc": 4443,
+      "map": 227278848,
+      "cell": 315,
+      "orientation": 3,
+      "criterion": "Qa=2478&Qo>18791&Qo<18795&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. Rathrosk's Ereboria cell is reconstructed on a native RP-walkable cell; not an official placement."
+    }
   ]
 }

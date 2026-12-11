@@ -19545,6 +19545,238 @@
     {"quest": 694, "objective": 4517, "kind": "quests", "quests": [695], "why": "The city commission records a completed capture mission."},
     {"quest": 694, "objective": 4518, "kind": "quests", "quests": [696], "why": "The city commission records a completed capture mission."},
     {"quest": 694, "objective": 4519, "kind": "quests", "quests": [697], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4520, "kind": "quests", "quests": [698], "why": "The city commission records a completed capture mission."}
+    {"quest": 694, "objective": 4520, "kind": "quests", "quests": [698], "why": "The city commission records a completed capture mission."},
+    {
+      "quest": 2478,
+      "objective": 18784,
+      "kind": "read",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "elements": [
+        {
+          "map": 225970691,
+          "element": 529536
+        },
+        {
+          "map": 225970691,
+          "element": 529534
+        }
+      ],
+      "map": 225970691,
+      "afterObjectives": [
+        18783
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18785,
+      "kind": "reply",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "npc": 6909,
+      "replies": [
+        69667
+      ],
+      "map": 225969667,
+      "afterObjectives": [
+        18784
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18786,
+      "kind": "reply",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "npc": 6843,
+      "replies": [
+        69672
+      ],
+      "requires": [
+        {
+          "item": 27766,
+          "count": 1
+        }
+      ],
+      "map": 226494977,
+      "afterObjectives": [
+        18785
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18798,
+      "kind": "reply",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "npc": 6843,
+      "replies": [
+        69712
+      ],
+      "map": 226494977,
+      "afterObjectives": [
+        18797
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18787,
+      "kind": "click",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "elements": [
+        {
+          "map": 224658185,
+          "element": 529448
+        }
+      ],
+      "requires": [
+        {
+          "item": 27766,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true,
+      "map": 224658185,
+      "afterObjectives": [
+        18786
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18789,
+      "kind": "click",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "elements": [
+        {
+          "map": 224658185,
+          "element": 529448
+        }
+      ],
+      "requires": [
+        {
+          "item": 27766,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "onlyGives": true,
+      "useMarks": -2478010,
+      "showsNpc": 6938,
+      "stayOnMap": true,
+      "map": 224658185,
+      "afterObjectives": [
+        18788
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18790,
+      "kind": "reply",
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit.",
+      "npc": 6941,
+      "replies": [
+        69647
+      ],
+      "overridesMap": true,
+      "map": 224923656,
+      "afterObjectives": [
+        18789
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18791,
+      "kind": "reply",
+      "map": 192414726,
+      "afterObjectives": [
+        18790
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. This binding has no general criterion guard. Its explicit afterObjectives, map and event are enforced; the corresponding authored reply/fight carries the state guards that the server actually evaluates.",
+      "npc": 4443,
+      "replies": [
+        69683
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18792,
+      "kind": "objectives",
+      "map": 227278848,
+      "afterObjectives": [
+        18791
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. Corrected engine contract: kind=objectives evaluates this exact criterion through QuestBinding.Met in AfterObjectivesAsync, which is called on real map entry. The map is required explicitly by Pm, not merely by the ignored MapId on this kind. This is a guarded location objective, not an automatic quest completion or reward.",
+      "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092"
+    },
+    {
+      "quest": 2478,
+      "objective": 18793,
+      "kind": "reply",
+      "map": 227278848,
+      "afterObjectives": [
+        18792
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. This binding has no general criterion guard. Its explicit afterObjectives, map and event are enforced; the corresponding authored reply/fight carries the state guards that the server actually evaluates.",
+      "npc": 4443,
+      "replies": [
+        69688
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18794,
+      "kind": "beat",
+      "map": 227278848,
+      "afterObjectives": [
+        18793
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. This binding has no general criterion guard. Its explicit afterObjectives, map and event are enforced; the corresponding authored reply/fight carries the state guards that the server actually evaluates.",
+      "monsters": [
+        7312,
+        7313,
+        7314,
+        7315
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2478,
+      "objective": 18795,
+      "kind": "reply",
+      "map": 227278848,
+      "afterObjectives": [
+        18794
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. This binding has no general criterion guard. Its explicit afterObjectives, map and event are enforced; the corresponding authored reply/fight carries the state guards that the server actually evaluates.",
+      "npc": 4443,
+      "replies": [
+        69690
+      ]
+    },
+    {
+      "quest": 2478,
+      "objective": 18796,
+      "kind": "objectives",
+      "map": 207094272,
+      "afterObjectives": [
+        18795
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. Corrected engine contract: kind=objectives evaluates this exact criterion through QuestBinding.Met in AfterObjectivesAsync, which is called on real map entry. The map is required explicitly by Pm, not merely by the ignored MapId on this kind. This is a guarded location objective, not an automatic quest completion or reward.",
+      "criterion": "Pm=207094272&Qf=2198&HA=88"
+    },
+    {
+      "quest": 2478,
+      "objective": 18788,
+      "kind": "beat",
+      "monsters": [
+        7302,
+        7303,
+        7304,
+        7305
+      ],
+      "allMonsters": true,
+      "map": 224658185,
+      "afterObjectives": [
+        18787
+      ],
+      "winMarks": -2478031,
+      "_source": "Native objective18788/map224658185; scripted four-bibliophile victory. Runtime routing reconstructed."
+    }
   ]
 }

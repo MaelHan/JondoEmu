@@ -3110,6 +3110,54 @@
       "toCell": 467,
       "criterion": "PO>9935,0",
       "why": "«Et l'emmental ?» (676,Dofus pour les noobs (Et l'emmental ?)): the climbing plant of [-25,-27] lowers a character holding the Climbing Rope (9935) to the ledge below (cells 452-483 of the same map), landing at 467. INFERRED: the landing cell, the skill 114 and that the plant is element 535715 (the map's only gfx 400780 prop)."
+    },
+    {
+      "npc": 6909,
+      "map": 225969667,
+      "element": -2478101,
+      "cell": 384,
+      "gfx": 0,
+      "type": 0,
+      "skill": 0,
+      "toMap": 225970691,
+      "toCell": 307,
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Internal NPC-owned route key, not a native interactive ID."
+    },
+    {
+      "npc": 6938,
+      "map": 224658185,
+      "element": -2478102,
+      "cell": 341,
+      "gfx": 0,
+      "type": 0,
+      "skill": 0,
+      "toMap": 224923656,
+      "toCell": 343,
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Internal NPC-owned route key, not a native interactive ID."
+    },
+    {
+      "npc": 6941,
+      "map": 224923656,
+      "element": -2478103,
+      "cell": 220,
+      "gfx": 0,
+      "type": 0,
+      "skill": 0,
+      "toMap": 224658185,
+      "toCell": 355,
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit. Internal NPC-owned route key, not a native interactive ID."
+    },
+    {
+      "map": 226493953,
+      "element": 529160,
+      "cell": 164,
+      "gfx": 401374,
+      "type": -1,
+      "skill": 184,
+      "toMap": 226494977,
+      "toCell": 464,
+      "criterion": "Qa=2478|Qf=2478",
+      "why": "Quest2478 ordinary native navigation: current Unity world-graph.asset from 226493953 to 226494977, element529160, cell164, skill184. Native criterion '(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)'; repeated identical OR clauses reduce to 'Qa=2478|Qf=2478'. Arrival cell464 is reconstructed as a native-walkable cell nearest the destination reverse exit462; not claimed as a captured official landing. Default generic passage type-1. No quest flag or inventory change."
     }
   ]
 }

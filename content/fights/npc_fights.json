@@ -4735,6 +4735,61 @@
       "monsters": [ { "monster": 3372, "grade": 0 }, { "monster": 3371, "grade": 0 }, { "monster": 3371, "grade": 0 } ],
       "criterion": "Qa=1287&Qo>7440&Qo<7442",
       "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): «Dolores Kimo est accompagnee de deux Smilomouth dresses» (3371), the fight may be joined. INFERRED: the grades (0)." },
-    {"npc": 1298, "map": 54166322, "reply": 7855, "solo": true, "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259", "monsters": [{"monster": 2845, "grade": 0}, {"monster": 2847, "grade": 0}, {"monster": 2860, "grade": 0}], "winItems": [11259], "why": "The third trip triggers a solo fight with three local forest monsters."}
+    {"npc": 1298, "map": 54166322, "reply": 7855, "solo": true, "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259", "monsters": [{"monster": 2845, "grade": 0}, {"monster": 2847, "grade": 0}, {"monster": 2860, "grade": 0}], "winItems": [11259], "why": "The third trip triggers a solo fight with three local forest monsters."},
+    {
+      "npc": 4443,
+      "map": 227278848,
+      "reply": 69687,
+      "criterion": "Qa=2478&Qo>18793&Qo<18794&Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue!-2478094",
+      "monsters": [
+        {
+          "monster": 7312,
+          "grade": 0
+        },
+        {
+          "monster": 7313,
+          "grade": 0
+        },
+        {
+          "monster": 7314,
+          "grade": 0
+        },
+        {
+          "monster": 7315,
+          "grade": 0
+        }
+      ],
+      "solo": false,
+      "marks": -2478094,
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. Four native level200 grade1 templates, one each, as the reviewed 10f82 roster. No allied Rathrosk is added and no monster statistic is changed. Serialization correction: JSON grade0 is index0, selecting native grade1; grade1 would select index1."
+    },
+    {
+      "map": 224658185,
+      "element": 529448,
+      "afterClickObjective": 18787,
+      "arena": 224658185,
+      "monsters": [
+        {
+          "monster": 7302,
+          "grade": 0
+        },
+        {
+          "monster": 7303,
+          "grade": 0
+        },
+        {
+          "monster": 7304,
+          "grade": 0
+        },
+        {
+          "monster": 7305,
+          "grade": 0
+        }
+      ],
+      "marks": -2478031,
+      "criterion": "Qa=2478&Qo>18787&Qo<18788",
+      "solo": false,
+      "_source": "Native bibliophile variants7302-7305, native grade1 represented by zero-based grade0. Guide10f53 geometry matches native224658185 six pillars. Trigger and map routing reconstructed; not played."
+    }
   ]
 }
