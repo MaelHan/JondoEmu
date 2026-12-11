@@ -4376,6 +4376,13 @@
   {"file":"npcs/dialogues.json","npc":1358,"map":56890883,"line":8109,"reply":8218},
   {"file":"quests/objectives.json","_list":"bindings","quest":689,"objective":4512,"kind":"beat","monster":2924,"fightMaps":[57155841]}
   ],
+  "695": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":8672,"startsQuest":694},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14038,"reply":16260,"startsQuest":695},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4527},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":8588,"reply":16306,"startsQuest":695},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4517,"kind":"quests","quests":[695]}
+  ],
   "703": [
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8700},
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8709},
