@@ -21,6 +21,8 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2158, "objective": 16948, "kind": "enter", "map": 205521409, "afterObjectives": [17086]},
+    {"quest": 2158, "objective": 16949, "kind": "click", "afterObjectives": [16948], "elements": [{"map": 207620106, "element": 520867}], "gives": [{"item": 23729, "count": 1}]},
     {"quest": 2199, "objective": 17088, "kind": "enter", "map": 207618054},
     {"quest": 2199, "objective": 17093, "kind": "beat", "map": 206963205, "monsters": [6581, 6582], "allMonsters": true, "afterObjectives": [17092]},
     {"quest": 2199, "objective": 17098, "kind": "enter", "map": 210633733, "afterObjectives": [17097], "overridesMap": true},
