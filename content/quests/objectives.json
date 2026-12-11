@@ -19342,6 +19342,51 @@
       18829
     ],
     "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+    {
+   "objective": 3897,
+   "quest": 635,
+   "kind": "enter",
+   "map": 54166358,
+   "afterObjectives": [3896],
+   "requires": [{"item": 11387, "count": 1}],
+   "why": "«Escort Tomas the Cafe to Larry Tutthe» (312744): the extractor yard [-65,-86] reached with Tomas following (the follower item 11387 he gives on being told of his transfer); Dofus pour les noobs (Une blague vaseuse ?)."
+  },
+    {
+   "objective": 3899,
+   "quest": 635,
+   "kind": "click",
+   "elements": [{"map": 54168406, "element": 458100}],
+   "afterObjectives": [3898],
+   "anyOrder": true,
+   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54168406; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
+  },
+    {
+   "objective": 3900,
+   "quest": 635,
+   "kind": "click",
+   "elements": [{"map": 54168404, "element": 458101}],
+   "afterObjectives": [3898],
+   "anyOrder": true,
+   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54168404; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
+  },
+    {
+   "objective": 3901,
+   "quest": 635,
+   "kind": "click",
+   "elements": [{"map": 54169430, "element": 458098}],
+   "afterObjectives": [3898],
+   "anyOrder": true,
+   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54169430; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
+  },
+    {
+   "objective": 3902,
+   "quest": 635,
+   "kind": "click",
+   "elements": [{"map": 54169940, "element": 458099}],
+   "afterObjectives": [3898],
+   "anyOrder": true,
+   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54169940; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
   }
   ]
 }

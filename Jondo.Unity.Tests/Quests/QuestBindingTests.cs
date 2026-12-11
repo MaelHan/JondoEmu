@@ -494,6 +494,11 @@ namespace Jondo.Unity.Tests.Quests
                             ?? Enumerable.Empty<long>();
                         bringsOut |= PreservesNativeNpcObjective(objective, binding, replies);
                         bringsOut |= PreservesNativeDiscovery(objective, binding);
+                        // Gaston arrives only when the character really crosses into the yard
+                        // carrying his follower item. The client report alone cannot verify that.
+                        bringsOut |= objective.Id == 3897 && objective.TypeId == QuestCatalogue.Escort
+                            && binding.Kind == QuestBindingKind.Enter && binding.MapId == 54166358
+                            && binding.Requires.Contains((11387, 1));
                         if (objective.TypeId != QuestCatalogue.FreeText && !namelessMap && !bringsOut
                             && binding.Kind != QuestBindingKind.Order)
                         {

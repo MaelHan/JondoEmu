@@ -50101,13 +50101,21 @@
         {
           "message": 7972,
           "choices": [
-            { "reply": 8203, "quest": 664, "completes": 4047, "params": [[30, 4047]], "next": 8195, "holds": 11542 }
+            { "reply": 8203, "quest": 664, "completes": 4047, "params": [[30, 4047]], "next": 8195, "holds": 11542 },
+            {"reply": 7971, "next": 7973, "startsQuest": 635, "params": [[34, 635]], "criterion": "PL>139&Qa!635&Qf!635"},
+            {"reply": 7977, "next": 7979, "criterion": "Qa=635&Qo>3897&Qo<3898", "quest": 635, "completes": 3898, "params": [[30, 3898]]},
+            {"reply": 7978, "next": 7980, "criterion": "Qa=635&Qo>3902&Qo<3903", "quest": 635, "completes": 3903, "params": [[30, 3903]]},
+            {"reply": 7980, "next": 7982, "holds": 11388, "criterion": "Qa=635&Qo>3904&Qo<3905", "quest": 635, "completes": 3905, "params": [[30, 3905]]}
           ]
         },
         {
           "message": 8195,
           "choices": []
-        }
+        },
+        {"message": 7973, "choices": []},
+        {"message": 7979, "choices": []},
+        {"message": 7980, "choices": []},
+        {"message": 7982, "choices": []}
       ],
       "why": "«Envío» (664): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8203 (4047) and his thanks (8195) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage»"
     },
@@ -72597,7 +72605,8 @@
         {
           "message": 7727,
           "choices": [
-            { "reply": 7731, "next": 7737, "criterion": "Qf!533" }
+            { "reply": 7731, "next": 7737, "criterion": "Qf!533" },
+            {"reply": 7975, "next": 7976, "criterion": "Qa=635&Qo>3894&Qo<3895", "quest": 635, "completes": 3895, "params": [[30, 3895]]}
           ]
         },
         {
@@ -72610,7 +72619,8 @@
         {
           "message": 7738,
           "choices": []
-        }
+        },
+        {"message": 7976, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way. «Minas Anti-personal» (533): «¿Cómo puedo ayudar?» (7731) -> 7737, «Vale.» (7732) starts it, «Toma la obsidiana helada.» (7733) hands in 10 (13110) for 7738. Reply-to-line order INFERRED from the client's lines; Dofus pour les noobs («La bourgade»)."
     },
@@ -72752,7 +72762,8 @@
             { "reply": 8445, "startsQuest": 653, "params": [[34, 653]], "next": 8421, "criterion": "Qf=650&Sc=702", "beforeQuest": 653 },
             { "reply": 8445, "quest": 653, "criterion": "Qa=653&Qo>4240&Qo>4241&Qo>4242&Qo>4243&Qo>4244&Qo>4245&Qo>4246&Qo>4247" },
             { "reply": 8448, "quest": 655, "completes": 4235, "params": [[30, 4235]], "next": 8424, "criterion": "Qa=655&Qo>4224&Qo>4225&Qo>4226&Qo>4227&Qo>4228&Qo>4229&Qo>4230&Qo>4231&Qo>4232&Qo>4233&Qo>4234" },
-            { "reply": 7846 }
+            { "reply": 7846 },
+            {"reply": 7973, "next": 7974, "criterion": "Qa=635&Qo<3893", "quest": 635, "completes": 3893, "params": [[30, 3893]]}
           ]
         },
         {
@@ -72766,7 +72777,8 @@
         {
           "message": 8421,
           "choices": []
-        }
+        },
+        {"message": 7974, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way. «Frigost, una isla que no es como las demás» (655, Dofus pour les noobs «Frigost, une île pas comme les autres»): «¿Me das una guía turística?» (8447) starts it and she answers its step line 8423; the eleven map visits tick on entering them; once all are done the reply 8448 («¿Me das otra guía turística?», INFERRED as the reply that returns to her; the guide only says talk to her again) closes 4235 and she answers 8424. 06/12 (client text 8421, Dofus pour les noobs «Donjons et trouffions»): reply 8445 «What can you tell me about the dungeons?» starts 653 and, once the eight dungeon bosses are down, closes its last objective (4014) by the same reply; the hand-over line is not in the NPC's template, so the reply ends the talk."
     },
@@ -94235,7 +94247,9 @@
             { "reply": 7862, "quest": 577, "completes": 3778, "params": [[30, 3778]], "criterion": "Qa=577&Qo>3780&Qo=3778", "next": 7849 },
             { "reply": 7846 },
             { "reply": 7912, "next": 7894, "criterion": "Qa=582&Qo>3815&Qo<3819" },
-            { "reply": 7914, "next": 7896, "quest": 582, "completesAll": [3821, 3822, 3823, 3824], "completes": 3824, "params": [[30, 3824]], "givesKamas": 50000, "criterion": "Qa=582&Qo>3818" }
+            { "reply": 7914, "next": 7896, "quest": 582, "completesAll": [3821, 3822, 3823, 3824], "completes": 3824, "params": [[30, 3824]], "givesKamas": 50000, "criterion": "Qa=582&Qo>3818" },
+            {"reply": 7974, "next": 7975, "criterion": "Qa=635&Qo>3893&Qo<3894", "quest": 635, "completes": 3894, "params": [[30, 3894]]},
+            {"reply": 7979, "next": 7981, "gives": 11388, "criterion": "Qa=635&Qo>3903&Qo<3904", "quest": 635, "completes": 3904, "params": [[30, 3904]]}
           ]
         },
         {
@@ -94259,7 +94273,9 @@
         {
           "message": 7896,
           "choices": []
-        }
+        },
+        {"message": 7975, "choices": []},
+        {"message": 7981, "choices": []}
       ],
       "why": "Kristina Pielhova (the guide's Valy Domidat) in her workshop [-75,-38]: 577 «Pesca en aguas congeladas», «Parlez alors à Valy Domidat qui refusera d'aider Damar dans un premier temps» (7860 gives Damar's list, 7847 she refuses) and «Rapportez l'alliance de Damar à Valy Domidat» (7862 hands over the ring 11261, 7849). INFERRED order of the replies. «La fonte des glaces» (582): her need for a decorator (7894), the four prototypes to make (7895), the hand-over and 50,000 kamas (7896)."
     },
@@ -140657,6 +140673,24 @@
       }
     ],
     "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  }
+  },
+    {
+      "npc": 1324,
+      "map": 0,
+      "opening": 7977,
+      "lines": [
+        {
+          "message": 7977,
+          "choices": [
+            { "reply": 7976, "next": 7978, "gives": 11387, "criterion": "Qa=635&Qo>3895&Qo<3896", "quest": 635, "completes": 3896, "params": [[30, 3896]] }
+          ]
+        },
+        {
+          "message": 7978,
+          "choices": []
+        }
+      ],
+      "why": "Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines. Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines."
+    }
   ]
 }
