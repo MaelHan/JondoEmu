@@ -1725,8 +1725,11 @@ namespace Jondo.Unity.Server.Managers
                             && !board.Occupied(castAim) && !board.Trapped(castAim) && EffectEngine.CasterMeets(caster, row))
                         {
                             double share = Math.Clamp(Math.Max(row.DiceNum, row.DiceSide), 1, 100) / 100.0;
+                            // Cycle gives Grolloum the zombie needed by White Jelly. Closing into
+                            // melee for a regular hit must not outrank starting that mechanic.
+                            double mechanic = monster.MonsterId == 2942 && spell.Id == 2403 ? 160 : 0;
                             value += p * ((150 + 1.5 * fallen.Level) * (0.3 + 0.7 * share)
-                                          + 15 * (Nearest(castFrom) - Nearest(castAim)));
+                                          + 15 * (Nearest(castFrom) - Nearest(castAim)) + mechanic);
                             summoned = true;
                         }
                         continue;

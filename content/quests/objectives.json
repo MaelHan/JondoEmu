@@ -19787,6 +19787,9 @@
     {"quest": 2015, "objective": 14372, "map": 194772994, "kind": "beat", "monster": 2935, "elements": [{"map": 194772994, "element": 516489}], "spawns": {"monster": 2935, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
     {"quest": 2016, "objective": 14376, "kind": "order", "afterObjectives": [14375], "why": "Challenge the impostor after questioning them."},
     {"quest": 2016, "objective": 14378, "kind": "order", "afterObjectives": [14377], "why": "Challenge the impostor after questioning them."},
-    {"quest": 2016, "objective": 14381, "kind": "order", "afterObjectives": [14380], "why": "Challenge the impostor after questioning them."}
+    {"quest": 2016, "objective": 14381, "kind": "order", "afterObjectives": [14380], "why": "Challenge the impostor after questioning them."},
+    {"quest": 919, "objective": 5595, "kind": "order", "afterObjectives": [5594], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
+    {"quest": 919, "objective": 5596, "kind": "order", "afterObjectives": [5594, 5595], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
+    {"quest": 919, "objective": 5597, "kind": "order", "afterObjectives": [5596], "why": "Defeat the dungeon boss before reporting and collecting the parcel."}
   ]
 }

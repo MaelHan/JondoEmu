@@ -4136,6 +4136,10 @@
   {"file":"npcs/spawns.json","npc":1344,"map":54174539,"cell":357,"_list":"spawns"},
   {"file":"quests/objectives.json","map":54174539,"objective":3923,"quest":644,"monster":2889,"kind":"beat","_list":"bindings"}
   ],
+  "648": [
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":62,"bossRoom":57938689,"room":57939713},
+  {"file":"npcs/dialogues.json","npc":1363,"map":57939713,"line":8154,"reply":8147,"completes":4009}
+  ],
   "649": [
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":8149},
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":8151},
@@ -5287,6 +5291,12 @@
   {"file":"npcs/dialogues.json","npc":1577,"map":0,"opening":11444},
   {"file":"npcs/dialogues.json","npc":1577,"map":0,"line":11445,"reply":12709},
   {"file":"npcs/dialogues.json","npc":1577,"map":0,"line":11444,"reply":12718}
+  ],
+  "919": [
+  {"file":"npcs/dialogues.json","npc":1246,"map":54534167,"line":11557,"reply":12869,"startsQuest":919},
+  {"file":"npcs/dialogues.json","npc":1246,"map":54534167,"line":7728,"reply":12871,"completes":5596},
+  {"file":"npcs/dialogues.json","npc":1250,"map":54534171,"line":11560,"reply":12872,"completes":5597},
+  {"file":"quests/objectives.json","_list":"bindings","quest":919,"objective":5595,"kind":"order"}
   ],
   "920": [
   {"file":"npcs/dialogues.json","npc":1574,"map":0,"line":11408,"reply":12932},

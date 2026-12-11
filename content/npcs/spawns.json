@@ -15512,6 +15512,7 @@
     {"npc": 4544, "map": 194774016, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14376", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
     {"npc": 4545, "map": 194774274, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14378", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
     {"npc": 4547, "map": 194773252, "cell": 286, "orientation": 1, "criterion": "Qa=2016&Qo=14379", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
-    {"npc": 4546, "map": 194777090, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14381", "why": "The suspect is present during their interview or fight. Placement cell inferred."}
+    {"npc": 4546, "map": 194777090, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14381", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
+    {"map": 57939713, "npc": 1363, "cell": 330, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."}
   ]
 }

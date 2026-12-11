@@ -1902,6 +1902,7 @@
   "autoGroup": 1
  },
  "62": {
+  "admissionQuest": 648,
   "name": "Mazmorra de la Mina de Kéfriho",
   "minLevel": 180,
   "optimalLevel": 190,
