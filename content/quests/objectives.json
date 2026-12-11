@@ -18085,6 +18085,288 @@
         7241
       ],
       "allMonsters": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18761,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 227279874,
+      "npc": 6849,
+      "replies": [
+        69416
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18741,
+      "kind": "click",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 227279874,
+      "afterObjectives": [
+        18761
+      ],
+      "elements": [
+        {
+          "map": 227279874,
+          "element": 529190
+        }
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18760,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 227279874,
+      "afterObjectives": [
+        18741
+      ],
+      "npc": 6849,
+      "replies": [
+        69432
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18758,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 227279874,
+      "afterObjectives": [
+        18760
+      ],
+      "npc": 6849,
+      "replies": [
+        69437
+      ],
+      "requires": [
+        {
+          "item": 27619,
+          "count": 1
+        }
+      ],
+      "spends": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18758,
+      "kind": "click",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 223216143,
+      "afterObjectives": [
+        18760
+      ],
+      "elements": [
+        {
+          "map": 223216143,
+          "element": 529184
+        }
+      ],
+      "onlyGives": true,
+      "gives": [
+        {
+          "item": 27619,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18759,
+      "kind": "enter",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 223216149,
+      "afterObjectives": [
+        18758
+      ],
+      "worn": [
+        {
+          "item": 27626,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18742,
+      "kind": "enter",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225185794,
+      "afterObjectives": [
+        18759
+      ],
+      "worn": [
+        {
+          "item": 27626,
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "item": 27626,
+          "count": 1
+        }
+      ],
+      "spends": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18743,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225185794,
+      "afterObjectives": [
+        18742
+      ],
+      "npc": 6850,
+      "replies": [
+        69444
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18744,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225185794,
+      "afterObjectives": [
+        18743
+      ],
+      "npc": 6849,
+      "replies": [
+        69440
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18746,
+      "kind": "beat",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225185794,
+      "afterObjectives": [
+        18744
+      ],
+      "npc": 6850,
+      "monsters": [
+        7237,
+        7238,
+        7239,
+        7240,
+        7241
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18747,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225185794,
+      "afterObjectives": [
+        18746
+      ],
+      "npc": 6847,
+      "replies": [
+        69405
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18749,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 223348994,
+      "afterObjectives": [
+        18747
+      ],
+      "npc": 6803,
+      "replies": [
+        69390
+      ],
+      "requires": [
+        {
+          "item": 27620,
+          "count": 20
+        }
+      ],
+      "spends": true
+    },
+    {
+      "quest": 2474,
+      "objective": 18749,
+      "kind": "click",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "afterObjectives": [
+        18747
+      ],
+      "elements": [
+        {
+          "map": 223217171,
+          "element": 529369
+        },
+        {
+          "map": 223086101,
+          "element": 529370
+        },
+        {
+          "map": 223085071,
+          "element": 529371
+        },
+        {
+          "map": 223216136,
+          "element": 529372
+        },
+        {
+          "map": 223085064,
+          "element": 529373
+        },
+        {
+          "map": 223087112,
+          "element": 529374
+        }
+      ],
+      "onlyGives": true,
+      "allElements": true,
+      "givesEach": true,
+      "eachCount": 2,
+      "gives": [
+        {
+          "item": 27620,
+          "count": 20
+        }
+      ],
+      "stayOnMap": true,
+      "requiresEnginePatch": "bounded-persistent-onlyGives-harvest"
+    },
+    {
+      "quest": 2474,
+      "objective": 18750,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 225968897,
+      "afterObjectives": [
+        18749
+      ],
+      "npc": 6842,
+      "replies": [
+        69391
+      ]
+    },
+    {
+      "quest": 2474,
+      "objective": 18762,
+      "kind": "reply",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "map": 226492929,
+      "afterObjectives": [
+        18750
+      ],
+      "npc": 6843,
+      "replies": [
+        69396
+      ]
     }
   ]
 }

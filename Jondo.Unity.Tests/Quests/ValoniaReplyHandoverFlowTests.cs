@@ -25,6 +25,12 @@ public sealed class ValoniaReplyHandoverFlowTests
     [InlineData(3, 2473, 6878, 223216143L, 51613L, 69270, 18725, 27643, 10, 9)]
     [InlineData(4, 2473, 6878, 223216143L, 51613L, 69270, 18725, 27643, 10, 10)]
     [InlineData(5, 2473, 6878, 223216143L, 51613L, 69270, 18725, 27643, 10, 11)]
+    [InlineData(6, 2474, 6849, 227279874L, 51737L, 69437, 18758, 27619, 1, 0)]
+    [InlineData(7, 2474, 6849, 227279874L, 51737L, 69437, 18758, 27619, 1, 1)]
+    [InlineData(8, 2474, 6849, 227279874L, 51737L, 69437, 18758, 27619, 1, 2)]
+    [InlineData(9, 2474, 6803, 223348994L, 51223L, 69390, 18749, 27620, 20, 19)]
+    [InlineData(10, 2474, 6803, 223348994L, 51223L, 69390, 18749, 27620, 20, 20)]
+    [InlineData(11, 2474, 6803, 223348994L, 51223L, 69390, 18749, 27620, 20, 21)]
     public async Task Actual_npc_reply_requires_spends_once_and_preserves_surplus(
         int scenario, int quest, int npc, long map, long line, int reply, int objective,
         int item, int required, int carried)

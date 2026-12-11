@@ -2858,6 +2858,29 @@
       "toCell": 310,
       "criterion": "Qf!2473|Qo>18741|Qf=2474",
       "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Existing native world-graph route retained; quest access guard added. Landing normalized to native walkability, still requires visual replay. The current Unity WorldGraph explicitly confirms skill184, source map/cell/element and destination map. Type-1 is the documented generic TeleportContent default, not an official captured type for this door. Arrival cells and supplemental quest guards remain reconstructed."
+    },
+    {
+      "map": 227279874,
+      "element": 529190,
+      "cell": 431,
+      "gfx": 305591,
+      "type": -1,
+      "skill": 114,
+      "toMap": 227279874,
+      "toCell": 443,
+      "criterion": "Qo>18761",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Grille431 separates isolated389/403/417 from main walkable component. Passage moves to443 after nativeplan; kept usable after18741 for reconnect after objective credit but before crossing. Visual gate animation not restored here."
+    },
+    {
+      "map": 223085059,
+      "element": 529222,
+      "cell": 543,
+      "gfx": 44035,
+      "type": -1,
+      "skill": 184,
+      "toMap": 227279108,
+      "toCell": 86,
+      "why": "Current installed Unity WorldGraph vertex2297 to9058 explicitly gives element529222, source cell543, skill184, empty criterion and destination227279108. Native interactive_elements gives gfx44035. Arrival86 is a reconstructed roleplay-walkable interior cell near the native reverse west exit70, retained by the server walkable catalogue. The graph exports no arrival cell. Display type-1 is the generic TeleportContent default, not a captured official type. No quest or class restriction is added."
     }
   ]
 }

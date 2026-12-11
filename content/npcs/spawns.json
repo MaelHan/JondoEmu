@@ -14729,7 +14729,7 @@
       "map": 226492929,
       "cell": 313,
       "orientation": 3,
-      "criterion": "Qa=2471&Qo>18700&Qo<18703",
+      "criterion": "(Qa=2471&Qo>18700&Qo<18703)|(Qa=2474|Qf=2474)",
       "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Supplemental cell is a native walkable reconstruction, not an official captured location."
     },
     {
@@ -14835,6 +14835,62 @@
       "orientation": 3,
       "criterion": "Qa=2473&Qo>18738&Qo<18831",
       "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6849,
+      "map": 227279874,
+      "cell": 389,
+      "orientation": 3,
+      "criterion": "(Qf=2473&Qa!2474&Qf!2474)|(Qa=2474&Qo<18741)",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6849,
+      "map": 227279874,
+      "cell": 429,
+      "orientation": 3,
+      "criterion": "Qa=2474&Qo>18741&Qo<18742",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 225185794,
+      "cell": 355,
+      "orientation": 3,
+      "criterion": "Qa=2474&Qo>18742&Qo<18747",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured. Revised from370 to adjacent native-walkable355 because actual layered loader proves collision with native NPC6847 at370 during the audience. Exact official cell is not captured."
+    },
+    {
+      "npc": 6849,
+      "map": 225185794,
+      "cell": 397,
+      "orientation": 3,
+      "criterion": "Qa=2474&Qo>18742&Qo<18747",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6930,
+      "map": 223087114,
+      "cell": 300,
+      "orientation": 3,
+      "criterion": "Qa=2474&Qo>18747&Qo<18749",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6931,
+      "map": 223085313,
+      "cell": 300,
+      "orientation": 3,
+      "criterion": "Qa=2474&Qo>18747&Qo<18749",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6849,
+      "map": 227279874,
+      "cell": 314,
+      "criterion": "Qf=2474",
+      "why": "Same-key authored visibility override of the existing derived placement. Captive403 and freed429 are exclusive active phases; preserve the original314 placement after2474completion. Prison cell relocation is a geometry-based reconstruction, not captured official placement.",
+      "orientation": 1
     }
   ]
 }

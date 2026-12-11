@@ -4200,6 +4200,126 @@
       "winMap": 227279874,
       "winCell": 417,
       "evidence": "DPLN10c71..75: four waves, each four species,3rounds apart. Native stats unchanged. Prison landing417 lies in native isolated walkable component389/403/417 adjacent to grille431; visual replay still required."
+    },
+    {
+      "map": 225185794,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7237,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7240,
+          "grade": 1
+        },
+        {
+          "monster": 7241,
+          "grade": 1
+        }
+      ],
+      "marks": -2474001,
+      "criterion": "Qa=2474&Qo>18744&Qo<18746",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6849,
+      "reply": 69439,
+      "solo": false,
+      "allies": [
+        {
+          "monster": 7231,
+          "grade": 1
+        },
+        {
+          "monster": 7234,
+          "grade": 1
+        },
+        {
+          "monster": 7235,
+          "grade": 1
+        }
+      ],
+      "alliesMustLive": false,
+      "evidence": "DPLN10d45 initiative:3Boufronde+2Blindur+Serpyn+Sanglirok+Malva;10d46/47 identify alliedSanglirok/Serpyn, plus nativeVitkour. Protection semantics require replay; guide does not establish forced loss on ally death."
+    },
+    {
+      "map": 225185794,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7237,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7240,
+          "grade": 1
+        },
+        {
+          "monster": 7241,
+          "grade": 1
+        }
+      ],
+      "marks": -2474001,
+      "criterion": "Qa=2474&Qo>18744&Qo<18746",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6850,
+      "reply": 69829,
+      "solo": false,
+      "allies": [
+        {
+          "monster": 7231,
+          "grade": 1
+        },
+        {
+          "monster": 7234,
+          "grade": 1
+        },
+        {
+          "monster": 7235,
+          "grade": 1
+        }
+      ],
+      "alliesMustLive": false,
+      "evidence": "DPLN10d45 initiative:3Boufronde+2Blindur+Serpyn+Sanglirok+Malva;10d46/47 identify alliedSanglirok/Serpyn, plus nativeVitkour. Protection semantics require replay; guide does not establish forced loss on ally death."
     }
   ]
 }
