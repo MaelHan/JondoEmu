@@ -36,6 +36,10 @@ public sealed class FrigostVaccinationQuestTests
             pipe.Session.State.CharacterLevel = 200;
             QuestEngine.LoadFrom(Character);
             var log = QuestEngine.Log!;
+            var mayor = QuestEngine.Book!.Of(613)!;
+            log.Restore(613, mayor.Steps.Last().Id, null, true);
+            Assert.True(await QuestEngine.StartAsync(pipe.Session, 649));
+            Assert.False(log.ObjectiveDone(4064));
 
             await Talk(pipe, 1251, Hospital, 7764);
             Assert.True(log.Active(Quest));
@@ -71,6 +75,7 @@ public sealed class FrigostVaccinationQuestTests
             var beforeKamas = pipe.Session.State.Kamas;
             await Talk(pipe, 1251, Hospital, 7797);
             Assert.True(log.Finished(Quest));
+            Assert.True(log.ObjectiveDone(4064));
             Assert.Equal(0, Equipment.HowMany(11204));
             Assert.Equal(1, Equipment.HowMany(11198));
             Assert.True(pipe.Session.State.Experience > beforeXp);
