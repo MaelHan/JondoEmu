@@ -62006,6 +62006,76 @@
       ],
       "why": "The Helías P. Goff agent of [-58,-69] (54162757). His own line is the one the client gives him, «Si piensas que te voy a dejar utilizar mi transportador estás muy equivocado...» (7706), with «Hasta luego.» (7846). In «El último de nosotros» (2486): «Estoy buscando a alguien.» (72347) → «Te responderé que alguien te ha encontrado... te siguen.» (53963); «Felicitarle por su astucia y pedirle a Cornelia que describa al extraño encapuchado.» (72346) → «Recuerdo a esa persona... Se fue por el pasaje hacia La Cuna de Alma para tomar el transportador.» (53964); «Gracias, ¡hasta luego!» (72345) does 18919 («Sigue con el rastreo»). Dofus pour les noobs («Les derniers d'entre nous»): «parlez à l'Agent de la compagnie Asfog et Fils pour savoir s'il a aperçu un individu encapuchonné … Il est parti vers le berceau d'Alma pour prendre le transporteur»."
     },
+    {
+      "npc": 1286,
+      "map": 54167842,
+      "opening": 7706,
+      "openings": [
+        {
+          "criterion": "Qf=619&Qf=620",
+          "message": 8145
+        }
+      ],
+      "lines": [
+        {
+          "message": 8145,
+          "choices": [
+            {
+              "reply": 8136,
+              "criterion": "Qf=619&Qf=620&Qf=621",
+              "teleport": 54168407
+            },
+            {
+              "reply": 7846
+            }
+          ]
+        },
+        {
+          "message": 7706,
+          "choices": [
+            {
+              "reply": 7846
+            }
+          ]
+        }
+      ],
+      "why": "Restore the existing carrier stop for the Fields of Ice and Tears of Ouronigride."
+    },
+    {
+      "npc": 1286,
+      "map": 54168407,
+      "opening": 7706,
+      "openings": [
+        {
+          "criterion": "Qf=619&Qf=620",
+          "message": 8145
+        }
+      ],
+      "lines": [
+        {
+          "message": 8145,
+          "choices": [
+            {
+              "reply": 8133,
+              "criterion": "Qf=619&Qf=620",
+              "teleport": 54167842
+            },
+            {
+              "reply": 7846
+            }
+          ]
+        },
+        {
+          "message": 7706,
+          "choices": [
+            {
+              "reply": 7846
+            }
+          ]
+        }
+      ],
+      "why": "Restore the existing carrier stop for the Fields of Ice and Tears of Ouronigride."
+    },
   {
       "npc": 1286,
       "map": 54161738,
