@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **56%** | 31/55 |
+| Pandala Island | `██████░░░░` **58%** | 32/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `███████░░░` **69%** | 11/16 |
-| **All quests** | **45.2%** | **894/1976** |
+| **All quests** | **45.3%** | **895/1976** |
+
+**Pandala Island (11 December 2026): 32/55 (58%).** Quest 2171 (Cent kamas pour un Kwapa) was accepted from the Akwadala notice in an isolated native client. Real combat victories credited all four sets of 25 monsters. The final reward was 3,971,945 XP and 20,000 kamas. The level 200 test character had boosted combat statistics, a prepared prerequisite, and test fast travel. The four counters were earned in combat.
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
