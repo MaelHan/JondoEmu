@@ -1,5 +1,45 @@
 # Valonia native quest validation
 
+## Quest 2473 — native validation on 11 December 2026
+
+All 19 objectives were completed through the native client. The independent proof records the ordered objective packets, original amulet retention, item transfers, enemy identities and deaths, actual fight results, final reward and a fresh repeat with no payment.
+
+Quest reward: **2,526,971 XP, 39,880 kamas, 5 × 27436 and 5 × 27437**. The final combat contributes 7,006,608 XP and 24,576 kamas separately. Native gain notices corroborate the quest-only amounts. Repeat delta: `[0, 0, 0, 0]`.
+
+| Encounter | Native enemies | Waves | Combat XP | Combat kamas |
+| --- | ---: | ---: | ---: | ---: |
+| tavern-one | 1 | 1 | 8029921 | 1536 |
+| tavern-two | 2 | 1 | 10217970 | 3360 |
+| fungi | 8 | 1 | 2919419 | 7680 |
+| waterfall | 2 | 1 | 8758260 | 2880 |
+| prison | 16 | 4 | 7006608 | 24576 |
+
+### Preserved failure and bounded replay
+
+The first attempt exposed a real content defect: two choices completed objective 18725 before the ordinary reply binding could debit ten beers. Those two premature completion fields were removed. Real NpcHandler regression tests cover missing, exact and surplus quantities for both choices. The failed checkpoint and NativeRun remain immutable and earn no quest credit.
+
+Before the new acceptance, two native QA commands forgot only quest 2473 and returned the same character to the Bastion exit. The fixture comparison preserves every other quest, item, statistic and original object UID. The ten beers had already been bought normally for 5,000 kamas in the failed attempt; they were retained through preparation and debited by the fresh native dialogue. The proof explicitly records this quest reset and does not claim an uninterrupted first attempt.
+
+The prison encounter contains four separately audited waves of four original enemies. Every birth, wave transition and actual death is bound to the same fight. The V11 same-map WinCell fix places the winner inside the cage; it was published separately before this content selection.
+
+### Runtime, evidence and limits
+
+Runtime V11 passed its normal four-assembly gate: **8,492/8,492**. External quest content was applied and reloaded separately with exact Source/Live receipts. This selected public projection was compiled independently from the public baseline and passes **46/46** targeted checks, including 6 real NPC reply cases. Existing played-content selectors are preserved.
+
+The traffic file rotated during quest 2473. An exact retained generation of 33,589,925 bytes plus verified append-only current bytes preserves every original offset. The character, server, client, session and TCP identity are unchanged. The checkpoint migration preserves seventeen prior native events and changes only its two log-location fields plus the explicit capture reference. This is a recording continuation, not a new game session.
+
+The preceding quest-2473 QA reset and its paid beer provenance remain explicit. No unavailable or forged duplicate reply was submitted; repeat protection is measured through the actual native availability and unchanged state.
+
+- Supplemental dialogue edges, some placements and arrival cells are explicit reconstructions.
+- Beer is purchased through the actual shop UI; no item fixture is supplied.
+- Repeat observation is the unavailable completed Malva encounter in the cage phase, without a forged reply.
+- No forged or unavailable duplicate reply was submitted; repeat protection is measured by native availability and unchanged state.
+
+[Sanitized native proof](proofs/valonia-2473-20261211.json).
+
+Selected public validation report SHA-256: `9c1ac109247a81009551c964e6f352e2fbf03d44b6dec87d05133522f65751b3`. TRX SHA-256: `43e9619a05a9bdb19c2d64002c63c584dd22d95ecfa5ae1cfdda3f880f8af5cc`.
+
+
 Latest update: 11 December 2026. Displayed times use Europe/Paris.
 
 **New native validation: 2472 (+1). Valonia 7/16 (44%); project 889/1976 (45.0%).**
