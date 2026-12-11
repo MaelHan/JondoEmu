@@ -6180,6 +6180,9 @@
   {"file":"npcs/dialogues.json","npc":2008,"map":112460048,"line":15157,"reply":17821},
   {"file":"npcs/dialogues.json","npc":2008,"map":112460048,"line":15157,"reply":17822}
   ],
+  "1311": [
+  {"file":"quests/objectives.json","_list":"bindings","quest":1311,"objective":7172,"kind":"beat","monster":3397}
+  ],
   "1316": [
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16951},
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16953},

@@ -20199,6 +20199,7 @@
     },
     {"quest": 701, "objective": 4544, "kind": "order", "afterObjectives": [4543], "why": "Record the exit where the dungeon places the winners after capturing the Kolosso."},
     {"quest": 694, "objective": 4523, "kind": "quests", "quests": [701], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4524, "kind": "quests", "quests": [702], "why": "The city commission records a completed capture mission."}
+    {"quest": 694, "objective": 4524, "kind": "quests", "quests": [702], "why": "The city commission records a completed capture mission."},
+    {"quest": 1311, "objective": 7172, "kind": "beat", "monster": 3397, "fightMaps": [109576707], "why": "The repeat must be won in this dungeon boss encounter."}
   ]
 }

@@ -2085,6 +2085,7 @@
   "autoGroup": 1
  },
  "70": {
+  "admissionQuest": 1311,
   "name": "Laboratorio de Nileza",
   "minLevel": 190,
   "optimalLevel": 200,
