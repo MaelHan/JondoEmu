@@ -696,6 +696,8 @@ played through.
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
+**Valonia QA (11 December 2026) — 15/16 completed in the native client.** Quest 2480, Une dernière volonté, was completed and its one-time payout verified on the local QA build. The table counts the 14 validated quests available on this branch. See the [2480 native validation](docs/valonia-2480-native-validation.md).
+
 **Valonia native validation (11 December 2026): 14/16 (87.5%).** Quest 2479, Par l’héritage qui vous lie, completed all 33 objectives in the native client. The final payout was 2,624,999 XP, 43,980 kamas and three each of items 25182 and 22203. Returning to Nascherite yielded no duplicate payout. See the [2479 native validation](docs/valonia-2479-native-validation.md), [2478 native validation](docs/valonia-2478-native-validation.md), [2482 validation](docs/valonia-2482-native-validation.md) and [earlier Valonia results](docs/valonia-quest-validation.md).
 
 **Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
