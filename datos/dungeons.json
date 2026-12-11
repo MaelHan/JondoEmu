@@ -1829,6 +1829,7 @@
   "autoGroup": 1
  },
  "60": {
+  "admissionQuest": 692,
   "name": "Cavernas de Tejossus",
   "minLevel": 180,
   "optimalLevel": 190,

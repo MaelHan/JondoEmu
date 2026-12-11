@@ -4395,6 +4395,9 @@
   "691": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":59,"bossRoom":62919680,"room":62920704}
   ],
+  "692": [
+  {"file":"quests/objectives.json","_list":"bindings","quest":692,"objective":4515,"kind":"beat","monster":2986}
+  ],
   "693": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":61,"bossRoom":62135816,"room":62136840}
   ],

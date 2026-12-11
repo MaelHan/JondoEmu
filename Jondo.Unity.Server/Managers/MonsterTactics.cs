@@ -1373,10 +1373,15 @@ namespace Jondo.Unity.Server.Managers
         }
 
         private static double Worth(Spell spell, Fighter monster, Fighter enemy)
-            // Nothing gets through an invulnerability: a blow at the Bear-Man of «Woodcutters in
-            // Distress» (state 56) was weighed at its full damage, with a kill on top, and Artand
-            // spent every turn on it instead of casting the spell that takes the state off.
-            => SpellStates.IsInvulnerable(enemy) || !spell.DamagesByMask(monster, enemy) ? 0 : WorthOfBlow(Blow(spell, monster, enemy), enemy);
+        {
+            // An opponent's summon must strike the Kolosso to trigger its vulnerability.
+            if (monster.EsInvocado && monster.TeamId != enemy.TeamId && enemy.MonsterId == 2986
+                && enemy.Buffs.TieneEstado(56) && spell.Damage > 0 && spell.DamagesByMask(monster, enemy))
+                return 150;
+
+            return SpellStates.IsInvulnerable(enemy) || !spell.DamagesByMask(monster, enemy)
+                ? 0 : WorthOfBlow(Blow(spell, monster, enemy), enemy);
+        }
 
         private static double WorthOfBlow(double blow, Fighter enemy)
         {
