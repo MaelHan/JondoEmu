@@ -4808,6 +4808,221 @@
     {"npc": 1393, "map": 54164293, "reply": 38846, "criterion": "Qa=2017&PO=19955&Qo=14344", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5334, "grade": 0}, {"monster": 5335, "grade": 0}, {"monster": 5336, "grade": 0}, {"monster": 5337, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
     {"npc": 4534, "map": 194775048, "reply": 38853, "criterion": "Qa=2017&PO=19955&Qo=14349", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5332, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
     {"npc": 4497, "map": 54168390, "reply": 38865, "criterion": "Qa=2017&PO=19955&Qo=14353", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5338, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
-    {"npc": 2070, "map": 56885760, "reply": 17744, "criterion": "Qa=1288&Qo>7448&Qo<7449", "monsters": [{"monster": 3439, "grade": 0}, {"monster": 3439, "grade": 0}], "why": "Confront the two native gas creatures in the pipe cavern."}
+    {"npc": 2070, "map": 56885760, "reply": 17744, "criterion": "Qa=1288&Qo>7448&Qo<7449", "monsters": [{"monster": 3439, "grade": 0}, {"monster": 3439, "grade": 0}], "why": "Confront the two native gas creatures in the pipe cavern."},
+    {
+      "npc": 7008,
+      "map": 224921604,
+      "reply": 70025,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7320,
+          "grade": 0
+        },
+        {
+          "monster": 7321,
+          "grade": 0
+        },
+        {
+          "monster": 7321,
+          "grade": 0
+        },
+        {
+          "monster": 7322,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2479&Qo>18879&Qo<18880",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Four native templates reconstructed from encounter description. FrozenV11 actual-start probe confirms one player plus an equipped native companion; a second player is rejected. No engine patch required."
+    },
+    {
+      "npc": 7009,
+      "map": 224922626,
+      "reply": 70063,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7264,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2479&Qo>18892&Qo<18893",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6976,
+      "map": 224920580,
+      "reply": 69902,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7270,
+          "grade": 0
+        },
+        {
+          "monster": 7269,
+          "grade": 0
+        },
+        {
+          "monster": 7267,
+          "grade": 0
+        }
+      ],
+      "waves": [
+        {
+          "turns": 2,
+          "monsters": [
+            {
+              "monster": 7270,
+              "grade": 0
+            },
+            {
+              "monster": 7268,
+              "grade": 0
+            },
+            {
+              "monster": 7267,
+              "grade": 0
+            }
+          ]
+        },
+        {
+          "turns": 2,
+          "monsters": [
+            {
+              "monster": 7268,
+              "grade": 0
+            },
+            {
+              "monster": 7269,
+              "grade": 0
+            },
+            {
+              "monster": 7267,
+              "grade": 0
+            }
+          ]
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7265,
+          "grade": 0
+        }
+      ],
+      "alliesMustLive": true,
+      "winMap": 224921606,
+      "winCell": 315,
+      "criterion": "Qa=2479&Qo>18897&Qo<18898",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Three waves of three native ritualists, two-round intervals. Ally control/death rules and map variant return are reconstructed and require runtime/native review."
+    },
+    {
+      "npc": 6844,
+      "map": 224921606,
+      "reply": 69907,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7266,
+          "grade": 0
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7265,
+          "grade": 0
+        }
+      ],
+      "alliesMustLive": true,
+      "criterion": "Qa=2479&Qo>18898&Qo<18899",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Ally control/death rule remains inferred; native spell/stat profiles unchanged."
+    },
+    {
+      "map": 224788995,
+      "element": 529452,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7310,
+          "grade": 0
+        },
+        {
+          "monster": 7306,
+          "grade": 0
+        },
+        {
+          "monster": 7306,
+          "grade": 0
+        },
+        {
+          "monster": 7307,
+          "grade": 0
+        },
+        {
+          "monster": 7307,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2479&PO!27793&Qo>18901&Qo<18902",
+      "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m214.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
+    },
+    {
+      "map": 224788993,
+      "element": 529451,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7311,
+          "grade": 0
+        },
+        {
+          "monster": 7308,
+          "grade": 0
+        },
+        {
+          "monster": 7308,
+          "grade": 0
+        },
+        {
+          "monster": 7309,
+          "grade": 0
+        },
+        {
+          "monster": 7309,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2479&PO!27794&Qo>18901&Qo<18903",
+      "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m220.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
+    },
+    {
+      "map": 223086337,
+      "element": 529585,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7317,
+          "grade": 0
+        },
+        {
+          "monster": 7318,
+          "grade": 0
+        },
+        {
+          "monster": 7318,
+          "grade": 0
+        },
+        {
+          "monster": 7319,
+          "grade": 0
+        },
+        {
+          "monster": 7319,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2479&PO!27795&Qo>18901&Qo<18904",
+      "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m227.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
+    }
   ]
 }

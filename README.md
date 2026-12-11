@@ -662,8 +662,8 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
-| **All quests** | **46.1%** | **910/1976** |
+| Archipelago of Valonia | `█████████░` **87.5%** | 14/16 |
+| **All quests** | **46.1%** | **911/1976** |
 
 **Pandala Island (11 December 2026): 45/55 (82%).** Quest 2200 (Hand in Hand) was completed. The native client verified the repaired brewing machine, brewed beer, and carried the restored quest through Pandawa's conversation with Keltra, the pilgrim prerequisite and the final reply. The rewards were 5,249,999 XP and 87,960 kamas. Routine materials were prepared on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
@@ -696,7 +696,7 @@ played through.
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
-**Valonia native validation (11 December 2026): 13/16 (81.3%).** Project coverage is **904/1976 (45.7%)**. Quest 2478, La graine de la révolte, now completes all eighteen objectives in the native client, including the archive documents, book handover, Bibliophiles and Rathrosk fights, Arthodan scene and actual elixir use before Karon. Its isolated payout is 2,624,999 XP, 43,980 kamas, one item 27718 and five each of items 27397 and 27399. A real Lance exit and return awards nothing further. See the [2478 native validation](docs/valonia-2478-native-validation.md) and the earlier [2482 validation](docs/valonia-2482-native-validation.md); earlier results remain in the [Valonia report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 14/16 (87.5%).** Quest 2479, Par l’héritage qui vous lie, completed all 33 objectives in the native client. The final payout was 2,624,999 XP, 43,980 kamas and three each of items 25182 and 22203. Returning to Nascherite yielded no duplicate payout. See the [2479 native validation](docs/valonia-2479-native-validation.md), [2478 native validation](docs/valonia-2478-native-validation.md), [2482 validation](docs/valonia-2482-native-validation.md) and [earlier Valonia results](docs/valonia-quest-validation.md).
 
 **Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 

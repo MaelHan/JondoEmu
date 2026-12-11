@@ -3160,6 +3160,29 @@
       "why": "Quest2478 ordinary native navigation: current Unity world-graph.asset from 226493953 to 226494977, element529160, cell164, skill184. Native criterion '(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)'; repeated identical OR clauses reduce to 'Qa=2478|Qf=2478'. Arrival cell464 is reconstructed as a native-walkable cell nearest the destination reverse exit462; not claimed as a captured official landing. Default generic passage type-1. No quest flag or inventory change."
     },
     {"map": 54165827, "element": 516355, "cell": 215, "gfx": 45467, "type": 0, "skill": 114, "toMap": 194775048, "toCell": 451, "criterion": "Qa=2017&PO=19955&Qo>14345", "why": "Enter the native mine doorway only after Xa sends Dundivad."},
-    {"map": 194776072, "element": 516357, "cell": 228, "gfx": 44035, "type": 0, "skill": 114, "toMap": 194775048, "toCell": 361, "criterion": "Qa=2017&PO=19955&Qo>14345", "why": "Enter the native mine doorway only after Xa sends Dundivad."}
+    {"map": 194776072, "element": 516357, "cell": 228, "gfx": 44035, "type": 0, "skill": 114, "toMap": 194775048, "toCell": 361, "criterion": "Qa=2017&PO=19955&Qo>14345", "why": "Enter the native mine doorway only after Xa sends Dundivad."},
+    {
+      "map": 223346688,
+      "element": 538653,
+      "cell": 424,
+      "gfx": 809477,
+      "type": -1,
+      "skill": 184,
+      "toMap": 227278848,
+      "toCell": 398,
+      "criterion": "OA=5922",
+      "why": "Native Brume entry on the route to quest2479 water source: current Unity world graph538653 cell424 skill184 to227278848, with native achievement criterion OA=5922 retained exactly. Graphic809477 has measured signed type-1 in9 observations. Arrival398 reconstructed on a native-walkable cell near reverse exit397; no official landing capture claimed. No achievement, quest, inventory or reward mutation."
+    },
+    {
+      "map": 226494979,
+      "element": 529161,
+      "cell": 242,
+      "gfx": 401266,
+      "type": -1,
+      "skill": 184,
+      "toMap": 226494977,
+      "toCell": 485,
+      "why": "Quest2478 ordinary native navigation: current Unity world-graph.asset from 226494979 to 226494977, element529161, cell242, skill184. Native criterion ''; repeated identical OR clauses reduce to ''. Arrival cell485 is reconstructed as a native-walkable cell nearest the destination reverse exit541; not claimed as a captured official landing. Default generic passage type-1. No quest flag or inventory change."
+    }
   ]
 }

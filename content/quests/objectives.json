@@ -19821,6 +19821,380 @@
     {"quest": 1288, "objective": 7449, "kind": "order", "afterObjectives": [7448], "why": "Fight both creatures after speaking to the engineers."},
     {"quest": 692, "objective": 4515, "kind": "beat", "monster": 2986, "fightMaps": [61868036], "why": "The repeat must be won in this dungeon boss encounter."},
     {"quest": 694, "objective": 4521, "kind": "quests", "quests": [699], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4522, "kind": "quests", "quests": [700], "why": "The city commission records a completed capture mission."}
+    {"quest": 694, "objective": 4522, "kind": "quests", "quests": [700], "why": "The city commission records a completed capture mission."},
+    {
+      "quest": 2479,
+      "objective": 18877,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6842,
+      "map": 225968897
+    },
+    {
+      "quest": 2479,
+      "objective": 18878,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "quest": 2479,
+      "objective": 18879,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6802,
+      "map": 224921604
+    },
+    {
+      "quest": 2479,
+      "objective": 18880,
+      "kind": "beat",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "map": 224921604,
+      "npc": 7008,
+      "monsters": [
+        7320,
+        7321,
+        7322
+      ],
+      "allMonsters": true,
+      "afterObjectives": [
+        18879
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18881,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6842,
+      "map": 224921604
+    },
+    {
+      "quest": 2479,
+      "objective": 18882,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6842,
+      "map": 225968897
+    },
+    {
+      "quest": 2479,
+      "objective": 18883,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6839,
+      "map": 224920576
+    },
+    {
+      "quest": 2479,
+      "objective": 18884,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 4325,
+      "map": 192414726
+    },
+    {
+      "quest": 2479,
+      "objective": 18885,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "quest": 2479,
+      "objective": 18886,
+      "kind": "use",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "item": 27797,
+      "afterObjectives": [
+        18885
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18887,
+      "kind": "click",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "map": 190582276,
+      "elements": [
+        {
+          "map": 190582276,
+          "element": 529527
+        }
+      ],
+      "afterObjectives": [
+        18886
+      ],
+      "stayOnMap": true,
+      "showsNpc": 4325
+    },
+    {
+      "quest": 2479,
+      "objective": 18888,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 4325,
+      "map": 190582276
+    },
+    {
+      "quest": 2479,
+      "objective": 18889,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6980,
+      "map": 224921602
+    },
+    {
+      "quest": 2479,
+      "objective": 18890,
+      "kind": "click",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "map": 224920576,
+      "elements": [
+        {
+          "map": 224920576,
+          "element": 529582
+        }
+      ],
+      "afterObjectives": [
+        18889
+      ],
+      "gives": [
+        {
+          "item": 27798,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true
+    },
+    {
+      "quest": 2479,
+      "objective": 18891,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 4325,
+      "map": 192414726
+    },
+    {
+      "quest": 2479,
+      "objective": 18892,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 2014,
+      "map": 224921602
+    },
+    {
+      "quest": 2479,
+      "objective": 18893,
+      "kind": "order",
+      "why": "The native Godefon victory counts after the preceding prison objective.",
+      "map": 224922626,
+      "afterObjectives": [
+        18892
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18894,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 7009,
+      "map": 224922626
+    },
+    {
+      "quest": 2479,
+      "objective": 18895,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6309,
+      "map": 217318404
+    },
+    {
+      "quest": 2479,
+      "objective": 18896,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6975,
+      "map": 212731910
+    },
+    {
+      "quest": 2479,
+      "objective": 18897,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6841,
+      "map": 224920580
+    },
+    {
+      "quest": 2479,
+      "objective": 18898,
+      "kind": "beat",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "map": 224920580,
+      "npc": 6976,
+      "monsters": [
+        7267,
+        7268,
+        7269,
+        7270
+      ],
+      "allMonsters": true,
+      "afterObjectives": [
+        18897
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18899,
+      "kind": "order",
+      "why": "The native weakened sentinel victory counts after the preceding ritual objective.",
+      "map": 224921606,
+      "afterObjectives": [
+        18898
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18900,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6841,
+      "map": 224919558
+    },
+    {
+      "quest": 2479,
+      "objective": 18901,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18902,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "anyOrder": true,
+      "afterObjectives": [
+        18901
+      ],
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18903,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "anyOrder": true,
+      "afterObjectives": [
+        18901
+      ],
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18904,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "anyOrder": true,
+      "afterObjectives": [
+        18901
+      ],
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18905,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "anyOrder": true,
+      "afterObjectives": [
+        18901
+      ],
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18906,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "anyOrder": true,
+      "afterObjectives": [
+        18901
+      ],
+      "npc": 6974,
+      "map": 217057284
+    },
+    {
+      "quest": 2479,
+      "objective": 18907,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6309,
+      "map": 217318404,
+      "afterObjectives": [
+        18902,
+        18903,
+        18904,
+        18905,
+        18906
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18908,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6841,
+      "map": 224919558,
+      "afterObjectives": [
+        18907
+      ]
+    },
+    {
+      "quest": 2479,
+      "objective": 18909,
+      "kind": "order",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "npc": 6922,
+      "map": 226494979,
+      "afterObjectives": [
+        18877,
+        18878,
+        18879,
+        18880,
+        18881,
+        18882,
+        18883,
+        18884,
+        18885,
+        18886,
+        18887,
+        18888,
+        18889,
+        18890,
+        18891,
+        18892,
+        18893,
+        18894,
+        18895,
+        18896,
+        18897,
+        18898,
+        18899,
+        18900,
+        18901,
+        18902,
+        18903,
+        18904,
+        18905,
+        18906,
+        18907,
+        18908
+      ]
+    }
   ]
 }

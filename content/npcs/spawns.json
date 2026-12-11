@@ -15556,6 +15556,238 @@
     {"npc": 2070, "map": 56885760, "cell": 300, "orientation": 1, "criterion": "Qa=1288&Qo>7448&Qo<7449", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2070, "map": 56885760, "cell": 301, "orientation": 1, "criterion": "Qa=1288&Qo>7448&Qo<7449", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 1286, "map": 56885760, "cell": 257, "orientation": 1, "criterion": "Qa=1288&Qo>7449&Qo<7452", "why": "Native quest actor on this map. Exact placement cell inferred."},
-    {"npc": 2062, "map": 54533137, "cell": 312, "orientation": 1, "criterion": "Qa=1288&Qo>7452&Qo<7454", "why": "Native quest actor on this map. Exact placement cell inferred."}
+    {"npc": 2062, "map": 54533137, "cell": 312, "orientation": 1, "criterion": "Qa=1288&Qo>7452&Qo<7454", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {
+      "npc": 6843,
+      "map": 226494979,
+      "cell": 313,
+      "orientation": 1,
+      "criterion": "Qf=2478&Qa!2479&Qf!2479",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6901,
+      "map": 223346946,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18877&Qo<18878",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6901,
+      "map": 223347463,
+      "cell": 338,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18877&Qo<18878",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6901,
+      "map": 223350028,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18877&Qo<18878",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6901,
+      "map": 224921604,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18878",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6802,
+      "map": 224921604,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18878&Qo<18881",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 7008,
+      "map": 224921604,
+      "cell": 316,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18879&Qo<18881",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6842,
+      "map": 224921604,
+      "cell": 313,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18880&Qo<18881",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6802,
+      "map": 225968897,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18881&Qo<18882",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6977,
+      "map": 192545798,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18884&Qo<18885",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6978,
+      "map": 192545798,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18884&Qo<18885",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6979,
+      "map": 224920576,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18884&Qo<18885",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 4325,
+      "map": 190582276,
+      "cell": 285,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18887&Qo<18888",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6980,
+      "map": 224921602,
+      "cell": 317,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18888&Qo<18892",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 4325,
+      "map": 224921602,
+      "cell": 312,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18891&Qo<18892",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 2014,
+      "map": 224921602,
+      "cell": 318,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18891&Qo<18892",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6984,
+      "map": 224921602,
+      "cell": 311,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18891&Qo<18892",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 7009,
+      "map": 224922626,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18892&Qo<18894",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6975,
+      "map": 212731910,
+      "cell": 317,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18895&Qo<18909",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6975,
+      "map": 224919558,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18896&Qo<18909",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6841,
+      "map": 224920580,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18896&Qo<18898",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6976,
+      "map": 224920580,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18897&Qo<18898",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6844,
+      "map": 224921606,
+      "cell": 315,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18898&Qo<18899",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6841,
+      "map": 224921606,
+      "cell": 314,
+      "orientation": 1,
+      "criterion": "Qa=2479&Qo>18898&Qo<18900",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture."
+    },
+    {
+      "npc": 6926,
+      "map": 226494979,
+      "cell": 317,
+      "orientation": 1,
+      "criterion": "(Qa=2479&Qo>18882)|Qf=2479",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture. Retained after2479: native next step3137 explicitly gathers the final two Forgelances around the same table; no departure is described for these four in2479. Future2480 scene lifecycle must refine this override when restored."
+    },
+    {
+      "npc": 6923,
+      "map": 226494979,
+      "cell": 312,
+      "orientation": 1,
+      "criterion": "(Qa=2479&Qo>18894)|Qf=2479",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture. Retained after2479: native next step3137 explicitly gathers the final two Forgelances around the same table; no departure is described for these four in2479. Future2480 scene lifecycle must refine this override when restored."
+    },
+    {
+      "npc": 6924,
+      "map": 226494979,
+      "cell": 318,
+      "orientation": 1,
+      "criterion": "(Qa=2479&Qo>18908)|Qf=2479",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture. Retained after2479: native next step3137 explicitly gathers the final two Forgelances around the same table; no departure is described for these four in2479. Future2480 scene lifecycle must refine this override when restored."
+    },
+    {
+      "npc": 6925,
+      "map": 226494979,
+      "cell": 324,
+      "orientation": 1,
+      "criterion": "(Qa=2479&Qo>18908)|Qf=2479",
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough. Placement inferred on verified native walkable cell, not an official capture. Retained after2479: native next step3137 explicitly gathers the final two Forgelances around the same table; no departure is described for these four in2479. Future2480 scene lifecycle must refine this override when restored."
+    },
+    {
+      "map": 226494979,
+      "npc": 6922,
+      "cell": 384,
+      "orientation": 1,
+      "why": "Quest2479 authored phase override of derived Nascherite6922 at its preserved cell384. Before acceptance only native intro template6843 is present; after acceptance6922 takes over. Native giver templates and future2479/2480 states retained. Prepared2478 scene on226494977 is untouched.",
+      "criterion": "Qa=2479|Qf=2479|Qa=2480|Qf=2480"
+    }
   ]
 }

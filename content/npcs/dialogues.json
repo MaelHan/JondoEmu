@@ -10532,139 +10532,415 @@
       "why": "The apple thieves loading the stolen crates near the sewer's entrance, from their own lines and replies, by Dofus pour les noobs («Flanquer une correction aux voleurs»): seen loading the crates (14170), told to go back to Astrub (31524) or mocked (31525), and the fight against three of them (npc_fights.json)."
     },
   {
-      "npc": 4325,
-      "map": 0,
-      "opening": 30709,
-      "openings": [
-        { "quest": 1960, "objective": 13942, "pending": 13943, "message": 30709 }
-      ],
-      "lines": [
-        {
-          "message": 30709,
-          "choices": [
-            { "reply": 37077, "next": 30710, "quest": 1960, "afterObjective": 13898, "beforeObjective": 13901 },
-            { "reply": 37391, "quest": 1960, "completes": 13943, "params": [[30, 13943]], "next": 30961, "afterObjective": 13942, "takes": 19661 },
-            { "reply": 37509, "quest": 1962, "completes": 13950, "params": [[30, 13950]], "next": 31066, "afterObjective": 13949 },
-            { "reply": 37517, "next": 31075, "quest": 1962, "afterQuest": true, "beforeQuest": 2192 },
-            { "reply": 37082, "next": 30711, "quest": 1424, "afterObjectives": [7907, 7908, 7909, 7910, 7911, 7912], "beforeObjective": 7913, "criterion": "Qf=1962" },
-            { "reply": 37078 }
-          ]
-        },
-        {
-          "message": 30710,
-          "choices": [
-            { "reply": 37387, "next": 30957 }
-          ]
-        },
-        {
-          "message": 30957,
-          "choices": [
-            { "reply": 37386, "next": 30959 },
-            { "reply": 37385, "quest": 1960, "completes": 13901, "params": [[30, 13901]], "next": 30960 },
-            { "reply": 37388 }
-          ]
-        },
-        {
-          "message": 30959,
-          "choices": [
-            { "reply": 37385, "quest": 1960, "completes": 13901, "params": [[30, 13901]], "next": 30960 }
-          ]
-        },
-        {
-          "message": 30960,
-          "choices": [
-            { "reply": 37384 }
-          ]
-        },
-        {
-          "message": 30961,
-          "choices": [
-            { "reply": 37390, "quest": 1960, "completes": 13944, "params": [[30, 13944]], "next": 30953 }
-          ]
-        },
-        {
-          "message": 30953,
-          "choices": [
-            { "reply": 37380, "next": 30954 }
-          ]
-        },
-        {
-          "message": 30954,
-          "choices": [
-            { "reply": 37382, "next": 30955 }
-          ]
-        },
-        {
-          "message": 30955,
-          "choices": [
-            { "reply": 37383, "next": 30956 }
-          ]
-        },
-        {
-          "message": 30956,
-          "choices": [
-            { "reply": 37381 }
-          ]
-        },
-        {
-          "message": 31066,
-          "choices": [
-            { "reply": 37508, "next": 31067 },
-            { "reply": 37507, "next": 31067 },
-            { "reply": 55386 }
-          ]
-        },
-        {
-          "message": 31067,
-          "choices": [
-            { "reply": 37506, "next": 31068 }
-          ]
-        },
-        {
-          "message": 31068,
-          "choices": [
-            { "reply": 37505, "next": 31069 }
-          ]
-        },
-        {
-          "message": 31069,
-          "choices": [
-            { "reply": 37504, "startsQuest": 2192, "params": [[34, 2192]] }
-          ]
-        },
-        {
-          "message": 31075,
-          "choices": [
-            { "reply": 37518, "startsQuest": 2192, "params": [[34, 2192]] }
-          ]
-        },
-        {
-          "message": 30711,
-          "choices": [
-            { "reply": 37081, "next": 30712 }
-          ]
-        },
-        {
-          "message": 30712,
-          "choices": [
-            { "reply": 37080, "next": 30713 }
-          ]
-        },
-        {
-          "message": 30713,
-          "choices": [
-            { "reply": 37079, "quest": 1424, "completes": 7913, "params": [[30, 7913]], "gives": 14571, "next": 30714 }
-          ]
-        },
-        {
-          "message": 30714,
-          "choices": [
-            { "reply": 37078 }
-          ]
-        }
-      ],
-      "why": "Fallanster, head of the Council of Astrub, in the council chamber upstairs (Dofus pour les noobs: «Empruntez donc les escaliers situés derrière Archie»). «Ça sent le gaz»: his welcome (30710), a neutral envoy for the Strubian rats (30957), the toxic fumes in the mines (30959), and «Estoy dispuesto a parlamentar con el jefe de las ratas.» (13901, 30960). Back with Rathrosk: «Te presento a Rathrosk.» (13943) shows him a squirrel (30961), «pedirle que se transforme» (13944) a dragon (30953); the summary (30954), the legend (30955) and Aisling at the library (30956). «Balade en forêt»: «Hablarle de la emboscada de los pandikazes» (13950); the support of the daimyo Hikomi (31066), the sacred place on Pandala (31067), the sealed message (31068, 31069, the line «Le réceptacle des Dofus» names). Put off for later, «Mencionar un viaje a la isla de Pandala» takes it up again (31075). «¡Huele a podrido en el reino de Amakna!» (Rotten Business in Amakna, Dofus pour les noobs) (1424), once the six signers are questioned and «Paseo por el bosque» (1962) is over («Pour continuer la quête, vous devez avoir terminé la quête Balade en forêt»): «¿Qué puedes contarme del edicto de Vhelika?» (37082) gets why Astrub refused (30711), «¿Qué sabes sobre el debate entre los dirigentes?» (37081) the speakers reciting like actors and the symbols (30712), «¿Puedes describir esos símbolos?» (37080) a sun or an eye (30713), «Pues podría ser el caso.» (37079) is 7913 and hands his seal (14571) for Hal Ylanza (30714), «Gracias. Hasta luego.» (37078)."
-    },
+    "npc": 4325,
+    "map": 0,
+    "opening": 30709,
+    "openings": [
+      {
+        "quest": 2479,
+        "objective": 18883,
+        "pending": 18884,
+        "message": 30709
+      },
+      {
+        "quest": 2479,
+        "objective": 18890,
+        "pending": 18891,
+        "message": 30709
+      },
+      {
+        "quest": 1960,
+        "objective": 13942,
+        "pending": 13943,
+        "message": 30709
+      }
+    ],
+    "lines": [
+      {
+        "message": 30709,
+        "choices": [
+          {
+            "reply": 37077,
+            "next": 30710,
+            "quest": 1960,
+            "afterObjective": 13898,
+            "beforeObjective": 13901
+          },
+          {
+            "reply": 37391,
+            "quest": 1960,
+            "completes": 13943,
+            "params": [
+              [
+                30,
+                13943
+              ]
+            ],
+            "next": 30961,
+            "afterObjective": 13942,
+            "takes": 19661
+          },
+          {
+            "reply": 37509,
+            "quest": 1962,
+            "completes": 13950,
+            "params": [
+              [
+                30,
+                13950
+              ]
+            ],
+            "next": 31066,
+            "afterObjective": 13949
+          },
+          {
+            "reply": 37517,
+            "next": 31075,
+            "quest": 1962,
+            "afterQuest": true,
+            "beforeQuest": 2192
+          },
+          {
+            "reply": 37082,
+            "next": 30711,
+            "quest": 1424,
+            "afterObjectives": [
+              7907,
+              7908,
+              7909,
+              7910,
+              7911,
+              7912
+            ],
+            "beforeObjective": 7913,
+            "criterion": "Qf=1962"
+          },
+          {
+            "reply": 37078
+          },
+          {
+            "reply": 69963,
+            "quest": 2479,
+            "next": 52163,
+            "afterObjective": 18883,
+            "beforeObjective": 18884
+          },
+          {
+            "reply": 70004,
+            "quest": 2479,
+            "next": 52204,
+            "afterObjective": 18890,
+            "beforeObjective": 18891,
+            "holds": 27798
+          }
+        ]
+      },
+      {
+        "message": 30710,
+        "choices": [
+          {
+            "reply": 37387,
+            "next": 30957
+          }
+        ]
+      },
+      {
+        "message": 30957,
+        "choices": [
+          {
+            "reply": 37386,
+            "next": 30959
+          },
+          {
+            "reply": 37385,
+            "quest": 1960,
+            "completes": 13901,
+            "params": [
+              [
+                30,
+                13901
+              ]
+            ],
+            "next": 30960
+          },
+          {
+            "reply": 37388
+          }
+        ]
+      },
+      {
+        "message": 30959,
+        "choices": [
+          {
+            "reply": 37385,
+            "quest": 1960,
+            "completes": 13901,
+            "params": [
+              [
+                30,
+                13901
+              ]
+            ],
+            "next": 30960
+          }
+        ]
+      },
+      {
+        "message": 30960,
+        "choices": [
+          {
+            "reply": 37384
+          }
+        ]
+      },
+      {
+        "message": 30961,
+        "choices": [
+          {
+            "reply": 37390,
+            "quest": 1960,
+            "completes": 13944,
+            "params": [
+              [
+                30,
+                13944
+              ]
+            ],
+            "next": 30953
+          }
+        ]
+      },
+      {
+        "message": 30953,
+        "choices": [
+          {
+            "reply": 37380,
+            "next": 30954
+          }
+        ]
+      },
+      {
+        "message": 30954,
+        "choices": [
+          {
+            "reply": 37382,
+            "next": 30955
+          }
+        ]
+      },
+      {
+        "message": 30955,
+        "choices": [
+          {
+            "reply": 37383,
+            "next": 30956
+          }
+        ]
+      },
+      {
+        "message": 30956,
+        "choices": [
+          {
+            "reply": 37381
+          }
+        ]
+      },
+      {
+        "message": 31066,
+        "choices": [
+          {
+            "reply": 37508,
+            "next": 31067
+          },
+          {
+            "reply": 37507,
+            "next": 31067
+          },
+          {
+            "reply": 55386
+          }
+        ]
+      },
+      {
+        "message": 31067,
+        "choices": [
+          {
+            "reply": 37506,
+            "next": 31068
+          }
+        ]
+      },
+      {
+        "message": 31068,
+        "choices": [
+          {
+            "reply": 37505,
+            "next": 31069
+          }
+        ]
+      },
+      {
+        "message": 31069,
+        "choices": [
+          {
+            "reply": 37504,
+            "startsQuest": 2192,
+            "params": [
+              [
+                34,
+                2192
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 31075,
+        "choices": [
+          {
+            "reply": 37518,
+            "startsQuest": 2192,
+            "params": [
+              [
+                34,
+                2192
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 30711,
+        "choices": [
+          {
+            "reply": 37081,
+            "next": 30712
+          }
+        ]
+      },
+      {
+        "message": 30712,
+        "choices": [
+          {
+            "reply": 37080,
+            "next": 30713
+          }
+        ]
+      },
+      {
+        "message": 30713,
+        "choices": [
+          {
+            "reply": 37079,
+            "quest": 1424,
+            "completes": 7913,
+            "params": [
+              [
+                30,
+                7913
+              ]
+            ],
+            "gives": 14571,
+            "next": 30714
+          }
+        ]
+      },
+      {
+        "message": 30714,
+        "choices": [
+          {
+            "reply": 37078
+          }
+        ]
+      },
+      {
+        "message": 52163,
+        "choices": [
+          {
+            "reply": 69962,
+            "quest": 2479,
+            "next": 52164,
+            "afterObjective": 18883,
+            "beforeObjective": 18884
+          }
+        ]
+      },
+      {
+        "message": 52164,
+        "choices": [
+          {
+            "reply": 69961,
+            "quest": 2479,
+            "next": 52165,
+            "afterObjective": 18883,
+            "beforeObjective": 18884
+          }
+        ]
+      },
+      {
+        "message": 52165,
+        "choices": [
+          {
+            "reply": 69960,
+            "quest": 2479,
+            "next": 52166,
+            "afterObjective": 18883,
+            "beforeObjective": 18884
+          }
+        ]
+      },
+      {
+        "message": 52166,
+        "choices": [
+          {
+            "reply": 69959,
+            "quest": 2479,
+            "afterObjective": 18883,
+            "beforeObjective": 18884,
+            "completes": 18884,
+            "params": [
+              [
+                30,
+                18884
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52204,
+        "choices": [
+          {
+            "reply": 70003,
+            "quest": 2479,
+            "next": 52205,
+            "afterObjective": 18890,
+            "beforeObjective": 18891
+          }
+        ]
+      },
+      {
+        "message": 52205,
+        "choices": [
+          {
+            "reply": 70002,
+            "quest": 2479,
+            "afterObjective": 18890,
+            "beforeObjective": 18891,
+            "completes": 18891,
+            "params": [
+              [
+                30,
+                18891
+              ]
+            ],
+            "takes": 27798
+          }
+        ]
+      }
+    ],
+    "why": "Fallanster, head of the Council of Astrub, in the council chamber upstairs (Dofus pour les noobs: «Empruntez donc les escaliers situés derrière Archie»). «Ça sent le gaz»: his welcome (30710), a neutral envoy for the Strubian rats (30957), the toxic fumes in the mines (30959), and «Estoy dispuesto a parlamentar con el jefe de las ratas.» (13901, 30960). Back with Rathrosk: «Te presento a Rathrosk.» (13943) shows him a squirrel (30961), «pedirle que se transforme» (13944) a dragon (30953); the summary (30954), the legend (30955) and Aisling at the library (30956). «Balade en forêt»: «Hablarle de la emboscada de los pandikazes» (13950); the support of the daimyo Hikomi (31066), the sacred place on Pandala (31067), the sealed message (31068, 31069, the line «Le réceptacle des Dofus» names). Put off for later, «Mencionar un viaje a la isla de Pandala» takes it up again (31075). «¡Huele a podrido en el reino de Amakna!» (Rotten Business in Amakna, Dofus pour les noobs) (1424), once the six signers are questioned and «Paseo por el bosque» (1962) is over («Pour continuer la quête, vous devez avoir terminé la quête Balade en forêt»): «¿Qué puedes contarme del edicto de Vhelika?» (37082) gets why Astrub refused (30711), «¿Qué sabes sobre el debate entre los dirigentes?» (37081) the speakers reciting like actors and the symbols (30712), «¿Puedes describir esos símbolos?» (37080) a sun or an eye (30713), «Pues podría ser el caso.» (37079) is 7913 and hands his seal (14571) for Hal Ylanza (30714), «Gracias. Hasta luego.» (37078)."
+  },
   {
       "npc": 4415,
       "map": 0,
@@ -16374,70 +16650,186 @@
       "why": "The ecaflip rascal leading the gang at [8,-18], by «Une vie de milichien»: «another mangy cur» (26739), «go back where you came from» (26740), «we shall see» (26741: 12190), and the scared ouginak called to help (the fight)."
     },
   {
-      "npc": 6839,
-      "map": 0,
-      "opening": 51452,
-      "openings": [
-        { "after": 2470, "before": 1960, "message": 51794 }
-      ],
-      "lines": [
-        {
-          "message": 51452,
-          "choices": [
-            { "reply": 69040, "next": 51453, "beforeQuest": 2470 },
-            { "reply": 69080, "quest": 2470, "completes": 18691, "params": [[30, 18691]], "next": 51485 },
-            { "reply": 69514, "next": 51790 }
-          ]
-        },
-        {
-          "message": 51453,
-          "choices": [
-            { "reply": 69039, "next": 51454 }
-          ]
-        },
-        {
-          "message": 51454,
-          "choices": [
-            { "reply": 69041, "next": 51455 }
-          ]
-        },
-        {
-          "message": 51455,
-          "choices": [
-            { "reply": 69042, "startsQuest": 2470, "params": [[34, 2470]] }
-          ]
-        },
-        {
-          "message": 51485,
-          "choices": [
-            { "reply": 69079, "next": 51486 }
-          ]
-        },
-        {
-          "message": 51486,
-          "choices": [
-            { "reply": 69078, "next": 51791 }
-          ]
-        },
-        {
-          "message": 51791,
-          "choices": [
-            { "reply": 69516, "startsQuest": 1960, "params": [[34, 1960]] }
-          ]
-        },
-        {
-          "message": 51794,
-          "choices": [
-            { "reply": 69519, "startsQuest": 1960, "params": [[34, 1960]] }
-          ]
-        },
-        {
-          "message": 51790,
-          "choices": []
-        }
-      ],
-      "why": "Iván Dicta (Yvain Dykt), head of the Order of the Knights of Astrub, in the order's hall [4,-19] of the Council Tower, by «La routine anodine du chevalier citadin» (2470) of Dofus pour les noobs: the city's business going well (51452), «Demander à intégrer l'ordre», not yet (51453), a patrol with a seasoned forgelance (51454), sir André Scancio (51455); the patrol reported, counterfeit hydromel (51485: 18691), André's reward (51486), Archi first (51791, 51794). Astrub's first steps (51790)."
-    },
+    "npc": 6839,
+    "map": 0,
+    "opening": 51452,
+    "openings": [
+      {
+        "quest": 2479,
+        "objective": 18882,
+        "pending": 18883,
+        "message": 51452
+      },
+      {
+        "after": 2470,
+        "before": 1960,
+        "message": 51794
+      }
+    ],
+    "lines": [
+      {
+        "message": 51452,
+        "choices": [
+          {
+            "reply": 69040,
+            "next": 51453,
+            "beforeQuest": 2470
+          },
+          {
+            "reply": 69080,
+            "quest": 2470,
+            "completes": 18691,
+            "params": [
+              [
+                30,
+                18691
+              ]
+            ],
+            "next": 51485
+          },
+          {
+            "reply": 69514,
+            "next": 51790
+          },
+          {
+            "reply": 69958,
+            "quest": 2479,
+            "next": 52160,
+            "afterObjective": 18882,
+            "beforeObjective": 18883
+          }
+        ]
+      },
+      {
+        "message": 51453,
+        "choices": [
+          {
+            "reply": 69039,
+            "next": 51454
+          }
+        ]
+      },
+      {
+        "message": 51454,
+        "choices": [
+          {
+            "reply": 69041,
+            "next": 51455
+          }
+        ]
+      },
+      {
+        "message": 51455,
+        "choices": [
+          {
+            "reply": 69042,
+            "startsQuest": 2470,
+            "params": [
+              [
+                34,
+                2470
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51485,
+        "choices": [
+          {
+            "reply": 69079,
+            "next": 51486
+          }
+        ]
+      },
+      {
+        "message": 51486,
+        "choices": [
+          {
+            "reply": 69078,
+            "next": 51791
+          }
+        ]
+      },
+      {
+        "message": 51791,
+        "choices": [
+          {
+            "reply": 69516,
+            "startsQuest": 1960,
+            "params": [
+              [
+                34,
+                1960
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51794,
+        "choices": [
+          {
+            "reply": 69519,
+            "startsQuest": 1960,
+            "params": [
+              [
+                34,
+                1960
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51790,
+        "choices": []
+      },
+      {
+        "message": 52160,
+        "choices": [
+          {
+            "reply": 69957,
+            "quest": 2479,
+            "next": 52161,
+            "afterObjective": 18882,
+            "beforeObjective": 18883
+          }
+        ]
+      },
+      {
+        "message": 52161,
+        "choices": [
+          {
+            "reply": 69956,
+            "quest": 2479,
+            "next": 52162,
+            "afterObjective": 18882,
+            "beforeObjective": 18883
+          }
+        ]
+      },
+      {
+        "message": 52162,
+        "choices": [
+          {
+            "reply": 69955,
+            "quest": 2479,
+            "afterObjective": 18882,
+            "beforeObjective": 18883,
+            "completes": 18883,
+            "params": [
+              [
+                30,
+                18883
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "why": "Iván Dicta (Yvain Dykt), head of the Order of the Knights of Astrub, in the order's hall [4,-19] of the Council Tower, by «La routine anodine du chevalier citadin» (2470) of Dofus pour les noobs: the city's business going well (51452), «Demander à intégrer l'ordre», not yet (51453), a patrol with a seasoned forgelance (51454), sir André Scancio (51455); the patrol reported, counterfeit hydromel (51485: 18691), André's reward (51486), Archi first (51791, 51794). Astrub's first steps (51790)."
+  },
   {
       "npc": 6840,
       "map": 0,
@@ -25893,230 +26285,976 @@
       "why": "Captain Cryba, Brakmar's recruiter by the zaap [-26,37]: «L'appel de la cité sombre» (2430), the mirror of Tadora's. Dofus pour les noobs: the same three greetings by side, «Dans tous les cas, le même combat se lance», and the quest ends talking to her again, a neutral still having to see Oto Mustam [-25,33]. The sworn's «Dejarla trabajar e ir a saludar a Oto Mustam» and «Decidir ir a burlarte de Oto Mustam» do both talks (18440, 18441). INFERRED: «Sacar pecho» beside «¿Qué te ha parecido mi actuación?» for her own side."
     },
   {
-      "npc": 6309,
-      "map": 0,
-      "opening": 47058,
-      "openings": [
-        { "criterion": "Ps=2", "message": 47057 },
-        { "quest": 55, "pending": 1480, "message": 47076 },
-        { "quest": 56, "pending": 1481, "message": 47078 },
-        { "quest": 57, "pending": 1483, "message": 47080 },
-        { "quest": 58, "pending": 1484, "message": 47085 },
-        { "quest": 59, "pending": 1485, "message": 47087 },
-        { "quest": 60, "pending": 1486, "message": 47089 },
-        { "quest": 61, "pending": 1488, "message": 47103 },
-        { "quest": 318, "pending": 1192, "message": 47664 }
-      ],
-      "lines": [
-        {
-          "message": 47057,
-          "choices": [
-            { "reply": 62399, "next": 47066, "quest": 1424, "afterObjective": 7906, "beforeObjective": 7908 },
-            { "reply": 62386 }
-          ]
-        },
-        {
-          "message": 47058,
-          "choices": [
-            { "reply": 62399, "next": 47066, "quest": 1424, "afterObjective": 7906, "beforeObjective": 7908 },
-            { "reply": 62414, "next": 47075, "beforeQuest": 55, "criterion": "Ps=1" },
-            { "reply": 62416, "next": 47077, "quest": 55, "completes": 9602, "params": [[30, 9602]] },
-            { "reply": 62417, "next": 47078, "beforeQuest": 56, "criterion": "Qf=55" },
-            { "reply": 62419, "next": 47079, "quest": 56, "completes": 1482, "params": [[30, 1482]] },
-            { "reply": 62423, "next": 47080, "beforeQuest": 57, "criterion": "Qf=56" },
-            { "reply": 62425, "next": 47081, "quest": 57, "completes": 1483, "params": [[30, 1483]] },
-            { "reply": 62428, "next": 47082, "beforeQuest": 58, "criterion": "Qf=57" },
-            { "reply": 62435, "next": 47086, "beforeQuest": 59, "criterion": "Qf=58" },
-            { "reply": 62437, "next": 47088, "quest": 59, "completes": 9603, "params": [[30, 9603]] },
-            { "reply": 62439, "next": 47089, "beforeQuest": 60, "criterion": "Qf=59" },
-            { "reply": 62440, "next": 47090, "quest": 60, "afterObjective": 1486, "beforeObjective": 1487, "criterion": "PO=1878&PO!1895" },
-            { "reply": 62441, "next": 47091, "quest": 60, "completes": 1487, "params": [[30, 1487]], "takesAll": [1878, 1895], "criterion": "PO=1878&PO=1895" },
-            { "reply": 62393, "next": 47063, "criterion": "Ps=0" },
-            { "reply": 62396, "next": 47064, "beforeQuest": 710, "criterion": "Ps=1" },
-            { "reply": 62402, "next": 47071, "quest": 710, "afterObjective": 4582, "beforeObjective": 4583, "completes": 4583, "params": [[30, 4583]] },
-            { "reply": 62411, "next": 47071, "beforeQuest": 1317 },
-            { "reply": 62445, "next": 47103, "beforeQuest": 61, "criterion": "Qf=60" },
-            { "reply": 62447, "next": 47093, "quest": 61, "afterObjective": 1488, "beforeObjective": 9604, "completes": 9604, "params": [[30, 9604]], "criterion": "PO=1871" },
-            { "reply": 62449, "next": 47094, "quest": 61, "afterObjective": 9605, "beforeObjective": 9606, "completes": 9606, "params": [[30, 9606]], "criterion": "PO=1883" },
-            { "reply": 63319, "next": 47664, "beforeQuest": 318, "criterion": "Qf=333" },
-            { "reply": 62759, "next": 47665, "afterObjective": 2941, "beforeObjective": 1197, "quest": 318, "completes": 1197, "params": [[30, 1197]] }
-          ]
-        },
-        {
-          "message": 47063,
-          "choices": [
-            { "reply": 62390, "next": 47062, "takes": 44, "takesCount": 10, "swears": 1, "criterion": "Ps=0" },
-            { "reply": 62392 }
-          ]
-        },
-        {
-          "message": 47062,
-          "choices": [
-            { "reply": 62391, "next": 47076 }
-          ]
-        },
-        {
-          "message": 47066,
-          "choices": [
-            { "reply": 62398, "next": 47067 }
-          ]
-        },
-        {
-          "message": 47067,
-          "choices": [
-            { "reply": 62397, "quest": 1424, "completes": 7908, "params": [[30, 7908]] }
-          ]
-        },
-        {
-          "message": 47075,
-          "choices": [
-            { "reply": 62413, "next": 47076 }
-          ]
-        },
-        {
-          "message": 47076,
-          "choices": [
-            { "reply": 62412, "startsQuest": 55, "params": [[34, 55]] }
-          ]
-        },
-        {
-          "message": 47077,
-          "choices": [
-            { "reply": 62415 }
-          ]
-        },
-        {
-          "message": 47078,
-          "choices": [
-            { "reply": 62418, "startsQuest": 56, "params": [[34, 56]] }
-          ]
-        },
-        {
-          "message": 47079,
-          "choices": [
-            { "reply": 62421 }
-          ]
-        },
-        {
-          "message": 47080,
-          "choices": [
-            { "reply": 62422, "startsQuest": 57, "params": [[34, 57]] },
-            { "reply": 62425, "next": 47081, "quest": 57, "completes": 1483, "params": [[30, 1483]] }
-          ]
-        },
-        {
-          "message": 47081,
-          "choices": [
-            { "reply": 62424 }
-          ]
-        },
-        {
-          "message": 47082,
-          "choices": [
-            { "reply": 62427, "startsQuest": 58, "params": [[34, 58]], "next": 47083 }
-          ]
-        },
-        {
-          "message": 47083,
-          "choices": [
-            { "reply": 62426 }
-          ]
-        },
-        {
-          "message": 47085,
-          "choices": [
-            { "reply": 62432, "next": 47083 },
-            { "reply": 62431 }
-          ]
-        },
-        {
-          "message": 47086,
-          "choices": [
-            { "reply": 62438, "startsQuest": 59, "params": [[34, 59]], "next": 47087 },
-            { "reply": 62434, "next": 47087 }
-          ]
-        },
-        {
-          "message": 47087,
-          "choices": [
-            { "reply": 62436 }
-          ]
-        },
-        {
-          "message": 47088,
-          "choices": [
-            { "reply": 62436 }
-          ]
-        },
-        {
-          "message": 47089,
-          "choices": [
-            { "reply": 62442, "startsQuest": 60, "params": [[34, 60]] }
-          ]
-        },
-        {
-          "message": 47090,
-          "choices": [
-            { "reply": 62442 }
-          ]
-        },
-        {
-          "message": 47091,
-          "choices": [
-            { "reply": 62443 }
-          ]
-        },
-        {
-          "message": 47064,
-          "choices": [
-            { "reply": 63494, "next": 47065, "startsQuest": 710, "params": [[34, 710]] }
-          ]
-        },
-        {
-          "message": 47065,
-          "choices": []
-        },
-        {
-          "message": 47071,
-          "choices": [
-            { "reply": 62409, "next": 47074, "startsQuest": 1317, "params": [[34, 1317]] }
-          ]
-        },
-        {
-          "message": 47074,
-          "choices": []
-        },
-        {
-          "message": 47103,
-          "choices": [
-            { "reply": 62464, "startsQuest": 61, "params": [[34, 61]] }
-          ]
-        },
-        {
-          "message": 47093,
-          "choices": [
-            { "reply": 62446 }
-          ]
-        },
-        {
-          "message": 47094,
-          "choices": [
-            { "reply": 62448 }
-          ]
-        },
-        {
-          "message": 47664,
-          "choices": [
-            { "reply": 63323, "startsQuest": 318, "params": [[34, 318]] }
-          ]
-        },
-        {
-          "message": 47665,
-          "choices": []
-        }
-      ],
-      "why": "Amayiro, chief of Bonta's militia [-32,-57]. His template's greetings: «¡Dad la alerta! ¡Un demonio ha entrado en Bonta!» for a Brakmarian, with «Aprovechar el tumulto para huir.», and «Cuando se trata de defender los valores de Bonta...» for the rest. Seeing him is the neutral's last step of 2429 (18445, a hello). His militia quests (55 onwards) are not written yet. «¡Huele a podrido en el reino de Amakna!» (Rotten Business in Amakna, Dofus pour les noobs) (1424): «¿Qué puedes contarme del edicto de Vhelika?» (62399) gets his signature under Danathor's pressure and the headache (47066) -- also to a Brakmarian, before fleeing the alert (47057): the guide sets no alignment on it --, «Seguir escuchando.» (62398) the law for the citizens (47067) and «Hasta luego.» (62397) is 7908. Quest 55 «Entrenamiento con Tarche» (client data only (no Dofus pour les noobs page for «Entrenamiento con Tarche»)): «Pedir tu primera verdadera misión» (62414) -> 47075 (show me your worth in a fight) -> «¡Vale!» (62413) -> 47076 (go train with Tarche; his reminder while the fight is pending) -> «Irte a enfrentarte a Tarche» (62412) starts it; «Enseñarle los pelos de Tarche» (62416) hands the tuft (item 1726, the engine's bring objective 9602) -> 47077 -> «Saborear la victoria» (62415). INFERRED: the reply order (ids are consecutive 62412-62416). Quest 56 «La camarera Doña Claudia» (client data only (no Dofus pour les noobs page for «La camarera Doña Claudia»)): «¿Tienes trabajo para mí?» (62417, after quest 55) -> 47078 (a drunk harasses Doña Claudia of the Bagruta inn) -> «Está bien, iré a echar un vistazo» (62418) starts it; the same line is the reminder while it is open; «Darle el papel» (62419) hands the letter (item 1727, the engine's bring objective 1482) -> 47079 -> «Hasta luego» (62421). INFERRED: the reply order (ids consecutive 62417-62419) and the farewell reply 62421. Quest 56 fix: no pending-1482 opening, so the hand-in reply 62419 on the default line 47058 is reachable once the letter is carried. Quest 57 «Pan para los valientes» (DPLN du-pain-pour-les-braves: 20 fougasses to Amayiro, 2000 kamas back): «Me gustaría ayudar» (62423, after quest 56) -> 47080 (bring 20 fougasses from the peasants' workshop) -> «Está bien, voy a buscar los fougasses» (62422) starts it; «Toma: 20 fougasses» (62425) is the hand-in (engine bring objective 1483, item 524 x20) -> 47081 (2000 kamas) -> «Embolsarte los kamas» (62424). INFERRED: reply order (consecutive ids). Quest 58 «Ned el dentista» (Dofus pour les noobs («Ned le dentiste»)): «¿No tienes una misión más trepidante?» (62428, after quest 57) -> 47082 (Ned needs teeth for a full denture) -> «¡Claro! Acepto la misión» (62427) starts it and shows 47083 (go to the Amakna cemetery, bring exactly a dozen-and-more teeth) -> «Irte a desencajar mandíbulas» (62426); while open, 47085 is the reminder with «Volver a preguntar por los detalles» (62432 -> 47083) and «Volver a irte a desencajar mandíbulas» (62431). INFERRED: reply order (ids consecutive 62426-62432). Quest 59 «Entrenamiento con Torcha» (client data only (no Dofus pour les noobs page for «Entrenamiento con Torcha»)): «¿Puedo ser útil en algo?» (62435, after quest 58) -> 47086 (a training with militiaman Torcha) -> «¡Vale!» (62438) starts it and shows 47087 (he is in the north-east of the lower city; also the reminder while pending) -> «Irte con toda la humildad...» (62436); «Enseñarle los pelos de Han Torcha» (62437) hands the tuft (item 1744, bring objective 9603) -> 47088. INFERRED: the reply-to-line assignment (62433 left unused). Quest 60 «Cartas especiales de Amayiro» (client data only (no Dofus pour les noobs page for «Cartas especiales de Amayiro»)): «Captar su atención haciendo ruidos de escarahoja» (62439, after quest 59) -> 47089 (go to the tavern keeper west of the city centre, fetch his card) -> «Salir a toda prisa en su busca» (62442) starts it and 47089 is the reminder while he has not met Feubuk; «Toma la carta especial» (62440, carrying the card but no beer) -> 47090 (you forgot the beer); «Toma la carta especial y una cerveza» (62441, both carried) completes objective 1487, takes both (1878, 1895) -> 47091 -> «Anotar esa perla de sabiduría» (62443). INFERRED: which reply starts the quest and the reply-to-line assignment (62439/62442/62443), and the criteria gating 62440/62441. Review fix (bonta-pandala): 57 has its pending opening 47080 (start 62422 plus the hand-in 62425, so the bring objective stays reachable); 59's 47086 also offers 62434 (ask where Han Torcha is) -> 47087. Quest 710 (El destino): Dofus pour les noobs («La destinée»): «Demander s'il a du travail» (62396) -> the Frigost mission (47064), «Ir a la isla de Frigost» (63494) starts it (47065); «Confiarle los archivos a Amayiro» (62402) hands the book over (47071). INFERRED: reply-to-line pairing follows the message order of the client texts. Quest 1317 («Malédiction !», Dofus pour les noobs): after the archives (47071), «Ir a ver a Fin Raciel» (62409) -> the order to take the sealed message to Fin Raciel (47074) and starts the quest. INFERRED: reply-to-line pairing follows the message order of the client texts. 1317 re-entry: «¿Qué contienen los archivos de Frigost?» (62411) reopens 47071 when 710 is finished and 1317 not yet started (the first pass reaches it straight from 62402). Quest 61 «A vista de pájaro» (Dofus pour les noobs («À vol d'oiseau»)): «Pedir trabajo» (62445, after quest 60) -> 47103 (a crobak stole the mayor's daughter's necklace near the Tower) -> «Ir a darle una buena paliza al corbac» (62464) starts it, 47103 is also the reminder while the crobak lives; «Mostrar el collar» (62447, carrying 1871) -> 47093 (deformed, go to the jewellers) ticks 9604 -> «Dirigirse al taller de joyería» (62446); «Mostrar el collar reparado» (62449, carrying 1883) takes it, ticks 9606 -> 47094 -> «Disculparse por el retraso» (62448). INFERRED: which reply goes with which line and the criteria gating 62447/62449. Quest 318 «Un culpable ideal» (Dofus pour les noobs («Un coupable idéal»)): «Preguntar por el caso de Kit» (63319, after quest 333) -> 47664 (Kit Dingaround is in jail, go and see him) -> «Preguntar qué hay que hacer para demostrar su inocencia» (63323) starts it, 47664 is also the reminder before Kit is seen; «Resumir tu investigación» (62759, after Ture Inge) ticks the report objective 1197 -> 47665. INFERRED: which of 63319/63323 starts it and which line each reply goes to."
-    },
+    "npc": 6309,
+    "map": 0,
+    "opening": 47058,
+    "openings": [
+      {
+        "quest": 2479,
+        "objective": 18894,
+        "pending": 18895,
+        "message": 47057,
+        "criterion": "Ps=2"
+      },
+      {
+        "quest": 2479,
+        "objective": 18894,
+        "pending": 18895,
+        "message": 47058,
+        "criterion": "Ps!2"
+      },
+      {
+        "quest": 2479,
+        "objective": 18906,
+        "pending": 18907,
+        "message": 47057,
+        "criterion": "Ps=2"
+      },
+      {
+        "quest": 2479,
+        "objective": 18906,
+        "pending": 18907,
+        "message": 47058,
+        "criterion": "Ps!2"
+      },
+      {
+        "criterion": "Ps=2",
+        "message": 47057
+      },
+      {
+        "quest": 55,
+        "pending": 1480,
+        "message": 47076
+      },
+      {
+        "quest": 56,
+        "pending": 1481,
+        "message": 47078
+      },
+      {
+        "quest": 57,
+        "pending": 1483,
+        "message": 47080
+      },
+      {
+        "quest": 58,
+        "pending": 1484,
+        "message": 47085
+      },
+      {
+        "quest": 59,
+        "pending": 1485,
+        "message": 47087
+      },
+      {
+        "quest": 60,
+        "pending": 1486,
+        "message": 47089
+      },
+      {
+        "quest": 61,
+        "pending": 1488,
+        "message": 47103
+      },
+      {
+        "quest": 318,
+        "pending": 1192,
+        "message": 47664
+      }
+    ],
+    "lines": [
+      {
+        "message": 47057,
+        "choices": [
+          {
+            "reply": 62399,
+            "next": 47066,
+            "quest": 1424,
+            "afterObjective": 7906,
+            "beforeObjective": 7908
+          },
+          {
+            "reply": 62386
+          },
+          {
+            "reply": 69894,
+            "quest": 2479,
+            "next": 52111,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "criterion": "Ps=2"
+          },
+          {
+            "reply": 69931,
+            "quest": 2479,
+            "next": 52143,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "afterObjectives": [
+              18902,
+              18903,
+              18904,
+              18905,
+              18906
+            ],
+            "afterElement": -24790042,
+            "holds": 27796,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 47058,
+        "choices": [
+          {
+            "reply": 62399,
+            "next": 47066,
+            "quest": 1424,
+            "afterObjective": 7906,
+            "beforeObjective": 7908
+          },
+          {
+            "reply": 62414,
+            "next": 47075,
+            "beforeQuest": 55,
+            "criterion": "Ps=1"
+          },
+          {
+            "reply": 62416,
+            "next": 47077,
+            "quest": 55,
+            "completes": 9602,
+            "params": [
+              [
+                30,
+                9602
+              ]
+            ]
+          },
+          {
+            "reply": 62417,
+            "next": 47078,
+            "beforeQuest": 56,
+            "criterion": "Qf=55"
+          },
+          {
+            "reply": 62419,
+            "next": 47079,
+            "quest": 56,
+            "completes": 1482,
+            "params": [
+              [
+                30,
+                1482
+              ]
+            ]
+          },
+          {
+            "reply": 62423,
+            "next": 47080,
+            "beforeQuest": 57,
+            "criterion": "Qf=56"
+          },
+          {
+            "reply": 62425,
+            "next": 47081,
+            "quest": 57,
+            "completes": 1483,
+            "params": [
+              [
+                30,
+                1483
+              ]
+            ]
+          },
+          {
+            "reply": 62428,
+            "next": 47082,
+            "beforeQuest": 58,
+            "criterion": "Qf=57"
+          },
+          {
+            "reply": 62435,
+            "next": 47086,
+            "beforeQuest": 59,
+            "criterion": "Qf=58"
+          },
+          {
+            "reply": 62437,
+            "next": 47088,
+            "quest": 59,
+            "completes": 9603,
+            "params": [
+              [
+                30,
+                9603
+              ]
+            ]
+          },
+          {
+            "reply": 62439,
+            "next": 47089,
+            "beforeQuest": 60,
+            "criterion": "Qf=59"
+          },
+          {
+            "reply": 62440,
+            "next": 47090,
+            "quest": 60,
+            "afterObjective": 1486,
+            "beforeObjective": 1487,
+            "criterion": "PO=1878&PO!1895"
+          },
+          {
+            "reply": 62441,
+            "next": 47091,
+            "quest": 60,
+            "completes": 1487,
+            "params": [
+              [
+                30,
+                1487
+              ]
+            ],
+            "takesAll": [
+              1878,
+              1895
+            ],
+            "criterion": "PO=1878&PO=1895"
+          },
+          {
+            "reply": 62393,
+            "next": 47063,
+            "criterion": "Ps=0"
+          },
+          {
+            "reply": 62396,
+            "next": 47064,
+            "beforeQuest": 710,
+            "criterion": "Ps=1"
+          },
+          {
+            "reply": 62402,
+            "next": 47071,
+            "quest": 710,
+            "afterObjective": 4582,
+            "beforeObjective": 4583,
+            "completes": 4583,
+            "params": [
+              [
+                30,
+                4583
+              ]
+            ]
+          },
+          {
+            "reply": 62411,
+            "next": 47071,
+            "beforeQuest": 1317
+          },
+          {
+            "reply": 62445,
+            "next": 47103,
+            "beforeQuest": 61,
+            "criterion": "Qf=60"
+          },
+          {
+            "reply": 62447,
+            "next": 47093,
+            "quest": 61,
+            "afterObjective": 1488,
+            "beforeObjective": 9604,
+            "completes": 9604,
+            "params": [
+              [
+                30,
+                9604
+              ]
+            ],
+            "criterion": "PO=1871"
+          },
+          {
+            "reply": 62449,
+            "next": 47094,
+            "quest": 61,
+            "afterObjective": 9605,
+            "beforeObjective": 9606,
+            "completes": 9606,
+            "params": [
+              [
+                30,
+                9606
+              ]
+            ],
+            "criterion": "PO=1883"
+          },
+          {
+            "reply": 63319,
+            "next": 47664,
+            "beforeQuest": 318,
+            "criterion": "Qf=333"
+          },
+          {
+            "reply": 62759,
+            "next": 47665,
+            "afterObjective": 2941,
+            "beforeObjective": 1197,
+            "quest": 318,
+            "completes": 1197,
+            "params": [
+              [
+                30,
+                1197
+              ]
+            ]
+          },
+          {
+            "reply": 69888,
+            "quest": 2479,
+            "next": 52106,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "criterion": "Ps!2"
+          },
+          {
+            "reply": 69936,
+            "quest": 2479,
+            "next": 52147,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "afterObjectives": [
+              18902,
+              18903,
+              18904,
+              18905,
+              18906
+            ],
+            "afterElement": -24790042,
+            "holds": 27796,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 47063,
+        "choices": [
+          {
+            "reply": 62390,
+            "next": 47062,
+            "takes": 44,
+            "takesCount": 10,
+            "swears": 1,
+            "criterion": "Ps=0"
+          },
+          {
+            "reply": 62392
+          }
+        ]
+      },
+      {
+        "message": 47062,
+        "choices": [
+          {
+            "reply": 62391,
+            "next": 47076
+          }
+        ]
+      },
+      {
+        "message": 47066,
+        "choices": [
+          {
+            "reply": 62398,
+            "next": 47067
+          }
+        ]
+      },
+      {
+        "message": 47067,
+        "choices": [
+          {
+            "reply": 62397,
+            "quest": 1424,
+            "completes": 7908,
+            "params": [
+              [
+                30,
+                7908
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47075,
+        "choices": [
+          {
+            "reply": 62413,
+            "next": 47076
+          }
+        ]
+      },
+      {
+        "message": 47076,
+        "choices": [
+          {
+            "reply": 62412,
+            "startsQuest": 55,
+            "params": [
+              [
+                34,
+                55
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47077,
+        "choices": [
+          {
+            "reply": 62415
+          }
+        ]
+      },
+      {
+        "message": 47078,
+        "choices": [
+          {
+            "reply": 62418,
+            "startsQuest": 56,
+            "params": [
+              [
+                34,
+                56
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47079,
+        "choices": [
+          {
+            "reply": 62421
+          }
+        ]
+      },
+      {
+        "message": 47080,
+        "choices": [
+          {
+            "reply": 62422,
+            "startsQuest": 57,
+            "params": [
+              [
+                34,
+                57
+              ]
+            ]
+          },
+          {
+            "reply": 62425,
+            "next": 47081,
+            "quest": 57,
+            "completes": 1483,
+            "params": [
+              [
+                30,
+                1483
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47081,
+        "choices": [
+          {
+            "reply": 62424
+          }
+        ]
+      },
+      {
+        "message": 47082,
+        "choices": [
+          {
+            "reply": 62427,
+            "startsQuest": 58,
+            "params": [
+              [
+                34,
+                58
+              ]
+            ],
+            "next": 47083
+          }
+        ]
+      },
+      {
+        "message": 47083,
+        "choices": [
+          {
+            "reply": 62426
+          }
+        ]
+      },
+      {
+        "message": 47085,
+        "choices": [
+          {
+            "reply": 62432,
+            "next": 47083
+          },
+          {
+            "reply": 62431
+          }
+        ]
+      },
+      {
+        "message": 47086,
+        "choices": [
+          {
+            "reply": 62438,
+            "startsQuest": 59,
+            "params": [
+              [
+                34,
+                59
+              ]
+            ],
+            "next": 47087
+          },
+          {
+            "reply": 62434,
+            "next": 47087
+          }
+        ]
+      },
+      {
+        "message": 47087,
+        "choices": [
+          {
+            "reply": 62436
+          }
+        ]
+      },
+      {
+        "message": 47088,
+        "choices": [
+          {
+            "reply": 62436
+          }
+        ]
+      },
+      {
+        "message": 47089,
+        "choices": [
+          {
+            "reply": 62442,
+            "startsQuest": 60,
+            "params": [
+              [
+                34,
+                60
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47090,
+        "choices": [
+          {
+            "reply": 62442
+          }
+        ]
+      },
+      {
+        "message": 47091,
+        "choices": [
+          {
+            "reply": 62443
+          }
+        ]
+      },
+      {
+        "message": 47064,
+        "choices": [
+          {
+            "reply": 63494,
+            "next": 47065,
+            "startsQuest": 710,
+            "params": [
+              [
+                34,
+                710
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47065,
+        "choices": []
+      },
+      {
+        "message": 47071,
+        "choices": [
+          {
+            "reply": 62409,
+            "next": 47074,
+            "startsQuest": 1317,
+            "params": [
+              [
+                34,
+                1317
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47074,
+        "choices": []
+      },
+      {
+        "message": 47103,
+        "choices": [
+          {
+            "reply": 62464,
+            "startsQuest": 61,
+            "params": [
+              [
+                34,
+                61
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47093,
+        "choices": [
+          {
+            "reply": 62446
+          }
+        ]
+      },
+      {
+        "message": 47094,
+        "choices": [
+          {
+            "reply": 62448
+          }
+        ]
+      },
+      {
+        "message": 47664,
+        "choices": [
+          {
+            "reply": 63323,
+            "startsQuest": 318,
+            "params": [
+              [
+                34,
+                318
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 47665,
+        "choices": []
+      },
+      {
+        "message": 52106,
+        "choices": [
+          {
+            "reply": 69887,
+            "quest": 2479,
+            "next": 52107,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 52107,
+        "choices": [
+          {
+            "reply": 69886,
+            "quest": 2479,
+            "next": 52108,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 52108,
+        "choices": [
+          {
+            "reply": 69885,
+            "quest": 2479,
+            "next": 52109,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 52109,
+        "choices": [
+          {
+            "reply": 69884,
+            "quest": 2479,
+            "next": 52110,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 52110,
+        "choices": [
+          {
+            "reply": 69883,
+            "quest": 2479,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "completes": 18895,
+            "params": [
+              [
+                30,
+                18895
+              ]
+            ],
+            "holds": 27792,
+            "criterion": "Ps!2"
+          }
+        ]
+      },
+      {
+        "message": 52111,
+        "choices": [
+          {
+            "reply": 69893,
+            "quest": 2479,
+            "next": 52112,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 52112,
+        "choices": [
+          {
+            "reply": 69892,
+            "quest": 2479,
+            "next": 52113,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 52113,
+        "choices": [
+          {
+            "reply": 69891,
+            "quest": 2479,
+            "next": 52114,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 52114,
+        "choices": [
+          {
+            "reply": 69890,
+            "quest": 2479,
+            "next": 52115,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "holds": 27792,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 52115,
+        "choices": [
+          {
+            "reply": 69889,
+            "quest": 2479,
+            "afterObjective": 18894,
+            "beforeObjective": 18895,
+            "completes": 18895,
+            "params": [
+              [
+                30,
+                18895
+              ]
+            ],
+            "holds": 27792,
+            "criterion": "Ps=2"
+          }
+        ]
+      },
+      {
+        "message": 52143,
+        "choices": [
+          {
+            "reply": 69930,
+            "quest": 2479,
+            "next": 52144,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps=2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52144,
+        "choices": [
+          {
+            "reply": 69929,
+            "quest": 2479,
+            "next": 52145,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps=2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52145,
+        "choices": [
+          {
+            "reply": 69928,
+            "quest": 2479,
+            "next": 52146,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps=2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52146,
+        "choices": [
+          {
+            "reply": 69927,
+            "quest": 2479,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "completes": 18907,
+            "params": [
+              [
+                30,
+                18907
+              ]
+            ],
+            "holds": 27796,
+            "criterion": "Ps=2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52147,
+        "choices": [
+          {
+            "reply": 69935,
+            "quest": 2479,
+            "next": 52148,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps!2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52148,
+        "choices": [
+          {
+            "reply": 69934,
+            "quest": 2479,
+            "next": 52149,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps!2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52149,
+        "choices": [
+          {
+            "reply": 69933,
+            "quest": 2479,
+            "next": 52150,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "holds": 27796,
+            "criterion": "Ps!2",
+            "afterElement": -24790042
+          }
+        ]
+      },
+      {
+        "message": 52150,
+        "choices": [
+          {
+            "reply": 69932,
+            "quest": 2479,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "completes": 18907,
+            "params": [
+              [
+                30,
+                18907
+              ]
+            ],
+            "holds": 27796,
+            "criterion": "Ps!2",
+            "afterElement": -24790042
+          }
+        ]
+      }
+    ],
+    "why": "Amayiro, chief of Bonta's militia [-32,-57]. His template's greetings: «¡Dad la alerta! ¡Un demonio ha entrado en Bonta!» for a Brakmarian, with «Aprovechar el tumulto para huir.», and «Cuando se trata de defender los valores de Bonta...» for the rest. Seeing him is the neutral's last step of 2429 (18445, a hello). His militia quests (55 onwards) are not written yet. «¡Huele a podrido en el reino de Amakna!» (Rotten Business in Amakna, Dofus pour les noobs) (1424): «¿Qué puedes contarme del edicto de Vhelika?» (62399) gets his signature under Danathor's pressure and the headache (47066) -- also to a Brakmarian, before fleeing the alert (47057): the guide sets no alignment on it --, «Seguir escuchando.» (62398) the law for the citizens (47067) and «Hasta luego.» (62397) is 7908. Quest 55 «Entrenamiento con Tarche» (client data only (no Dofus pour les noobs page for «Entrenamiento con Tarche»)): «Pedir tu primera verdadera misión» (62414) -> 47075 (show me your worth in a fight) -> «¡Vale!» (62413) -> 47076 (go train with Tarche; his reminder while the fight is pending) -> «Irte a enfrentarte a Tarche» (62412) starts it; «Enseñarle los pelos de Tarche» (62416) hands the tuft (item 1726, the engine's bring objective 9602) -> 47077 -> «Saborear la victoria» (62415). INFERRED: the reply order (ids are consecutive 62412-62416). Quest 56 «La camarera Doña Claudia» (client data only (no Dofus pour les noobs page for «La camarera Doña Claudia»)): «¿Tienes trabajo para mí?» (62417, after quest 55) -> 47078 (a drunk harasses Doña Claudia of the Bagruta inn) -> «Está bien, iré a echar un vistazo» (62418) starts it; the same line is the reminder while it is open; «Darle el papel» (62419) hands the letter (item 1727, the engine's bring objective 1482) -> 47079 -> «Hasta luego» (62421). INFERRED: the reply order (ids consecutive 62417-62419) and the farewell reply 62421. Quest 56 fix: no pending-1482 opening, so the hand-in reply 62419 on the default line 47058 is reachable once the letter is carried. Quest 57 «Pan para los valientes» (DPLN du-pain-pour-les-braves: 20 fougasses to Amayiro, 2000 kamas back): «Me gustaría ayudar» (62423, after quest 56) -> 47080 (bring 20 fougasses from the peasants' workshop) -> «Está bien, voy a buscar los fougasses» (62422) starts it; «Toma: 20 fougasses» (62425) is the hand-in (engine bring objective 1483, item 524 x20) -> 47081 (2000 kamas) -> «Embolsarte los kamas» (62424). INFERRED: reply order (consecutive ids). Quest 58 «Ned el dentista» (Dofus pour les noobs («Ned le dentiste»)): «¿No tienes una misión más trepidante?» (62428, after quest 57) -> 47082 (Ned needs teeth for a full denture) -> «¡Claro! Acepto la misión» (62427) starts it and shows 47083 (go to the Amakna cemetery, bring exactly a dozen-and-more teeth) -> «Irte a desencajar mandíbulas» (62426); while open, 47085 is the reminder with «Volver a preguntar por los detalles» (62432 -> 47083) and «Volver a irte a desencajar mandíbulas» (62431). INFERRED: reply order (ids consecutive 62426-62432). Quest 59 «Entrenamiento con Torcha» (client data only (no Dofus pour les noobs page for «Entrenamiento con Torcha»)): «¿Puedo ser útil en algo?» (62435, after quest 58) -> 47086 (a training with militiaman Torcha) -> «¡Vale!» (62438) starts it and shows 47087 (he is in the north-east of the lower city; also the reminder while pending) -> «Irte con toda la humildad...» (62436); «Enseñarle los pelos de Han Torcha» (62437) hands the tuft (item 1744, bring objective 9603) -> 47088. INFERRED: the reply-to-line assignment (62433 left unused). Quest 60 «Cartas especiales de Amayiro» (client data only (no Dofus pour les noobs page for «Cartas especiales de Amayiro»)): «Captar su atención haciendo ruidos de escarahoja» (62439, after quest 59) -> 47089 (go to the tavern keeper west of the city centre, fetch his card) -> «Salir a toda prisa en su busca» (62442) starts it and 47089 is the reminder while he has not met Feubuk; «Toma la carta especial» (62440, carrying the card but no beer) -> 47090 (you forgot the beer); «Toma la carta especial y una cerveza» (62441, both carried) completes objective 1487, takes both (1878, 1895) -> 47091 -> «Anotar esa perla de sabiduría» (62443). INFERRED: which reply starts the quest and the reply-to-line assignment (62439/62442/62443), and the criteria gating 62440/62441. Review fix (bonta-pandala): 57 has its pending opening 47080 (start 62422 plus the hand-in 62425, so the bring objective stays reachable); 59's 47086 also offers 62434 (ask where Han Torcha is) -> 47087. Quest 710 (El destino): Dofus pour les noobs («La destinée»): «Demander s'il a du travail» (62396) -> the Frigost mission (47064), «Ir a la isla de Frigost» (63494) starts it (47065); «Confiarle los archivos a Amayiro» (62402) hands the book over (47071). INFERRED: reply-to-line pairing follows the message order of the client texts. Quest 1317 («Malédiction !», Dofus pour les noobs): after the archives (47071), «Ir a ver a Fin Raciel» (62409) -> the order to take the sealed message to Fin Raciel (47074) and starts the quest. INFERRED: reply-to-line pairing follows the message order of the client texts. 1317 re-entry: «¿Qué contienen los archivos de Frigost?» (62411) reopens 47071 when 710 is finished and 1317 not yet started (the first pass reaches it straight from 62402). Quest 61 «A vista de pájaro» (Dofus pour les noobs («À vol d'oiseau»)): «Pedir trabajo» (62445, after quest 60) -> 47103 (a crobak stole the mayor's daughter's necklace near the Tower) -> «Ir a darle una buena paliza al corbac» (62464) starts it, 47103 is also the reminder while the crobak lives; «Mostrar el collar» (62447, carrying 1871) -> 47093 (deformed, go to the jewellers) ticks 9604 -> «Dirigirse al taller de joyería» (62446); «Mostrar el collar reparado» (62449, carrying 1883) takes it, ticks 9606 -> 47094 -> «Disculparse por el retraso» (62448). INFERRED: which reply goes with which line and the criteria gating 62447/62449. Quest 318 «Un culpable ideal» (Dofus pour les noobs («Un coupable idéal»)): «Preguntar por el caso de Kit» (63319, after quest 333) -> 47664 (Kit Dingaround is in jail, go and see him) -> «Preguntar qué hay que hacer para demostrar su inocencia» (63323) starts it, 47664 is also the reminder before Kit is seen; «Resumir tu investigación» (62759, after Ture Inge) ticks the report objective 1197 -> 47665. INFERRED: which of 63319/63323 starts it and which line each reply goes to."
+  },
   {
       "npc": 6401,
       "map": 0,
@@ -63580,25 +64718,153 @@
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {
-      "npc": 6978,
-      "map": 0,
-      "opening": 52170,
-      "lines": [
-        { "message": 52170, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+    "npc": 6978,
+    "map": 0,
+    "opening": 52170,
+    "lines": [
+      {
+        "message": 52170,
+        "choices": [
+          {
+            "reply": 69969,
+            "quest": 2479,
+            "next": 52171,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790022
+          }
+        ]
+      },
+      {
+        "message": 52171,
+        "choices": [
+          {
+            "reply": 69968,
+            "quest": 2479,
+            "next": 52172,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790022
+          }
+        ]
+      },
+      {
+        "message": 52172,
+        "choices": [
+          {
+            "reply": 69967,
+            "quest": 2479,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790022,
+            "marksBelow": [
+              -24790023,
+              -24790021,
+              2
+            ],
+            "marks": -24790022
+          },
+          {
+            "reply": 69967,
+            "quest": 2479,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "completes": 18885,
+            "params": [
+              [
+                30,
+                18885
+              ]
+            ],
+            "beforeElement": -24790022,
+            "marksReached": [
+              -24790023,
+              -24790021,
+              2
+            ],
+            "marks": -24790022,
+            "gives": 27797
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way.",
+    "_source": "official server packet captures, 2026-11-17 to 11-21"
+  },
   {
-      "npc": 6977,
-      "map": 0,
-      "opening": 52173,
-      "lines": [
-        { "message": 52173, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+    "npc": 6977,
+    "map": 0,
+    "opening": 52173,
+    "lines": [
+      {
+        "message": 52173,
+        "choices": [
+          {
+            "reply": 69972,
+            "quest": 2479,
+            "next": 52174,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790021
+          }
+        ]
+      },
+      {
+        "message": 52174,
+        "choices": [
+          {
+            "reply": 69971,
+            "quest": 2479,
+            "next": 52175,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790021
+          }
+        ]
+      },
+      {
+        "message": 52175,
+        "choices": [
+          {
+            "reply": 69970,
+            "quest": 2479,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "beforeElement": -24790021,
+            "marksBelow": [
+              -24790023,
+              -24790021,
+              2
+            ],
+            "marks": -24790021
+          },
+          {
+            "reply": 69970,
+            "quest": 2479,
+            "afterObjective": 18884,
+            "beforeObjective": 18885,
+            "completes": 18885,
+            "params": [
+              [
+                30,
+                18885
+              ]
+            ],
+            "beforeElement": -24790021,
+            "marksReached": [
+              -24790023,
+              -24790021,
+              2
+            ],
+            "marks": -24790021,
+            "gives": 27797
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way.",
+    "_source": "official server packet captures, 2026-11-17 to 11-21"
+  },
   {
       "npc": 4369,
       "map": 0,
@@ -66640,15 +67906,173 @@
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {
-      "npc": 6974,
-      "map": 0,
-      "opening": 52056,
-      "lines": [
-        { "message": 52056, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+    "npc": 6974,
+    "map": 0,
+    "opening": 52056,
+    "lines": [
+      {
+        "message": 52056,
+        "choices": [
+          {
+            "reply": 69923,
+            "quest": 2479,
+            "next": 52136,
+            "afterObjective": 18900,
+            "beforeObjective": 18901
+          },
+          {
+            "reply": 69926,
+            "quest": 2479,
+            "next": 52141,
+            "afterObjective": 18901,
+            "beforeObjective": 18907,
+            "completes": 18906,
+            "params": [
+              [
+                30,
+                18906
+              ]
+            ],
+            "completesAll": [
+              18902,
+              18903,
+              18904,
+              18905,
+              18906
+            ],
+            "criterion": "PO=27793,1&PO=27794,1&PO=27795,1&PO=425,10&PO=428,10"
+          }
+        ]
+      },
+      {
+        "message": 52136,
+        "choices": [
+          {
+            "reply": 69922,
+            "quest": 2479,
+            "next": 52137,
+            "afterObjective": 18900,
+            "beforeObjective": 18901
+          }
+        ]
+      },
+      {
+        "message": 52137,
+        "choices": [
+          {
+            "reply": 69921,
+            "quest": 2479,
+            "next": 52138,
+            "afterObjective": 18900,
+            "beforeObjective": 18901
+          }
+        ]
+      },
+      {
+        "message": 52138,
+        "choices": [
+          {
+            "reply": 69920,
+            "quest": 2479,
+            "next": 52139,
+            "afterObjective": 18900,
+            "beforeObjective": 18901
+          }
+        ]
+      },
+      {
+        "message": 52139,
+        "choices": [
+          {
+            "reply": 69919,
+            "quest": 2479,
+            "next": 52140,
+            "afterObjective": 18900,
+            "beforeObjective": 18901
+          }
+        ]
+      },
+      {
+        "message": 52140,
+        "choices": [
+          {
+            "reply": 69918,
+            "quest": 2479,
+            "afterObjective": 18900,
+            "beforeObjective": 18901,
+            "completes": 18901,
+            "params": [
+              [
+                30,
+                18901
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52141,
+        "choices": [
+          {
+            "reply": 69925,
+            "quest": 2479,
+            "next": 52142,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "afterObjectives": [
+              18902,
+              18903,
+              18904,
+              18905,
+              18906
+            ],
+            "beforeElement": -24790041,
+            "gives": 27796,
+            "marks": -24790041,
+            "criterion": "PO!27796"
+          }
+        ]
+      },
+      {
+        "message": 52142,
+        "choices": [
+          {
+            "reply": 69924,
+            "quest": 2479,
+            "afterObjective": 18906,
+            "beforeObjective": 18907,
+            "afterObjectives": [
+              18902,
+              18903,
+              18904,
+              18905,
+              18906
+            ],
+            "afterElement": -24790041,
+            "holds": 27796,
+            "marks": -24790042
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way.",
+    "_source": "official server packet captures, 2026-11-17 to 11-21",
+    "openings": [
+      {
+        "quest": 2479,
+        "objective": 18906,
+        "pending": 18907,
+        "message": 52142,
+        "afterElement": -24790041
+      },
+      {
+        "quest": 2479,
+        "objective": 18906,
+        "pending": 18907,
+        "message": 52141
+      }
+    ]
+  },
   {
       "npc": 6417,
       "map": 0,
@@ -135481,6 +136905,24 @@
       "opening": 51498,
       "openings": [
         {
+          "quest": 2479,
+          "objective": 18881,
+          "pending": 18882,
+          "message": 52078,
+          "afterElement": -24790016
+        },
+        {
+          "quest": 2479,
+          "pending": 18877,
+          "message": 51498
+        },
+        {
+          "quest": 2479,
+          "objective": 18881,
+          "pending": 18882,
+          "message": 52082
+        },
+        {
           "quest": 2475,
           "message": 51498,
           "objective": 18875,
@@ -135551,6 +136993,12 @@
               "next": 52448,
               "afterObjective": 18875,
               "beforeObjective": 18876
+            },
+            {
+              "reply": 69725,
+              "quest": 2479,
+              "next": 51941,
+              "beforeObjective": 18877
             }
           ]
         },
@@ -135816,6 +137264,173 @@
                   18876
                 ]
               ]
+            }
+          ]
+        },
+        {
+          "message": 51941,
+          "choices": [
+            {
+              "reply": 69724,
+              "quest": 2479,
+              "next": 51942,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51942,
+          "choices": [
+            {
+              "reply": 69723,
+              "quest": 2479,
+              "next": 51943,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51943,
+          "choices": [
+            {
+              "reply": 69722,
+              "quest": 2479,
+              "next": 51944,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51944,
+          "choices": [
+            {
+              "reply": 69721,
+              "quest": 2479,
+              "next": 51945,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51945,
+          "choices": [
+            {
+              "reply": 69720,
+              "quest": 2479,
+              "next": 51946,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51946,
+          "choices": [
+            {
+              "reply": 69719,
+              "quest": 2479,
+              "next": 51947,
+              "beforeObjective": 18877
+            }
+          ]
+        },
+        {
+          "message": 51947,
+          "choices": [
+            {
+              "reply": 69718,
+              "quest": 2479,
+              "beforeObjective": 18877,
+              "completes": 18877,
+              "params": [
+                [
+                  30,
+                  18877
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 52082,
+          "choices": [
+            {
+              "reply": 69858,
+              "quest": 2479,
+              "next": 52083,
+              "afterObjective": 18881,
+              "beforeObjective": 18882
+            }
+          ]
+        },
+        {
+          "message": 52083,
+          "choices": [
+            {
+              "reply": 69857,
+              "quest": 2479,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "marks": -24790015,
+              "thenNpc": 6802,
+              "thenLine": 52103
+            }
+          ]
+        },
+        {
+          "message": 52078,
+          "choices": [
+            {
+              "reply": 69856,
+              "quest": 2479,
+              "next": 52079,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790016
+            }
+          ]
+        },
+        {
+          "message": 52079,
+          "choices": [
+            {
+              "reply": 69855,
+              "quest": 2479,
+              "next": 52080,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790016
+            }
+          ]
+        },
+        {
+          "message": 52080,
+          "choices": [
+            {
+              "reply": 69854,
+              "quest": 2479,
+              "next": 52081,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790016
+            }
+          ]
+        },
+        {
+          "message": 52081,
+          "choices": [
+            {
+              "reply": 69853,
+              "quest": 2479,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "completes": 18882,
+              "params": [
+                [
+                  30,
+                  18882
+                ]
+              ],
+              "afterElement": -24790016
             }
           ]
         }
@@ -143239,6 +144854,1986 @@
     {"message": 15124, "choices": [{"reply": 17751, "quest": 1288, "criterion": "Qa=1288&Qo>7452&Qo<7453", "completes": 7453, "params": [[30, 7453]], "next": 15125}]},
     {"message": 15125, "choices": []}
   ]
-}
+},
+    {
+      "npc": 6843,
+      "map": 226494979,
+      "opening": 52057,
+      "lines": [
+        {
+          "message": 52057,
+          "choices": [
+            {
+              "reply": 69837,
+              "next": 52058,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52058,
+          "choices": [
+            {
+              "reply": 69836,
+              "next": 52059,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52059,
+          "choices": [
+            {
+              "reply": 69835,
+              "next": 52060,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52060,
+          "choices": [
+            {
+              "reply": 69834,
+              "next": 52061,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52061,
+          "choices": [
+            {
+              "reply": 69833,
+              "next": 52062,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52062,
+          "choices": [
+            {
+              "reply": 69832,
+              "next": 52063,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478"
+            }
+          ]
+        },
+        {
+          "message": 52063,
+          "choices": [
+            {
+              "reply": 69831,
+              "beforeQuest": 2479,
+              "criterion": "Qf=2478",
+              "startsQuest": 2479,
+              "gives": 27792,
+              "params": [
+                [
+                  34,
+                  2479
+                ]
+              ],
+              "leaves": true,
+              "showsNpc": 6922
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "canStart": 2479,
+          "message": 52057
+        }
+      ]
+    },
+    {
+      "npc": 6901,
+      "map": 223346946,
+      "opening": 52085,
+      "lines": [
+        {
+          "message": 52085,
+          "choices": [
+            {
+              "reply": 69861,
+              "quest": 2479,
+              "afterObjective": 18877,
+              "beforeObjective": 18878,
+              "marks": -24790001,
+              "beforeElement": -24790001
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6901,
+      "map": 223347463,
+      "opening": 52085,
+      "lines": [
+        {
+          "message": 52085,
+          "choices": [
+            {
+              "reply": 69859,
+              "quest": 2479,
+              "afterObjective": 18877,
+              "beforeObjective": 18878,
+              "marks": -24790002,
+              "beforeElement": -24790002,
+              "afterElement": -24790001
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6901,
+      "map": 223350028,
+      "opening": 52085,
+      "lines": [
+        {
+          "message": 52085,
+          "choices": [
+            {
+              "reply": 69860,
+              "quest": 2479,
+              "afterObjective": 18877,
+              "beforeObjective": 18878,
+              "completes": 18878,
+              "params": [
+                [
+                  30,
+                  18878
+                ]
+              ],
+              "afterElement": -24790002,
+              "teleport": 224921604
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6901,
+      "map": 224921604,
+      "opening": 51697,
+      "lines": [
+        {
+          "message": 51697,
+          "choices": [
+            {
+              "reply": 70024,
+              "quest": 2479,
+              "afterObjective": 18878,
+              "teleport": 223350028
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6802,
+      "map": 224921604,
+      "opening": 52086,
+      "lines": [
+        {
+          "message": 52086,
+          "choices": [
+            {
+              "reply": 69865,
+              "quest": 2479,
+              "next": 52087,
+              "afterObjective": 18878,
+              "beforeObjective": 18879
+            }
+          ]
+        },
+        {
+          "message": 52087,
+          "choices": [
+            {
+              "reply": 69864,
+              "quest": 2479,
+              "next": 52088,
+              "afterObjective": 18878,
+              "beforeObjective": 18879
+            }
+          ]
+        },
+        {
+          "message": 52088,
+          "choices": [
+            {
+              "reply": 69863,
+              "quest": 2479,
+              "next": 52089,
+              "afterObjective": 18878,
+              "beforeObjective": 18879
+            }
+          ]
+        },
+        {
+          "message": 52089,
+          "choices": [
+            {
+              "reply": 69862,
+              "quest": 2479,
+              "afterObjective": 18878,
+              "beforeObjective": 18879,
+              "completes": 18879,
+              "params": [
+                [
+                  30,
+                  18879
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 52090,
+          "choices": [
+            {
+              "reply": 69868,
+              "quest": 2479,
+              "next": 52091,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790011
+            }
+          ]
+        },
+        {
+          "message": 52091,
+          "choices": [
+            {
+              "reply": 69867,
+              "quest": 2479,
+              "next": 52092,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790011
+            }
+          ]
+        },
+        {
+          "message": 52092,
+          "choices": [
+            {
+              "reply": 69866,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790011,
+              "marks": -24790012,
+              "thenNpc": 6842,
+              "thenLine": 52065
+            }
+          ]
+        },
+        {
+          "message": 52093,
+          "choices": [
+            {
+              "reply": 69879,
+              "quest": 2479,
+              "next": 52094,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52094,
+          "choices": [
+            {
+              "reply": 69878,
+              "quest": 2479,
+              "next": 52095,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52095,
+          "choices": [
+            {
+              "reply": 69877,
+              "quest": 2479,
+              "next": 52096,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52096,
+          "choices": [
+            {
+              "reply": 69876,
+              "quest": 2479,
+              "next": 52097,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            },
+            {
+              "reply": 69872,
+              "quest": 2479,
+              "next": 52100,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52097,
+          "choices": [
+            {
+              "reply": 69875,
+              "quest": 2479,
+              "next": 52098,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52098,
+          "choices": [
+            {
+              "reply": 69874,
+              "quest": 2479,
+              "next": 52099,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52099,
+          "choices": [
+            {
+              "reply": 69873,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013,
+              "marks": -24790014,
+              "thenNpc": 6842,
+              "thenLine": 52074
+            }
+          ]
+        },
+        {
+          "message": 52100,
+          "choices": [
+            {
+              "reply": 69871,
+              "quest": 2479,
+              "next": 52101,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52101,
+          "choices": [
+            {
+              "reply": 69870,
+              "quest": 2479,
+              "next": 52102,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013
+            }
+          ]
+        },
+        {
+          "message": 52102,
+          "choices": [
+            {
+              "reply": 69869,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790013,
+              "marks": -24790014,
+              "thenNpc": 6842,
+              "thenLine": 52074
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18880,
+          "pending": 18881,
+          "message": 52093,
+          "afterElement": -24790013
+        },
+        {
+          "quest": 2479,
+          "objective": 18880,
+          "pending": 18881,
+          "message": 52090,
+          "afterElement": -24790011
+        }
+      ]
+    },
+    {
+      "npc": 7008,
+      "map": 224921604,
+      "opening": 52228,
+      "lines": [
+        {
+          "message": 52228,
+          "choices": [
+            {
+              "reply": 70025,
+              "quest": 2479,
+              "afterObjective": 18879,
+              "beforeObjective": 18880
+            },
+            {
+              "reply": 70026,
+              "quest": 2479,
+              "afterObjective": 18879,
+              "beforeObjective": 18880
+            }
+          ]
+        },
+        {
+          "message": 52229,
+          "choices": [
+            {
+              "reply": 70029,
+              "quest": 2479,
+              "next": 52230,
+              "afterObjective": 18880,
+              "beforeObjective": 18881
+            }
+          ]
+        },
+        {
+          "message": 52230,
+          "choices": [
+            {
+              "reply": 70028,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "marks": -24790010,
+              "leaves": true,
+              "thenNpc": 6842,
+              "thenLine": 52072,
+              "showsNpc": 6842
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18880,
+          "pending": 18881,
+          "message": 52229
+        }
+      ]
+    },
+    {
+      "npc": 6842,
+      "map": 224921604,
+      "opening": 52072,
+      "lines": [
+        {
+          "message": 52072,
+          "choices": [
+            {
+              "reply": 69848,
+              "quest": 2479,
+              "next": 52073,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790010
+            }
+          ]
+        },
+        {
+          "message": 52073,
+          "choices": [
+            {
+              "reply": 69847,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790010,
+              "marks": -24790011,
+              "thenNpc": 6802,
+              "thenLine": 52090
+            }
+          ]
+        },
+        {
+          "message": 52065,
+          "choices": [
+            {
+              "reply": 69846,
+              "quest": 2479,
+              "next": 52066,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52066,
+          "choices": [
+            {
+              "reply": 69845,
+              "quest": 2479,
+              "next": 52067,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52067,
+          "choices": [
+            {
+              "reply": 69844,
+              "quest": 2479,
+              "next": 52068,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52068,
+          "choices": [
+            {
+              "reply": 69843,
+              "quest": 2479,
+              "next": 52069,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52069,
+          "choices": [
+            {
+              "reply": 69840,
+              "quest": 2479,
+              "next": 52070,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            },
+            {
+              "reply": 69842,
+              "quest": 2479,
+              "next": 52071,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52070,
+          "choices": [
+            {
+              "reply": 69839,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "marks": -24790013,
+              "thenNpc": 6802,
+              "thenLine": 52093,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52071,
+          "choices": [
+            {
+              "reply": 69841,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "marks": -24790013,
+              "thenNpc": 6802,
+              "thenLine": 52093,
+              "afterElement": -24790012
+            }
+          ]
+        },
+        {
+          "message": 52074,
+          "choices": [
+            {
+              "reply": 69852,
+              "quest": 2479,
+              "next": 52075,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790014
+            }
+          ]
+        },
+        {
+          "message": 52075,
+          "choices": [
+            {
+              "reply": 69851,
+              "quest": 2479,
+              "next": 52076,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790014
+            }
+          ]
+        },
+        {
+          "message": 52076,
+          "choices": [
+            {
+              "reply": 69850,
+              "quest": 2479,
+              "next": 52077,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "afterElement": -24790014
+            }
+          ]
+        },
+        {
+          "message": 52077,
+          "choices": [
+            {
+              "reply": 69849,
+              "quest": 2479,
+              "afterObjective": 18880,
+              "beforeObjective": 18881,
+              "completes": 18881,
+              "params": [
+                [
+                  30,
+                  18881
+                ]
+              ],
+              "afterElement": -24790014
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18880,
+          "pending": 18881,
+          "message": 52074,
+          "afterElement": -24790014
+        },
+        {
+          "quest": 2479,
+          "objective": 18880,
+          "pending": 18881,
+          "message": 52065,
+          "afterElement": -24790012
+        }
+      ]
+    },
+    {
+      "npc": 6802,
+      "map": 225968897,
+      "opening": 52103,
+      "lines": [
+        {
+          "message": 52103,
+          "choices": [
+            {
+              "reply": 69882,
+              "quest": 2479,
+              "next": 52104,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790015
+            }
+          ]
+        },
+        {
+          "message": 52104,
+          "choices": [
+            {
+              "reply": 69881,
+              "quest": 2479,
+              "next": 52105,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790015
+            }
+          ]
+        },
+        {
+          "message": 52105,
+          "choices": [
+            {
+              "reply": 69880,
+              "quest": 2479,
+              "afterObjective": 18881,
+              "beforeObjective": 18882,
+              "afterElement": -24790015,
+              "marks": -24790016,
+              "thenNpc": 6842,
+              "thenLine": 52078
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6979,
+      "map": 0,
+      "opening": 52167,
+      "lines": [
+        {
+          "message": 52167,
+          "choices": [
+            {
+              "reply": 69966,
+              "quest": 2479,
+              "next": 52168,
+              "afterObjective": 18884,
+              "beforeObjective": 18885,
+              "beforeElement": -24790023
+            }
+          ]
+        },
+        {
+          "message": 52168,
+          "choices": [
+            {
+              "reply": 69965,
+              "quest": 2479,
+              "next": 52169,
+              "afterObjective": 18884,
+              "beforeObjective": 18885,
+              "beforeElement": -24790023
+            }
+          ]
+        },
+        {
+          "message": 52169,
+          "choices": [
+            {
+              "reply": 69964,
+              "quest": 2479,
+              "afterObjective": 18884,
+              "beforeObjective": 18885,
+              "beforeElement": -24790023,
+              "marksBelow": [
+                -24790023,
+                -24790021,
+                2
+              ],
+              "marks": -24790023
+            },
+            {
+              "reply": 69964,
+              "quest": 2479,
+              "afterObjective": 18884,
+              "beforeObjective": 18885,
+              "completes": 18885,
+              "params": [
+                [
+                  30,
+                  18885
+                ]
+              ],
+              "beforeElement": -24790023,
+              "marksReached": [
+                -24790023,
+                -24790021,
+                2
+              ],
+              "marks": -24790023,
+              "gives": 27797
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 4325,
+      "map": 190582276,
+      "opening": 52176,
+      "lines": [
+        {
+          "message": 52176,
+          "choices": [
+            {
+              "reply": 69987,
+              "quest": 2479,
+              "next": 52177,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52177,
+          "choices": [
+            {
+              "reply": 69986,
+              "quest": 2479,
+              "next": 52178,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52178,
+          "choices": [
+            {
+              "reply": 69985,
+              "quest": 2479,
+              "next": 52179,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52179,
+          "choices": [
+            {
+              "reply": 69984,
+              "quest": 2479,
+              "next": 52180,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52180,
+          "choices": [
+            {
+              "reply": 69983,
+              "quest": 2479,
+              "next": 52181,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52181,
+          "choices": [
+            {
+              "reply": 69982,
+              "quest": 2479,
+              "next": 52182,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52182,
+          "choices": [
+            {
+              "reply": 69981,
+              "quest": 2479,
+              "next": 52183,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52183,
+          "choices": [
+            {
+              "reply": 69980,
+              "quest": 2479,
+              "next": 52184,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52184,
+          "choices": [
+            {
+              "reply": 69979,
+              "quest": 2479,
+              "next": 52185,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52185,
+          "choices": [
+            {
+              "reply": 69978,
+              "quest": 2479,
+              "next": 52186,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52186,
+          "choices": [
+            {
+              "reply": 69977,
+              "quest": 2479,
+              "next": 52187,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52187,
+          "choices": [
+            {
+              "reply": 69976,
+              "quest": 2479,
+              "next": 52188,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52188,
+          "choices": [
+            {
+              "reply": 69975,
+              "quest": 2479,
+              "next": 52189,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52189,
+          "choices": [
+            {
+              "reply": 69974,
+              "quest": 2479,
+              "next": 52190,
+              "afterObjective": 18887,
+              "beforeObjective": 18888
+            }
+          ]
+        },
+        {
+          "message": 52190,
+          "choices": [
+            {
+              "reply": 69973,
+              "quest": 2479,
+              "afterObjective": 18887,
+              "beforeObjective": 18888,
+              "completes": 18888,
+              "params": [
+                [
+                  30,
+                  18888
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6980,
+      "map": 224921602,
+      "opening": 52191,
+      "lines": [
+        {
+          "message": 52191,
+          "choices": [
+            {
+              "reply": 70001,
+              "quest": 2479,
+              "next": 52192,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52192,
+          "choices": [
+            {
+              "reply": 70000,
+              "quest": 2479,
+              "next": 52193,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52193,
+          "choices": [
+            {
+              "reply": 69999,
+              "quest": 2479,
+              "next": 52194,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52194,
+          "choices": [
+            {
+              "reply": 69998,
+              "quest": 2479,
+              "next": 52195,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52195,
+          "choices": [
+            {
+              "reply": 69997,
+              "quest": 2479,
+              "next": 52196,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52196,
+          "choices": [
+            {
+              "reply": 69996,
+              "quest": 2479,
+              "next": 52197,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52197,
+          "choices": [
+            {
+              "reply": 69995,
+              "quest": 2479,
+              "next": 52198,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52198,
+          "choices": [
+            {
+              "reply": 69994,
+              "quest": 2479,
+              "next": 52199,
+              "afterObjective": 18888,
+              "beforeObjective": 18889,
+              "holds": 27792
+            }
+          ]
+        },
+        {
+          "message": 52199,
+          "choices": [
+            {
+              "reply": 69993,
+              "quest": 2479,
+              "next": 52200,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52200,
+          "choices": [
+            {
+              "reply": 69992,
+              "quest": 2479,
+              "next": 52201,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52201,
+          "choices": [
+            {
+              "reply": 69991,
+              "quest": 2479,
+              "next": 52202,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52202,
+          "choices": [
+            {
+              "reply": 69990,
+              "quest": 2479,
+              "next": 52203,
+              "afterObjective": 18888,
+              "beforeObjective": 18889
+            }
+          ]
+        },
+        {
+          "message": 52203,
+          "choices": [
+            {
+              "reply": 69989,
+              "quest": 2479,
+              "afterObjective": 18888,
+              "beforeObjective": 18889,
+              "completes": 18889,
+              "params": [
+                [
+                  30,
+                  18889
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18891,
+          "pending": 18892,
+          "message": 52206
+        }
+      ]
+    },
+    {
+      "npc": 4325,
+      "map": 224921602,
+      "opening": 52214,
+      "lines": [
+        {
+          "message": 52214,
+          "choices": [
+            {
+              "reply": 70011,
+              "quest": 2479,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "marks": -24790030,
+              "thenNpc": 2014,
+              "thenLine": 52215
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 2014,
+      "map": 224921602,
+      "opening": 52213,
+      "lines": [
+        {
+          "message": 52215,
+          "choices": [
+            {
+              "reply": 70020,
+              "quest": 2479,
+              "next": 52216,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52216,
+          "choices": [
+            {
+              "reply": 70019,
+              "quest": 2479,
+              "next": 52217,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52217,
+          "choices": [
+            {
+              "reply": 70018,
+              "quest": 2479,
+              "next": 52218,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52218,
+          "choices": [
+            {
+              "reply": 70017,
+              "quest": 2479,
+              "next": 52219,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52219,
+          "choices": [
+            {
+              "reply": 70016,
+              "quest": 2479,
+              "next": 52220,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52220,
+          "choices": [
+            {
+              "reply": 70015,
+              "quest": 2479,
+              "next": 52221,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52221,
+          "choices": [
+            {
+              "reply": 70014,
+              "quest": 2479,
+              "next": 52222,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52222,
+          "choices": [
+            {
+              "reply": 70013,
+              "quest": 2479,
+              "next": 52223,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "afterElement": -24790030
+            }
+          ]
+        },
+        {
+          "message": 52223,
+          "choices": [
+            {
+              "reply": 70012,
+              "quest": 2479,
+              "afterObjective": 18891,
+              "beforeObjective": 18892,
+              "completes": 18892,
+              "params": [
+                [
+                  30,
+                  18892
+                ]
+              ],
+              "afterElement": -24790030,
+              "leaves": true,
+              "alsoLeaves": [
+                4325,
+                6980,
+                6984
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18891,
+          "pending": 18892,
+          "message": 52215,
+          "afterElement": -24790030
+        }
+      ]
+    },
+    {
+      "npc": 7009,
+      "map": 224922626,
+      "opening": 52261,
+      "lines": [
+        {
+          "message": 52261,
+          "choices": [
+            {
+              "reply": 70064,
+              "quest": 2479,
+              "next": 52262,
+              "afterObjective": 18892,
+              "beforeObjective": 18893
+            }
+          ]
+        },
+        {
+          "message": 52262,
+          "choices": [
+            {
+              "reply": 70063,
+              "quest": 2479,
+              "afterObjective": 18892,
+              "beforeObjective": 18893
+            },
+            {
+              "reply": 70062,
+              "quest": 2479,
+              "afterObjective": 18892,
+              "beforeObjective": 18893
+            }
+          ]
+        },
+        {
+          "message": 52263,
+          "choices": [
+            {
+              "reply": 70067,
+              "quest": 2479,
+              "next": 52264,
+              "afterObjective": 18893,
+              "beforeObjective": 18894
+            }
+          ]
+        },
+        {
+          "message": 52264,
+          "choices": [
+            {
+              "reply": 70066,
+              "quest": 2479,
+              "next": 52265,
+              "afterObjective": 18893,
+              "beforeObjective": 18894
+            }
+          ]
+        },
+        {
+          "message": 52265,
+          "choices": [
+            {
+              "reply": 70065,
+              "quest": 2479,
+              "afterObjective": 18893,
+              "beforeObjective": 18894,
+              "completes": 18894,
+              "params": [
+                [
+                  30,
+                  18894
+                ]
+              ],
+              "leaves": true
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18893,
+          "pending": 18894,
+          "message": 52263
+        }
+      ]
+    },
+    {
+      "npc": 6975,
+      "map": 212731910,
+      "opening": 52118,
+      "lines": [
+        {
+          "message": 52118,
+          "choices": [
+            {
+              "reply": 69898,
+              "quest": 2479,
+              "next": 52119,
+              "afterObjective": 18895,
+              "beforeObjective": 18909
+            }
+          ]
+        },
+        {
+          "message": 52119,
+          "choices": [
+            {
+              "reply": 69897,
+              "quest": 2479,
+              "afterObjective": 18895,
+              "beforeObjective": 18896,
+              "completes": 18896,
+              "params": [
+                [
+                  30,
+                  18896
+                ]
+              ],
+              "teleport": 224919558
+            },
+            {
+              "reply": 69897,
+              "quest": 2479,
+              "afterObjective": 18896,
+              "beforeObjective": 18909,
+              "teleport": 224919558
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6975,
+      "map": 224919558,
+      "opening": 52117,
+      "lines": [
+        {
+          "message": 52117,
+          "choices": [
+            {
+              "reply": 69895,
+              "quest": 2479,
+              "afterObjective": 18896,
+              "beforeObjective": 18899,
+              "teleport": 224919556
+            },
+            {
+              "reply": 69896,
+              "quest": 2479,
+              "afterObjective": 18896,
+              "beforeObjective": 18899
+            },
+            {
+              "reply": 70272,
+              "quest": 2479,
+              "afterObjective": 18896,
+              "beforeObjective": 18909,
+              "teleport": 212731910
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6841,
+      "map": 224920580,
+      "opening": 52120,
+      "lines": [
+        {
+          "message": 52120,
+          "choices": [
+            {
+              "reply": 69901,
+              "quest": 2479,
+              "next": 52121,
+              "afterObjective": 18896,
+              "beforeObjective": 18897
+            }
+          ]
+        },
+        {
+          "message": 52121,
+          "choices": [
+            {
+              "reply": 69900,
+              "quest": 2479,
+              "next": 52122,
+              "afterObjective": 18896,
+              "beforeObjective": 18897
+            }
+          ]
+        },
+        {
+          "message": 52122,
+          "choices": [
+            {
+              "reply": 69899,
+              "quest": 2479,
+              "afterObjective": 18896,
+              "beforeObjective": 18897,
+              "completes": 18897,
+              "params": [
+                [
+                  30,
+                  18897
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6976,
+      "map": 224920580,
+      "opening": 52123,
+      "lines": [
+        {
+          "message": 52123,
+          "choices": [
+            {
+              "reply": 69902,
+              "quest": 2479,
+              "afterObjective": 18897,
+              "beforeObjective": 18898
+            },
+            {
+              "reply": 69903,
+              "quest": 2479,
+              "afterObjective": 18897,
+              "beforeObjective": 18898
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6841,
+      "map": 224921606,
+      "opening": 52124,
+      "lines": [
+        {
+          "message": 52124,
+          "choices": [
+            {
+              "reply": 69906,
+              "quest": 2479,
+              "next": 52125,
+              "afterObjective": 18898,
+              "beforeObjective": 18899
+            }
+          ]
+        },
+        {
+          "message": 52125,
+          "choices": [
+            {
+              "reply": 69905,
+              "quest": 2479,
+              "next": 52126,
+              "afterObjective": 18898,
+              "beforeObjective": 18899
+            }
+          ]
+        },
+        {
+          "message": 52126,
+          "choices": [
+            {
+              "reply": 69904,
+              "quest": 2479,
+              "afterObjective": 18898,
+              "beforeObjective": 18899,
+              "marks": -24790035
+            }
+          ]
+        },
+        {
+          "message": 52128,
+          "choices": [
+            {
+              "reply": 69911,
+              "quest": 2479,
+              "next": 52129,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "holds": 27792
+            }
+          ]
+        },
+        {
+          "message": 52129,
+          "choices": [
+            {
+              "reply": 69910,
+              "quest": 2479,
+              "next": 52130,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "holds": 27792
+            }
+          ]
+        },
+        {
+          "message": 52130,
+          "choices": [
+            {
+              "reply": 69909,
+              "quest": 2479,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "holds": 27792,
+              "marks": -24790040,
+              "teleport": 224919558
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18899,
+          "pending": 18900,
+          "message": 52128
+        }
+      ]
+    },
+    {
+      "npc": 6844,
+      "map": 224921606,
+      "opening": 52127,
+      "lines": [
+        {
+          "message": 52127,
+          "choices": [
+            {
+              "reply": 69907,
+              "quest": 2479,
+              "afterObjective": 18898,
+              "beforeObjective": 18899,
+              "afterElement": -24790035
+            },
+            {
+              "reply": 69908,
+              "quest": 2479,
+              "afterObjective": 18898,
+              "beforeObjective": 18899,
+              "afterElement": -24790035
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough."
+    },
+    {
+      "npc": 6841,
+      "map": 224919558,
+      "opening": 52131,
+      "lines": [
+        {
+          "message": 52131,
+          "choices": [
+            {
+              "reply": 69917,
+              "quest": 2479,
+              "next": 52132,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "afterElement": -24790040
+            },
+            {
+              "reply": 69939,
+              "quest": 2479,
+              "next": 52151,
+              "afterObjective": 18907,
+              "beforeObjective": 18908,
+              "holds": 27796
+            }
+          ]
+        },
+        {
+          "message": 52132,
+          "choices": [
+            {
+              "reply": 69916,
+              "quest": 2479,
+              "next": 52133,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "afterElement": -24790040
+            }
+          ]
+        },
+        {
+          "message": 52133,
+          "choices": [
+            {
+              "reply": 69915,
+              "quest": 2479,
+              "next": 52134,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "afterElement": -24790040
+            }
+          ]
+        },
+        {
+          "message": 52134,
+          "choices": [
+            {
+              "reply": 69914,
+              "quest": 2479,
+              "next": 52135,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "afterElement": -24790040
+            }
+          ]
+        },
+        {
+          "message": 52135,
+          "choices": [
+            {
+              "reply": 69913,
+              "quest": 2479,
+              "afterObjective": 18899,
+              "beforeObjective": 18900,
+              "completes": 18900,
+              "params": [
+                [
+                  30,
+                  18900
+                ]
+              ],
+              "afterElement": -24790040
+            }
+          ]
+        },
+        {
+          "message": 52151,
+          "choices": [
+            {
+              "reply": 69938,
+              "quest": 2479,
+              "next": 52152,
+              "afterObjective": 18907,
+              "beforeObjective": 18908,
+              "completes": 18908,
+              "params": [
+                [
+                  30,
+                  18908
+                ]
+              ],
+              "holds": 27796
+            }
+          ]
+        },
+        {
+          "message": 52152,
+          "choices": [
+            {
+              "reply": 69937,
+              "quest": 2479,
+              "next": 52153,
+              "afterObjective": 18908,
+              "beforeObjective": 18909
+            }
+          ]
+        },
+        {
+          "message": 52153,
+          "choices": [
+            {
+              "reply": 69940,
+              "quest": 2479,
+              "next": 52154,
+              "afterObjective": 18908,
+              "beforeObjective": 18909
+            }
+          ]
+        },
+        {
+          "message": 52154,
+          "choices": [
+            {
+              "reply": 69941,
+              "quest": 2479,
+              "next": 52155,
+              "afterObjective": 18908,
+              "beforeObjective": 18909
+            }
+          ]
+        },
+        {
+          "message": 52155,
+          "choices": [
+            {
+              "reply": 69942,
+              "quest": 2479,
+              "afterObjective": 18908,
+              "beforeObjective": 18909,
+              "marks": -24790043,
+              "leaves": true
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18907,
+          "pending": 18908,
+          "message": 52131
+        },
+        {
+          "quest": 2479,
+          "objective": 18908,
+          "pending": 18909,
+          "message": 52152
+        }
+      ]
+    },
+    {
+      "npc": 6922,
+      "map": 226494979,
+      "opening": 52225,
+      "lines": [
+        {
+          "message": 52225,
+          "choices": [
+            {
+              "reply": 70023,
+              "quest": 2479,
+              "next": 52226,
+              "afterObjective": 18908,
+              "beforeObjective": 18909,
+              "afterElement": -24790043
+            }
+          ]
+        },
+        {
+          "message": 52226,
+          "choices": [
+            {
+              "reply": 70022,
+              "quest": 2479,
+              "next": 52227,
+              "afterObjective": 18908,
+              "beforeObjective": 18909,
+              "afterElement": -24790043
+            }
+          ]
+        },
+        {
+          "message": 52227,
+          "choices": [
+            {
+              "reply": 70021,
+              "quest": 2479,
+              "afterObjective": 18908,
+              "beforeObjective": 18909,
+              "completes": 18909,
+              "params": [
+                [
+                  30,
+                  18909
+                ]
+              ],
+              "afterElement": -24790043
+            }
+          ]
+        }
+      ],
+      "why": "Quest 2479. Dialogue edges and placements are reconstructed. See docs/valonia-2479-native-validation.md for the native walkthrough.",
+      "openings": [
+        {
+          "quest": 2479,
+          "objective": 18908,
+          "pending": 18909,
+          "message": 52225
+        }
+      ]
+    }
   ]
 }
