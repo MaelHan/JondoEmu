@@ -54478,6 +54478,9 @@
       "opening": 40581,
       "openings": [{"message": 42785, "criterion": "Qa=2172&Qo<16872"}, {"message": 40581, "criterion": "Qa=2158&Qo>16972&Qo<16973&PO=23730"}],
       "lines": [
+        {"message": 42805, "choices": [{"reply": 55741, "next": 42806}, {"reply": 55740, "next": 42806}]},
+        {"message": 42806, "choices": [{"reply": 55739, "next": 42807}]},
+        {"message": 42807, "choices": [{"reply": 55738, "quest": 2172, "completes": 16878, "criterion": "Qa=2172&Qo>16877&Qo<16878"}], "names": true},
         {"message": 42785, "choices": [{"reply": 55719, "next": 42786}]},
         {"message": 42786, "choices": [{"reply": 55718, "next": 42787}]},
         {"message": 42787, "choices": [{"reply": 55717, "quest": 2172, "completes": 16872, "criterion": "Qa=2172&Qo<16872"}]},
@@ -54492,6 +54495,7 @@
         {
           "message": 40581,
           "choices": [
+          {"reply": 55742, "next": 42805, "criterion": "Qa=2172&Qo>16877&Qo<16878"},
           {"reply": 57795, "next": 44240, "criterion": "Qa=2201&Qo>17055&Qo<17057"},
           {"reply": 57802, "next": 44242, "criterion": "Qa=2201&Qo>17057&Qo<17058"},
           {"reply": 57204, "next": 43792, "criterion": "Qa=2158&Qo>16972&Qo<16973&PO=23730"},
