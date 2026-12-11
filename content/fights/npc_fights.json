@@ -36,6 +36,8 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 6077, "map": 211295236, "reply": 57648, "solo": true, "criterion": "Qa=2201&Qo=17053&Ue=-2201120", "monsters": [{"monster": 6559, "grade": 0}], "allies": [{"monster": 6595, "grade": 0}]},
+    {"map": 210764548, "enter": true, "solo": true, "criterion": "Qa=2201&Qo>17046&Qo<17048", "monsters": [{"monster": 6558, "grade": 0}, {"monster": 6558, "grade": 0}, {"monster": 6558, "grade": 0}, {"monster": 6558, "grade": 0}]},
     {"npc": 5976, "map": 209455110, "reply": 57977, "criterion": "Qa=2189&Qo>17131&Qo<17132", "solo": true, "monsters": [{"monster": 6538, "grade": 0}]},
     {"npc": 6064, "map": 210765573, "reply": 57232, "criterion": "Qa=2158&Qo>16968&Qo<16969&Ue=-2158140", "solo": true, "protectedAlly": 6308, "surviveUntilRound": 10, "allies": [{"monster": 6308, "grade": 0}, {"monster": 6307, "grade": 0}, {"monster": 6497, "grade": 0}, {"monster": 6498, "grade": 0}], "monsters": [{"monster": 6504, "grade": 0}, {"monster": 6503, "grade": 0}, {"monster": 6503, "grade": 0}, {"monster": 6502, "grade": 0}, {"monster": 6502, "grade": 0}], "waves": [{"turns": 3, "monsters": [{"monster": 6499, "grade": 0}, {"monster": 6499, "grade": 0}, {"monster": 6501, "grade": 0}, {"monster": 6500, "grade": 0}, {"monster": 6500, "grade": 0}]}, {"turns": 4, "monsters": [{"monster": 6499, "grade": 0}, {"monster": 6500, "grade": 0}, {"monster": 6501, "grade": 0}, {"monster": 6502, "grade": 0}, {"monster": 6503, "grade": 0}, {"monster": 6504, "grade": 0}]}]},
     {"npc": 6066, "map": 206045700, "reply": 57850, "solo": true, "criterion": "Qa=2189&Qo>17104&Qo<17105&Pn!1", "monsters": [{"monster": 6584, "grade": 0}]},

@@ -21,6 +21,11 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2201, "objective": 17053, "kind": "beat", "map": 211295236, "monster": 6559, "afterObjectives": [17052], "overridesMap": true},
+    {"quest": 2201, "objective": 17047, "kind": "enter", "map": 210764548, "afterObjectives": [17039, 17046]},
+    {"quest": 2201, "objective": 17048, "kind": "beat", "map": 210764548, "monster": 6558, "afterObjectives": [17047]},
+    {"quest": 2201, "objective": 17049, "kind": "click", "afterObjectives": [17048], "elements": [{"map": 211288068, "element": 520781}], "requires": [{"item": 23311, "count": 10}, {"item": 7225, "count": 10}, {"item": 7222, "count": 10}, {"item": 7223, "count": 10}, {"item": 7224, "count": 10}], "spends": true, "clickOutcomes": [{"toMap": 211292164, "toCell": 343}]},
+    {"quest": 2201, "objective": 17052, "kind": "enter", "map": 211295236, "afterObjectives": [17051], "overridesMap": true},
     {"quest": 2189, "objective": 17132, "kind": "beat", "map": 209455110, "monster": 6538, "afterObjectives": [17131]},
     {"quest": 2158, "objective": 16969, "kind": "beat", "map": 210765573, "monster": 6504, "afterObjectives": [16968], "afterElement": -2158140},
     {"quest": 2189, "objective": 17105, "kind": "beat", "map": 206045700, "monster": 6584, "afterObjectives": [17104]},
