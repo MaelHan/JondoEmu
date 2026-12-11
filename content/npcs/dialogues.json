@@ -56,6 +56,14 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6064, "map": 210765573, "opening": 43826, "lines": [{"message": 43826, "choices": [{"reply": 57232}]}]},
+    {"npc": 5952, "map": 210765573, "opening": 43795, "lines": [{"message": 43795, "choices": [{"reply": 57205, "quest": 2158, "completes": 16970, "teleport": 211294212}]}]},
+    {"npc": 5953, "map": 211294212, "opening": 43753, "lines": [{"message": 43753, "choices": [{"reply": 57159, "next": 43754}]}, {"message": 43754, "choices": [{"reply": 57158, "next": 43755}]}, {"message": 43755, "choices": [{"reply": 57157, "next": 43756}]}, {"message": 43756, "choices": [{"reply": 57156, "next": 43757}]}, {"message": 43757, "choices": [{"reply": 57155, "next": 43758}]}, {"message": 43758, "choices": [{"reply": 57163, "next": 43759}]}, {"message": 43759, "choices": [{"reply": 57162, "next": 43760}]}, {"message": 43760, "choices": [{"reply": 57161, "next": 43761}]}, {"message": 43761, "choices": [{"reply": 57160}]}]},
+    {"npc": 5941, "map": 211294212, "opening": 43780, "lines": [{"message": 43780, "choices": [{"reply": 57189, "next": 43781}]}, {"message": 43781, "choices": [{"reply": 57188, "marks": -2158141}]}]},
+    {"npc": 5942, "map": 211294212, "opening": 43782, "lines": [{"message": 43782, "choices": [{"reply": 57191, "next": 43783}]}, {"message": 43783, "choices": [{"reply": 57190, "marks": -2158142}]}]},
+    {"npc": 5724, "map": 211294212, "opening": 43762, "lines": [{"message": 43762, "choices": [{"reply": 57167, "next": 43763}]}, {"message": 43763, "choices": [{"reply": 57166, "next": 43764}]}, {"message": 43764, "choices": [{"reply": 57165, "next": 43765}]}, {"message": 43765, "choices": [{"reply": 57164, "marks": -2158143}]}]},
+    {"npc": 5717, "map": 211294212, "opening": 43785, "lines": [{"message": 43785, "choices": [{"reply": 57193, "marks": -2158144}]}]},
+    {"npc": 5718, "map": 211294212, "opening": 43786, "lines": [{"message": 43786, "choices": [{"reply": 57198, "next": 43787}]}, {"message": 43787, "choices": [{"reply": 57197, "next": 43788}]}, {"message": 43788, "choices": [{"reply": 57196, "next": 43789}]}, {"message": 43789, "choices": [{"reply": 57195, "next": 43790}]}, {"message": 43790, "choices": [{"reply": 57194, "quest": 2158, "completes": 16972, "takes": 23728, "gives": 23730, "teleport": 210765573}]}]},
     {"npc": 5718, "map": 210765573, "opening": 43713, "lines": [{"message": 43713, "choices": [{"reply": 57105, "next": 43714}]}, {"message": 43714, "choices": [{"reply": 57104, "next": 43715}]}, {"message": 43715, "choices": [{"reply": 57103, "next": 43716}]}, {"message": 43716, "choices": [{"reply": 57102, "marks": -2158140}]}]},
     {"npc": 5948, "map": 205520896, "opening": 44291, "lines": [{"message": 44291, "choices": [{"reply": 57862, "next": 44292}]}, {"message": 44292, "choices": [{"reply": 57861, "next": 44293}]}, {"message": 44293, "choices": [{"reply": 57860, "next": 44294}]}, {"message": 44294, "choices": [{"reply": 57859, "next": 44295}]}, {"message": 44295, "choices": [{"reply": 57858, "quest": 2189, "completes": 17107}]}, {"message": 44299, "choices": [{"reply": 57872, "next": 44300}]}, {"message": 44300, "choices": [{"reply": 57871, "next": 44301}]}, {"message": 44301, "choices": [{"reply": 57870, "next": 44302}]}, {"message": 44302, "choices": [{"reply": 57868, "next": 44303}]}, {"message": 44303, "choices": [{"reply": 57867, "quest": 2189, "completes": 17135, "criterion": "Qo<17135"}, {"reply": 57877, "next": 44305, "criterion": "Qo>17135&CI>799"}, {"reply": 57874, "next": 44304, "criterion": "Qo>17135&CI<800"}]}, {"message": 44304, "choices": [{"reply": 57873}]}, {"message": 44305, "choices": [{"reply": 57876, "next": 44306}]}, {"message": 44306, "choices": [{"reply": 57875, "quest": 2189, "completes": 17109}]}], "openings": [{"message": 44303, "criterion": "Qa=2189&Qo>17135&Qo<17109"}, {"message": 44299, "criterion": "Qa=2189&Qo>17108&Qo<17135"}]},
     {"npc": 6072, "map": 205520896, "opening": 44296, "lines": [{"message": 44296, "choices": [{"reply": 57866, "next": 44298, "criterion": "CA>799"}, {"reply": 57864, "next": 44297, "criterion": "CA<800"}]}, {"message": 44297, "choices": [{"reply": 57863}]}, {"message": 44298, "choices": [{"reply": 57865, "quest": 2189, "completes": 17108}]}]},
@@ -53231,10 +53239,15 @@
       "npc": 5560,
       "map": 207624194,
       "opening": 40581,
+      "openings": [{"message": 40581, "criterion": "Qa=2158&Qo>16972&Qo<16973&PO=23730"}],
       "lines": [
+        {"message": 43792, "choices": [{"reply": 57203, "next": 43793}]},
+        {"message": 43793, "choices": [{"reply": 57202, "next": 43794}]},
+        {"message": 43794, "choices": [{"reply": 57201, "quest": 2158, "completes": 16973}]},
         {
           "message": 40581,
           "choices": [
+          {"reply": 57204, "next": 43792, "criterion": "Qa=2158&Qo>16972&Qo<16973&PO=23730"},
             {"reply": 56241, "next": 43166, "quest": 2165, "criterion": "Qa=2165&Qo>16943&Qo<16945&PO!23697&(Qf=2150|Qo>16380)"},
             { "reply": 53440, "next": 41025, "quest": 2150, "afterObjective": 16379, "beforeObjective": 16380 },
             { "reply": 53444, "next": 41032, "quest": 2150, "afterObjective": 16385, "beforeObjective": 16386 },

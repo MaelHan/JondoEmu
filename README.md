@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **71%** | 39/55 |
+| Pandala Island | `███████░░░` **73%** | 40/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
-| **All quests** | **45.7%** | **904/1976** |
+| **All quests** | **45.8%** | **905/1976** |
+
+**Pandala Island (11 December 2026): 40/55 (73%).** Quest 2158 (L'épopée du moine pèlerin) was accepted and completed in the native client. The player freed Shun Gokong, rescued Porcos, used five pieces of charcoal paper, protected Zangzang until his tenth turn, crossed into Pandalousie and handed the manuscript to Daimya Hikomi. The quest paid 5,249,999 XP, 87,960 kamas and ten beers. The test used ordinary prepared charcoal paper, boosted characteristics and QA travel shortcuts. The manuscript earned during the dream was restored once after a failed handover to replay the corrected reward path.
 
 **Pandala Island (11 December 2026): 39/55 (71%).** Quest 2199 (Pour que son cœur batte comme des ailes) was completed in the native client. The player examined the broken crate, looted Fougo's delivery, returned the paper, won two further quest fights, folded and released the cranes, and spoke with the freed crane. The quest paid 2,624,999 XP, 43,980 kamas and five Pandako cranes. The dedicated test used a prepared prerequisite, travel shortcuts and boosted combat statistics. The final crane was verified on reentering the map from the saved transformation checkpoint.
 

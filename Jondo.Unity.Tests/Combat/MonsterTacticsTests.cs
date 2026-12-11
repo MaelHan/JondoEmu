@@ -34,6 +34,22 @@ namespace Jondo.Unity.Tests.Combat
         private static MonsterTactics.Spell Hit(int id = 1, int cost = 3, int min = 1, int max = 1, double damage = 100, int perTurn = 0)
             => new MonsterTactics.Spell { Id = id, Grade = 1, Cost = cost, MinRange = min, MaxRange = max, Damage = damage, PerTurn = perTurn };
 
+        [Fact]
+        public void A_protected_ally_retreats_even_at_full_health()
+        {
+            var ally = Monster(mp: 2);
+            var enemy = Player(1, Offset(Centre, 2, 0));
+            var board = Board(ally, enemy);
+            var spells = new[] { Hit() };
+
+            var normal = MonsterTactics.Reposition(board, ally, spells);
+            var retreat = MonsterTactics.Reposition(board, ally, spells, retreat: true);
+
+            Assert.True(MapGeometry.Distance(normal[^1], enemy.CellId) < 2);
+            Assert.True(MapGeometry.Distance(retreat[^1], enemy.CellId) > 2);
+            Assert.InRange(retreat.Count, 2, 3);
+        }
+
         /// <summary>Between two in reach, the one the blow kills -- the whole group goes for the same one.</summary>
         [Fact]
         public void It_goes_for_the_kill()

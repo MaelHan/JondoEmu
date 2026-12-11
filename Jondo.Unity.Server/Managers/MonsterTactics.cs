@@ -843,7 +843,8 @@ namespace Jondo.Unity.Server.Managers
         /// <summary>
         /// Where to stand once the casting is done: the path there, or just the monster's own cell.
         /// </summary>
-        public static List<int> Reposition(Board board, Fighter monster, IReadOnlyList<Spell> spells)
+        public static List<int> Reposition(Board board, Fighter monster, IReadOnlyList<Spell> spells,
+                                           bool retreat = false)
         {
             var enemies = Foes(board, monster);
             // Where it can get to once the tackles of its way are paid: a monster held in melee
@@ -881,7 +882,7 @@ namespace Jondo.Unity.Server.Managers
             IEnumerable<KeyValuePair<int, List<int>>> cells = reach;
             KeyValuePair<int, List<int>> chosen;
 
-            if (dying)
+            if (retreat || dying)
             {
                 // Away from all of them, as far as its legs go, and out of their sight.
                 chosen = cells.OrderBy(kv => Seen(kv.Key) ? 1 : 0)
