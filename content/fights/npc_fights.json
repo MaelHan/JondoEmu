@@ -4320,6 +4320,168 @@
       ],
       "alliesMustLive": false,
       "evidence": "DPLN10d45 initiative:3Boufronde+2Blindur+Serpyn+Sanglirok+Malva;10d46/47 identify alliedSanglirok/Serpyn, plus nativeVitkour. Protection semantics require replay; guide does not establish forced loss on ally death."
+    },
+    {
+      "npc": 6934,
+      "map": 224923648,
+      "reply": 70135,
+      "solo": false,
+      "criterion": "Qa=2475&Qo>18856&Qo<18857",
+      "monsters": [
+        {
+          "monster": 7326,
+          "grade": 0
+        },
+        {
+          "monster": 7326,
+          "grade": 0
+        },
+        {
+          "monster": 7327,
+          "grade": 0
+        },
+        {
+          "monster": 7327,
+          "grade": 0
+        },
+        {
+          "monster": 7328,
+          "grade": 0
+        },
+        {
+          "monster": 7328,
+          "grade": 0
+        }
+      ],
+      "marks": -2475001,
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "arena": 224923907
+    },
+    {
+      "npc": 6932,
+      "map": 224658177,
+      "reply": 70142,
+      "solo": false,
+      "criterion": "Qa=2475&Qo>18857&Qo<18858&PO=27823",
+      "monsters": [
+        {
+          "monster": 7333,
+          "grade": 0
+        },
+        {
+          "monster": 7334,
+          "grade": 0
+        },
+        {
+          "monster": 7335,
+          "grade": 0
+        },
+        {
+          "monster": 7336,
+          "grade": 0
+        }
+      ],
+      "marks": -2475003,
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "arena": 224658177,
+      "allies": [
+        {
+          "monster": 7338,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "npc": 6987,
+      "map": 224920584,
+      "reply": 70171,
+      "solo": false,
+      "criterion": "Qa=2475&Qo>18863&Qo<18864",
+      "monsters": [
+        {
+          "monster": 7337,
+          "grade": 0
+        },
+        {
+          "monster": 7337,
+          "grade": 0
+        },
+        {
+          "monster": 7337,
+          "grade": 0
+        },
+        {
+          "monster": 7337,
+          "grade": 0
+        }
+      ],
+      "marks": -2475011,
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "arena": 224919564
+    },
+    {
+      "npc": 7000,
+      "map": 224921608,
+      "reply": 70232,
+      "solo": false,
+      "criterion": "Qa=2475&Qo>18868&Qo<18869",
+      "monsters": [
+        {
+          "monster": 7329,
+          "grade": 0
+        },
+        {
+          "monster": 7330,
+          "grade": 0
+        },
+        {
+          "monster": 7331,
+          "grade": 0
+        },
+        {
+          "monster": 7332,
+          "grade": 0
+        }
+      ],
+      "marks": -2475012,
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "arena": 224921612
+    },
+    {
+      "npc": 6993,
+      "map": 224922632,
+      "reply": 70238,
+      "solo": false,
+      "criterion": "Qa=2475&Qo>18871&Qo<18872",
+      "monsters": [
+        {
+          "monster": 7323,
+          "grade": 0
+        },
+        {
+          "monster": 7323,
+          "grade": 0
+        },
+        {
+          "monster": 7324,
+          "grade": 0
+        },
+        {
+          "monster": 7324,
+          "grade": 0
+        },
+        {
+          "monster": 7325,
+          "grade": 0
+        },
+        {
+          "monster": 7325,
+          "grade": 0
+        }
+      ],
+      "marks": -2475013,
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "arena": 224920588
     }
   ]
 }

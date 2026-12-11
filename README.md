@@ -662,13 +662,13 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `██████░░░░` **56%** | 9/16 |
-| **All quests** | **45.1%** | **891/1976** |
+| Archipelago of Valonia | `██████░░░░` **62%** | 10/16 |
+| **All quests** | **45.1%** | **892/1976** |
 <!-- quest-status:end -->
 
-**Valonia native validation (11 December 2026): 9/16 (56%).** Quest 2474 adds thirteen objectives, the captive escape, one pickaxe handover, the real eight-enemy audience battle, six bounded harvest sites and two four-unit grants, the twenty-unit Hönger handover, the measured final reward and zero repeated payout. Earlier validations and their explicit test-fixture limits remain in the [native validation report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 10/16 (62%).** Quest 2475 completes twenty-two objectives, five scripted encounters and all five ordinary Belladone dungeon rooms, Grenn's follower, three distinct books and lecterns, and the final Gidrud reward. Combat loot is measured separately; the fresh repeated dialogue pays nothing. Earlier validations and reconstruction/test-fixture limits remain in the [native validation report](docs/valonia-quest-validation.md).
 
-**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **891/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
+**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

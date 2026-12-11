@@ -14891,6 +14891,302 @@
       "criterion": "Qf=2474",
       "why": "Same-key authored visibility override of the existing derived placement. Captive403 and freed429 are exclusive active phases; preserve the original314 placement after2474completion. Prison cell relocation is a geometry-based reconstruction, not captured official placement.",
       "orientation": 1
+    },
+    {
+      "npc": 6884,
+      "map": 223348736,
+      "cell": 356,
+      "orientation": 3,
+      "criterion": "",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6884,
+      "map": 224790533,
+      "cell": 356,
+      "orientation": 3,
+      "criterion": "",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6933,
+      "map": 224657410,
+      "cell": 342,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18855&Qo<18856",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6933,
+      "map": 224790532,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18856&Qo<18857",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6934,
+      "map": 224923648,
+      "cell": 296,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18856&Qo<18857&Ue!-2475002",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6933,
+      "map": 224923648,
+      "cell": 357,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18856&Qo<18857&Ue!-2475002",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6932,
+      "map": 224923648,
+      "cell": 357,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18856&Qo<18857&Ue=-2475002",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6932,
+      "map": 224790532,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18857&Qo<18858",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6932,
+      "map": 224658177,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18857&Qo<18859",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6935,
+      "map": 224658185,
+      "cell": 381,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit. Stationary floating book placed on a native lectern prop; blocked prop cell intentional, with adjacent accessible cells. Actor-to-lectern identity inferred except Bobby bottom-left."
+    },
+    {
+      "npc": 6935,
+      "map": 224919560,
+      "cell": 397,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6936,
+      "map": 224658185,
+      "cell": 300,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit. Stationary floating book placed on a native lectern prop; blocked prop cell intentional, with adjacent accessible cells. Actor-to-lectern identity inferred except Bobby bottom-left."
+    },
+    {
+      "npc": 6936,
+      "map": 224921608,
+      "cell": 397,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6937,
+      "map": 224658185,
+      "cell": 324,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit. Stationary floating book placed on a native lectern prop; blocked prop cell intentional, with adjacent accessible cells. Actor-to-lectern identity inferred except Bobby bottom-left."
+    },
+    {
+      "npc": 6937,
+      "map": 224922632,
+      "cell": 397,
+      "orientation": 3,
+      "criterion": "Qo>18861",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6985,
+      "map": 224919560,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qo>18862",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6986,
+      "map": 224919560,
+      "cell": 355,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18863&Qo<18865",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6987,
+      "map": 224920584,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18863&Qo<18864",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6986,
+      "map": 224920584,
+      "cell": 369,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18863&Qo<18865",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6988,
+      "map": 224919560,
+      "cell": 356,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18864&Qo<18865&Ue!-2475004",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6989,
+      "map": 224658185,
+      "cell": 383,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18864&Qo<18875&Ue=-2475004",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7003,
+      "map": 224921608,
+      "cell": 343,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18866&Qo<18870&Ue!-2475005",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6990,
+      "map": 224921608,
+      "cell": 329,
+      "orientation": 3,
+      "criterion": "Qo>18866",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7000,
+      "map": 224921608,
+      "cell": 356,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18868&Qo<18869",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6991,
+      "map": 224921608,
+      "cell": 370,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18866&Qo<18870&Ue!-2475006",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7001,
+      "map": 224658185,
+      "cell": 369,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18869&Qo<18874&Ue=-2475006",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6993,
+      "map": 224922632,
+      "cell": 341,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18871&Qo<18873",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6992,
+      "map": 224922632,
+      "cell": 369,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18871&Qo<18873",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7003,
+      "map": 224922632,
+      "cell": 370,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18871&Qo<18873",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7002,
+      "map": 224658185,
+      "cell": 357,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18873&Qo<18874",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 7003,
+      "map": 224658185,
+      "cell": 370,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18873&Qo<18874",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6932,
+      "map": 224658185,
+      "cell": 328,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18860&Qo<18874",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6997,
+      "map": 224921608,
+      "cell": 381,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18868&Qo<18869",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6998,
+      "map": 224921608,
+      "cell": 383,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18868&Qo<18869",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6999,
+      "map": 224921608,
+      "cell": 396,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18868&Qo<18869",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6994,
+      "map": 224922632,
+      "cell": 355,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18871&Qo<18872",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6995,
+      "map": 224922632,
+      "cell": 356,
+      "orientation": 3,
+      "criterion": "Qa=2475&Qo>18871&Qo<18872",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
     }
   ]
 }

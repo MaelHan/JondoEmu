@@ -18367,6 +18367,415 @@
       "replies": [
         69396
       ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18855,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 223348736,
+      "npc": 6884,
+      "replies": [
+        69639,
+        69562,
+        69565
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18856,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224657410,
+      "afterObjectives": [
+        18855
+      ],
+      "npc": 6933,
+      "replies": [
+        70123
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18857,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224923648,
+      "afterObjectives": [
+        18856
+      ],
+      "npc": 6932,
+      "replies": [
+        70139
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18858,
+      "kind": "beat",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658177,
+      "afterObjectives": [
+        18857
+      ],
+      "monsters": [
+        7333,
+        7334,
+        7335,
+        7336
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18859,
+      "kind": "order",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 223875072,
+      "afterObjectives": [
+        18858
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18860,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 223875074,
+      "afterObjectives": [
+        18859
+      ],
+      "npc": 6946,
+      "replies": [
+        70151
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18861,
+      "kind": "click",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18860
+      ],
+      "elements": [
+        {
+          "map": 224658185,
+          "element": 529447
+        },
+        {
+          "map": 224658185,
+          "element": 529449
+        },
+        {
+          "map": 224658185,
+          "element": 529450
+        }
+      ],
+      "allElements": true,
+      "requires": [
+        {
+          "item": 27785,
+          "count": 1
+        },
+        {
+          "item": 27786,
+          "count": 1
+        },
+        {
+          "item": 27787,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "stayOnMap": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18862,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18861
+      ],
+      "npc": 6935,
+      "replies": [
+        70214
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18863,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224919560,
+      "afterObjectives": [
+        18862
+      ],
+      "npc": 6985,
+      "replies": [
+        70162
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18864,
+      "kind": "beat",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224920584,
+      "afterObjectives": [
+        18863
+      ],
+      "monsters": [
+        7337
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18865,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18864
+      ],
+      "npc": 6989,
+      "replies": [
+        70205
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18866,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18865
+      ],
+      "npc": 6936,
+      "replies": [
+        70213
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18867,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224921608,
+      "afterObjectives": [
+        18866
+      ],
+      "npc": 7003,
+      "replies": [
+        70215
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18868,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224921608,
+      "afterObjectives": [
+        18867
+      ],
+      "npc": 6990,
+      "replies": [
+        70228
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18869,
+      "kind": "beat",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224921608,
+      "afterObjectives": [
+        18868
+      ],
+      "monsters": [
+        7329,
+        7330,
+        7331,
+        7332
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18870,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18869
+      ],
+      "npc": 7001,
+      "replies": [
+        71406
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18871,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18870
+      ],
+      "npc": 6937,
+      "replies": [
+        70212
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18872,
+      "kind": "beat",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224922632,
+      "afterObjectives": [
+        18871
+      ],
+      "monsters": [
+        7323,
+        7324,
+        7325
+      ],
+      "allMonsters": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18873,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224922632,
+      "afterObjectives": [
+        18872
+      ],
+      "npc": 7003,
+      "replies": [
+        70247
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18874,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18873
+      ],
+      "npc": 6932,
+      "replies": [
+        70254
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18875,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658185,
+      "afterObjectives": [
+        18874
+      ],
+      "npc": 6989,
+      "replies": [
+        70208
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18876,
+      "kind": "reply",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 225968897,
+      "afterObjectives": [
+        18875
+      ],
+      "npc": 6842,
+      "replies": [
+        70257
+      ]
+    },
+    {
+      "quest": 2475,
+      "objective": 18861,
+      "kind": "click",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224658183,
+      "afterObjectives": [
+        18860
+      ],
+      "elements": [
+        {
+          "map": 224658183,
+          "element": 529588
+        }
+      ],
+      "onlyGives": true,
+      "gives": [
+        {
+          "item": 27785,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18861,
+      "kind": "click",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224789255,
+      "afterObjectives": [
+        18860
+      ],
+      "elements": [
+        {
+          "map": 224789255,
+          "element": 529592
+        }
+      ],
+      "onlyGives": true,
+      "gives": [
+        {
+          "item": 27786,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true
+    },
+    {
+      "quest": 2475,
+      "objective": 18861,
+      "kind": "click",
+      "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
+      "map": 224659205,
+      "afterObjectives": [
+        18860
+      ],
+      "elements": [
+        {
+          "map": 224659205,
+          "element": 529590
+        }
+      ],
+      "onlyGives": true,
+      "gives": [
+        {
+          "item": 27787,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true
     }
   ]
 }
