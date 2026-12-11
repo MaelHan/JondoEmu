@@ -662,7 +662,7 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `█████████░` **87.5%** | 14/16 on main · 16/16 in QA |
+| Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
 | **All quests** | **46.2%** | **912/1976** |
 
 **Pandala Island (12 December 2026): 46/55 (84%).** Quest 2204 (De l’encre spectaculaire) was completed in an isolated native client. The player obtained all five silhouettes, handed them over together and received 2,624,999 XP, 43,980 kamas and La légende du sage et de la sousouris. The test used travel shortcuts, boosted combat statistics, and ordinary prepared fish and crafting materials. The indelible ink and the Chtigre silhouette came from native combat. The trap was tested before and after its wait.
@@ -698,9 +698,9 @@ played through.
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
-**Valonia QA (11 December 2026) — 16/16 completed in the native client.** Une dernière volonté and L’heure des adieux were both completed on the local QA build, including their one-time rewards. The published branch contains 14 complete quest implementations. See the [2480 native validation](docs/valonia-2480-native-validation.md) and [2481 native validation](docs/valonia-2481-native-validation.md).
+**Valonia native validation (11 December 2026) — 16/16.** Une dernière volonté and L’heure des adieux were completed in the native client with their one-time rewards. The fork’s main branch contains 14 quest implementations. The two remaining implementations are included in [PR #316](https://github.com/Keka-Bron/JondoEmu/pull/316). See the [2480 native validation](docs/valonia-2480-native-validation.md) and [2481 native validation](docs/valonia-2481-native-validation.md).
 
-**Valonia native validation (11 December 2026): 14/16 (87.5%).** Quest 2479, Par l’héritage qui vous lie, completed all 33 objectives in the native client. The final payout was 2,624,999 XP, 43,980 kamas and three each of items 25182 and 22203. Returning to Nascherite yielded no duplicate payout. See the [2479 native validation](docs/valonia-2479-native-validation.md), [2478 native validation](docs/valonia-2478-native-validation.md), [2482 validation](docs/valonia-2482-native-validation.md) and [earlier Valonia results](docs/valonia-quest-validation.md).
+**Earlier Valonia milestone (11 December 2026).** Quest 2479, Par l’héritage qui vous lie, completed all 33 objectives in the native client. The final payout was 2,624,999 XP, 43,980 kamas and three each of items 25182 and 22203. Returning to Nascherite yielded no duplicate payout. See the [2479 native validation](docs/valonia-2479-native-validation.md), [2478 native validation](docs/valonia-2478-native-validation.md), [2482 validation](docs/valonia-2482-native-validation.md) and [earlier Valonia results](docs/valonia-quest-validation.md).
 
 **Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 
