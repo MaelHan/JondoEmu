@@ -45,7 +45,7 @@
     {"quest": 2204, "objective": 17081, "kind": "order", "anyOrder": true, "afterObjectives": [16999]},
     {"quest": 2204, "objective": 17002, "kind": "order", "anyOrder": true, "afterObjectives": [17001]},
     {"quest": 2204, "objective": 17001, "kind": "order", "anyOrder": true, "afterObjectives": [17000]},
-    {"quest": 2204, "objective": 17000, "kind": "order", "anyOrder": true, "afterObjectives": [17080]},
+    {"quest": 2204, "objective": 17000, "kind": "click", "anyOrder": true, "afterObjectives": [17080], "elements": [{"map": 210501633, "element": 520882}], "stayOnMap": true, "gives": [{"item": 23797, "count": 1}]},
     {"quest": 2204, "objective": 17080, "kind": "order", "anyOrder": true, "afterObjectives": [16999]},
     {"quest": 2172, "objective": 16877, "kind": "reply", "npc": 5859, "map": 206438914, "afterObjectives": [16876]},
     {"quest": 2172, "objective": 16876, "kind": "click", "afterObjectives": [16875], "elements": [{"map": 206438914, "element": 520353}], "stayOnMap": true, "afterElement": -217216876},
