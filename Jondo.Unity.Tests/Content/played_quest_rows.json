@@ -16217,6 +16217,17 @@
   {"file":"npcs/dialogues.json","npc":4546,"map":194777090,"line":32188,"reply":38948,"completes":14380},
   {"file":"fights/npc_fights.json","_list":"fights","npc":4546,"map":194777090,"reply":83098}
   ],
+  "2017": [
+  {"file":"npcs/dialogues.json","npc":4498,"map":194776070,"line":32093,"reply":38834,"startsQuest":2017},
+  {"file":"interactives/teleports.json","_list":"passages","map":54165827,"element":516355,"toMap":194775048},
+  {"file":"npcs/dialogues.json","npc":4498,"map":54168390,"line":32108,"reply":38859,"completes":14354},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":1393,"map":54164293,"reply":38846,"solo":true},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":4534,"map":194775048,"reply":38853,"solo":true},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":4497,"map":54168390,"reply":38865,"solo":true},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14342,"map":54164293,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14346,"map":194775048,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14351,"map":54168390,"kind":"enter"}
+  ],
   "2036": [
   {"file":"npcs/dialogues.json","npc":4349,"map":0,"line":31378,"reply":39526},
   {"file":"npcs/dialogues.json","npc":2205,"map":122421248,"line":16694,"reply":39440},

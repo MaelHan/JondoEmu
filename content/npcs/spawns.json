@@ -15513,6 +15513,11 @@
     {"npc": 4545, "map": 194774274, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14378", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
     {"npc": 4547, "map": 194773252, "cell": 286, "orientation": 1, "criterion": "Qa=2016&Qo=14379", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
     {"npc": 4546, "map": 194777090, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14381", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
-    {"map": 57939713, "npc": 1363, "cell": 330, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."}
+    {"map": 57939713, "npc": 1363, "cell": 330, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
+    {"npc": 4498, "map": 194776070, "cell": 297, "orientation": 1, "criterion": "(Qf=2010&Qf=625&PL>179)|Qa=2017", "why": "Native Dundivad quest actor. Placement inferred from the map."},
+    {"npc": 4498, "map": 194775048, "cell": 286, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14346&Qo<14350", "why": "Native Dundivad quest actor. Placement inferred from the map."},
+    {"npc": 4534, "map": 194775048, "cell": 330, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14347&Qo<14349", "why": "Native Dundivad quest actor. Placement inferred from the map."},
+    {"npc": 4497, "map": 54168390, "cell": 316, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14351&Qo<14353", "why": "Native Dundivad quest actor. Placement inferred from the map."},
+    {"npc": 4498, "map": 54168390, "cell": 330, "orientation": 1, "criterion": "Qa=2017&PO=19955&Qo>14353&Qo=14354", "why": "Native Dundivad quest actor. Placement inferred from the map."}
   ]
 }

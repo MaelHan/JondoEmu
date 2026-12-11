@@ -3158,6 +3158,8 @@
       "toCell": 464,
       "criterion": "Qa=2478|Qf=2478",
       "why": "Quest2478 ordinary native navigation: current Unity world-graph.asset from 226493953 to 226494977, element529160, cell164, skill184. Native criterion '(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)&(Qa=2478|Qf=2478)'; repeated identical OR clauses reduce to 'Qa=2478|Qf=2478'. Arrival cell464 is reconstructed as a native-walkable cell nearest the destination reverse exit462; not claimed as a captured official landing. Default generic passage type-1. No quest flag or inventory change."
-    }
+    },
+    {"map": 54165827, "element": 516355, "cell": 215, "gfx": 45467, "type": 0, "skill": 114, "toMap": 194775048, "toCell": 451, "criterion": "Qa=2017&PO=19955&Qo>14345", "why": "Enter the native mine doorway only after Xa sends Dundivad."},
+    {"map": 194776072, "element": 516357, "cell": 228, "gfx": 44035, "type": 0, "skill": 114, "toMap": 194775048, "toCell": 361, "criterion": "Qa=2017&PO=19955&Qo>14345", "why": "Enter the native mine doorway only after Xa sends Dundivad."}
   ]
 }
