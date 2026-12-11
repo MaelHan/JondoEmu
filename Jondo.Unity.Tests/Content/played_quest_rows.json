@@ -4213,6 +4213,22 @@
   {"file":"npcs/dialogues.json","npc":58,"map":0,"line":8506,"reply":8551},
   {"file":"npcs/dialogues.json","npc":1404,"map":0,"opening":8507}
   ],
+  "683": [
+  {"file":"npcs/dialogues.json","npc":1281,"map":0,"line":8240,"reply":8567},
+  {"file":"npcs/dialogues.json","npc":1371,"map":0,"line":8330,"reply":8568},
+  {"file":"npcs/dialogues.json","npc":1383,"map":0,"line":8334,"reply":8572},
+  {"file":"npcs/dialogues.json","npc":1372,"map":0,"line":8314,"reply":8571},
+  {"file":"npcs/dialogues.json","npc":1369,"map":0,"line":8309,"reply":8570},
+  {"file":"npcs/dialogues.json","npc":1370,"map":0,"line":8308,"reply":8569},
+  {"file":"npcs/dialogues.json","npc":1373,"map":0,"line":8238,"reply":8573},
+  {"file":"npcs/dialogues.json","npc":1374,"map":0,"line":8318,"reply":8574},
+  {"file":"npcs/dialogues.json","npc":1406,"map":0,"opening":8515},
+  {"file":"npcs/dialogues.json","npc":1406,"map":0,"opening":8517},
+  {"file":"npcs/dialogues.json","npc":1406,"map":0,"line":8514,"reply":8565},
+  {"file":"npcs/dialogues.json","npc":1406,"map":0,"line":8515,"reply":8566},
+  {"file":"npcs/spawns.json","npc":1370,"map":54172489,"cell":228,"_list":"spawns"},
+  {"file":"interactives/teleports.json","map":59770888,"element":458405,"toMap":54173003,"toCell":459,"_list":"passages"}
+  ],
   "685": [
   {"file":"npcs/dialogues.json","npc":1251,"map":0,"opening":8533},
   {"file":"npcs/dialogues.json","npc":1251,"map":0,"line":7714,"reply":8580},

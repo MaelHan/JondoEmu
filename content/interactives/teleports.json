@@ -3073,6 +3073,17 @@
       "toMap": 224658185,
       "toCell": 397,
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit. Internal NPC-owned route key, not a native interactive element. Destination cell inferred and walkable."
-    }
+    },
+    {
+    "map": 59770888,
+    "element": 458405,
+    "cell": 287,
+    "gfx": 23320,
+    "type": 0,
+    "skill": 114,
+    "toMap": 54173003,
+    "toCell": 459,
+    "why": "The Last Refuge tavern exit lands on the ground beside the ladder. The imported destination strands the native player on the elevated walkway."
+  }
   ]
 }

@@ -15195,6 +15195,13 @@
       "orientation": 1,
       "criterion": "Qa=2477|Qf=2477",
       "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit. Inferred supplemental walkable cell beside derived Craqueboule342, not an official placement capture."
+    },
+    {
+      "map": 54172489,
+      "npc": 1370,
+      "cell": 228,
+      "orientation": 3,
+      "why": "Father Doby by the zaap of the Buried Village [-77,-73] for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»): «Direction le zaap en [-77,-73] pour parler au Père Doby»). INFERRED cell."
     }
   ]
 }
