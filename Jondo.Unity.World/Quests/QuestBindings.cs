@@ -582,6 +582,13 @@ namespace Jondo.Unity.World.Quests
         public bool OnlyGives { get; init; }
 
         /// <summary>
+        /// An explicit negative mark for a click which only spends one required item entry.
+        /// The debit and mark commit together before notifications and ShowsNpc, without ticking
+        /// the objective. Zero preserves the older OnlyGives behavior.
+        /// </summary>
+        public int UseMarks { get; init; }
+
+        /// <summary>
         /// The element counts only on a map no monster group stands on: the barracks piano of «Une
         /// voix de crystal» (1912) brings its ghost in once the room has been cleared.
         /// </summary>
@@ -1041,6 +1048,7 @@ namespace Jondo.Unity.World.Quests
                         Math.Max(1, Int(lots, "each")), Ints(lots, "anyOf"))
                     : null,
                 OnlyGives = row.TryGetProperty("onlyGives", out var only) && only.ValueKind == JsonValueKind.True,
+                UseMarks = Int(row, "useMarks"),
                 MapCleared = row.TryGetProperty("mapCleared", out var cleared) && cleared.ValueKind == JsonValueKind.True,
                 StayOnMap = row.TryGetProperty("stayOnMap", out var stay) && stay.ValueKind == JsonValueKind.True,
                 GivesEach = row.TryGetProperty("givesEach", out var each) && each.ValueKind == JsonValueKind.True,

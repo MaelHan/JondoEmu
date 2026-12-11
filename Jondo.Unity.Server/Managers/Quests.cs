@@ -1138,6 +1138,22 @@ namespace Jondo.Unity.Server.Managers
 
             if (!MapClearForReply(binding, session.MapId, MobSpawnManager.HasGroups)) return false;
 
+            // This opt-in is a personal deposit, never a reward, quest start or combat action.
+            // A single required entry keeps a failed debit from marking a partially spent recipe.
+            // Malformed nonzero declarations must not fall back to the old unmarked spend.
+            if (binding.UseMarks != 0 &&
+                (binding.UseMarks >= 0 || binding.Kind != QuestBindingKind.Click ||
+                 !binding.OnlyGives || !binding.SpendsRequired || binding.Gives.Count != 0 ||
+                 binding.SpawnsMonster != 0 || binding.Starts != 0 || binding.ThenStarts != 0 ||
+                 binding.Requires.Count != 1 || binding.Requires[0].Item <= 0 ||
+                 binding.Requires[0].Count <= 0 || QuestFollowers.IsFollower(binding.Requires[0].Item) ||
+                 CarriedFollowers.IsCarried(binding.Requires[0].Item) ||
+                 binding.Lots != null || binding.GivesEach ||
+                 binding.AllElements || binding.ClickOutcomes.Count != 0 ||
+                 session.State.IsInFight || session.State.FightId != 0 ||
+                 session.State.ElementsUsed.Contains(binding.UseMarks)))
+                return false;
+
             // What has to be carried: if it is not met, the element does NOTHING -- neither hands out,
             // nor marks, nor brings out the creature --, which is the difference between «pressing the
             // tap with the lemonade» and «pressing the tap». Asked only once the objective is this
@@ -1252,6 +1268,15 @@ namespace Jondo.Unity.Server.Managers
                 // colère»), and the step is the conch's, used once no totem is carried.
                 if (binding.SpendsRequired && (binding.Gives?.Count ?? 0) == 0 && binding.SpawnsMonster == 0)
                 {
+                    if (binding.UseMarks != 0)
+                    {
+                        var (item, count) = binding.Requires[0];
+                        if (!await Equipment.TakeAndRememberUseAsync(session, item, count, binding.UseMarks)) return false;
+                        await session.SendAsync(InfoMessages.ItemChange(InfoMessages.ItemLost, count, item));
+                        if (binding.ShowsNpc != 0)
+                            await Handlers.NpcHandler.ComesInAsync(session, binding.ShowsNpc);
+                        return true; // The native follow-up reply, not this deposit, closes the objective.
+                    }
                     await SpendAsync(session, binding);
                     return true;
                 }
