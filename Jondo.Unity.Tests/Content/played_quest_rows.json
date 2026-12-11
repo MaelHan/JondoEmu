@@ -4442,6 +4442,12 @@
   {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14062,"reply":16318,"startsQuest":699},
   {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4521,"kind":"quests"}
   ],
+  "700": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14045,"reply":16276,"startsQuest":700},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4542},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14063,"reply":16321,"startsQuest":700},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4522,"kind":"quests"}
+  ],
   "703": [
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8700},
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8709},
