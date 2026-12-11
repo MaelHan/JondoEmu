@@ -5025,6 +5025,7 @@
       ],
       "criterion": "Qa=2479&PO!27795&Qo>18901&Qo<18904",
       "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m227.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
-    }
+    },
+    {"npc": 1365, "map": 54791183, "reply": 8166, "solo": true, "monsters": [{"monster": 2947, "grade": 0}], "marks": -6564016, "winItems": [11534], "criterion": "Qa=656&PL>99&(PO!11534|DD>6,11534)"}
   ]
 }

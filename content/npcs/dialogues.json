@@ -51851,6 +51851,8 @@
       "map": 0,
       "opening": 8167,
       "openings": [
+        {"criterion": "Qa=656&PO=11534&DD<1,11534", "afterElement": -6564016, "message": 8171},
+        {"criterion": "Qa=656&PL>99&(PO!11534|DD>6,11534)", "message": 8170},
         { "criterion": "PO>11540,9", "message": 8187 }
       ],
       "lines": [
@@ -51858,7 +51860,8 @@
           "message": 8167,
           "choices": [
             { "reply": 7846 },
-            {"reply": 8173, "teleport": 54790159}
+            {"reply": 8173, "teleport": 54790159},
+            {"reply": 8165, "startsQuest": 656, "next": 8170, "criterion": "PL>99&(PO!11534|DD>6,11534)"}
           ]
         },
         {
@@ -51879,7 +51882,8 @@
             { "reply": 8196, "startsQuest": 670, "params": [[34, 670]], "next": 8188, "gives": 11542, "criterion": "PO>11540,129&Qf=669&Qf!670" },
             { "reply": 8196, "startsQuest": 671, "params": [[34, 671]], "next": 8188, "gives": 11542, "criterion": "PO>11540,139&Qf=670&Qf!671" },
             { "reply": 7846 },
-            {"reply": 8173, "teleport": 54790159}
+            {"reply": 8173, "teleport": 54790159},
+            {"reply": 8165, "startsQuest": 656, "next": 8170, "criterion": "PL>99&(PO!11534|DD>6,11534)"}
           ]
         },
         {
@@ -51887,7 +51891,9 @@
           "choices": [
                         {"reply": 8173, "teleport": 54790159}
                       ]
-        }
+        },
+        {"message": 8170, "choices": [{"reply": 8166}, {"reply": 8173, "teleport": 54790159}]},
+        {"message": 8171, "choices": [{"reply": 8172, "quest": 656, "completes": 4016, "afterElement": -6564016, "holds": 11534}]}
       ],
       "why": "Chuck 'Niuk' Palah in the Taverne du Paradis Frigostien's cellar [-77,-38]: «Primer envío» to «Decimocuarto envío» (658-671, Dofus pour les noobs «Premier postage» ... «Quatorzième postage»): with ten more soaps of the fight club (Jabón de Frigost 11540) than the last time, he asks (8187) for a letter to be delivered in person; «Vale.» (8196) starts the next one of the series and gives the letter (11542), 8188 is his whisper. The soaps come from «El club de la pelea» (656), whose bets and fights are not authored here. Review fix: «Hasta luego.» (7846) on lines 8167 and 8187 so the talk is never left without a reply."
     },

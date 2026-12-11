@@ -4476,6 +4476,10 @@
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8447},
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8448}
   ],
+  "656": [
+  {"file":"quests/objectives.json","_list":"bindings","quest":656,"objective":4016,"kind":"reply","npc":1365,"map":54791183,"replies":[8172]},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":1365,"map":54791183,"reply":8166}
+  ],
   "657": [
   {"file":"npcs/dialogues.json","npc":1367,"map":190582274,"opening":8178},
   {"file":"npcs/dialogues.json","npc":1367,"map":190582274,"opening":8206},
