@@ -139718,6 +139718,205 @@
         }
       ],
       "why": "Gaby Yarnhoygan, Buried Village [-74,-73], for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»)): 8514 asks to poll the villagers (8565 «Vale.» starts the quest), 8515 is his line while the opinions are being gathered, 8566 «Darle la opinión de la gente del pueblo» hands them in once the eight talks are ticked (8516: he decides to buy the doll), 8517 after the quest. INFERRED: the wiring of replies to lines."
+    },
+  {
+      "npc": 4491,
+      "map": 0,
+      "opening": 31800,
+      "lines": [
+        {
+          "message": 31800,
+          "choices": [
+            { "reply": 38461, "next": 31801 },
+            { "reply": 38470, "next": 31810, "quest": 2010, "afterObjective": 14263, "beforeObjective": 14264, "completes": 14264, "params": [[30, 14264]] },
+            { "reply": 38527, "next": 31840, "quest": 2010, "afterObjective": 14266, "beforeObjective": 14265 }
+          ]
+        },
+        {
+          "message": 31801,
+          "choices": [
+            { "reply": 38459, "next": 31802 }
+          ]
+        },
+        {
+          "message": 31802,
+          "choices": [
+            { "reply": 38459, "next": 31803 }
+          ]
+        },
+        {
+          "message": 31803,
+          "choices": [
+            { "reply": 38458, "next": 31804, "startsQuest": 2010, "params": [[34, 2010]], "criterion": "Qf=624&PL>49&Sc=702&Qa!2010&Qf!2010" }
+          ]
+        },
+        {
+          "message": 31804,
+          "choices": [
+            { "reply": 38462, "next": 31805 }
+          ]
+        },
+        {
+          "message": 31805,
+          "choices": [
+            { "reply": 38463, "next": 31806 }
+          ]
+        },
+        {
+          "message": 31806,
+          "choices": []
+        },
+        {
+          "message": 31810,
+          "choices": [
+            { "reply": 38469, "next": 31811 },
+            { "reply": 38468 }
+          ]
+        },
+        {
+          "message": 31811,
+          "choices": []
+        },
+        {
+          "message": 31840,
+          "choices": [
+            { "reply": 38526, "next": 31841, "quest": 2010, "completes": 14265, "params": [[30, 14265]], "afterObjective": 14266, "beforeObjective": 14265 }
+          ]
+        },
+        {
+          "message": 31841,
+          "choices": [
+            { "reply": 38524 }
+          ]
+        }
+      ],
+      "why": "Jemor Monte (Hierrofrio gate) for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the explanation (31800 -> 31801 -> 31802 -> 31803), «Yo podria ayudarte» (38458) starts the quest and its step line 31804; «He intentado abrir la puerta» (38470 -> 31810) ends the talk objective 14264; «He podido abrir la puerta» (38527 -> 31840) and the jar (38526 -> 31841) end the quest. INFERRED: the wiring of replies to lines (the client gives lines and replies unlinked)."
+    },
+  {
+      "npc": 4504,
+      "map": 0,
+      "opening": 31824,
+      "openings": [
+        { "quest": 2010, "pending": 14261, "message": 31825 },
+        { "quest": 2010, "pending": 14262, "message": 31825 }
+      ],
+      "lines": [
+        {
+          "message": 31824,
+          "choices": [
+            { "reply": 38492 }
+          ]
+        },
+        {
+          "message": 31825,
+          "choices": [
+            { "reply": 38491, "next": 31826 }
+          ]
+        },
+        {
+          "message": 31826,
+          "choices": [
+            { "reply": 38489, "next": 31827 },
+            { "reply": 38490 },
+            { "reply": 38480 }
+          ]
+        },
+        {
+          "message": 31827,
+          "choices": [
+            { "reply": 38481 },
+            { "reply": 38482 },
+            { "reply": 38483 },
+            { "reply": 38484 },
+            { "reply": 38485 },
+            { "reply": 38486, "next": 31828, "buyPrice": 1000 },
+            { "reply": 38487 },
+            { "reply": 38488 }
+          ]
+        },
+        {
+          "message": 31828,
+          "choices": [
+            { "reply": 38504, "next": 31829 }
+          ]
+        },
+        {
+          "message": 31829,
+          "choices": [
+            { "reply": 38494 },
+            { "reply": 38495 },
+            { "reply": 38498, "next": 31830, "buyPrice": 1000 },
+            { "reply": 38499 },
+            { "reply": 38500 },
+            { "reply": 38501 },
+            { "reply": 38502 },
+            { "reply": 38503 }
+          ]
+        },
+        {
+          "message": 31830,
+          "choices": [
+            { "reply": 38496, "next": 31831, "quest": 2010, "afterObjective": 14261, "beforeObjective": 14262 }
+          ]
+        },
+        {
+          "message": 31831,
+          "choices": []
+        }
+      ],
+      "why": "Lambik, innkeeper of the Barco ebrio, for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the two rounds, «De la Morve Subite» (38486) then «De la Chauffe» (38498), as the walkthrough names them; the other drinks end the talk with nothing served. Each served round charges 1000 kamas (buyPrice with no item; the client's «No tienes suficientes kamas» when short). INFERRED: the price (the guide only says «des kamas», 759747 «un paquet de kamas») and the reply-to-line wiring; reply 38496 (Le remercier et prendre la chope) hands over the Jarra de la amistad. His ambient line 31824 stays the opening."
+    },
+  {
+      "npc": 4509,
+      "map": 0,
+      "opening": 31816,
+      "openings": [
+        { "quest": 2010, "pending": 14259, "message": 31818 },
+        { "quest": 2010, "pending": 14260, "message": 31817 }
+      ],
+      "lines": [
+        {
+          "message": 31816,
+          "choices": []
+        },
+        {
+          "message": 31818,
+          "choices": [
+            { "reply": 38473, "next": 31819 }
+          ]
+        },
+        {
+          "message": 31819,
+          "choices": [
+            { "reply": 38472, "next": 31820 }
+          ]
+        },
+        {
+          "message": 31820,
+          "choices": [
+            { "reply": 38478, "next": 31821 }
+          ]
+        },
+        {
+          "message": 31821,
+          "choices": [
+            { "reply": 38477, "next": 31822 }
+          ]
+        },
+        {
+          "message": 31822,
+          "choices": [
+            { "reply": 38474, "quest": 2010, "afterObjective": 14258, "beforeObjective": 14259 }
+          ]
+        },
+        {
+          "message": 31817,
+          "choices": [
+            { "reply": 38471 }
+          ]
+        }
+      ],
+      "why": "Rompehielos taponano on [-70,-69] for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the talk 31818 -> ... -> 31822, «Mostrarle que eres un terror absoluto» (38474) starts the fight (npc_fights); after it 31817 sends the player to the tavern. INFERRED: the wiring of replies to lines."
     }
   ]
 }

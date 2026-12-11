@@ -15202,6 +15202,20 @@
       "cell": 228,
       "orientation": 3,
       "why": "Father Doby by the zaap of the Buried Village [-77,-73] for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»): «Direction le zaap en [-77,-73] pour parler au Père Doby»). INFERRED cell."
+    },
+    {
+      "map": 194772996,
+      "npc": 4509,
+      "cell": 311,
+      "orientation": 1,
+      "why": "Rompehielos taponano south of the Hierrofrio gate (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
+    },
+    {
+      "map": 194772996,
+      "npc": 4509,
+      "cell": 325,
+      "orientation": 1,
+      "why": "Second Rompehielos taponano (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
     }
   ]
 }

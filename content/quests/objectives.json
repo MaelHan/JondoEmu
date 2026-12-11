@@ -19058,6 +19058,64 @@
       "replies": [
         69943
       ]
-    }
+    },
+  {
+   "objective": 14263,
+   "quest": 2010,
+   "kind": "click",
+   "elements": [{"map": 194905088, "element": 516269}],
+   "why": "«Trata de abrir las puertas del reino de los Martillelo» (757510): clicking the closed gate (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+   "objective": 14258,
+   "quest": 2010,
+   "kind": "enter",
+   "map": 194772996,
+   "afterObjectives": [14264],
+   "why": "«Ve a ver a los taponanos» (757497): the Rompehielos taponanos stand on [-70,-69] south of the gate (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+   "objective": 14259,
+   "quest": 2010,
+   "kind": "beat",
+   "monster": 5347,
+   "map": 194772996,
+   "afterObjectives": [14258],
+   "why": "«Demuestra a los taponanos que sabes luchar» (757506): the fight against two Rompehielos taponanos (5347) (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+   "objective": 14260,
+   "quest": 2010,
+   "kind": "enter",
+   "map": 194774020,
+   "afterObjectives": [14259],
+   "why": "«Entra en la taberna del Barco ebrio» (757507): the tavern map (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+   "objective": 14261,
+   "quest": 2010,
+   "kind": "talk",
+   "npc": 4504,
+   "map": 194774020,
+   "afterObjectives": [14260],
+   "why": "«Conversa con el tabernero» (757508): Lambik (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+   "objective": 14262,
+   "quest": 2010,
+   "kind": "reply",
+   "replies": [38496],
+   "gives": [{"item": 19935}],
+   "afterObjectives": [14261],
+   "why": "«Paga unas rondas generales a los taponanos» (759733): the second round is served and Lambik hands over the Jarra de la amistad (19935) (Dofus pour les noobs («Frappez, ami, et entrez»)). Each round is charged through the reply's buyPrice (1000 kamas, INFERRED: the guide and the client only say «kamas»)."
+  },
+  {
+   "objective": 14266,
+   "quest": 2010,
+   "kind": "click",
+   "elements": [{"map": 194905088, "element": 516269}],
+   "afterObjectives": [14262],
+   "why": "«Trata de atravesar de nuevo las puertas del reino de los Martillelo» (757512): the gate now opens (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  }
   ]
 }

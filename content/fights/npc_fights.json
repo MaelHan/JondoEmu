@@ -4483,6 +4483,10 @@
       "marks": -2475013,
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
       "arena": 224920588
-    }
+    },
+    { "npc": 4509, "map": 194772996, "reply": 38474,
+      "monsters": [ { "monster": 5347, "grade": 0 }, { "monster": 5347, "grade": 0 } ],
+      "criterion": "Qa=2010&Qo>14258&Qo<14259",
+      "why": "«Un combat se lance contre 2 x Brise-glace nimbos... peut se faire a plusieurs» (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the grade (0)." }
   ]
 }
