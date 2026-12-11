@@ -7,6 +7,7 @@ using Jondo.Unity.Protocol;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.World.Fights;
+using Jondo.Unity.World.Quests;
 
 namespace Jondo.Unity.Server.Handlers
 {
@@ -136,14 +137,25 @@ namespace Jondo.Unity.Server.Handlers
             {
                 var report = criminal.To(npc)!;
                 if (report.Deliver != reply) continue;
+                // Some jailers use the same reply to show the capture for a separate quest.
+                // Record that presentation before a real delivery removes the follower.
+                var presentation = SessionContext.State.LastNpcReplies.Contains(reply)
+                    ? NpcDialogues.For(npc, mapId)?.Line(SessionContext.State.OpenDialogueMessage)
+                        ?.Choice(reply, choice => NpcHandler.SeLeOfrece(choice)
+                            && Quests.Book?.Objective(choice.Completes) is { TypeId: QuestCatalogue.ShowItems } objective
+                            && objective.NpcId == npc && objective.ItemId == criminal.Follower)
+                    : null;
                 if (Carries(log, criminal) && (criminal.Map == 0 || criminal.Map == mapId))
                 {
+                    if (presentation != null)
+                        await Quests.CompleteByReplyAsync(SessionContext.Current, presentation.Quest, presentation.Completes);
                     await LetGoAsync(stream, criminal);
                     await Quests.TickAsync(SessionContext.Current, criminal.Quest, criminal.Deliver);
                     Console.WriteLine($"[Wanted] {SessionContext.State.CharacterName} hands criminal " +
                                       $"{criminal.Monster} to jailer {npc}.");
+                    return close;
                 }
-                return close;
+                return presentation != null ? null : close;
             }
 
             if (reply == jailer.Ask)

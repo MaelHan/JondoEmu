@@ -4202,6 +4202,15 @@
   {"file":"npcs/dialogues.json","npc":1387,"map":0,"opening":8319},
   {"file":"npcs/dialogues.json","npc":1387,"map":0,"opening":8320}
   ],
+  "679": [
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8429,"reply":8624},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8430,"reply":8452},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8431,"reply":8453},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8431,"reply":8454},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8431,"reply":8455},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8431,"reply":8456},
+  {"file":"npcs/dialogues.json","npc":1378,"map":0,"opening":8431}
+  ],
   "680": [
   {"file":"npcs/dialogues.json","npc":1281,"map":0,"opening":8449},
   {"file":"npcs/dialogues.json","npc":1281,"map":0,"line":8240,"reply":8457},
