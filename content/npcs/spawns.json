@@ -50,6 +50,7 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 5967, "map": 211295232, "cell": 327, "orientation": 3, "criterion": "Qa=2204&Qo>17082&Qo<17085&PO!23913"},
     {"npc": 5965, "map": 210897154, "cell": 465, "orientation": 3, "criterion": "Qa=2204&Qo>17016&Qo<17017"},
     {"npc": 5859, "map": 206438914, "cell": 297, "orientation": 3, "criterion": "Qa=2172&Qo>16876&Qo<16877"},
     {"npc": 5861, "map": 206438914, "cell": 285, "orientation": 3, "criterion": "Qa=2172&Qo>16875&Qo<16876"},
