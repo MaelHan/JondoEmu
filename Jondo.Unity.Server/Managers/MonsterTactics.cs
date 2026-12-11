@@ -534,7 +534,15 @@ namespace Jondo.Unity.Server.Managers
 
         /// <summary>The enemies the monster sees: alive, of the other side, not invisible.</summary>
         internal static List<Fighter> Foes(Board board, Fighter monster)
-            => board.Fighters.Where(f => f.IsAlive && f.TeamId != monster.TeamId && !board.Hidden(f)).ToList();
+        {
+            var visible = board.Fighters.Where(f => f.IsAlive && f.TeamId != monster.TeamId && !board.Hidden(f)).ToList();
+            // The first phase of the palace ambush targets the devoted samurai. Each fallen
+            // samurai clears one of the three states that prevent the Ninja Execution.
+            if (monster.MonsterId == 6560 && monster.Buffs.TieneEstado(2161)
+                && visible.Exists(f => f.MonsterId == 6562))
+                visible.RemoveAll(f => f.MonsterId != 6562);
+            return visible;
+        }
 
         /// <summary>Whether a removal has points to take from him on his next turn: his full points, or more if buffed.</summary>
         internal static bool HoldsPoints(Fighter who)

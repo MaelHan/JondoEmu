@@ -11810,6 +11810,18 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // Wukirigi uses Ninja Execution on the defender once the palace samurai have
+            // fallen. The spell's own effects bring Wulan in and remove the first-phase buffs.
+            if (monster.MonsterId == 6560 && fight.RoleplayMapId == 207624194
+                && monster.Buffs.TieneEstado(2161) && !monster.Buffs.TieneEstado(2162)
+                && !fight.Azul.Any(f => f.IsAlive && f.MonsterId == 6562)
+                && fight.Azul.FirstOrDefault(f => f.IsAlive && !f.IsMonster && !f.EsInvocado) is { } defender)
+            {
+                await CastAtAsync(stream, fight, monster, 18679, 1, defender.CellId);
+                await EndMonsterTurnAsync(stream, fight);
+                return;
+            }
+
             // A JondoBot plans its whole turn (MonsterTactics.PlanTurn) and follows the plan, each
             // step checked against the fight as it really stands; a monster takes the best thing at
             // each step, as it always has.
