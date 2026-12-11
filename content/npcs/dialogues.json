@@ -42616,6 +42616,12 @@
         { "canStart": 2193, "message": 40532 }
       ],
       "lines": [
+        {"message": 41865, "choices": [{"reply": 54474, "next": 41866}, {"reply": 54475}]},
+        {"message": 41866, "choices": [{"reply": 54486, "next": 41867}]},
+        {"message": 41867, "choices": [{"reply": 54485, "next": 41868}]},
+        {"message": 41868, "choices": [{"reply": 54484, "next": 41869, "startsQuest": 2157, "canStart": 2157, "params": [[34, 2157]]}, {"reply": 54483}]},
+        {"message": 41869, "choices": [{"reply": 54482, "next": 41870}]},
+        {"message": 41870, "choices": [{"reply": 54481}]},
         {
           "message": 40499,
           "choices": [
@@ -42816,6 +42822,7 @@
         {
           "message": 41864,
           "choices": [
+            {"reply": 54476, "next": 41865, "canStart": 2157},
             { "reply": 54477 }
           ]
         },
