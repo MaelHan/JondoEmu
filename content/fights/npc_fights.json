@@ -3468,6 +3468,27 @@
         }
       ],
       "why": "Native monster has 29419 drop while quest and cutting criteria hold."
-    }
+    },
+    { "npc": 1251, "map": 54534177, "reply": 22674,
+      "monsters": [ { "monster": 3829, "grade": 0 } ],
+      "criterion": "Qa=1569&Qo>9078&Qo<9079",
+      "why": "«Un combat se lance contre un Pataugerbe (même si vous perdez, la quête se met à jour)» (Dofus pour les noobs («Grand corps malade»)): the Pathogerm (3829) alone against the player; it summons the Malamoeba (3822) by its own spells. INFERRED: the grade (0)." },
+    {
+      "map": 54166358,
+      "enter": true,
+      "solo": false,
+      "criterion": "Qa=635&Qo>3896&Qo<3898",
+      "monsters": [{"monster": 2865, "grade": 1}, {"monster": 2869, "grade": 3}, {"monster": 2866, "grade": 0}],
+      "marks": -635001,
+      "why": "635 «A Practical Joke?»: Dofus pour les noobs (Une blague vaseuse ?). «Une fois que vous arrivez sur la map, vous vous faites agresser par un groupe de 3 monstres des larmes d'Ouronigride»: the map's own native group (2865, 2869, 2866) attacks on arrival. INFERRED: the group is the map's own, from its monster table."
+    },
+    { "npc": 4509, "map": 194772996, "reply": 38474,
+      "monsters": [ { "monster": 5347, "grade": 0 }, { "monster": 5347, "grade": 0 } ],
+      "criterion": "Qa=2010&Qo>14258&Qo<14259",
+      "why": "«Un combat se lance contre 2 x Brise-glace nimbos... peut se faire a plusieurs» (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the grade (0)." },
+    { "npc": 1998, "map": 54161209, "reply": 17536,
+      "monsters": [ { "monster": 3372, "grade": 0 }, { "monster": 3371, "grade": 0 }, { "monster": 3371, "grade": 0 } ],
+      "criterion": "Qa=1287&Qo>7440&Qo<7442",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): «Dolores Kimo est accompagnee de deux Smilomouth dresses» (3371), the fight may be joined. INFERRED: the grades (0)." }
   ]
 }

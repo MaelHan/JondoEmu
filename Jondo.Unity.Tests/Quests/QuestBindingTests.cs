@@ -320,7 +320,9 @@ namespace Jondo.Unity.Tests.Quests
                         // Nor an arrival at the map a talk names when its NPC is gone from it (Ripley
                         // Scott's empty cabin): no hello there could close it.
                         bringsOut |= binding.Kind == QuestBindingKind.Enter && binding.NpcAway;
-                        if (objective.TypeId != QuestCatalogue.FreeText && !namelessMap && !bringsOut
+                        // A bound escort uses the observed event instead of the unverified client claim.
+                        if (objective.TypeId != QuestCatalogue.FreeText && objective.TypeId != QuestCatalogue.Escort
+                            && !namelessMap && !bringsOut
                             && binding.Kind != QuestBindingKind.Order)
                         {
                             wrong.Add($"objective {objective.Id} is of type {objective.TypeId}, " +

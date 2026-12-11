@@ -14199,6 +14199,52 @@
       "cell": 228,
       "orientation": 3,
       "why": "Father Doby by the zaap of the Buried Village [-77,-73] for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»): «Direction le zaap en [-77,-73] pour parler au Père Doby»). INFERRED cell."
+    },
+    {
+      "map": 54531097,
+      "npc": 1290,
+      "cell": 358,
+      "orientation": 1,
+      "criterion": "Qa=635",
+      "why": "Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38] for «A Practical Joke?» (635): Dofus pour les noobs (Une blague vaseuse ?). Same cell as her rows for 577 and 582."
+    },
+    {
+      "map": 194772996,
+      "npc": 4509,
+      "cell": 311,
+      "orientation": 1,
+      "why": "Rompehielos taponano south of the Hierrofrio gate (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
+    },
+    {
+      "map": 194772996,
+      "npc": 4509,
+      "cell": 325,
+      "orientation": 1,
+      "why": "Second Rompehielos taponano (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
+    },
+    {
+      "map": 54531097,
+      "npc": 1290,
+      "cell": 358,
+      "orientation": 1,
+      "criterion": "Qa=1287&Qo>7432&Qo<7436",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38], same cell as her other rows."
+    },
+    {
+      "map": 56885760,
+      "npc": 1290,
+      "cell": 299,
+      "orientation": 1,
+      "criterion": "Qa=1287&Qo>7433&Qo<7438",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy waits in front of the pipes [-59,-71]. INFERRED cell."
+    },
+    {
+      "map": 54161209,
+      "npc": 1998,
+      "cell": 244,
+      "orientation": 1,
+      "criterion": "Qa=1287&Qo>7439&Qo<7444",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."
     }
   ]
 }
