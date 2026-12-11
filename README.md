@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `████████░░` **84%** | 46/55 |
+| Pandala Island | `████████░░` **85%** | 47/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **46.2%** | **912/1976** |
+| **All quests** | **46.2%** | **913/1976** |
+
+**Pandala Island (12 December 2026): 47/55 (85%).** Quest 2172 (Sombre mystère) was played through the witness investigation, three quest encounters, the O-fuda, the exorcism and final reports in the isolated native client. The quest rewarded 4,711,727 XP, 64,560 kamas, five Kaokurimono and five Lanternes usées. The test used travel shortcuts, boosted combat statistics, and ordinary prepared ritual supplies. The spiritual essence came from a real fight.
 
 **Pandala Island (12 December 2026): 46/55 (84%).** Quest 2204 (De l’encre spectaculaire) was completed in an isolated native client. The player obtained all five silhouettes, handed them over together and received 2,624,999 XP, 43,980 kamas and La légende du sage et de la sousouris. The test used travel shortcuts, boosted combat statistics, and ordinary prepared fish and crafting materials. The indelible ink and the Chtigre silhouette came from native combat. The trap was tested before and after its wait.
 

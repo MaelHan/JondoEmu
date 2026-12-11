@@ -55,7 +55,7 @@
     {"npc": 5902, "map": 207095300, "cell": 343, "orientation": 3, "criterion": "Qa=2172&Qo>16888&Qo<16889&Ue!-217216889"},
     {"npc": 5859, "map": 209454080, "cell": 311, "orientation": 3, "criterion": "Qa=2172&Qo>16889&Qo<16890"},
     {"npc": 5865, "map": 209454080, "cell": 326, "orientation": 3, "criterion": "Qa=2172&Qo>16890&Qo<16891"},
-    {"npc": 5902, "map": 209454080, "cell": 342, "orientation": 3, "criterion": "Qa=2172&Qo>16891&Qo<16892"},
+    {"npc": 5902, "map": 209454080, "cell": 342, "orientation": 3, "criterion": "(Qa=2172&Qo>16891&Qo<16892)|(Qa=2172&Qo>16893&Qo<16897&PO>1984,99&PO>11340,9&PO>7410,4&PO=23617)|(Qa=2172&Qo>16897&Qo<16898&Ue!-217216898)"},
     {"npc": 5862, "map": 207093762, "cell": 304, "orientation": 3, "criterion": "Qa=2172&Qo>16882&Qo<16883"},
     {"npc": 5902, "map": 207093762, "cell": 317, "orientation": 3, "criterion": "Qa=2172&Qo>16883&Qo<16885&PO!23707"},
     {"npc": 5902, "map": 207619072, "cell": 327, "orientation": 3, "criterion": "Qa=2172&Qo>16885&Qo<16901&PO=23707"},
