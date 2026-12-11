@@ -14771,6 +14771,70 @@
       "orientation": 3,
       "criterion": "Qa=2472&Qo<18713",
       "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Supplemental placement is a native walkable cell, not a captured official NPC cell."
+    },
+    {
+      "npc": 6878,
+      "map": 223216143,
+      "cell": 353,
+      "orientation": 3,
+      "criterion": "Qa=2473|Qf=2473",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 227279876,
+      "cell": 382,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18725&Qo<18727",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 227278850,
+      "cell": 342,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18727&Qo<18732",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6858,
+      "map": 227278850,
+      "cell": 355,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18729&Qo<18730",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6857,
+      "map": 227278850,
+      "cell": 382,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18729&Qo<18730",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 223217173,
+      "cell": 374,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18732&Qo<18737",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 223216149,
+      "cell": 340,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18737&Qo<18738",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
+    },
+    {
+      "npc": 6850,
+      "map": 227279874,
+      "cell": 355,
+      "orientation": 3,
+      "criterion": "Qa=2473&Qo>18738&Qo<18831",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Supplemental native-walkable cell; official NPC cell not measured."
     }
   ]
 }

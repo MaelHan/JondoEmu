@@ -3855,6 +3855,351 @@
       "criterion": "Qa=2472&Qo>18713&Qo<18715&Ue=-2472002&Ue!-2472003",
       "marks": -2472003,
       "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. One Barbrule and two Zombrules observed in guide images10b18/10b25; native level190 versions, no altered resistances or drop grants."
+    },
+    {
+      "map": 227278850,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7250,
+          "grade": 1
+        }
+      ],
+      "marks": -2473001,
+      "criterion": "Qa=2473&Qo>18729&Qo<18730&Ue!-2473001",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6858,
+      "reply": 69558,
+      "solo": true,
+      "evidence": "DPLN10c29/30,10c33/34/35 and native look6948=7250,6947=7249,6949=7248. Solo people cap with existing companion admission; replay required."
+    },
+    {
+      "map": 227278850,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7248,
+          "grade": 1
+        },
+        {
+          "monster": 7249,
+          "grade": 1
+        }
+      ],
+      "marks": -2473002,
+      "criterion": "Qa=2473&Qo>18729&Qo<18730&Ue!-2473002",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6857,
+      "reply": 69328,
+      "solo": true,
+      "evidence": "DPLN10c29/30,10c33/34/35 and native look6948=7250,6947=7249,6949=7248. Solo people cap with existing companion admission; replay required."
+    },
+    {
+      "map": 223217173,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7271,
+          "grade": 1
+        },
+        {
+          "monster": 7271,
+          "grade": 1
+        },
+        {
+          "monster": 7272,
+          "grade": 1
+        },
+        {
+          "monster": 7272,
+          "grade": 1
+        },
+        {
+          "monster": 7273,
+          "grade": 1
+        },
+        {
+          "monster": 7273,
+          "grade": 1
+        },
+        {
+          "monster": 7274,
+          "grade": 1
+        },
+        {
+          "monster": 7274,
+          "grade": 1
+        }
+      ],
+      "marks": -2473003,
+      "criterion": "Qa=2473&Qo>18734&Qo<18735",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6852,
+      "reply": 69339,
+      "solo": false,
+      "arena": 223217177,
+      "evidence": "DPLN10c48 shows2of each native mushroom; all8 must be beaten in the actual encounter."
+    },
+    {
+      "map": 223217173,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7271,
+          "grade": 1
+        },
+        {
+          "monster": 7271,
+          "grade": 1
+        },
+        {
+          "monster": 7272,
+          "grade": 1
+        },
+        {
+          "monster": 7272,
+          "grade": 1
+        },
+        {
+          "monster": 7273,
+          "grade": 1
+        },
+        {
+          "monster": 7273,
+          "grade": 1
+        },
+        {
+          "monster": 7274,
+          "grade": 1
+        },
+        {
+          "monster": 7274,
+          "grade": 1
+        }
+      ],
+      "marks": -2473003,
+      "criterion": "Qa=2473&Qo>18734&Qo<18735",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6852,
+      "reply": 69559,
+      "solo": false,
+      "arena": 223217177,
+      "evidence": "DPLN10c48 shows2of each native mushroom; all8 must be beaten in the actual encounter."
+    },
+    {
+      "map": 223216149,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7244,
+          "grade": 1
+        },
+        {
+          "monster": 7245,
+          "grade": 1
+        }
+      ],
+      "marks": -2473004,
+      "criterion": "Qa=2473&Qo>18754&Qo<18738",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "element": 529287,
+      "beforeQuest": true,
+      "solo": true,
+      "winMap": 227279874,
+      "winCell": 481,
+      "evidence": "Native actual Decharnoye7244/Bastonoye7245;7312/7313 are distinct attracted variants. DPLN10c64/65 shows2 enemies at original waterfall passage."
+    },
+    {
+      "map": 227279874,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7240,
+          "grade": 1
+        },
+        {
+          "monster": 7241,
+          "grade": 1
+        }
+      ],
+      "marks": -2473005,
+      "criterion": "Qa=2473&Qo>18739&Qo<18831",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6850,
+      "reply": 69347,
+      "solo": false,
+      "waves": [
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        }
+      ],
+      "winMap": 227279874,
+      "winCell": 417,
+      "evidence": "DPLN10c71..75: four waves, each four species,3rounds apart. Native stats unchanged. Prison landing417 lies in native isolated walkable component389/403/417 adjacent to grille431; visual replay still required."
+    },
+    {
+      "map": 227279874,
+      "type": 4,
+      "monsters": [
+        {
+          "monster": 7238,
+          "grade": 1
+        },
+        {
+          "monster": 7239,
+          "grade": 1
+        },
+        {
+          "monster": 7240,
+          "grade": 1
+        },
+        {
+          "monster": 7241,
+          "grade": 1
+        }
+      ],
+      "marks": -2473005,
+      "criterion": "Qa=2473&Qo>18739&Qo<18831",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions.",
+      "npc": 6850,
+      "reply": 69637,
+      "solo": false,
+      "waves": [
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        },
+        {
+          "turns": 3,
+          "monsters": [
+            {
+              "monster": 7238,
+              "grade": 1
+            },
+            {
+              "monster": 7239,
+              "grade": 1
+            },
+            {
+              "monster": 7240,
+              "grade": 1
+            },
+            {
+              "monster": 7241,
+              "grade": 1
+            }
+          ]
+        }
+      ],
+      "winMap": 227279874,
+      "winCell": 417,
+      "evidence": "DPLN10c71..75: four waves, each four species,3rounds apart. Native stats unchanged. Prison landing417 lies in native isolated walkable component389/403/417 adjacent to grille431; visual replay still required."
     }
   ]
 }

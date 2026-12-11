@@ -662,13 +662,13 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `████░░░░░░` **44%** | 7/16 |
-| **All quests** | **45.0%** | **889/1976** |
+| Archipelago of Valonia | `█████░░░░░` **50%** | 8/16 |
+| **All quests** | **45.0%** | **890/1976** |
 <!-- quest-status:end -->
 
-**Valonia native validation (11 December 2026): 7/16 (44%).** Quest 2472 adds one validation through all ten objectives, three scripted encounters, the real disguise fight and five Bastion dungeon victories. The original forged amulet is retained through its native use, the cage is shown, the reward is measured and a fresh repeat pays nothing. One ordinary dungeon key was supplied as an explicit native QA fixture; its natural acquisition was not tested. Earlier validations and their limits remain in the [native validation report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 8/16 (50%).** Quest 2473 adds nineteen objectives, the real ten-beer handover, Malva’s escort, five victories including four prison waves, a measured quest reward separated from combat gains and zero repeated payout. A preserved first attempt exposed a handover defect; after correcting two dialogue choices, an explicit quest-only QA reset and return preceded the fresh native replay. The ten beers bought in that failed attempt were retained and consumed normally. Earlier validations and their explicit test-fixture limits remain in the [native validation report](docs/valonia-quest-validation.md).
 
-**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **889/1976 (45.0%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
+**Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **890/1976 (45.0%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 
 [Native validation report and detailed history](docs/ohwymi-quest-validation.md).
 

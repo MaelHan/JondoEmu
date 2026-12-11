@@ -2822,6 +2822,42 @@
       "toMap": 223217160,
       "toCell": 438,
       "why": "Current installed Unity world-graph.asset explicitly gives source map223217169, source cell152, element529293, skill184, empty criterion and destination map223217160. Native interactive_elements gives gfx71171. Display type-1 is the generic TeleportContent default, not a captured type. Arrival cell438 is a reconstructed native-walkable landing; the graph supplies no arrival cell. Native replay is still required. This authored override replaces legacy WorldGraph-2.73 skill114/type0 and an unwalkable reverse-element landing; it does not edit the database."
+    },
+    {
+      "map": 223216143,
+      "element": 529228,
+      "cell": 339,
+      "gfx": 300120,
+      "type": -1,
+      "skill": 184,
+      "toMap": 227279876,
+      "toCell": 473,
+      "criterion": "Qo>18725|Qf=2473",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Existing native world-graph route retained; quest access guard added. Landing normalized to native walkability, still requires visual replay. The current Unity WorldGraph explicitly confirms skill184, source map/cell/element and destination map. Type-1 is the documented generic TeleportContent default, not an official captured type for this door. Arrival cells and supplemental quest guards remain reconstructed."
+    },
+    {
+      "map": 223216149,
+      "element": 529287,
+      "cell": 295,
+      "gfx": 60352,
+      "type": -1,
+      "skill": 184,
+      "toMap": 227279874,
+      "toCell": 478,
+      "criterion": "Qo=18738|Qo>18738|Qf=2473",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Existing native world-graph route retained; quest access guard added. Landing normalized to native walkability, still requires visual replay. The current Unity WorldGraph explicitly confirms skill184, source map/cell/element and destination map. Type-1 is the documented generic TeleportContent default, not an official captured type for this door. Arrival cells and supplemental quest guards remain reconstructed. Native WorldGraph permits entry while objective18738 is pending as well as completed; the pending branch is restored without granting any combat credit."
+    },
+    {
+      "map": 227279874,
+      "element": 529183,
+      "cell": 533,
+      "gfx": 39767,
+      "type": -1,
+      "skill": 184,
+      "toMap": 223216149,
+      "toCell": 310,
+      "criterion": "Qf!2473|Qo>18741|Qf=2474",
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Existing native world-graph route retained; quest access guard added. Landing normalized to native walkability, still requires visual replay. The current Unity WorldGraph explicitly confirms skill184, source map/cell/element and destination map. Type-1 is the documented generic TeleportContent default, not an official captured type for this door. Arrival cells and supplemental quest guards remain reconstructed."
     }
   ]
 }

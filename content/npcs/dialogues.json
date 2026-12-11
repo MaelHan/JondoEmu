@@ -131384,6 +131384,24 @@
       "opening": 54636,
       "openings": [
         {
+          "quest": 2473,
+          "message": 51651,
+          "objective": 18734,
+          "pending": 18735
+        },
+        {
+          "quest": 2473,
+          "message": 51652,
+          "objective": 18735,
+          "pending": 18736
+        },
+        {
+          "quest": 2473,
+          "message": 51648,
+          "objective": 18732,
+          "pending": 18734
+        },
+        {
           "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489122&Ue!-2489123",
           "message": 54634
         },
@@ -131515,9 +131533,93 @@
               "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489122&POE7754,1&Ue!-2489123"
             }
           ]
+        },
+        {
+          "message": 51648,
+          "choices": [
+            {
+              "reply": 69338,
+              "quest": 2473,
+              "next": 51649,
+              "afterObjective": 18732,
+              "beforeObjective": 18734
+            }
+          ]
+        },
+        {
+          "message": 51649,
+          "choices": [
+            {
+              "reply": 69337,
+              "quest": 2473,
+              "next": 51650,
+              "afterObjective": 18732,
+              "beforeObjective": 18734
+            }
+          ]
+        },
+        {
+          "message": 51650,
+          "choices": [
+            {
+              "reply": 69336,
+              "quest": 2473,
+              "next": 51651,
+              "afterObjective": 18732,
+              "beforeObjective": 18734,
+              "completes": 18734,
+              "params": [
+                [
+                  30,
+                  18734
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51651,
+          "choices": [
+            {
+              "reply": 69335,
+              "quest": 2473,
+              "afterObjective": 18734,
+              "beforeObjective": 18735
+            },
+            {
+              "reply": 69339,
+              "quest": 2473,
+              "afterObjective": 18734,
+              "beforeObjective": 18735
+            },
+            {
+              "reply": 69559,
+              "quest": 2473,
+              "afterObjective": 18734,
+              "beforeObjective": 18735
+            }
+          ]
+        },
+        {
+          "message": 51652,
+          "choices": [
+            {
+              "reply": 69340,
+              "quest": 2473,
+              "afterObjective": 18735,
+              "beforeObjective": 18736,
+              "completes": 18736,
+              "params": [
+                [
+                  30,
+                  18736
+                ]
+              ]
+            }
+          ]
         }
       ],
-      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
     },
     {
       "npc": 6920,
@@ -134992,6 +135094,10 @@
       "opening": 51562,
       "openings": [
         {
+          "canStart": 2473,
+          "message": 51568
+        },
+        {
           "quest": 2472,
           "message": 51562,
           "objective": 18722,
@@ -135109,11 +135215,736 @@
             },
             {
               "reply": 69193
+            },
+            {
+              "reply": 69186,
+              "beforeQuest": 2473,
+              "criterion": "Qf=2472",
+              "startsQuest": 2473,
+              "params": [
+                [
+                  34,
+                  2473
+                ]
+              ]
             }
           ]
         }
       ],
-      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed."
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6878,
+      "map": 223216143,
+      "opening": 51608,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51612,
+          "objective": 18725,
+          "pending": 18726
+        },
+        {
+          "quest": 2473,
+          "message": 51613,
+          "objective": 18724,
+          "pending": 18725
+        }
+      ],
+      "lines": [
+        {
+          "message": 51608,
+          "choices": [
+            {
+              "reply": 69268,
+              "quest": 2473,
+              "next": 51609,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            }
+          ]
+        },
+        {
+          "message": 51609,
+          "choices": [
+            {
+              "reply": 69267,
+              "quest": 2473,
+              "next": 51610,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            },
+            {
+              "reply": 69266,
+              "quest": 2473,
+              "next": 51611,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            }
+          ]
+        },
+        {
+          "message": 51610,
+          "choices": [
+            {
+              "reply": 69264,
+              "quest": 2473,
+              "next": 51609,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            },
+            {
+              "reply": 69266,
+              "quest": 2473,
+              "next": 51611,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            }
+          ]
+        },
+        {
+          "message": 51611,
+          "choices": [
+            {
+              "reply": 69265,
+              "quest": 2473,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            },
+            {
+              "reply": 69270,
+              "quest": 2473,
+              "next": 51612,
+              "afterObjective": 18724,
+              "beforeObjective": 18725,
+              "params": [
+                [
+                  30,
+                  18725
+                ]
+              ],
+              "criterion": "PO>27643,9"
+            }
+          ]
+        },
+        {
+          "message": 51613,
+          "choices": [
+            {
+              "reply": 69271,
+              "quest": 2473,
+              "afterObjective": 18724,
+              "beforeObjective": 18725
+            },
+            {
+              "reply": 69270,
+              "quest": 2473,
+              "next": 51612,
+              "afterObjective": 18724,
+              "beforeObjective": 18725,
+              "params": [
+                [
+                  30,
+                  18725
+                ]
+              ],
+              "criterion": "PO>27643,9"
+            }
+          ]
+        },
+        {
+          "message": 51612,
+          "choices": [
+            {
+              "reply": 69269,
+              "quest": 2473,
+              "afterObjective": 18725,
+              "beforeObjective": 18726,
+              "teleport": 227279876
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6850,
+      "map": 227279876,
+      "opening": 51627,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51635,
+          "objective": 18726,
+          "pending": 18727
+        },
+        {
+          "quest": 2473,
+          "message": 51627,
+          "objective": 18725,
+          "pending": 18726
+        }
+      ],
+      "lines": [
+        {
+          "message": 51627,
+          "choices": [
+            {
+              "reply": 69319,
+              "quest": 2473,
+              "next": 51628,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51628,
+          "choices": [
+            {
+              "reply": 69318,
+              "quest": 2473,
+              "next": 51629,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51629,
+          "choices": [
+            {
+              "reply": 69317,
+              "quest": 2473,
+              "next": 51630,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51630,
+          "choices": [
+            {
+              "reply": 69316,
+              "quest": 2473,
+              "next": 51631,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51631,
+          "choices": [
+            {
+              "reply": 69315,
+              "quest": 2473,
+              "next": 51632,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51632,
+          "choices": [
+            {
+              "reply": 69314,
+              "quest": 2473,
+              "next": 51633,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51633,
+          "choices": [
+            {
+              "reply": 69313,
+              "quest": 2473,
+              "next": 51634,
+              "afterObjective": 18725,
+              "beforeObjective": 18726
+            }
+          ]
+        },
+        {
+          "message": 51634,
+          "choices": [
+            {
+              "reply": 69312,
+              "quest": 2473,
+              "afterObjective": 18725,
+              "beforeObjective": 18726,
+              "completes": 18726,
+              "params": [
+                [
+                  30,
+                  18726
+                ]
+              ],
+              "gives": 27624,
+              "criterion": "PO!27624"
+            },
+            {
+              "reply": 69312,
+              "quest": 2473,
+              "afterObjective": 18725,
+              "beforeObjective": 18726,
+              "completes": 18726,
+              "params": [
+                [
+                  30,
+                  18726
+                ]
+              ],
+              "criterion": "PO=27624"
+            }
+          ]
+        },
+        {
+          "message": 51635,
+          "choices": [
+            {
+              "reply": 69320,
+              "quest": 2473,
+              "afterObjective": 18726,
+              "beforeObjective": 18727,
+              "gives": 27624,
+              "criterion": "PO!27624"
+            },
+            {
+              "reply": 69320,
+              "quest": 2473,
+              "afterObjective": 18726,
+              "beforeObjective": 18727,
+              "criterion": "PO=27624"
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6851,
+      "map": 227278850,
+      "opening": 51636,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51644,
+          "objective": 18730,
+          "pending": 18731
+        },
+        {
+          "quest": 2473,
+          "message": 51636,
+          "objective": 18727,
+          "pending": 18728
+        }
+      ],
+      "lines": [
+        {
+          "message": 51636,
+          "choices": [
+            {
+              "reply": 69322,
+              "quest": 2473,
+              "next": 51637,
+              "afterObjective": 18727,
+              "beforeObjective": 18728
+            }
+          ]
+        },
+        {
+          "message": 51637,
+          "choices": [
+            {
+              "reply": 69321,
+              "quest": 2473,
+              "afterObjective": 18727,
+              "beforeObjective": 18728,
+              "completes": 18728,
+              "params": [
+                [
+                  30,
+                  18728
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51644,
+          "choices": [
+            {
+              "reply": 69329,
+              "quest": 2473,
+              "next": 51645,
+              "afterObjective": 18730,
+              "beforeObjective": 18731
+            }
+          ]
+        },
+        {
+          "message": 51645,
+          "choices": [
+            {
+              "reply": 69331,
+              "quest": 2473,
+              "next": 51646,
+              "afterObjective": 18730,
+              "beforeObjective": 18731
+            }
+          ]
+        },
+        {
+          "message": 51646,
+          "choices": [
+            {
+              "reply": 69330,
+              "quest": 2473,
+              "afterObjective": 18730,
+              "beforeObjective": 18731,
+              "completes": 18731,
+              "params": [
+                [
+                  30,
+                  18731
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6850,
+      "map": 227278850,
+      "opening": 51635,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51647,
+          "objective": 18731,
+          "pending": 18732
+        },
+        {
+          "quest": 2473,
+          "message": 51638,
+          "objective": 18728,
+          "pending": 18729
+        },
+        {
+          "quest": 2473,
+          "message": 51635,
+          "objective": 18727,
+          "pending": 18728
+        }
+      ],
+      "lines": [
+        {
+          "message": 51635,
+          "choices": [
+            {
+              "reply": 69323,
+              "quest": 2473,
+              "next": 51638,
+              "afterObjective": 18728,
+              "beforeObjective": 18729
+            }
+          ]
+        },
+        {
+          "message": 51638,
+          "choices": [
+            {
+              "reply": 69324,
+              "quest": 2473,
+              "afterObjective": 18728,
+              "beforeObjective": 18729,
+              "completes": 18729,
+              "params": [
+                [
+                  30,
+                  18729
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51647,
+          "choices": [
+            {
+              "reply": 69333,
+              "quest": 2473,
+              "afterObjective": 18731,
+              "beforeObjective": 18732,
+              "gives": 27624,
+              "criterion": "PO!27624"
+            },
+            {
+              "reply": 69333,
+              "quest": 2473,
+              "afterObjective": 18731,
+              "beforeObjective": 18732,
+              "criterion": "PO=27624"
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6858,
+      "map": 227278850,
+      "opening": 51640,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51640,
+          "objective": 18729,
+          "pending": 18730
+        }
+      ],
+      "lines": [
+        {
+          "message": 51640,
+          "choices": [
+            {
+              "reply": 69558,
+              "quest": 2473,
+              "afterObjective": 18729,
+              "beforeObjective": 18730,
+              "beforeElement": -2473001
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6857,
+      "map": 227278850,
+      "opening": 51643,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51643,
+          "objective": 18729,
+          "pending": 18730
+        }
+      ],
+      "lines": [
+        {
+          "message": 51643,
+          "choices": [
+            {
+              "reply": 69328,
+              "quest": 2473,
+              "afterObjective": 18729,
+              "beforeObjective": 18730,
+              "beforeElement": -2473002
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6850,
+      "map": 223217173,
+      "opening": 51653,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51653,
+          "objective": 18736,
+          "pending": 18752
+        },
+        {
+          "quest": 2473,
+          "message": 51653,
+          "objective": 18752,
+          "pending": 18737
+        }
+      ],
+      "lines": [
+        {
+          "message": 51653,
+          "choices": [
+            {
+              "reply": 69342,
+              "quest": 2473,
+              "afterObjective": 18736,
+              "beforeObjective": 18752,
+              "completes": 18752,
+              "params": [
+                [
+                  30,
+                  18752
+                ]
+              ],
+              "gives": 27624,
+              "criterion": "PO!27624"
+            },
+            {
+              "reply": 69342,
+              "quest": 2473,
+              "afterObjective": 18736,
+              "beforeObjective": 18752,
+              "completes": 18752,
+              "params": [
+                [
+                  30,
+                  18752
+                ]
+              ],
+              "criterion": "PO=27624"
+            },
+            {
+              "reply": 69344,
+              "quest": 2473,
+              "afterObjective": 18752,
+              "beforeObjective": 18737,
+              "gives": 27624,
+              "criterion": "PO!27624"
+            },
+            {
+              "reply": 69344,
+              "quest": 2473,
+              "afterObjective": 18752,
+              "beforeObjective": 18737,
+              "criterion": "PO=27624"
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6850,
+      "map": 223216149,
+      "opening": 51654,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51654,
+          "objective": 18737,
+          "pending": 18753
+        }
+      ],
+      "lines": [
+        {
+          "message": 51654,
+          "choices": [
+            {
+              "reply": 69345,
+              "quest": 2473,
+              "afterObjective": 18737,
+              "beforeObjective": 18753,
+              "completes": 18753,
+              "params": [
+                [
+                  30,
+                  18753
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+    },
+    {
+      "npc": 6850,
+      "map": 227279874,
+      "opening": 51655,
+      "openings": [
+        {
+          "quest": 2473,
+          "message": 51657,
+          "objective": 18739,
+          "pending": 18831
+        },
+        {
+          "quest": 2473,
+          "message": 51655,
+          "objective": 18738,
+          "pending": 18739
+        }
+      ],
+      "lines": [
+        {
+          "message": 51655,
+          "choices": [
+            {
+              "reply": 69349,
+              "quest": 2473,
+              "next": 51656,
+              "afterObjective": 18738,
+              "beforeObjective": 18739,
+              "takes": 27624,
+              "criterion": "PO=27624"
+            },
+            {
+              "reply": 69349,
+              "quest": 2473,
+              "next": 51656,
+              "afterObjective": 18738,
+              "beforeObjective": 18739,
+              "criterion": "PO!27624"
+            }
+          ]
+        },
+        {
+          "message": 51656,
+          "choices": [
+            {
+              "reply": 69348,
+              "quest": 2473,
+              "next": 51657,
+              "afterObjective": 18738,
+              "beforeObjective": 18739,
+              "completes": 18739,
+              "params": [
+                [
+                  30,
+                  18739
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51657,
+          "choices": [
+            {
+              "reply": 70397,
+              "quest": 2473,
+              "afterObjective": 18739,
+              "beforeObjective": 18831
+            },
+            {
+              "reply": 69347,
+              "quest": 2473,
+              "afterObjective": 18739,
+              "beforeObjective": 18831
+            },
+            {
+              "reply": 69637,
+              "quest": 2473,
+              "afterObjective": 18739,
+              "beforeObjective": 18831
+            }
+          ]
+        }
+      ],
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
     }
   ]
 }
