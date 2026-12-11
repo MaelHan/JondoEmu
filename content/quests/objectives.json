@@ -39,7 +39,7 @@
     {"quest": 2204, "objective": 17007, "kind": "order", "anyOrder": true, "afterObjectives": [17082]},
     {"quest": 2204, "objective": 17082, "kind": "order", "anyOrder": true, "afterObjectives": [16999]},
     {"quest": 2204, "objective": 17006, "kind": "order", "anyOrder": true, "afterObjectives": [17005]},
-    {"quest": 2204, "objective": 17005, "kind": "order", "anyOrder": true, "afterObjectives": [17004]},
+    {"quest": 2204, "objective": 17005, "kind": "click", "anyOrder": true, "afterObjectives": [17004], "allElements": true, "stayOnMap": true, "elements": [{"map": 210633219, "element": 520671}, {"map": 210501634, "element": 520672}, {"map": 209191177, "element": 520673}], "requires": [{"item": 23793, "count": 3}], "spends": true},
     {"quest": 2204, "objective": 17004, "kind": "order", "anyOrder": true, "afterObjectives": [17003]},
     {"quest": 2204, "objective": 17003, "kind": "order", "anyOrder": true, "afterObjectives": [17081]},
     {"quest": 2204, "objective": 17081, "kind": "order", "anyOrder": true, "afterObjectives": [16999]},
