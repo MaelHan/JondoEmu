@@ -693,6 +693,15 @@ namespace Jondo.Unity.Server.Managers
                 if (await CloseSharedAsync(session, binding,
                     () => binding.AfterElement == 0 || SessionContext.State.ElementsUsed.Contains(binding.AfterElement)))
                 {
+                    if (binding.Lots != null && Log?.ObjectiveDone(binding.ObjectiveId) != true)
+                    {
+                        // Revealing the tokens and placing each partial offering leave the
+                        // same objective pending. Release its interaction for the next lot.
+                        continuedInspection?.Invoke(binding);
+                        await ReleaseInspectionAsync(session, binding, mapId, elementId, skillInstanceId);
+                        moved = true;
+                        break;
+                    }
                     completedInspection?.Invoke(binding);
                     // Tick refreshes the map, but does not end the client's pending use.
                     // A shared action must remain usable without leaving this map first.
