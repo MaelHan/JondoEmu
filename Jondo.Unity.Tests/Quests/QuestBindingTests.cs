@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Jondo.Unity.Launcher;
+using System.Text.Json;
 using Jondo.Unity.World.Quests;
 using Jondo.Unity.World.Content;
 using Xunit;
@@ -455,6 +456,14 @@ namespace Jondo.Unity.Tests.Quests
 
             var bindings = QuestBindingContent.Load(path);
             var dialogues = NpcDialogueContent.Load(Paths.ContentFile(NpcDialogueContent.AuthoredFile));
+            using var dungeons = JsonDocument.Parse(File.ReadAllText(Paths.DungeonsJson));
+            var admissionDungeons = dungeons.RootElement.EnumerateObject()
+                .Select(dungeon => dungeon.Value)
+                .Where(dungeon => dungeon.ValueKind == JsonValueKind.Object
+                    && dungeon.TryGetProperty("admissionQuest", out _)
+                    && dungeon.TryGetProperty("rooms", out _)
+                    && dungeon.TryGetProperty("bosses", out _))
+                .ToLookup(dungeon => dungeon.GetProperty("admissionQuest").GetInt32());
             var wrong = new List<string>();
 
             foreach (var quest in book.All())
@@ -515,6 +524,14 @@ namespace Jondo.Unity.Tests.Quests
                             ?? Enumerable.Empty<long>();
                         bringsOut |= PreservesNativeNpcObjective(objective, binding, replies);
                         bringsOut |= PreservesNativeDiscovery(objective, binding);
+                        // A repeat accepted at the dungeon door is credited by the actual boss
+                        // room win. Its catalogue's discovery label does not describe that event.
+                        bringsOut |= objective.TypeId == QuestCatalogue.DiscoverMap
+                            && binding.Kind == QuestBindingKind.Beat && binding.FightMaps.Count > 0
+                            && binding.FightMaps.All(map =>
+                                admissionDungeons[quest.Id].Any(dungeon =>
+                                    dungeon.GetProperty("rooms").EnumerateArray().Any(room => room.GetInt64() == map)
+                                    && dungeon.GetProperty("bosses").EnumerateArray().Any(boss => boss.GetInt32() == binding.MonsterId)));
                         // Gaston arrives only when the character really crosses into the yard
                         // carrying his follower item. The client report alone cannot verify that.
                         bringsOut |= objective.Id == 3897 && objective.TypeId == QuestCatalogue.Escort
@@ -537,7 +554,7 @@ namespace Jondo.Unity.Tests.Quests
                             QuestBindingKind.Reply when binding.Replies.Count == 0
                                 && !HasAuthoredCompletion(binding, dialogues.Rows.SelectMany(row =>
                                     row.Value.Value.Lines.SelectMany(line => line.Choices))) => "no reply nor authored completion",
-                            QuestBindingKind.Enter when binding.MapId == 0 => "no map",
+                            QuestBindingKind.Enter when binding.MapId == 0 && binding.EntrySubAreas.Count == 0 => "no map or area",
                             QuestBindingKind.Walk when binding.MapId == 0 => "no map",
                             QuestBindingKind.Objectives when binding.AfterObjectives.Count == 0 && binding.Criterion.Length == 0 => "no objectives nor criterion",
                             QuestBindingKind.Gather when binding.ItemId == 0 => "no item",

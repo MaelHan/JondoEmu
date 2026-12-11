@@ -20196,6 +20196,9 @@
         18907,
         18908
       ]
-    }
+    },
+    {"quest": 701, "objective": 4544, "kind": "order", "afterObjectives": [4543], "why": "Record the exit where the dungeon places the winners after capturing the Kolosso."},
+    {"quest": 694, "objective": 4523, "kind": "quests", "quests": [701], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4524, "kind": "quests", "quests": [702], "why": "The city commission records a completed capture mission."}
   ]
 }

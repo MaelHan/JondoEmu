@@ -4691,6 +4691,18 @@
   "693": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":61,"bossRoom":62135816,"room":62136840}
   ],
+  "694": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":8672,"startsQuest":694},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14055,"reply":8641,"startsQuest":694},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4517,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4518,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4519,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4520,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4521,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4522,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4523,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4524,"kind":"quests"}
+  ],
   "695": [
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":8672,"startsQuest":694},
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14038,"reply":16260,"startsQuest":695},
@@ -4734,6 +4746,19 @@
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4542},
   {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14063,"reply":16321,"startsQuest":700},
   {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4522,"kind":"quests"}
+  ],
+  "701": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14046,"reply":16279,"startsQuest":701},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4545},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14064,"reply":16324,"startsQuest":701},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4523,"kind":"quests"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":701,"objective":4544,"kind":"order"}
+  ],
+  "702": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14047,"reply":16282,"startsQuest":702},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4548},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14065,"reply":16327,"startsQuest":702},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4524,"kind":"quests"}
   ],
   "703": [
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8700},
