@@ -19539,6 +19539,7 @@
     {"quest": 1273, "objective": 7068, "kind": "gather", "map": 54531097, "item": 13877, "afterObjectives": [7067]},
     {"quest": 652, "objective": 4236, "kind": "objectives", "criterion": "Qf=565|Qf=575", "why": "Finishing either ten-quest research chain opens the final report. Both terminal quests require their preceding nine."},
     {"quest": 606, "objective": 4325, "elements": [{"map": 62128648, "element": 458521}], "requires": [{"item": 11275, "count": 1}], "spends": true, "why": "Feed the Serlecc through the sign in its chamber using the quest egg."},
-    {"quest": 606, "objective": 4326, "elements": [{"map": 54165311, "element": 458522}], "afterObjectives": [4325], "why": "Recover the Serlecc remains in the Forest of Lost Pines."}
+    {"quest": 606, "objective": 4326, "elements": [{"map": 54165311, "element": 458522}], "afterObjectives": [4325], "why": "Recover the Serlecc remains in the Forest of Lost Pines."},
+    {"quest": 688, "objective": 4511, "kind": "beat", "monster": 2877, "fightMaps": [56365056], "why": "The repeat must be won in this dungeon boss encounter."}
   ]
 }

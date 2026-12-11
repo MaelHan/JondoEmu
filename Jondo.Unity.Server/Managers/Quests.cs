@@ -1517,6 +1517,8 @@ namespace Jondo.Unity.Server.Managers
                         // A map that only counts with something carried or worn (the Gödelian scans,
                         // done with the cube detector) is left to its «enter» row, which asks for it.
                         var guarded = Bindings.Of(objective.Id);
+                        // A discovery objective explicitly bound to a fight credits only its victory.
+                        if (guarded?.Kind == QuestBindingKind.Beat) continue;
                         if (guarded != null && guarded.Kind == QuestBindingKind.Enter
                             && (guarded.Requires.Count > 0 || guarded.Worn.Count > 0)) continue;
                         if (here && !run.Done.Contains(objective.Id) && Revealed(step, objective, run))

@@ -1674,6 +1674,7 @@
   "autoGroup": 1
  },
  "56": {
+  "admissionQuest": 688,
   "name": "Restos del Roca Negra",
   "minLevel": 140,
   "optimalLevel": 150,
