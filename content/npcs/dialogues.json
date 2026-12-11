@@ -12866,49 +12866,153 @@
       "why": "The Artempeth rose in Erty's cellar [1,-21]: «Hacer como si fueras un horticultor» is the fight against it, alone (npc_fights.json); its flower (19655) comes out of the client's loot row."
     },
   {
-      "npc": 4443,
-      "map": 0,
-      "opening": 31266,
-      "lines": [
-        {
-          "message": 31266,
-          "choices": [
-            { "reply": 37816, "next": 31302, "quest": 1991, "afterObjective": 14011 }
-          ]
-        },
-        {
-          "message": 31302,
-          "choices": [
-            { "reply": 37815, "next": 31303 }
-          ]
-        },
-        {
-          "message": 31303,
-          "choices": [
-            { "reply": 37814, "next": 31304 }
-          ]
-        },
-        {
-          "message": 31304,
-          "choices": [
-            { "reply": 37813, "next": 31305 }
-          ]
-        },
-        {
-          "message": 31305,
-          "choices": [
-            { "reply": 37812, "next": 31306 }
-          ]
-        },
-        {
-          "message": 31306,
-          "choices": [
-            { "reply": 37811, "quest": 1991, "completes": 14068, "params": [[30, 14068]] }
-          ]
-        }
-      ],
-      "why": "Rathrosk in the Council's room [4,-19], by «Légende d'automne»: his past (31266, 31302), the knight with the golden and ruby sword and the leafy shield (31303), whom he cannot remember and would like to speak to (31304), asleep underground (31305): he follows, a squirrel (31306), to the Field of Rest (14068)."
-    },
+    "npc": 4443,
+    "map": 0,
+    "opening": 31266,
+    "lines": [
+      {
+        "message": 31266,
+        "choices": [
+          {
+            "reply": 37816,
+            "next": 31302,
+            "quest": 1991,
+            "afterObjective": 14011
+          },
+          {
+            "reply": 69686,
+            "quest": 2478,
+            "afterObjective": 18790,
+            "beforeObjective": 18791,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "next": 51908
+          },
+          {
+            "reply": 69682,
+            "quest": 2478,
+            "afterObjective": 18791,
+            "beforeObjective": 18795,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "teleport": 227278848,
+            "marks": -2478092
+          }
+        ]
+      },
+      {
+        "message": 31302,
+        "choices": [
+          {
+            "reply": 37815,
+            "next": 31303
+          }
+        ]
+      },
+      {
+        "message": 31303,
+        "choices": [
+          {
+            "reply": 37814,
+            "next": 31304
+          }
+        ]
+      },
+      {
+        "message": 31304,
+        "choices": [
+          {
+            "reply": 37813,
+            "next": 31305
+          }
+        ]
+      },
+      {
+        "message": 31305,
+        "choices": [
+          {
+            "reply": 37812,
+            "next": 31306
+          }
+        ]
+      },
+      {
+        "message": 31306,
+        "choices": [
+          {
+            "reply": 37811,
+            "quest": 1991,
+            "completes": 14068,
+            "params": [
+              [
+                30,
+                14068
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51908,
+        "choices": [
+          {
+            "reply": 69685,
+            "quest": 2478,
+            "afterObjective": 18790,
+            "beforeObjective": 18791,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "next": 51909
+          }
+        ]
+      },
+      {
+        "message": 51909,
+        "choices": [
+          {
+            "reply": 69684,
+            "quest": 2478,
+            "afterObjective": 18790,
+            "beforeObjective": 18791,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "next": 51910
+          }
+        ]
+      },
+      {
+        "message": 51910,
+        "choices": [
+          {
+            "reply": 69683,
+            "quest": 2478,
+            "afterObjective": 18790,
+            "beforeObjective": 18791,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "next": 51911,
+            "completes": 18791,
+            "params": [
+              [
+                30,
+                18791
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 51911,
+        "choices": [
+          {
+            "reply": 69682,
+            "quest": 2478,
+            "afterObjective": 18791,
+            "beforeObjective": 18795,
+            "criterion": "Pm=192414726&(Qo>13942&(Qa!1991|Qo<14068))",
+            "teleport": 227278848,
+            "marks": -2478092
+          }
+        ]
+      }
+    ],
+    "why": "Rathrosk in the Council's room [4,-19], by «Légende d'automne»: his past (31266, 31302), the knight with the golden and ruby sword and the leafy shield (31303), whom he cannot remember and would like to speak to (31304), asleep underground (31305): he follows, a squirrel (31306), to the Field of Rest (14068). Rathrosk in the Council's room [4,-19], by «Légende d'automne»: his past (31266, 31302), the knight with the golden and ruby sword and the leafy shield (31303), whom he cannot remember and would like to speak to (31304), asleep underground (31305): he follows, a squirrel (31306), to the Field of Rest (14068). Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained."
+  },
   {
       "npc": 4446,
       "map": 190842370,
@@ -115377,43 +115481,325 @@
       ],
       "why": "«Prendre la lanterne» (55628): objective 16785 «Toma un farol de Externam» gives the Farol de Externam (23596). Dofus pour les noobs («Jusqu'à leur dernier soupir»)."
     },
-    {
-      "npc": 5824,
-      "map": 207094272,
-      "opening": 42743,
-      "lines": [
-        {
-          "message": 42743,
-          "choices": [
-            { "reply": 55668, "next": 42744, "quest": 2198 },
-            { "reply": 55665, "quest": 2198, "afterObjective": 16788, "beforeObjective": 16789, "buyPrice": 4444, "completes": 16789, "params": [[30, 16789]], "teleport": 209453066 },
-            { "reply": 55667, "next": 42745, "quest": 2198 },
-            { "reply": 55671, "quest": 2198 },
-            { "reply": 56247, "quest": 2198, "criterion": "Qa=2198&Qo>16789", "teleport": 209453066 },
-            { "reply": 56248, "quest": 2198, "criterion": "Qa=2198&Qo>16789", "buyPrice": 4444, "teleport": 209453066 },
-            { "reply": 56249, "quest": 2198, "criterion": "Qa=2198&Qo>16789" }
-          ]
-        },
-        {
-          "message": 42744,
-          "choices": [
-            { "reply": 55665, "quest": 2198, "afterObjective": 16788, "beforeObjective": 16789, "buyPrice": 4444, "completes": 16789, "params": [[30, 16789]], "teleport": 209453066 },
-            { "reply": 55667, "next": 42745, "quest": 2198 },
-            { "reply": 55671, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42745,
-          "choices": [
-            { "reply": 55666, "quest": 2198, "afterObjective": 16788, "beforeObjective": 16789, "buyPrice": 4444, "completes": 16789, "params": [[30, 16789]], "teleport": 209453066 },
-            { "reply": 55669, "quest": 2198, "dies": true },
-            { "reply": 55670, "quest": 2198 }
-          ]
-        }
-      ],
-      "why": "Karon (2198 16789): the fare is 4444 kamas, charged by the reply (buyPrice); short of kamas the dialogue closes. Reply 55669 (haggling, the character dies) is added when the engine has the field. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing. Insisting on a discount (55669) kills the character: the Reaper is not haggled with (Dofus pour les noobs, «Jusqu'à leur dernier soupir»).  Once the fare is paid (16789 done): «Decirle que ya has pagado y subir a bordo» boards for free, «Pagar 4444 kamas de nuevo» pays again, «Irte a mendigar» leaves (client texts of Karon)."
-    },
-    {
+  {
+    "npc": 5824,
+    "map": 207094272,
+    "opening": 42743,
+    "lines": [
+      {
+        "message": 42743,
+        "choices": [
+          {
+            "reply": 55668,
+            "next": 42744,
+            "quest": 2198
+          },
+          {
+            "reply": 55665,
+            "quest": 2198,
+            "afterObjective": 16788,
+            "beforeObjective": 16789,
+            "buyPrice": 4444,
+            "completes": 16789,
+            "params": [
+              [
+                30,
+                16789
+              ]
+            ],
+            "teleport": 209453066
+          },
+          {
+            "reply": 55667,
+            "next": 42745,
+            "quest": 2198
+          },
+          {
+            "reply": 55671,
+            "quest": 2198
+          },
+          {
+            "reply": 56247,
+            "quest": 2198,
+            "criterion": "Qa=2198&Qo>16789",
+            "teleport": 209453066
+          },
+          {
+            "reply": 56248,
+            "quest": 2198,
+            "criterion": "Qa=2198&Qo>16789",
+            "buyPrice": 4444,
+            "teleport": 209453066
+          },
+          {
+            "reply": 56249,
+            "quest": 2198,
+            "criterion": "Qa=2198&Qo>16789"
+          },
+          {
+            "reply": 69711,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51922,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 42744,
+        "choices": [
+          {
+            "reply": 55665,
+            "quest": 2198,
+            "afterObjective": 16788,
+            "beforeObjective": 16789,
+            "buyPrice": 4444,
+            "completes": 16789,
+            "params": [
+              [
+                30,
+                16789
+              ]
+            ],
+            "teleport": 209453066
+          },
+          {
+            "reply": 55667,
+            "next": 42745,
+            "quest": 2198
+          },
+          {
+            "reply": 55671,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42745,
+        "choices": [
+          {
+            "reply": 55666,
+            "quest": 2198,
+            "afterObjective": 16788,
+            "beforeObjective": 16789,
+            "buyPrice": 4444,
+            "completes": 16789,
+            "params": [
+              [
+                30,
+                16789
+              ]
+            ],
+            "teleport": 209453066
+          },
+          {
+            "reply": 55669,
+            "quest": 2198,
+            "dies": true
+          },
+          {
+            "reply": 55670,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 51922,
+        "choices": [
+          {
+            "reply": 69710,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51923,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51923,
+        "choices": [
+          {
+            "reply": 69709,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51924,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51924,
+        "choices": [
+          {
+            "reply": 69708,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51925,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51925,
+        "choices": [
+          {
+            "reply": 69707,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51926,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51926,
+        "choices": [
+          {
+            "reply": 69706,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51927,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51927,
+        "choices": [
+          {
+            "reply": 69705,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51928,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51928,
+        "choices": [
+          {
+            "reply": 69704,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51929,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51929,
+        "choices": [
+          {
+            "reply": 69703,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51930,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51930,
+        "choices": [
+          {
+            "reply": 69702,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51931,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51931,
+        "choices": [
+          {
+            "reply": 69701,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51932,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51932,
+        "choices": [
+          {
+            "reply": 69700,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51933,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51933,
+        "choices": [
+          {
+            "reply": 69699,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "next": 51934,
+            "beforeElement": -2478097
+          }
+        ]
+      },
+      {
+        "message": 51934,
+        "choices": [
+          {
+            "reply": 69698,
+            "quest": 2478,
+            "afterObjective": 18797,
+            "beforeObjective": 18798,
+            "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+            "marks": -2478097,
+            "beforeElement": -2478097
+          }
+        ]
+      }
+    ],
+    "why": "Karon (2198 16789): the fare is 4444 kamas, charged by the reply (buyPrice); short of kamas the dialogue closes. Reply 55669 (haggling, the character dies) is added when the engine has the field. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing. Insisting on a discount (55669) kills the character: the Reaper is not haggled with (Dofus pour les noobs, «Jusqu'à leur dernier soupir»).  Once the fare is paid (16789 done): «Decirle que ya has pagado y subir a bordo» boards for free, «Pagar 4444 kamas de nuevo» pays again, «Irte a mendigar» leaves (client texts of Karon). Karon (2198 16789): the fare is 4444 kamas, charged by the reply (buyPrice); short of kamas the dialogue closes. Reply 55669 (haggling, the character dies) is added when the engine has the field. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing. Insisting on a discount (55669) kills the character: the Reaper is not haggled with (Dofus pour les noobs, «Jusqu'à leur dernier soupir»).  Once the fare is paid (16789 done): «Decirle que ya has pagado y subir a bordo» boards for free, «Pagar 4444 kamas de nuevo» pays again, «Irte a mendigar» leaves (client texts of Karon). Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained.",
+    "openings": [
+      {
+        "quest": 2478,
+        "objective": 18797,
+        "pending": 18798,
+        "criterion": "Pm=207094272&Qf=2198&HA=88&Ue!-2478097",
+        "message": 42743
+      }
+    ]
+  },
+  {
       "npc": 5261,
       "map": 192413704,
       "opening": 38757,
@@ -139031,6 +139417,10 @@
       "opening": 51524,
       "openings": [
         {
+          "canStart": 2478,
+          "message": 51879
+        },
+        {
           "canStart": 2477,
           "message": 51524
         },
@@ -139090,6 +139480,12 @@
               "next": 51818,
               "beforeQuest": 2477,
               "criterion": "Qf=2475"
+            },
+            {
+              "reply": 69652,
+              "beforeQuest": 2478,
+              "criterion": "Qf=2475",
+              "next": 51878
             }
           ]
         },
@@ -139298,9 +139694,48 @@
               "criterion": "Qf=2475"
             }
           ]
+        },
+        {
+          "message": 51878,
+          "choices": [
+            {
+              "reply": 69651,
+              "beforeQuest": 2478,
+              "criterion": "Qf=2475",
+              "next": 51879
+            }
+          ]
+        },
+        {
+          "message": 51879,
+          "choices": [
+            {
+              "reply": 69650,
+              "startsQuest": 2478,
+              "params": [
+                [
+                  34,
+                  2478
+                ]
+              ],
+              "beforeQuest": 2478,
+              "criterion": "Qf=2475",
+              "next": 51880
+            }
+          ]
+        },
+        {
+          "message": 51880,
+          "choices": [
+            {
+              "reply": 69649,
+              "quest": 2478,
+              "beforeObjective": 18781
+            }
+          ]
         }
       ],
-      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit. Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
     },
     {
       "npc": 6843,
@@ -144725,6 +145160,1248 @@
       }
     ],
     "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  }
+  },
+    {
+      "npc": 1324,
+      "map": 0,
+      "opening": 7977,
+      "lines": [
+        {
+          "message": 7977,
+          "choices": [
+            { "reply": 7976, "next": 7978, "gives": 11387, "criterion": "Qa=635&Qo>3895&Qo<3896", "quest": 635, "completes": 3896, "params": [[30, 3896]] }
+          ]
+        },
+        {
+          "message": 7978,
+          "choices": []
+        }
+      ],
+      "why": "Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines. Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines."
+    },
+    {"npc": 2632, "map": 0, "opening": 19027, "openings": [{"quest": 1569, "pending": 9074, "message": 19019}], "lines": [{"message": 19027, "choices": [{"reply": 22668, "next": 19024}, {"reply": 22672, "next": 19028, "criterion": "PL>179&Qa!1569&Qf!1569"}, {"reply": 22678, "next": 19034, "afterObjective": 9080, "beforeObjective": 9081, "quest": 1569, "completes": 9081, "params": [[30, 9081]]}]}, {"message": 19024, "choices": [{"reply": 22667, "next": 19025}]}, {"message": 19025, "choices": []}, {"message": 19028, "choices": [{"reply": 22671, "startsQuest": 1569, "params": [[34, 1569]]}]}, {"message": 19019, "choices": [{"reply": 22663, "next": 19029, "afterObjective": 9073, "beforeObjective": 9074, "quest": 1569, "completes": 9074, "params": [[30, 9074]]}]}, {"message": 19029, "choices": []}, {"message": 19034, "choices": []}], "why": "Captain Pol Guatson at the Peñón de los Albatroces for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): he proposes the clean-up (19028, «Vale.» 22671 starts the quest), sends the wounded player to Ninae Charpe (19019 -> 19029) and congratulates on the success (22678 -> 19034). His ambient line 19027 stays the opening with the mayor's chat (19024/19025). INFERRED: the wiring of the replies to the lines (the client gives lines and replies unlinked)."},
+    {"npc": 2641, "map": 0, "opening": 19031, "lines": [{"message": 19031, "choices": [{"reply": 22676, "next": 19032}, {"reply": 22677, "next": 19033, "holds": 15672, "afterObjective": 9079, "beforeObjective": 9080, "quest": 1569, "completes": 9080, "params": [[30, 9080]]}]}, {"message": 19032, "choices": []}, {"message": 19033, "choices": []}], "why": "Disney Jolt in the Belly of the Whale's fourth room for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): «Donnez l'inoculateur de Ninae Charpe à Disnez Loth»: 22677 hands the inoculator 15672 (19033). 22676 -> 19032 is his ambient chat. INFERRED: the wiring."},
+    {"npc": 1997, "map": 0, "opening": 14818, "lines": [{"message": 14818, "choices": [{"reply": 17530, "next": 14948, "criterion": "Qa=1287&Qo>7438&Qo<7441"}]}, {"message": 14948, "choices": []}], "why": "Otto Ktono for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the question about suspicious movements (17530 -> 14948, the Voila magazine hint). INFERRED: the wiring."},
+    {"npc": 1998, "map": 0, "opening": 14951, "openings": [{"criterion": "Qa=1287&Qo>7442&Qo<7443", "message": 14955}], "lines": [{"message": 14951, "choices": [{"reply": 17533, "next": 14952}]}, {"message": 14952, "choices": [{"reply": 17536, "quest": 1287, "afterObjective": 7441, "beforeObjective": 7442}, {"reply": 17535}]}, {"message": 14955, "choices": [{"reply": 17543, "next": 14956, "quest": 1287, "completes": 7443, "params": [[30, 7443]]}]}, {"message": 14956, "choices": []}], "why": "Dolores Kimal for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the accusation (17533 -> 14952), «Obligarla a hablar por la fuerza» (17536) starts the fight, «Exijo que me expliques...» (17543) ends the quest after it. INFERRED: the wiring. The post-fight opening is gated on the objectives (7442 ticked, 7443 not), not on pending, which also matched before the fight."},
+    {
+  "npc": 1298,
+  "map": 54166322,
+  "opening": 7832,
+  "lines": [
+    {
+      "message": 7832,
+      "choices": [
+        {
+          "reply": 7847,
+          "next": 7833,
+          "beforeQuest": 616,
+          "criterion": "Qa!616&PO!11258"
+        },
+        {
+          "reply": 7854,
+          "quest": 616,
+          "completes": 3764,
+          "params": [
+            [
+              30,
+              3764
+            ]
+          ],
+          "next": 7839,
+          "gives": 11259,
+          "criterion": "Qa=616&Qo>3763&Qo<3764&PO!11259"
+        },
+        {
+          "reply": 7855,
+          "quest": 616,
+          "completes": 3766,
+          "params": [
+            [
+              30,
+              3766
+            ]
+          ],
+          "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259&Qo<3766"
+        },
+        {
+          "reply": 7855,
+          "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259&Qo>3766"
+        },
+        {
+          "reply": 7924,
+          "quest": 616,
+          "completes": 3768,
+          "params": [
+            [
+              30,
+              3768
+            ]
+          ],
+          "next": 7907,
+          "gives": 11259,
+          "criterion": "Qa=616&Qo>3767&Qo<3768&PO!11259"
+        },
+        {
+          "reply": 7854,
+          "quest": 616,
+          "completes": 3770,
+          "params": [
+            [
+              30,
+              3770
+            ]
+          ],
+          "next": 7840,
+          "gives": 11258,
+          "criterion": "Qa=616&Qo>3769&Qo<3770&PO=11258"
+        },
+        {
+          "reply": 8318,
+          "next": 8288,
+          "criterion": "Qa=674&Qo=4127"
+        },
+        {
+          "reply": 9155,
+          "next": 9029,
+          "criterion": "Qa=674&Qo>4127&PO!11705"
+        },
+        {
+          "reply": 7846
+        }
+      ]
+    },
+    {
+      "message": 8288,
+      "choices": [
+        {
+          "reply": 8319,
+          "quest": 674,
+          "completes": 4127,
+          "params": [
+            [
+              30,
+              4127
+            ]
+          ],
+          "takesAll": [
+            11241,
+            11243
+          ],
+          "takesCount": 5,
+          "gives": 11705
+        }
+      ]
+    },
+    {
+      "message": 9029,
+      "choices": [
+        {
+          "reply": 8319,
+          "quest": 674,
+          "takesAll": [
+            11241,
+            11243
+          ],
+          "takesCount": 5,
+          "gives": 11705
+        }
+      ]
+    },
+    {
+      "message": 7833,
+      "choices": [
+        {
+          "reply": 7852,
+          "startsQuest": 616,
+          "params": [
+            [
+              34,
+              616
+            ]
+          ],
+          "gives": 11259,
+          "criterion": "Qa!616&PO!11258"
+        }
+      ]
+    },
+    {
+      "message": 7839,
+      "choices": []
+    },
+    {
+      "message": 7907,
+      "choices": []
+    },
+    {
+      "message": 7840,
+      "choices": []
+    }
+  ],
+  "why": "Frigost 616: Gormor provides four loads. On the third request the sawmill monsters award the logs upon victory; after a defeat the same reply can start another attempt. Gormor records the final receipt and returns it as the 24-hour waiting marker."
+},
+    {"npc": 1394, "map": 62128648, "opening": 8461, "lines": [{"message": 8461, "choices": [{"reply": 8480, "teleport": 54165311, "criterion": "Qa=606&Qo>4325&Qo<4326"}, {"reply": 8481}]}], "why": "Willy leads the character through the Serlecc passage to the forest."},
+    {"npc": 1357, "map": 56365058, "opening": 8108, "lines": [{"message": 8108, "choices": [{"reply": 8216, "teleport": 54163796}, {"reply": 8217, "teleport": 54165334}]}], "why": "The native dungeon guard offers the way out after victory."},
+    {"npc": 1358, "map": 57157377, "opening": 8110, "lines": [{"message": 8110, "choices": [{"reply": 8220, "teleport": 56890883}, {"reply": 8221, "teleport": 54170450}]}], "why": "The native dungeon guard offers the way out after victory."},
+    {
+      "npc": 6843,
+      "map": 226494977,
+      "opening": 51881,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51881,
+          "criterion": "Ue=-2478097",
+          "objective": 18797,
+          "pending": 18798
+        },
+        {
+          "quest": 2478,
+          "message": 51881,
+          "objective": 18785,
+          "pending": 18786
+        },
+        {
+          "quest": 2478,
+          "message": 51881,
+          "objective": 18781,
+          "pending": 18784
+        }
+      ],
+      "lines": [
+        {
+          "message": 51881,
+          "choices": [
+            {
+              "reply": 69659,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51882
+            },
+            {
+              "reply": 69681,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51899
+            },
+            {
+              "reply": 69717,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "next": 51935
+            }
+          ]
+        },
+        {
+          "message": 51882,
+          "choices": [
+            {
+              "reply": 69658,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51883
+            }
+          ]
+        },
+        {
+          "message": 51883,
+          "choices": [
+            {
+              "reply": 69657,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51884
+            }
+          ]
+        },
+        {
+          "message": 51884,
+          "choices": [
+            {
+              "reply": 69656,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51885
+            }
+          ]
+        },
+        {
+          "message": 51885,
+          "choices": [
+            {
+              "reply": 69655,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51886
+            }
+          ]
+        },
+        {
+          "message": 51886,
+          "choices": [
+            {
+              "reply": 69654,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "next": 51887
+            }
+          ]
+        },
+        {
+          "message": 51887,
+          "choices": [
+            {
+              "reply": 69653,
+              "quest": 2478,
+              "afterObjective": 18781,
+              "beforeObjective": 18784,
+              "marks": -2478001
+            }
+          ]
+        },
+        {
+          "message": 51899,
+          "choices": [
+            {
+              "reply": 69680,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51900
+            }
+          ]
+        },
+        {
+          "message": 51900,
+          "choices": [
+            {
+              "reply": 69679,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51901
+            }
+          ]
+        },
+        {
+          "message": 51901,
+          "choices": [
+            {
+              "reply": 69678,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51902
+            }
+          ]
+        },
+        {
+          "message": 51902,
+          "choices": [
+            {
+              "reply": 69677,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51903
+            }
+          ]
+        },
+        {
+          "message": 51903,
+          "choices": [
+            {
+              "reply": 69676,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51904
+            }
+          ]
+        },
+        {
+          "message": 51904,
+          "choices": [
+            {
+              "reply": 69675,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51905
+            }
+          ]
+        },
+        {
+          "message": 51905,
+          "choices": [
+            {
+              "reply": 69674,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51906
+            }
+          ]
+        },
+        {
+          "message": 51906,
+          "choices": [
+            {
+              "reply": 69673,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "next": 51907
+            }
+          ]
+        },
+        {
+          "message": 51907,
+          "choices": [
+            {
+              "reply": 69672,
+              "quest": 2478,
+              "criterion": "PO=27766",
+              "afterObjective": 18785,
+              "beforeObjective": 18786,
+              "completes": 18786,
+              "params": [
+                [
+                  30,
+                  18786
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51935,
+          "choices": [
+            {
+              "reply": 69716,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "next": 51936
+            }
+          ]
+        },
+        {
+          "message": 51936,
+          "choices": [
+            {
+              "reply": 69715,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "next": 51937
+            }
+          ]
+        },
+        {
+          "message": 51937,
+          "choices": [
+            {
+              "reply": 69714,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "next": 51938
+            }
+          ]
+        },
+        {
+          "message": 51938,
+          "choices": [
+            {
+              "reply": 69713,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "next": 51939
+            }
+          ]
+        },
+        {
+          "message": 51939,
+          "choices": [
+            {
+              "reply": 69712,
+              "quest": 2478,
+              "afterElement": -2478097,
+              "afterObjective": 18797,
+              "beforeObjective": 18798,
+              "completes": 18798,
+              "params": [
+                [
+                  30,
+                  18798
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51940,
+          "choices": []
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6909,
+      "map": 225969667,
+      "opening": 51888,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51888,
+          "objective": 18784,
+          "pending": 18785
+        },
+        {
+          "quest": 2478,
+          "message": 51888,
+          "criterion": "(PO!27766)&(Ue!-2478010)",
+          "objective": 18785,
+          "pending": 18789
+        },
+        {
+          "quest": 2478,
+          "message": 51888,
+          "criterion": "Ue=-2478001",
+          "objective": 18783,
+          "pending": 18784
+        }
+      ],
+      "lines": [
+        {
+          "message": 51888,
+          "choices": [
+            {
+              "reply": 69662,
+              "quest": 2478,
+              "criterion": "Ue=-2478001",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "next": 51889
+            },
+            {
+              "reply": 69671,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "next": 51895
+            },
+            {
+              "reply": 69671,
+              "quest": 2478,
+              "criterion": "PO!27766",
+              "beforeElement": -2478010,
+              "afterObjective": 18785,
+              "beforeObjective": 18789,
+              "next": 51895
+            }
+          ]
+        },
+        {
+          "message": 51889,
+          "choices": [
+            {
+              "reply": 69661,
+              "quest": 2478,
+              "criterion": "Ue=-2478001",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "next": 51890
+            }
+          ]
+        },
+        {
+          "message": 51890,
+          "choices": [
+            {
+              "reply": 69660,
+              "quest": 2478,
+              "criterion": "Ue=-2478001",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "passage": -2478101
+            }
+          ]
+        },
+        {
+          "message": 51895,
+          "choices": [
+            {
+              "reply": 69670,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "next": 51896
+            },
+            {
+              "reply": 69670,
+              "quest": 2478,
+              "criterion": "PO!27766",
+              "beforeElement": -2478010,
+              "afterObjective": 18785,
+              "beforeObjective": 18789,
+              "next": 51896
+            }
+          ]
+        },
+        {
+          "message": 51896,
+          "choices": [
+            {
+              "reply": 69669,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "next": 51897
+            },
+            {
+              "reply": 69669,
+              "quest": 2478,
+              "criterion": "PO!27766",
+              "beforeElement": -2478010,
+              "afterObjective": 18785,
+              "beforeObjective": 18789,
+              "next": 51897
+            }
+          ]
+        },
+        {
+          "message": 51897,
+          "choices": [
+            {
+              "reply": 69668,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "next": 51898
+            },
+            {
+              "reply": 69668,
+              "quest": 2478,
+              "criterion": "PO!27766",
+              "beforeElement": -2478010,
+              "afterObjective": 18785,
+              "beforeObjective": 18789,
+              "next": 51898
+            }
+          ]
+        },
+        {
+          "message": 51898,
+          "choices": [
+            {
+              "reply": 69667,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "completes": 18785,
+              "params": [
+                [
+                  30,
+                  18785
+                ]
+              ],
+              "gives": 27766,
+              "criterion": "PO!27766"
+            },
+            {
+              "reply": 69667,
+              "quest": 2478,
+              "afterObjective": 18784,
+              "beforeObjective": 18785,
+              "completes": 18785,
+              "params": [
+                [
+                  30,
+                  18785
+                ]
+              ],
+              "criterion": "PO=27766"
+            },
+            {
+              "reply": 69667,
+              "quest": 2478,
+              "criterion": "PO!27766",
+              "beforeElement": -2478010,
+              "afterObjective": 18785,
+              "beforeObjective": 18789,
+              "gives": 27766
+            }
+          ]
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6909,
+      "map": 225970691,
+      "opening": 51891,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51891,
+          "criterion": "Ue=-2478001&Ue!-2478002",
+          "objective": 18783,
+          "pending": 18784
+        }
+      ],
+      "lines": [
+        {
+          "message": 51891,
+          "choices": [
+            {
+              "reply": 69666,
+              "quest": 2478,
+              "criterion": "Ue=-2478001&Ue!-2478002",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "next": 51892
+            }
+          ]
+        },
+        {
+          "message": 51892,
+          "choices": [
+            {
+              "reply": 69665,
+              "quest": 2478,
+              "criterion": "Ue=-2478001&Ue!-2478002",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "next": 51893
+            }
+          ]
+        },
+        {
+          "message": 51893,
+          "choices": [
+            {
+              "reply": 69664,
+              "quest": 2478,
+              "criterion": "Ue=-2478001&Ue!-2478002",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "next": 51894
+            }
+          ]
+        },
+        {
+          "message": 51894,
+          "choices": [
+            {
+              "reply": 69663,
+              "quest": 2478,
+              "criterion": "Ue=-2478001&Ue!-2478002",
+              "afterObjective": 18783,
+              "beforeObjective": 18784,
+              "marks": -2478002
+            }
+          ]
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6938,
+      "map": 224658185,
+      "opening": 52157,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 52157,
+          "afterElement": -2478010,
+          "objective": 18788,
+          "pending": 18790
+        }
+      ],
+      "lines": [
+        {
+          "message": 52157,
+          "choices": [
+            {
+              "reply": 69946,
+              "quest": 2478,
+              "afterElement": -2478010,
+              "afterObjective": 18788,
+              "beforeObjective": 18789,
+              "completes": 18789,
+              "params": [
+                [
+                  30,
+                  18789
+                ]
+              ],
+              "passage": -2478102
+            },
+            {
+              "reply": 69946,
+              "quest": 2478,
+              "afterElement": -2478010,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "passage": -2478102
+            }
+          ]
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6941,
+      "map": 224923656,
+      "opening": 51872,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51877,
+          "afterElement": -2478024,
+          "objective": 18789,
+          "pending": 18790
+        },
+        {
+          "quest": 2478,
+          "message": 51875,
+          "afterElement": -2478023,
+          "criterion": "Ue!-2478024",
+          "objective": 18789,
+          "pending": 18790
+        },
+        {
+          "quest": 2478,
+          "message": 51873,
+          "afterElement": -2478022,
+          "criterion": "Ue!-2478023",
+          "objective": 18789,
+          "pending": 18790
+        },
+        {
+          "quest": 2478,
+          "message": 51872,
+          "criterion": "Ue!-2478021",
+          "objective": 18789,
+          "pending": 18790
+        },
+        {
+          "quest": 2478,
+          "message": 52158,
+          "objective": 18790
+        }
+      ],
+      "lines": [
+        {
+          "message": 51872,
+          "choices": [
+            {
+              "reply": 69643,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "beforeElement": -2478021,
+              "marks": -2478021,
+              "thenNpc": 6939,
+              "thenLine": 51866
+            }
+          ]
+        },
+        {
+          "message": 51873,
+          "choices": [
+            {
+              "reply": 69645,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478022,
+              "beforeElement": -2478023,
+              "next": 51874
+            }
+          ]
+        },
+        {
+          "message": 51874,
+          "choices": [
+            {
+              "reply": 69644,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478022,
+              "beforeElement": -2478023,
+              "marks": -2478023,
+              "thenNpc": 6939,
+              "thenLine": 51869
+            }
+          ]
+        },
+        {
+          "message": 51875,
+          "choices": [
+            {
+              "reply": 69646,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478023,
+              "beforeElement": -2478024,
+              "next": 51876
+            }
+          ]
+        },
+        {
+          "message": 51876,
+          "choices": [
+            {
+              "reply": 69648,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478023,
+              "beforeElement": -2478024,
+              "marks": -2478024,
+              "next": 51877,
+              "hidesNpcs": [
+                6939,
+                6940
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51877,
+          "choices": [
+            {
+              "reply": 69647,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478024,
+              "completes": 18790,
+              "params": [
+                [
+                  30,
+                  18790
+                ]
+              ],
+              "passage": -2478103
+            }
+          ]
+        },
+        {
+          "message": 52158,
+          "choices": [
+            {
+              "reply": 69647,
+              "quest": 2478,
+              "afterObjective": 18790,
+              "passage": -2478103
+            }
+          ]
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6939,
+      "map": 224923656,
+      "opening": 51868,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51869,
+          "afterElement": -2478023,
+          "criterion": "Ue!-2478024",
+          "objective": 18789,
+          "pending": 18790
+        },
+        {
+          "quest": 2478,
+          "message": 51866,
+          "afterElement": -2478021,
+          "criterion": "Ue!-2478022",
+          "objective": 18789,
+          "pending": 18790
+        }
+      ],
+      "lines": [
+        {
+          "message": 51866,
+          "choices": [
+            {
+              "reply": 69642,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478021,
+              "beforeElement": -2478022,
+              "next": 51867
+            }
+          ]
+        },
+        {
+          "message": 51867,
+          "choices": [
+            {
+              "reply": 69641,
+              "quest": 2478,
+              "afterObjective": 18789,
+              "beforeObjective": 18790,
+              "afterElement": -2478021,
+              "beforeElement": -2478022,
+              "marks": -2478022,
+              "thenNpc": 6941,
+              "thenLine": 51873
+            }
+          ]
+        },
+        {
+          "message": 51868,
+          "choices": []
+        },
+        {
+          "message": 51869,
+          "choices": []
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 6940,
+      "map": 224923656,
+      "opening": 51871,
+      "openings": [
+        {
+          "quest": 2478,
+          "message": 51870,
+          "afterElement": -2478023,
+          "criterion": "Ue!-2478024",
+          "objective": 18789,
+          "pending": 18790
+        }
+      ],
+      "lines": [
+        {
+          "message": 51870,
+          "choices": []
+        },
+        {
+          "message": 51871,
+          "choices": []
+        }
+      ],
+      "why": "Quest2478 native quest3135/objectives/reward7005 and native NPC, item, monster, document and asset IDs. Message edges, phase marks, actor cells and route landings are reconstructed server behavior. QA candidate only: no native gameplay validation or coverage credit."
+    },
+    {
+      "npc": 4443,
+      "map": 227278848,
+      "opening": 51912,
+      "openings": [
+        {
+          "quest": 2478,
+          "objective": 18794,
+          "pending": 18795,
+          "afterElement": -2478094,
+          "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
+          "message": 51912
+        },
+        {
+          "quest": 2478,
+          "objective": 18793,
+          "pending": 18794,
+          "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
+          "message": 51914
+        }
+      ],
+      "lines": [
+        {
+          "message": 51912,
+          "choices": [
+            {
+              "reply": 69689,
+              "quest": 2478,
+              "afterObjective": 18792,
+              "beforeObjective": 18793,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
+              "next": 51913
+            },
+            {
+              "reply": 69697,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51915,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51913,
+          "choices": [
+            {
+              "reply": 69688,
+              "quest": 2478,
+              "afterObjective": 18792,
+              "beforeObjective": 18793,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
+              "next": 51914,
+              "completes": 18793,
+              "params": [
+                [
+                  30,
+                  18793
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 51914,
+          "choices": [
+            {
+              "reply": 69687,
+              "quest": 2478,
+              "afterObjective": 18793,
+              "beforeObjective": 18794,
+              "criterion": "Qa=2478&Qo>18793&Qo<18794&Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue!-2478094",
+              "beforeElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51915,
+          "choices": [
+            {
+              "reply": 69696,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51916,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51916,
+          "choices": [
+            {
+              "reply": 69695,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51917,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51917,
+          "choices": [
+            {
+              "reply": 69694,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51918,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51918,
+          "choices": [
+            {
+              "reply": 69693,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51919,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51919,
+          "choices": [
+            {
+              "reply": 69692,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51920,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51920,
+          "choices": [
+            {
+              "reply": 69691,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "next": 51921,
+              "afterElement": -2478094
+            }
+          ]
+        },
+        {
+          "message": 51921,
+          "choices": [
+            {
+              "reply": 69690,
+              "quest": 2478,
+              "afterObjective": 18794,
+              "beforeObjective": 18795,
+              "criterion": "Pm=227278848&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092&Ue=-2478094",
+              "afterElement": -2478094,
+              "completes": 18795,
+              "params": [
+                [
+                  30,
+                  18795
+                ]
+              ],
+              "leaves": true
+            }
+          ]
+        }
+      ],
+      "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained."
+    }
   ]
 }
