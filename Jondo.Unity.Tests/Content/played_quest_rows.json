@@ -3807,6 +3807,10 @@
   {"file":"npcs/dialogues.json","npc":1248,"map":0,"line":7723,"reply":8104},
   {"file":"npcs/dialogues.json","npc":1248,"map":0,"line":8116,"reply":8105}
   ],
+  "603": [
+  {"file":"quests/objectives.json","_list":"bindings","quest":603,"objective":4145,"kind":"enter","map":64225280},
+  {"file":"monsters/groups.json","_list":"groups","map":64225280,"group":-603001,"members":[{"monster":2822,"grade":0}]}
+  ],
   "604": [
   {"file":"npcs/dialogues.json","npc":1372,"map":0,"line":8314,"reply":8401},
   {"file":"npcs/dialogues.json","npc":1372,"map":0,"line":8351,"reply":8400},
