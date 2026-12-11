@@ -36,11 +36,11 @@ internal sealed class ValoniaEngineFixture : IDisposable
         finally { File.Delete(file); }
     }
 
-    internal ValoniaEngineFixture()
+    internal ValoniaEngineFixture(string? catalogue = null)
     {
         try
         {
-            using var json = JsonDocument.Parse(Catalogue);
+            using var json = JsonDocument.Parse(catalogue ?? Catalogue);
             var root = json.RootElement;
             var bindings = ReadTemporary("{\"bindings\":" + root.GetProperty("bindings").GetRawText() + "}",
                 file => QuestBindingContent.Load(file));

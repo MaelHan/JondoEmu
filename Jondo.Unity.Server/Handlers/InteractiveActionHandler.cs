@@ -51,6 +51,9 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // A configured encounter harvest owns its click before any quest/scenery credit.
+            if (await ScriptedElementHarvests.TryUseAsync(session, mapId, elementId)) return;
+
             // Optional linked cooperative controls own only their explicitly configured
             // native levers. They acknowledge/release every pull and never tick a quest.
             if (await LinkedPlateCircuits.TryUseAsync(session, mapId, elementId)) return;
