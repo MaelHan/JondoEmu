@@ -172,6 +172,7 @@ internal static class MapInteractiveMessages
                 if (LinkedPlateCircuits.TryState(mapId, id, out int faceState)
                     || VictoryRespawnGates.TryState(mapId, id, out faceState)) states.Add(Placement(native, faceState));
             }
+        ScriptedElementHarvests.ApplyDeclarations(mapId, elements, states);
         return (elements.ToArray(), states.ToArray());
     }
 
