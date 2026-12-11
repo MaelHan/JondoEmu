@@ -2464,6 +2464,19 @@ namespace Jondo.Unity.Server.Managers
             Console.WriteLine($"[Quests] Elements of map {mapId} sent again for quest {questId}.");
         }
 
+        /// <summary>Show a quest interactive unlocked by a dialogue on this map.</summary>
+        internal static async Task RedrawElementsAfterMarkAsync(GameSession session, int mark)
+        {
+            long mapId = SessionContext.State.MapId;
+            if (mapId == 0 || SessionContext.State.IsInFight) return;
+            var affected = Bindings.OnMap(mapId)
+                .Where(binding => binding.AfterElement == mark && ShouldSee(binding))
+                .SelectMany(binding => binding.Elements)
+                .Where(element => element.MapId == mapId)
+                .Select(element => element.ElementId).ToHashSet();
+            await MapInteractiveMessages.RefreshElementsAsync(session, affected);
+        }
+
         /// <summary>
         /// Puts the green mark over the NPCs of a map that have something to offer.
         /// </summary>

@@ -1772,7 +1772,10 @@ namespace Jondo.Unity.Server.Handlers
 
             // The mark the reply leaves («marks»): the heap of filings that has given its handful.
             if (elegidaAhora != null && elegidaAhora.Marks != 0 && SessionContext.State.ElementsUsed.Add(elegidaAhora.Marks))
+            {
                 DatabaseManager.RememberElement(GameState.CharacterId, elegidaAhora.Marks);
+                await Quests.RedrawElementsAfterMarkAsync(session, elegidaAhora.Marks);
+            }
 
             // Explicit opt-in for scenes changed by a persisted mark. This precedes Next,
             // so the actors leave while the original conversation remains open.

@@ -22,10 +22,12 @@ internal static class MapInteractiveMessages
             .Where(fight => fight.ActiveSpell != 0
                 && (fight.ActiveSpell == leaving || fight.ActiveSpell == wanted))
             .Select(fight => fight.ElementId).ToHashSet();
-        if (affected.Count == 0) return;
+        await RefreshElementsAsync(session, affected);
+    }
 
-        // Snapshot applies every ordinary quest and active-spell condition, including the
-        // passive declaration with no skills when the selected half no longer enables a fight.
+    internal static async Task RefreshElementsAsync(GameSession session, IReadOnlySet<int> affected)
+    {
+        if (affected.Count == 0) return;
         var (elements, states) = Snapshot(session.MapId, session.AccountId);
         foreach (var state in states.Where(state => affected.Contains(state.ElementId)))
             await session.SendAsync(new StatedElementUpdatedEvent(state));
