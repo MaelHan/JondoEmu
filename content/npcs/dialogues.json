@@ -135333,6 +135333,10 @@
           "message": 51666,
           "objective": 18757,
           "pending": 18711
+        },
+        {
+          "after": 2472,
+          "message": 51666
         }
       ],
       "lines": [
@@ -135381,11 +135385,22 @@
             {
               "reply": 69360,
               "quest": 2472
+            },
+            {
+              "reply": 69359,
+              "quest": 2472,
+              "afterQuest": true,
+              "teleport": 227278848
+            },
+            {
+              "reply": 69360,
+              "quest": 2472,
+              "afterQuest": true
             }
           ]
         }
       ],
-      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed."
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Post-2472 return trip: native Selma 6883, message 51666 and replies 69359/69360 reused at the existing boat and landing. Completion-only return availability is reconstructed from the native ordinary travel text and repeated destination needs; no official transition capture claimed. The added branch grants no quest, objective, item, XP or kamas."
     },
     {
       "npc": 6849,
