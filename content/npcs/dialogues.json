@@ -50205,19 +50205,11 @@
       "map": 0,
       "opening": 7719,
       "openings": [
+        {"quest": 1281, "message": 7719},
         { "quest": 532, "message": 7735 }
       ],
       "lines": [
-        {
-          "message": 7719,
-          "choices": [
-            { "reply": 8205, "quest": 666, "completes": 4049, "params": [[30, 4049]], "next": 8197, "holds": 11542 },
-            { "reply": 8158, "next": 8162 },
-            { "reply": 7877, "quest": 579, "completes": 3793, "params": [[30, 3793]], "next": 7862, "takes": 11265, "criterion": "Qa=579&Qo>3792&Qo<3793" },
-            { "reply": 7910, "next": 7892, "criterion": "Qa=582&Qo>3815&Qo<3816" },
-            { "reply": 7728, "next": 7735, "criterion": "Qf!532" }
-          ]
-        },
+        {"message": 7719, "choices": [{"reply": 8205, "quest": 666, "completes": 4049, "params": [[30, 4049]], "next": 8197, "holds": 11542}, {"reply": 8158, "next": 8162}, {"reply": 7877, "quest": 579, "completes": 3793, "params": [[30, 3793]], "next": 7862, "takes": 11265, "criterion": "Qa=579&Qo>3792&Qo<3793"}, {"reply": 7910, "next": 7892, "criterion": "Qa=582&Qo>3815&Qo<3816"}, {"reply": 7728, "next": 7735, "criterion": "Qf!532"}, {"reply": 16470, "next": 14160, "beforeQuest": 1281, "criterion": "Qa!1281"}, {"reply": 16471, "quest": 1281, "completes": 7115, "params": [[30, 7115]], "next": 14161, "gives": 13908, "criterion": "Qa=1281&Qo<7115"}, {"reply": 16472, "quest": 1281, "completes": 7117, "params": [[30, 7117]], "next": 14162, "criterion": "Qa=1281&Qo>7116&Qo<7117"}, {"reply": 16475, "next": 14163, "criterion": "Qa=1281&Qo>7115&Qo<7116&PO!13908&PO!13885"}]},
         {
           "message": 8197,
           "choices": []
@@ -50250,7 +50242,13 @@
         {
           "message": 7736,
           "choices": []
-        }
+        },
+        {"message": 14160, "choices": [{"reply": 16468, "startsQuest": 1281, "params": [[34, 1281]]}, {"reply": 16469}]},
+        {"message": 14161, "choices": []},
+        {"message": 14162, "choices": []},
+        {"message": 14163, "choices": [{"reply": 16473, "next": 14164, "refusedNext": 14165, "buyItem": 13908, "buyPrice": 1000, "criterion": "Qa=1281&Qo>7115&Qo<7116&PO!13908&PO!13885"}, {"reply": 16474}]},
+        {"message": 14164, "choices": []},
+        {"message": 14165, "choices": []}
       ],
       "why": "«Envío» (666): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8205 (4049) and his thanks (8197) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» «Get Your Fresh Snapper Here!» (579): «Toma las inverluzas.» (7877) hands over the third pingwobble (11265, taken), 3793; her thanks 7862 (7863, wrong delivery, is not reachable). INFERRED pairing. «La fonte des glaces» (582): suggest speaking of the ice village to her customers (7910), her agreement (7892), the favour for later (7893). «Tiene hambre, Dessangre» (532): «¿Es difícil pescar?» (7728) -> his plea (7735), «Aceptar.» (7729) starts it, «Toma las inverluzas frescas.» (7730) hands in 10 (13109) for 7736. Reply-to-line order INFERRED from the client's lines; Dofus pour les noobs («La bourgade»)."
     },
@@ -72578,15 +72576,11 @@
       "opening": 7693,
       "_source": "official server packet captures, 2026-11-17 to 11-21",
       "openings": [
+        {"quest": 1272, "message": 7693},
         { "quest": 530, "message": 7694 }
       ],
       "lines": [
-        {
-          "message": 7693,
-          "choices": [
-            { "reply": 7709, "next": 7694, "criterion": "Qf!530" }
-          ]
-        },
+        {"message": 7693, "choices": [{"reply": 7709, "next": 7694, "criterion": "Qf!530"}, {"reply": 16370, "next": 14086, "beforeQuest": 1272, "criterion": "Qa!1272"}, {"reply": 16371, "quest": 1272, "completes": 7061, "params": [[30, 7061]], "next": 14087, "gives": 13899, "criterion": "Qa=1272&Qo<7061"}, {"reply": 16372, "quest": 1272, "completes": 7063, "params": [[30, 7063]], "next": 14088, "criterion": "Qa=1272&Qo>7062&Qo<7063"}, {"reply": 16375, "next": 14089, "criterion": "Qa=1272&Qo>7061&Qo<7062&PO!13899&PO!13876"}]},
         {
           "message": 7694,
           "choices": [
@@ -72597,7 +72591,13 @@
         {
           "message": 7710,
           "choices": []
-        }
+        },
+        {"message": 14086, "choices": [{"reply": 16368, "startsQuest": 1272, "params": [[34, 1272]]}, {"reply": 16369}]},
+        {"message": 14087, "choices": []},
+        {"message": 14088, "choices": []},
+        {"message": 14089, "choices": [{"reply": 16373, "next": 14090, "refusedNext": 14091, "buyItem": 13899, "buyPrice": 1000, "criterion": "Qa=1272&Qo>7061&Qo<7062&PO!13899&PO!13876"}, {"reply": 16374}]},
+        {"message": 14090, "choices": []},
+        {"message": 14091, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way. «Todos queremos a Anita» (530): «¿Puedo ayudar en algo?» (7709), her plea for cereal (7694), «Vale, te voy a echar una mano.» (7710) starts it, «Toma los frostizz frescos.» (7724) hands in 15 (13107) for her thanks (7710). Reply-to-line order INFERRED from the client's lines; Dofus pour les noobs («La bourgade»)."
     },
@@ -72873,8 +72873,17 @@
       "npc": 1360,
       "map": 0,
       "opening": 8328,
+      "openings": [
+        {"quest": 1274, "message": 8328}
+      ],
       "lines": [
-        { "message": 8328, "choices": [] }
+        {"message": 8328, "choices": [{"reply": 16426, "next": 14128, "beforeQuest": 1274, "criterion": "Qa!1274"}, {"reply": 16427, "quest": 1274, "completes": 7073, "params": [[30, 7073]], "next": 14129, "gives": 13901, "criterion": "Qa=1274&Qo<7073"}, {"reply": 16428, "quest": 1274, "completes": 7075, "params": [[30, 7075]], "next": 14130, "criterion": "Qa=1274&Qo>7074&Qo<7075"}, {"reply": 16431, "next": 14131, "criterion": "Qa=1274&Qo>7073&Qo<7074&PO!13901&PO!13878"}]},
+        {"message": 14128, "choices": [{"reply": 16424, "startsQuest": 1274, "params": [[34, 1274]]}, {"reply": 16425}]},
+        {"message": 14129, "choices": []},
+        {"message": 14130, "choices": []},
+        {"message": 14131, "choices": [{"reply": 16429, "next": 14132, "refusedNext": 14133, "buyItem": 13901, "buyPrice": 1000, "criterion": "Qa=1274&Qo>7073&Qo<7074&PO!13901&PO!13878"}, {"reply": 16430}]},
+        {"message": 14132, "choices": []},
+        {"message": 14133, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -73096,8 +73105,17 @@
       "npc": 1996,
       "map": 0,
       "opening": 14178,
+      "openings": [
+        {"quest": 1285, "message": 14178}
+      ],
       "lines": [
-        { "message": 14178, "choices": [] }
+        {"message": 14178, "choices": [{"reply": 16496, "next": 14179, "beforeQuest": 1285, "criterion": "Qa!1285"}, {"reply": 16497, "quest": 1285, "completes": 7139, "params": [[30, 7139]], "next": 14180, "gives": 13912, "criterion": "Qa=1285&Qo<7139"}, {"reply": 16498, "quest": 1285, "completes": 7141, "params": [[30, 7141]], "next": 14181, "criterion": "Qa=1285&Qo>7140&Qo<7141"}, {"reply": 16501, "next": 14182, "criterion": "Qa=1285&Qo>7139&Qo<7140&PO!13912&PO!13889"}]},
+        {"message": 14179, "choices": [{"reply": 16494, "startsQuest": 1285, "params": [[34, 1285]]}, {"reply": 16495}]},
+        {"message": 14180, "choices": []},
+        {"message": 14181, "choices": []},
+        {"message": 14182, "choices": [{"reply": 16499, "next": 14183, "refusedNext": 14184, "buyItem": 13912, "buyPrice": 1000, "criterion": "Qa=1285&Qo>7139&Qo<7140&PO!13912&PO!13889"}, {"reply": 16500}]},
+        {"message": 14183, "choices": []},
+        {"message": 14184, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -73123,8 +73141,33 @@
       "npc": 1994,
       "map": 0,
       "opening": 14134,
+      "openings": [
+        {"quest": 1280, "message": 14134},
+        {"quest": 1279, "message": 14134},
+        {"quest": 1278, "message": 14134},
+        {"quest": 1277, "message": 14134},
+        {"quest": 1275, "message": 14134}
+      ],
       "lines": [
-        { "message": 14134, "choices": [] }
+        {"message": 14134, "choices": [{"reply": 16434, "next": 14135, "beforeQuest": 1275, "criterion": "Qa!1275"}, {"reply": 16435, "quest": 1275, "completes": 7079, "params": [[30, 7079]], "next": 14136, "gives": 13902, "criterion": "Qa=1275&Qo<7079"}, {"reply": 16436, "quest": 1275, "completes": 7081, "params": [[30, 7081]], "next": 14137, "criterion": "Qa=1275&Qo>7080&Qo<7081"}, {"reply": 16459, "next": 14150, "criterion": "((((Qa=1275&Qo>7079&Qo<7080&PO!13902&PO!13879)|(Qa=1277&Qo>7091&Qo<7092&PO!13904&PO!13881))|(Qa=1278&Qo>7097&Qo<7098&PO!13905&PO!13882))|(Qa=1279&Qo>7103&Qo<7104&PO!13906&PO!13883))|(Qa=1280&Qo>7109&Qo<7110&PO!13907&PO!13884)"}, {"reply": 16439, "next": 14138, "beforeQuest": 1277, "criterion": "Qa!1277"}, {"reply": 16440, "quest": 1277, "completes": 7091, "params": [[30, 7091]], "next": 14139, "gives": 13904, "criterion": "Qa=1277&Qo<7091"}, {"reply": 16441, "quest": 1277, "completes": 7093, "params": [[30, 7093]], "next": 14140, "criterion": "Qa=1277&Qo>7092&Qo<7093"}, {"reply": 16444, "next": 14141, "beforeQuest": 1278, "criterion": "Qa!1278"}, {"reply": 16445, "quest": 1278, "completes": 7097, "params": [[30, 7097]], "next": 14142, "gives": 13905, "criterion": "Qa=1278&Qo<7097"}, {"reply": 16446, "quest": 1278, "completes": 7099, "params": [[30, 7099]], "next": 14143, "criterion": "Qa=1278&Qo>7098&Qo<7099"}, {"reply": 16449, "next": 14144, "beforeQuest": 1279, "criterion": "Qa!1279"}, {"reply": 16450, "quest": 1279, "completes": 7103, "params": [[30, 7103]], "next": 14145, "gives": 13906, "criterion": "Qa=1279&Qo<7103"}, {"reply": 16451, "quest": 1279, "completes": 7105, "params": [[30, 7105]], "next": 14146, "criterion": "Qa=1279&Qo>7104&Qo<7105"}, {"reply": 16454, "next": 14147, "beforeQuest": 1280, "criterion": "Qa!1280"}, {"reply": 16455, "quest": 1280, "completes": 7109, "params": [[30, 7109]], "next": 14148, "gives": 13907, "criterion": "Qa=1280&Qo<7109"}, {"reply": 16456, "quest": 1280, "completes": 7111, "params": [[30, 7111]], "next": 14149, "criterion": "Qa=1280&Qo>7110&Qo<7111"}]},
+        {"message": 14135, "choices": [{"reply": 16432, "startsQuest": 1275, "params": [[34, 1275]]}, {"reply": 16433}]},
+        {"message": 14136, "choices": []},
+        {"message": 14137, "choices": []},
+        {"message": 14150, "choices": [{"reply": 16457, "next": 14151, "refusedNext": 14152, "buyItem": 13907, "buyPrice": 1000, "criterion": "Qa=1280&Qo>7109&Qo<7110&PO!13907&PO!13884"}, {"reply": 16457, "next": 14151, "refusedNext": 14152, "buyItem": 13906, "buyPrice": 1000, "criterion": "Qa=1279&Qo>7103&Qo<7104&PO!13906&PO!13883"}, {"reply": 16457, "next": 14151, "refusedNext": 14152, "buyItem": 13905, "buyPrice": 1000, "criterion": "Qa=1278&Qo>7097&Qo<7098&PO!13905&PO!13882"}, {"reply": 16457, "next": 14151, "refusedNext": 14152, "buyItem": 13904, "buyPrice": 1000, "criterion": "Qa=1277&Qo>7091&Qo<7092&PO!13904&PO!13881"}, {"reply": 16457, "next": 14151, "refusedNext": 14152, "buyItem": 13902, "buyPrice": 1000, "criterion": "Qa=1275&Qo>7079&Qo<7080&PO!13902&PO!13879"}, {"reply": 16458}]},
+        {"message": 14151, "choices": []},
+        {"message": 14152, "choices": []},
+        {"message": 14138, "choices": [{"reply": 16437, "startsQuest": 1277, "params": [[34, 1277]]}, {"reply": 16438}]},
+        {"message": 14139, "choices": []},
+        {"message": 14140, "choices": []},
+        {"message": 14141, "choices": [{"reply": 16442, "startsQuest": 1278, "params": [[34, 1278]]}, {"reply": 16443}]},
+        {"message": 14142, "choices": []},
+        {"message": 14143, "choices": []},
+        {"message": 14144, "choices": [{"reply": 16447, "startsQuest": 1279, "params": [[34, 1279]]}, {"reply": 16448}]},
+        {"message": 14145, "choices": []},
+        {"message": 14146, "choices": []},
+        {"message": 14147, "choices": [{"reply": 16452, "startsQuest": 1280, "params": [[34, 1280]]}, {"reply": 16453}]},
+        {"message": 14148, "choices": []},
+        {"message": 14149, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -73133,8 +73176,17 @@
       "npc": 1995,
       "map": 0,
       "opening": 14153,
+      "openings": [
+        {"quest": 1276, "message": 14153}
+      ],
       "lines": [
-        { "message": 14153, "choices": [] }
+        {"message": 14153, "choices": [{"reply": 16462, "next": 14154, "beforeQuest": 1276, "criterion": "Qa!1276"}, {"reply": 16463, "quest": 1276, "completes": 7085, "params": [[30, 7085]], "next": 14155, "gives": 13903, "criterion": "Qa=1276&Qo<7085"}, {"reply": 16464, "quest": 1276, "completes": 7087, "params": [[30, 7087]], "next": 14156, "criterion": "Qa=1276&Qo>7086&Qo<7087"}, {"reply": 16467, "next": 14157, "criterion": "Qa=1276&Qo>7085&Qo<7086&PO!13903&PO!13880"}]},
+        {"message": 14154, "choices": [{"reply": 16460, "startsQuest": 1276, "params": [[34, 1276]]}, {"reply": 16461}]},
+        {"message": 14155, "choices": []},
+        {"message": 14156, "choices": []},
+        {"message": 14157, "choices": [{"reply": 16465, "next": 14158, "refusedNext": 14159, "buyItem": 13903, "buyPrice": 1000, "criterion": "Qa=1276&Qo>7085&Qo<7086&PO!13903&PO!13880"}, {"reply": 16466}]},
+        {"message": 14158, "choices": []},
+        {"message": 14159, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -73179,8 +73231,25 @@
       "npc": 1255,
       "map": 0,
       "opening": 7715,
+      "openings": [
+        {"quest": 1284, "message": 7715},
+        {"quest": 1283, "message": 7715},
+        {"quest": 1282, "message": 7715}
+      ],
       "lines": [
-        { "message": 7715, "choices": [] }
+        {"message": 7715, "choices": [{"reply": 16478, "next": 14166, "beforeQuest": 1282, "criterion": "Qa!1282"}, {"reply": 16479, "quest": 1282, "completes": 7121, "params": [[30, 7121]], "next": 14167, "gives": 13909, "criterion": "Qa=1282&Qo<7121"}, {"reply": 16480, "quest": 1282, "completes": 7123, "params": [[30, 7123]], "next": 14168, "criterion": "Qa=1282&Qo>7122&Qo<7123"}, {"reply": 16493, "next": 14175, "criterion": "((Qa=1282&Qo>7121&Qo<7122&PO!13909&PO!13886)|(Qa=1283&Qo>7127&Qo<7128&PO!13910&PO!13887))|(Qa=1284&Qo>7133&Qo<7134&PO!13911&PO!13888)"}, {"reply": 16483, "next": 14169, "beforeQuest": 1283, "criterion": "Qa!1283"}, {"reply": 16484, "quest": 1283, "completes": 7127, "params": [[30, 7127]], "next": 14170, "gives": 13910, "criterion": "Qa=1283&Qo<7127"}, {"reply": 16485, "quest": 1283, "completes": 7129, "params": [[30, 7129]], "next": 14171, "criterion": "Qa=1283&Qo>7128&Qo<7129"}, {"reply": 16488, "next": 14172, "beforeQuest": 1284, "criterion": "Qa!1284"}, {"reply": 16489, "quest": 1284, "completes": 7133, "params": [[30, 7133]], "next": 14173, "gives": 13911, "criterion": "Qa=1284&Qo<7133"}, {"reply": 16490, "quest": 1284, "completes": 7135, "params": [[30, 7135]], "next": 14174, "criterion": "Qa=1284&Qo>7134&Qo<7135"}]},
+        {"message": 14166, "choices": [{"reply": 16476, "startsQuest": 1282, "params": [[34, 1282]]}, {"reply": 16477}]},
+        {"message": 14167, "choices": []},
+        {"message": 14168, "choices": []},
+        {"message": 14175, "choices": [{"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13911, "buyPrice": 1000, "criterion": "Qa=1284&Qo>7133&Qo<7134&PO!13911&PO!13888"}, {"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13910, "buyPrice": 1000, "criterion": "Qa=1283&Qo>7127&Qo<7128&PO!13910&PO!13887"}, {"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13909, "buyPrice": 1000, "criterion": "Qa=1282&Qo>7121&Qo<7122&PO!13909&PO!13886"}, {"reply": 16492}]},
+        {"message": 14176, "choices": []},
+        {"message": 14177, "choices": []},
+        {"message": 14169, "choices": [{"reply": 16481, "startsQuest": 1283, "params": [[34, 1283]]}, {"reply": 16482}]},
+        {"message": 14170, "choices": []},
+        {"message": 14171, "choices": []},
+        {"message": 14172, "choices": [{"reply": 16486, "startsQuest": 1284, "params": [[34, 1284]]}, {"reply": 16487}]},
+        {"message": 14173, "choices": []},
+        {"message": 14174, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -85989,18 +86058,13 @@
       "map": 54531097,
       "opening": 7792,
       "openings": [
+        {"quest": 1273, "message": 7792},
         { "quest": 589, "step": 1143, "message": 7794 },
         { "quest": 589, "step": 1142, "message": 7793 },
         { "after": 589, "message": 7797 }
       ],
       "lines": [
-        {
-          "message": 7792,
-          "choices": [
-            { "reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795, "criterion": "PL>99&Qa!589&Qf!589" },
-            { "reply": 81633 }
-          ]
-        },
+        {"message": 7792, "choices": [{"reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795, "criterion": "PL>99&Qa!589&Qf!589"}, {"reply": 81633}, {"reply": 16378, "next": 14092, "beforeQuest": 1273, "criterion": "Qa!1273"}, {"reply": 16379, "quest": 1273, "completes": 7067, "params": [[30, 7067]], "next": 14093, "gives": 13900, "criterion": "Qa=1273&Qo<7067"}, {"reply": 16380, "quest": 1273, "completes": 7069, "params": [[30, 7069]], "next": 14094, "criterion": "Qa=1273&Qo>7068&Qo<7069"}, {"reply": 16383, "next": 14095, "criterion": "Qa=1273&Qo>7067&Qo<7068&PO!13900&PO!13877"}]},
         {
           "message": 7795,
           "choices": []
@@ -86021,10 +86085,13 @@
           "message": 7794,
           "choices": []
         },
-        {
-          "message": 7797,
-          "choices": []
-        }
+        {"message": 7797, "choices": [{"reply": 16378, "next": 14092, "beforeQuest": 1273, "criterion": "Qa!1273"}]},
+        {"message": 14092, "choices": [{"reply": 16376, "startsQuest": 1273, "params": [[34, 1273]]}, {"reply": 16377}]},
+        {"message": 14093, "choices": []},
+        {"message": 14094, "choices": []},
+        {"message": 14095, "choices": [{"reply": 16381, "next": 14096, "refusedNext": 14097, "buyItem": 13900, "buyPrice": 1000, "criterion": "Qa=1273&Qo>7067&Qo<7068&PO!13900&PO!13877"}, {"reply": 16382}]},
+        {"message": 14096, "choices": []},
+        {"message": 14097, "choices": []}
       ],
       "why": "Igoi Algueros (Francky) at the workshop in the Frigost village [-75,-38] (Dofus pour les noobs («Bricole Girl»)): 7792 offers «Aceptar.» (7821), which starts the quest and leads to the step line 7795, and «Marcharte.» (81633), as the official server's 7792 does (the map-0 entry); after looking around the farmers' workshop he is asked «Hablar del muñeco de nieve» (7823) which closes 3740 and sends the player to Txumari Alfuego (7798, 7824). 7794 while the second step runs, 7797 after. INFERRED order of the replies: the client carries sentences and answers but not which go together."
     },
