@@ -21,6 +21,11 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2158, "objective": 16960, "kind": "beat", "map": 204997632, "monsters": [6505, 6278, 6279, 6280], "afterObjectives": [16959]},
+    {"quest": 2158, "objective": 16962, "kind": "click", "afterObjectives": [16961], "elements": [{"map": 205259265, "element": 520725}], "clickOutcomes": [{"toMap": 211289090, "toCell": 326}]},
+    {"quest": 2158, "objective": 16963, "kind": "beat", "map": 211289090, "monster": 6498, "afterObjectives": [16962]},
+    {"quest": 2158, "objective": 16957, "kind": "enter", "map": 209193219, "afterObjectives": [16956]},
+    {"quest": 2158, "objective": 16959, "kind": "enter", "map": 204997632, "afterObjectives": [16958], "afterElement": -2158116},
     {"quest": 2158, "objective": 16954, "kind": "beat", "map": 207621130, "monster": 6307, "afterObjectives": [16953]},
     {"quest": 2158, "objective": 16952, "kind": "enter", "map": 207620106, "afterObjectives": [16951]},
     {"quest": 2158, "objective": 16953, "afterElement": -2158111, "kind": "click", "afterObjectives": [16952], "elements": [{"map": 207620106, "element": 518616}], "clickOutcomes": [{"toMap": 207621130, "toCell": 328}]},
