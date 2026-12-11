@@ -3822,6 +3822,12 @@
   "605": [
   {"file":"npcs/dialogues.json","npc":1338,"map":0,"line":7990,"reply":8131}
   ],
+  "606": [
+  {"file":"quests/objectives.json","_list":"bindings","objective":4325},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4326},
+  {"file":"npcs/spawns.json","_list":"spawns","npc":1394,"map":62128648},
+  {"file":"npcs/dialogues.json","npc":1394,"map":62128648,"line":8461,"reply":8480}
+  ],
   "612": [
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"opening":48626},
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"line":48637,"reply":64753},
@@ -4143,6 +4149,22 @@
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8447},
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8445},
   {"file":"quests/objectives.json","objective":7186,"quest":1317,"kind":"objectives","_list":"bindings"}
+  ],
+  "652": [
+  {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8443},
+  {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8444},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4236}
+  ],
+  "653": [
+  {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8445},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4240,"victoryQuest":619},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4241,"victoryQuest":620},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4242,"victoryQuest":621},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4243,"victoryQuest":622},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4244,"victoryQuest":623},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4245,"victoryQuest":624},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4246,"victoryQuest":625},
+  {"file":"quests/objectives.json","_list":"bindings","objective":4247,"victoryQuest":626}
   ],
   "654": [
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":17402},

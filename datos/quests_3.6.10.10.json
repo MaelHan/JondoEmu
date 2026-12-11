@@ -7352,6 +7352,7 @@
 "category": 27,
 "levelMin": 190,
 "levelMax": 190,
+"repeatType": 1,
 "repeatLimit": 1,
 "followable": 1,
 "criterion": "PL>169&Sc=702",
@@ -221707,6 +221708,8 @@
 },
 "322": {
 "step": 1282,
+"experienceRatio": 0.08,
+"kamasRatio": 0.1,
 "items": [
 [
 18652,

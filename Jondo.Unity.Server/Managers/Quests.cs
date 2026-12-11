@@ -1959,9 +1959,16 @@ namespace Jondo.Unity.Server.Managers
                 foreach (var objective in step.Objectives)
                 {
                     var binding = Bindings.Of(objective.Id);
-                    if (binding == null || binding.Kind != QuestBindingKind.Objectives) continue;
-                    if (run.Done.Contains(objective.Id)) continue;
-                    if (binding.Met(log.ObjectiveDone, ItemCriteria.Holds)) await CloseAsync(session, binding);
+                    if (binding == null || run.Done.Contains(objective.Id)) continue;
+                    bool ready = binding.Kind switch
+                    {
+                        QuestBindingKind.Objectives => binding.Met(log.ObjectiveDone, ItemCriteria.Holds),
+                        QuestBindingKind.Beat when binding.VictoryQuest != 0 =>
+                            log.Finished(binding.VictoryQuest) && binding.AfterObjectives.All(log.ObjectiveDone)
+                            && (binding.Criterion.Length == 0 || ItemCriteria.Holds(binding.Criterion)),
+                        _ => false,
+                    };
+                    if (ready) await CloseAsync(session, binding);
                 }
             }
         }

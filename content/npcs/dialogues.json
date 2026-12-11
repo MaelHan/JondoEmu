@@ -73075,13 +73075,15 @@
         {
           "message": 7728,
           "choices": [
-            { "reply": 8447, "startsQuest": 655, "params": [[34, 655]], "next": 8423, "criterion": "Qf=650&Sc=702", "beforeQuest": 655 },
-            { "reply": 8445, "startsQuest": 653, "params": [[34, 653]], "next": 8421, "criterion": "Qf=650&Sc=702", "beforeQuest": 653 },
-            { "reply": 8445, "quest": 653, "criterion": "Qa=653&Qo>4240&Qo>4241&Qo>4242&Qo>4243&Qo>4244&Qo>4245&Qo>4246&Qo>4247" },
-            { "reply": 8448, "quest": 655, "completes": 4235, "params": [[30, 4235]], "next": 8424, "criterion": "Qa=655&Qo>4224&Qo>4225&Qo>4226&Qo>4227&Qo>4228&Qo>4229&Qo>4230&Qo>4231&Qo>4232&Qo>4233&Qo>4234" },
-            { "reply": 7846 },
+            {"reply": 8447, "startsQuest": 655, "params": [[34, 655]], "next": 8423, "criterion": "Qf=650&Sc=702", "beforeQuest": 655},
+            {"reply": 8445, "startsQuest": 653, "params": [[34, 653]], "next": 8421, "criterion": "Qf=650&Sc=702", "beforeQuest": 653},
+            {"reply": 8445, "quest": 653, "criterion": "Qa=653&Qo>4240&Qo>4241&Qo>4242&Qo>4243&Qo>4244&Qo>4245&Qo>4246&Qo>4247", "completes": 4014, "next": 8422, "params": [[30, 4014]]},
+            {"reply": 8448, "quest": 655, "completes": 4235, "params": [[30, 4235]], "next": 8424, "criterion": "Qa=655&Qo>4224&Qo>4225&Qo>4226&Qo>4227&Qo>4228&Qo>4229&Qo>4230&Qo>4231&Qo>4232&Qo>4233&Qo>4234"},
+            {"reply": 7846},
             {"reply": 7973, "next": 7974, "criterion": "Qa=635&Qo<3893", "quest": 635, "completes": 3893, "params": [[30, 3893]]},
-            {"reply": 17401, "startsQuest": 654, "params": [[34, 654]], "next": 14846, "criterion": "Qf=649&Sc=703", "beforeQuest": 654}
+            {"reply": 17401, "startsQuest": 654, "params": [[34, 654]], "next": 14846, "criterion": "Qf=649&Sc=703", "beforeQuest": 654},
+            {"reply": 8443, "startsQuest": 652, "next": 8419, "params": [[34, 652]], "criterion": "Qf=650&Sc=702"},
+            {"reply": 8444, "quest": 652, "completes": 4013, "next": 8420, "params": [[30, 4013]], "criterion": "Qa=652&Qo>4236&Qo<4013"}
           ]
         },
         {
@@ -73097,9 +73099,12 @@
           "choices": []
         },
         {"message": 7974, "choices": []},
-        {"message": 14846, "choices": []}
+        {"message": 14846, "choices": []},
+        {"message": 8419, "choices": []},
+        {"message": 8420, "choices": []},
+        {"message": 8422, "choices": []}
       ],
-      "why": "As the official server says it, with no quest under way. «Frigost, una isla que no es como las demás» (655, Dofus pour les noobs «Frigost, une île pas comme les autres»): «¿Me das una guía turística?» (8447) starts it and she answers its step line 8423; the eleven map visits tick on entering them; once all are done the reply 8448 («¿Me das otra guía turística?», INFERRED as the reply that returns to her; the guide only says talk to her again) closes 4235 and she answers 8424. 06/12 (client text 8421, Dofus pour les noobs «Donjons et trouffions»): reply 8445 «What can you tell me about the dungeons?» starts 653 and, once the eight dungeon bosses are down, closes its last objective (4014) by the same reply; the hand-over line is not in the NPC's template, so the reply ends the talk."
+      "why": "As the official server says it, with no quest under way. «Frigost, una isla que no es como las demás» (655, Dofus pour les noobs «Frigost, une île pas comme les autres»): «¿Me das una guía turística?» (8447) starts it and she answers its step line 8423; the eleven map visits tick on entering them; once all are done the reply 8448 («¿Me das otra guía turística?», INFERRED as the reply that returns to her; the guide only says talk to her again) closes 4235 and she answers 8424. 06/12 (client text 8421, Dofus pour les noobs «Donjons et trouffions»): reply 8445 «What can you tell me about the dungeons?» starts 653 and, once the eight dungeon bosses are down, closes its last objective (4014) by the same reply; Lucette answers with line 8422 after the report. For 652, reply 8443 offers the research and 8444 delivers the report once a research branch is complete."
     },
   {
       "npc": 1996,
@@ -141384,6 +141389,7 @@
     }
   ],
   "why": "Frigost 616: Gormor provides four loads. On the third request the sawmill monsters award the logs upon victory; after a defeat the same reply can start another attempt. Gormor records the final receipt and returns it as the 24-hour waiting marker."
-}
+},
+    {"npc": 1394, "map": 62128648, "opening": 8461, "lines": [{"message": 8461, "choices": [{"reply": 8480, "teleport": 54165311, "criterion": "Qa=606&Qo>4325&Qo<4326"}, {"reply": 8481}]}], "why": "Willy leads the character through the Serlecc passage to the forest."}
   ]
 }

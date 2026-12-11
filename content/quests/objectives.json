@@ -15051,62 +15051,14 @@
    "afterObjectives": [15949],
    "why": "«Supera la prueba de Yova Etna»: done when the four answers were right and she lets the player use the ball (51517 «Es que eres predecible» / 51516, her 39577). Dofus pour les noobs («Les sentiers de la guerre»): «Une fois que vous avez répondu correctement aux questions ... reparlez-lui «Dire que c'est elle qui est plutôt prévisible»»."
   },
-  {
-   "objective": 4240,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2854,
-   "why": "«Face the dangers of ...» (client text 883814): the boss of the dungeon, Royal Jalamut (Jalamut's Winterhouse, dungeon 54), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4241,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2848,
-   "why": "«Face the dangers of ...» (client text 883815): the boss of the dungeon, Royal Mastogob (dungeon 55), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4242,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2877,
-   "why": "«Face the dangers of ...» (client text 883816): the boss of the dungeon, Ben the Ripate (dungeon 56), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4243,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2924,
-   "why": "«Face the dangers of ...» (client text 883817): the boss of the dungeon, Obsidiantre (dungeon 57), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4244,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2967,
-   "why": "«Face the dangers of ...» (client text 883818): the boss of the dungeon, Tengu Hoodoo (dungeon 58, Gelifux's den), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4245,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2968,
-   "why": "«Face the dangers of ...» (client text 883819): the boss of the dungeon, Cil (dungeon 59), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4246,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2986,
-   "why": "«Face the dangers of ...» (client text 883820): the boss of the dungeon, Kolosso (dungeon 60), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
-  {
-   "objective": 4247,
-   "quest": 653,
-   "kind": "beat",
-   "monster": 2864,
-   "why": "«Face the dangers of ...» (client text 883821): the boss of the dungeon, Royal Golosotes (dungeon 61), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»)."
-  },
+  {"objective": 4240, "quest": 653, "kind": "beat", "monster": 2854, "why": "«Face the dangers of ...» (client text 883814): the boss of the dungeon, Royal Jalamut (Jalamut's Winterhouse, dungeon 54), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [55053312], "victoryQuest": 619},
+  {"objective": 4241, "quest": 653, "kind": "beat", "monster": 2848, "why": "«Face the dangers of ...» (client text 883815): the boss of the dungeon, Royal Mastogob (dungeon 55), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [56102912], "victoryQuest": 620},
+  {"objective": 4242, "quest": 653, "kind": "beat", "monster": 2877, "why": "«Face the dangers of ...» (client text 883816): the boss of the dungeon, Ben the Ripate (dungeon 56), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [56365056], "victoryQuest": 621},
+  {"objective": 4243, "quest": 653, "kind": "beat", "monster": 2924, "why": "«Face the dangers of ...» (client text 883817): the boss of the dungeon, Obsidiantre (dungeon 57), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [57155841], "victoryQuest": 622},
+  {"objective": 4244, "quest": 653, "kind": "beat", "monster": 2967, "why": "«Face the dangers of ...» (client text 883818): the boss of the dungeon, Tengu Hoodoo (dungeon 58, Gelifux's den), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [205787160, 205916168], "victoryQuest": 623},
+  {"objective": 4245, "quest": 653, "kind": "beat", "monster": 2968, "why": "«Face the dangers of ...» (client text 883819): the boss of the dungeon, Cil (dungeon 59), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [62919680], "victoryQuest": 624},
+  {"objective": 4246, "quest": 653, "kind": "beat", "monster": 2986, "why": "«Face the dangers of ...» (client text 883820): the boss of the dungeon, Kolosso (dungeon 60), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [61868036], "victoryQuest": 625},
+  {"objective": 4247, "quest": 653, "kind": "beat", "monster": 2864, "why": "«Face the dangers of ...» (client text 883821): the boss of the dungeon, Royal Golosotes (dungeon 61), beaten in its dungeon; Dofus pour les noobs («Donjons et trouffions»).", "fightMaps": [62135816], "victoryQuest": 626},
   {
    "objective": 4014,
    "quest": 653,
@@ -19572,6 +19524,9 @@
     {"quest": 1273, "objective": 7064, "anyOrder": true, "elements": [{"map": 54177066, "element": 480462}], "gives": [{"item": 13860, "count": 1}]},
     {"quest": 1273, "objective": 7065, "anyOrder": true, "elements": [{"map": 54169911, "element": 480463}], "gives": [{"item": 13860, "count": 1}]},
     {"quest": 1273, "objective": 7066, "anyOrder": true, "elements": [{"map": 54165817, "element": 480464}], "gives": [{"item": 13860, "count": 1}]},
-    {"quest": 1273, "objective": 7068, "kind": "gather", "map": 54531097, "item": 13877, "afterObjectives": [7067]}
+    {"quest": 1273, "objective": 7068, "kind": "gather", "map": 54531097, "item": 13877, "afterObjectives": [7067]},
+    {"quest": 652, "objective": 4236, "kind": "objectives", "criterion": "Qf=565|Qf=575", "why": "Finishing either ten-quest research chain opens the final report. Both terminal quests require their preceding nine."},
+    {"quest": 606, "objective": 4325, "elements": [{"map": 62128648, "element": 458521}], "requires": [{"item": 11275, "count": 1}], "spends": true, "why": "Feed the Serlecc through the sign in its chamber using the quest egg."},
+    {"quest": 606, "objective": 4326, "elements": [{"map": 54165311, "element": 458522}], "afterObjectives": [4325], "why": "Recover the Serlecc remains in the Forest of Lost Pines."}
   ]
 }
