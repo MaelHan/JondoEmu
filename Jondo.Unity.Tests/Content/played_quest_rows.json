@@ -15948,6 +15948,17 @@
   {"file":"quests/objectives.json","objective":14262,"quest":2010,"kind":"reply","_list":"bindings"},
   {"file":"quests/objectives.json","objective":14266,"quest":2010,"kind":"click","_list":"bindings"}
   ],
+  "2015": [
+  {"file":"npcs/dialogues.json","npc":4505,"map":194777094,"line":32148,"reply":38900,"startsQuest":2015},
+  {"file":"npcs/dialogues.json","npc":4505,"map":194777094,"line":32144,"reply":38906,"completes":14373},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14366,"map":194777096,"kind":"beat"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14367,"map":194775040,"kind":"beat"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14368,"map":194778114,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14369,"map":194778116,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14370,"map":194773254,"kind":"beat"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14371,"map":194905088,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14372,"map":194772994,"kind":"beat"}
+  ],
   "2036": [
   {"file":"npcs/dialogues.json","npc":4349,"map":0,"line":31378,"reply":39526},
   {"file":"npcs/dialogues.json","npc":2205,"map":122421248,"line":16694,"reply":39440},
