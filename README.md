@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `███████░░░` **80%** | 44/55 |
+| Pandala Island | `███████░░░` **82%** | 45/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
-| **All quests** | **46.0%** | **909/1976** |
+| **All quests** | **46.1%** | **910/1976** |
+
+**Pandala Island (11 December 2026): 45/55 (82%).** Quest 2200 (Hand in Hand) was completed. The native client verified the repaired brewing machine, brewed beer, and carried the restored quest through Pandawa's conversation with Keltra, the pilgrim prerequisite and the final reply. The rewards were 5,249,999 XP and 87,960 kamas. Routine materials were prepared on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
 **Pandala Island (11 December 2026): 44/55 (80%).** Quest 2201 (Two Breaths) was completed. The two dungeon branches were played in the native client, including both bosses and their three thresholds. The white-well offering, the five summit offerings, the council, the dream and the palace ambush with Wulan were completed. The final conversation with the Grandapan triggered the quest payout. The rewards were 5,249,999 XP and 87,960 kamas. Routine materials were prepared on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
