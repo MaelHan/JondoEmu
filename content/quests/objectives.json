@@ -19777,6 +19777,13 @@
       ],
       "winMarks": -2478031,
       "_source": "Native objective18788/map224658185; scripted four-bibliophile victory. Runtime routing reconstructed."
-    }
+    },
+    {"quest": 2015, "objective": 14366, "map": 194777096, "kind": "beat", "monster": 2932, "elements": [{"map": 194777096, "element": 516486}], "spawns": {"monster": 2932, "count": 1, "with": [2933, 2934, 2935, 2936], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14367, "map": 194775040, "kind": "beat", "monster": 2933, "elements": [{"map": 194775040, "element": 516488}], "spawns": {"monster": 2933, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14368, "map": 194778114, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14369, "map": 194778116, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14370, "map": 194773254, "kind": "beat", "monster": 2934, "elements": [{"map": 194773254, "element": 516487}], "spawns": {"monster": 2934, "count": 1, "with": [2932, 2933, 2935, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14371, "map": 194905088, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14372, "map": 194772994, "kind": "beat", "monster": 2935, "elements": [{"map": 194772994, "element": 516489}], "spawns": {"monster": 2935, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."}
   ]
 }

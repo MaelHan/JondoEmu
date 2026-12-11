@@ -142925,6 +142925,7 @@
         }
       ],
       "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained."
-    }
+    },
+    {"npc": 4505, "map": 194777094, "opening": 32144, "lines": [{"message": 32144, "choices": [{"reply": 38904, "next": 32145, "beforeQuest": 2015, "criterion": "Qf=2010&PL>179&Sc=702"}, {"reply": 38906, "quest": 2015, "afterObjectives": [14366, 14367, 14368, 14369, 14370, 14371, 14372], "completes": 14373, "next": 32149, "params": [[30, 14373]]}, {"reply": 38905}]}, {"message": 32145, "choices": [{"reply": 38903, "next": 32146}]}, {"message": 32146, "choices": [{"reply": 38902, "next": 32147}]}, {"message": 32147, "choices": [{"reply": 38901, "next": 32148}]}, {"message": 32148, "choices": [{"reply": 38900, "startsQuest": 2015, "params": [[34, 2015]]}]}, {"message": 32149, "choices": []}], "why": "Lamoria assigns the seven native patrols and pays once they are all clear."}
   ]
 }
