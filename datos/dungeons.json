@@ -1638,6 +1638,7 @@
   "autoGroup": 1
  },
  "55": {
+  "admissionQuest": 687,
   "name": "Excavación de Morsagüino Real",
   "minLevel": 130,
   "optimalLevel": 140,
