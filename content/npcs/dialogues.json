@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5946, "map": 206046721, "opening": 44272, "lines": [{"message": 44272, "choices": [{"reply": 57836, "criterion": "Qa=2189&Qo=17102", "next": 44273}]}, {"message": 44273, "choices": [{"reply": 57846, "next": 44274}]}, {"message": 44274, "choices": [{"reply": 57845, "next": 44275}]}, {"message": 44275, "choices": [{"reply": 57844, "next": 44276}]}, {"message": 44276, "choices": [{"reply": 57843, "next": 44277}]}, {"message": 44277, "choices": [{"reply": 57842, "next": 44278}]}, {"message": 44278, "choices": [{"reply": 57841, "next": 44279}]}, {"message": 44279, "choices": [{"reply": 57840, "next": 44280}]}, {"message": 44280, "choices": [{"reply": 57839, "next": 44281}]}, {"message": 44281, "choices": [{"reply": 57838, "next": 44282}]}, {"message": 44282, "choices": [{"reply": 57837, "next": 44283}]}, {"message": 44283, "choices": [{"reply": 57847, "quest": 2189, "completes": 17102}]}]},
     {"npc": 5942, "map": 211289090, "opening": 43683, "lines": [{"message": 43683, "choices": [{"reply": 57070, "criterion": "Qa=2158&Qo>16962&Qo<16963"}]}, {"message": 43684, "choices": [{"reply": 57073, "next": 43685}]}, {"message": 43685, "choices": [{"reply": 57072, "marks": -2158124}]}, {"message": 43688, "choices": [{"reply": 57079, "next": 43689}]}, {"message": 43689, "choices": [{"reply": 57078, "next": 43690}]}, {"message": 43690, "choices": [{"reply": 57077, "next": 43691}]}, {"message": 43691, "choices": [{"reply": 57076, "marks": -2158126}]}, {"message": 43703, "choices": [{"reply": 57095, "next": 43704, "takes": 23927, "takesCount": 5}]}, {"message": 43704, "choices": [{"reply": 57094, "next": 43705}]}, {"message": 43705, "choices": [{"reply": 57093, "next": 43706}]}, {"message": 43706, "choices": [{"reply": 57092, "marks": -2158131}]}, {"message": 43709, "choices": [{"reply": 57098, "next": 43710}]}, {"message": 43710, "choices": [{"reply": 57100, "next": 43711}]}, {"message": 43711, "choices": [{"reply": 57101, "next": 43712}]}, {"message": 43712, "choices": [{"reply": 57099, "quest": 2158, "completes": 16966, "gives": 23728}]}], "openings": [{"message": 43709, "criterion": "Qa=2158&Qo>16965&Qo<16967&Ue=-2158132"}, {"message": 43703, "criterion": "Qa=2158&Qo>16965&Qo<16967&Ue!-2158131&PO>23927,4"}, {"message": 43684, "criterion": "Qa=2158&Qo>16963&Qo<16966&Ue!-2158124"}, {"message": 43688, "criterion": "Qa=2158&Qo>16964&Qo<16965&Ue=-2158125&Ue!-2158126"}]},
     {"npc": 5719, "map": 211289090, "opening": 43686, "lines": [{"message": 43686, "choices": [{"reply": 57075, "next": 43687}]}, {"message": 43687, "choices": [{"reply": 57074, "marks": -2158125}]}, {"message": 43707, "choices": [{"reply": 57097, "next": 43708}]}, {"message": 43708, "choices": [{"reply": 57096, "marks": -2158132}]}], "openings": [{"message": 43707, "criterion": "Qa=2158&Qo>16965&Qo<16967&Ue=-2158131&Ue!-2158132"}]},
     {"npc": 6039, "map": 204997632, "opening": 43665, "lines": [{"message": 43665, "choices": [{"reply": 57051, "criterion": "Qa=2158&Qo>16959&Qo<16960"}]}, {"message": 43666, "choices": [{"reply": 57057, "next": 43667}]}, {"message": 43667, "choices": [{"reply": 57056, "next": 43668}]}, {"message": 43668, "choices": [{"reply": 57055, "next": 43669}]}, {"message": 43669, "choices": [{"reply": 57054, "next": 43670}]}, {"message": 43670, "choices": [{"reply": 57053, "marks": -2158121}]}], "openings": [{"message": 43666, "criterion": "Qa=2158&Qo>16960&Qo<16961&Ue!-2158121"}]},
@@ -17956,9 +17957,22 @@
       "map": 0,
       "opening": 41060,
       "lines": [
+        {"message": 44260, "choices": [{"reply": 57833, "next": 44261}]},
+        {"message": 44261, "choices": [{"reply": 57832, "next": 44262}]},
+        {"message": 44262, "choices": [{"reply": 57831, "next": 44263}]},
+        {"message": 44263, "choices": [{"reply": 57830, "next": 44264}]},
+        {"message": 44264, "choices": [{"reply": 57829, "next": 44265}]},
+        {"message": 44265, "choices": [{"reply": 57828, "next": 44266}]},
+        {"message": 44266, "choices": [{"reply": 57827, "next": 44267}]},
+        {"message": 44267, "choices": [{"reply": 57826, "next": 44268}]},
+        {"message": 44268, "choices": [{"reply": 57825, "next": 44269}]},
+        {"message": 44269, "choices": [{"reply": 57824, "next": 44270}]},
+        {"message": 44270, "choices": [{"reply": 57835, "next": 44271}]},
+        {"message": 44271, "choices": [{"reply": 57834, "startsQuest": 2189, "criterion": "Qf=2188&Qa!2189&Qf!2189&PL>179"}]},
         {
           "message": 41060,
           "choices": [
+          {"reply": 57823, "criterion": "Qf=2188&Qa!2189&Qf!2189&PL>179", "next": 44260},
             {"reply": 58381, "next": 44656, "criterion": "Qf=2187&PL>169&Qa!2188&Qf!2188"},
             {"reply": 58391, "next": 44664, "criterion": "Qa=2188&Qo>17167&Qo<17168"},
             {"reply": 58428, "next": 44693, "criterion": "Qa=2188&Qo>17180&Qo<17181"},
