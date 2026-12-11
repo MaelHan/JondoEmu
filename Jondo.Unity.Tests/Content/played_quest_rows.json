@@ -4297,6 +4297,14 @@
   {"file":"npcs/dialogues.json","npc":1384,"map":157553664,"opening":8272},
   {"file":"quests/objectives.json","map":156762120,"objective":4110,"quest":673,"kind":"enter","_list":"bindings"}
   ],
+  "674": [
+  {"file":"npcs/dialogues.json","npc":1251,"map":0,"line":8274,"reply":8310,"startsQuest":674},
+  {"file":"npcs/dialogues.json","npc":1251,"map":0,"line":8274,"reply":8311,"completes":4115},
+  {"file":"npcs/dialogues.json","npc":1251,"map":0,"line":8275,"reply":8321,"completes":4130},
+  {"file":"quests/objectives.json","_list":"bindings","quest":674,"objective":4117,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":674,"objective":4130,"kind":"click"},
+  {"file":"interactives/workshops.json","_list":"stations","map":192937988,"element":515520,"skills":[23]}
+  ],
   "675": [
   {"file":"npcs/dialogues.json","npc":58,"map":0,"line":39,"reply":8304},
   {"file":"npcs/dialogues.json","npc":58,"map":0,"line":8316,"reply":8350},
