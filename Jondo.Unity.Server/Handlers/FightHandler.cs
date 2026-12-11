@@ -10518,7 +10518,9 @@ namespace Jondo.Unity.Server.Handlers
         /// </summary>
         private static int ArmaEquipada(Fighter caster)
         {
-            if (caster.Id != GameState.CharacterId) return 0;
+            var owner = WeaponOwner(caster);
+            if (owner == null) return 0;
+            using var context = SessionContext.Push(owner);
 
             // The same slot GetEquippedWeaponAsSpell looks at: 1 is the hand. Out of the live
             // inventory (Equipment), which every equip goes through, and the login's list only
@@ -10568,14 +10570,36 @@ namespace Jondo.Unity.Server.Handlers
         private const int HealingWeaponLine = 108;
 
         /// <summary>
-        /// The weapon in a fighter's hand, as a spell: the character in session's, out of the base
-        /// (DatabaseManager.GetEquippedWeaponAsSpell). Nobody else fights with one. One source for
-        /// the hit's limits, its damage and the rest of its lines.
+        /// The weapon in the fighting character's hand, as a spell, read from that character's
+        /// saved inventory (DatabaseManager.GetEquippedWeaponAsSpell). One source for the hit's
+        /// limits, damage and side effects, for both direct and controlled characters.
         /// </summary>
         internal static Func<long, SpellCombatData?> ArmaEnLaMano = DatabaseManager.GetEquippedWeaponAsSpell;
 
+        // A controlled character has its own equipment even though the request arrives
+        // on the controller's connection. Never borrow the controller's weapon for
+        // summons, companions or other controlled monsters.
+        private static GameSession? WeaponOwner(Fighter caster)
+        {
+            if (caster == null || caster.Id <= 0 || caster.IsMonster || caster.EsInvocado
+                || caster.IsBot || caster.IsCompanion || caster.IncarnatedMonster != 0)
+                return null;
+
+            var controller = SessionContext.Current;
+            if (caster.Id == controller.CharacterId) return controller;
+
+            if (!caster.IsPlayedAlly || !caster.IsCharacter || caster.DrivenBy != controller.CharacterId)
+                return null;
+
+            var participant = FightParticipants.Policy?.FindParticipant(caster.Id);
+            return participant is { } hero && hero.ControllerId == controller.CharacterId
+                && hero.Session is GameSession owner && owner.CharacterId == caster.Id
+                && owner.AccountId == controller.AccountId
+                ? owner : null;
+        }
+
         private static SpellCombatData? ArmaDe(Fighter caster)
-            => caster != null && caster.Id == GameState.CharacterId ? ArmaEnLaMano(caster.Id) : null;
+            => WeaponOwner(caster) is { } owner ? ArmaEnLaMano(owner.CharacterId) : null;
 
         /// <summary>The equipped weapon's hit, which still comes from the usual summary.</summary>
         /// <remarks>

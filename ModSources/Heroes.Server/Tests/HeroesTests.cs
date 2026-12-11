@@ -1102,6 +1102,115 @@ namespace Jondo.Unity.Tests.World
         }
 
         [Theory]
+        [InlineData(31786, 1, 7, false)]
+        [InlineData(8864, 5, 5, true)]
+        [InlineData(0, 1, 3, false)]
+        public async Task A_controlled_hero_casts_its_own_weapon_not_its_controllers(int weapon, int distance, int cost, bool portrait)
+        {
+            string tag = Guid.NewGuid().ToString("N")[..6];
+            long master = Character(Account, "Jefe-" + tag, 8);
+            long hero = Character(Account, "Escudero-" + tag, 1);
+            Assert.True(master > 0 && hero > 0);
+            try
+            {
+                var mastersWeapon = DatabaseManager.AddItemToInventory(master, 44, 1);
+                mastersWeapon.Position = 1;
+                mastersWeapon.RawEffects = DatabaseManager.FreshEffectsOf(44);
+                DatabaseManager.SaveInventoryItem(master, mastersWeapon);
+                if (weapon != 0)
+                {
+                    var item = DatabaseManager.AddItemToInventory(hero, weapon, 1);
+                    item.Position = 1;
+                    item.RawEffects = DatabaseManager.FreshEffectsOf(weapon);
+                    DatabaseManager.SaveInventoryItem(hero, item);
+                    var data = DatabaseManager.GetEquippedWeaponAsSpell(hero);
+                    Assert.NotNull(data);
+                    Assert.Equal(cost, data.APCost);
+                    Assert.NotEmpty(data.WeaponLines);
+                }
+                MapManager.Initialize();
+                await using var pipe = await ClientPipe.OpenAsync(Account, master, Map, "Jefe-" + tag);
+                pipe.Session.State.SetInventory(DatabaseManager.LoadInventory(master));
+                try
+                {
+                    Assert.Equal("ok", _package.Groups.Connect(pipe.Session, hero));
+                    var fight = await OpenFightAsync(pipe);
+                    var fighter = Assert.Single(fight.Azul, f => f.Id == hero);
+                    var leader = fight.Buscar(master)!;
+                    var foe = Assert.Single(fight.Rojo);
+                    fight.CancelPlacementTimer();
+                    // Use the real arena and a clear, legal line of the required length.
+                    var floor = MapManager.GetFightWalkable(RealMap)!.OrderBy(c => c).ToArray();
+                    var pair = (from fromCell in floor
+                                from toCell in floor
+                                where Jondo.Unity.World.Maps.MapGeometry.Distance(fromCell, toCell) == distance
+                                select (From: fromCell, To: toCell))
+                        .First(pair =>
+                        {
+                            fighter.CellId = pair.From;
+                            foe.CellId = pair.To;
+                            leader.CellId = floor.First(c => c != pair.From && c != pair.To);
+                            return FightHandler.BoardOf(fight).Sees(pair.From, pair.To);
+                        });
+                    fighter.CellId = pair.From;
+                    foe.CellId = pair.To;
+                    fighter.MaxHP = fighter.CurrentHP = 10000;
+                    foe.MaxHP = foe.CurrentHP = 100000;
+                    fighter.MaxAP = fighter.CurrentAP = 12;
+                    fighter.Initiative = 10000;
+                    leader.Initiative = 1;
+                    foe.Initiative = 0;
+                    fight.TurnOrder.Clear();
+                    fight.StartFight();
+                    Assert.Same(fighter, fight.CurrentFighter);
+                    int ap = fighter.CurrentAP, leaderAp = leader.CurrentAP, hp = foe.CurrentHP;
+                    var entry = new GameEntryService(pipe.Session, new GameEntryBackend());
+                    GameRequest cast = portrait ? new GameActionFightCastOnTargetRequest(foe.Id, 0)
+                        : new GameActionFightCastRequest(foe.CellId, 0);
+                    await pipe.DispatchAsync(cast, entry);
+                    Assert.Equal(ap - cost, fighter.CurrentAP);
+                    Assert.Equal(leaderAp, leader.CurrentAP);
+                    Assert.True(foe.CurrentHP < hp);
+
+                    var codec = new Jondo.Unity.Protocol.Game.Wire.GameCodec();
+                    GameActionFightEvent? attack = null;
+                    for (int i = 0; i < 300 && attack == null; i++)
+                    {
+                        byte[] bytes = await Jondo.Protocol.NetworkMessage.ReadFrameAsync(pipe.FromServer)
+                            .WaitAsync(TimeSpan.FromSeconds(10));
+                        if (ConnectionProtocol.ReadOpcode(bytes) != Op.Jwe) continue;
+                        if (codec.Decode(bytes).Content is GameActionFightEvent e
+                            && e.SourceId == hero && e.ActionType == FightProtocol.WeaponCast)
+                            attack = e;
+                    }
+                    Assert.NotNull(attack);
+                    var ability = Assert.IsType<FightActionCaseTargetedAbility>(attack.Payload).Value;
+                    Assert.Equal(weapon, Assert.IsType<FightActionTargetedAbilityCaseWeaponGenericId>(ability.FightCase).Value);
+                    Assert.Equal(foe.Id, ability.TargetId);
+
+                    if (weapon != 0)
+                    {
+                        // Both selected weapons are limited to one cast per turn.
+                        int after = fighter.CurrentAP, life = foe.CurrentHP;
+                        await pipe.DispatchAsync(cast, entry);
+                        Assert.Equal(after, fighter.CurrentAP);
+                        Assert.Equal(life, foe.CurrentHP);
+                    }
+                }
+                finally
+                {
+                    await RemoveFightAsync(pipe);
+                    _package.Groups.DisconnectAll(master);
+                }
+            }
+            finally
+            {
+                DatabaseManager.DeleteCharacter(hero, Account);
+                DatabaseManager.DeleteCharacter(master, Account);
+            }
+        }
+
+        [Theory]
         [InlineData(true)]
         [InlineData(false)]
         public async Task A_normal_fight_completion_pays_each_participant_once(bool withHeroes)
