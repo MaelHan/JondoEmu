@@ -1,5 +1,51 @@
 # Valonia native quest validation
 
+## Quest 2474 — native validation on 11 December 2026
+
+All 13 objectives were completed through the native client. The independent proof records the ordered objective packets, original amulet retention, item transfers, enemy identities and deaths, actual fight results, final reward and a fresh repeat with no payment.
+
+Quest reward: **2,526,971 XP, 39,880 kamas, 5 × 27434 and 5 × 27435**. The final handover contains no combat reward; the earlier audience fight is measured separately below. Native gain notices corroborate the quest-only amounts. Repeat delta: `[0, 0, 0, 0]`.
+
+| Encounter | Native enemies | Waves | Combat XP | Combat kamas |
+| --- | ---: | ---: | ---: | ---: |
+| audience | 8 | 1 | 11239767 | 7680 |
+
+### Preacceptance captive access correction
+
+Ten native clicks at the reconstructed cell 403 reached the grille instead of Vitkour. No quest had been accepted. Only that captive phase moved to native-walkable interior cell 389. A normal content reload and an explicitly recorded QA reentry at the same map and player cell 417 refreshed the actor. Native NPC opening then offered reply 69426. The old preflight remains immutable; the renewed preflight preserves the same session, every quest, item and statistic, with no quest or inventory reset. The freed phase at cell 429 remains unchanged.
+
+### Transfers and bounded collection
+
+The native route transfers one pickaxe, frees the captive, wins the eight-enemy audience fight, gathers two units at each of six distinct sites, obtains two further grants of four, and hands twenty units to Hönger. The harvest engine was published separately. The native type-3 handover paths for the pickaxe and Hönger retain their normal consumption behavior; six additional real NpcHandler cases cover missing, exact and surplus quantities.
+
+### Return passage repaired during the same quest
+
+The first return attempt exposed a graphical door with no active passage. The installed native WorldGraph supplies element 529222, source cell 543, skill 184, an empty criterion and destination map 227279108. One authored route restores it. Arrival cell 86 is explicitly reconstructed from native roleplay and server walkability; the graph exports no arrival cell, and display type -1 is the generic default.
+
+The active quest and all prior native events remain unchanged. A single native content reload preserves the full persistent state, then ordinary north/south walking refreshes the map. The actual door use reaches cell 86. Its only additional persistent effect is the normal used-element record 529222; all quests, items, XP, kamas and other state are preserved. The same native attempt then returns to Hönger and hands in all twenty resources. No quest or inventory reset occurs during quest 2474.
+
+### Runtime, evidence and limits
+
+Runtime V11 passed its normal four-assembly gate: **8,492/8,492**. External quest content was applied and reloaded separately with exact Source/Live receipts. The public baseline was compiled independently and passed **52/52** targeted checks, including 12 real NPC reply cases. After the captive-cell change from 403 to 389, the actual public spawn loader preserved 4,854 rows and all other phases; the existing played-row test was rerun separately and passed **1/1**. After the later single return-passage append, the actual public teleport loader preserved all earlier routes and the same existing played-row test passed separately again: **1/1**. These are two executions of the same targeted test after two different changes. The 52-case suite was not rerun after either revision; no claim of 54 distinct tests is made. Existing played-content selectors are preserved.
+
+The traffic file rotated during quest 2473. An exact retained generation of 33,589,925 bytes plus verified append-only current bytes preserves every original offset. The character, server, client, session and TCP identity are unchanged. The checkpoint migration preserves seventeen prior native events and changes only its two log-location fields plus the explicit capture reference. This is a recording continuation, not a new game session.
+
+The preceding quest-2473 QA reset and its paid beer provenance remain explicit. No unavailable or forged duplicate reply was submitted; repeat protection is measured through the actual native availability and unchanged state.
+
+- Prison grille movement and several actor/arrival cells are reconstructed and must be tested natively.
+- The audience fight requires the three declared allies to be present; official mandatory survival is not established.
+- Six distinct harvests grant two each, Armin and Minarm four each; the objective closes only at Honger's20-item hand-in.
+- No forged or unavailable duplicate reply was submitted; repeat protection is measured by native availability and unchanged state.
+
+[Sanitized native proof](proofs/valonia-2474-20261211.json).
+
+Selected public validation report SHA-256: `322dc36dd36a662c19ae3bb95ed44448ebf01697ce420f7094e9f83db4cfc964`. TRX SHA-256: `26f5399cea2903919e442fc9de0034019c0f44f5dde35b3bbd5a69904ddf31fb`.
+
+Post-placement validation proof SHA-256: `47896a802702130adf043ea276cfc176bc2c97b994a80c3957b7a3f5ee7e0693`. Targeted TRX SHA-256: `30af534f75dcfab55fee0f520318223e49df092ad2d8ef693644cef280c87f9a`.
+
+Post-transport validation proof SHA-256: `7e7de6e5b622398159a68fe9ec375baeeb9ad8b5a3f5e3527fb5c999c8ca03ec`. Targeted TRX SHA-256: `508bc0871a3f4e242f10730a80ac7e9df7cecc2ff1d13ae0223a7e2d40416886`.
+
+
 ## Quest 2473 — native validation on 11 December 2026
 
 All 19 objectives were completed through the native client. The independent proof records the ordered objective packets, original amulet retention, item transfers, enemy identities and deaths, actual fight results, final reward and a fresh repeat with no payment.
