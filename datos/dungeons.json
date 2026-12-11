@@ -2015,6 +2015,7 @@
   "autoGroup": 1
  },
  "68": {
+  "admissionQuest": 1313,
   "name": "Sala Privada de Klim",
   "minLevel": 190,
   "optimalLevel": 200,
