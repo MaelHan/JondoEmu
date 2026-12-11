@@ -21,6 +21,11 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2199, "objective": 17088, "kind": "enter", "map": 207618054},
+    {"quest": 2199, "objective": 17093, "kind": "beat", "map": 206963205, "monsters": [6581, 6582], "allMonsters": true, "afterObjectives": [17092]},
+    {"quest": 2199, "objective": 17098, "kind": "enter", "map": 210633733, "afterObjectives": [17097], "overridesMap": true},
+    {"quest": 2199, "objective": 17099, "kind": "use", "item": 23940, "map": 210633733, "afterObjectives": [17098]},
+    {"quest": 2199, "objective": 17100, "kind": "beat", "map": 210634245, "monster": 6583, "afterObjectives": [17099]},
     {"quest": 2188, "objective": 17171, "kind": "beat", "npc": 6128, "map": 206833156, "monster": 6592, "afterObjectives": [17170]},
     {"quest": 2188, "objective": 17177, "kind": "click", "afterObjectives": [17174, 17175, 17176], "elements": [{"map": 207619072, "element": 520880}], "clickOutcomes": [{"toMap": 211288070, "toCell": 343}]},
     {"quest": 2188, "objective": 17178, "kind": "reply", "npc": 6123, "map": 211288070, "overridesMap": true, "afterObjectives": [17177], "replies": [58417]},

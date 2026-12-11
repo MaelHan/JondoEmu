@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **69%** | 38/55 |
+| Pandala Island | `██████░░░░` **71%** | 39/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **75%** | 12/16 |
-| **All quests** | **45.6%** | **902/1976** |
+| **All quests** | **45.7%** | **903/1976** |
+
+**Pandala Island (11 December 2026): 39/55 (71%).** Quest 2199 (Pour que son cœur batte comme des ailes) was completed in the native client. The player examined the broken crate, looted Fougo's delivery, returned the paper, won two further quest fights, folded and released the cranes, and spoke with the freed crane. The quest paid 2,624,999 XP, 43,980 kamas and five Pandako cranes. The dedicated test used a prepared prerequisite, travel shortcuts and boosted combat statistics. The final crane was verified on reentering the map from the saved transformation checkpoint.
 
 **Pandala Island (11 December 2026): 38/55 (69%).** Quest 2188 (Nidanwa: Harmonie intérieure) was completed in the native client, including the tailored kimono, ceremony, headband worn in the duel, natural Kozaru Incense drop, the shaman's handover, and the two manifestations. It paid 2,355,863 XP, 32,280 kamas and a dated Passage de grade. The dedicated test character used prepared tradeable resources, boosted characteristics and travel shortcuts.
 

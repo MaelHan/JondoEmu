@@ -36,6 +36,10 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 6071, "map": 206177796, "reply": 58465, "solo": true, "criterion": "Qa=2199&Qo>17089&Qo<17090&PO=24117&PO!23936", "monsters": [{"monster": 6579, "grade": 0}]},
+    {"npc": 6068, "map": 206963205, "reply": 58487, "solo": true, "criterion": "Qa=2199&Qo>17092&Qo<17093", "monsters": [{"monster": 6581, "grade": 0}, {"monster": 6582, "grade": 0}]},
+    {"npc": 6068, "map": 206963205, "reply": 58479, "solo": true, "criterion": "Qa=2199&Qo>17092&Qo<17093", "monsters": [{"monster": 6581, "grade": 0}, {"monster": 6582, "grade": 0}]},
+    {"npc": 6070, "map": 210634245, "reply": 58560, "solo": true, "criterion": "Qa=2199&Qo>17099&Qo<17100", "monsters": [{"monster": 6583, "grade": 0}]},
     {"npc": 6128, "map": 206833156, "reply": 58403, "solo": true, "criterion": "Qa=2188&Qo>17170&Qo<17171&POE23626,1", "monsters": [{"monster": 6592, "grade": 0}]},
     {"npc": 6126, "map": 211288070, "reply": 58431, "solo": true, "criterion": "Qa=2188&Qo>17178&Qo<17179", "monsters": [{"monster": 6593, "grade": 0}, {"monster": 6594, "grade": 0}]},
     {"npc": 6127, "map": 211288070, "reply": 58433, "solo": true, "criterion": "Qa=2188&Qo>17178&Qo<17179", "monsters": [{"monster": 6593, "grade": 0}, {"monster": 6594, "grade": 0}]},

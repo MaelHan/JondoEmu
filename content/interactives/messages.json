@@ -10,6 +10,7 @@
     "Source: official server packet captures, 2026-11-17 to 11-21."
   ],
   "messages": [
+    {"map": 206176774, "element": 520861, "message": 0, "skill": 114, "criterion": "Qa=2199&Qo>17089&Qo<17090&PO!24117", "gives": [{"item": 24117, "count": 1}], "what": "The broken paper crate leads to Fougo for Pandako's delivery."},
     {"map": 180486657, "element": 510413, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180486657 prop 510413, graphic 58375. Ordinary"},
     {"map": 180355589, "element": 510416, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180355589 prop 510416, graphic 58375. Ordinary"},
     {"map": 180356100, "element": 510417, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180356100 prop 510417, graphic 58375. Ordinary"},
