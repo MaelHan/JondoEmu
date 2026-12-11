@@ -49383,6 +49383,15 @@
       "map": 0,
       "opening": 7714,
       "openings": [
+        {"quest": 615, "pending": 3720, "message": 7760},
+        {"quest": 615, "pending": 3721, "message": 7761},
+        {"quest": 615, "pending": 3722, "message": 7761},
+        {"quest": 615, "pending": 3723, "message": 7761},
+        {"quest": 615, "pending": 3724, "message": 7761},
+        {"quest": 615, "pending": 3725, "message": 7761},
+        {"quest": 615, "pending": 3726, "message": 7761},
+        {"quest": 615, "pending": 3727, "message": 7761},
+        {"quest": 615, "pending": 3728, "message": 7779},
         { "quest": 674, "step": 1244, "message": 8275 },
         { "quest": 674, "step": 1243, "message": 8274 },
         { "criterion": "Qa=631&Qo>3849&Qo<3850", "message": 7924 },
@@ -49425,10 +49434,7 @@
           "message": 8534,
           "choices": []
         },
-        {
-          "message": 7760,
-          "choices": []
-        },
+        {"message": 7760, "choices": [{"reply": 7765, "next": 7761, "holds": 11201, "holdsCount": 6, "quest": 615, "completes": 3720, "params": [[30, 3720]]}]},
         {
           "message": 29600,
           "choices": [
@@ -49565,7 +49571,10 @@
         {
           "message": 59635,
           "choices": []
-        }
+        },
+        {"message": 7761, "choices": [{"reply": 7796, "next": 7779, "holds": 11202, "quest": 615, "completes": 3727, "params": [[30, 3727]]}]},
+        {"message": 7779, "choices": [{"reply": 7797, "next": 7780, "holds": 11204, "quest": 615, "completes": 3728, "params": [[30, 3728]]}]},
+        {"message": 7780, "choices": []}
       ],
       "why": "Albert Pess (Albert Paisse), Frigost's doctor at the frost port [-80,-45]: 'No Vaccine for Naughty Boys and Girls' (685, Dofus pour les noobs 'No Vaccine for Naughty Boys and Girls'), the weekly renewal of the vaccine once 'The Illness' (674) is done. 'Ask how you can help.' (8580) starts it and he asks for a new jalamut blood sample (8533, the step's own dialog, also his line while it is under way); 'Hand over the blood sample.' (8581) hands it over (4508) and he thanks (8534). The server criterion Sc=702 of the quest (once a week) is not modelled here. 'Tenth Post' (667): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with 'Hand over the letter.'-like reply 8206 (4050) and his thanks (8198) follow. Dofus pour les noobs 'First Post' ... 'Fourteenth Post' Review fix: the start carries the quest's own Sc=702 switch (no PL clause); the weekly renewal is NOT modelled: quest 685 has no repeatType in the client data, so the engine treats it as done once (CanStart refuses it after the first run); it needs a repeatType 2 override in the quest catalogue (engine data). Albert Pess (1942): 'Show the mycosis' starts the quest (step line 29602, the guide's 'Follow his advice'); the parasites hand-over ticks 13500 and the potions and limpets 13501/13502 (guide: 5 Potion Torboyo, 3 Patelle). INFERRED: the order of 35559/35557/35558 and 35579. Dofus pour les noobs ('Algaeorhythm'). 'Touching the Depths' (1945, 13753-13755): Albert Pess in Frigost's clinic [-80,-45] (Dofus pour les noobs, 'Touching the Depths'): 'Ask for a benzo cake' (36443): not for himself (36442), he needs belladonna and oak wood (30266, 36441). 'Give the requested resources' (36446, 70 oak wood 460 and 45 belladonna 16387) gives the Benzopastel 19564, two portions (the guide: 'two slices of cake'; INFERRED that he gives them as two items) and the dose warning (30267, 30268). Reply order INFERRED from the message ids (the guide gives the story, not the replies). Albert Paisse (7196-7197): 5 Kaniglou slimes (14019) for the Deadly Remedy 14020. Quest 1317 ('Curses!'), Dofus pour les noobs 'Curses!'; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116). 'The Ice Foundry' (582): Albert Pess hands over the thirty vaccine doses (7916, 7898). 'Emi's Ears' (631): 7925 -> 7910 (Emi's list), 'Accept.' (7926) starts it and 7911 hands the list and the seven syringes 11367 (INFERRED: the syringes' source is not in the data), the thanks (7924) when the seven are given. Dofus pour les noobs, 'Emi's Ears'. 'The Illness' (674, Dofus pour les noobs, 'The Illness' (674, 'The Illness')): after 'Emi's Ears' he asks how the research goes (8309); the pitch is 8274 (a Royal Mastogob blood sample, the step's own dialog and his line while it is under way) and 'Volunteer.' (8310) starts it when the character carries the Lurgi (11195), the Sarapox (11197) or has had the temporary vaccine (11198) more than eight days: the quest's own criterion, with its Sc=702 switch. 'Hand over the sample.' (8311) hands the sample (4115) and he gives the list (8275: oil of Mama Pingwin, artisanal friswein, ticks, funds pledge, an experimental cereal or plant, fresh cromagmunk juice, manuva roots; 'all at the same time or he won't accept them'). 'Hand over the ingredients for the new vaccine.' (8321) hands them all at once (one variant per cereal or plant) and he pays with the cheque (8467). Reply 8309 -> 8274 INFERRED from the message order. Review fix: the carried-item tests of the 'The Illness' (674) replies read PO=item (carries it), not PO>item. 'A Hunting Accident' (636): 'Help the wounded hunter to sit down.' (81550) hands the hunter over (11380, taken, objective 3881) for Albert's grumble (59633) and 'Leave him in the doctor's capable hands.' (81551) ends it (Dofus pour les noobs, 'A Hunting Accident'). The hunter resting in the corner for 13 hours is not authored. 'A Dangerous Hunt' (637): 'Help the wounded hunter to sit down.' (81552) hands the hunter over (11380, taken, objective 3882) for Albert's grumble (59634) (Dofus pour les noobs, 'A Dangerous Hunt'). 'Going Home Empty-Handed' (638): 'Help the wounded hunter to sit down.' (81553) hands the hunter over (3883, 11380 taken) and the doctor answers 59635. Dofus pour les noobs ('Going Home Empty-Handed')."
     },
@@ -49991,17 +50000,34 @@
       "npc": 1243,
       "map": 0,
       "opening": 7717,
+      "openings": [
+        {"criterion": "Qa=615&Qo>3723&Qo<3724&Pm=54790159", "message": 7772},
+        {"criterion": "Qa=615&Qo<3721", "message": 7717},
+        {"criterion": "Qa=615&Qo>3721&Qo<3723", "message": 7762},
+        {"criterion": "Qa=615&Qo>3724&Qo<3726", "message": 7776},
+        {"criterion": "Qa=615&Qo>3725&Qo<3727", "message": 7776},
+        {"criterion": "Qa=615&Qo>3723&Qo<3725", "message": 7771}
+      ],
       "lines": [
-        {
-          "message": 7717,
-          "choices": [
-            { "reply": 8200, "quest": 661, "completes": 4044, "params": [[30, 4044]], "next": 8192, "holds": 11542 }
-          ]
-        },
+        {"message": 7717, "choices": [{"reply": 8200, "quest": 661, "completes": 4044, "params": [[30, 4044]], "next": 8192, "holds": 11542}, {"reply": 7766, "next": 7762, "afterObjective": 3720, "beforeObjective": 3721, "quest": 615, "completes": 3721, "params": [[30, 3721]]}, {"reply": 7773, "next": 7765, "afterObjective": 3722, "beforeObjective": 3723, "quest": 615, "completes": 3723, "params": [[30, 3723]]}]},
         {
           "message": 8192,
           "choices": []
-        }
+        },
+        {"message": 7762, "choices": [{"reply": 7773, "next": 7765, "afterObjective": 3722, "beforeObjective": 3723, "quest": 615, "completes": 3723, "params": [[30, 3723]]}]},
+        {"message": 7765, "choices": [{"reply": 7776, "next": 7766}]},
+        {"message": 7766, "choices": [{"reply": 7777, "next": 7767}, {"reply": 7775, "next": 7767}, {"reply": 7778, "next": 7768}, {"reply": 7780, "next": 7769}, {"reply": 7782, "next": 7770}]},
+        {"message": 7767, "choices": [{"reply": 7779, "next": 7766}]},
+        {"message": 7768, "choices": [{"reply": 7779, "next": 7766}]},
+        {"message": 7769, "choices": [{"reply": 7781, "next": 7766}]},
+        {"message": 7770, "choices": [{"reply": 7783, "next": 7771, "gives": 11205, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7784, "next": 7771, "gives": 11206, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7785, "next": 7771, "gives": 11207, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7786, "next": 7771, "gives": 11208, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7787, "next": 7771, "gives": 11209, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7788, "next": 7771, "gives": 11210, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7789, "next": 7771, "gives": 11211, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}, {"reply": 7790, "next": 7771, "gives": 11212, "givesCount": 1, "afterObjective": 3723, "beforeObjective": 3724}]},
+        {"message": 7771, "choices": []},
+        {"message": 7772, "choices": [{"reply": 7791, "next": 7773}]},
+        {"message": 7773, "choices": [{"reply": 7792, "next": 7774}]},
+        {"message": 7774, "choices": [{"reply": 7793, "afterObjective": 3723, "beforeObjective": 3724, "quest": 615, "completes": 3724, "params": [[30, 3724]]}]},
+        {"message": 7775, "choices": []},
+        {"message": 7776, "choices": [{"reply": 7795, "next": 7778, "holds": 11203, "gives": 11202, "afterObjective": 3725, "beforeObjective": 3726, "quest": 615, "completes": 3726, "params": [[30, 3726]]}]},
+        {"message": 7778, "choices": []}
       ],
       "why": "«Envío» (661): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8200 (4044) and his thanks (8192) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage»"
     },
@@ -50591,18 +50617,11 @@
         { "after": 574, "before": 575, "message": 8303 },
         { "quest": 575, "message": 8303 },
         { "after": 575, "message": 8304 },
+        {"criterion": "Qa=615&Qo>3724&Qo<3725", "message": 7777},
         { "quest": 531, "message": 7733 }
       ],
       "lines": [
-        {
-          "message": 7712,
-          "choices": [
-            { "reply": 7725, "next": 7733 },
-            { "reply": 7846 },
-            { "reply": 35582, "next": 29616, "quest": 1942, "afterObjective": 13502, "beforeObjective": 13503, "completes": 13503, "params": [[30, 13503]] },
-            { "reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129" }
-          ]
-        },
+        {"message": 7712, "choices": [{"reply": 7725, "next": 7733}, {"reply": 7846}, {"reply": 35582, "next": 29616, "quest": 1942, "afterObjective": 13502, "beforeObjective": 13503, "completes": 13503, "params": [[30, 13503]]}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}, {"reply": 7794, "next": 7763, "afterObjective": 3721, "beforeObjective": 3722, "quest": 615, "completes": 3722, "params": [[30, 3722]]}]},
         {
           "message": 7733,
           "choices": [
@@ -50675,7 +50694,10 @@
         {
           "message": 8289,
           "choices": []
-        }
+        },
+        {"message": 7763, "choices": [{"reply": 7768, "next": 7764}, {"reply": 7769, "next": 7764}, {"reply": 7772, "next": 7764}, {"reply": 7770, "next": 7764}, {"reply": 7771}]},
+        {"message": 7764, "choices": []},
+        {"message": 7777, "choices": [{"reply": 7767, "gives": 11203, "afterObjective": 3724, "beforeObjective": 3725, "quest": 615, "completes": 3725, "params": [[30, 3725]]}]}
       ],
       "why": "Eric Azaraille's botanical favours (572 «Feliz como un lirio», 573 «En el nombre de la micosis», 574 «El colmo de Los Colmillos», 575 «Villa floreada», Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»): after 571 his opening is the offer of 572 (8125, lilies; thanks 8128), then 573 (offer 8299, no thanks line of its own: the client folds it into the next offer), 574 (offer 8301, thanks 8302) and 575 (offer 8303, thanks 8304). The offers double as reminders (no separate client line). Accept replies (8114, 8332, 8335, 8337) are inferred: the client's «Aceptar.» precedes each hand-in reply (8115, 8333, 8336, 8338). Server criterion Sc=702 not modelled. Review fix: his default opening is the client's line 7712 (7725 «¿Puedo ayudarte en algo?» -> 7733, the pitch of «Panecillos floreados» 531, accept 7726; hand-in 7727 with 10 of 13108 -> thanks 7734; 7846 «Hasta luego.»); 7725 is also offered on the lines of 572-575 so 531 stays reachable. Start criteria of 572/573/574 now PL>149/159/169 as in the quests. Re-review fix: 531 is daily in the client data (repeatType 1) and Finished stays true after the first hand-in, so Qf!531 on 7725 and 7726 hid the pitch for good; both now carry only the quest's own PL>99&PJ>26,199 plus Qa!531 and CanStart decides when it opens again. Eric Azaraille (1942): takes Zrid's list (13503) and hands over the crate of potions (19421). INFERRED: that 35581 gives the crate. Dofus pour les noobs («Algue au rythme»). Eric Azaraille (1942): while the quest is under way he opens on the menu line that carries Zrid's list reply. «La enfermedad» (674, Dofus pour les noobs, «Le mal a dit» (674, «La enfermedad»)): «Vengo a buscar las plantas para Albert Pess.» (8320) -> 8289: his manuva roots were stolen, he says where they grow (objective 4129)."
     },
