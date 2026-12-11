@@ -5567,7 +5567,7 @@
       "npc": 5597,
       "cell": 356,
       "orientation": 1,
-      "criterion": "Qa=2150&Qo>16512&Qo<16385",
+      "criterion": "(Qa=2150&Qo>16512&Qo<16385)|(Qf=2180&PL>179&PO=23237&PO=23408&Qa!2200&Qf!2200)",
       "why": "Imagiro, the white dragon, in the Ether after the Pandasahi or Pandaporo of 2150 (16512) until Orukam has spoken (16385): «Commencez par parler à Imagiro le dragon blanc» (Dofus pour les noobs, «À la croisée des mondes»). INFERRED cell, where the light flame stood."
     },
     {
@@ -11193,7 +11193,7 @@
       "map": 207618048,
       "cell": 359,
       "orientation": 3,
-      "criterion": "((Qa=2150&Qo>16512&Qo<16385)|(Qa=2197&Qo>16574))|(Qf=2197&Qf!2179&Qa!2179&PL>139)",
+      "criterion": "(((Qa=2150&Qo>16512&Qo<16385)|(Qa=2197&Qo>16574))|(Qf=2197&Qf!2179&Qa!2179&PL>139))|(Qf=2180&PL>179&PO=23237&PO=23408&Qa!2200&Qf!2200)",
       "why": "Orukam, the black dragon, in the Ether after the Pandasahi or Pandaporo of 2150 (16512) until he has spoken (16385): «Parlez ensuite à Orukam, le dragon noir» (Dofus pour les noobs, «À la croisée des mondes»). And in «Sudando tinta» (2197) once Pandawelo's drink has taken the character back to the Ether (16574), for the ink dofus (16575): «Une fois dans l'Éther à la croisée des mondes parlez au dragon noir Orukam pour lui montrer que vous avez récupéré son Dofus» (Dofus pour les noobs, «Sang d'encre»). INFERRED cell, where the dark flame stood. And after «Sudando tinta» (2197) until «Maldita desaparición» (2179) is taken: «Notar que falta Imagiro» (Dofus pour les noobs, «Maudite disparition»: Orukam, then the receptacle [21,-33])."
     },
     {
@@ -12618,10 +12618,10 @@
     {
       "map": 205259778,
       "npc": 6016,
-      "cell": 425,
+      "cell": 454,
       "orientation": 1,
-      "criterion": "Qa=2201&Qo>17024",
-      "why": "The talkable ancient vase (6016, the decorative 6073 stands at the same cell [24,-24]) while 2201 asks to examine it (17025-17029). Dofus pour les noobs: «Parlez alors au Vase antique». INFERRED: cell 425 of the official decorative vase."
+      "criterion": "Qa=2201&Qo>17025&Qo<17029",
+      "why": "The talkable ancient vase (6016, the decorative 6073 stands at the same cell [24,-24]) while 2201 asks to examine it (17025-17029). Dofus pour les noobs: «Parlez alors au Vase antique». Cell 454 is the accessible pavement beside the decorative vase."
     },
     {
       "map": 205259778,

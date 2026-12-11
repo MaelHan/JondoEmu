@@ -22499,6 +22499,7 @@
      "npc": 6073,
      "cell": 425,
      "orientation": 1,
+     "criterion": "Qa!2201|Qo<17025|Qo>17029",
      "name": "Vaso Antigo"
     }
    ]
