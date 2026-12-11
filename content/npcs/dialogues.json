@@ -72302,8 +72302,17 @@
       "npc": 1993,
       "map": 0,
       "opening": 14073,
+      "openings": [
+        {"quest": 1270, "message": 14073}
+      ],
       "lines": [
-        { "message": 14073, "choices": [] }
+        {"message": 14073, "choices": [{"reply": 16354, "next": 14074, "beforeQuest": 1270, "criterion": "Qa!1270"}, {"reply": 16355, "quest": 1270, "completes": 7049, "params": [[30, 7049]], "next": 14075, "gives": 13873, "criterion": "Qa=1270&Qo<7049"}, {"reply": 16356, "quest": 1270, "completes": 7051, "params": [[30, 7051]], "next": 14076, "criterion": "Qa=1270&Qo>7050&Qo<7051"}, {"reply": 16359, "next": 14077, "criterion": "Qa=1270&Qo>7049&Qo<7050&PO!13873&PO!13874"}]},
+        {"message": 14074, "choices": [{"reply": 16352, "startsQuest": 1270, "params": [[34, 1270]]}, {"reply": 16353}]},
+        {"message": 14075, "choices": []},
+        {"message": 14076, "choices": []},
+        {"message": 14077, "choices": [{"reply": 16357, "next": 14078, "refusedNext": 14079, "buyItem": 13873, "buyPrice": 1000, "criterion": "Qa=1270&Qo>7049&Qo<7050&PO!13873&PO!13874"}, {"reply": 16358}]},
+        {"message": 14078, "choices": []},
+        {"message": 14079, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way.",
       "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -72462,22 +72471,24 @@
       "opening": 8124,
       "_source": "official server packet captures, 2026-11-17 to 11-21",
       "openings": [
+        {"quest": 1271, "message": 8124},
         { "quest": 534, "message": 8138 }
       ],
       "lines": [
-        {
-          "message": 8124,
-          "choices": [
-            { "reply": 8126, "next": 8138, "criterion": "Qf!534" }
-          ]
-        },
+        {"message": 8124, "choices": [{"reply": 8126, "next": 8138, "criterion": "Qf!534"}, {"reply": 16362, "next": 14080, "beforeQuest": 1271, "criterion": "Qa!1271"}, {"reply": 16363, "quest": 1271, "completes": 7055, "params": [[30, 7055]], "next": 14081, "gives": 13898, "criterion": "Qa=1271&Qo<7055"}, {"reply": 16364, "quest": 1271, "completes": 7057, "params": [[30, 7057]], "next": 14082, "criterion": "Qa=1271&Qo>7056&Qo<7057"}, {"reply": 16367, "next": 14083, "criterion": "Qa=1271&Qo>7055&Qo<7056&PO!13898&PO!13875"}]},
         {
           "message": 8138,
           "choices": [
             { "reply": 8127, "startsQuest": 534, "params": [[34, 534]], "criterion": "PL>99&PJ>41,199&Qa!534&Qf!534" },
             { "reply": 8128, "quest": 534, "completes": 4005, "params": [[30, 4005]], "holds": 13112, "holdsCount": 10, "criterion": "PO>13112,9" }
           ]
-        }
+        },
+        {"message": 14080, "choices": [{"reply": 16360, "startsQuest": 1271, "params": [[34, 1271]]}, {"reply": 16361}]},
+        {"message": 14081, "choices": []},
+        {"message": 14082, "choices": []},
+        {"message": 14083, "choices": [{"reply": 16365, "next": 14084, "refusedNext": 14085, "buyItem": 13898, "buyPrice": 1000, "criterion": "Qa=1271&Qo>7055&Qo<7056&PO!13898&PO!13875"}, {"reply": 16366}]},
+        {"message": 14084, "choices": []},
+        {"message": 14085, "choices": []}
       ],
       "why": "As the official server says it, with no quest under way. «Mmmh, Shab Al» (534): «¿Puedo ayudar en algo?» (8126) -> 8138, «Echarle una mano a Al Shab.» (8127) starts it, «Toma la carne fresca.» (8128) hands in 10 (13112); no thanks line of its own in the client's data. Reply-to-line order INFERRED from the client's lines; Dofus pour les noobs («La bourgade»)."
     },
