@@ -4411,6 +4411,15 @@
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":56,"bossRoom":56365056,"room":56365058},
   {"file":"npcs/dialogues.json","npc":1357,"map":56365058,"line":8108,"reply":8217,"teleport":54165334}
   ],
+  "698": [
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14043,"reply":16270,"startsQuest":698},
+  {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":16263,"completes":4536},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14061,"reply":16315,"startsQuest":698},
+  {"file":"npcs/dialogues.json","npc":1376,"map":0,"line":14055,"reply":16330,"completes":4536},
+  {"file":"quests/objectives.json","_list":"bindings","quest":694,"objective":4520,"kind":"quests","quests":[698]},
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":57,"bossRoom":57155841,"room":57157377},
+  {"file":"npcs/dialogues.json","npc":1358,"map":57157377,"line":8110,"reply":8221,"teleport":54170450}
+  ],
   "703": [
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8700},
   {"file":"npcs/dialogues.json","npc":38,"map":0,"line":100,"reply":8709},

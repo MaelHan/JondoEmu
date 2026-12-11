@@ -15379,6 +15379,7 @@
       "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."
     },
     {"map": 62128648, "npc": 1394, "cell": 329, "orientation": 1, "criterion": "Qa=606&Qo>4325&Qo<4326", "why": "Willy offers the passage out of the Serlecc chamber after the creature is fed."},
-    {"map": 56365058, "npc": 1357, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."}
+    {"map": 56365058, "npc": 1357, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."},
+    {"map": 57157377, "npc": 1358, "cell": 316, "orientation": 1, "why": "Place the native dungeon guard in the post-boss exit."}
   ]
 }

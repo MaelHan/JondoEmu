@@ -19544,6 +19544,7 @@
     {"quest": 689, "objective": 4512, "kind": "beat", "monster": 2924, "fightMaps": [57155841], "why": "The repeat must be won in this dungeon boss encounter."},
     {"quest": 694, "objective": 4517, "kind": "quests", "quests": [695], "why": "The city commission records a completed capture mission."},
     {"quest": 694, "objective": 4518, "kind": "quests", "quests": [696], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4519, "kind": "quests", "quests": [697], "why": "The city commission records a completed capture mission."}
+    {"quest": 694, "objective": 4519, "kind": "quests", "quests": [697], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4520, "kind": "quests", "quests": [698], "why": "The city commission records a completed capture mission."}
   ]
 }
