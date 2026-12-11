@@ -4723,6 +4723,10 @@
     { "npc": 1251, "map": 54534177, "reply": 22674,
       "monsters": [ { "monster": 3829, "grade": 0 } ],
       "criterion": "Qa=1569&Qo>9078&Qo<9079",
-      "why": "«Un combat se lance contre un Pataugerbe (même si vous perdez, la quête se met à jour)» (Dofus pour les noobs («Grand corps malade»)): the Pathogerm (3829) alone against the player; it summons the Malamoeba (3822) by its own spells. INFERRED: the grade (0)." }
+      "why": "«Un combat se lance contre un Pataugerbe (même si vous perdez, la quête se met à jour)» (Dofus pour les noobs («Grand corps malade»)): the Pathogerm (3829) alone against the player; it summons the Malamoeba (3822) by its own spells. INFERRED: the grade (0)." },
+    { "npc": 1998, "map": 54161209, "reply": 17536,
+      "monsters": [ { "monster": 3372, "grade": 0 }, { "monster": 3371, "grade": 0 }, { "monster": 3371, "grade": 0 } ],
+      "criterion": "Qa=1287&Qo>7440&Qo<7442",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): «Dolores Kimo est accompagnee de deux Smilomouth dresses» (3371), the fight may be joined. INFERRED: the grades (0)." }
   ]
 }
