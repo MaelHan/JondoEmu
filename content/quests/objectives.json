@@ -19399,6 +19399,50 @@
    "spends": true,
    "gives": [{"item": 11845, "count": 1}],
    "why": "«Consigue la brisa cuadramental» (885704): «Il ne vous reste plus qu'a vous placer sur la croix dessinee au sol» with the Element Flask (1463) -> the Quadramental Breeze Potion (11845, «0 pod», its text: the breeze captured with the flask). Dofus pour les noobs (Et l'emmental ?). INFERRED: the cross is cell 481 (the guide's screenshot, X cell below the tree); the flask is spent."
+  },
+    {
+   "objective": 9071,
+   "quest": 1569,
+   "kind": "click",
+   "elements": [{"map": 140510465, "element": 485628}],
+   "anyOrder": true,
+   "why": "«Limpia el Peñón de los Albatroces» (885734): the first heap of rubbish, on [-83,-59] (Dofus pour les noobs («Grand corps malade»): «Cliquez alors sur les déchets»). The map has two props; 485628 shares its drawing (46794) with the heap of the next map. INFERRED: which of the two it is."
+  },
+    {
+   "objective": 9072,
+   "quest": 1569,
+   "kind": "click",
+   "elements": [{"map": 140509441, "element": 485629}],
+   "anyOrder": true,
+   "why": "«Limpia el Peñón de los Albatroces» (885735): the second heap, on [-84,-59]; the map's only prop (drawing 46794, as the first heap). Dofus pour les noobs («Grand corps malade»)."
+  },
+    {
+   "objective": 9073,
+   "quest": 1569,
+   "kind": "click",
+   "elements": [{"map": 140510469, "element": 485627}, {"map": 140510469, "element": 485630}],
+   "anyOrder": true,
+   "why": "«Limpia el Peñón de los Albatroces» (885736): the third heap, on [-83,-61] (Dofus pour les noobs («Grand corps malade»)); the map has two props and both are tied. INFERRED: which of the two is the heap."
+  },
+    {
+   "objective": 9076,
+   "quest": 1569,
+   "kind": "click",
+   "elements": [{"map": 113248771, "element": 480992}],
+   "gives": [{"item": 15670, "count": 1}],
+   "afterObjectives": [9075],
+   "anyOrder": true,
+   "why": "«Consigue una planta legre en los invernaderos de los Jardines Invernales» (885737): Appy Plant (15670, quest item), the plant of the second greenhouse, entered from [-58,-72] (Dofus pour les noobs («Grand corps malade»): «Entrez dans la serre et allez sur la gauche. Vous pourrez alors récupérer une Plante Ureuse»), room 113248771 (the other prop, 480993, is a jar). INFERRED: the element."
+  },
+    {
+   "objective": 9077,
+   "quest": 1569,
+   "kind": "click",
+   "elements": [{"map": 113247749, "element": 485639}],
+   "gives": [{"item": 15671, "count": 1}],
+   "afterObjectives": [9075],
+   "anyOrder": true,
+   "why": "«Consigue una planta érea en los invernaderos de los Jardines Invernales» (885738): Herbuss (15671, quest item), the plant of the first greenhouse, entered from [-60,-69] through 110888967 -> 113246725 -> its door (Dofus pour les noobs («Grand corps malade»): «Entrez dans la serre et allez tout droit. Cliquez sur l'Herbe Usse»). 485639 is the room's only prop. INFERRED: the element."
   }
   ]
 }
