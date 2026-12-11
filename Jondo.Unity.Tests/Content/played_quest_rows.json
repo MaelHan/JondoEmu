@@ -3746,7 +3746,7 @@
   {"file":"npcs/dialogues.json","npc":1291,"map":54531097,"line":7793,"reply":7823},
   {"file":"npcs/dialogues.json","npc":1242,"map":54171937,"line":7732,"reply":7829},
   {"file":"npcs/spawns.json","npc":1290,"map":54167848,"cell":301,"_list":"spawns"},
-  {"file":"npcs/spawns.json","npc":1254,"map":54791183,"cell":300,"_list":"spawns"},
+  {"file":"npcs/spawns.json","npc":1254,"map":54790159,"cell":345,"_list":"spawns"},
   {"file":"quests/objectives.json","map":54167848,"objective":3739,"quest":589,"kind":"walk","_list":"bindings"}
   ],
   "590": [
@@ -3855,7 +3855,7 @@
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":7738},
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":8151},
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7709,"reply":8156},
-  {"file":"npcs/spawns.json","npc":1254,"map":54791183,"cell":300,"_list":"spawns"},
+  {"file":"npcs/spawns.json","npc":1254,"map":54790159,"cell":345,"_list":"spawns"},
   {"file":"quests/objectives.json","objective":4063,"quest":649,"kind":"objectives","_list":"bindings"}
   ],
   "619": [

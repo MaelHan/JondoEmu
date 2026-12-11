@@ -9152,12 +9152,12 @@
       "why": "Markaris at [22,6] (1766); INFERRED cell."
     },
     {
-      "map": 54791183,
+      "map": 54790159,
       "npc": 1254,
-      "cell": 300,
+      "cell": 345,
       "orientation": 1,
-      "criterion": "(Qa=589&Qo=3741)|(Qa=614&Qo=3686)",
-      "why": "Dofus pour les noobs («Bricole Girl»): Jean-Pierre Kofkof (Txumari Alfuego) in the tavern [-77,-38]; also «Full contact» (614, «Jean-Pierre Kofkof à la taverne en [-77,-38]»), objective 3686. INFERRED cell."
+      "criterion": "(Qa=589&Qo=3741)|(Qa=614&Qo=3686)|(Qa=659&Qo=4042)",
+      "why": "Jean-Pierre Kofkof stands by the counter on the ground floor of the Frigostian Paradise Tavern [-77,-38]. The native exterior door reaches this room. The illustrated Deuxième postage guide places him by the counter; cell 345 was verified walkable in the client."
     },
     {
       "map": 54531097,
