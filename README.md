@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `███████░░░` **82%** | 45/55 |
+| Pandala Island | `████████░░` **84%** | 46/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `█████████░` **87.5%** | 14/16 on main · 16/16 in QA |
-| **All quests** | **46.1%** | **911/1976** |
+| **All quests** | **46.2%** | **912/1976** |
+
+**Pandala Island (12 December 2026): 46/55 (84%).** Quest 2204 (De l’encre spectaculaire) was completed in an isolated native client. The player obtained all five silhouettes, handed them over together and received 2,624,999 XP, 43,980 kamas and La légende du sage et de la sousouris. The test used travel shortcuts, boosted combat statistics, and ordinary prepared fish and crafting materials. The indelible ink and the Chtigre silhouette came from native combat. The trap was tested before and after its wait.
 
 **Pandala Island (11 December 2026): 45/55 (82%).** Quest 2200 (Hand in Hand) was completed. The native client verified the repaired brewing machine, brewed beer, and carried the restored quest through Pandawa's conversation with Keltra, the pilgrim prerequisite and the final reply. The rewards were 5,249,999 XP and 87,960 kamas. Routine materials were prepared on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
