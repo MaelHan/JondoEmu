@@ -56,6 +56,11 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5720, "map": 205259266, "opening": 41767, "openings": [{"message": 41769, "criterion": "Qa=2186&Qo>16616"}], "lines": [{"message": 41767, "choices": [{"reply": 54343, "next": 41768, "quest": 2186, "criterion": "Qa=2186&Qo>16615&Qo<16616"}]}, {"message": 41768, "choices": [{"reply": 54341, "quest": 2186, "criterion": "Qa=2186&Qo>16615&Qo<16616"}, {"reply": 54342}]}, {"message": 41769, "choices": [{"reply": 54349, "next": 41770}]}, {"message": 41770, "choices": [{"reply": 54347, "next": 41771}]}, {"message": 41771, "choices": [{"reply": 54344, "next": 41772}]}, {"message": 41772, "choices": [{"reply": 54346, "next": 41773}]}, {"message": 41773, "choices": [{"reply": 54348, "next": 41774}]}, {"message": 41774, "choices": [{"reply": 54345, "quest": 2186, "completes": 16617}]}]},
+    {"npc": 5729, "map": 205521410, "opening": 41737, "lines": [{"message": 41737, "choices": [{"reply": 54354, "quest": 2186, "criterion": "Qa=2186&Qo>16619&Qo<16620&PO!23284"}, {"reply": 54355}]}]},
+    {"npc": 5721, "map": 206045702, "opening": 41778, "openings": [{"message": 41780, "criterion": "Qa=2186&Qo>16622"}], "lines": [{"message": 41778, "choices": [{"reply": 54358, "next": 41779, "quest": 2186, "criterion": "Qa=2186&Qo>16621&Qo<16622"}]}, {"message": 41779, "choices": [{"reply": 54356, "quest": 2186, "criterion": "Qa=2186&Qo>16621&Qo<16622&(POE23312,1|POE23313,1|POE23314,1|POE23315,1|POE23316,1)"}, {"reply": 54362}]}, {"message": 41780, "choices": [{"reply": 54364, "next": 41781}]}, {"message": 41781, "choices": [{"reply": 54359, "next": 41782}]}, {"message": 41782, "choices": [{"reply": 54360, "next": 41785}]}, {"message": 41785, "choices": [{"reply": 54363, "quest": 2186, "completes": 16623}]}]},
+    {"npc": 5722, "map": 209192708, "opening": 41791, "lines": [{"message": 41791, "choices": [{"reply": 54373, "next": 41792}]}, {"message": 41792, "choices": [{"reply": 54372, "next": 41793}]}, {"message": 41793, "choices": [{"reply": 54371, "next": 41794}]}, {"message": 41794, "choices": [{"reply": 54370, "next": 41795}]}, {"message": 41795, "choices": [{"reply": 54387, "next": 41799}]}, {"message": 41799, "choices": [{"reply": 54386, "next": 41800}]}, {"message": 41800, "choices": [{"reply": 54385, "next": 41801}]}, {"message": 41801, "choices": [{"reply": 54384, "next": 41802}]}, {"message": 41802, "choices": [{"reply": 54383, "next": 41803}]}, {"message": 41803, "choices": [{"reply": 54382, "next": 41804}]}, {"message": 41804, "choices": [{"reply": 54381, "next": 41805}]}, {"message": 41805, "choices": [{"reply": 54380, "quest": 2186, "completes": 16625, "gives": 23287}]}]},
+    {"npc": 5723, "map": 207622146, "opening": 41815, "openings": [{"message": 41816, "criterion": "Qa=2186&Qo>16628"}], "lines": [{"message": 41815, "choices": [{"reply": 54399, "quest": 2186, "criterion": "Qa=2186&Qo>16626&Qo<16628"}]}, {"message": 41816, "choices": [{"reply": 54400}]}]},
   {
       "npc": 4398,
       "map": 153880835,
@@ -17807,6 +17812,9 @@
         {
           "message": 41060,
           "choices": [
+            {"reply": 53479, "next": 41746, "criterion": "Qf=2185&PL>149&Qa!2186&Qf!2186"},
+            {"reply": 54317, "next": 41811, "quest": 2186, "criterion": "Qa=2186&Qo>16624&Qo>16625&Qo<16626"},
+            {"reply": 54403, "next": 41826, "quest": 2186, "criterion": "Qa=2186&Qo>16628&Qo<16629"},
             {"reply": 53478, "next": 41146, "criterion": "Qf=2184&PL>139&Qa!2185&Qf!2185"},
             {"reply": 53612, "next": 41165, "quest": 2185, "criterion": "Qa=2185&Qo>16461&Qo<16486"},
             {"reply": 53621, "next": 41177, "completesAll": [16462, 16463, 16464, 16465, 16466], "quest": 2185, "criterion": "Qa=2185&Qo>16486&Qo<16466&PO=23099&PO=23100&PO=23101&PO=23102&PO=23103"},
@@ -18403,7 +18411,22 @@
         {"message": 41176, "choices": [{"reply": 53614, "quest": 2185, "completes": 16486}]},
         {"message": 41177, "choices": [{"reply": 53620}]},
         {"message": 41178, "choices": [{"reply": 53624, "next": 41179, "quest": 2185, "completes": 16468}]},
-        {"message": 41179, "choices": [{"reply": 53623}]}
+        {"message": 41179, "choices": [{"reply": 53623}]},
+        {"message": 41746, "choices": [{"reply": 54329, "next": 41747}]},
+        {"message": 41747, "choices": [{"reply": 54328, "next": 41748}]},
+        {"message": 41748, "choices": [{"reply": 54327, "next": 41749}]},
+        {"message": 41749, "choices": [{"reply": 54326, "next": 41750}]},
+        {"message": 41750, "choices": [{"reply": 54325, "next": 41751}]},
+        {"message": 41751, "choices": [{"reply": 54324, "next": 41752}]},
+        {"message": 41752, "choices": [{"reply": 54323, "next": 41753}]},
+        {"message": 41753, "choices": [{"reply": 54322, "next": 41754}]},
+        {"message": 41754, "choices": [{"reply": 54321, "next": 41755}]},
+        {"message": 41755, "choices": [{"reply": 54320, "next": 41756}]},
+        {"message": 41756, "choices": [{"reply": 54319, "startsQuest": 2186}]},
+        {"message": 41811, "choices": [{"reply": 54395, "next": 41812}]},
+        {"message": 41812, "choices": [{"reply": 54394, "quest": 2186, "completes": 16626}]},
+        {"message": 41826, "choices": [{"reply": 54418, "next": 41827, "quest": 2186, "completes": 16629}]},
+        {"message": 41827, "choices": [{"reply": 54417}, {"reply": 54416}]}
       ],
       "why": "The Pandawushu master in his dojo [20,-31]. «Suite Woyale» of Dofus pour les noobs: «mention the wabbit prince», serve a wabbit? they are weak (42329), the challenge, beat one of my most promising disciples (42333, «Prepararte para el duelo»: the Pandawushu disciple, 6380, level 50), «will you keep your side of the deal?», homage to your prince (42335). Pandawushu paths (2156): entrance exam 54640 -> 41990, quiz 41995-42000 (a wrong answer sulks 1440 min), 54641 = 16358; 54735 hands the papers = 16361; 54738 hands headband 23248 and outfit 23249 = 16697/16698. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs («Les voies du Pandawushu»). Correction (2156): the shaman certificate 23218 is kept by the sage, so only the practice attestation 23219 goes to the master (the 54735 reply). Correction (2156): the hand-over reply 54738 uses completesAll only, gated on the papers (16361) being done. Correction (2156): 54738 is a plain bring reply (completesAll 16697/16698), offered when the objective is revealed, as in other bring objectives. Correction (2156): 54738 hands both outfit pieces with completesAll only (no completes). Correction (2156): 54738 hands both outfit pieces again with completes 16698 plus completesAll. Final form (2156): 54738 is completesAll only; the bring objectives take the pieces themselves, so no takesAll. Rokwa 2181: 53474 -> 41061 -> 41062 (53481 starts it, 53480 hands the scroll 23220); 53491 starts the kata (41063-41072, a wrong gesture restarts it); 53505 = 16469; 53523 = 16472; 53521 -> duel 53519 (fight); 53530 -> 41098, 53531 = 16474. Pandawushu Rokwa (2181), Dofus pour les noobs («Rokwa : Voie du poing»); reply-to-line order INFERRED from the client's ids. Rokwa 2181: after a wrong answer to the apprentice question the master asks it again from 53522 (the client's «wait and see» reply) while 16473 is open. Gokwa 2182: 53475 -> 42363 ... 42369 (55173 starts it); 55180 shows the staff = 16764; 55187 -> 42373, 55181 starts the duel; 55185 -> 42370 -> 42371, 55183 = 16766. Pandawushu Gokwa (2182), Dofus pour les noobs («Gokwa : Voie du bâton»); reply-to-line order INFERRED from the client's ids. Yonkwa 2183: 53476 -> 41095 ... 41100 (53533 starts it; 42371 is the level-gate line as in the client); 53590 -> 41138 ... 41144 (53583 = 16485, the headband), 41145. Pandawushu Yonkwa (2183), Dofus pour les noobs («Yonkwa : Voie du sabre»); reply-to-line order INFERRED from the client's ids. Sankwa 2184: 53476 -> 42377 ... 42381 (55195 starts it); 55235 -> 42407 -> 42408 (55233 = 16707); 55239 -> 42409 -> 42410 (55237 = 16725, the headband) -> 42411. Pandawushu Sankwa (2184), Dofus pour les noobs («Sankwa : Voie du bouclier»); reply-to-line order INFERRED from the client's ids. Correction: the Sankwa entry reply is 53477 («Quiero examinarme del grado Sankwa»), not 53476."
     },
@@ -52318,6 +52341,7 @@
         {
           "message": 40941,
           "choices": [
+            {"reply": 54333, "next": 41757, "quest": 2186, "criterion": "Qa=2186&Qo<16624&PO!23283"},
             { "reply": 53336, "next": 40958, "quest": 2150, "afterObjective": 16368, "beforeObjective": 16369, "completes": 16369, "params": [[30, 16369]] },
             { "reply": 53332, "next": 40953 }
           ]
@@ -52371,7 +52395,10 @@
           "choices": [
             { "reply": 53333 }
           ]
-        }
+        },
+        {"message": 41757, "choices": [{"reply": 54332, "next": 41758}]},
+        {"message": 41758, "choices": [{"reply": 54331, "next": 41759}]},
+        {"message": 41759, "choices": [{"reply": 54330, "quest": 2186, "completes": 16612, "gives": 23283}]}
       ],
       "why": "Pantruku, keeper of the Pandazaap tavern [20,-29], who gives «En la encrucijada de los mundos» (2150, Qf=2149&PL>79). To whoever may start it he laughs at the hangover (40953); «No hables tan alto…» (53332) gets the muffled 40954, either reply (53331, 53330) the shouted 40955, the step's own line, where «¿Qué hay en el tarro?» (53329) starts the quest; then the remedy's mystery (40956) and «bébetelo» (40957, also his greeting while the jar is still to drink, 16367). After the vision, «Contar brevemente lo que has visto.» (53336) tells him (16369): a vision of Pandawelo (40958), who has withdrawn to the Forbidden Tavern (40959), so ask the shaman Surivitna (40960). Dofus pour les noobs («À la croisée des mondes»): «Le tavernier a très vite remarqué que vous avez une gueule de bois et il vous propose l'un de ses remèdes» and «parlez de nouveau à Hintikou pour lui raconter ce qu'il vient de vous arriver … il vous conseille d'aller rencontrer Surivitna». His lines 40942-40952 and 41757-41759 belong to other quests."
     },
@@ -104512,6 +104539,8 @@
         {
           "message": 41760,
           "choices": [
+            {"reply": 54340, "next": 41761, "quest": 2186, "criterion": "Qa=2186&PO=23283&Qo<16614"},
+            {"reply": 54353, "next": 41775, "quest": 2186, "criterion": "Qa=2186&Qo>16618&Qo<16619"},
             { "reply": 54752, "quest": 2159, "criterion": "Qa=2159&Qo>16671&Qo<16672", "next": 42075 },
             { "reply": 54759, "quest": 2159, "criterion": "Qa=2159&Qo>16673&Qo<16674", "next": 42078 },
             { "reply": 54772, "quest": 2159, "criterion": "Qa=2159&Qo>16678&Qo<16684", "completesAll": [16679, 16680, 16681, 16682, 16683], "completes": 16683, "params": [[30, 16683]], "next": 42091 },
@@ -104750,7 +104779,16 @@
           "choices": [
             { "reply": 54801, "quest": 2159, "gives": 23363 }
           ]
-        }
+        },
+        {"message": 41761, "choices": [{"reply": 54339, "next": 41762}]},
+        {"message": 41762, "choices": [{"reply": 54338, "next": 41763}]},
+        {"message": 41763, "choices": [{"reply": 54337, "next": 41764}]},
+        {"message": 41764, "choices": [{"reply": 54336, "next": 41765}]},
+        {"message": 41765, "choices": [{"reply": 54335, "next": 41766}]},
+        {"message": 41766, "choices": [{"reply": 54334, "quest": 2186, "completes": 16613}]},
+        {"message": 41775, "choices": [{"reply": 54352, "next": 41776}]},
+        {"message": 41776, "choices": [{"reply": 54351, "next": 41777}]},
+        {"message": 41777, "choices": [{"reply": 54350, "quest": 2186, "completes": 16619}]}
       ],
       "why": "Doukwang (Deporaki, 5677) in the Pandazaap Inn [20,-29] (2159): presenting Deb Arril (54752 -> 42075, 54751 = 16672); the tip for Grobe (54759 ... 54756 = 16674); the ingredients and the distilling quiz (54772 hands 23360 x15, 23365 x2, 23358 x3, 23359 x5, 23364 x1 = 16679-16683; the right answers are the petals and roots crushed, the macerating in the coolebra venom with the bark in powder, the dipping in the fermented mix, waiting, shaking and distilling, DPLN; 54797 is the same quiz again once the ingredients are in; 16684 on the last line); the old plush (54800 takes 23362 = 16688) and the bottle (23363 on 54801). Reply-to-line order INFERRED from the client's ids (reply ids fall along a chain) and Dofus pour les noobs («La voix de la soif»)."
     },

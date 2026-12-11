@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **60%** | 33/55 |
+| Pandala Island | `██████░░░░` **62%** | 34/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `███████░░░` **69%** | 11/16 |
-| **All quests** | **45.3%** | **896/1976** |
+| **All quests** | **45.4%** | **897/1976** |
+
+**Pandala Island (11 December 2026): 34/55 (62%).** Quest 2186 (Ikwa: Voie du guerrier ivre) was completed in the native client. The player collected the offering from Hintikou, visited the five sanctuaries, won the four fights and received 4,430,999 XP, 50,960 kamas and the Ikwa headband. The test used fast travel, a prepared quest katana and boosted combat statistics.
 
 **Pandala Island (11 December 2026): 33/55 (60%).** Quest 2185 (Nikwa: Voie des cinq griffes) was accepted in the dojo and completed in the native client. The five meditation interactions used Pandaburg, five essences dropped in native fights, and the player defeated the five disciples before receiving 2,155,901 XP, 22,380 kamas and the Nikwa headband. The test used fast travel, prepared supplies, boosted combat statistics and the isolated server's loot bonus. The rank change follows the emulator's existing prerequisite handling.
 

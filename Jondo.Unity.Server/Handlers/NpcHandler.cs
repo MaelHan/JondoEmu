@@ -141,6 +141,13 @@ namespace Jondo.Unity.Server.Handlers
                     await OpenDialogAsync(session, npc, mapId);
                     return;
                 }
+                if (action == Npcs.Trade && npc.NpcId == 5595 && mapId == 207619076L
+                    && Quests.Log?.Active(2186) == true
+                    && !Quests.Log.ObjectiveDone(16624) && Equipment.HowMany(23283) == 0)
+                {
+                    await OpenDialogAsync(session, npc, mapId);
+                    return;
+                }
                 await OpenShopAsync(stream, npc);
                 return;
             }

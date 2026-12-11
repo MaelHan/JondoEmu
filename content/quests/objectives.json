@@ -21,6 +21,12 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2186, "objective": 16614, "kind": "click", "elements": [{"map": 205520901, "element": 518597}], "afterObjectives": [16613], "requires": [{"item": 23283, "count": 1}], "spends": false},
+    {"quest": 2186, "objective": 16615, "kind": "click", "elements": [{"map": 205259266, "element": 518598}], "afterObjectives": [16614], "requires": [{"item": 23283, "count": 1}], "spends": false},
+    {"quest": 2186, "objective": 16618, "kind": "click", "elements": [{"map": 204998145, "element": 518490}], "afterObjectives": [16617], "requires": [{"item": 23283, "count": 1}], "spends": false},
+    {"quest": 2186, "objective": 16620, "kind": "click", "elements": [{"map": 204998145, "element": 518490}], "afterObjectives": [16619], "requires": [{"item": 23284, "count": 1}], "spends": true},
+    {"quest": 2186, "objective": 16621, "kind": "click", "elements": [{"map": 206045702, "element": 518486}], "afterObjectives": [16620], "requires": [{"item": 23283, "count": 1}], "spends": false},
+    {"quest": 2186, "objective": 16624, "kind": "click", "elements": [{"map": 209192708, "element": 518489}], "afterObjectives": [16623], "requires": [{"item": 23283, "count": 1}], "spends": false},
   {"objective": 16457, "quest": 2185, "kind": "click", "elements": [{"map": 205521411, "element": 519513}], "requires": [{"item": 7045, "count": 1}], "spends": true},
   {"objective": 16458, "quest": 2185, "kind": "click", "elements": [{"map": 204999170, "element": 519618}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16457]},
   {"objective": 16459, "quest": 2185, "kind": "click", "elements": [{"map": 207621132, "element": 519654}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16458]},
