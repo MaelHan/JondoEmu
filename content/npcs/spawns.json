@@ -14184,6 +14184,14 @@
       "orientation": 1,
       "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&PO=29420&PO=29421&PO=29422&PO=29423&PO=29009",
       "why": "Last cutting; check actual sprite placement in native client."
+    },
+    {
+      "map": 54790159,
+      "npc": 1243,
+      "cell": 342,
+      "orientation": 1,
+      "criterion": "Qa=615&Qo>3723&Qo<3724&((PO=11205&SH>0&SH<4)|(PO=11206&SH>3&SH<7)|(PO=11207&SH>6&SH<10)|(PO=11208&SH>9&SH<13)|(PO=11209&SH>12&SH<16)|(PO=11210&SH>15&SH<19)|(PO=11211&SH>18&SH<22)|(PO=11212&(SH>21|SH<1)))",
+      "why": "Captain Imoso (Capitaine Gneux) at the Frigostian Paradise Tavern [-77,-38] during the appointment of «Los monólogos de la vacuna» (615): the paper 11205-11212 chosen with him gives the three-hour window («La cita es entre las 19:00 y las 22:00») on Paris's clock. Dofus pour les noobs («Les monologues du vaccin»). INFERRED cell."
     }
   ]
 }
