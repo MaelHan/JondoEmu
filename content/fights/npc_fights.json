@@ -4790,6 +4790,9 @@
       "criterion": "Qa=2478&Qo>18787&Qo<18788",
       "solo": false,
       "_source": "Native bibliophile variants7302-7305, native grade1 represented by zero-based grade0. Guide10f53 geometry matches native224658185 six pillars. Trigger and map routing reconstructed; not played."
-    }
+    },
+    {"npc": 4544, "map": 194774016, "reply": 38943, "criterion": "Qa=2016&Qo=14376", "monsters": [{"monster": 5344, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
+    {"npc": 4545, "map": 194774274, "reply": 83096, "criterion": "Qa=2016&Qo=14378", "monsters": [{"monster": 5345, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
+    {"npc": 4546, "map": 194777090, "reply": 83098, "criterion": "Qa=2016&Qo=14381", "monsters": [{"monster": 5346, "grade": 0}], "why": "A proven impostor fights when the player confronts them."}
   ]
 }

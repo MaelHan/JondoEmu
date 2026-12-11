@@ -15507,6 +15507,11 @@
       "orientation": 3,
       "criterion": "Qa=2478&Qo>18791&Qo<18795&(Qo>13942&(Qa!1991|Qo<14068))&Ue=-2478092",
       "why": "Quest2478: native quest/objective/message/reply/monster IDs. Dialogue edges, action assignment, teleport semantics, NPC cell and internal marks are reconstructed. No native-play or coverage claim. Historical Rathrosk1960/1991 and Karon2198 branches are retained. Rathrosk's Ereboria cell is reconstructed on a native RP-walkable cell; not an official placement."
-    }
+    },
+    {"npc": 4543, "map": 194776068, "cell": 297, "orientation": 1, "criterion": "Qa=2016&Qo=14374", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
+    {"npc": 4544, "map": 194774016, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14376", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
+    {"npc": 4545, "map": 194774274, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14378", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
+    {"npc": 4547, "map": 194773252, "cell": 286, "orientation": 1, "criterion": "Qa=2016&Qo=14379", "why": "The suspect is present during their interview or fight. Placement cell inferred."},
+    {"npc": 4546, "map": 194777090, "cell": 316, "orientation": 1, "criterion": "Qa=2016&Qo=14381", "why": "The suspect is present during their interview or fight. Placement cell inferred."}
   ]
 }

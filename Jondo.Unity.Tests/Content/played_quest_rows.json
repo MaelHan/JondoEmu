@@ -16195,6 +16195,18 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14371,"map":194905088,"kind":"enter"},
   {"file":"quests/objectives.json","_list":"bindings","quest":2015,"objective":14372,"map":194772994,"kind":"beat"}
   ],
+  "2016": [
+  {"file":"npcs/dialogues.json","npc":4503,"map":194774022,"line":32179,"reply":38934,"startsQuest":2016},
+  {"file":"npcs/dialogues.json","npc":4503,"map":194774022,"line":32175,"reply":38940,"completes":14382},
+  {"file":"npcs/dialogues.json","npc":4543,"map":194776068,"line":32182,"reply":38941,"completes":14374},
+  {"file":"npcs/dialogues.json","npc":4544,"map":194774016,"line":32183,"reply":38944,"completes":14375},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":4544,"map":194774016,"reply":38943},
+  {"file":"npcs/dialogues.json","npc":4545,"map":194774274,"line":32185,"reply":38945,"completes":14377},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":4545,"map":194774274,"reply":83096},
+  {"file":"npcs/dialogues.json","npc":4547,"map":194773252,"line":32187,"reply":38946,"completes":14379},
+  {"file":"npcs/dialogues.json","npc":4546,"map":194777090,"line":32188,"reply":38948,"completes":14380},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":4546,"map":194777090,"reply":83098}
+  ],
   "2036": [
   {"file":"npcs/dialogues.json","npc":4349,"map":0,"line":31378,"reply":39526},
   {"file":"npcs/dialogues.json","npc":2205,"map":122421248,"line":16694,"reply":39440},
