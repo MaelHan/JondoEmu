@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6137, "map": 209193220, "opening": 44895, "lines": [{"message": 44884, "choices": [{"reply": 58690, "next": 44885}]}, {"message": 44885, "choices": [{"reply": 58689, "next": 44886}]}, {"message": 44886, "choices": [{"reply": 58688, "next": 44887}]}, {"message": 44887, "choices": [{"reply": 58687, "quest": 2190, "completes": 17200}]}, {"message": 44888, "choices": [{"reply": 58691}, {"reply": 58692}]}, {"message": 44889, "choices": [{"reply": 58697, "next": 44890}]}, {"message": 44890, "choices": [{"reply": 58696, "next": 44891}]}, {"message": 44891, "choices": [{"reply": 58695, "next": 44892}]}, {"message": 44892, "choices": [{"reply": 58694, "next": 44893}]}, {"message": 44893, "choices": [{"reply": 58693, "next": 44894}]}, {"message": 44894, "choices": [{"reply": 58698, "quest": 2190, "completes": 17202}]}, {"message": 44895, "choices": []}], "openings": [{"message": 44884, "criterion": "Qa=2190&Qo>17199&Qo<17200"}, {"message": 44888, "criterion": "Qa=2190&Qo>17200&Qo<17201"}, {"message": 44889, "criterion": "Qa=2190&Qo>17201&Qo<17202"}]},
     {"npc": 5988, "map": 211295236, "opening": 44131, "lines": [{"message": 44131, "choices": [{"reply": 57645, "next": 44132}]}, {"message": 44132, "choices": [{"reply": 57644, "next": 44133}]}, {"message": 44133, "choices": [{"reply": 57643, "marks": -2201120, "showsNpc": 6077}]}]},
     {"npc": 6077, "map": 211295236, "opening": 44134, "lines": [{"message": 44134, "choices": [{"reply": 57649, "next": 44135}]}, {"message": 44135, "choices": [{"reply": 57648}]}]},
     {"npc": 6038, "map": 211295236, "opening": 44189, "lines": [{"message": 44189, "choices": [{"reply": 57746, "next": 44190}]}, {"message": 44190, "choices": [{"reply": 57745, "criterion": "PO=24067", "next": 44191}]}, {"message": 44191, "choices": [{"reply": 57744, "next": 44192}]}, {"message": 44192, "choices": [{"reply": 57743, "next": 44193}]}, {"message": 44193, "choices": [{"reply": 57742, "next": 44195}]}, {"message": 44195, "choices": [{"reply": 57741, "next": 44196}]}, {"message": 44196, "choices": [{"reply": 57740, "quest": 2201, "completes": 17054, "teleport": 211288068}]}]},
@@ -17993,6 +17994,21 @@
       "map": 0,
       "opening": 41060,
       "lines": [
+        {"message": 44864, "choices": [{"reply": 58665, "next": 44865}]},
+        {"message": 44865, "choices": [{"reply": 58663, "next": 44866}]},
+        {"message": 44866, "choices": [{"reply": 58664, "next": 44867}]},
+        {"message": 44867, "choices": [{"reply": 58662, "startsQuest": 2190, "criterion": "Qf=2189&Qa!2190&Qf!2190&PL>189&Qe>2189,86399"}]},
+        {"message": 44868, "choices": [{"reply": 58667}]},
+        {"message": 44870, "choices": [{"reply": 58675, "next": 44871}]},
+        {"message": 44871, "choices": [{"reply": 58674, "next": 44872}]},
+        {"message": 44872, "choices": [{"reply": 58673, "next": 44873}]},
+        {"message": 44873, "choices": [{"reply": 58672, "next": 44874}]},
+        {"message": 44874, "choices": [{"reply": 58680, "next": 44875}]},
+        {"message": 44875, "choices": [{"reply": 58678, "next": 44876}]},
+        {"message": 44876, "choices": [{"reply": 58677, "next": 44877}]},
+        {"message": 44877, "choices": [{"reply": 58679, "next": 44878}]},
+        {"message": 44878, "choices": [{"reply": 58676, "quest": 2190, "completes": 17197}]},
+        {"message": 44869, "choices": [{"reply": 58670, "quest": 2190, "completes": 17204, "gives": 23310}]},
         {"message": 44384, "choices": [{"reply": 57975, "next": 44385}]},
         {"message": 44385, "choices": [{"reply": 57974, "next": 44386}]},
         {"message": 44386, "choices": [{"reply": 57973, "quest": 2189, "completes": 17131}]},
@@ -18013,6 +18029,10 @@
         {
           "message": 41060,
           "choices": [
+          {"reply": 58661, "next": 44864, "criterion": "Qf=2189&Qa!2190&Qf!2190&PL>189&Qe>2189,86399"},
+          {"reply": 58666, "next": 44868, "criterion": "Qa=2190&Qo<17196"},
+          {"reply": 58671, "next": 44870, "criterion": "Qa=2190&Qo>17196&Qo<17197"},
+          {"reply": 58669, "next": 44869, "criterion": "Qa=2190&Qo>17203&Qo<17204"},
           {"reply": 57976, "next": 44384, "criterion": "Qa=2189&Qo>17130&Qo<17131"},
           {"reply": 57989, "next": 44395, "criterion": "Qa=2189&Qo>17133&Qo<17134&Ue=-2189121"},
           {"reply": 57823, "criterion": "Qf=2188&Qa!2189&Qf!2189&PL>179", "next": 44260},
@@ -72036,11 +72056,16 @@
       ],
       "why": "A customer of the Stubbyob Inn (2159): «¿Dónde está Deb Arril?» = 16690. Reply-to-line order INFERRED from the client's ids (reply ids fall along a chain) and Dofus pour les noobs («La voix de la soif»)."
     },
-  {
+  {"openings": [{"message": 44879, "criterion": "Qa=2190&Qo>17197&Qo<17198"}],
       "npc": 5785,
       "map": 0,
       "opening": 42124,
       "lines": [
+        {"message": 44879, "choices": [{"reply": 58685, "next": 44880}]},
+        {"message": 44880, "choices": [{"reply": 58686, "next": 44881}]},
+        {"message": 44881, "choices": [{"reply": 58684, "next": 44882}]},
+        {"message": 44882, "choices": [{"reply": 58682, "next": 44883}]},
+        {"message": 44883, "choices": [{"reply": 58681, "quest": 2190, "completes": 17198}]},
         { "message": 42124, "choices": [] }
       ],
       "why": "As the official server says it, with no quest under way.",
@@ -117519,9 +117544,18 @@
       "map": 211293190,
       "opening": 43999,
       "lines": [
+        {"message": 44896, "choices": [{"reply": 58706, "next": 44897}]},
+        {"message": 44897, "choices": [{"reply": 58705, "next": 44898}]},
+        {"message": 44898, "choices": [{"reply": 58704, "next": 44899}]},
+        {"message": 44899, "choices": [{"reply": 58703, "next": 44900}]},
+        {"message": 44900, "choices": [{"reply": 58702, "next": 44901}]},
+        {"message": 44901, "choices": [{"reply": 58701, "next": 44902}]},
+        {"message": 44902, "choices": [{"reply": 58700, "next": 44903}]},
+        {"message": 44903, "choices": [{"reply": 58699, "quest": 2190, "completes": 17203}]},
         {
           "message": 43999,
           "choices": [
+          {"reply": 58707, "next": 44896, "criterion": "Qa=2190&Qo>17202&Qo<17203"},
             { "reply": 57475, "next": 44000, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 },
             { "reply": 57479, "next": 44004, "quest": 2201, "afterObjective": 17023, "beforeObjective": 17024 }
           ]

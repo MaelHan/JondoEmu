@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `███████░░░` **75%** | 41/55 |
+| Pandala Island | `███████░░░` **76%** | 42/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
-| **All quests** | **45.9%** | **906/1976** |
+| **All quests** | **45.9%** | **907/1976** |
+
+**Pandala Island (11 December 2026): 42/55 (76%).** Quest 2190 (Yondanwa: Maîtrise absolue) was completed in the native client. The Pandawushu master reached 1 HP and summoned the three avatars. Both solo duels and the final report passed. The rewards were 2,526,971 XP, 39,880 kamas, the title and a grade pass. The 24-hour condition was checked in automated tests. The completed Sandanwa timestamp was aged on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
 **Pandala Island (11 December 2026): 41/55 (75%).** Quest 2189 (Sandanwa: Pluralité martiale) was completed in the native client. The player crafted and deposited the offering, defeated Byakou unarmed, passed Eiji's trials, delivered the milk, returned the pebble in time, broke the rock with the training cloak, observed both Cygrues and defeated Tai-Lee. The rewards were 2,437,385 XP, 35,980 kamas, the master's carapace and a dated grade pass. Routine craft materials and two Bworker nails were prepared on the QA character. The test used boosted characteristics and travel shortcuts.
 
