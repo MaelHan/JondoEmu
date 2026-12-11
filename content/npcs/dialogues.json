@@ -49791,7 +49791,7 @@
         {
           "message": 7774,
           "choices": [
-            { "reply": 7793, "next": 7775, "afterObjective": 3723, "beforeObjective": 3724, "quest": 615, "completes": 3724, "params": [[30, 3724]] }
+            { "reply": 7793, "afterObjective": 3723, "beforeObjective": 3724, "quest": 615, "completes": 3724, "params": [[30, 3724]] }
           ]
         },
         {

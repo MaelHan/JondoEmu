@@ -59,6 +59,8 @@ public sealed class FrigostVaccinationQuestTests
             appointmentDay = appointmentDay.AddHours(-3);
             await Talk(pipe, 1243, Tavern, 7791, 7792, 7793);
             Assert.True(log.ObjectiveDone(3724));
+            Assert.Equal(0, pipe.Session.State.OpenDialogueNpcId);
+            Assert.DoesNotContain(Npcs.OnMap(Tavern), npc => npc.NpcId == 1243);
 
             await Talk(pipe, 1260, Workshop, 7767);
             Assert.Equal(1, Equipment.HowMany(11203));
