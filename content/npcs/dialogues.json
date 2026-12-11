@@ -32044,9 +32044,15 @@
       "map": 0,
       "opening": 2600,
       "lines": [
+        {"message": 44349, "choices": [{"reply": 57935, "next": 44350}]},
+        {"message": 44350, "choices": [{"reply": 57934, "next": 44351}]},
+        {"message": 44351, "choices": [{"reply": 57933, "next": 44352}]},
+        {"message": 44352, "choices": [{"reply": 57932, "next": 44353}]},
+        {"message": 44353, "choices": [{"reply": 57931}]},
         {
           "message": 2600,
           "choices": [
+            {"reply": 57936, "next": 44349, "quest": 2202, "afterObjective": 17061, "beforeObjective": 17062, "criterion": "Pm=183769088"},
             { "reply": 10137, "quest": 769, "afterObjective": 4872, "completes": 4873, "params": [[30, 4873]], "next": 9658 },
             { "reply": 52948, "quest": 2194, "beforeObjective": 16292, "criterion": "PG=12", "next": 40649 },
             { "reply": 36193, "next": 30091, "criterion": "PL>49&Qa!1938&Qf!1938" },
