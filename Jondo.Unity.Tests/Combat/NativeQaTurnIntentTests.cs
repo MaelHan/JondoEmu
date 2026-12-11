@@ -46,6 +46,33 @@ public sealed class NativeQaTurnIntentTests
     }
 
     [Fact]
+    public void Parallel_solo_acknowledgements_are_consumed_from_separate_account_directories()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "jondo-qa-test-" + Guid.NewGuid().ToString("N"));
+        string first = QaTurnIntent.DirectoryForRoot(root, 44);
+        string second = QaTurnIntent.DirectoryForRoot(root, 45);
+        var firstTurn = Turn with { Account = 44 };
+        var secondTurn = Turn with { Account = 45, Fight = 124, Nonce = "separate-ticket" };
+
+        try
+        {
+            QaTurnIntent.Write(QaTurnIntent.IntentPath(first), new QaTurnIntent.Intent(firstTurn, Now));
+            QaTurnIntent.Write(QaTurnIntent.IntentPath(second), new QaTurnIntent.Intent(secondTurn, Now));
+            Assert.True(QaTurnIntent.Consume(first, firstTurn, Now));
+            Assert.True(QaTurnIntent.Consume(second, secondTurn, Now));
+
+            var oldClient = new QaTurnIntent.Intent(firstTurn with { Account = 0 }, Now);
+            QaTurnIntent.Write(QaTurnIntent.IntentPath(first), oldClient);
+            Assert.False(QaTurnIntent.Consume(first, firstTurn, Now));
+
+            string legacy = QaTurnIntent.DirectoryForRoot(root);
+            QaTurnIntent.Write(QaTurnIntent.IntentPath(legacy), oldClient);
+            Assert.True(QaTurnIntent.Consume(legacy, firstTurn, Now, allowLegacyAccount: true));
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    [Fact]
     public void Acknowledgement_is_consumed_once_and_bad_files_fail_closed()
     {
         string dir = Path.Combine(Path.GetTempPath(), "jondo-qa-test-" + Guid.NewGuid().ToString("N"));

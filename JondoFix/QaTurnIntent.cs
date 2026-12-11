@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Globalization;
 using System.Text.Json;
 
 namespace JondoFix
@@ -10,16 +11,19 @@ namespace JondoFix
     internal static class QaTurnIntent
     {
         internal const long MaxIntentAgeMs = 2500;
-        internal sealed record Ticket(string Nonce, long Fight, int Round, int Slot, long Character);
+        internal sealed record Ticket(string Nonce, long Fight, int Round, int Slot, long Character, long Account = 0);
         internal sealed record Intent(Ticket Turn, long At);
         // The portable launcher gives server and client different AppData profiles.
         // Both must use the explicitly configured emulator root, not either profile.
-        internal static string DirectoryForRoot(string root)
+        internal static string DirectoryForRoot(string root, long account = 0)
         {
             if (string.IsNullOrWhiteSpace(root) || !Path.IsPathFullyQualified(root))
                 throw new InvalidOperationException("No absolute local emulator root configured");
-            return Path.Combine(root, "Runtime", "native-qa-turn");
+            string directory = Path.Combine(root, "Runtime", "native-qa-turn");
+            return account > 0 ? Path.Combine(directory, account.ToString(CultureInfo.InvariantCulture)) : directory;
         }
+        internal const string AccountEnvironment = "JONDO_TEST_TURN_ACCOUNT";
+
         internal static string TicketPath(string directory) => Path.Combine(directory, "ticket.json");
         internal static string IntentPath(string directory) => Path.Combine(directory, "intent.json");
 
@@ -57,11 +61,13 @@ namespace JondoFix
 
         // Caller serializes consumption per QA turn. An expired, malformed or mismatched
         // acknowledgement fails closed and is discarded; a second read cannot replay it.
-        internal static bool Consume(string directory, Ticket expected, long now)
+        internal static bool Consume(string directory, Ticket expected, long now, bool allowLegacyAccount = false)
         {
             string path = IntentPath(directory);
             var intent = Read<Intent>(path);
             Remove(path);
+            if (allowLegacyAccount && intent?.Turn is { Account: 0 } legacy)
+                intent = intent with { Turn = legacy with { Account = expected.Account } };
             return Matches(expected, intent, now) && !File.Exists(path);
         }
     }

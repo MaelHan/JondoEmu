@@ -73,16 +73,61 @@ internal static class NativeQaCombatClock
         return [];
     }
 
-    internal static bool Enabled(FightInstance fight, Fighter? fighter, GameSession? session)
+    private static readonly (long Account, long Character)[] IndependentSolos = ReadIndependentSolos(
+        Path.Combine(Paths.Root, "config", "native_qa_combat.json"), Group.Prepend(Selected));
+
+    internal static (long Account, long Character)[] ReadIndependentSolos(
+        string path, IEnumerable<(long Account, long Character)> existing)
     {
+        try
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            if (!document.RootElement.TryGetProperty("independentSoloCharacters", out var list)
+                || list.ValueKind != JsonValueKind.Array || list.GetArrayLength() > 16)
+                return [];
+
+            var usedAccounts = existing.Select(player => player.Account).ToHashSet();
+            var usedCharacters = existing.Select(player => player.Character).ToHashSet();
+            var result = new List<(long Account, long Character)>();
+            foreach (var entry in list.EnumerateArray())
+            {
+                if (!entry.GetProperty("accountId").TryGetInt64(out long account) || account <= 0
+                    || !entry.GetProperty("characterId").TryGetInt64(out long character) || character <= 0
+                    || !usedAccounts.Add(account) || !usedCharacters.Add(character))
+                    return [];
+                result.Add((account, character));
+            }
+            return result.ToArray();
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        catch (JsonException) { }
+        catch (InvalidOperationException) { }
+        catch (KeyNotFoundException) { }
+        return [];
+    }
+
+    internal static bool Enabled(FightInstance fight, Fighter? fighter, GameSession? session)
+        => TryTicketSlot(fight, fighter, session, out _);
+
+    private static bool TryTicketSlot(FightInstance fight, Fighter? fighter, GameSession? session, out long slot)
+    {
+        slot = 0;
         if (session == null) return false;
         var controller = ControlledQaPlayer(fight, fighter, session.CharacterId);
         if (controller == null) return false;
-        if (Eligible(Selected, fight, controller, session.AccountId, session.CharacterId, session.State.ClientIp))
+        long account = session.AccountId;
+        long character = session.CharacterId;
+        string address = session.State.ClientIp;
+        if (Eligible(Selected, fight, controller, account, character, address)
+            || EligibleGroup(Group, fight, controller, account, character, address,
+                id => SessionRegistry.FindByCharacter(id) is { } member
+                    ? (member.AccountId, member.CharacterId, member.State.ClientIp) : null))
             return true;
-        return EligibleGroup(Group, fight, controller, session.AccountId, session.CharacterId, session.State.ClientIp,
-            id => SessionRegistry.FindByCharacter(id) is { } member
-                ? (member.AccountId, member.CharacterId, member.State.ClientIp) : null);
+        if (!IndependentSolos.Any(selected => Eligible(selected, fight, controller, account, character, address)))
+            return false;
+        slot = account;
+        return true;
     }
 
     /// <summary>Only a real participant or a directly owned, actively controlled summon
@@ -151,52 +196,60 @@ internal static class NativeQaCombatClock
     }
 
     private static readonly object TurnLock = new();
-    private static QaTurnIntent.Ticket? CurrentTicket;
+    private static readonly Dictionary<long, QaTurnIntent.Ticket> CurrentTickets = new();
 
     // Called only by the actual combat turn announcement, never by a client request.
     internal static void PublishTurn(FightInstance fight, Fighter fighter, GameSession? session)
     {
         lock (TurnLock)
         {
-            bool enabled = Enabled(fight, fighter, session);
-            if (!enabled && CurrentTicket?.Fight != fight.FightId) return;
-            CurrentTicket = null;
+            bool enabled = TryTicketSlot(fight, fighter, session, out long slot);
             try
             {
-                string dir = QaTurnIntent.DirectoryForRoot(Paths.Root);
-                QaTurnIntent.Remove(QaTurnIntent.IntentPath(dir));
-                QaTurnIntent.Remove(QaTurnIntent.TicketPath(dir));
+                // Starting an enemy turn only invalidates tickets from this fight.
+                foreach (long previous in CurrentTickets.Where(item => item.Value.Fight == fight.FightId)
+                             .Select(item => item.Key).ToArray())
+                    DiscardTicket(previous);
+
                 if (!enabled) return;
+                DiscardTicket(slot);
                 var ticket = new QaTurnIntent.Ticket(Guid.NewGuid().ToString("N"), fight.FightId,
-                    fight.RoundNumber, fight.TurnSlot, fighter.Id);
-                QaTurnIntent.Write(QaTurnIntent.TicketPath(dir), ticket);
-                CurrentTicket = ticket;
+                    fight.RoundNumber, fight.TurnSlot, fighter.Id, session!.AccountId);
+                string directory = QaTurnIntent.DirectoryForRoot(Paths.Root, slot);
+                QaTurnIntent.Write(QaTurnIntent.TicketPath(directory), ticket);
+                CurrentTickets[slot] = ticket;
             }
             catch (Exception ex) { Program.LogDebug("[NativeQA] Turn ticket unavailable: " + ex.Message); }
         }
     }
 
+    private static void DiscardTicket(long slot)
+    {
+        CurrentTickets.Remove(slot);
+        string directory = QaTurnIntent.DirectoryForRoot(Paths.Root, slot);
+        QaTurnIntent.Remove(QaTurnIntent.IntentPath(directory));
+        QaTurnIntent.Remove(QaTurnIntent.TicketPath(directory));
+    }
+
     internal static bool AcceptPass(FightInstance fight, Fighter fighter, GameSession session,
         bool isAfk, bool harness)
     {
-        bool eligible = Enabled(fight, fighter, session);
-        if (!eligible) return ShouldAccept(isAfk, harness, false, false);
+        if (!TryTicketSlot(fight, fighter, session, out long slot))
+            return ShouldAccept(isAfk, harness, false, false);
         lock (TurnLock)
         {
-            var ticket = CurrentTicket;
-            bool same = ticket != null && ticket.Fight == fight.FightId && ticket.Round == fight.RoundNumber
-                && ticket.Slot == fight.TurnSlot && ticket.Character == fighter.Id;
-            if (!same) return !isAfk;
+            if (!CurrentTickets.TryGetValue(slot, out var ticket) || ticket.Fight != fight.FightId
+                || ticket.Round != fight.RoundNumber || ticket.Slot != fight.TurnSlot
+                || ticket.Character != fighter.Id || ticket.Account != session.AccountId)
+                return !isAfk;
             bool intent = false;
             try
             {
-                string dir = QaTurnIntent.DirectoryForRoot(Paths.Root);
-                intent = QaTurnIntent.Consume(dir, ticket!, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+                string directory = QaTurnIntent.DirectoryForRoot(Paths.Root, slot);
+                intent = QaTurnIntent.Consume(directory, ticket, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    allowLegacyAccount: slot == 0);
                 if (!isAfk || intent)
-                {
-                    CurrentTicket = null;
-                    QaTurnIntent.Remove(QaTurnIntent.TicketPath(dir));
-                }
+                    DiscardTicket(slot);
             }
             catch (Exception ex) { Program.LogDebug("[NativeQA] Turn intent unavailable: " + ex.Message); }
             if (isAfk && intent)

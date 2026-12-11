@@ -470,6 +470,7 @@ namespace Jondo.Unity.Launcher
             string serverHost, bool trustedWindowsMods, string? qaAccount, string? qaPort, string? qaAccounts = null)
         {
             start.Environment.Remove("JONDO_INPUT_PORT");
+            start.Environment.Remove("JONDO_TEST_TURN_ACCOUNT");
             if (!trustedWindowsMods ||
                 !(serverHost == "127.0.0.1" || serverHost == "localhost" || serverHost == "::1"))
                 return false;
@@ -498,6 +499,7 @@ namespace Jondo.Unity.Launcher
                 return false;
 
             start.Environment["JONDO_INPUT_PORT"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            start.Environment["JONDO_TEST_TURN_ACCOUNT"] = accountId.ToString(System.Globalization.CultureInfo.InvariantCulture);
             // Unity must enumerate a real display before CachedDataService loads the screen options.
             // Starting minimized can leave DisplayConfiguration without a valid monitor index.
             // QA still skips the normal maximize/foreground path below.
@@ -528,6 +530,7 @@ namespace Jondo.Unity.Launcher
             start.Environment.Remove("JONDO_PLAYER_TOKEN");
             // Never inherit a test harness input port into an ordinary launcher session.
             start.Environment.Remove("JONDO_INPUT_PORT");
+            start.Environment.Remove("JONDO_TEST_TURN_ACCOUNT");
             start.Environment.Remove("JONDO_QA_ACCOUNT_ID");
             start.Environment.Remove("JONDO_QA_INPUT_PORT");
             start.Environment.Remove("JONDO_QA_ACCOUNTS");

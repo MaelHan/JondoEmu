@@ -231,9 +231,18 @@ namespace JondoFix
                                 // Re-check at execution, not only when the request was queued.
                                 if (!Active || !JondoFixMod.UseLocalRedirect || QaFocusState.IsFocused(Application.isFocused))
                                     throw new InvalidOperationException("End Turn requires the opted-in background local QA client");
-                                string dir = QaTurnIntent.DirectoryForRoot(Environment.GetEnvironmentVariable("JONDO_EMULATOR_ROOT"));
+                                string root = Environment.GetEnvironmentVariable("JONDO_EMULATOR_ROOT");
+                                long.TryParse(Environment.GetEnvironmentVariable(QaTurnIntent.AccountEnvironment), out long account);
+                                string dir = QaTurnIntent.DirectoryForRoot(root, account);
                                 var ticket = QaTurnIntent.Read<QaTurnIntent.Ticket>(QaTurnIntent.TicketPath(dir));
-                                if (ticket == null) throw new InvalidOperationException("No announced local QA turn");
+                                if (ticket == null && account > 0)
+                                {
+                                    // Read the original slot for compatibility with the primary QA profile.
+                                    dir = QaTurnIntent.DirectoryForRoot(root);
+                                    ticket = QaTurnIntent.Read<QaTurnIntent.Ticket>(QaTurnIntent.TicketPath(dir));
+                                }
+                                if (ticket == null || (account > 0 && ticket.Account != 0 && ticket.Account != account))
+                                    throw new InvalidOperationException("No announced local QA turn for this account");
                                 string result = Interface.EndTurn(round =>
                                 {
                                     if (round != ticket.Round || QaFocusState.IsFocused(Application.isFocused))

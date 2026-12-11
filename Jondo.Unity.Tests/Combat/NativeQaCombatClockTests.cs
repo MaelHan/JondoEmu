@@ -54,6 +54,37 @@ public sealed class NativeQaCombatClockTests
         Assert.Equal(default((long,long)),NativeQaCombatClock.Read(path));
     }
 
+    [Fact]
+    public void Independent_solos_must_be_distinct_from_each_other_and_the_existing_qa_group()
+    {
+        string path = Path.GetTempFileName();
+        try
+        {
+            (long Account, long Character)[] existing = [(44, 55), (45, 56)];
+            File.WriteAllText(path, """
+                { "independentSoloCharacters": [
+                    { "accountId": 46, "characterId": 57 },
+                    { "accountId": 47, "characterId": 58 }
+                ] }
+                """);
+            Assert.Equal(new (long, long)[] { (46, 57), (47, 58) },
+                NativeQaCombatClock.ReadIndependentSolos(path, existing));
+
+            foreach (string invalid in new[]
+            {
+                """{ "independentSoloCharacters": [{ "accountId": 44, "characterId": 57 }] }""",
+                """{ "independentSoloCharacters": [{ "accountId": 46, "characterId": 56 }] }""",
+                """{ "independentSoloCharacters": [{ "accountId": 46, "characterId": 57 }, { "accountId": 46, "characterId": 58 }] }""",
+                """{ "independentSoloCharacters": [{ "accountId": 46, "characterId": 57 }, { "accountId": 47, "characterId": 57 }] }""",
+            })
+            {
+                File.WriteAllText(path, invalid);
+                Assert.Empty(NativeQaCombatClock.ReadIndependentSolos(path, existing));
+            }
+        }
+        finally { File.Delete(path); }
+    }
+
     static FightInstance Solo(out Fighter player)
     {
         var fight=new FightInstance(55,1);

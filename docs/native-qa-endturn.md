@@ -10,6 +10,10 @@ The server still handles the original client's ordinary FightTurnFinishRequest. 
 
 The local combat runner calls `endturn` only during its own actual turn and waits for a server turn transition. If the Toolkit event is not delivered, it performs one virtual-mouse click on the same visible End Turn button, only while the original acknowledgement is still pending and the same turn has not advanced. It fails rather than claiming a transition on an unconfirmed command. The physical mouse/keyboard and OS window focus are untouched. The fallback is needed on some native UI states.
 
+### Independent solo test clients
+
+The local server configuration can list additional independent solo characters in `independentSoloCharacters`, an array of objects with positive `accountId` and `characterId`. Each account and character must be distinct from all other configured QA identities. These accounts use the same local-only PvM eligibility and have separate `Runtime/native-qa-turn/<accountId>` tickets. The original account and explicitly configured party continue to use their existing ticket path. Independent solo clients require the matching launcher and JondoFix builds.
+
 ## Verification (7 December 2026)
 
 - 35/35 targeted regression tests passed (ticket freshness, one-shot consumption, wrong identity/turn, local opt-in, ordinary AFK behavior, focus ownership, portable root).
