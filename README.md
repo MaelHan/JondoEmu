@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `█████░░░░░` **55%** | 30/55 |
+| Pandala Island | `██████░░░░` **56%** | 31/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████░░░░` **62%** | 10/16 |
-| **All quests** | **45.1%** | **892/1976** |
+| **All quests** | **45.2%** | **893/1976** |
+
+**Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
 **Valonia native validation (11 December 2026): 10/16 (62%).** Quest 2475 completes twenty-two objectives, five scripted encounters and all five ordinary Belladone dungeon rooms, Grenn's follower, three distinct books and lecterns, and the final Gidrud reward. Combat loot is measured separately; the fresh repeated dialogue pays nothing. Earlier validations and reconstruction/test-fixture limits remain in the [native validation report](docs/valonia-quest-validation.md).
