@@ -1,5 +1,64 @@
 # Valonia native quest validation
 
+Latest update: 11 December 2026. Displayed times use Europe/Paris.
+
+**New native validation: 2475 (+1). Valonia 10/16 (62%); project 892/1976 (45.1%).**
+
+La sorciere exilee completes its twenty-two native objectives, five scripted encounters and five ordinary dungeon 140 rooms. Completion is 2026-12-11T03:53:42.177930+01:00. The final Gidrud reward is **5249999 XP, 87960 kamas and item 27401 x5**. The repeated native dialogue at 2026-12-11T03:53:57.507230+01:00 changes none of those values.
+
+## Complete route and actual combat
+
+The offer keeps the native prerequisite PL>179 and completed 2474, step 3132, objective order 18855 through 18876 and reward 7007. Matrin charges 20 kamas outbound and 35 homebound. Grenn takes the lance through an actual scene change: one armed 6932 remains, while unarmed 6933 and the lance 6934 disappear. Follower 27823 is acquired in slot 27 and joins the castle battle as ally 7338. The first lance-wolves fight precedes follower acquisition. Its original UID and effects then remain through all nine later victories, as V11 follower lifetime rules require. The final Grenn reply 70254 removes that original equipped item and refreshes the player actor without the Grenn follower option; the separate fixed library NPC is not treated as the carried follower. The original forged amulet 27618 retains its UID and quantity.
+
+The ordinary dungeon 140 admission consumes one carried key 27404. Its five solo group alternatives are taken from the actual advertised native groups; all five fights contain four original enemies, with Belladone 7210 in the last room. Every encounter is checked against its actual arena, original roster, native grade/level/full starting HP, player spell requests, enemy deaths and victory result. Scripted grades use catalogue index 0; the five ordinary rooms use indices 0 through 4. The boss uses the unchanged normal maximum grade 5. Its actual phase revives three original enemies. The audit links each revival to that enemy's earlier death and verifies its later second death, retaining the native grade and HP rules.
+
+| Encounter | Source map | Actual arena | Original enemies defeated | Combat XP / kamas | Combat item 27401 |
+|---|---:|---:|---:|---:|---:|
+| lance-wolves | 224923648 | 224923907 | 6 | 8695581 / 6060 | 0 |
+| castle | 224658177 | 224658177 | 4 | 0 / 4040 | 0 |
+| dungeon140-room1 | 223870976 | 223870982 | 4 | 45387529 / 6060 | 1 |
+| dungeon140-room2 | 223872000 | 223872006 | 4 | 47303414 / 6150 | 0 |
+| dungeon140-room3 | 223873024 | 223873030 | 4 | 33018638 / 4160 | 1 |
+| dungeon140-room4 | 223874048 | 223874054 | 4 | 51688549 / 6330 | 1 |
+| dungeon140-room5 | 223875072 | 223875078 | 4 | 209929383 / 4320 | 0 |
+| inouife | 224920584 | 224919564 | 4 | 0 / 4040 | 0 |
+| wordeaters | 224921608 | 224921612 | 4 | 909340 / 6464 | 0 |
+| book-wolves | 224922632 | 224920588 | 6 | 13912929 / 9696 | 0 |
+
+The final audit is derived transparently from the archived auditor and the unchanged immutable native captures. Two overly broad audit assumptions are corrected: jwe181 itself carries a complete summoned fighter, so no unrelated later fighter-list resend is required; and follower retention begins at actual acquisition, after the first fight. Every one of the thirteen summons must instead have a real non-death action and one later native death, while all original ownership, grade, HP and linked-Lotus-death checks remain. Three negative-evidence cases reject a missing death, missing actor activity and a wrong summoner. Catalogue levels for summons are labelled as catalogue-derived because jwe181 transmits template and grade, not explicit level.
+
+The word-eaters use their unchanged Lotus behavior. The independent audit identifies each actual counterpart through its original summoner, catalogue grade and full initial HP. It links the deaths triggered through Lotus to the native counterpart death, the original's triggered spell 18426 and both real death packets within the same action sequence. Supplementary summon 6479 is kept distinct from a Lotus counterpart. These linked deaths are not counted as Belladone-style resurrections.
+
+One player cast request crossed the expiration of its original turn. The unique real request and intention are retained, but no active cast effect or acknowledgement was observed in the bounded window. Passive triggered effects are recorded separately. The source explanation that V11 ignores the out-of-turn request is labelled as an inference, without inventing an explicit rejection. The request was not resent and receives zero successful-action credit. The subsequent ordinary fight victory remains independently verified.
+
+Ordinary monster 7209 can drop item 27401. Those gains are checked against the native combat loot and inventory packets, then excluded from the separately measured final five-item quest reward.
+
+The native Belladone conversation leads to three different books 27785/27786/27787. Each comes from its own real interactive. All three are required for the library lecterns 529447/529449/529450. Repeating the first lectern does not advance or consume a second time; all three books are consumed only at the third distinct lectern. Bobby, Nissun and the woods retain their individual story progression and actual encounters. Frida's departure is observed as an actor removal before the later return.
+
+The final reply 70257 follows all 21 preceding objective completions. The wire record contains their 21 ordered objective packets and exactly one final quest-completion packet; the engine clears the journal at that last objective. A fresh Gidrud dialogue offers neither the original acceptance nor final reward replies and leaves XP, kamas and item counts unchanged. No unavailable duplicate reply is forged. Future quests 2477 and 2478 are explicitly checked in native traffic and read-only persisted state and remain unaccepted.
+
+## Verification and limits
+
+The independent bounded audit replays every retained checkpoint event against the original NativeRun JSONL and the exact inherited 2474 session/capture identity. The only mid-run content revision affects the previously unreached final reply 70254. The original checkpoint prefix and contract remain archived; an application receipt and exact native reload request/acknowledgement establish unchanged persistent state before the corrected reply. The same attempt, session, client, server and NativeRun continue. The runtime remains the frozen V11 executable, whose existing normal gate passed 8492 tests. No global build or full-suite rerun is claimed for this five-JSON content change.
+
+A concurrent local Source edit changed weapon-owner selection after the reload. Its hash is recorded separately from the frozen V11 runtime inputs. The installed executable remains byte-identical to the final executable named in the V11 certificate. The Source edit is not deployed, functionally validated or included in this quest publication.
+
+The final public projection is based on dependency commit 329b134e7dc858b167650dc254e7a641e8efcb54; the five content preimages and existing README, documentation and played locks remain unchanged from b1791cd42a7c1b1133af2f96fd3ee2ce8f71071c. The 106 focused content tests below were run on that historical content projection, with frozen V11 handlers. The separate dependency commit carries its own normal full publish gate; this report does not relabel those old focused tests as a new compiled-assembly run. Real V11 release loaders parse the selected 34 complete dialogue trees, 37 actor rows, 25 bindings, 5 scripted fights and 16 internal passages. **All 106 focused repository tests pass on the final five JSON files**, including played-content locks and 12 actual NPC handover regressions for prior 2473/2474 behavior. A separate small QA probe invokes the unchanged V11 NPC handler in three states: follower equipped, follower absent, and the original story marker missing. It verifies the actual item UID removal and player follower-option redraw, preserves the missing-marker gate, and rejects immediate and later repeat submissions after completion. The initial QA probe omitted ordinary EffectFields and Interactives startup initialization; those failed logs are preserved, and all three cases pass after restoring that ordinary fixture initialization. No production handler was changed for this follower correction and no global build was run.
+
+Publication selects five content JSON files, 237 new played-content selectors for 2475, this report, sanitized proof metadata and the README counters. Earlier shared Gidrud and Belladone branches, the captive placement, return door 529222 and all prior locks are preserved.
+
+This successful route used a boosted test character. Normal-level balance, party credit, defeat/retry, follower reacquisition, reconnect and alternate keyring admission are not proven. The carried dungeon key's original acquisition is not claimed. Supplemental NPC cells and some source-to-arena pairings are authored reconstructions, not captured official positions. The three-book implementation retains all books until the final distinct lectern; individual intermediate consumption is not claimed.
+
+The [sanitized proof manifest](proofs/valonia-2475-20261211.json) contains the measured rewards, combat and inventory evidence, exact test qualification and evidence hashes. Private account, character, machine and connection identifiers are omitted.
+
+---
+
+## Preserved earlier validation reports
+
+The preceding reports retain their original counts and limitations verbatim.
+
+# Valonia native quest validation
+
 ## Quest 2474 — native validation on 11 December 2026
 
 All 13 objectives were completed through the native client. The independent proof records the ordered objective packets, original amulet retention, item transfers, enemy identities and deaths, actual fight results, final reward and a fresh repeat with no payment.
