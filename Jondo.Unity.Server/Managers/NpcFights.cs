@@ -76,6 +76,10 @@ namespace Jondo.Unity.Server.Managers
             /// <summary>Opt-in element encounter that owns its use before any quest click is credited.</summary>
             public bool BeforeQuest { get; init; }
 
+            /// <summary>Opt-in fight after this pending click objective actually closes on the same element.
+            /// An accepted use or a partial inspection is not a completion ("afterClickObjective").</summary>
+            public int AfterClickObjective { get; init; }
+
             /// <summary>The original element use to credit on map return after its persisted victory.
             /// Only a distinct-element binding is replayed, so reconnects cannot count it twice.</summary>
             public int WinElement { get; init; }
@@ -244,6 +248,9 @@ namespace Jondo.Unity.Server.Managers
             {
                 if (fight.ElementId != elementId || fight.MapId != mapId) continue;
                 if (fight.Done(marked)) continue;
+                // The opt-in stays closed on every dispatch path until its click objective is done.
+                if (fight.AfterClickObjective > 0
+                    && SessionContext.State.Quests?.ObjectiveDone(fight.AfterClickObjective) != true) continue;
                 if (fight.Criterion.Length > 0 && !PlayerCriteria.Met(fight.Criterion, mapId)) continue;
                 if (!HasActiveSpell(fight.ActiveSpell)) continue;
                 return fight;
@@ -339,6 +346,7 @@ namespace Jondo.Unity.Server.Managers
                 LoseCellId = (int)Long(row, "loseCell"),
                 Marks = (int)Long(row, "marks"),
                 BeforeQuest = row.TryGetProperty("beforeQuest", out var beforeQuest) && beforeQuest.ValueKind == JsonValueKind.True,
+                AfterClickObjective = Math.Max(0, (int)Long(row, "afterClickObjective")),
                 WinElement = (int)Long(row, "winElement"),
                 LoseMarks = (int)Long(row, "loseMarks"),
                 WinItems = ItemList(row, "winItems"),
