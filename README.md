@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **67%** | 37/55 |
+| Pandala Island | `██████░░░░` **69%** | 38/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **75%** | 12/16 |
-| **All quests** | **45.6%** | **901/1976** |
+| **All quests** | **45.6%** | **902/1976** |
+
+**Pandala Island (11 December 2026): 38/55 (69%).** Quest 2188 (Nidanwa: Harmonie intérieure) was completed in the native client, including the tailored kimono, ceremony, headband worn in the duel, natural Kozaru Incense drop, the shaman's handover, and the two manifestations. It paid 2,355,863 XP, 32,280 kamas and a dated Passage de grade. The dedicated test character used prepared tradeable resources, boosted characteristics and travel shortcuts.
 
 **Pandala Island (11 December 2026): 37/55 (67%).** Quest 2187 (Shodanwa: Perfection martiale) was completed in the native client. The player defeated the twenty Grobe monsters, meditated at the altar, lost the scripted first duel, handed all eight types of component to Nasumara, won the three-wave defense and the two remaining duels, and returned Kitetsu. The quest paid 4,564,055 XP and 57,560 kamas; the character retained Musamune. The isolated test used travel shortcuts, boosted characteristics, prepared crafting materials and fixed monster groups.
 

@@ -56,6 +56,10 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6128, "map": 206833156, "opening": 44673, "lines": [{"message": 44673, "choices": [{"reply": 58403, "criterion": "Qa=2188&Qo>17170&Qo<17171&POE23626,1"}, {"reply": 58404}, {"reply": 58405}]}]},
+    {"npc": 6123, "map": 211288070, "opening": 44682, "lines": [{"message": 44682, "choices": [{"reply": 58420, "next": 44683}]}, {"message": 44683, "choices": [{"reply": 58419, "next": 44684}]}, {"message": 44684, "choices": [{"reply": 58418, "next": 44685}]}, {"message": 44685, "choices": [{"reply": 58417, "quest": 2188, "completes": 17178}]}, {"message": 44687, "choices": [{"reply": 58423, "next": 44688, "criterion": "Qa=2188&Qo>17179&Qo<17180"}]}, {"message": 44688, "choices": [{"reply": 58422, "next": 44689}]}, {"message": 44689, "choices": [{"reply": 58421, "teleport": 207619072}]}], "openings": [{"message": 44687, "criterion": "Qa=2188&Qo>17179&Qo<17180"}]},
+    {"npc": 6126, "map": 211288070, "opening": 44695, "lines": [{"message": 44695, "choices": [{"reply": 58431, "criterion": "Qa=2188&Qo>17178&Qo<17179"}, {"reply": 58432}]}]},
+    {"npc": 6127, "map": 211288070, "opening": 44696, "lines": [{"message": 44696, "choices": [{"reply": 58433, "criterion": "Qa=2188&Qo>17178&Qo<17179"}, {"reply": 58434}]}]},
     {"npc": 5870, "map": 209457154, "opening": 42541, "lines": [{"message": 42541, "choices": [{"reply": 55424, "next": 42542, "criterion": "Qa=2187&Qo>16830&Qo<16831"}]}, {"message": 42542, "choices": [{"reply": 55421, "criterion": "Qa=2187&Qo>16830&Qo<16831&(POE23312,1|POE23313,1|POE23314,1|POE23315,1|POE23316,1)"}, {"reply": 55422}, {"reply": 55423}]}, {"message": 42543, "choices": [{"reply": 55430, "next": 42544}]}, {"message": 42544, "choices": [{"reply": 55429, "next": 42545}]}, {"message": 42545, "choices": [{"reply": 55428, "next": 42546}]}, {"message": 42546, "choices": [{"reply": 55425, "criterion": "Qa=2187&Qo>16840&Qo<16841&POE23590,1"}, {"reply": 55426}, {"reply": 55427}]}], "openings": [{"message": 42543, "criterion": "Qa=2187&Qo>16840&Qo<16841"}]},
     {"npc": 5872, "map": 209458178, "opening": 42548, "lines": [{"message": 42548, "choices": [{"reply": 55441, "next": 42549}]}, {"message": 42549, "choices": [{"reply": 55440, "next": 42550}]}, {"message": 42550, "choices": [{"reply": 55439, "next": 42551}]}, {"message": 42551, "choices": [{"reply": 55438, "next": 42552}]}, {"message": 42552, "choices": [{"reply": 55437, "next": 42553}]}, {"message": 42553, "choices": [{"reply": 55436, "next": 42554}]}, {"message": 42554, "choices": [{"reply": 55435, "next": 42555}]}, {"message": 42555, "choices": [{"reply": 55434, "quest": 2187, "completes": 16832}]}]},
     {"npc": 5876, "map": 207095303, "opening": 42577, "lines": [{"message": 42577, "choices": [{"reply": 55467, "criterion": "Qa=2187&Qo>16836&Qo<16837"}, {"reply": 55468}]}]},
@@ -17829,6 +17833,9 @@
         {
           "message": 41060,
           "choices": [
+            {"reply": 58381, "next": 44656, "criterion": "Qf=2187&PL>169&Qa!2188&Qf!2188"},
+            {"reply": 58391, "next": 44664, "criterion": "Qa=2188&Qo>17167&Qo<17168"},
+            {"reply": 58428, "next": 44693, "criterion": "Qa=2188&Qo>17180&Qo<17181"},
             {"reply": 55417, "next": 42530, "criterion": "PL>159&Qf=2186&Qa!2187&Qf!2187"},
             {"reply": 55420, "next": 42539, "quest": 2187, "criterion": "Qa=2187&Qo>16842&Qo<16844"},
             {"reply": 53479, "next": 41746, "criterion": "Qf=2185&PL>149&Qa!2186&Qf!2186"},
@@ -18456,7 +18463,15 @@
         {"message": 42537, "choices": [{"reply": 55409, "next": 42538}]},
         {"message": 42538, "choices": [{"reply": 55408, "startsQuest": 2187}]},
         {"message": 42539, "choices": [{"reply": 55419, "next": 42540}]},
-        {"message": 42540, "choices": [{"reply": 55418, "quest": 2187, "completes": 16844}]}
+        {"message": 42540, "choices": [{"reply": 55418, "quest": 2187, "completes": 16844}]},
+        {"message": 44656, "choices": [{"reply": 58385, "next": 44657}]},
+        {"message": 44657, "choices": [{"reply": 58384, "next": 44658}]},
+        {"message": 44658, "choices": [{"reply": 58383, "next": 44659}]},
+        {"message": 44659, "choices": [{"reply": 58382, "startsQuest": 2188}]},
+        {"message": 44664, "choices": [{"reply": 58393, "next": 44665}]},
+        {"message": 44665, "choices": [{"reply": 58392, "quest": 2188, "completes": 17168}]},
+        {"message": 44693, "choices": [{"reply": 58430, "next": 44694}]},
+        {"message": 44694, "choices": [{"reply": 58429, "quest": 2188, "completes": 17181, "gives": 23310}]}
       ],
       "why": "The Pandawushu master in his dojo [20,-31]. «Suite Woyale» of Dofus pour les noobs: «mention the wabbit prince», serve a wabbit? they are weak (42329), the challenge, beat one of my most promising disciples (42333, «Prepararte para el duelo»: the Pandawushu disciple, 6380, level 50), «will you keep your side of the deal?», homage to your prince (42335). Pandawushu paths (2156): entrance exam 54640 -> 41990, quiz 41995-42000 (a wrong answer sulks 1440 min), 54641 = 16358; 54735 hands the papers = 16361; 54738 hands headband 23248 and outfit 23249 = 16697/16698. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs («Les voies du Pandawushu»). Correction (2156): the shaman certificate 23218 is kept by the sage, so only the practice attestation 23219 goes to the master (the 54735 reply). Correction (2156): the hand-over reply 54738 uses completesAll only, gated on the papers (16361) being done. Correction (2156): 54738 is a plain bring reply (completesAll 16697/16698), offered when the objective is revealed, as in other bring objectives. Correction (2156): 54738 hands both outfit pieces with completesAll only (no completes). Correction (2156): 54738 hands both outfit pieces again with completes 16698 plus completesAll. Final form (2156): 54738 is completesAll only; the bring objectives take the pieces themselves, so no takesAll. Rokwa 2181: 53474 -> 41061 -> 41062 (53481 starts it, 53480 hands the scroll 23220); 53491 starts the kata (41063-41072, a wrong gesture restarts it); 53505 = 16469; 53523 = 16472; 53521 -> duel 53519 (fight); 53530 -> 41098, 53531 = 16474. Pandawushu Rokwa (2181), Dofus pour les noobs («Rokwa : Voie du poing»); reply-to-line order INFERRED from the client's ids. Rokwa 2181: after a wrong answer to the apprentice question the master asks it again from 53522 (the client's «wait and see» reply) while 16473 is open. Gokwa 2182: 53475 -> 42363 ... 42369 (55173 starts it); 55180 shows the staff = 16764; 55187 -> 42373, 55181 starts the duel; 55185 -> 42370 -> 42371, 55183 = 16766. Pandawushu Gokwa (2182), Dofus pour les noobs («Gokwa : Voie du bâton»); reply-to-line order INFERRED from the client's ids. Yonkwa 2183: 53476 -> 41095 ... 41100 (53533 starts it; 42371 is the level-gate line as in the client); 53590 -> 41138 ... 41144 (53583 = 16485, the headband), 41145. Pandawushu Yonkwa (2183), Dofus pour les noobs («Yonkwa : Voie du sabre»); reply-to-line order INFERRED from the client's ids. Sankwa 2184: 53476 -> 42377 ... 42381 (55195 starts it); 55235 -> 42407 -> 42408 (55233 = 16707); 55239 -> 42409 -> 42410 (55237 = 16725, the headband) -> 42411. Pandawushu Sankwa (2184), Dofus pour les noobs («Sankwa : Voie du bouclier»); reply-to-line order INFERRED from the client's ids. Correction: the Sankwa entry reply is 53477 («Quiero examinarme del grado Sankwa»), not 53476."
     },
@@ -41232,6 +41247,9 @@
         {
           "message": 40499,
           "choices": [
+            {"reply": 58412, "next": 44676, "criterion": "Qa=2188&Qo>17172&Qo<17173"},
+            {"reply": 58416, "next": 44679, "criterion": "Qa=2188&Qo>17173&Qo<17174&PO>16387,29&PO>7393,2&PO=24150", "quest": 2188, "completesAll": [17174, 17175, 17176]},
+            {"reply": 58427, "next": 44690, "criterion": "Qa=2188&Qo>17179&Qo<17180"},
             { "reply": 52761, "quest": 2192, "completes": 16270, "params": [[30, 16270]], "next": 40500, "afterObjective": 16268 },
             { "reply": 52803, "quest": 2192, "completes": 16279, "params": [[30, 16279]], "next": 40532, "afterObjective": 16278 },
             { "reply": 52764, "next": 40505, "quest": 1654, "afterObjective": 9973, "beforeObjective": 9974, "criterion": "PO!17000" },
@@ -41512,7 +41530,16 @@
           "choices": [
             { "reply": 54719 }
           ]
-        }
+        },
+        {"message": 44676, "choices": [{"reply": 58411, "next": 44677}]},
+        {"message": 44677, "choices": [{"reply": 58410, "next": 44678}]},
+        {"message": 44678, "choices": [{"reply": 58409, "quest": 2188, "completes": 17173}]},
+        {"message": 44679, "choices": [{"reply": 58415, "next": 44680}]},
+        {"message": 44680, "choices": [{"reply": 58414, "next": 44681}]},
+        {"message": 44681, "choices": [{"reply": 58413}]},
+        {"message": 44690, "choices": [{"reply": 58426, "next": 44691}]},
+        {"message": 44691, "choices": [{"reply": 58425, "next": 44692}]},
+        {"message": 44692, "choices": [{"reply": 58424, "quest": 2188, "completes": 17180}]}
       ],
       "why": "Surivitna, the shaman of the Pandala village [20,-27]. «El receptáculo de los dofus» (2192), as Dofus pour les noobs, «Le réceptacle des Dofus» has it: «Hola, estoy buscando los seis dofus.» (52761) does 16270; one more would-be hero (40500), but with a brighter aura (40501): the receptacle, a dragon idol waiting for the six dofus (40502); to glimpse what awaits, the eyes must open (40503): a visionary's pint from the Fermenté tavern, drunk before the stone dragon, and his assistant waiting by the Airedala stairs (40504). Back with «Precisamente he sido testigo de una llama crepitante.» (52803, 16279): rare revelations (40532); the path is unclear (52802, 40533); could he guide? (52801) not his role, but a sage whose fate is tied to a dofus (40534); «Háblame más de ese personaje.» (52800): Zoyo, in the zollos' great house (40535), and «Gracias por la información. Adiós.» (52799) hands over «Un sabio entre los sabios» (2193), «en continuant votre conversation avec Surivitna». Whoever finished «El receptáculo de los dofus» and closed the window before taking «Un sabio entre los sabios» is met again with 40532, the revelation's line, and its replies to 52799. «En la encrucijada de los mundos» (2150): after Pantruku has heard of the vision (16369) he greets with 40499, ahead of 2193's offer, and «Hablar de tu visión y de Pandawelo.» (53314) does 16370: the guide and the flames of the wukin and the wukang (40936, 40937), go back where they wait, Pandawelo will guide (40938), the Daimia Hikomi can grant the right (40939), ask a pandarin in the bamboo palace (40940; replies 53313-53309). Dofus pour les noobs («À la croisée des mondes»): «Allez donc en [20,-27] pour parler à Surivitna « Discuter de votre vision et du Grandapan »». «El sauce del paseante» (2161): «Explicar la situación de Inataba al chamán» (54551, 16658, DPLN's quote) -> 41929 (54550, 54549, 54548) -> 41932 «¿Te ves capaz?» (54547); the five spores and the bulb (16659, 16660, the engine's own bring objectives) are handed over by 54560 -> 41933-41940 (the trance, 54559-54553) and «Aceptar ir al bosque a investigar» (54552). The order is INFERRED from the client's ids (reply ids descend along the talk). «Cuando se caldean las ánimas» (2447): «Dire que vous avez un problème avec un esprit qui nourrit des flammes spectrales»: Surivitna thinks of a kitsu and sends the character to the nine-tailed kitsune of Grobe. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Pandawushu paths (2156): medical exam 54728 -> 42040 ... 54720 = 16359 hands the shaman certificate 23218. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs («Les voies du Pandawushu»)."
     },
@@ -41529,6 +41556,8 @@
         {
           "message": 40540,
           "choices": [
+            {"reply": 58390, "next": 44660, "criterion": "Qa=2188&Qo<17165"},
+            {"reply": 58451, "next": 44704, "criterion": "Qa=2188&Qo>17166&Qo<17167&PO=24137"},
             { "reply": 52809, "quest": 2192, "completes": 16274, "params": [[30, 16274]], "next": 40541, "afterObjective": 16273, "gives": 23021 }
           ]
         },
@@ -41561,7 +41590,21 @@
           "choices": [
             { "reply": 52804, "quest": 2192 }
           ]
-        }
+        },
+        {"message": 44660, "choices": [{"reply": 58389, "next": 44661}]},
+        {"message": 44661, "choices": [{"reply": 58388, "next": 44662}]},
+        {"message": 44662, "choices": [{"reply": 58387, "next": 44663}]},
+        {"message": 44663, "choices": [{"reply": 58386, "quest": 2188, "completes": 17165}]},
+        {"message": 44704, "choices": [{"reply": 58450, "next": 44705}]},
+        {"message": 44705, "choices": [{"reply": 58449, "next": 44706}]},
+        {"message": 44706, "choices": [{"reply": 58448, "next": 44707}]},
+        {"message": 44707, "choices": [{"reply": 58447, "next": 44708}]},
+        {"message": 44708, "choices": [{"reply": 58446, "next": 44709}]},
+        {"message": 44709, "choices": [{"reply": 58445, "next": 44710}]},
+        {"message": 44710, "choices": [{"reply": 58444, "next": 44711}]},
+        {"message": 44711, "choices": [{"reply": 58454, "next": 44712}]},
+        {"message": 44712, "choices": [{"reply": 58453, "next": 44713}]},
+        {"message": 44713, "choices": [{"reply": 58452, "quest": 2188, "completes": 17167}]}
       ],
       "why": "Chonayu, the Fermenté tavern's keeper [22,-27] (40540, «Aquí encontrarás la serenidad»). For «El receptáculo de los dofus» (2192), as Dofus pour les noobs, «Le réceptacle des Dofus» has it: in the tavern she complains of customers who drink without manners (40536); «Pedir una pinta de visionario.» (52807) does 16272: sent by Surivitna? (40537); «Yo también soy capaz de reflexión» (52806): she cannot raise a hand to her customers (40538), but a passing visitor teaching them manners would earn a brew of his choice (40539), «Captar el mensaje» (52804). Until the drunks are dealt with she repeats the hint (40539). After the fight «Mencionar de nuevo la pinta de visionario.» (52809) does 16274 and hands the Pinta de visionario (23021) with her thanks (40541)."
     },
@@ -107252,6 +107295,9 @@
         {
           "message": 42599,
           "choices": [
+            {"reply": 58399, "next": 44666, "criterion": "Qa=2188&Qo>17168&Qo<17169"},
+            {"reply": 58402, "next": 44671, "criterion": "Qa=2188&Qo>17169&Qo<17170&PO=23626"},
+            {"reply": 58408, "next": 44674, "criterion": "Qa=2188&Qo>17171&Qo<17172"},
             {"reply": 56192, "next": 43127, "criterion": "PL>139&Qf=2149&Qa!2165&Qf!2165"},
             {"reply": 56207, "next": 43141, "quest": 2165, "criterion": "Qa=2165&Qo>16924&Qo<16931"},
             { "reply": 55591, "next": 42684, "quest": 2179, "afterObjective": 16805, "beforeObjective": 16806 },
@@ -107313,7 +107359,16 @@
         {"message": 43128, "choices": [{"reply": 56190, "next": 43129}]},
         {"message": 43129, "choices": [{"reply": 56189, "startsQuest": 2165}]},
         {"message": 43141, "choices": [{"reply": 56206, "next": 43142}]},
-        {"message": 43142, "choices": [{"reply": 56205, "quest": 2165, "completes": 16931}]}
+        {"message": 43142, "choices": [{"reply": 56205, "quest": 2165, "completes": 16931}]},
+        {"message": 44666, "choices": [{"reply": 58398, "next": 44667}]},
+        {"message": 44667, "choices": [{"reply": 58397, "next": 44668}]},
+        {"message": 44668, "choices": [{"reply": 58396, "next": 44669}]},
+        {"message": 44669, "choices": [{"reply": 58395, "next": 44670}]},
+        {"message": 44670, "choices": [{"reply": 58394, "quest": 2188, "completes": 17169}]},
+        {"message": 44671, "choices": [{"reply": 58401, "next": 44672}]},
+        {"message": 44672, "choices": [{"reply": 58400, "quest": 2188, "completes": 17170}]},
+        {"message": 44674, "choices": [{"reply": 58407, "next": 44675}]},
+        {"message": 44675, "choices": [{"reply": 58406, "quest": 2188, "completes": 17172}]}
       ],
       "why": "Danaba Retzul, leader of the spirit-assassins [36,-40]. Dofus pour les noobs («Maudite disparition»): the lesson of the Lantern (42684, 42685 takes four Ghost-samurai fabrics 7384 and teaches 17295, 42686, 42687), the finds shown (55611, 42702, 42703 «go and hunt ghosts») and the ectoplasms handed over (55615, 42707). Her lines for other quests are not part of this tree. INFERRED: reply-to-line pairing follows the message order of the client texts. The hand-over names its last objective in completes (16817), as the engine asks of a completesAll reply. The hand-over objectives take their own items, so the reply carries no takesAll. Danaba asked how to approach the Cima Maldita (2180 16905): the spiritslayers do not go there, ask the witch. Dofus pour les noobs («Maudite disparition» / Cima Maldita). INFERRED: reply-to-line pairing follows the message order of the client texts."
     },

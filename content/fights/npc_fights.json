@@ -36,6 +36,9 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 6128, "map": 206833156, "reply": 58403, "solo": true, "criterion": "Qa=2188&Qo>17170&Qo<17171&POE23626,1", "monsters": [{"monster": 6592, "grade": 0}]},
+    {"npc": 6126, "map": 211288070, "reply": 58431, "solo": true, "criterion": "Qa=2188&Qo>17178&Qo<17179", "monsters": [{"monster": 6593, "grade": 0}, {"monster": 6594, "grade": 0}]},
+    {"npc": 6127, "map": 211288070, "reply": 58433, "solo": true, "criterion": "Qa=2188&Qo>17178&Qo<17179", "monsters": [{"monster": 6593, "grade": 0}, {"monster": 6594, "grade": 0}]},
     {"npc": 5870, "map": 209457154, "reply": 55421, "solo": true, "criterion": "Qa=2187&Qo>16830&Qo<16831&(POE23312,1|POE23313,1|POE23314,1|POE23315,1|POE23316,1)", "playerCell": 299, "monsters": [{"monster": 6437, "grade": 0, "cell": 314}], "loseMap": 209458178, "loseCell": 342, "winMap": 209458178, "winCell": 342},
     {"npc": 5876, "map": 207095303, "reply": 55467, "criterion": "Qa=2187&Qo>16836&Qo<16837", "monsters": [{"monster": 6441, "grade": 0}, {"monster": 6440, "grade": 0}, {"monster": 6439, "grade": 0}, {"monster": 6439, "grade": 0}], "waves": [{"turns": 1, "monsters": [{"monster": 6441, "grade": 0}, {"monster": 6440, "grade": 0}, {"monster": 6439, "grade": 0}, {"monster": 6439, "grade": 0}]}, {"turns": 1, "monsters": [{"monster": 6441, "grade": 0}, {"monster": 6441, "grade": 0}, {"monster": 6440, "grade": 0}, {"monster": 6440, "grade": 0}, {"monster": 6439, "grade": 0}]}]},
     {"npc": 5873, "map": 206831617, "reply": 55488, "solo": true, "criterion": "Qa=2187&Qo>16838&Qo<16839&POE23590,1&PO!23610", "monsters": [{"monster": 6438, "grade": 0}]},
