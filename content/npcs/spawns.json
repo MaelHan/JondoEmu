@@ -15187,6 +15187,14 @@
       "orientation": 3,
       "criterion": "Qa=2475&Qo>18871&Qo<18872",
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6921,
+      "map": 227281156,
+      "cell": 356,
+      "orientation": 1,
+      "criterion": "Qa=2477|Qf=2477",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit. Inferred supplemental walkable cell beside derived Craqueboule342, not an official placement capture."
     }
   ]
 }

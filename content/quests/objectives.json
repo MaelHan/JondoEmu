@@ -18776,6 +18776,282 @@
         }
       ],
       "stayOnMap": true
+    },
+    {
+      "quest": 2477,
+      "objective": 18763,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 225185794,
+      "npc": 6847,
+      "replies": [
+        69593
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18764,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 225185794,
+      "afterObjectives": [
+        18763
+      ],
+      "npc": 6919,
+      "replies": [
+        69601
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18765,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227278852,
+      "afterObjectives": [
+        18764
+      ],
+      "npc": 6920,
+      "replies": [
+        69607
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18779,
+      "kind": "read",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "afterObjectives": [
+        18765
+      ],
+      "item": 27716
+    },
+    {
+      "quest": 2477,
+      "objective": 18767,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27403,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18768,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27397,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18769,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27401,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18770,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27400,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18771,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27399,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18772,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27398,
+          "count": 1
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18773,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 16387,
+          "count": 7
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18774,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18779
+      ],
+      "npc": 6918,
+      "replies": [
+        69611
+      ],
+      "requires": [
+        {
+          "item": 27621,
+          "count": 7
+        }
+      ],
+      "spends": false
+    },
+    {
+      "quest": 2477,
+      "objective": 18775,
+      "kind": "order",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18767,
+        18768,
+        18769,
+        18770,
+        18771,
+        18772,
+        18773,
+        18774
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18776,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227279878,
+      "afterObjectives": [
+        18775
+      ],
+      "npc": 6918,
+      "replies": [
+        69614
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18777,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227281156,
+      "afterObjectives": [
+        18776
+      ],
+      "npc": 6921,
+      "replies": [
+        69618
+      ]
+    },
+    {
+      "quest": 2477,
+      "objective": 18778,
+      "kind": "reply",
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit.",
+      "map": 227281156,
+      "afterObjectives": [
+        18777
+      ],
+      "npc": 6917,
+      "replies": [
+        69943
+      ]
     }
   ]
 }

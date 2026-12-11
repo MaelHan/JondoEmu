@@ -662,13 +662,13 @@ played through.
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
-| Archipelago of Valonia | `██████░░░░` **62%** | 10/16 |
-| **All quests** | **45.2%** | **893/1976** |
+| Archipelago of Valonia | `███████░░░` **69%** | 11/16 |
+| **All quests** | **45.2%** | **894/1976** |
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
 
-**Valonia native validation (11 December 2026): 10/16 (62%).** Quest 2475 completes twenty-two objectives, five scripted encounters and all five ordinary Belladone dungeon rooms, Grenn's follower, three distinct books and lecterns, and the final Gidrud reward. Combat loot is measured separately; the fresh repeated dialogue pays nothing. Earlier validations and reconstruction/test-fixture limits remain in the [native validation report](docs/valonia-quest-validation.md).
+**Valonia native validation (11 December 2026): 11/16 (69%).** Project coverage is **894/1976 (45.2%)**. Quest 2477 completes sixteen objectives through the native manual, the exact eight-part recipe, the real anvil and flower handover. The quest grants its native reward and one-victory blessing; a fresh repeated dialogue pays nothing. Seven ordinary Cendrepierre minerals are a declared test fixture, with no profession change or level 180 gathering claim. Earlier validations and reconstruction limits remain in the [native validation report](docs/valonia-quest-validation.md).
 
 **Ohwymi native validation (10 December 2026): 36/36 (100%).** Project coverage **892/1976 (45.1%)**. Quest2084 is newly validated through its unchanged native prerequisites, the actual duel and a measured one-item reward with zero repeated payout.
 

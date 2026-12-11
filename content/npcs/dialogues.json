@@ -131625,7 +131625,14 @@
       "npc": 6920,
       "map": 227278852,
       "opening": 54653,
-      "openings": [],
+      "openings": [
+        {
+          "quest": 2477,
+          "message": 51838,
+          "objective": 18764,
+          "pending": 18765
+        }
+      ],
       "lines": [
         {
           "message": 54653,
@@ -131673,9 +131680,74 @@
               "criterion": "Qa=2489&Qo>18978&Qo<18980&Ue=-2489120&PO!29172&Ue!-2489122"
             }
           ]
+        },
+        {
+          "message": 51838,
+          "choices": [
+            {
+              "reply": 69610,
+              "quest": 2477,
+              "next": 51839,
+              "afterObjective": 18764,
+              "beforeObjective": 18765
+            }
+          ]
+        },
+        {
+          "message": 51839,
+          "choices": [
+            {
+              "reply": 69609,
+              "quest": 2477,
+              "next": 51840,
+              "afterObjective": 18764,
+              "beforeObjective": 18765
+            }
+          ]
+        },
+        {
+          "message": 51840,
+          "choices": [
+            {
+              "reply": 69608,
+              "quest": 2477,
+              "next": 51841,
+              "afterObjective": 18764,
+              "beforeObjective": 18765,
+              "gives": 27716,
+              "criterion": "PO!27716"
+            },
+            {
+              "reply": 69608,
+              "quest": 2477,
+              "next": 51841,
+              "afterObjective": 18764,
+              "beforeObjective": 18765,
+              "criterion": "PO=27716"
+            }
+          ]
+        },
+        {
+          "message": 51841,
+          "choices": [
+            {
+              "reply": 69607,
+              "quest": 2477,
+              "afterObjective": 18764,
+              "beforeObjective": 18765,
+              "completes": 18765,
+              "params": [
+                [
+                  30,
+                  18765
+                ]
+              ],
+              "holds": 27716
+            }
+          ]
         }
       ],
-      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     },
     {
       "npc": 7194,
@@ -134654,6 +134726,10 @@
       "opening": 51524,
       "openings": [
         {
+          "canStart": 2477,
+          "message": 51524
+        },
+        {
           "quest": 2474,
           "message": 51524,
           "objective": 18750,
@@ -134703,6 +134779,12 @@
               "next": 51703,
               "afterObjective": 18750,
               "beforeObjective": 18762
+            },
+            {
+              "reply": 69581,
+              "next": 51818,
+              "beforeQuest": 2477,
+              "criterion": "Qf=2475"
             }
           ]
         },
@@ -134883,9 +134965,37 @@
               ]
             }
           ]
+        },
+        {
+          "message": 51818,
+          "choices": [
+            {
+              "reply": 69580,
+              "next": 51819,
+              "beforeQuest": 2477,
+              "criterion": "Qf=2475"
+            }
+          ]
+        },
+        {
+          "message": 51819,
+          "choices": [
+            {
+              "reply": 69579,
+              "startsQuest": 2477,
+              "params": [
+                [
+                  34,
+                  2477
+                ]
+              ],
+              "beforeQuest": 2477,
+              "criterion": "Qf=2475"
+            }
+          ]
         }
       ],
-      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+      "why": "Quest2471 native quest/objective/reward and NPC message/reply IDs. Edges, native-item timer assignment and NPC cells are reconstructed from native semantics; no played claim. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     },
     {
       "npc": 6843,
@@ -135508,6 +135618,11 @@
       "opening": 51562,
       "openings": [
         {
+          "quest": 2477,
+          "message": 51562,
+          "pending": 18763
+        },
+        {
           "quest": 2474,
           "message": 51562,
           "objective": 18746,
@@ -135544,6 +135659,13 @@
               "next": 51708,
               "afterObjective": 18746,
               "beforeObjective": 18747
+            },
+            {
+              "reply": 69600,
+              "quest": 2477,
+              "next": 51825,
+              "beforeObjective": 18763,
+              "holds": 27618
             }
           ]
         },
@@ -135782,9 +135904,102 @@
               "reply": 69193
             }
           ]
+        },
+        {
+          "message": 51825,
+          "choices": [
+            {
+              "reply": 69599,
+              "quest": 2477,
+              "next": 51826,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51826,
+          "choices": [
+            {
+              "reply": 69598,
+              "quest": 2477,
+              "next": 51827,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51827,
+          "choices": [
+            {
+              "reply": 69597,
+              "quest": 2477,
+              "next": 51828,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51828,
+          "choices": [
+            {
+              "reply": 69596,
+              "quest": 2477,
+              "next": 51829,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51829,
+          "choices": [
+            {
+              "reply": 69595,
+              "quest": 2477,
+              "next": 51830,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51830,
+          "choices": [
+            {
+              "reply": 69594,
+              "quest": 2477,
+              "next": 51831,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51831,
+          "choices": [
+            {
+              "reply": 69593,
+              "quest": 2477,
+              "beforeObjective": 18763,
+              "completes": 18763,
+              "params": [
+                [
+                  30,
+                  18763
+                ]
+              ],
+              "holds": 27618
+            },
+            {
+              "reply": 69193
+            }
+          ]
         }
       ],
-      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+      "why": "Quest2472 native quest/objective/reward and NPC text IDs. Dialogue edges, encounter triggers, objective bindings and supplemental cells are reconstructed; no official transition capture or native play claimed. Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     },
     {
       "npc": 6878,
@@ -136813,6 +137028,11 @@
       "opening": 51545,
       "openings": [
         {
+          "quest": 2477,
+          "message": 51545,
+          "pending": 18763
+        },
+        {
           "quest": 2474,
           "message": 51707,
           "objective": 18759,
@@ -136830,6 +137050,12 @@
               "afterObjective": 18759,
               "beforeObjective": 18742,
               "criterion": "POE27626,1"
+            },
+            {
+              "reply": 69592,
+              "quest": 2477,
+              "next": 51820,
+              "beforeObjective": 18763
             }
           ]
         },
@@ -136845,9 +137071,33 @@
               "teleport": 225185794
             }
           ]
+        },
+        {
+          "message": 51820,
+          "choices": [
+            {
+              "reply": 69591,
+              "quest": 2477,
+              "next": 51821,
+              "beforeObjective": 18763,
+              "holds": 27618
+            }
+          ]
+        },
+        {
+          "message": 51821,
+          "choices": [
+            {
+              "reply": 69590,
+              "quest": 2477,
+              "beforeObjective": 18763,
+              "holds": 27618,
+              "teleport": 225185794
+            }
+          ]
         }
       ],
-      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions."
+      "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     },
     {
       "npc": 6850,
@@ -138865,6 +139115,471 @@
         }
       ],
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
+    },
+    {
+      "npc": 6919,
+      "map": 225185794,
+      "opening": 51832,
+      "openings": [
+        {
+          "quest": 2477,
+          "message": 51832,
+          "objective": 18763,
+          "pending": 18764
+        }
+      ],
+      "lines": [
+        {
+          "message": 51832,
+          "choices": [
+            {
+              "reply": 69606,
+              "quest": 2477,
+              "next": 51833,
+              "afterObjective": 18763,
+              "beforeObjective": 18764
+            }
+          ]
+        },
+        {
+          "message": 51833,
+          "choices": [
+            {
+              "reply": 69605,
+              "quest": 2477,
+              "next": 51834,
+              "afterObjective": 18763,
+              "beforeObjective": 18764
+            }
+          ]
+        },
+        {
+          "message": 51834,
+          "choices": [
+            {
+              "reply": 69604,
+              "quest": 2477,
+              "next": 51835,
+              "afterObjective": 18763,
+              "beforeObjective": 18764
+            }
+          ]
+        },
+        {
+          "message": 51835,
+          "choices": [
+            {
+              "reply": 69603,
+              "quest": 2477,
+              "next": 51836,
+              "afterObjective": 18763,
+              "beforeObjective": 18764
+            }
+          ]
+        },
+        {
+          "message": 51836,
+          "choices": [
+            {
+              "reply": 69602,
+              "quest": 2477,
+              "next": 51837,
+              "afterObjective": 18763,
+              "beforeObjective": 18764
+            }
+          ]
+        },
+        {
+          "message": 51837,
+          "choices": [
+            {
+              "reply": 69601,
+              "quest": 2477,
+              "afterObjective": 18763,
+              "beforeObjective": 18764,
+              "completes": 18764,
+              "params": [
+                [
+                  30,
+                  18764
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
+    },
+    {
+      "npc": 6918,
+      "map": 227279878,
+      "opening": 51842,
+      "openings": [
+        {
+          "quest": 2477,
+          "message": 51842,
+          "objective": 18775,
+          "pending": 18776
+        },
+        {
+          "quest": 2477,
+          "message": 51842,
+          "objective": 18779,
+          "pending": 18775
+        }
+      ],
+      "lines": [
+        {
+          "message": 51842,
+          "choices": [
+            {
+              "reply": 69611,
+              "quest": 2477,
+              "next": 51844,
+              "afterObjective": 18779,
+              "beforeObjective": 18775,
+              "criterion": "PO=27403&PO=27397&PO=27401&PO=27400&PO=27399&PO=27398&PO>16387,6&PO>27621,6",
+              "completesAll": [
+                18767,
+                18768,
+                18769,
+                18770,
+                18771,
+                18772,
+                18773,
+                18774
+              ],
+              "params": [
+                [
+                  30,
+                  18767
+                ],
+                [
+                  30,
+                  18768
+                ],
+                [
+                  30,
+                  18769
+                ],
+                [
+                  30,
+                  18770
+                ],
+                [
+                  30,
+                  18771
+                ],
+                [
+                  30,
+                  18772
+                ],
+                [
+                  30,
+                  18773
+                ],
+                [
+                  30,
+                  18774
+                ]
+              ]
+            },
+            {
+              "reply": 69613,
+              "quest": 2477,
+              "next": 51843,
+              "afterObjective": 18779,
+              "beforeObjective": 18775,
+              "criterion": "(PO!27403|PO!27397|PO!27401|PO!27400|PO!27399|PO!27398|PO<16387,7|PO<27621,7)"
+            },
+            {
+              "reply": 69617,
+              "quest": 2477,
+              "next": 51846,
+              "afterObjective": 18775,
+              "beforeObjective": 18776,
+              "holds": 27714
+            }
+          ]
+        },
+        {
+          "message": 51843,
+          "choices": [
+            {
+              "reply": 69633,
+              "quest": 2477,
+              "afterObjective": 18779,
+              "beforeObjective": 18775
+            }
+          ]
+        },
+        {
+          "message": 51844,
+          "choices": [
+            {
+              "reply": 69612,
+              "quest": 2477,
+              "afterObjective": 18774,
+              "beforeObjective": 18775
+            }
+          ]
+        },
+        {
+          "message": 51846,
+          "choices": [
+            {
+              "reply": 69616,
+              "quest": 2477,
+              "next": 51847,
+              "afterObjective": 18775,
+              "beforeObjective": 18776,
+              "holds": 27714
+            }
+          ]
+        },
+        {
+          "message": 51847,
+          "choices": [
+            {
+              "reply": 69615,
+              "quest": 2477,
+              "next": 51848,
+              "afterObjective": 18775,
+              "beforeObjective": 18776,
+              "holds": 27714
+            }
+          ]
+        },
+        {
+          "message": 51848,
+          "choices": [
+            {
+              "reply": 69614,
+              "quest": 2477,
+              "afterObjective": 18775,
+              "beforeObjective": 18776,
+              "completes": 18776,
+              "params": [
+                [
+                  30,
+                  18776
+                ]
+              ],
+              "holds": 27714
+            }
+          ]
+        }
+      ],
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
+    },
+    {
+      "npc": 6921,
+      "map": 227281156,
+      "opening": 51849,
+      "openings": [
+        {
+          "quest": 2477,
+          "message": 51849,
+          "objective": 18776,
+          "pending": 18777
+        }
+      ],
+      "lines": [
+        {
+          "message": 51849,
+          "choices": [
+            {
+              "reply": 69620,
+              "quest": 2477,
+              "next": 51850,
+              "afterObjective": 18776,
+              "beforeObjective": 18777,
+              "holds": 27714
+            }
+          ]
+        },
+        {
+          "message": 51850,
+          "choices": [
+            {
+              "reply": 69619,
+              "quest": 2477,
+              "next": 51851,
+              "afterObjective": 18776,
+              "beforeObjective": 18777,
+              "holds": 27714
+            }
+          ]
+        },
+        {
+          "message": 51851,
+          "choices": [
+            {
+              "reply": 69618,
+              "quest": 2477,
+              "afterObjective": 18776,
+              "beforeObjective": 18777,
+              "completes": 18777,
+              "params": [
+                [
+                  30,
+                  18777
+                ]
+              ],
+              "holds": 27714
+            }
+          ]
+        }
+      ],
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
+    },
+    {
+      "npc": 6917,
+      "map": 227281156,
+      "opening": 51852,
+      "openings": [
+        {
+          "quest": 2477,
+          "message": 51852,
+          "objective": 18777,
+          "pending": 18778
+        },
+        {
+          "after": 2477,
+          "criterion": "HA=102",
+          "message": 52156
+        },
+        {
+          "after": 2477,
+          "criterion": "HA!102",
+          "message": 51852
+        }
+      ],
+      "lines": [
+        {
+          "message": 51852,
+          "choices": [
+            {
+              "reply": 69623,
+              "quest": 2477,
+              "next": 51853,
+              "afterObjective": 18777,
+              "beforeObjective": 18778,
+              "holds": 27714,
+              "criterion": "HA!102"
+            },
+            {
+              "reply": 69623,
+              "next": 51853,
+              "afterQuest": true,
+              "holds": 27714,
+              "criterion": "HA!102",
+              "quest": 2477
+            },
+            {
+              "reply": 69624,
+              "next": 51855,
+              "afterQuest": true,
+              "criterion": "HA!102&PO!27714",
+              "quest": 2477
+            }
+          ]
+        },
+        {
+          "message": 51853,
+          "choices": [
+            {
+              "reply": 69622,
+              "quest": 2477,
+              "next": 51854,
+              "afterObjective": 18777,
+              "beforeObjective": 18778,
+              "holds": 27714,
+              "criterion": "HA!102"
+            },
+            {
+              "reply": 69622,
+              "next": 51854,
+              "afterQuest": true,
+              "holds": 27714,
+              "criterion": "HA!102",
+              "quest": 2477
+            }
+          ]
+        },
+        {
+          "message": 51854,
+          "choices": [
+            {
+              "reply": 69943,
+              "quest": 2477,
+              "next": 52156,
+              "afterObjective": 18777,
+              "beforeObjective": 18778,
+              "completes": 18778,
+              "params": [
+                [
+                  30,
+                  18778
+                ]
+              ],
+              "holds": 27714,
+              "takes": 27714,
+              "takesCount": 1,
+              "givesAlteration": 102,
+              "criterion": "HA!102"
+            },
+            {
+              "reply": 69943,
+              "next": 52156,
+              "afterQuest": true,
+              "holds": 27714,
+              "takes": 27714,
+              "takesCount": 1,
+              "givesAlteration": 102,
+              "criterion": "HA!102",
+              "quest": 2477
+            }
+          ]
+        },
+        {
+          "message": 52156,
+          "choices": [
+            {
+              "reply": 69944,
+              "afterQuest": true,
+              "criterion": "HA=102",
+              "quest": 2477
+            },
+            {
+              "reply": 69945,
+              "afterQuest": true,
+              "criterion": "HA=102",
+              "teleport": 227280130,
+              "quest": 2477
+            }
+          ]
+        },
+        {
+          "message": 51855,
+          "choices": [
+            {
+              "reply": 69625,
+              "afterQuest": true,
+              "quest": 2477
+            }
+          ]
+        },
+        {
+          "message": 52473,
+          "choices": [
+            {
+              "reply": 70282
+            }
+          ]
+        }
+      ],
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     }
   ]
 }

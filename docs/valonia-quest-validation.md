@@ -2,6 +2,75 @@
 
 Latest update: 11 December 2026. Displayed times use Europe/Paris.
 
+**New native validation: 2477 (+1). Valonia 11/16 (69%); project 894/1976 (45.2%).**
+
+Pour que la flamme vacille completes its sixteen native objectives. Completion is 2026-12-11T05:17:10.118187+01:00. The final reward is **1312499 XP and 21990 kamas**. The repeated native dialogue at 2026-12-11T05:17:33.162774+01:00 changes neither amount. The flower handover also grants native alteration 102 with one victory remaining.
+
+## Manual, components and native crafting
+
+The offer requires completed quest 2475 and follows step 3134. The objective order is 18763, 18764, 18765, 18779, then 18767 through 18778. Conversations, reading and crafting retain their separate prerequisites. The native manual is item 27716 and opens document 661. Its original inventory UID remains present after reading; the read objective follows objective 18765.
+
+The component check requires the eight exact recipe quantities before the story can proceed to crafting. Each of the eight native ShowItems objectives retains its own item and quantity requirement in the reply binding, with explicit non-consumption. No map override or test exception is introduced. The actual recipe produces one item 27714 through native skill 412 at anvil element 529578, map 227279878. The recipe consumes:
+
+| Item | Quantity consumed |
+|---:|---:|
+| 27403 | 1 |
+| 27397 | 1 |
+| 27401 | 1 |
+| 27400 | 1 |
+| 27399 | 1 |
+| 27398 | 1 |
+| 27621 | 7 |
+| 16387 | 7 |
+
+The audit observes the native crafting request and result, the inventory changes, and the bench closing. Objective 18775 follows the close, as the unchanged V11 crafting handler requires. Producing the flower alone is not treated as an earlier objective-completion packet. The subsequent conversations validate the remaining steps before the final exchange.
+
+The final reply 69943 removes one flower and grants alteration 102. Completion awards reward 7002 once. A fresh repeated dialogue cannot pay the quest reward again. The exact native deltas, document and crafting evidence, alteration lifetime and replay result are retained in the sanitized proof.
+
+## Material preparation and scope
+
+The native run uses seven ordinary Cendrepierre items supplied by an explicitly declared administrative item fixture before quest acceptance. This preparation changes neither profession nor quest progress. It does not validate level 180 mining. The independent proof records the actual Belladone-related material provenance separately, and does not infer a collection route for any ingredient whose acquisition was not observed.
+
+The separate resource restoration declares twenty public Cendrepierre nodes and excludes the GM placement. Its content change, access checks and reload evidence remain a separate publication with no additional quest count. This quest commit contains no gatherables change.
+
+## Independent verification
+
+The real client route is audited independently against the retained NativeRun events and original packet capture, through all sixteen objectives, native crafting, item transfers, final reward and repeated dialogue. The observed runtime remains the frozen V11 executable. The concurrent local weapon-owner Source edit is distinct from that runtime and is not included in this content publication.
+
+The four complete public JSON files pass loading by the actual V11 assemblies. The same 27 cases were re-run on the exact current public projection after preserving the previously published Selma branch and the external Pandala README update. Twenty-seven additional scenarios invoke the actual manual, crafting and NPC handlers on isolated QA database copies: ten component-presentation cases covering each short quantity, complete stock and a missing reading prerequisite; reading before and after the prerequisite; each of eight missing ingredients; complete crafting and crafting before component validation; first flower handover, missing flower, already blessed and inactive states; and completed-quest renewal. They verify exact consumption, native document and alteration messages, one-victory persistence, and absence of repeated payout.
+
+The completed-quest dialogue correction retains seven explicit boolean afterQuest guards and quest 2477 attribution. Fifty-six existing filter checks reproduce the previous numeric-afterQuest problem and validate the corrected active/inactive/finished cases. These checks are counted separately from the twenty-seven handler scenarios.
+
+The three existing repository tests for reachable quest/fight dialogue and preservation of played content passed on the reviewed selected-content projection with its 71 proposed selectors. Those quest rows and selectors are carried unchanged onto the current parent; these three tests are not claimed as a fresh run on that parent. The existing native binding-preservation test also passes after reproducing its precise failure on the earlier eight missing item requirements; its rules remain unchanged. The proposed locks add 71 selectors for this quest and preserve every earlier selector. The existing test assembly is reused; no global build or full-suite rerun is claimed. Initial isolated fixture setup and assertion failures remain archived alongside the final passing handler evidence.
+
+Publication selects four content JSON files, the played-row locks, this report, sanitized proof metadata and the README counters. The actual public parent is 35e91405148607e60c1f0cccf703bb5e582bdd59; every content preimage is checked before constructing and publishing this bundle. Earlier shared NPC branches and all prior reports are retained.
+
+## Retained native audit qualifications
+
+The accepted quest predates the separately published Selma return-transport repair. The original content contract, pre-repair checkpoint and packet prefix are preserved. A separate audited phase pins the two exact NPC deltas, the native reload request and acknowledgement, unchanged quest/inventory/XP/kamas state, and the actual return crossing. The phase does not reset or replace the accepted quest. The existing Bastion exit through Barberyl is observed separately.
+
+The actual crafting menu displays the exact native label "Fleur de Cendrepierre [27714]". A separate pilot adapter accepts that label as well as the original unadorned name; the recipe, request, ready/result, item consumption and bench-close checks remain unchanged. The original driver and failed selector lookup remain archived.
+
+The first final audit rejected an additional client chat packet. The preserved capture contains exactly the reviewed Selma reload and one ordinary message, "A?e !", at 04:39:14.453 Europe/Paris on the gallery map. Its native echo, frozen handler dispatch and unchanged quest/inventory/XP/kamas state are checked independently. The originating UI gesture is not established. The final auditor permits only those exact observed bytes within their retained bounds and rejects any third chat packet, different text or state change. It does not relax the general rejection of unreviewed administrative commands; the original strict failure is preserved.
+
+## Limits retained
+
+This successful route uses a boosted test character. Normal-level balance, party credit, defeat/retry, reconnection and unplayed alternative branches are not implied by this completion. Supplemental NPC placement and some dialogue connections are authored reconstructions, not captures of exact official positions. Exact official face-cell refusal behavior is not established by this route.
+
+Native alteration 102 has a one-victory lifetime and a map criterion. The unchanged generic V11 victory countdown does not by itself establish official expiration behavior outside that map. This quest validation does not claim completion of the Cire combat or official equivalence of the cave's entrance and return semantics.
+
+The [sanitized proof manifest](proofs/valonia-2477-20261211.json) contains the measured reward, material preparation, document, craft and blessing results, exact test scopes and evidence hashes. Private account, character, machine and connection identifiers are omitted.
+
+---
+
+## Preserved earlier validation reports
+
+The preceding reports retain their original counts and limitations verbatim.
+
+# Valonia native quest validation
+
+Latest update: 11 December 2026. Displayed times use Europe/Paris.
+
 **New native validation: 2475 (+1). Valonia 10/16 (62%); project 892/1976 (45.1%).**
 
 La sorciere exilee completes its twenty-two native objectives, five scripted encounters and five ordinary dungeon 140 rooms. Completion is 2026-12-11T03:53:42.177930+01:00. The final Gidrud reward is **5249999 XP, 87960 kamas and item 27401 x5**. The repeated native dialogue at 2026-12-11T03:53:57.507230+01:00 changes none of those values.
