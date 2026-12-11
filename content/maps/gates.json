@@ -192,6 +192,15 @@
       "openSeconds": 60,
       "drawsState": false,
       "why": "Albert Pess's cellar [-80,-45] for «Los monólogos de la vacuna» (615): Dofus pour les noobs («Les monologues du vaccin»): «Il faudra vous faire aider de 3 personnes qui devront se placer comme ci-dessous. Vous pourrez alors passer de l'autre côté de la grille pour affronter la bête.» The guide's screenshot shows three characters and the player on the four lighter slabs (368, 370, 397 and 413 by the cell drawing of the map); the grille is the diagonal of cells the client's data leaves unwalkable (327, 342, 356, 371, 385) and the pen behind it is every walkable cell that cannot be reached from the stairs without crossing it. INFERRED: the cell mapping of the screenshot, the 60 s window and the put-back cell 369."
+    },
+    {
+      "map": 168165888,
+      "elements": [535715],
+      "obstacles": [],
+      "plates": [275],
+      "openSeconds": 30,
+      "drawsState": false,
+      "why": "«Et l'emmental ?» (676,Dofus pour les noobs (Et l'emmental ?)): «Placez un ami sur la case bleue (a gauche du petit rocher sortant du sol). Placez-vous sur la case devant la paroi avec une plante grimpante, la case en rouge. Puis cliquez sur la plante pour descendre»: the friend's plate is 275 (SE of the red cell 261, left of the rock) and the plant is 535715 on cell 274 (gfx 400780). The passage itself refuses while nobody stands on the plate (the Kralamoure's pattern); thirty seconds open is INFERRED."
     }
   ]
 }

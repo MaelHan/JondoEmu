@@ -19387,6 +19387,18 @@
    "afterObjectives": [3898],
    "anyOrder": true,
    "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54169940; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
+  },
+    {
+   "objective": 4161,
+   "quest": 676,
+   "kind": "walk",
+   "map": 168165888,
+   "cells": [481],
+   "afterObjectives": [4160],
+   "requires": [{"item": 1463, "count": 1}],
+   "spends": true,
+   "gives": [{"item": 11845, "count": 1}],
+   "why": "«Consigue la brisa cuadramental» (885704): «Il ne vous reste plus qu'a vous placer sur la croix dessinee au sol» with the Element Flask (1463) -> the Quadramental Breeze Potion (11845, «0 pod», its text: the breeze captured with the flask). Dofus pour les noobs (Et l'emmental ?). INFERRED: the cross is cell 481 (the guide's screenshot, X cell below the tree); the flask is spent."
   }
   ]
 }

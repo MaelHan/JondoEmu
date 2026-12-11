@@ -109,9 +109,15 @@ namespace Jondo.Unity.Server.Bots
         {
             if (session.State.MapId != post.Map)
             {
+                int landing;
                 using (await session.EnterTurnAsync())
                 using (SessionContext.Push(session))
+                {
                     await TeleportHandler.ToMapAsync(session, post.Map, post.Cell);
+                    if (session.State.MapId != post.Map) return;
+                    landing = session.State.CellId;
+                }
+                await PlateGates.SteppedAsync(post.Map, landing);
                 return;
             }
             if (session.State.CellId != post.Cell) await WalkToAsync(session, post.Cell, stop);
