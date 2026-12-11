@@ -4395,6 +4395,9 @@
   "691": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":59,"bossRoom":62919680,"room":62920704}
   ],
+  "693": [
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":61,"bossRoom":62135816,"room":62136840}
+  ],
   "695": [
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":8672,"startsQuest":694},
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14038,"reply":16260,"startsQuest":695},

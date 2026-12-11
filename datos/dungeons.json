@@ -1867,6 +1867,7 @@
   "autoGroup": 1
  },
  "61": {
+  "admissionQuest": 693,
   "name": "Antecámara de los Golosotes",
   "minLevel": 180,
   "optimalLevel": 190,
