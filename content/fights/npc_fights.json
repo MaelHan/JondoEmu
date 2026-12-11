@@ -36,6 +36,7 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 6066, "map": 206045700, "reply": 57850, "solo": true, "criterion": "Qa=2189&Qo>17104&Qo<17105&Pn!1", "monsters": [{"monster": 6584, "grade": 0}]},
     {"npc": 6039, "map": 204997632, "reply": 57051, "criterion": "Qa=2158&Qo>16959&Qo<16960", "allies": [{"monster": 6620, "grade": 0}], "monsters": [{"monster": 6505, "grade": 0}, {"monster": 6278, "grade": 0}, {"monster": 6279, "grade": 0}, {"monster": 6280, "grade": 0}]},
     {"npc": 5942, "map": 211289090, "reply": 57070, "criterion": "Qa=2158&Qo>16962&Qo<16963", "solo": true, "allies": [{"monster": 6307, "grade": 0}], "monsters": [{"monster": 6498, "grade": 0}]},
     {"npc": 5718, "map": 207621130, "reply": 56998, "solo": true, "criterion": "Qa=2158&Qo=16954&Ue=-2158110", "monsters": [{"monster": 6307, "grade": 0}], "allies": [{"monster": 6308, "grade": 0}]},
