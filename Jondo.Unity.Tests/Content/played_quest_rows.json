@@ -6186,6 +6186,9 @@
   "1312": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":67,"bossRoom":110101506,"room":110102530}
   ],
+  "1314": [
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":69,"bossRoom":109840899,"room":109841923}
+  ],
   "1316": [
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16951},
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16953},
