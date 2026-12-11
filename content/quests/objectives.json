@@ -19122,6 +19122,209 @@
    "elements": [{"map": 194905088, "element": 516269}],
    "afterObjectives": [14262],
    "why": "«Trata de atravesar de nuevo las puertas del reino de los Martillelo» (757512): the gate now opens (Dofus pour les noobs («Frappez, ami, et entrez»))."
+  },
+  {
+    "quest": 2482,
+    "objective": 18816,
+    "kind": "reply",
+    "anyOrder": true,
+    "npc": 6951,
+    "map": 224658181,
+    "replies": [
+      69814
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18819,
+    "kind": "reply",
+    "anyOrder": true,
+    "npc": 6951,
+    "map": 224658181,
+    "replies": [
+      69818
+    ],
+    "afterObjectives": [
+      18816
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit.",
+    "requires": [
+      {
+        "item": 27745,
+        "count": 1
+      }
+    ],
+    "spends": true
+  },
+  {
+    "quest": 2482,
+    "objective": 18818,
+    "kind": "enter",
+    "anyOrder": true,
+    "map": 224790533,
+    "requires": [
+      {
+        "item": 27751,
+        "count": 1
+      }
+    ],
+    "spends": true,
+    "afterObjectives": [
+      18819
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18817,
+    "kind": "reply",
+    "anyOrder": true,
+    "npc": 6950,
+    "map": 224789506,
+    "replies": [
+      69822
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18820,
+    "kind": "beat",
+    "anyOrder": true,
+    "map": 224789506,
+    "npc": 6950,
+    "monster": 7299,
+    "afterObjectives": [
+      18817
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18823,
+    "kind": "click",
+    "anyOrder": true,
+    "map": 224788995,
+    "elements": [
+      {
+        "map": 224788995,
+        "element": 529510
+      }
+    ],
+    "stayOnMap": true,
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18827,
+    "kind": "reply",
+    "anyOrder": true,
+    "map": 224790533,
+    "npc": 6954,
+    "replies": [
+      69804
+    ],
+    "afterObjectives": [
+      18823
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18825,
+    "kind": "order",
+    "anyOrder": true,
+    "map": 224790533,
+    "afterObjectives": [
+      18827
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18826,
+    "kind": "click",
+    "anyOrder": true,
+    "map": 224788995,
+    "elements": [
+      {
+        "map": 224788995,
+        "element": 529510
+      }
+    ],
+    "stayOnMap": true,
+    "requires": [
+      {
+        "item": 27746,
+        "count": 1
+      }
+    ],
+    "spends": true,
+    "showsNpc": 6953,
+    "afterObjectives": [
+      18825
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18828,
+    "kind": "reply",
+    "anyOrder": true,
+    "map": 224788995,
+    "npc": 6953,
+    "replies": [
+      69824
+    ],
+    "afterObjectives": [
+      18826
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18829,
+    "kind": "enter",
+    "anyOrder": true,
+    "map": 224790533,
+    "requires": [
+      {
+        "item": 27750,
+        "count": 1
+      }
+    ],
+    "spends": true,
+    "afterObjectives": [
+      18828
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "quest": 2482,
+    "objective": 18830,
+    "kind": "reply",
+    "anyOrder": false,
+    "map": 224790533,
+    "npc": 6954,
+    "replies": [
+      69808,
+      69809
+    ],
+    "afterObjectives": [
+      18816,
+      18819,
+      18818,
+      18817,
+      18820,
+      18823,
+      18827,
+      18825,
+      18826,
+      18828,
+      18829
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
   }
   ]
 }

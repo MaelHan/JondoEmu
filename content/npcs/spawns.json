@@ -14906,7 +14906,7 @@
     {
       "npc": 6884,
       "map": 224790533,
-      "cell": 356,
+      "cell": 240,
       "orientation": 3,
       "criterion": "",
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit."
@@ -15220,6 +15220,84 @@
       "orientation": 1,
       "why": "Second Rompehielos taponano (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
     },
-    {"map": 54790159, "npc": 1365, "cell": 346, "orientation": 1, "why": "Chuck is by the tables in the tavern main room and offers the cellar visit."}
+    {"map": 54790159, "npc": 1365, "cell": 346, "orientation": 1, "why": "Chuck is by the tables in the tavern main room and offers the cellar visit."},
+    {
+      "map": 224790533,
+      "npc": 6954,
+      "cell": 395,
+      "orientation": 1,
+      "criterion": "PL>179&Qf!2482",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224658181,
+      "npc": 6951,
+      "cell": 344,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo<18819",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224658181,
+      "npc": 6952,
+      "cell": 344,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18819&Qo<18818&PO!27751",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224790533,
+      "npc": 6952,
+      "cell": 329,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18818",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224789506,
+      "npc": 6950,
+      "cell": 288,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo<18820",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224790533,
+      "npc": 6950,
+      "cell": 318,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18820",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224789506,
+      "npc": 6955,
+      "cell": 343,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18817&Qo<18820",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224788995,
+      "npc": 6953,
+      "cell": 287,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18826&Qo<18829&PO!27750",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224790533,
+      "npc": 6953,
+      "cell": 328,
+      "orientation": 1,
+      "criterion": "Qa=2482&Qo>18829",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Cell reconstructed on a native walkable cell; not an official NPC capture."
+    },
+    {
+      "map": 224790533,
+      "npc": 6954,
+      "cell": 315,
+      "remove": true
+    }
   ]
 }

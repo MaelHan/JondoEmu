@@ -4491,6 +4491,216 @@
     { "npc": 4509, "map": 194772996, "reply": 38474,
       "monsters": [ { "monster": 5347, "grade": 0 }, { "monster": 5347, "grade": 0 } ],
       "criterion": "Qa=2010&Qo>14258&Qo<14259",
-      "why": "«Un combat se lance contre 2 x Brise-glace nimbos... peut se faire a plusieurs» (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the grade (0)." }
+      "why": "«Un combat se lance contre 2 x Brise-glace nimbos... peut se faire a plusieurs» (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the grade (0)." },
+    {
+      "npc": 6950,
+      "map": 224789506,
+      "reply": 69821,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2482&Qo>18817&Qo<18820",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Eight Bourdards visible in guide screenshot10h55. Combat win alone validates18820."
+    },
+    {
+      "npc": 6955,
+      "map": 224789506,
+      "reply": 69812,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        },
+        {
+          "monster": 7299,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2482&Qo>18817&Qo<18820",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Native Bourdard NPC/reply supports retry after defeat without resetting objectives."
+    },
+    {
+      "map": 224790532,
+      "element": 529508,
+      "type": -1,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7300,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2482&Qo>18827&Qo<18825",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Native thorn image verified. Seven7301 plus one7300 from guide. Native item27748 drop only; the guide's50% click bonus and roughly300s respawn are NOT implemented by this candidate."
+    },
+    {
+      "map": 224790532,
+      "element": 529509,
+      "type": -1,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7300,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2482&Qo>18827&Qo<18825",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Native thorn image verified. Seven7301 plus one7300 from guide. Native item27748 drop only; the guide's50% click bonus and roughly300s respawn are NOT implemented by this candidate."
+    },
+    {
+      "map": 224790021,
+      "element": 529506,
+      "type": -1,
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 7300,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        },
+        {
+          "monster": 7301,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2482&Qo>18827&Qo<18825",
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Native thorn image verified. Seven7301 plus one7300 from guide. Native item27748 drop only; the guide's50% click bonus and roughly300s respawn are NOT implemented by this candidate."
+    }
   ]
 }

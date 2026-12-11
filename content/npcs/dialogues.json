@@ -139993,6 +139993,527 @@
         }
       ],
       "why": "Chuck takes visitors from the main room of the Frigostian Paradise Tavern into the cellar. The existing cellar dialogue continues to handle the postal quests."
-    }
+    },
+  {
+    "npc": 6954,
+    "map": 224790533,
+    "opening": 52032,
+    "lines": [
+      {
+        "message": 52032,
+        "choices": [
+          {
+            "reply": 69803,
+            "next": 52033,
+            "beforeQuest": 2482,
+            "criterion": "PL>179"
+          },
+          {
+            "reply": 69807,
+            "next": 52036,
+            "quest": 2482,
+            "afterObjective": 18823,
+            "beforeObjective": 18827
+          },
+          {
+            "reply": 69811,
+            "next": 52039,
+            "quest": 2482,
+            "afterObjectives": [
+              18816,
+              18819,
+              18818,
+              18817,
+              18820,
+              18823,
+              18827,
+              18825,
+              18826,
+              18828,
+              18829
+            ],
+            "beforeObjective": 18830
+          }
+        ]
+      },
+      {
+        "message": 52033,
+        "choices": [
+          {
+            "reply": 69802,
+            "next": 52034,
+            "beforeQuest": 2482,
+            "criterion": "PL>179"
+          }
+        ]
+      },
+      {
+        "message": 52034,
+        "choices": [
+          {
+            "reply": 69801,
+            "next": 52035,
+            "beforeQuest": 2482,
+            "criterion": "PL>179"
+          }
+        ]
+      },
+      {
+        "message": 52035,
+        "choices": [
+          {
+            "reply": 69800,
+            "startsQuest": 2482,
+            "beforeQuest": 2482,
+            "criterion": "PL>179",
+            "params": [
+              [
+                34,
+                2482
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52036,
+        "choices": [
+          {
+            "reply": 69806,
+            "next": 52037,
+            "quest": 2482,
+            "afterObjective": 18823,
+            "beforeObjective": 18827
+          }
+        ]
+      },
+      {
+        "message": 52037,
+        "choices": [
+          {
+            "reply": 69805,
+            "next": 52038,
+            "quest": 2482,
+            "afterObjective": 18823,
+            "beforeObjective": 18827
+          }
+        ]
+      },
+      {
+        "message": 52038,
+        "choices": [
+          {
+            "reply": 69804,
+            "quest": 2482,
+            "afterObjective": 18823,
+            "beforeObjective": 18827,
+            "completes": 18827,
+            "params": [
+              [
+                30,
+                18827
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52039,
+        "choices": [
+          {
+            "reply": 69810,
+            "next": 52040,
+            "quest": 2482,
+            "afterObjectives": [
+              18816,
+              18819,
+              18818,
+              18817,
+              18820,
+              18823,
+              18827,
+              18825,
+              18826,
+              18828,
+              18829
+            ],
+            "beforeObjective": 18830
+          }
+        ]
+      },
+      {
+        "message": 52040,
+        "choices": [
+          {
+            "reply": 69808,
+            "quest": 2482,
+            "afterObjectives": [
+              18816,
+              18819,
+              18818,
+              18817,
+              18820,
+              18823,
+              18827,
+              18825,
+              18826,
+              18828,
+              18829
+            ],
+            "beforeObjective": 18830,
+            "completes": 18830,
+            "criterion": "Qa!2477&Qf!2477",
+            "params": [
+              [
+                30,
+                18830
+              ]
+            ],
+            "leaves": true
+          },
+          {
+            "reply": 69809,
+            "quest": 2482,
+            "afterObjectives": [
+              18816,
+              18819,
+              18818,
+              18817,
+              18820,
+              18823,
+              18827,
+              18825,
+              18826,
+              18828,
+              18829
+            ],
+            "beforeObjective": 18830,
+            "completes": 18830,
+            "criterion": "Qa=2477|Qf=2477",
+            "params": [
+              [
+                30,
+                18830
+              ]
+            ],
+            "leaves": true
+          }
+        ]
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6951,
+    "map": 224658181,
+    "opening": 52042,
+    "openings": [
+      {
+        "quest": 2482,
+        "objective": 18819,
+        "pending": 18818,
+        "message": 52046
+      },
+      {
+        "quest": 2482,
+        "objective": 18816,
+        "pending": 18819,
+        "message": 52045
+      }
+    ],
+    "lines": [
+      {
+        "message": 52042,
+        "choices": [
+          {
+            "reply": 69816,
+            "next": 52043,
+            "quest": 2482,
+            "beforeObjective": 18816
+          }
+        ]
+      },
+      {
+        "message": 52043,
+        "choices": [
+          {
+            "reply": 69815,
+            "next": 52044,
+            "quest": 2482,
+            "beforeObjective": 18816
+          }
+        ]
+      },
+      {
+        "message": 52044,
+        "choices": [
+          {
+            "reply": 69814,
+            "next": 52045,
+            "quest": 2482,
+            "beforeObjective": 18816,
+            "completes": 18816,
+            "params": [
+              [
+                30,
+                18816
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52045,
+        "choices": [
+          {
+            "reply": 69818,
+            "next": 52046,
+            "quest": 2482,
+            "afterObjective": 18816,
+            "beforeObjective": 18819,
+            "completes": 18819,
+            "gives": 27751,
+            "params": [
+              [
+                30,
+                18819
+              ]
+            ]
+          },
+          {
+            "reply": 69813,
+            "quest": 2482,
+            "afterObjective": 18816,
+            "beforeObjective": 18819
+          }
+        ]
+      },
+      {
+        "message": 52046,
+        "choices": [
+          {
+            "reply": 69817,
+            "quest": 2482,
+            "afterObjective": 18819,
+            "beforeObjective": 18818,
+            "leaves": true
+          }
+        ]
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6952,
+    "map": 224658181,
+    "opening": 52047,
+    "lines": [
+      {
+        "message": 52047,
+        "choices": [
+          {
+            "reply": 69819,
+            "quest": 2482,
+            "afterObjective": 18819,
+            "beforeObjective": 18818,
+            "gives": 27751,
+            "criterion": "PO!27751",
+            "leaves": true
+          }
+        ]
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6952,
+    "map": 224790533,
+    "opening": 52047,
+    "lines": [
+      {
+        "message": 52047,
+        "choices": []
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6950,
+    "map": 224789506,
+    "opening": 52048,
+    "openings": [
+      {
+        "quest": 2482,
+        "objective": 18817,
+        "pending": 18820,
+        "message": 52050
+      }
+    ],
+    "lines": [
+      {
+        "message": 52048,
+        "choices": [
+          {
+            "reply": 69823,
+            "next": 52049,
+            "quest": 2482,
+            "beforeObjective": 18817
+          }
+        ]
+      },
+      {
+        "message": 52049,
+        "choices": [
+          {
+            "reply": 69822,
+            "next": 52050,
+            "quest": 2482,
+            "beforeObjective": 18817,
+            "completes": 18817,
+            "params": [
+              [
+                30,
+                18817
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 52050,
+        "choices": [
+          {
+            "reply": 69821,
+            "quest": 2482,
+            "afterObjective": 18817,
+            "beforeObjective": 18820
+          },
+          {
+            "reply": 69820,
+            "quest": 2482,
+            "afterObjective": 18817,
+            "beforeObjective": 18820
+          }
+        ]
+      },
+      {
+        "message": 52052,
+        "choices": []
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6950,
+    "map": 224790533,
+    "opening": 52052,
+    "lines": [
+      {
+        "message": 52052,
+        "choices": []
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6955,
+    "map": 224789506,
+    "opening": 52041,
+    "lines": [
+      {
+        "message": 52041,
+        "choices": [
+          {
+            "reply": 69812,
+            "quest": 2482,
+            "afterObjective": 18817,
+            "beforeObjective": 18820
+          }
+        ]
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6953,
+    "map": 224788995,
+    "opening": 52053,
+    "openings": [
+      {
+        "quest": 2482,
+        "objective": 18828,
+        "pending": 18829,
+        "message": 52055
+      }
+    ],
+    "lines": [
+      {
+        "message": 52053,
+        "choices": [
+          {
+            "reply": 69826,
+            "next": 52054,
+            "quest": 2482,
+            "afterObjective": 18826,
+            "beforeObjective": 18828
+          }
+        ]
+      },
+      {
+        "message": 52054,
+        "choices": [
+          {
+            "reply": 69825,
+            "next": 52055,
+            "quest": 2482,
+            "afterObjective": 18826,
+            "beforeObjective": 18828
+          }
+        ]
+      },
+      {
+        "message": 52055,
+        "choices": [
+          {
+            "reply": 69824,
+            "quest": 2482,
+            "afterObjective": 18826,
+            "beforeObjective": 18828,
+            "completes": 18828,
+            "gives": 27750,
+            "params": [
+              [
+                30,
+                18828
+              ]
+            ],
+            "leaves": true
+          },
+          {
+            "reply": 69827,
+            "quest": 2482,
+            "afterObjective": 18828,
+            "beforeObjective": 18829,
+            "gives": 27750,
+            "criterion": "PO!27750",
+            "leaves": true
+          }
+        ]
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  },
+  {
+    "npc": 6953,
+    "map": 224790533,
+    "opening": 52053,
+    "lines": [
+      {
+        "message": 52053,
+        "choices": []
+      }
+    ],
+    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+  }
   ]
 }
