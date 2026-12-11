@@ -21,6 +21,12 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+  {"objective": 16457, "quest": 2185, "kind": "click", "elements": [{"map": 205521411, "element": 519513}], "requires": [{"item": 7045, "count": 1}], "spends": true},
+  {"objective": 16458, "quest": 2185, "kind": "click", "elements": [{"map": 204999170, "element": 519618}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16457]},
+  {"objective": 16459, "quest": 2185, "kind": "click", "elements": [{"map": 207621132, "element": 519654}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16458]},
+  {"objective": 16460, "quest": 2185, "kind": "click", "elements": [{"map": 207620102, "element": 519643}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16459]},
+  {"objective": 16461, "quest": 2185, "kind": "click", "elements": [{"map": 209192199, "element": 519621}], "requires": [{"item": 7045, "count": 1}], "spends": true, "afterObjectives": [16460]},
+  {"objective": 16467, "quest": 2185, "kind": "beat", "monster": 6286, "map": 207622146, "afterObjectives": [16462, 16463, 16464, 16465, 16466]},
   {"objective": 15941, "quest": 2120, "kind": "click", "skillName": 85, "elements": [{"map": 202899464, "element": 538790}], "afterObjectives": [15940], "why": "«Atraviesa el arco de Vili» (821087): «Viajar en el tiempo» (SkillNamesDataRoot 85) on the Arch of Vili's zaap (content/interactives/ways.json), which takes the character to the Sanctuary of Last Hope. Dofus pour les noobs («Rêves translucides»): «Utilisez le zaap pour « Voyager dans le temps »»."},
   {"objective": 2669, "quest": 445, "kind": "order", "anyOrder": true, "why": "The three Corruptah Stone colors are independent recipes."},
   {"objective": 2670, "quest": 445, "kind": "order", "anyOrder": true},

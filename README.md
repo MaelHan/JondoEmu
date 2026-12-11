@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **58%** | 32/55 |
+| Pandala Island | `██████░░░░` **60%** | 33/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `███████░░░` **69%** | 11/16 |
-| **All quests** | **45.3%** | **895/1976** |
+| **All quests** | **45.3%** | **896/1976** |
+
+**Pandala Island (11 December 2026): 33/55 (60%).** Quest 2185 (Nikwa: Voie des cinq griffes) was accepted in the dojo and completed in the native client. The five meditation interactions used Pandaburg, five essences dropped in native fights, and the player defeated the five disciples before receiving 2,155,901 XP, 22,380 kamas and the Nikwa headband. The test used fast travel, prepared supplies, boosted combat statistics and the isolated server's loot bonus. The rank change follows the emulator's existing prerequisite handling.
 
 **Pandala Island (11 December 2026): 32/55 (58%).** Quest 2171 (Cent kamas pour un Kwapa) was accepted from the Akwadala notice in an isolated native client. Real combat victories credited all four sets of 25 monsters. The final reward was 3,971,945 XP and 20,000 kamas. The level 200 test character had boosted combat statistics, a prepared prerequisite, and test fast travel. The four counters were earned in combat.
 

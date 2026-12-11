@@ -17807,6 +17807,11 @@
         {
           "message": 41060,
           "choices": [
+            {"reply": 53478, "next": 41146, "criterion": "Qf=2184&PL>139&Qa!2185&Qf!2185"},
+            {"reply": 53612, "next": 41165, "quest": 2185, "criterion": "Qa=2185&Qo>16461&Qo<16486"},
+            {"reply": 53621, "next": 41177, "completesAll": [16462, 16463, 16464, 16465, 16466], "quest": 2185, "criterion": "Qa=2185&Qo>16486&Qo<16466&PO=23099&PO=23100&PO=23101&PO=23102&PO=23103"},
+            {"reply": 53622, "quest": 2185, "criterion": "Qa=2185&Qo>16462&Qo>16463&Qo>16464&Qo>16465&Qo>16466&Qo<16467"},
+            {"reply": 53625, "next": 41178, "quest": 2185, "criterion": "Qa=2185&Qo>16467&Qo<16468"},
             { "reply": 55136, "next": 42329, "quest": 222, "beforeObjective": 888 },
             { "reply": 55138, "next": 42335, "quest": 222, "afterObjective": 888 },
             { "reply": 54640, "quest": 2156, "criterion": "Qa=2156&Qo>16357&Qo<16358", "next": 41990 },
@@ -18376,7 +18381,29 @@
           "choices": [
             { "reply": 55236 }
           ]
-        }
+        },
+        {"message": 41146, "choices": [{"reply": 53597, "next": 41147}]},
+        {"message": 41147, "choices": [{"reply": 53596, "next": 41148}]},
+        {"message": 41148, "choices": [{"reply": 53595, "next": 41149}]},
+        {"message": 41149, "choices": [{"reply": 53594, "next": 41150}]},
+        {"message": 41150, "choices": [{"reply": 53593, "next": 41151}]},
+        {"message": 41151, "choices": [{"reply": 53592, "next": 41152}]},
+        {"message": 41152, "choices": [{"reply": 53591, "startsQuest": 2185}]},
+        {"message": 41165, "choices": [{"reply": 53611, "next": 41166}]},
+        {"message": 41166, "choices": [{"reply": 53610, "next": 41167}]},
+        {"message": 41167, "choices": [{"reply": 53609, "next": 41168}]},
+        {"message": 41168, "choices": [{"reply": 53608, "next": 41169}]},
+        {"message": 41169, "choices": [{"reply": 53607, "next": 41170}]},
+        {"message": 41170, "choices": [{"reply": 53615, "next": 41171}]},
+        {"message": 41171, "choices": [{"reply": 53618, "next": 41172}]},
+        {"message": 41172, "choices": [{"reply": 53617, "next": 41173}]},
+        {"message": 41173, "choices": [{"reply": 53616, "next": 41174}]},
+        {"message": 41174, "choices": [{"reply": 53615, "next": 41175}]},
+        {"message": 41175, "choices": [{"reply": 53619, "next": 41176}]},
+        {"message": 41176, "choices": [{"reply": 53614, "quest": 2185, "completes": 16486}]},
+        {"message": 41177, "choices": [{"reply": 53620}]},
+        {"message": 41178, "choices": [{"reply": 53624, "next": 41179, "quest": 2185, "completes": 16468}]},
+        {"message": 41179, "choices": [{"reply": 53623}]}
       ],
       "why": "The Pandawushu master in his dojo [20,-31]. «Suite Woyale» of Dofus pour les noobs: «mention the wabbit prince», serve a wabbit? they are weak (42329), the challenge, beat one of my most promising disciples (42333, «Prepararte para el duelo»: the Pandawushu disciple, 6380, level 50), «will you keep your side of the deal?», homage to your prince (42335). Pandawushu paths (2156): entrance exam 54640 -> 41990, quiz 41995-42000 (a wrong answer sulks 1440 min), 54641 = 16358; 54735 hands the papers = 16361; 54738 hands headband 23248 and outfit 23249 = 16697/16698. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs («Les voies du Pandawushu»). Correction (2156): the shaman certificate 23218 is kept by the sage, so only the practice attestation 23219 goes to the master (the 54735 reply). Correction (2156): the hand-over reply 54738 uses completesAll only, gated on the papers (16361) being done. Correction (2156): 54738 is a plain bring reply (completesAll 16697/16698), offered when the objective is revealed, as in other bring objectives. Correction (2156): 54738 hands both outfit pieces with completesAll only (no completes). Correction (2156): 54738 hands both outfit pieces again with completes 16698 plus completesAll. Final form (2156): 54738 is completesAll only; the bring objectives take the pieces themselves, so no takesAll. Rokwa 2181: 53474 -> 41061 -> 41062 (53481 starts it, 53480 hands the scroll 23220); 53491 starts the kata (41063-41072, a wrong gesture restarts it); 53505 = 16469; 53523 = 16472; 53521 -> duel 53519 (fight); 53530 -> 41098, 53531 = 16474. Pandawushu Rokwa (2181), Dofus pour les noobs («Rokwa : Voie du poing»); reply-to-line order INFERRED from the client's ids. Rokwa 2181: after a wrong answer to the apprentice question the master asks it again from 53522 (the client's «wait and see» reply) while 16473 is open. Gokwa 2182: 53475 -> 42363 ... 42369 (55173 starts it); 55180 shows the staff = 16764; 55187 -> 42373, 55181 starts the duel; 55185 -> 42370 -> 42371, 55183 = 16766. Pandawushu Gokwa (2182), Dofus pour les noobs («Gokwa : Voie du bâton»); reply-to-line order INFERRED from the client's ids. Yonkwa 2183: 53476 -> 41095 ... 41100 (53533 starts it; 42371 is the level-gate line as in the client); 53590 -> 41138 ... 41144 (53583 = 16485, the headband), 41145. Pandawushu Yonkwa (2183), Dofus pour les noobs («Yonkwa : Voie du sabre»); reply-to-line order INFERRED from the client's ids. Sankwa 2184: 53476 -> 42377 ... 42381 (55195 starts it); 55235 -> 42407 -> 42408 (55233 = 16707); 55239 -> 42409 -> 42410 (55237 = 16725, the headband) -> 42411. Pandawushu Sankwa (2184), Dofus pour les noobs («Sankwa : Voie du bouclier»); reply-to-line order INFERRED from the client's ids. Correction: the Sankwa entry reply is 53477 («Quiero examinarme del grado Sankwa»), not 53476."
     },
