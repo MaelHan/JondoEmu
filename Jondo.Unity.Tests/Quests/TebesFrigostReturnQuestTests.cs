@@ -58,6 +58,9 @@ namespace Jondo.Unity.Tests.Quests
                 await QuestEngine.OnMapEnteredAsync(pipe.Session,dungeon.FirstRoom,0);
                 Assert.True(log.Active(id));
                 var obj=QuestEngine.Book.Of(id)!.Steps[0].Objectives[0];
+                Assert.False(QuestHandler.MayClaimFromClient(id,obj.Id));
+                var previousKamas=pipe.Session.State.Kamas;
+                var previousExperience=pipe.Session.State.Experience;
                 if(obj.MapId!=0)
                     await QuestEngine.OnMapEnteredAsync(pipe.Session,obj.MapId,0);
                 Assert.False(log.Finished(id));
@@ -67,10 +70,19 @@ namespace Jondo.Unity.Tests.Quests
                 Assert.False(log.Finished(id));
                 await QuestWatcher.FightEndedAsync(pipe.Session,Fight(contract.Boss,bossDungeon.LastRoom,false),false);
                 Assert.False(log.Finished(id));
+                Assert.Equal(previousKamas,pipe.Session.State.Kamas);
+                Assert.Equal(previousExperience,pipe.Session.State.Experience);
                 await QuestWatcher.FightEndedAsync(pipe.Session,Fight(contract.Boss,bossDungeon.LastRoom,false),true);
                 Assert.True(log.Finished(id));
+                var rewardedKamas=pipe.Session.State.Kamas;
+                var rewardedExperience=pipe.Session.State.Experience;
+                Assert.True(rewardedKamas>previousKamas);
+                Assert.True(rewardedExperience>previousExperience);
+                await QuestWatcher.FightEndedAsync(pipe.Session,Fight(contract.Boss,bossDungeon.LastRoom,false),true);
                 await QuestEngine.OnMapEnteredAsync(pipe.Session,dungeon.FirstRoom,0);
                 Assert.True(log.Finished(id));
+                Assert.Equal(rewardedKamas,pipe.Session.State.Kamas);
+                Assert.Equal(rewardedExperience,pipe.Session.State.Experience);
             }
             finally{Clean();}
         }

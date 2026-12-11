@@ -40,7 +40,7 @@ namespace Jondo.Unity.Server.Handlers
 
             // Only an objective the client alone can know is done (QuestClaims): a fight, an item
             // handed over or anything else the server works out is not taken on its word.
-            if (!QuestClaims.ClientMayClaim(Quests.Book?.Objective(objectiveId), Quests.Bindings.Of(objectiveId)))
+            if (!MayClaimFromClient(questId, objectiveId))
             {
                 Console.WriteLine($"[Quest] {SessionContext.State.CharacterName} claimed objective {objectiveId} " +
                                   $"of quest {questId}, which the client cannot finish. Ignored.");
@@ -49,6 +49,12 @@ namespace Jondo.Unity.Server.Handlers
 
             await Quests.TickAsync(session, questId, objectiveId);
         }
+
+        // The Frigost return quests are advanced by the dungeon victory handler. Some of their
+        // catalogue objectives are free text, even though the server can verify their completion.
+        internal static bool MayClaimFromClient(int questId, int objectiveId)
+            => !FrigostReturnQuests.IsContract(questId)
+                && QuestClaims.ClientMayClaim(Quests.Book?.Objective(objectiveId), Quests.Bindings.Of(objectiveId));
 
         /// <summary>
         /// The client follows one of its quests (iec): f1 quest, f2 the objective or -1 for all.
