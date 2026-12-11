@@ -36,6 +36,8 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 5924, "map": 207095300, "reply": 55808, "criterion": "Qa=2172&Qo>16887&Qo<16888", "solo": false, "monsters": [{"monster": 6453, "grade": 0}, {"monster": 6454, "grade": 0}, {"monster": 6455, "grade": 0}]},
+    {"npc": 5865, "map": 209454080, "reply": 55815, "criterion": "Qa=2172&Qo>16890&Qo<16891", "solo": true, "monsters": [{"monster": 6452, "grade": 0}], "allies": [{"monster": 6456, "grade": 0}]},
     {"npc": 5862, "map": 207093762, "reply": 55756, "criterion": "Qa=2172&Qo>16882&Qo<16883", "solo": true, "monsters": [{"monster": 6451, "grade": 0}]},
     {"npc": 5965, "map": 210897154, "reply": 58295, "criterion": "Qa=2204&Qo>17016&Qo<17017", "arena": 211292162, "solo": true, "monsters": [{"monster": 6534, "grade": 0}], "allies": [{"monster": 6535, "grade": 0}]},
     {"npc": 5961, "map": 183769094, "reply": 58241, "criterion": "Qa=2202&Qo>17062&Qo<17063", "solo": true, "monsters": [{"monster": 6564, "grade": 0}, {"monster": 6565, "grade": 0}], "states": [{"monster": 6564, "state": 56}], "winState": 56},
