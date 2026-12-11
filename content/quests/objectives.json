@@ -21,6 +21,8 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2172, "objective": 16874, "kind": "talk", "npc": 5561, "map": 207619072, "afterObjectives": [16873]},
+    {"quest": 2172, "objective": 16875, "kind": "enter", "map": 206438914, "afterObjectives": [16874]},
     {"quest": 2202, "objective": 17067, "kind": "click", "afterObjectives": [17066], "elements": [{"map": 211290112, "element": 520856}], "stayOnMap": true, "worn": [{"item": 23237, "count": 1}, {"item": 23408, "count": 1}]},
     {"quest": 2202, "objective": 17068, "kind": "reply", "npc": 5961, "map": 211290112, "afterObjectives": [17067]},
     {"quest": 2202, "objective": 17065, "kind": "enter", "map": 211290112, "afterObjectives": [17064]},
