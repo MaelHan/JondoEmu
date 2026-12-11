@@ -1710,6 +1710,7 @@
   "autoGroup": 1
  },
  "57": {
+  "admissionQuest": 689,
   "name": "Hipogeo del Obsidiantre",
   "minLevel": 150,
   "optimalLevel": 160,
