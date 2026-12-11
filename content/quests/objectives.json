@@ -21,6 +21,14 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2191, "objective": 17182, "kind": "enter", "entrySubAreas": [956, 957]},
+    {"quest": 2191, "objective": 17183, "kind": "enter", "map": 211289092, "afterObjectives": [17182]},
+    {"quest": 2191, "objective": 17184, "kind": "click", "elements": [{"map": 211289092, "element": 520877}], "afterObjectives": [17183]},
+    {"quest": 2191, "objective": 17186, "kind": "click", "elements": [{"map": 211289092, "element": 520883}], "afterObjectives": [17185]},
+    {"quest": 2191, "objective": 17188, "kind": "beat", "map": 210502147, "monster": 6599, "afterObjectives": [17186]},
+    {"quest": 2191, "objective": 17190, "kind": "click", "elements": [{"map": 211289092, "element": 520883}], "afterObjectives": [17187, 17188, 17189], "requires": [{"item": 24170, "count": 1}, {"item": 24171, "count": 1}, {"item": 24172, "count": 1}], "spends": true},
+    {"quest": 2191, "objective": 17191, "kind": "click", "elements": [{"map": 211289092, "element": 520884}], "afterObjectives": [17190], "requires": [{"item": 23287, "count": 1}], "showsNpc": 6059},
+    {"quest": 2191, "objective": 17192, "kind": "beat", "map": 211289092, "monster": 6512, "afterObjectives": [17191]},
     {"quest": 2190, "objective": 17196, "kind": "beat", "map": 207622146, "monster": 6508},
     {"quest": 2190, "objective": 17199, "kind": "enter", "map": 209193220, "afterObjectives": [17198]},
     {"quest": 2190, "objective": 17201, "kind": "beat", "map": 209193220, "monster": 6597, "afterObjectives": [17200]},

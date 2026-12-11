@@ -133,6 +133,9 @@ namespace Jondo.Unity.World.Quests
         /// <summary>The map to arrive on, for <see cref="QuestBindingKind.Enter"/>.</summary>
         public long MapId { get; init; }
 
+        /// <summary>Subareas that can satisfy this arrival, in addition to the named map.</summary>
+        public IReadOnlyList<int> EntrySubAreas { get; init; } = Array.Empty<int>();
+
         /// <summary>Exact native dungeon combat maps for a multi-room beat objective.</summary>
         public IReadOnlyList<long> FightMaps { get; init; } = Array.Empty<long>();
 
@@ -992,6 +995,9 @@ namespace Jondo.Unity.World.Quests
                 Kind = Kind(row),
                 NpcId = Int(row, "npc"),
                 MapId = Long(row, "map"),
+                EntrySubAreas = row.TryGetProperty("entrySubAreas", out var areas) && areas.ValueKind == JsonValueKind.Array
+                    ? areas.EnumerateArray().Where(a => a.TryGetInt32(out int id) && id > 0).Select(a => a.GetInt32()).ToArray()
+                    : Array.Empty<int>(),
                 FightMaps = row.TryGetProperty("fightMaps", out var fightMaps) && fightMaps.ValueKind == JsonValueKind.Array
                     ? fightMaps.EnumerateArray().Where(v => v.TryGetInt64(out _)).Select(v => v.GetInt64()).ToArray()
                     : Array.Empty<long>(),

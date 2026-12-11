@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `███████░░░` **76%** | 42/55 |
+| Pandala Island | `███████░░░` **78%** | 43/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **81.3%** | 13/16 |
-| **All quests** | **45.9%** | **907/1976** |
+| **All quests** | **46.0%** | **908/1976** |
+
+**Pandala Island (11 December 2026): 43/55 (78%).** Quest 2191 (Godanwa: Transcendance) was completed in the native client. The three characters were recovered and placed on the dojo's scroll. The pearl called Pandhidharma for the last duel. The final rewards were 2,624,999 XP and 43,980 kamas. The completed Yondanwa timestamp was aged on the isolated test character. The native run used boosted characteristics and travel shortcuts. The duplicate scripted grant of the character for Four was removed because it already drops from the fight.
 
 **Pandala Island (11 December 2026): 42/55 (76%).** Quest 2190 (Yondanwa: Maîtrise absolue) was completed in the native client. The Pandawushu master reached 1 HP and summoned the three avatars. Both solo duels and the final report passed. The rewards were 2,526,971 XP, 39,880 kamas, the title and a grade pass. The 24-hour condition was checked in automated tests. The completed Sandanwa timestamp was aged on the isolated test character. The native run used boosted characteristics and travel shortcuts.
 
