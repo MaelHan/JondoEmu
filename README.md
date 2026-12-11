@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **65%** | 36/55 |
+| Pandala Island | `██████░░░░` **67%** | 37/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **75%** | 12/16 |
-| **All quests** | **45.5%** | **900/1976** |
+| **All quests** | **45.6%** | **901/1976** |
+
+**Pandala Island (11 December 2026): 37/55 (67%).** Quest 2187 (Shodanwa: Perfection martiale) was completed in the native client. The player defeated the twenty Grobe monsters, meditated at the altar, lost the scripted first duel, handed all eight types of component to Nasumara, won the three-wave defense and the two remaining duels, and returned Kitetsu. The quest paid 4,564,055 XP and 57,560 kamas; the character retained Musamune. The isolated test used travel shortcuts, boosted characteristics, prepared crafting materials and fixed monster groups.
 
 **Pandala Island (11 December 2026): 36/55 (65%).** Quest 2165 (Où est mon samouraï ?) was completed in the native client. The player escorted Zhou’tan, won both fights, gathered three distinct tavern clues and returned the Harusame to Nasumara. The quest paid 2,282,027 XP, 28,780 kamas, five Tsukinochi crescents and five Tambourai breastplates. The isolated test used fast travel, boosted characteristics and prepared prerequisites.
 

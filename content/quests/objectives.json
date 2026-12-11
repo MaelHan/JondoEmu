@@ -21,6 +21,11 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2187, "objective": 16830, "kind": "click", "elements": [{"map": 209457154, "element": 520134}], "afterObjectives": [16829]},
+    {"quest": 2187, "objective": 16831, "kind": "beat", "map": 209457154, "monster": 6437, "afterObjectives": [16830], "orDefeat": true},
+    {"quest": 2187, "objective": 16836, "kind": "reply", "replies": [55466], "afterObjectives": [16835], "requires": [{"item": 7033, "count": 30}, {"item": 7405, "count": 29}, {"item": 7384, "count": 8}, {"item": 7406, "count": 7}, {"item": 7393, "count": 4}, {"item": 17620, "count": 3}, {"item": 8490, "count": 2}, {"item": 31517, "count": 10}], "spends": true},
+    {"quest": 2187, "objective": 16837, "kind": "beat", "map": 207095303, "monster": 6441, "afterObjectives": [16836]},
+    {"quest": 2187, "objective": 16840, "kind": "enter", "map": 209457154, "afterObjectives": [16839]},
     {"quest": 2165, "objective": 16937, "kind": "enter", "map": 206832645, "afterObjectives": [16936], "requires": [{"item": 23706, "count": 1}]},
     {"quest": 2165, "objective": 16939, "kind": "beat", "map": 206832645, "monster": 6464, "afterObjectives": [16938]},
     {"quest": 2165, "objective": 16933, "kind": "enter", "map": 206963202, "afterObjectives": [16932], "requires": [{"item": 23706, "count": 1}]},
