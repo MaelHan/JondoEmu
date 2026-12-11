@@ -1747,6 +1747,7 @@
   "autoGroup": 1
  },
  "58": {
+  "admissionQuest": 690,
   "name": "Guarida de los Gélifux",
   "minLevel": 160,
   "optimalLevel": 170,

@@ -417,11 +417,11 @@
     {
       "dungeon": 9007,
       "bossRoom": 205787160,
-      "room": 59518976,
-      "cell": 397,
+      "room": 59517952,
+      "cell": 261,
       "npc": 0,
       "replies": [],
-      "why": "After Tengu Snowfoux alone (dungeon 9007) the winners stand in map 59518976 'Exit to the Petrified Forest', which objective 4144 of «Hace fresco, pero no importa» (623) names; Dofus pour les noobs: «a la fin du combat, cliquez sur l'un des trous présents dans la salle afin de sortir». The hole (element 458461, cell 288) leaves for the forest. Landing cell 397 is the hole's own landing from the Path room."
+      "why": "After Tengu alone, land on the Path to the Petrified Forest. The alignment quest records reaching this map, and its hole leads to the exit."
     },
     {
       "dungeon": 9008,

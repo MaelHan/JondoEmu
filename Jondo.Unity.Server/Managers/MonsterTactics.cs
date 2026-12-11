@@ -1230,6 +1230,12 @@ namespace Jondo.Unity.Server.Managers
         private static double Value(Spell spell, Fighter monster, Fighter target, int aim, int from,
                                     List<Fighter> enemies, List<Fighter> allies, Board board)
         {
+            // Tengu removes its own invulnerability once Fulguration and Floutage coexist.
+            // Treat Toison givrée as the encounter transition before ordinary attacks spend its AP.
+            if (monster.MonsterId == 2967 && spell.Id == 2684)
+                return monster.Buffs.TieneEstado(56) && monster.Buffs.TieneEstado(86)
+                    && monster.Buffs.TieneEstado(87) ? 10_000 : 0;
+
             double value = 0;
             bool onEnemy = target.TeamId != monster.TeamId;
 
