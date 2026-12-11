@@ -86,6 +86,56 @@ namespace Jondo.Unity.Tests.Quests
             }
             finally{Clean();}
         }
+
+        [Theory]
+        [InlineData(4240, 54, 2854)]
+        [InlineData(4241, 55, 2848)]
+        [InlineData(4242, 56, 2877)]
+        [InlineData(4243, 57, 2924)]
+        [InlineData(4244, 9007, 2967)]
+        [InlineData(4244, 9008, 2967)]
+        [InlineData(4245, 59, 2968)]
+        [InlineData(4246, 60, 2986)]
+        [InlineData(4247, 61, 2864)]
+        public async Task Frigost_tour_counts_bosses_only_in_their_own_final_room(int objective, int dungeonId, int boss)
+        {
+            const int quest = 653;
+            const int prerequisite = 650;
+            QuestEngine.Load();
+            QuestEngine.ReloadContent();
+            DatabaseManager.EnsureProgressionTables();
+            DungeonManager.Initialize();
+            var bossRoom = DungeonManager.All[dungeonId].LastRoom;
+            Assert.Contains(boss, DungeonManager.All[dungeonId].Bosses);
+            Assert.Contains(bossRoom, QuestEngine.Bindings.Of(objective)!.FightMaps);
+            Clean();
+
+            await using var pipe = await ClientPipe.OpenAsync(Character, Character, bossRoom);
+            try
+            {
+                using var context = SessionContext.Push(pipe.Session);
+                pipe.Session.State.CharacterLevel = 200;
+                QuestEngine.LoadFrom(Character);
+                var log = QuestEngine.Log!;
+                var previousQuest = QuestEngine.Book!.Of(prerequisite)!;
+                log.Restore(prerequisite, previousQuest.Steps.Last().Id, null, true);
+                Assert.True(await QuestEngine.StartAsync(pipe.Session, quest));
+
+                await QuestWatcher.FightEndedAsync(pipe.Session, Fight(boss, 88082199, false), true);
+                Assert.False(log.ObjectiveDone(objective));
+                var otherDungeon = DungeonManager.All[dungeonId == 54 ? 55 : 54];
+                await QuestWatcher.FightEndedAsync(pipe.Session, Fight(boss, otherDungeon.LastRoom, false), true);
+                Assert.False(log.ObjectiveDone(objective));
+                await QuestWatcher.FightEndedAsync(pipe.Session, Fight(boss, bossRoom, true), true);
+                Assert.False(log.ObjectiveDone(objective));
+
+                await QuestWatcher.FightEndedAsync(pipe.Session, Fight(boss, bossRoom, false), true);
+                Assert.True(log.ObjectiveDone(objective));
+                Assert.False(log.Finished(quest));
+            }
+            finally { Clean(); }
+        }
+
         private static FightInstance Fight(int boss,long map,bool soul)
         {
             var fight=new FightInstance(Character,map,0){SoulStoneFight=soul};
