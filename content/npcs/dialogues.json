@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5902, "map": 206833157, "opening": 42812, "openings": [{"message": 42814, "criterion": "Qa=2172&Qo>16930&Qo<16881&PO>17152,9&PO>23616,4"}, {"message": 42819, "criterion": "Qa=2172&Qo>16881&Qo<16882&PO!23673"}], "lines": [{"message": 42812, "choices": [{"reply": 55750, "next": 42813, "criterion": "Qa=2172&Qo>16879&Qo<16930"}]}, {"message": 42813, "choices": [{"reply": 55749, "next": 42814}]}, {"message": 42814, "choices": [{"reply": 55748, "quest": 2172, "completes": 16930, "criterion": "Qa=2172&Qo>16879&Qo<16930"}, {"reply": 55755, "next": 42818, "quest": 2172, "completes": 16881, "completesAll": [16880, 16881], "criterion": "Qa=2172&Qo>16930&Qo<16881&PO>17152,9&PO>23616,4"}]}, {"message": 42818, "choices": [{"reply": 55754, "next": 42819, "criterion": "Qa=2172&Qo>16881&Qo<16882&PO!23673"}]}, {"message": 42819, "choices": [{"reply": 55753, "next": 42820, "criterion": "Qa=2172&Qo>16881&Qo<16882&PO!23673"}]}, {"message": 42820, "choices": [{"reply": 55752, "gives": 23673, "criterion": "Qa=2172&Qo>16881&Qo<16882&PO!23673"}]}]},
     {"npc": 6060, "map": 209191177, "opening": 43784, "lines": [{"message": 43784, "choices": [{"reply": 57192, "gives": 23788, "criterion": "Qa=2204&Qo>17005&Qo<17006&PO!23788"}]}]},
     {"npc": 5966, "map": 210633732, "opening": 43803, "openings": [{"message": 43806, "criterion": "Qa=2204&Qo>17003&Qo<17004"}], "lines": [{"message": 43803, "choices": [{"reply": 57218, "next": 43806, "quest": 2204, "completes": 17003, "criterion": "Qa=2204&Qo>17081&Qo<17003"}]}, {"message": 43806, "choices": [{"reply": 57216, "next": 43804, "criterion": "Qa=2204&Qo>17003&Qo<17004&PO>23793,2"}, {"reply": 57217, "criterion": "Qa=2204&Qo>17003&Qo<17004&PO<23793,3"}]}, {"message": 43804, "choices": [{"reply": 57215, "next": 43805}]}, {"message": 43805, "choices": [{"reply": 57214, "quest": 2204, "completes": 17004, "criterion": "Qa=2204&Qo>17003&Qo<17004&PO>23793,2"}]}]},
     {"npc": 5967, "map": 211295232, "opening": 43771, "openings": [{"message": 43777, "criterion": "Qa=2204&Qo>17007&Qo<17008"}, {"message": 43779, "criterion": "Qa=2204&Qo>17008&Qo<17085&PO!23913"}], "lines": [{"message": 43771, "choices": [{"reply": 57180, "next": 43773, "criterion": "Qa=2204&Qo>17082&Qo<17007"}]}, {"message": 43773, "choices": [{"reply": 57181, "next": 43774}]}, {"message": 43774, "choices": [{"reply": 57179, "next": 43775}]}, {"message": 43775, "choices": [{"reply": 57178, "next": 43776}]}, {"message": 43776, "choices": [{"reply": 57177, "next": 43777, "quest": 2204, "completes": 17007, "criterion": "Qa=2204&Qo>17082&Qo<17007"}]}, {"message": 43777, "choices": [{"reply": 57184, "next": 43778, "quest": 2204, "completes": 17008, "criterion": "Qa=2204&Qo>17007&Qo<17008&PO>23825,9"}, {"reply": 57183, "criterion": "Qa=2204&Qo>17007&Qo<17008&PO<23825,10"}]}, {"message": 43778, "choices": [{"reply": 57186, "next": 43779, "criterion": "Qa=2204&Qo>17008&Qo<17085&PO!23913"}, {"reply": 57187, "next": 43779, "criterion": "Qa=2204&Qo>17008&Qo<17085&PO!23913"}]}, {"message": 43779, "choices": [{"reply": 57185, "gives": 23913, "criterion": "Qa=2204&Qo>17008&Qo<17085&PO!23913"}]}]},
@@ -109480,9 +109481,14 @@
       "map": 209458178,
       "opening": 42599,
       "lines": [
+        {"message": 42808, "choices": [{"reply": 55746, "next": 42809}]},
+        {"message": 42809, "choices": [{"reply": 55745, "next": 42810}]},
+        {"message": 42810, "choices": [{"reply": 55744, "next": 42811}]},
+        {"message": 42811, "choices": [{"reply": 55743, "quest": 2172, "completes": 16879, "criterion": "Qa=2172&Qo>16878&Qo<16879"}]},
         {
           "message": 42599,
           "choices": [
+            {"reply": 55747, "next": 42808, "criterion": "Qa=2172&Qo>16878&Qo<16879"},
             {"reply": 58399, "next": 44666, "criterion": "Qa=2188&Qo>17168&Qo<17169"},
             {"reply": 58402, "next": 44671, "criterion": "Qa=2188&Qo>17169&Qo<17170&PO=23626"},
             {"reply": 58408, "next": 44674, "criterion": "Qa=2188&Qo>17171&Qo<17172"},
