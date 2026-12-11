@@ -4392,6 +4392,9 @@
   {"file":"npcs/dialogues.json","npc":1358,"map":56890883,"line":8109,"reply":8218},
   {"file":"quests/objectives.json","_list":"bindings","quest":689,"objective":4512,"kind":"beat","monster":2924,"fightMaps":[57155841]}
   ],
+  "691": [
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":59,"bossRoom":62919680,"room":62920704}
+  ],
   "695": [
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14037,"reply":8672,"startsQuest":694},
   {"file":"npcs/dialogues.json","npc":1375,"map":0,"line":14038,"reply":16260,"startsQuest":695},

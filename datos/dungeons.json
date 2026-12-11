@@ -1794,6 +1794,7 @@
   "autoGroup": 0
  },
  "59": {
+  "admissionQuest": 691,
   "name": "Antro del Cil",
   "minLevel": 170,
   "optimalLevel": 180,
