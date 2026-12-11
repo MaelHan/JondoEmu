@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████░░░░░░` **43%** | 35/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `██████░░░░` **62%** | 34/55 |
+| Pandala Island | `██████░░░░` **64%** | 35/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `████████░░` **75%** | 12/16 |
-| **All quests** | **45.4%** | **898/1976** |
+| **All quests** | **45.5%** | **899/1976** |
+
+**Pandala Island (11 December 2026): 35/55 (64%).** Quest 2169 (L’effet dragon) was played in the native client from Daoh’s dialogue to final rewards. The correct spirit on each of eight maps credited eight defeats, while another species gave zero credit. The isolated test used boosted stats, fast travel, and fixed fight groups; the quest paid 5,249,999 XP, 87,960 kamas and three petals from each realm.
 
 **Pandala Island (11 December 2026): 34/55 (62%).** Quest 2186 (Ikwa: Voie du guerrier ivre) was completed in the native client. The player collected the offering from Hintikou, visited the five sanctuaries, won the four fights and received 4,430,999 XP, 50,960 kamas and the Ikwa headband. The test used fast travel, a prepared quest katana and boosted combat statistics.
 

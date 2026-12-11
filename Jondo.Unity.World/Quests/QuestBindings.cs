@@ -295,6 +295,9 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public int Times { get; init; } = 1;
 
+        /// <summary>Count each defeated target in a victory when the binding names one monster.</summary>
+        public bool CountPerMonster { get; init; }
+
         /// <summary>
         /// Whether a beat binding's fight only counts won with no weapon in hand: «Vaincre seul et à
         /// mains nues» of «Cursed Generosity».
@@ -1019,6 +1022,8 @@ namespace Jondo.Unity.World.Quests
                 SpawnsAlone = spawnAlone,
                 SpawnsChance = spawnChance,
                 Times = Math.Max(1, Int(row, "times")),
+                CountPerMonster = row.TryGetProperty("countPerMonster", out var countPerMonster)
+                    && countPerMonster.ValueKind == JsonValueKind.True,
                 Unarmed = row.TryGetProperty("unarmed", out var unarmed) && unarmed.ValueKind == JsonValueKind.True,
                 Alone = row.TryGetProperty("alone", out var aloneRow) && aloneRow.ValueKind == JsonValueKind.True,
                 Lost = row.TryGetProperty("lost", out var lost) && lost.ValueKind == JsonValueKind.True,

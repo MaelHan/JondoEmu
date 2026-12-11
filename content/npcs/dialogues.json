@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6019, "map": 211295238, "opening": 43796, "lines": [{"message": 43796, "choices": [{"reply": 57412, "quest": 2169, "completes": 17129, "criterion": "Qa=2169&Qo>17121&Qo>17122&Qo>17123&Qo>17124&Qo>17125&Qo>17126&Qo>17127&Qo>17128"}, {"reply": 57410, "next": 43948, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"}]}, {"message": 43948, "choices": [{"reply": 57408, "next": 43949}]}, {"message": 43949, "choices": [{"reply": 57409, "next": 43950}]}, {"message": 43950, "choices": [{"reply": 57407, "startsQuest": 2169, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"}, {"reply": 57411}]}]},
     {"npc": 5720, "map": 205259266, "opening": 41767, "openings": [{"message": 41769, "criterion": "Qa=2186&Qo>16616"}], "lines": [{"message": 41767, "choices": [{"reply": 54343, "next": 41768, "quest": 2186, "criterion": "Qa=2186&Qo>16615&Qo<16616"}]}, {"message": 41768, "choices": [{"reply": 54341, "quest": 2186, "criterion": "Qa=2186&Qo>16615&Qo<16616"}, {"reply": 54342}]}, {"message": 41769, "choices": [{"reply": 54349, "next": 41770}]}, {"message": 41770, "choices": [{"reply": 54347, "next": 41771}]}, {"message": 41771, "choices": [{"reply": 54344, "next": 41772}]}, {"message": 41772, "choices": [{"reply": 54346, "next": 41773}]}, {"message": 41773, "choices": [{"reply": 54348, "next": 41774}]}, {"message": 41774, "choices": [{"reply": 54345, "quest": 2186, "completes": 16617}]}]},
     {"npc": 5729, "map": 205521410, "opening": 41737, "lines": [{"message": 41737, "choices": [{"reply": 54354, "quest": 2186, "criterion": "Qa=2186&Qo>16619&Qo<16620&PO!23284"}, {"reply": 54355}]}]},
     {"npc": 5721, "map": 206045702, "opening": 41778, "openings": [{"message": 41780, "criterion": "Qa=2186&Qo>16622"}], "lines": [{"message": 41778, "choices": [{"reply": 54358, "next": 41779, "quest": 2186, "criterion": "Qa=2186&Qo>16621&Qo<16622"}]}, {"message": 41779, "choices": [{"reply": 54356, "quest": 2186, "criterion": "Qa=2186&Qo>16621&Qo<16622&(POE23312,1|POE23313,1|POE23314,1|POE23315,1|POE23316,1)"}, {"reply": 54362}]}, {"message": 41780, "choices": [{"reply": 54364, "next": 41781}]}, {"message": 41781, "choices": [{"reply": 54359, "next": 41782}]}, {"message": 41782, "choices": [{"reply": 54360, "next": 41785}]}, {"message": 41785, "choices": [{"reply": 54363, "quest": 2186, "completes": 16623}]}]},
@@ -116467,7 +116468,9 @@
         {
           "message": 43796,
           "choices": [
+            {"reply": 57410, "next": 43948, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"},
             { "reply": 57226, "next": 43819, "criterion": "PO!23904", "quest": 2201, "afterObjective": 17031, "beforeObjective": 17032, "completes": 17032, "params": [[30, 17032]] },
+            {"reply": 57226, "next": 43819, "criterion": "Qa=2169&PO!23904&(Qa!2201|Qo<17031|Qo>17032)"},
             { "reply": 57226, "next": 43962, "criterion": "PO=23904", "quest": 2201, "afterObjective": 17031, "beforeObjective": 17032, "completes": 17032, "params": [[30, 17032]] },
             { "reply": 57227, "next": 43818 },
             { "reply": 57211, "next": 43800, "criterion": "PO=23904" }
@@ -116612,7 +116615,10 @@
           "choices": [
             { "reply": 57427, "quest": 2201, "afterObjective": 17032, "beforeObjective": 17033, "completes": 17033, "params": [[30, 17033]] }
           ]
-        }
+        },
+        {"message": 43948, "choices": [{"reply": 57408, "next": 43949}]},
+        {"message": 43949, "choices": [{"reply": 57409, "next": 43950}]},
+        {"message": 43950, "choices": [{"reply": 57407, "startsQuest": 2169, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"}, {"reply": 57411}]}
       ],
       "why": "Daoh at the Wukang temple [15,-31] (2201 17032-17033): the sanctuary question about the fire that burns in the character (white: Ecaflip, Eniripsa, Iop, Cra, Feca, Sacrieur, Eliotrope; black: the other classes; both: Huppermage, Forgelance) and the creator of the realm of paper (the dragon of Pandala, 57248); the right answers give the Symbol of the Iroru (23904) that opens the temple door. Dofus pour les noobs («Deux souffles, une inspiration»). INFERRED: message-to-reply pairing follows the text-id order of the client data."
     },
@@ -116624,7 +116630,9 @@
         {
           "message": 43796,
           "choices": [
+            {"reply": 57410, "next": 43948, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"},
             { "reply": 58154, "next": 44457, "criterion": "PO!23904", "quest": 2201, "afterObjective": 17031, "beforeObjective": 17032, "completes": 17032, "params": [[30, 17032]] },
+            {"reply": 58154, "next": 44457, "criterion": "Qa=2169&PO!23904&(Qa!2201|Qo<17031|Qo>17032)"},
             { "reply": 58154, "next": 44467, "criterion": "PO=23904", "quest": 2201, "afterObjective": 17031, "beforeObjective": 17032, "completes": 17032, "params": [[30, 17032]] },
             { "reply": 58155, "next": 44456 },
             { "reply": 57211, "next": 43800, "criterion": "PO=23904" }
@@ -116769,7 +116777,10 @@
           "choices": [
             { "reply": 58102, "quest": 2201, "afterObjective": 17032, "beforeObjective": 17033, "completes": 17033, "params": [[30, 17033]] }
           ]
-        }
+        },
+        {"message": 43948, "choices": [{"reply": 57408, "next": 43949}]},
+        {"message": 43949, "choices": [{"reply": 57409, "next": 43950}]},
+        {"message": 43950, "choices": [{"reply": 57407, "startsQuest": 2169, "criterion": "PL>179&Qf=2149&Qa!2169&Qf!2169"}, {"reply": 57411}]}
       ],
       "why": "Daoh at the Wukin temple [20,-40] (2201 17032-17033): same sanctuary quiz as the Wukang one; the creator of the realm of ink is answered like the one of paper (the dragon of Pandala, 58106). INFERRED: the guide only names the paper-realm answer. Dofus pour les noobs («Deux souffles, une inspiration»). INFERRED: message-to-reply pairing follows the text-id order of the client data."
     },

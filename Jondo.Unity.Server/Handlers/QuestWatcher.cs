@@ -263,8 +263,10 @@ namespace Jondo.Unity.Server.Handlers
 
                     if (!CanCredit(run, step, objective)) continue;
 
-                    // Several fights for one objective: each one counted, the last one ticks it.
-                    if (binding.Times > 1 && !Quests.CountTowards(run, objective.Id, binding.Times))
+                    int count = binding.CountPerMonster && binding.MonsterId != 0
+                        ? beaten[binding.MonsterId]
+                        : 1;
+                    if (binding.Times > 1 && !Quests.CountTowards(run, objective.Id, binding.Times, count))
                         continue;
 
                     // A win that only earns it: the mark goes down, and pressing the element

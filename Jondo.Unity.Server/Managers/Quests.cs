@@ -2796,15 +2796,15 @@ namespace Jondo.Unity.Server.Managers
         /// One more towards an objective that wants several of something its catalogue does not
         /// count (a beat binding's «times»): saved, and true once it is the last one.
         /// </summary>
-        public static bool CountTowards(QuestRun run, int objectiveId, int needed)
+        public static bool CountTowards(QuestRun run, int objectiveId, int needed, int amount = 1)
         {
             run.Counted.TryGetValue(objectiveId, out int already);
-            if (already + 1 >= needed)
+            if (already + amount >= needed)
             {
                 run.Counted.Remove(objectiveId);
                 return true;
             }
-            run.Counted[objectiveId] = already + 1;
+            run.Counted[objectiveId] = already + amount;
             Save(run.QuestId, run);
             return false;
         }
