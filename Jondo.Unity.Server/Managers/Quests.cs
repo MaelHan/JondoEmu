@@ -901,6 +901,9 @@ namespace Jondo.Unity.Server.Managers
             }
             // What the place says when it gives: each of the goblin's four hiding places has its own line.
             int says = binding.ElementSays.TryGetValue((mapId, elementId), out int line) ? line : binding.Says;
+            if (gave && binding.AllElements && binding.SpendsRequired)
+                await SpendAsync(session, binding);
+
             if (gave && says != 0)
             {
                 await session.SendAsync(new Game.TextInformationEvent(Game.TextInformationType.TextInformationMessage, says, []));
