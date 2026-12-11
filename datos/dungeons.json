@@ -1978,6 +1978,7 @@
   "autoGroup": 1
  },
  "67": {
+  "admissionQuest": 1312,
   "name": "Transportador de Sylargh",
   "minLevel": 190,
   "optimalLevel": 200,

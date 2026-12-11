@@ -6183,6 +6183,9 @@
   "1311": [
   {"file":"quests/objectives.json","_list":"bindings","quest":1311,"objective":7172,"kind":"beat","monster":3397}
   ],
+  "1312": [
+  {"file":"world/dungeon_exits.json","_list":"exits","dungeon":67,"bossRoom":110101506,"room":110102530}
+  ],
   "1316": [
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16951},
   {"file":"npcs/dialogues.json","npc":2014,"map":0,"line":14510,"reply":16953},
