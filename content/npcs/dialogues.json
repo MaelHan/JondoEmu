@@ -49251,7 +49251,8 @@
             { "reply": 8248, "quest": 587, "completes": 4106, "params": [[30, 4106]], "next": 8242, "holds": 11131, "holdsCount": 50 },
             { "reply": 8248, "quest": 588, "completes": 4107, "params": [[30, 4107]], "next": 8242, "holds": 11132, "holdsCount": 50 },
             { "reply": 8457, "startsQuest": 680, "params": [[34, 680]], "next": 8448, "criterion": "PL>149&Qa!680&Qf!680" },
-            { "reply": 8564, "startsQuest": 679, "params": [[34, 679]], "criterion": "PL>159&Qa!679&Qf!679" }
+            { "reply": 8564, "startsQuest": 679, "params": [[34, 679]], "criterion": "PL>159&Qa!679&Qf!679" },
+            { "reply": 8567, "next": 8518, "quest": 683, "criterion": "Qa=683&Qo<4461", "completes": 4461, "params": [[30, 4461]] }
           ]
         },
         {
@@ -49279,9 +49280,13 @@
         {
           "message": 8450,
           "choices": []
+        },
+        {
+          "message": 8518,
+          "choices": []
         }
       ],
-      "why": "«Envío» (668): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8370 (4051) and his thanks (8329) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» Elmegrr Uéén (Baka Laïve) at the buried village [-75,-74]: the daily hunts 585-588 (Dofus pour les noobs «Ourse molle» and its three sisters). «Cazar cualquier familia de criaturas.» (8247) starts one of the four (the guide says it is random by level; here they come in order, each once), line 8241 is their step dialog; «Toma las pruebas de la caza.» (8248) hands the 50 trophies (11129-11132): 4104-4107, reward line 8242. The daily repeat and the Sc=702 server criterion are not modelled. Daily «Colecta sangrienta» (680, Dofus pour les noobs «Les indésirables»/«Collecte sanglante»): on his default line «Me presento voluntario.» (8457) starts it (8448: bring 10 gélifux teeth as proof), reminder 8449 while under way, «Toma las dentaduras de gélifux.» (8458) hands them (11903) and his words are 8450. The condition that the village is invaded (Sc=702 and the hour criterion) is not modelled. «Los indeseables» (679) is offered by this officer at night (its criterion: Pm=54171466 with the hour past 19 or before 8; by day Lzonciyo offers it): «¿Cuáles son los monstruos más buscados?» (8564) starts it here, INFERRED (the client's own message for the step, 8430, is Lzonciyo's); the captures are handed to Lzonciyo. Review fix: the four starts carry the client's own Sc=702 switch (the content switch of the Frigost quests); the daily repeat is NOT modelled: 585-588 have no repeatType in the client data, so the engine does not reopen them and each is done once (needs repeatType 1 in the quest catalogue)."
+      "why": "«Envío» (668): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8370 (4051) and his thanks (8329) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» Elmegrr Uéén (Baka Laïve) at the buried village [-75,-74]: the daily hunts 585-588 (Dofus pour les noobs «Ourse molle» and its three sisters). «Cazar cualquier familia de criaturas.» (8247) starts one of the four (the guide says it is random by level; here they come in order, each once), line 8241 is their step dialog; «Toma las pruebas de la caza.» (8248) hands the 50 trophies (11129-11132): 4104-4107, reward line 8242. The daily repeat and the Sc=702 server criterion are not modelled. Daily «Colecta sangrienta» (680, Dofus pour les noobs «Les indésirables»/«Collecte sanglante»): on his default line «Me presento voluntario.» (8457) starts it (8448: bring 10 gélifux teeth as proof), reminder 8449 while under way, «Toma las dentaduras de gélifux.» (8458) hands them (11903) and his words are 8450. The condition that the village is invaded (Sc=702 and the hour criterion) is not modelled. «Los indeseables» (679) is offered by this officer at night (its criterion: Pm=54171466 with the hour past 19 or before 8; by day Lzonciyo offers it): «¿Cuáles son los monstruos más buscados?» (8564) starts it here, INFERRED (the client's own message for the step, 8430, is Lzonciyo's); the captures are handed to Lzonciyo. Review fix: the four starts carry the client's own Sc=702 switch (the content switch of the Frigost quests); the daily repeat is NOT modelled: 585-588 have no repeatType in the client data, so the engine does not reopen them and each is done once (needs repeatType 1 in the quest catalogue). Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8567 -> 8518 ends the talk objective 4461 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
     },
   {
       "npc": 1371,
@@ -49292,7 +49297,8 @@
           "message": 8330,
           "choices": [
             { "reply": 8371, "quest": 669, "completes": 4052, "params": [[30, 4052]], "next": 8331, "holds": 11542 },
-            { "reply": 16947, "next": 14508, "criterion": "Qa=1302&PO>14153,0" }
+            { "reply": 16947, "next": 14508, "criterion": "Qa=1302&PO>14153,0" },
+            { "reply": 8568, "next": 8519, "quest": 683, "criterion": "Qa=683&Qo<4462", "completes": 4462, "params": [[30, 4462]] }
           ]
         },
         {
@@ -49308,9 +49314,13 @@
         {
           "message": 14509,
           "choices": []
+        },
+        {
+          "message": 8519,
+          "choices": []
         }
       ],
-      "why": "'Twelfth Post' (669): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with 'Hand over the letter.'-like reply 8371 (4052) and his thanks (8331) follow. Dofus pour les noobs 'First Post' ... 'Fourteenth Post' 1302 hand-over: 16947 -> 14508 -> 16946 -> 14509 (Dofus pour les noobs 'Voila ou ca nous mene', Aime Ryckeno = Yuan Hermetical)."
+      "why": "'Twelfth Post' (669): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with 'Hand over the letter.'-like reply 8371 (4052) and his thanks (8331) follow. Dofus pour les noobs 'First Post' ... 'Fourteenth Post' 1302 hand-over: 16947 -> 14508 -> 16946 -> 14509 (Dofus pour les noobs 'Voila ou ca nous mene', Aime Ryckeno = Yuan Hermetical). Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8568 -> 8519 ends the talk objective 4462 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
     },
   {
       "npc": 1377,
@@ -49416,15 +49426,20 @@
         {
           "message": 8334,
           "choices": [
-            { "reply": 8374, "quest": 671, "completes": 4054, "params": [[30, 4054]], "next": 8335, "holds": 11542 }
+            { "reply": 8374, "quest": 671, "completes": 4054, "params": [[30, 4054]], "next": 8335, "holds": 11542 },
+            { "reply": 8572, "next": 8523, "quest": 683, "criterion": "Qa=683&Qo<4466", "completes": 4466, "params": [[30, 4466]] }
           ]
         },
         {
           "message": 8335,
           "choices": []
+        },
+        {
+          "message": 8523,
+          "choices": []
         }
       ],
-      "why": "«Envío» (671): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8374 (4054) and his thanks (8335) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage»"
+      "why": "«Envío» (671): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8374 (4054) and his thanks (8335) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8572 -> 8523 ends the talk objective 4466 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
     },
   {
       "npc": 1365,
@@ -90676,7 +90691,8 @@
           "message": 8314,
           "choices": [
             { "reply": 35163, "quest": 1912, "beforeObjective": 13123, "next": 29310 },
-            { "reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0" }
+            { "reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0" },
+            { "reply": 8571, "next": 8522, "quest": 683, "criterion": "Qa=683&Qo<4465", "completes": 4465, "params": [[30, 4465]] }
           ]
         },
         {
@@ -90706,9 +90722,13 @@
         {
           "message": 8352,
           "choices": []
+        },
+        {
+          "message": 8522,
+          "choices": []
         }
       ],
-      "why": "'A Crystal-Clear Voice' (1912, 13123): Asselo at [-76,-71], 'Bring up her sister Kallishindri.' (Dofus pour les noobs, 'A Crystal-Clear Voice'): 35163 starts it, 29310-29312 are her sister's story and 35160 closes it. Reply order INFERRED from the message ids (the guide gives the story, not the replies). Her default line is 8314 (the sick-villager line 8219 needs a state the data does not give). 604 hand-over: 8401 -> 8351 -> 8400 -> 8352 (Dofus pour les noobs 'The Crystal Trance'). INFERRED order."
+      "why": "'A Crystal-Clear Voice' (1912, 13123): Asselo at [-76,-71], 'Bring up her sister Kallishindri.' (Dofus pour les noobs, 'A Crystal-Clear Voice'): 35163 starts it, 29310-29312 are her sister's story and 35160 closes it. Reply order INFERRED from the message ids (the guide gives the story, not the replies). Her default line is 8314 (the sick-villager line 8219 needs a state the data does not give). 604 hand-over: 8401 -> 8351 -> 8400 -> 8352 (Dofus pour les noobs 'The Crystal Trance'). INFERRED order. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8571 -> 8522 ends the talk objective 4465 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
     },
   {
       "npc": 1999,
@@ -106120,7 +106140,8 @@
           "message": 8309,
           "choices": [
             { "reply": 8343, "next": 8310 },
-            { "reply": 17118, "next": 14627, "quest": 1318, "afterObjective": 7212, "beforeObjective": 7213 }
+            { "reply": 17118, "next": 14627, "quest": 1318, "afterObjective": 7212, "beforeObjective": 7213 },
+            { "reply": 8570, "next": 8521, "quest": 683, "criterion": "Qa=683&Qo<4464", "completes": 4464, "params": [[30, 4464]] }
           ]
         },
         {
@@ -106134,9 +106155,13 @@
           "choices": [
             { "reply": 17117 }
           ]
+        },
+        {
+          "message": 8521,
+          "choices": []
         }
       ],
-      "why": "Ertsevlis (Grobidet), village chief of El Pueblo Sepultado. «Descubre cuál es la secta activa» (7213): «¿Sabes algo sobre una secta activa en la región?» (17118) is answered with 14627, he denies it (Dofus pour les noobs «Mission Solution»). The other lines are the template's greeting (8309, 8343 -> 8310). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224)."
+      "why": "Ertsevlis (Grobidet), village chief of El Pueblo Sepultado. «Descubre cuál es la secta activa» (7213): «¿Sabes algo sobre una secta activa en la región?» (17118) is answered with 14627, he denies it (Dofus pour les noobs «Mission Solution»). The other lines are the template's greeting (8309, 8343 -> 8310). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8570 -> 8521 ends the talk objective 4464 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
     },
   {
       "npc": 2029,
@@ -126935,6 +126960,92 @@
         }
       ],
       "why": "Only the last planted cutting reveals the sigil after all four distinct plantings."
+    },
+  {
+      "npc": 1370,
+      "map": 0,
+      "opening": 8308,
+      "lines": [
+        {
+          "message": 8308,
+          "choices": [
+            { "reply": 8569, "next": 8520, "quest": 683, "criterion": "Qa=683&Qo<4463", "completes": 4463, "params": [[30, 4463]] }
+          ]
+        },
+        {
+          "message": 8520,
+          "choices": []
+        }
+      ],
+      "why": "Ambient line 8308 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8569 -> 8520 ends the talk objective 4463 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
+    },
+  {
+      "npc": 1373,
+      "map": 0,
+      "opening": 8238,
+      "lines": [
+        {
+          "message": 8238,
+          "choices": [
+            { "reply": 8573, "next": 8524, "quest": 683, "criterion": "Qa=683&Qo<4467", "completes": 4467, "params": [[30, 4467]] }
+          ]
+        },
+        {
+          "message": 8524,
+          "choices": []
+        }
+      ],
+      "why": "Ambient line 8238 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8573 -> 8524 ends the talk objective 4467 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
+    },
+  {
+      "npc": 1374,
+      "map": 0,
+      "opening": 8318,
+      "lines": [
+        {
+          "message": 8318,
+          "choices": [
+            { "reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]] }
+          ]
+        },
+        {
+          "message": 8525,
+          "choices": []
+        }
+      ],
+      "why": "Ambient line 8318 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8574 -> 8525 ends the talk objective 4468 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
+    },
+  {
+      "npc": 1406,
+      "map": 0,
+      "opening": 8514,
+      "openings": [
+        { "quest": 683, "pending": 4469, "message": 8515 },
+        { "criterion": "Qf=683", "message": 8517 }
+      ],
+      "lines": [
+        {
+          "message": 8514,
+          "choices": [
+            { "reply": 8565, "startsQuest": 683, "params": [[34, 683]], "criterion": "PL>149&Sc=702&Qa!683&Qf!683" }
+          ]
+        },
+        {
+          "message": 8515,
+          "choices": [
+            { "reply": 8566, "next": 8516, "quest": 683, "criterion": "Qa=683&Qo>4461&Qo>4462&Qo>4463&Qo>4464&Qo>4465&Qo>4466&Qo>4467&Qo>4468&Qo<4469", "completes": 4469, "params": [[30, 4469]] }
+          ]
+        },
+        {
+          "message": 8516,
+          "choices": []
+        },
+        {
+          "message": 8517,
+          "choices": []
+        }
+      ],
+      "why": "Gaby Yarnhoygan, Buried Village [-74,-73], for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»)): 8514 asks to poll the villagers (8565 «Vale.» starts the quest), 8515 is his line while the opinions are being gathered, 8566 «Darle la opinión de la gente del pueblo» hands them in once the eight talks are ticked (8516: he decides to buy the doll), 8517 after the quest. INFERRED: the wiring of replies to lines."
     }
   ]
 }
