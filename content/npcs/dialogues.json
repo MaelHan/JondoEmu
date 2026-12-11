@@ -85833,21 +85833,14 @@
       "map": 54171937,
       "opening": 7732,
       "openings": [
+        {"quest": 616, "message": 7732, "criterion": "PO=11259"},
         { "quest": 535, "message": 7739 },
         { "quest": 590, "step": 1144, "message": 7812 },
         { "quest": 590, "step": 1145, "message": 7812 },
         { "after": 590, "message": 7820 }
       ],
       "lines": [
-        {
-          "message": 7732,
-          "choices": [
-            { "reply": 7829, "next": 7807, "criterion": "PL>109&Qf=589&Qa!590&Qf!590" },
-            { "reply": 7909, "next": 7891, "criterion": "Qa=582&Qo>3815&Qo<3818" },
-            { "reply": 7900, "next": 7884, "quest": 601, "completes": 3810, "params": [[30, 3810]], "takes": 11270, "criterion": "Qa=601&PO=11270" },
-            { "reply": 7734, "next": 7739, "criterion": "Qf!535" }
-          ]
-        },
+        {"message": 7732, "choices": [{"reply": 7853, "quest": 616, "completes": 3769, "params": [[30, 3769]], "next": 7838, "criterion": "Qa=616&Qo<3769&PO=11259&Qo>3768", "gives": 11258}, {"reply": 7853, "quest": 616, "completes": 3767, "params": [[30, 3767]], "next": 7838, "criterion": "Qa=616&Qo<3767&PO=11259&Qo>3766"}, {"reply": 7853, "quest": 616, "completes": 3765, "params": [[30, 3765]], "next": 7838, "criterion": "Qa=616&Qo<3765&PO=11259&Qo>3764"}, {"reply": 7853, "quest": 616, "completes": 3763, "params": [[30, 3763]], "next": 7838, "criterion": "Qa=616&Qo<3763&PO=11259"}, {"reply": 7829, "next": 7807, "criterion": "PL>109&Qf=589&Qa!590&Qf!590"}, {"reply": 7909, "next": 7891, "criterion": "Qa=582&Qo>3815&Qo<3818"}, {"reply": 7900, "next": 7884, "quest": 601, "completes": 3810, "params": [[30, 3810]], "takes": 11270, "criterion": "Qa=601&PO=11270"}, {"reply": 7734, "next": 7739, "criterion": "Qf!535"}]},
         {
           "message": 7807,
           "choices": [
@@ -85885,7 +85878,8 @@
         {
           "message": 7740,
           "choices": []
-        }
+        },
+        {"message": 7838, "choices": []}
       ],
       "why": "Adalid Esvergunzao (chief Rhonte) in the Frigost harbour [-76,-33] (Dofus pour les noobs («Promenons nous dans les bois»)): «¿Necesitas que te ayude?» (7829) leads to the step line 7807 (his men have not come back from the wood), and the quest starts there. 7812 while it runs; 7820 once the last survivor is home. INFERRED: the escorted survivors (followers) are not authored; each escort leg is closed by the greetings that the client's step lines name. Hand-overs (Dofus pour les noobs («Promenons nous dans les bois»)): each survivor brought home is taken back from his follower slot by «Explicar la situación de los cuatro desaparecidos» (7832) closing 3747/3750/3753; the last, Bern, by «Todo el mundo está sano y salvo» (7838) closing 3756 (7820). INFERRED: the order of the replies (the client carries sentences and answers but not which go together). «La fonte des glaces» (582): the chief refuses to lend his sailors and dockers (7891). «Joyas de la familia» (601): «Mira: el cofre de la familia.» (7900) hands over the family chest (11270, taken) for his thanks and the Kama fragments (7884), objective 3810 (Dofus pour les noobs («Bijoux de famille»): «Parlez alors au Chef Rhonté», [-76,-33]). «Caldera de carbón» (535): «¿En qué puedo ayudar?» (7734) -> 7739, «Vale.» (7735) starts it, «Toma la madera de álamo tembló recién talado.» (7736) hands in 10 (13111) for 7740. Reply-to-line order INFERRED from the client's lines; Dofus pour les noobs («La bourgade»)."
     },
@@ -140750,6 +140744,162 @@
     {"npc": 2632, "map": 0, "opening": 19027, "openings": [{"quest": 1569, "pending": 9074, "message": 19019}], "lines": [{"message": 19027, "choices": [{"reply": 22668, "next": 19024}, {"reply": 22672, "next": 19028, "criterion": "PL>179&Qa!1569&Qf!1569"}, {"reply": 22678, "next": 19034, "afterObjective": 9080, "beforeObjective": 9081, "quest": 1569, "completes": 9081, "params": [[30, 9081]]}]}, {"message": 19024, "choices": [{"reply": 22667, "next": 19025}]}, {"message": 19025, "choices": []}, {"message": 19028, "choices": [{"reply": 22671, "startsQuest": 1569, "params": [[34, 1569]]}]}, {"message": 19019, "choices": [{"reply": 22663, "next": 19029, "afterObjective": 9073, "beforeObjective": 9074, "quest": 1569, "completes": 9074, "params": [[30, 9074]]}]}, {"message": 19029, "choices": []}, {"message": 19034, "choices": []}], "why": "Captain Pol Guatson at the Peñón de los Albatroces for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): he proposes the clean-up (19028, «Vale.» 22671 starts the quest), sends the wounded player to Ninae Charpe (19019 -> 19029) and congratulates on the success (22678 -> 19034). His ambient line 19027 stays the opening with the mayor's chat (19024/19025). INFERRED: the wiring of the replies to the lines (the client gives lines and replies unlinked)."},
     {"npc": 2641, "map": 0, "opening": 19031, "lines": [{"message": 19031, "choices": [{"reply": 22676, "next": 19032}, {"reply": 22677, "next": 19033, "holds": 15672, "afterObjective": 9079, "beforeObjective": 9080, "quest": 1569, "completes": 9080, "params": [[30, 9080]]}]}, {"message": 19032, "choices": []}, {"message": 19033, "choices": []}], "why": "Disney Jolt in the Belly of the Whale's fourth room for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): «Donnez l'inoculateur de Ninae Charpe à Disnez Loth»: 22677 hands the inoculator 15672 (19033). 22676 -> 19032 is his ambient chat. INFERRED: the wiring."},
     {"npc": 1997, "map": 0, "opening": 14818, "lines": [{"message": 14818, "choices": [{"reply": 17530, "next": 14948, "criterion": "Qa=1287&Qo>7438&Qo<7441"}]}, {"message": 14948, "choices": []}], "why": "Otto Ktono for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the question about suspicious movements (17530 -> 14948, the Voila magazine hint). INFERRED: the wiring."},
-    {"npc": 1998, "map": 0, "opening": 14951, "openings": [{"criterion": "Qa=1287&Qo>7442&Qo<7443", "message": 14955}], "lines": [{"message": 14951, "choices": [{"reply": 17533, "next": 14952}]}, {"message": 14952, "choices": [{"reply": 17536, "quest": 1287, "afterObjective": 7441, "beforeObjective": 7442}, {"reply": 17535}]}, {"message": 14955, "choices": [{"reply": 17543, "next": 14956, "quest": 1287, "completes": 7443, "params": [[30, 7443]]}]}, {"message": 14956, "choices": []}], "why": "Dolores Kimal for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the accusation (17533 -> 14952), «Obligarla a hablar por la fuerza» (17536) starts the fight, «Exijo que me expliques...» (17543) ends the quest after it. INFERRED: the wiring. The post-fight opening is gated on the objectives (7442 ticked, 7443 not), not on pending, which also matched before the fight."}
+    {"npc": 1998, "map": 0, "opening": 14951, "openings": [{"criterion": "Qa=1287&Qo>7442&Qo<7443", "message": 14955}], "lines": [{"message": 14951, "choices": [{"reply": 17533, "next": 14952}]}, {"message": 14952, "choices": [{"reply": 17536, "quest": 1287, "afterObjective": 7441, "beforeObjective": 7442}, {"reply": 17535}]}, {"message": 14955, "choices": [{"reply": 17543, "next": 14956, "quest": 1287, "completes": 7443, "params": [[30, 7443]]}]}, {"message": 14956, "choices": []}], "why": "Dolores Kimal for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the accusation (17533 -> 14952), «Obligarla a hablar por la fuerza» (17536) starts the fight, «Exijo que me expliques...» (17543) ends the quest after it. INFERRED: the wiring. The post-fight opening is gated on the objectives (7442 ticked, 7443 not), not on pending, which also matched before the fight."},
+    {
+  "npc": 1298,
+  "map": 54166322,
+  "opening": 7832,
+  "lines": [
+    {
+      "message": 7832,
+      "choices": [
+        {
+          "reply": 7847,
+          "next": 7833,
+          "beforeQuest": 616,
+          "criterion": "Qa!616&PO!11258"
+        },
+        {
+          "reply": 7854,
+          "quest": 616,
+          "completes": 3764,
+          "params": [
+            [
+              30,
+              3764
+            ]
+          ],
+          "next": 7839,
+          "gives": 11259,
+          "criterion": "Qa=616&Qo>3763&Qo<3764&PO!11259"
+        },
+        {
+          "reply": 7855,
+          "quest": 616,
+          "completes": 3766,
+          "params": [
+            [
+              30,
+              3766
+            ]
+          ],
+          "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259&Qo<3766"
+        },
+        {
+          "reply": 7855,
+          "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259&Qo>3766"
+        },
+        {
+          "reply": 7924,
+          "quest": 616,
+          "completes": 3768,
+          "params": [
+            [
+              30,
+              3768
+            ]
+          ],
+          "next": 7907,
+          "gives": 11259,
+          "criterion": "Qa=616&Qo>3767&Qo<3768&PO!11259"
+        },
+        {
+          "reply": 7854,
+          "quest": 616,
+          "completes": 3770,
+          "params": [
+            [
+              30,
+              3770
+            ]
+          ],
+          "next": 7840,
+          "gives": 11258,
+          "criterion": "Qa=616&Qo>3769&Qo<3770&PO=11258"
+        },
+        {
+          "reply": 8318,
+          "next": 8288,
+          "criterion": "Qa=674&Qo=4127"
+        },
+        {
+          "reply": 9155,
+          "next": 9029,
+          "criterion": "Qa=674&Qo>4127&PO!11705"
+        },
+        {
+          "reply": 7846
+        }
+      ]
+    },
+    {
+      "message": 8288,
+      "choices": [
+        {
+          "reply": 8319,
+          "quest": 674,
+          "completes": 4127,
+          "params": [
+            [
+              30,
+              4127
+            ]
+          ],
+          "takesAll": [
+            11241,
+            11243
+          ],
+          "takesCount": 5,
+          "gives": 11705
+        }
+      ]
+    },
+    {
+      "message": 9029,
+      "choices": [
+        {
+          "reply": 8319,
+          "quest": 674,
+          "takesAll": [
+            11241,
+            11243
+          ],
+          "takesCount": 5,
+          "gives": 11705
+        }
+      ]
+    },
+    {
+      "message": 7833,
+      "choices": [
+        {
+          "reply": 7852,
+          "startsQuest": 616,
+          "params": [
+            [
+              34,
+              616
+            ]
+          ],
+          "gives": 11259,
+          "criterion": "Qa!616&PO!11258"
+        }
+      ]
+    },
+    {
+      "message": 7839,
+      "choices": []
+    },
+    {
+      "message": 7907,
+      "choices": []
+    },
+    {
+      "message": 7840,
+      "choices": []
+    }
+  ],
+  "why": "Frigost 616: Gormor provides four loads. On the third request the sawmill monsters award the logs upon victory; after a defeat the same reply can start another attempt. Gormor records the final receipt and returns it as the 24-hour waiting marker."
+}
   ]
 }

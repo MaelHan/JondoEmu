@@ -3897,6 +3897,16 @@
   {"file":"interactives/teleports.json","map":54534177,"element":457181,"toMap":54535201,"_list":"passages"},
   {"file":"interactives/teleports.json","map":54535201,"element":457180,"toMap":54534177,"_list":"passages"}
   ],
+  "616": [
+  {"file":"npcs/dialogues.json","npc":1298,"map":54166322,"line":7832,"reply":7847},
+  {"file":"npcs/dialogues.json","npc":1298,"map":54166322,"line":7833,"reply":7852},
+  {"file":"npcs/dialogues.json","npc":1298,"map":54166322,"line":7832,"reply":7854},
+  {"file":"npcs/dialogues.json","npc":1298,"map":54166322,"line":7832,"reply":7855},
+  {"file":"npcs/dialogues.json","npc":1298,"map":54166322,"line":7832,"reply":7924},
+  {"file":"npcs/dialogues.json","npc":1242,"map":54171937,"line":7732,"reply":7853},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":1298,"map":54166322,"reply":7855},
+  {"file":"items/lifetimes.json","_list":"lifetimes","item":11258,"minutes":1440}
+  ],
   "619": [
   {"file":"npcs/dialogues.json","npc":1257,"map":0,"line":7722,"reply":7918},
   {"file":"npcs/dialogues.json","npc":1285,"map":54176049,"opening":7686},
