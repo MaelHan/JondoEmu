@@ -1603,6 +1603,7 @@
   "autoGroup": 0
  },
  "54": {
+  "admissionQuest": 686,
   "name": "Invernáculo de Jalamut Real",
   "minLevel": 110,
   "optimalLevel": 120,
