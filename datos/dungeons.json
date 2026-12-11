@@ -2124,6 +2124,7 @@
   "autoGroup": 1
  },
  "71": {
+  "admissionQuest": 1315,
   "name": "Mazmorra del Conde Kontatrás",
   "minLevel": 190,
   "optimalLevel": 200,

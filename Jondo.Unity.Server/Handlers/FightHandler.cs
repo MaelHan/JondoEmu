@@ -6554,6 +6554,15 @@ namespace Jondo.Unity.Server.Handlers
                 // the first grade too, and every push brought out two pepitas.
                 var armables = grupo.Where(c => hasta < 0 || c.CasterConditionsHeld).ToList();
                 if (armables.Count == 0) continue;
+                // Harebourg's alternating clock phases replace each other's damage reaction.
+                // The next phase is scheduled separately as a delayed buff.
+                if (grupo.Key.Sobre.MonsterId == 3416 && grupo.Key.Sobre.Id == grupo.Key.Quien
+                    && grupo.Key.HechizoOrigen is 3647 or 3648)
+                {
+                    int previousPhase = grupo.Key.HechizoOrigen == 3647 ? 3648 : 3647;
+                    grupo.Key.Sobre.Buffs.ActiveSpells.RemoveAll(hook => hook.Hechizo == previousPhase
+                                                                        && hook.Lanzador == grupo.Key.Quien);
+                }
                 if (deConducta && hasta < 0 && grupo.Key.Sobre.Id == grupo.Key.Quien && !offATrigger)
                     Managers.EffectEngine.NoteBehaviourHook(grupo.Key.Sobre, grupo.Key.HechizoOrigen, grupo.Key.NivelOrigen);
                 else if (offATrigger && grupo.Key.Sobre.Id == grupo.Key.Quien)
