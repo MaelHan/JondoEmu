@@ -62,6 +62,13 @@ namespace Jondo.Unity.Server.Handlers
             var said = InteractiveMessages.Of(mapId, elementId);
             session.State.CloseDocument();
 
+            if (lectura is { Criterion.Length: > 0 } && !ItemCriteria.Holds(lectura.Criterion))
+            {
+                await session.SendAsync(new TextInformationEvent(TextInformationType.TextInformationError,
+                    ItemCriteria.RefusalOf(lectura.Criterion), []));
+                return;
+            }
+
             // A document guarded by a written fight: the first click on Gisgul's book sets the Bwork
             // bibliophile on the reader (1914), and only after the win does the book read.
             if (lectura != null && NpcFights.ForElement(mapId, elementId, session.State.ElementsUsed.Contains) is { } guard)

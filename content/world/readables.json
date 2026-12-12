@@ -16,6 +16,7 @@
     "comes the afterElement condition of the NPCs' replies."
   ],
   "readables": [
+    {"map": 209458182, "element": 520345, "document": 640, "criterion": "(Qa=2162&Qo>16854&Ue=-2162055)|Qf=2162"},
     {"map": 183769092, "element": 511851, "document": 237},
     {
       "map": 153878787,
