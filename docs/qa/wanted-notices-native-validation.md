@@ -41,5 +41,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1927 | Glandaf l'Aigri | 3064 | 16 Alitons |
 | 1929 | Carter le Pillard | 3064 | 18 Alitons |
 | 1930 | le Sans Visage | 3064 | 19 Alitons |
+| 1932 | Darma | 3064 | 14 Alitons |
+| 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 
-The project can identify 59 distinct Wanted Notices so far. The new client evidence covers 26 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 61 distinct Wanted Notices so far. The new client evidence covers 28 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
