@@ -3197,6 +3197,15 @@
       "toMap": 183500802,
       "toCell": 436,
       "why": "Route to Ilyzaelle. Native interaction 511239 was used on map 183632898 and reached map 183500802 at the reconstructed walkable landing."
-    }
+    },
+    {"map": 88086292, "element": 538607, "cell": 357, "gfx": 809477, "type": -1, "skill": 184, "toMap": 176556034, "toCell": 201, "why": "Ouginak boat from the Asse Coast [12,3]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 176556034, "element": 538606, "cell": 200, "gfx": 809477, "type": -1, "skill": 184, "toMap": 88086292, "toCell": 366, "why": "Ouginak boat back to the Asse Coast. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 183764992, "element": 511715, "cell": 192, "gfx": 61369, "type": 0, "skill": 184, "toMap": 183764996, "toCell": 285, "why": "Feca temple: the interior arch leads to the courtyard. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 183764998, "element": 511618, "cell": 557, "gfx": 3518, "type": -1, "skill": 114, "toMap": 183764996, "toCell": 285, "why": "Feca temple: the exit arrow from the statue room leads to the courtyard. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 183764992, "element": 511621, "cell": 532, "gfx": 3518, "type": -1, "skill": 114, "toMap": 88086290, "toCell": 269, "why": "Feca temple: the exit arrow leads outside [12,5]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 183764992, "element": 511622, "cell": 546, "gfx": 3518, "type": -1, "skill": 114, "toMap": 88086290, "toCell": 269, "why": "Feca temple: the second exit arrow leads outside [12,5]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 17048576, "element": 504852, "cell": 456, "gfx": 3507, "type": -1, "skill": 114, "toMap": 185862661, "toCell": 415, "why": "Enutrof temple: the exit arrow leads back outside [-1,-4]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 17048576, "element": 504853, "cell": 469, "gfx": 3507, "type": -1, "skill": 114, "toMap": 185862661, "toCell": 415, "why": "Enutrof temple: the second exit arrow leads back outside [-1,-4]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 17048584, "element": 504847, "cell": 385, "gfx": 3507, "type": -1, "skill": 114, "toMap": 17048582, "toCell": 311, "why": "Enutrof temple: the basement exit returns beside the stairs. Route from the native world graph; the arrival is a reconstructed walkable cell."}
   ]
 }
