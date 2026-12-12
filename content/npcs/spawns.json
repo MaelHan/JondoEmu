@@ -50,6 +50,15 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 5679, "map": 204998403, "cell": 340, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407195"},
+    {"npc": 5643, "map": 207618054, "cell": 326, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407190"},
+    {"npc": 5837, "map": 207624192, "cell": 368, "orientation": 3, "criterion": "Qa=2407&Qo>18145&Qo<18146&Ue=-2407188"},
+    {"npc": 5955, "map": 207624192, "cell": 313, "orientation": 1, "criterion": "Qa=2407&Qo>18145&Qo<18146&Ue!-2407187"},
+    {"npc": 6211, "map": 209191424, "cell": 315, "orientation": 3, "criterion": "Qa=2407&Qo>18150&Qo<18144"},
+    {"npc": 6110, "map": 210764547, "cell": 315, "orientation": 1, "criterion": "Qa=2407&Qo>18142&Qo<18150&Ue=-2407186"},
+    {"npc": 6110, "map": 210764034, "cell": 315, "orientation": 1, "criterion": "Qa=2407&Qo>18142&Qo<18149&Ue=-2407185&Ue!-2407186"},
+    {"npc": 6110, "map": 210764035, "cell": 315, "orientation": 1, "criterion": "Qa=2407&Qo>18142&Qo<18149&Ue!-2407185"},
+    {"npc": 6110, "map": 211288068, "cell": 367, "orientation": 1, "criterion": "Qa=2407&Qo>18141&Qo<18142&Ue=-2407184"},
     {"map": 215221248, "npc": 6015, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18050&Qo<18051"},
     {"map": 215221248, "npc": 6243, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18049&Qo<18050"},
     {
@@ -60,14 +69,14 @@
       "criterion": "Qa=2407&Qo>18131&Qo<18134"
     },
     {"map": 207624192, "npc": 5596, "cell": 368, "orientation": 3, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue=-2407183"},
-    {"map": 207624192, "npc": 5583, "cell": 359, "orientation": 3, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue=-2407182&Ue!-2407183"},
+    {"map": 207624192, "npc": 5583, "cell": 359, "orientation": 3, "criterion": "(Qa=2407&Qo>18129&Qo<18130&Ue=-2407182&Ue!-2407183)|(Qa=2407&Qo>18145&Qo<18146&Ue=-2407187&Ue!-2407188)"},
     {"map": 207624192, "npc": 6211, "cell": 313, "orientation": 1, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue!-2407182"},
     {
       "map": 207624192,
       "npc": 6110,
       "cell": 333,
       "orientation": 3,
-      "criterion": "(Qa=2407&Qo>18135&Qo<18131)|(Qa=2407&Qo>18136&Qo<18137)|(Qa=2407&Qo>18137&Qo<18138)"
+      "criterion": "(((Qa=2407&Qo>18135&Qo<18131)|(Qa=2407&Qo>18136&Qo<18137)|(Qa=2407&Qo>18137&Qo<18138))|(Qa=2407&Qo>18139&Qo<18140)|(Qa=2407&Qo>18140&Qo<18141))|(Qa=2407&Qo>18144&Qo<18145)|(Qa=2407&Qo>18151&Qo<18152)"
     },
     {"map": 207094784, "npc": 6209, "cell": 327, "orientation": 3, "criterion": "(Qa=2407&Qo>18127&Qo<18128)|(Qa=2407&Qo>18128&Qo<18129&PO!25144)"},
     {"map": 205261569, "npc": 6116, "cell": 310, "orientation": 5, "criterion": "Qa=2407&Qo>18124&Qo<18153", "why": "G\u00e9n\u00e9ral Kozaru at the [27,-27] pier after finding Supahi's trail. Inferred cell."},
@@ -157,7 +166,13 @@
     {"npc": 6008, "map": 211292164, "cell": 329, "orientation": 3, "criterion": "Qa=2201&Qo>17049&Qo<17050"},
     {"npc": 6005, "map": 211292164, "cell": 342, "orientation": 3, "criterion": "Qa=2201&Qo>17049&Qo<17050"},
     {"npc": 6011, "map": 211292164, "cell": 385, "orientation": 3, "criterion": "Qa=2201&Qo>17049&Qo<17050"},
-    {"npc": 6004, "map": 211288068, "cell": 301, "orientation": 3, "criterion": "Qa=2201&Qo>17050&Qo<17052"},
+    {
+      "npc": 6004,
+      "map": 211288068,
+      "cell": 301,
+      "orientation": 3,
+      "criterion": "(Qa=2201&Qo>17050&Qo<17052)|(Qa=2407&Qo>18140&Qo<18142)"
+    },
     {
       "npc": 6002,
       "map": 211288068,
@@ -9528,7 +9543,7 @@
       "npc": 5613,
       "cell": 315,
       "orientation": 3,
-      "criterion": "Qa=2152&Qo>16448&Qo<16451",
+      "criterion": "(Qa=2152&Qo>16448&Qo<16451)|(Qa=2407&Qo>18147&Qo<18148&Ue!-2407193)",
       "why": "Dulakolita at the sculptors' workshop (16449-16450). «Au nom de l'Art» (2152), Dofus pour les noobs («Au nom de l'Art»). INFERRED cell: a free walkable cell of the map."
     },
     {
@@ -11132,7 +11147,7 @@
       "map": 209192199,
       "cell": 347,
       "orientation": 1,
-      "criterion": "Qa=2155&Qo>16499&Qo<16503",
+      "criterion": "(Qa=2155&Qo>16499&Qo<16503)|(Qa=2407&Qo>18147&Qo<18148&Ue!-2407191)",
       "why": "Ten Rowa on the summit, brought to the Spirit (16501..16503). INFERRED cell; DPLN."
     },
     {
@@ -12380,7 +12395,7 @@
     {"map": 209192198, "npc": 5914, "cell": 344, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16800", "why": "Kitsou de nuee, north wind [21,-38] (2198 16800). INFERRED cell."},
     {"map": 209192193, "npc": 5912, "cell": 327, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16801", "why": "Kitsou de pluie, south wind [21,-33] (2198 16801). INFERRED cell."},
     {"map": 210243586, "npc": 5907, "cell": 219, "orientation": 1, "criterion": "Qa=2180&Qf=2198&Qo>16870&Qo<16900", "why": "The kitsunebi of Kumijo (2180 16900): the flame to take along. INFERRED cell."},
-    {"map": 209453058, "npc": 5841, "cell": 296, "orientation": 1, "criterion": "(Qa=2180)|(Qa=2162&Qo>16855&Qo<16857)", "why": "Hakamori, the witch of the ruined hut of Grobe [37,-42] (2180 16922, 16914). INFERRED cell."},
+    {"map": 209453058, "npc": 5841, "cell": 296, "orientation": 1, "criterion": "((Qa=2180)|(Qa=2162&Qo>16855&Qo<16857))|(Qa=2407&Qo>18147&Qo<18148&Ue!-2407194)", "why": "Hakamori, the witch of the ruined hut of Grobe [37,-42] (2180 16922, 16914). INFERRED cell."},
     {"map": 207094785, "npc": 5840, "cell": 310, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},
     {"map": 207095812, "npc": 5840, "cell": 268, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},
     {"map": 207095302, "npc": 5840, "cell": 269, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},

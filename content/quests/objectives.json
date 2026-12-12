@@ -21,6 +21,13 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2407, "objective": 18152, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60869], "afterObjectives": [18151]},
+    {"quest": 2407, "objective": 18148, "kind": "reply", "map": 207624192, "npc": 5560, "replies": [60882], "afterObjectives": [18147]},
+    {"quest": 2407, "objective": 18147, "kind": "reply", "map": 207624192, "npc": 5560, "replies": [60872], "afterObjectives": [18146]},
+    {"quest": 2407, "objective": 18150, "kind": "reply", "map": 210764547, "npc": 6110, "replies": [60836], "afterObjectives": [18149]},
+    {"quest": 2407, "objective": 18142, "kind": "reply", "map": 211288068, "npc": 6110, "replies": [60781], "afterObjectives": [18141]},
+    {"quest": 2407, "objective": 18141, "kind": "reply", "map": 211288068, "npc": 6004, "replies": [60780], "afterObjectives": [18140]},
+    {"quest": 2407, "objective": 18140, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60776], "afterObjectives": [18139]},
     {"quest": 2407, "objective": 18139, "kind": "click", "elements": [{"map": 209458182, "element": 521328}], "criterion": "Qa=2407&Qo>18138&Qo<18139&Qf=2162&PO!25134", "gives": [{"item": 25134, "count": 1}], "onlyGives": true},
     {"quest": 2407, "objective": 18137, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60762], "afterObjectives": [18136]},
     {"quest": 2407, "objective": 18136, "kind": "use", "item": 25133, "map": 210897154, "afterObjectives": [18134], "requires": [{"item": 25133, "count": 1}], "spends": true, "gives": [{"item": 25153, "count": 1}]},
