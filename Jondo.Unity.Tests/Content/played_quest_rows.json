@@ -4212,6 +4212,20 @@
   {"file":"fights/npc_fights.json","_list":"fights","npc":1298,"map":54166322,"reply":7855},
   {"file":"items/lifetimes.json","_list":"lifetimes","item":11258,"minutes":1440}
   ],
+  "617": [
+  {"file":"npcs/dialogues.json","npc":1297,"map":54165811,"line":8180,"reply":8187},
+  {"file":"npcs/dialogues.json","npc":1297,"map":54165811,"line":8180,"reply":8189},
+  {"file":"npcs/dialogues.json","npc":1297,"map":54165811,"line":59683,"reply":8193},
+  {"file":"npcs/dialogues.json","npc":1297,"map":54165811,"line":8184,"reply":8194},
+  {"file":"npcs/dialogues.json","npc":1291,"map":54531097,"line":7792,"reply":81636},
+  {"file":"npcs/dialogues.json","npc":1290,"map":54531097,"line":59666,"reply":81603},
+  {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4034,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4036,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4037,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4038,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4039,"kind":"click"},
+  {"file":"npcs/spawns.json","_list":"spawns","npc":1290,"map":54531097,"cell":358}
+  ],
   "619": [
   {"file":"npcs/dialogues.json","npc":1257,"map":0,"line":7722,"reply":7918},
   {"file":"npcs/dialogues.json","npc":1285,"map":54176049,"opening":7686},

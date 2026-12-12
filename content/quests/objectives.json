@@ -20427,6 +20427,16 @@
     {"quest": 646, "objective": 3969, "kind": "order", "anyOrder": true},
     {"quest": 646, "objective": 3970, "kind": "order", "anyOrder": true},
     {"quest": 646, "objective": 3971, "kind": "order", "anyOrder": true},
-    {"quest": 646, "objective": 3972, "kind": "order", "anyOrder": true}
+    {"quest": 646, "objective": 3972, "kind": "order", "anyOrder": true},
+    {"quest": 617, "objective": 4032, "kind": "click", "elements": [{"map": 54536221, "element": 457724}], "stayOnMap": true, "afterObjectives": [4031], "requires": [{"item": 11587, "count": 1}], "gives": [{"item": 11570, "count": 1}], "spends": true, "anyOrder": true},
+    {"quest": 617, "objective": 4034, "kind": "click", "elements": [{"map": 54531097, "element": 457725}], "stayOnMap": true, "afterObjectives": [4033], "requires": [{"item": 11588, "count": 1}], "gives": [{"item": 11570, "count": 1}], "spends": true, "anyOrder": true},
+    {"quest": 617, "objective": 4031, "kind": "objectives", "anyOrder": true, "criterion": "Qa=617&Qo>4034"},
+    {"quest": 617, "objective": 4032, "kind": "objectives", "anyOrder": true, "criterion": "Qa=617&Qo>4034"},
+    {"quest": 617, "objective": 4033, "kind": "objectives", "anyOrder": true, "criterion": "Qa=617&Qo>4032"},
+    {"quest": 617, "objective": 4034, "kind": "objectives", "anyOrder": true, "criterion": "Qa=617&Qo>4032"},
+    {"quest": 617, "objective": 4036, "kind": "click", "elements": [{"map": 54163764, "element": 457726}], "stayOnMap": true, "afterObjectives": [4035], "anyOrder": true},
+    {"quest": 617, "objective": 4037, "kind": "click", "elements": [{"map": 54166321, "element": 457727}], "stayOnMap": true, "afterObjectives": [4035], "anyOrder": true},
+    {"quest": 617, "objective": 4038, "kind": "click", "elements": [{"map": 54166835, "element": 457728}], "stayOnMap": true, "afterObjectives": [4035], "anyOrder": true},
+    {"quest": 617, "objective": 4039, "kind": "click", "elements": [{"map": 54166833, "element": 457729}], "stayOnMap": true, "afterObjectives": [4035], "anyOrder": true}
   ]
 }

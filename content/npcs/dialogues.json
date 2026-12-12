@@ -89281,6 +89281,7 @@
       "map": 54531097,
       "opening": 7792,
       "openings": [
+        {"criterion": "Qs=1218&Qo<4022&Qa!589", "message": 7792},
         {"criterion": "Qs=1194&Qo>3979", "message": 23758},
         {"criterion": "Qs=1194&Qo<3979&Qo>3978", "message": 7792},
         {"quest": 1273, "message": 7792},
@@ -89289,7 +89290,7 @@
         { "after": 589, "message": 7797 }
       ],
       "lines": [
-        {"message": 7792, "choices": [{"reply": 28535, "quest": 646, "completes": 3979, "params": [[30, 3979]], "criterion": "Qs=1194&Qo<3979&Qo>3978", "next": 23758}, {"reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795, "criterion": "PL>99&Qa!589&Qf!589"}, {"reply": 81633}, {"reply": 16378, "next": 14092, "beforeQuest": 1273, "criterion": "Qa!1273"}, {"reply": 16379, "quest": 1273, "completes": 7067, "params": [[30, 7067]], "next": 14093, "gives": 13900, "criterion": "Qa=1273&Qo<7067"}, {"reply": 16380, "quest": 1273, "completes": 7069, "params": [[30, 7069]], "next": 14094, "criterion": "Qa=1273&Qo>7068&Qo<7069"}, {"reply": 16383, "next": 14095, "criterion": "Qa=1273&Qo>7067&Qo<7068&PO!13900&PO!13877"}]},
+        {"message": 7792, "choices": [{"reply": 28535, "quest": 646, "completes": 3979, "params": [[30, 3979]], "criterion": "Qs=1194&Qo<3979&Qo>3978", "next": 23758}, {"reply": 7821, "startsQuest": 589, "params": [[34, 589]], "next": 7795, "criterion": "PL>99&Qa!589&Qf!589"}, {"reply": 81633}, {"reply": 16378, "next": 14092, "beforeQuest": 1273, "criterion": "Qa!1273"}, {"reply": 16379, "quest": 1273, "completes": 7067, "params": [[30, 7067]], "next": 14093, "gives": 13900, "criterion": "Qa=1273&Qo<7067"}, {"reply": 16380, "quest": 1273, "completes": 7069, "params": [[30, 7069]], "next": 14094, "criterion": "Qa=1273&Qo>7068&Qo<7069"}, {"reply": 16383, "next": 14095, "criterion": "Qa=1273&Qo>7067&Qo<7068&PO!13900&PO!13877"}, {"reply": 81636, "quest": 617, "completes": 4022, "criterion": "Qs=1218&Qo<4022&Qa!589", "params": [[30, 4022]], "next": 59682}]},
         {
           "message": 7795,
           "choices": []
@@ -89317,7 +89318,8 @@
         {"message": 14095, "choices": [{"reply": 16381, "next": 14096, "refusedNext": 14097, "buyItem": 13900, "buyPrice": 1000, "criterion": "Qa=1273&Qo>7067&Qo<7068&PO!13900&PO!13877"}, {"reply": 16382}]},
         {"message": 14096, "choices": []},
         {"message": 14097, "choices": []},
-        {"message": 23758, "choices": [{"reply": 28533, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>11110,34&PO!11458", "takes": 11110, "takesCount": 35, "gives": 11458}, {"reply": 28534, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>312,1&PO!11459", "takes": 312, "takesCount": 2, "gives": 11459}, {"reply": 28532, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>11465,9&PO>11466,4&PO!11460", "takesAll": [11465, 11466], "takes": 11465, "takesCount": 5, "gives": 11460}]}
+        {"message": 23758, "choices": [{"reply": 28533, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>11110,34&PO!11458", "takes": 11110, "takesCount": 35, "gives": 11458}, {"reply": 28534, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>312,1&PO!11459", "takes": 312, "takesCount": 2, "gives": 11459}, {"reply": 28532, "next": 23758, "criterion": "Qs=1194&Qo>3979&PO>11465,9&PO>11466,4&PO!11460", "takesAll": [11465, 11466], "takes": 11465, "takesCount": 5, "gives": 11460}]},
+        {"message": 59682, "choices": []}
       ],
       "why": "Igoi Algueros (Francky) at the workshop in the Frigost village [-75,-38] (Dofus pour les noobs («Bricole Girl»)): 7792 offers «Aceptar.» (7821), which starts the quest and leads to the step line 7795, and «Marcharte.» (81633), as the official server's 7792 does (the map-0 entry); after looking around the farmers' workshop he is asked «Hablar del muñeco de nieve» (7823) which closes 3740 and sends the player to Txumari Alfuego (7798, 7824). 7794 while the second step runs, 7797 after. INFERRED order of the replies: the client carries sentences and answers but not which go together."
     },
@@ -97839,7 +97841,7 @@
       "map": 54531097,
       "opening": 7806,
       "lines": [
-        {"message": 7806, "choices": [{"reply": 7860, "criterion": "Qa=577&Qo=3779", "next": 7847}, {"reply": 7862, "quest": 577, "completes": 3778, "params": [[30, 3778]], "criterion": "Qa=577&Qo>3780&Qo=3778", "next": 7849}, {"reply": 7846}, {"reply": 7912, "next": 7894, "criterion": "Qa=582&Qo>3815&Qo<3819"}, {"reply": 7914, "next": 7896, "quest": 582, "completesAll": [3821, 3822, 3823, 3824], "completes": 3824, "params": [[30, 3824]], "givesKamas": 50000, "criterion": "Qa=582&Qo>3818"}, {"reply": 7974, "next": 7975, "criterion": "Qa=635&Qo>3893&Qo<3894", "quest": 635, "completes": 3894, "params": [[30, 3894]]}, {"reply": 7979, "next": 7981, "gives": 11388, "criterion": "Qa=635&Qo>3903&Qo<3904", "quest": 635, "completes": 3904, "params": [[30, 3904]]}, {"reply": 17527, "next": 14945, "criterion": "Qa=1287&Qo>7433&Qo<7436"}]},
+        {"message": 7806, "choices": [{"reply": 81602, "next": 59666, "criterion": "Qs=1219&Qo<4033&Qo<4031&Qf=589"}, {"reply": 7860, "criterion": "Qa=577&Qo=3779", "next": 7847}, {"reply": 7862, "quest": 577, "completes": 3778, "params": [[30, 3778]], "criterion": "Qa=577&Qo>3780&Qo=3778", "next": 7849}, {"reply": 7846}, {"reply": 7912, "next": 7894, "criterion": "Qa=582&Qo>3815&Qo<3819"}, {"reply": 7914, "next": 7896, "quest": 582, "completesAll": [3821, 3822, 3823, 3824], "completes": 3824, "params": [[30, 3824]], "givesKamas": 50000, "criterion": "Qa=582&Qo>3818"}, {"reply": 7974, "next": 7975, "criterion": "Qa=635&Qo>3893&Qo<3894", "quest": 635, "completes": 3894, "params": [[30, 3894]]}, {"reply": 7979, "next": 7981, "gives": 11388, "criterion": "Qa=635&Qo>3903&Qo<3904", "quest": 635, "completes": 3904, "params": [[30, 3904]]}, {"reply": 17527, "next": 14945, "criterion": "Qa=1287&Qo>7433&Qo<7436"}]},
         {
           "message": 7847,
           "choices": []
@@ -97864,7 +97866,9 @@
         },
         {"message": 7975, "choices": []},
         {"message": 7981, "choices": []},
-        {"message": 14945, "choices": [{"reply": 17528}]}
+        {"message": 14945, "choices": [{"reply": 17528}]},
+        {"message": 59666, "choices": [{"reply": 81603, "quest": 617, "completes": 4033, "criterion": "Qs=1219&Qo<4033&Qo<4031&Qf=589", "params": [[30, 4033]], "next": 59667, "gives": 11588}]},
+        {"message": 59667, "choices": []}
       ],
       "why": "Kristina Pielhova (the guide's Valy Domidat) in her workshop [-75,-38]: 577 «Pesca en aguas congeladas», «Parlez alors à Valy Domidat qui refusera d'aider Damar dans un premier temps» (7860 gives Damar's list, 7847 she refuses) and «Rapportez l'alliance de Damar à Valy Domidat» (7862 hands over the ring 11261, 7849). INFERRED order of the replies. «La fonte des glaces» (582): her need for a decorator (7894), the four prototypes to make (7895), the hand-over and 50,000 kamas (7896)."
     },
@@ -150021,6 +150025,48 @@
     {"message": 8341, "choices": [{"reply": 8381, "quest": 646, "completes": 3970, "params": [[30, 3970]], "criterion": "Qs=1196&Qo<3970&PO=12005&(CC>199)", "takes": 12005, "next": 8342}, {"reply": 8382, "quest": 646, "completes": 3970, "params": [[30, 3970]], "criterion": "Qs=1196&Qo<3970&PO=12005&(CS>199)", "takes": 12005, "next": 8343}]},
     {"message": 8342, "choices": []},
     {"message": 8343, "choices": []}
+  ]
+},
+    {
+  "npc": 1297,
+  "map": 54165811,
+  "opening": 7859,
+  "openings": [
+    {"criterion": "Qs=1219&Qo<4040&Qo>4036&Qo>4037&Qo>4038&Qo>4039&Qo>4035", "message": 8184},
+    {"criterion": "Qs=1219&Qo<4035&(Qo>4032|Qo>4034)", "message": 59683},
+    {"criterion": "Qs=1218&Qo<4030&Qo>4022", "message": 8180},
+    {"criterion": "Qa=631&Qo=3848", "message": 7920}
+  ],
+  "lines": [
+    {"message": 7859, "choices": [{"reply": 8186, "next": 8180, "criterion": "PL>99&Qa!617&Qf!617"}, {"reply": 7876, "quest": 579, "completes": 3792, "params": [[30, 3792]], "next": 7860, "takes": 11265, "criterion": "Qa=579&Qo>3791&Qo<3792"}]},
+    {"message": 7860, "choices": []},
+    {"message": 7920, "choices": [{"reply": 7932, "next": 7921, "quest": 631, "completes": 3848, "params": [[30, 3848]], "criterion": "Qa=631&Qo=3848"}]},
+    {"message": 7921, "choices": []},
+    {"message": 8180, "choices": [{"reply": 8187, "startsQuest": 617, "criterion": "PL>99&Qa!617&Qf!617", "params": [[34, 617]]}, {"reply": 8189, "quest": 617, "completes": 4030, "criterion": "Qs=1218&Qo<4030&Qo>4022&(Qo>4023|PO>147,0)&(Qo>4024|PO>397,3)&(Qo>4025|PO>1526,3)&(Qo>4026|PO>749,4)&(Qo>4027|PO>7035,4)&(Qo>4028|PO>460,19)&(Qo>4029|PO>11107,34)&(Qo>4030|PO>11568,4)", "params": [[30, 4030]], "next": 8182, "completesAll": [4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030]}]},
+    {"message": 8182, "choices": []},
+    {"message": 59683, "choices": [{"reply": 8193, "quest": 617, "completes": 4035, "criterion": "Qs=1219&Qo<4035&(Qo>4032|Qo>4034)&PO=11570", "params": [[30, 4035]], "next": 8184}]},
+    {"message": 8184, "choices": [{"reply": 8194, "quest": 617, "completes": 4040, "criterion": "Qs=1219&Qo<4040&Qo>4036&Qo>4037&Qo>4038&Qo>4039&Qo>4035", "params": [[30, 4040]], "next": 8185}]},
+    {"message": 8185, "choices": []}
+  ],
+  "why": "Dillas (Bambelle) at the sawmill [-64,-51]. «Get Your Fresh Snapper Here!» (579): «Toma las inverluzas.» (7876) hands over the second pingwobble (11265, taken), 3792; his thanks 7860 (7861, the spoiled fish, is not reachable). His hello (7859) is the opening; the lines of his other quests (pipes, 617/595/631) are not authored here. Dofus pour les noobs («Il est frais mon pichon»). INFERRED pairing. Bambelle (Dillas) [-64,-51] (Dofus pour les noobs, «Épis d'Emi»): thanks for the long way (7921) after reply 7932."
+},
+    {
+  "npc": 1248,
+  "map": 54534173,
+  "opening": 7723,
+  "_source": "official server packet captures, 2026-11-17 to 11-21",
+  "lines": [
+    {"message": 7723, "choices": [{"reply": 17157, "next": 8712, "quest": 710, "afterObjective": 4581, "beforeObjective": 4582, "completes": 4582, "params": [[30, 4582]], "gives": 12191}, {"reply": 17157, "next": 8712, "quest": 1316, "afterObjective": 7180, "beforeObjective": 7181, "completes": 7181, "params": [[30, 7181]], "gives": 12191}, {"reply": 81637}, {"reply": 17156, "next": 14653, "quest": 1318, "criterion": "Qa=1318&Qo>7221&Qo<7224"}, {"reply": 17157, "next": 8712, "quest": 711, "afterObjective": 4587, "beforeObjective": 4588, "completes": 4588, "params": [[30, 4588]], "gives": 12191}, {"reply": 8104, "next": 8116, "quest": 602, "criterion": "Qa=602&PO=11271"}, {"reply": 81600, "next": 59671, "criterion": "Qs=1219&Qo<4031&Qo<4033"}]},
+    {"message": 8712, "choices": []},
+    {"message": 14653, "choices": [{"reply": 17155, "quest": 1318}]},
+    {"message": 8116, "choices": [{"reply": 8105, "next": 8117, "quest": 602, "completes": 3811, "params": [[30, 3811]], "takes": 11271, "criterion": "Qa=602&PO=11271"}, {"reply": 81637, "quest": 617, "completes": 4031, "criterion": "Qs=1219&Qo<4031&Qo<4033", "params": [[30, 4031]], "gives": 11587}]},
+    {"message": 8117, "choices": [{"reply": 8161, "next": 8165}]},
+    {"message": 8165, "choices": []},
+    {"message": 59671, "choices": [{"reply": 81601, "next": 8116, "criterion": "Qs=1219&Qo<4031&Qo<4033", "chance": 50, "otherwise": 7723}]}
+  ],
+  "why": "As the official server says it, with no quest under way. Quest 710: «Tengo la autorización de la alcaldesa para consultar los archivos» (17157) -> the sealed chronicle (8712) and item 12191 Dofus pour les noobs («La destinée»). INFERRED: reply-to-line pairing follows the message order of the client texts. Caetano Ventiscoso for 1318: «Necesito información sobre el fertilizante mágico.» (17156) -> go up to the first floor (14653). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Quest 1316: same reply 17157 -> sealed chronicle (8712) and item 12191 for neutral characters, Dofus pour les noobs («La rivalité»). INFERRED: reply-to-line pairing follows the message order of the client texts. «Obscurantismo» (602): «Mira este libro sellado.» (8104) shows the book (8116), «Sí, claro. Te lo confío.» (8105) leaves it with him (11271, taken, objective 3811) for 8117 (kamas, asks for more books); «¿Qué más cosas puedes contarme?» (8161) gets the Count remark 8165 (Dofus pour les noobs («Obscurantisme»)).",
+  "openings": [
+    {"criterion": "Qs=1219&Qo<4031&Qo<4033", "message": 7723}
   ]
 }
   ]
