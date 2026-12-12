@@ -175,6 +175,10 @@
     "client's dungeon data gives as the lair's entrance cell, which this client's map does not walk."
   ],
   "passages": [
+    {"map": 197264390, "element": 517075, "cell": 301, "gfx": 56370, "type": -1, "skill": 184, "toMap": 196608000, "toCell": 283, "criterion": "Qa=2060&Qo>14847"},
+    {"map": 196345859, "element": 517099, "cell": 234, "gfx": 47284, "type": 0, "skill": 114, "toMap": 196608258, "toCell": 385, "criterion": "Qa=2060&Qo>14853&POE15990,1"},
+    {"map": 196608258, "element": 517098, "cell": 556, "gfx": 44035, "type": 0, "skill": 114, "toMap": 196345859, "toCell": 279},
+    {"map": 196609030, "element": 517100, "cell": 454, "gfx": 64326, "type": -1, "skill": 184, "toMap": 196608006, "toCell": 328, "criterion": "Qa=2060&Qo>14860"},
     {"map": 196609282, "element": 517074, "cell": 199, "gfx": 47284, "type": 0, "skill": 114, "toMap": 196609024, "toCell": 275, "criterion": "Qa=2059&Qo>14820&Qo<14885&POE15990,1"},
     {"map": 206833667, "element": 520366, "cell": 400, "gfx": 301962, "type": 0, "skill": 114, "toMap": 209456136, "toCell": 428, "criterion": "Qa=2162&Qo>16859&PO=23606", "refusal": 1271},
     {"map": 209458182, "element": 520117, "cell": 311, "gfx": 38351, "type": -1, "skill": 114, "toMap": 207623172, "toCell": 145},

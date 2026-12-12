@@ -50,6 +50,12 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 197133316, "npc": 4827, "cell": 282, "orientation": 3, "criterion": "Qa=2060&Qo<14846&Ue!-2060001"},
+    {"map": 196608258, "npc": 4804, "cell": 385, "orientation": 3, "criterion": "Qa=2060&Qo>14854&Qo<14855"},
+    {"map": 196608000, "npc": 4842, "cell": 262, "orientation": 3, "criterion": "Qa=2060&Qo>14856&Qo<14859&PO=21097"},
+    {"map": 196609030, "npc": 4832, "cell": 408, "orientation": 1, "criterion": "Qa=2060&Qo>14859&Qo<14860"},
+    {"map": 196608006, "npc": 4807, "cell": 427, "orientation": 1, "criterion": "Qa=2060&Qo>14860&Qo<14861"},
+    {"map": 196608006, "npc": 4826, "cell": 413, "orientation": 1, "criterion": "Qa=2060&Qo>14861&Qo<14862"},
     {"map": 196609282, "npc": 4814, "cell": 260, "orientation": 3, "criterion": "Qa=2059&Qo<14819"},
     {"map": 196609282, "npc": 4811, "cell": 282, "orientation": 3, "criterion": "Qa=2059&Qo<14819"},
     {"map": 196609282, "npc": 4812, "cell": 312, "orientation": 3, "criterion": "Qa=2059&Qo<14819"},
@@ -70,8 +76,8 @@
     {"map": 106434562, "npc": 4808, "cell": 274, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL<110"},
     {"map": 197398530, "npc": 4808, "cell": 273, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL>109&PL<180"},
     {"map": 197660674, "npc": 4808, "cell": 274, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL>179"},
-    {"map": 197132290, "npc": 4844, "cell": 275, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
-    {"map": 197132292, "npc": 4843, "cell": 276, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
+    {"map": 197132290, "npc": 4844, "cell": 275, "orientation": 3, "criterion": "(Qa=2058&Qo>14816&Qo<14903)|Qa=2060"},
+    {"map": 197132292, "npc": 4843, "cell": 276, "orientation": 3, "criterion": "(Qa=2058&Qo>14816&Qo<14903)|Qa=2060"},
     {"map": 197264388, "npc": 4862, "cell": 275, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
     {"map": 196871168, "npc": 4858, "cell": 264, "orientation": 3, "criterion": "Sc=945"},
     {"map": 196345856, "npc": 4858, "cell": 264, "orientation": 3, "criterion": "Qa=2065&Sc=945"},

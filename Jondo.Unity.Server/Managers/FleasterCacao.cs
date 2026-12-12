@@ -52,6 +52,25 @@ internal static class FleasterCacao
         };
     }
 
+    internal static async Task<bool> TryInvokeEnergyAsync(GameSession session, int template)
+    {
+        if (template != 20853 || Quests.Log is not { } log || !log.Active(2060))
+            return false;
+
+        if (session.MapId != 196608000 || session.State.IsInFight ||
+            !log.ObjectiveDone(14856) || log.ObjectiveDone(14859) ||
+            Equipment.HowManyWorn(20833) == 0 || Equipment.HowMany(21097) > 0)
+            return true;
+
+        if (!await Equipment.TakeAsync(session.Stream, template, 1))
+            return true;
+        if (!await Equipment.GiveAsync(session.Stream, 21097, 1))
+            await Equipment.GiveAsync(session.Stream, template, 1);
+        else
+            await Handlers.NpcHandler.ComesInAsync(session, 4842);
+        return true;
+    }
+
     internal static async Task<bool> TryToggleRingAsync(GameSession session, int template)
     {
         if (template is not (Ring or UndoRing)) return false;

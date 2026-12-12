@@ -1,6 +1,6 @@
 # Fleaster Island native validation
 
-The fork recorded five of the sixteen quests before this pass. The seasonal event was opened on the isolated server. Testing used a boosted level-200 character with travel shortcuts between quest maps.
+The existing ledger credited five of the sixteen quests before this pass. This contribution adds eleven newly completed quests. Quest 2066 was also replayed, and the other four previously credited quests retain their existing coverage. The seasonal event was opened on the isolated server. Testing used a boosted level-200 character with travel shortcuts between quest maps.
 
 | Quest | Native verification | Reward |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ The fork recorded five of the sixteen quests before this pass. The seasonal even
 | 2065 | Started the hide-and-seek round, found the real Charli, collected the reward, and checked that a second round is unavailable on the same day. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
 | 2058 | Looted and handed in ten eggs, performed four oriented emotes, received the first Cacao Dofus, interviewed three workers, defeated the Priestess of Kao, delivered the steward's list items, and passed the gate in disguise. | 5,774,999 XP, 87,960 kamas, 8 coupons (20917) |
 | 2059 | Joined the meeting, hid with the Rikiki Wand equipped, solved the floor tiles, accompanied Dadi, escorted Emile out, and defeated both guards. | 2,887,499 XP, 43,980 kamas, 5 coupons (20917) |
+| 2060 | Completed the interviews, found the hair, crafted Kole, reached Dadi and read the report, invoked the ritual, met both forms of Kao, and returned to the priestess. | 2,887,499 XP, 43,980 kamas, 5 coupons (20917), 1 blessed candy (20857), 1 final Cacao Dofus (20987) |
 
 The picture fights ran with a temporary loot bonus on the isolated server. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
 
@@ -29,3 +30,5 @@ A separate native run selected a decoy, received the failure token, and showed o
 For 2058, the test character received the three ordinary attitudes and the four ordinary resource types as setup. All ten eggs and the three locks of hair were obtained in the client. The disguise uses an existing anonymous Chocomancien look because appearance 1450 is absent from the shipped catalogue. The level-200 dungeon branch was played.
 
 The 2059 test used a prepared Rikiki Wand and 20 ordinary hazelnuts. The native client was reconnected once to recover a dialogue after switching the disguise, and one return to the prison used the isolated travel shortcut after its tile route had been tested. The guard route also accepts walking up to the guard with the required disguise after the first admission.
+
+For 2060, ordinary craft and trade ingredients were prepared. The glue recipe, passage to Dadi, notebook use, chocolate exchange, ritual, destruction of the first Cacao Dofus and award of the final Dofus were verified. One native reconnection resumed the quest after an idle disconnect. The dialogue now also consumes the temporary chocolate marker after invoking the ritual.
