@@ -5044,6 +5044,10 @@
       "criterion": "Qa=2479&PO!27795&Qo>18901&Qo<18904",
       "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m227.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
     },
-    {"npc": 1365, "map": 54791183, "reply": 8166, "solo": true, "monsters": [{"monster": 2947, "grade": 0}], "marks": -6564016, "winItems": [11534], "criterion": "Qa=656&PL>99&(PO!11534|DD>6,11534)"}
+    {"npc": 1365, "map": 54791183, "reply": 8166, "solo": true, "monsters": [{"monster": 2947, "grade": 0}], "marks": -6564016, "winItems": [11534], "criterion": "Qa=656&PL>99&(PO!11534|DD>6,11534)"},
+    {"npc": 4550, "map": 54171473, "reply": 38896, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014101", "solo": true, "marks": -2014101, "monsters": [{"monster": 5362, "grade": 0}]},
+    {"npc": 4550, "map": 54173007, "reply": 38897, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014102", "solo": true, "marks": -2014102, "monsters": [{"monster": 5362, "grade": 0}]},
+    {"npc": 4550, "map": 54172494, "reply": 38898, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014103", "solo": true, "marks": -2014103, "monsters": [{"monster": 5362, "grade": 0}]},
+    {"npc": 4550, "map": 54174540, "reply": 38899, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "solo": true, "marks": -2014104, "monsters": [{"monster": 5362, "grade": 0}]}
   ]
 }

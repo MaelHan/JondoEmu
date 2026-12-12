@@ -20323,6 +20323,9 @@
     {"quest": 583, "objective": 7145, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
     {"quest": 583, "objective": 7146, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
     {"quest": 583, "objective": 7147, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
-    {"quest": 1286, "objective": 7151, "kind": "beat", "monster": 3370, "fightMaps": [55836672], "why": "Record the quest encounter in the lake depths."}
+    {"quest": 1286, "objective": 7151, "kind": "beat", "monster": 3370, "fightMaps": [55836672], "why": "Record the quest encounter in the lake depths."},
+    {"quest": 2014, "objective": 14334, "kind": "click", "anyOrder": true, "elements": [{"map": 62915584, "element": 516474}, {"map": 62916608, "element": 516475}, {"map": 62917632, "element": 516476}, {"map": 62918656, "element": 516477}], "givesEach": true, "onlyGives": true, "stayOnMap": true, "gives": [{"item": 19949, "count": 4}]},
+    {"quest": 2014, "objective": 14335, "kind": "click", "anyOrder": true, "afterObjectives": [14334], "elements": [{"map": 113246721, "element": 516478}], "onlyGives": true, "stayOnMap": true, "gives": [{"item": 19950, "count": 10}]},
+    {"quest": 2014, "objective": 14333, "kind": "order", "anyOrder": true, "why": "Honey and powder can be collected in either order before the first handover."}
   ]
 }

@@ -16588,6 +16588,18 @@
   {"file":"interactives/floor_passages.json","map":194905088,"cell":546,"toMap":60038146,"toCell":275,"_list":"passages"},
   {"file":"interactives/floor_passages.json","map":60038146,"cell":108,"toMap":194905088,"toCell":547,"_list":"passages"}
   ],
+  "2014": [
+  {"file":"npcs/dialogues.json","npc":4504,"map":194774020,"line":32126,"reply":38875,"startsQuest":2014},
+  {"file":"npcs/dialogues.json","npc":4504,"map":194774020,"line":32137,"reply":38893,"gives":19960},
+  {"file":"npcs/dialogues.json","npc":4504,"map":194774020,"line":32139,"reply":38891,"completes":14340},
+  {"file":"quests/objectives.json","quest":2014,"objective":14334,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":2014,"objective":14335,"_list":"bindings"},
+  {"file":"interactives/workshops.json","map":194774020,"element":516350,"_list":"stations"},
+  {"file":"fights/npc_fights.json","map":54171473,"npc":4550,"reply":38896,"_list":"fights"},
+  {"file":"fights/npc_fights.json","map":54173007,"npc":4550,"reply":38897,"_list":"fights"},
+  {"file":"fights/npc_fights.json","map":54172494,"npc":4550,"reply":38898,"_list":"fights"},
+  {"file":"fights/npc_fights.json","map":54174540,"npc":4550,"reply":38899,"_list":"fights"}
+  ],
   "2015": [
   {"file":"npcs/dialogues.json","npc":4505,"map":194777094,"line":32148,"reply":38900,"startsQuest":2015},
   {"file":"npcs/dialogues.json","npc":4505,"map":194777094,"line":32144,"reply":38906,"completes":14373},

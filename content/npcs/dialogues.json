@@ -147159,6 +147159,80 @@
     {"message": 14817, "choices": [{"reply": 17352, "quest": 1286, "completes": 7153, "params": [[30, 7153]], "criterion": "Qa=1286&Qo>7152&Qo<7153"}]}
   ],
   "why": "'A Frosty Mayor' (613): talking to the mayor ends it (3669), she gives the list of the town's people to meet (7709, 'If you want to get to know the region better'); Dofus pour les noobs 'A Frosty Mayor': 'The quest ends by speaking to her'. 'Full Contact' (614, Dofus pour les noobs 'Full Contact': 'Talk to Mayor Cantille: she asks you to meet most of the inhabitants'): its step line 7709 is reached right after 613 (7723) or, later, by 'Ask for information about Frigost.' (7738); 'Ok.' (8156) on it starts 614. 'Leave.' (7846) leaves. INFERRED: which of her replies sits on 7709 and on the greeting. 'The Frozen Lake' (650, Dofus pour les noobs 'The Frozen Lake'): after 577, 578, 628, 629 and 579 are done, 'Fishing has started again in the Frozen Lake.' (8154) closes 4011 and 4066 and she answers 8159. INFERRED: 8154 is the reply the client carries for it; the catalogue's step line for the next quest, 8160, is not hooked up (651 needs seven further quests). Cantile for 1317: the three concerns (7187), the report on the magicians (7193), the Nordes (7207). Quest 1317 ('Curses!'), Dofus pour les noobs 'Curses!'; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116). Cantile after 1317: the three leads, then 'Start your quest.' hands over 1318. Quest 1318 ('Snow Business'), Dofus pour les noobs 'Snow Business'; line and reply pairing INFERRED from the client message order (lines 14621-14625, replies 17109-17116). A character who finished 1317 and has not begun 1318 can still announce the decision (17108) and hear the leads. 'The Ice Foundry' (582): the mayor's answer about the ice village (7889) after 7906, which ticks 3815. 'The Illness' (674, Dofus pour les noobs, 'The Illness' (674, 'The Illness')): 'Ask for extra funds for the medical research.' (8315) after 'Welcome to Frigost' (649) hands the funds pledge (11700, objective 4121) with 8280; without it 8281. 643: 8010 'Betray Ghislaine and Jean-Louis' -> 8018 (denounce them, objective 3930). Dofus pour les noobs (By the Skin of Your Teeth)."
+},
+    {
+  "npc": 4504,
+  "map": 194774020,
+  "opening": 31824,
+  "openings": [
+    {"criterion": "Qa=2014&Qo>14339&Qo<14340&Ue=-2014105", "message": 32136},
+    {"criterion": "Qa=2014&Qo>14339&Qo<14340&Ue!-2014105", "message": 32134},
+    {"criterion": "Qa=2014&Qo>14337&Qo<14339", "message": 32134},
+    {"criterion": "Qa=2014&Qo>14334&Qo<14339", "message": 32133},
+    {"criterion": "Qa=2014&Qo<14333", "message": 32127},
+    {"quest": 2010, "pending": 14261, "message": 31825},
+    {"quest": 2010, "pending": 14262, "message": 31825}
+  ],
+  "lines": [
+    {"message": 31824, "choices": [{"reply": 38879, "next": 32123, "criterion": "Qf=2010&PL>179&Qf=626&Sc=702&Qa!2014&Qf!2014"}, {"reply": 38492}]},
+    {"message": 31825, "choices": [{"reply": 38491, "next": 31826}]},
+    {"message": 31826, "choices": [{"reply": 38489, "next": 31827}, {"reply": 38490}, {"reply": 38480}]},
+    {"message": 31827, "choices": [{"reply": 38481}, {"reply": 38482}, {"reply": 38483}, {"reply": 38484}, {"reply": 38485}, {"reply": 38486, "next": 31828, "buyPrice": 1000}, {"reply": 38487}, {"reply": 38488}]},
+    {"message": 31828, "choices": [{"reply": 38504, "next": 31829}]},
+    {"message": 31829, "choices": [{"reply": 38494}, {"reply": 38495}, {"reply": 38498, "next": 31830, "buyPrice": 1000}, {"reply": 38499}, {"reply": 38500}, {"reply": 38501}, {"reply": 38502}, {"reply": 38503}]},
+    {"message": 31830, "choices": [{"reply": 38496, "next": 31831, "quest": 2010, "afterObjective": 14261, "beforeObjective": 14262}]},
+    {"message": 31831, "choices": []},
+    {"message": 32123, "choices": [{"reply": 38878, "next": 32124}]},
+    {"message": 32124, "choices": [{"reply": 38877, "next": 32125}]},
+    {"message": 32125, "choices": [{"reply": 38876, "next": 32126}]},
+    {"message": 32126, "choices": [{"reply": 38875, "next": 32127, "startsQuest": 2014, "params": [[34, 2014]], "criterion": "Qf=2010&PL>179&Qf=626&Sc=702&Qa!2014&Qf!2014"}]},
+    {"message": 32127, "choices": [{"reply": 38886, "next": 32128, "quest": 2014, "criterion": "Qa=2014&Qo<14333&PO>19948,9&PO>19949,3", "completesAll": [14333, 14334], "completes": 14333}]},
+    {"message": 32128, "choices": [{"reply": 38885, "next": 32129}]},
+    {"message": 32129, "choices": [{"reply": 38884, "next": 32130}]},
+    {"message": 32130, "choices": [{"reply": 38883, "next": 32131}]},
+    {"message": 32131, "choices": [{"reply": 38882, "next": 32132}]},
+    {"message": 32132, "choices": [{"reply": 38881, "next": 32133}]},
+    {"message": 32133, "choices": [{"reply": 38880}, {"reply": 38888, "next": 32134, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&PO>19950,9&PO>19952,3&PO=19951", "completesAll": [14335, 14336, 14337]}, {"reply": 38890, "next": 32135, "criterion": "Qa=2014&Qo>14334&Qo<14339&PO<19952,4"}]},
+    {"message": 32134, "choices": [{"reply": 38887}, {"reply": 38895, "next": 32136, "quest": 2014, "criterion": "Qa=2014&Qo>14339&Qo<14340&PO=19953", "marks": -2014105}]},
+    {"message": 32136, "choices": [{"reply": 38894, "next": 32137}]},
+    {"message": 32137, "choices": [{"reply": 38893, "next": 32138, "gives": 19960}]},
+    {"message": 32138, "choices": [{"reply": 38892, "next": 32139}]},
+    {"message": 32139, "choices": [{"reply": 38891, "quest": 2014, "completes": 14340, "params": [[30, 14340]], "criterion": "Qa=2014&Qo>14339&Qo<14340&Ue=-2014105"}]},
+    {"message": 32135, "choices": [{"reply": 38889}]}
+  ],
+  "why": "Lambik, innkeeper of the Barco ebrio, for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the two rounds, «De la Morve Subite» (38486) then «De la Chauffe» (38498), as the walkthrough names them; the other drinks end the talk with nothing served. Each served round charges 1000 kamas (buyPrice with no item; the client's «No tienes suficientes kamas» when short). INFERRED: the price (the guide only says «des kamas», 759747 «un paquet de kamas») and the reply-to-line wiring; reply 38496 (Le remercier et prendre la chope) hands over the Jarra de la amistad. His ambient line 31824 stays the opening."
+},
+    {
+  "npc": 4550,
+  "map": 54171473,
+  "opening": 32140,
+  "lines": [
+    {"message": 32140, "choices": [{"reply": 38896, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014101"}]}
+  ]
+},
+    {
+  "npc": 4550,
+  "map": 54173007,
+  "opening": 32141,
+  "lines": [
+    {"message": 32141, "choices": [{"reply": 38897, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014102"}]}
+  ]
+},
+    {
+  "npc": 4550,
+  "map": 54172494,
+  "opening": 32142,
+  "lines": [
+    {"message": 32142, "choices": [{"reply": 38898, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014103"}]}
+  ]
+},
+    {
+  "npc": 4550,
+  "map": 54174540,
+  "opening": 32143,
+  "lines": [
+    {"message": 32143, "choices": [{"reply": 38899, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104"}]}
+  ]
 }
   ]
 }

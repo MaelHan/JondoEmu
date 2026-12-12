@@ -268,6 +268,7 @@
     {"map": 54531095, "element": 480509, "gfx": 702161, "type": 298, "skills": [229, 230, 231], "why": "Dedicated Frigost craft quest workshop, using the native recipe skill."},
     {"map": 54531099, "element": 480510, "gfx": 13505, "type": 298, "skills": [232], "why": "Dedicated Frigost craft quest workshop, using the native recipe skill."},
     {"map": 54531097, "element": 480504, "gfx": 22682, "type": 298, "skills": [220], "why": "Dedicated Frigost craft quest workshop, using the native recipe skill."},
-    {"map": 54162750, "element": 480511, "gfx": 701044, "type": -1, "skills": [233], "why": "The frozen-lake station crafts either grade of translucent ice using native skill 233. Element placement inferred from the consecutive quest elements."}
+    {"map": 54162750, "element": 480511, "gfx": 701044, "type": -1, "skills": [233], "why": "The frozen-lake station crafts either grade of translucent ice using native skill 233. Element placement inferred from the consecutive quest elements."},
+    {"map": 194774020, "element": 516350, "gfx": 15369, "type": 90, "skills": [23], "why": "Lambik distillation uses the Alchemist recipe for bitter orange liqueur."}
   ]
 }
