@@ -50,6 +50,10 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 196870154, "npc": 4914, "cell": 300, "orientation": 3, "criterion": "Qa=2076&Qo<14965", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},
+    {"map": 196871172, "npc": 4916, "cell": 300, "orientation": 3, "criterion": "Qa=2076&Qo<14966", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},
+    {"map": 197002246, "npc": 4915, "cell": 299, "orientation": 3, "criterion": "Qa=2076&Qo<14967", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},
+    {"map": 196346372, "npc": 4886, "cell": 307, "orientation": 3, "criterion": "Qa=2071&Qo<14926", "why": "Place the Waddict leader on a walkable cell of the objective map while the encounter is pending. Cell inferred."},
     {"npc": 5679, "map": 204998403, "cell": 340, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407195"},
     {"npc": 5643, "map": 207618054, "cell": 326, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407190"},
     {"npc": 5837, "map": 207624192, "cell": 368, "orientation": 3, "criterion": "Qa=2407&Qo>18145&Qo<18146&Ue=-2407188"},

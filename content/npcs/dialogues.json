@@ -56,6 +56,12 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 4914, "map": 196870154, "opening": 35340, "lines": [{"message": 35340, "choices": [{"reply": 46710, "quest": 2076, "beforeObjective": 14965}]}]},
+    {"npc": 4916, "map": 196871172, "opening": 35342, "lines": [{"message": 35342, "choices": [{"reply": 46712, "quest": 2076, "beforeObjective": 14966}]}]},
+    {"npc": 4915, "map": 197002246, "opening": 35341, "lines": [{"message": 35341, "choices": [{"reply": 46711, "quest": 2076, "beforeObjective": 14967}]}]},
+    {"npc": 4885, "map": 196346374, "opening": 34440, "openings": [{"message": 34442, "criterion": "Qa=2071&Qo>14926"}], "lines": [{"message": 34440, "choices": [{"reply": 43378, "next": 34441, "beforeQuest": 2071, "criterion": "PL>109&Qf=2066"}]}, {"message": 34441, "choices": [{"reply": 43379, "startsQuest": 2071, "beforeQuest": 2071, "criterion": "PL>109&Qf=2066"}]}, {"message": 34442, "choices": [{"reply": 43380, "quest": 2071, "completes": 14927, "next": 34443, "afterObjective": 14926}]}, {"message": 34443, "choices": []}], "why": "The Pw?k guard starts the Waddict leader quest and pays after the solo victory."},
+    {"npc": 4886, "map": 196346372, "opening": 34439, "lines": [{"message": 34439, "choices": [{"reply": 43377, "quest": 2071, "beforeObjective": 14926}]}], "why": "The Waddict leader's dialogue starts its solo encounter."},
+    {"npc": 4810, "map": 196608004, "opening": 34305, "openings": [{"message": 34329, "criterion": "Qa=2067&PO>20904,9"}], "lines": [{"message": 34305, "choices": [{"reply": 43230, "next": 34329, "beforeQuest": 2067, "criterion": "PL>19&Qf=2066"}]}, {"message": 34329, "choices": [{"reply": 43229, "startsQuest": 2067, "beforeQuest": 2067, "criterion": "PL>19&Qf=2066"}, {"reply": 43231, "quest": 2067, "completes": 14899, "next": 34335, "criterion": "PO>20904,9"}]}, {"message": 34335, "choices": [{"reply": 43241}]}], "why": "Use Apou Lhin's existing quest dialogue in the Fleaster museum, and deliver ten collection pictures for objective 14899."},
     {"npc": 5628, "map": 209192199, "opening": 40819, "lines": [{"message": 40819, "choices": [{"reply": 60854, "next": 45867, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407191"}]}, {"message": 45867, "choices": [{"reply": 60853, "next": 45868}]}, {"message": 45868, "choices": [{"reply": 60852, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407191", "marks": -2407191, "gives": 25138}]}]},
     {"npc": 5837, "map": 207624192, "opening": 45863, "lines": [{"message": 45863, "choices": [{"reply": 60847, "quest": 2407, "completes": 18146, "criterion": "Qa=2407&Qo>18145&Qo<18146&Ue=-2407188"}]}]},
     {"npc": 5955, "map": 207624192, "opening": 45861, "lines": [{"message": 45861, "choices": [{"reply": 60846, "next": 45862}]}, {"message": 45862, "choices": [{"reply": 60844, "marks": -2407187, "showsNpc": 5583}]}]},
@@ -128594,14 +128600,16 @@
       "npc": 4803,
       "map": 0,
       "opening": 33740,
-      "lines": [
+      "openings": [{"message": 35347, "criterion": "Qa=2076&Qo>14965&Qo>14966&Qo>14967"}],
+        "lines": [
         {
           "message": 33740,
           "choices": [
             { "reply": 45240, "next": 34994, "beforeQuest": 2072, "criterion": "PL>19&Qf=2066&Qa!2072" },
             { "reply": 45251, "next": 35003, "quest": 2072, "completes": 14929, "params": [[30, 14929]] },
             { "reply": 41074, "quest": 2056, "afterObjective": 14798, "beforeObjective": 14799, "next": 33741 },
-            { "reply": 41080, "quest": 2056, "afterObjective": 14799, "beforeObjective": 14800, "criterion": "Qf=2061|Qf=2067", "next": 33745 }
+            { "reply": 41080, "quest": 2056, "afterObjective": 14799, "beforeObjective": 14800, "criterion": "Qf=2061|Qf=2067", "next": 33745 },
+              {"reply": 46720, "next": 35343, "beforeQuest": 2076, "criterion": "PL>179&Qf=2066"}
           ]
         },
         {
@@ -128680,7 +128688,12 @@
           "choices": [
             { "reply": 45195, "quest": 2056, "afterObjective": 14800, "completes": 14801, "params": [[30, 14801]] }
           ]
-        }
+        },
+          {"message": 35343, "choices": [{"reply": 46719, "next": 35344}]},
+          {"message": 35344, "choices": [{"reply": 46718, "next": 35345}]},
+          {"message": 35345, "choices": [{"reply": 46715, "startsQuest": 2076, "beforeQuest": 2076, "criterion": "PL>179&Qf=2066"}]},
+          {"message": 35347, "choices": [{"reply": 46722, "quest": 2076, "completes": 14968, "criterion": "Qa=2076&Qo>14965&Qo>14966&Qo>14967", "next": 35348}]},
+          {"message": 35348, "choices": [{"reply": 46721}]}
       ],
       "why": "Quest 2072 (Fleaster Egg Hunt). Dofus pour les noobs (Fleaster Egg Hunt). 45240 -> 34994 -> 34995 -> 34996, 45236 starts it; 45251 hands over the common Pazcuak eggs (20984) and ends it with 35003. The rare-egg variants (45252/45253, 35004) are not authored. INFERRED: the reply ids and which message each opens (the client holds sentences, not their order). Quest 2072 (Fleaster Egg Hunt). Dofus pour les noobs (Fleaster Egg Hunt). 45240 -> 34994 -> 34995 -> 34996, 45236 starts it; 45251 hands over the common Pazcuak eggs (20984) and ends it with 35003. The rare-egg variants (45252/45253, 35004) are not authored. INFERRED: the reply ids and which message each opens (the client holds sentences, not their order). La crisis de fe (2056): Emil Kah cannot be seen, the advised activity, then the Dofus Cacao (33741..33749). Dofus pour les noobs («La crise de foi»). Reply 41080 (activity done once): Dofus pour les noobs «La crise de foi»: «vous devez avoir fait au moins une fois la quête La manie du recyclage ou la quête Les problèmes d'une pictopublicéphile (au choix)» = 2061 or 2067 finished."
     },
