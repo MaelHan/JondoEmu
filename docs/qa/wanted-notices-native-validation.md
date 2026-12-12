@@ -11,6 +11,8 @@ The catalogue contains 82 quests. The ordinary capture and delivery handlers cov
 
 - Flasho is handed in at Baka Laive’s map in the Buried Village militia. Its quest marker points to a different map without either listed jailer.
 
+- The monster AI evaluates summon replacement spells against their actual target and preserves their scripted state trade-off. In a native Dremoan fight, a revived Zombie was transformed and Dremoan became vulnerable.
+
 ## Completed in the native client
 
 The private 3.6.10.11 client used a boosted level-200 QA character, prepared alignment prerequisites for Bonta and QA travel between maps. Frigost access was prepared in the QA fixture. Fuji Givrefoux’s capture and hand-in occurred in separate native QA sessions. The recorded runs used the quest poster, a real encounter with its wanted criminal, a capture and the jailer’s actual dialogue. The quest journal and inventory deltas verified completion and payment. The 1682, 1686 and 1687 captures are recorded in the battle journal. The earlier 1682 run also reproduced the duplicate captive, and its hand-in removed both copies for one payment.
@@ -18,6 +20,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | Quest | Wanted criminal | Jailer ID | Reward |
 | --- | --- | --- | --- |
 | 550 | Fuji Givrefoux | 1281 | 4 Ice Kamas and 1,560 Avitons |
+| 551 | Dremoan | 1281 | 4 Ice Kamas, 1,680 Avitons |
 | 552 | Flasho | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 553 | Viti Glourson | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 1292 | le Chevalier de Glace | 1999 | 5 Ice Kamas, 2,040 Avitons |
@@ -59,4 +62,4 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 74 distinct Wanted Notices so far. The new client evidence covers 9 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 75 distinct Wanted Notices so far. The new client evidence covers 10 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.

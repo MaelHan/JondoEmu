@@ -1711,6 +1711,7 @@ namespace Jondo.Unity.Server.Managers
                       double weight, int depth)
             {
                 bool summoned = false;
+                bool replacedSummon = false;
                 foreach (var row in rows)
                 {
                     if (EffectEngine.EsMarcadorDeGuion(row.EffectId) || row.ForClientOnly) continue;
@@ -1729,6 +1730,7 @@ namespace Jondo.Unity.Server.Managers
                         {
                             value += p * (SummonStanding(monster, caster, row) + 15 * (Nearest(castFrom) - Nearest(replaced.CellId)));
                             summoned = true;
+                            replacedSummon = true;
                         }
                         continue;
                     }
@@ -1854,6 +1856,8 @@ namespace Jondo.Unity.Server.Managers
                         if (state == null || !(state.Invulnerable || state.InvulnerableMelee || state.InvulnerableRange)) continue;
                         foreach (var who in reached.Where(w => w.Buffs.TieneEstado(row.Value)))
                         {
+                            // A replacement may deliberately trade the caster's shield for the new summon.
+                            if (replacedSummon && who == caster) continue;
                             double worth = 0.6 * PerPointPerTurn(who, 25) * 1000 * p;
                             value += who.TeamId == monster.TeamId ? -worth : worth;
                         }

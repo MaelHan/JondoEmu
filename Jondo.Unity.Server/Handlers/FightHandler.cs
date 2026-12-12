@@ -12220,6 +12220,9 @@ namespace Jondo.Unity.Server.Handlers
                     // (KillsEnemiesOnly) or trades places with one of its own (SwapsWithItsSide).
                     Rows = Managers.PlayerSpells.Contains(spell) || HidesItsSideOnly(spell, grade) || KillsEnemiesOnly(spell, grade)
                            || SwapsWithItsSide(spell, grade) || RevivesOrOnlyPulls(spell, grade)
+                           || Managers.SpellEffects.De(spell, grade).Any(effect => !effect.ForClientOnly
+                               && (effect.EffectId is Managers.MonsterTactics.KillsAndReplaces
+                                                   or Managers.MonsterTactics.KillsAndReplacesBySummon))
                         ? Managers.SpellEffects.De(spell, grade)
                         : Array.Empty<Managers.SpellEffect>(),
                 });

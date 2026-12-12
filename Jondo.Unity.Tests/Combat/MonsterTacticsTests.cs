@@ -35,6 +35,45 @@ namespace Jondo.Unity.Tests.Combat
             => new MonsterTactics.Spell { Id = id, Grade = 1, Cost = cost, MinRange = min, MaxRange = max, Damage = damage, PerTurn = perTurn };
 
         [Fact]
+        public void A_replacement_spell_aims_at_its_eligible_ally()
+        {
+            const int replacementSpell = 2415;
+            if (SpellEffects.De(replacementSpell, 1).Count == 0) return;
+
+            var caster = Monster(mp: 0);
+            caster.MonsterId = 2908;
+            caster.Buffs.PonerEstado(56);
+            var zombie = new Fighter
+            {
+                Id = -2, TeamId = caster.TeamId, CellId = CellAt(Centre, 2),
+                MaxHP = 1000, CurrentHP = 1000, IsMonster = true, Invocador = caster.Id,
+            };
+            zombie.Buffs.PonerEstado(74);
+            var unmarked = new Fighter
+            {
+                Id = -3, TeamId = caster.TeamId, CellId = CellAt(Centre, 2, skip: 1),
+                MaxHP = 1000, CurrentHP = 1000, IsMonster = true, Invocador = caster.Id,
+            };
+            var player = Player(1, CellAt(Centre, 4));
+            var fight = new FightInstance(1, 1);
+            fight.AddPlayer(player);
+            fight.AddMonster(caster);
+            fight.AddMonster(zombie);
+            fight.AddMonster(unmarked);
+            var board = new MonsterTactics.Board
+            {
+                Fighters = new[] { caster, zombie, unmarked, player },
+                Reach = (row, source, from, aim) => EffectEngine.ReachOf(fight, source, row, from, aim),
+            };
+
+            var spell = Assert.Single(Jondo.Unity.Server.Handlers.FightHandler.TacticsFor(
+                caster, new[] { (replacementSpell, 1) }));
+            var options = MonsterTactics.Options(board, caster, new[] { spell });
+            Assert.Contains(options, action => action.Target == zombie && action.Score > 0);
+            Assert.DoesNotContain(options, action => action.Target != zombie);
+        }
+
+        [Fact]
         public void A_protected_ally_retreats_even_at_full_health()
         {
             var ally = Monster(mp: 2);
