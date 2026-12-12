@@ -21,3 +21,5 @@ For 2077, the four ordinary recipe ingredients were prepared on the test charact
 The already-counted prerequisite 2056 was prepared in the isolated quest journal for the 2057 test. The new quest itself was completed in the client.
 
 The 2068 test used travel directly to the final room. The lower-level dungeon branches are wired by level and were not played in this pass.
+
+A separate native run selected a decoy, received the failure token, and showed only the wait reply at the starting NPC. The cooldown is held in memory for the server process.
