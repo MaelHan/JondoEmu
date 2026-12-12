@@ -15915,6 +15915,7 @@
     {"npc": 4550, "map": 54171473, "cell": 230, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014101", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 4550, "map": 54173007, "cell": 285, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014102", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 4550, "map": 54172494, "cell": 433, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014103", "why": "Native quest actor on this map. Exact placement cell inferred."},
-    {"npc": 4550, "map": 54174540, "cell": 94, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "why": "Native quest actor on this map. Exact placement cell inferred."}
+    {"npc": 4550, "map": 54174540, "cell": 94, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 956, "map": 88605704, "cell": 316, "orientation": 1, "criterion": "Qa=640&Qo>3915&Qo<3919", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }

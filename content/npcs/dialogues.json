@@ -81656,18 +81656,7 @@
         { "quest": 2448, "objective": 18521, "pending": 18522, "message": 50843 }
       ],
       "lines": [
-        {
-          "message": 4058,
-          "choices": [
-            { "reply": 3543, "next": 6161 },
-            { "reply": 67325, "next": 50415, "criterion": "Qf=1781&PL>39&Qa=439", "beforeQuest": 2442 },
-            { "reply": 67840, "next": 50605, "criterion": "Qf=2442&PL>39", "beforeQuest": 2443 },
-            { "reply": 35986, "next": 29940, "quest": 1937, "afterObjective": 13457, "beforeObjective": 13458, "completes": 13458, "params": [[30, 13458]] },
-            { "reply": 35992, "next": 29945, "quest": 1937, "afterObjective": 13458, "beforeObjective": 13459, "completes": 13459, "params": [[30, 13459]] },
-            { "reply": 47498, "next": 35911, "criterion": "Qa=2082&Qo>15046&Qo<15048" },
-            { "reply": 5347, "next": 7789, "quest": 554, "completes": 3736, "params": [[30, 3736]], "criterion": "Qa=554" }
-          ]
-        },
+        {"message": 4058, "choices": [{"reply": 7986, "quest": 640, "completes": 3915, "params": [[30, 3915]], "next": 7987, "criterion": "Qa=640&Qo<3915&PO=11390"}, {"reply": 3543, "next": 6161}, {"reply": 67325, "next": 50415, "criterion": "Qf=1781&PL>39&Qa=439", "beforeQuest": 2442}, {"reply": 67840, "next": 50605, "criterion": "Qf=2442&PL>39", "beforeQuest": 2443}, {"reply": 35986, "next": 29940, "quest": 1937, "afterObjective": 13457, "beforeObjective": 13458, "completes": 13458, "params": [[30, 13458]]}, {"reply": 35992, "next": 29945, "quest": 1937, "afterObjective": 13458, "beforeObjective": 13459, "completes": 13459, "params": [[30, 13459]]}, {"reply": 47498, "next": 35911, "criterion": "Qa=2082&Qo>15046&Qo<15048"}, {"reply": 5347, "next": 7789, "quest": 554, "completes": 3736, "params": [[30, 3736]], "criterion": "Qa=554"}]},
         {
           "message": 6161,
           "choices": [
@@ -81919,7 +81908,8 @@
         {
           "message": 7789,
           "choices": []
-        }
+        },
+        {"message": 7987, "choices": []}
       ],
       "why": "Otomai on his island's treetop [-55,15] (Dofus pour les noobs, «Le Dofus et l'alchimiste»: «Dès que vous engagez la conversation avec Otomaï, la quête se termine automatiquement, mais en continuant « En savoir plus sur lui »...»): the greeting (4058) ends 1781 by itself (objective 11465, «Ve a ver a Otomai»); «Cuéntame cosas sobre ti» (3543) -> his arch and the lost creatures (6161). INFERRED: which reply leads to which line; the later chains (439, 2442-2448) extend this tree. «La razón del más fuerte» (2442): «Hablar con Otomai» once «El dofus y el alquimista» is done and «La eterna cosecha» (439) is in hand (Dofus pour les noobs). The reply-to-message links are INFERRED from the order of the message ids (50415-50425, 50409, 50410): the DPLN page gives the story, not the replies. «Después de él, el diluvio» (2443): «Hablar con Otomai» once «La razón del más fuerte» (2442) is done; he hands the Ocre ring (Dofus pour les noobs). The reply-to-message links are INFERRED from the order of the message ids (50605-50614) and reply ids (67840-67851). «El juramento del ámbar» (2448): «Informar a Otomai del éxito de la misión y devolverle el anillo ocre» (68144); he says what he knows of the demoness and that a dream may tell the rest (Dofus pour les noobs). Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). 1937: Otomai asks for the toxic bark (13458) and takes the three barks (13459). Dofus pour les noobs («Le piège se referme»). 1937: reply 35990 hands over the Pocion de toxinmunidad (19507) (Dofus pour les noobs: Otomai fabrique une potion de toximmunite). 1937: the engine takes the three barks itself when the reply completes the bring objective 13459 (an explicit takes ran first and left the check short). 2082: Otomai, guardian of the Ocre, sculpts the offering (35911-35915). Dofus pour les noobs («La Colère de Terrakurial»). Reply order INFERRED from the message and reply ids (the guide gives the story, not the replies). 439 «La eterna cosecha»: Otomai's «Cuéntame cosas sobre ti» (3543) runs his story (6161-6166, «Continuar con la conversación» 5347) and «Proponer tu ayuda» (5362) opens 50362 (PL>39) or the refusal 50363; «Aceptar» (5343) starts the quest, the assistant waits outside (Dofus pour les noobs). INFERRED: the reply ids that link the messages (the template lists none); the quest's criterion is PL>39. Otomai (914) in his tree [-55,15]: the envelope of Wogew Lewmitanyo (11218, objective 3736, Dofus pour les noobs, «Gène et tique» (554, «Agarra la garrapata»)) -> 7789. His data has no reply text of its own for the hand-over: «Darle el sobre.» (27430) is the client's wording from another NPC (INFERRED). Review fix of 554: the hand-over reply is Otomai's own «Continuar con la conversación.» (5347), because the client draws no button for a reply id his data does not hold (27430 «Darle el sobre.» is another NPC's) and his data has no envelope reply (INFERRED)."
     },
@@ -148694,6 +148684,87 @@
     {"message": 28844, "choices": []}
   ],
   "why": "The fisher gives the ghost inverluza to the one who finished his quest, for the raft offering of Ivory quest 1909. The fisher gives the ghost inverluza to the one who finished his quest, for the raft offering of Ivory quest 1909."
+},
+    {
+  "npc": 1327,
+  "map": 54169431,
+  "opening": 7951,
+  "lines": [
+    {"message": 7951, "choices": [{"reply": 7981, "next": 7983, "criterion": "PL>139&Qa!640&Qf!640"}, {"reply": 7983, "quest": 640, "completes": 3912, "params": [[30, 3912]], "next": 7984, "criterion": "Qa=640&Qo<3912&Qo>3906&Qo>3907&Qo>3908&Qo>3909&Qo>3910&Qo>3911&PO=11390&PO>11389,5"}]},
+    {"message": 7983, "choices": [{"reply": 7982, "startsQuest": 640, "params": [[34, 640]], "criterion": "PL>139&Qa!640&Qf!640"}]},
+    {"message": 7984, "choices": []}
+  ]
+},
+    {
+  "npc": 1272,
+  "map": 54532127,
+  "opening": 7711,
+  "_source": "official server packet captures, 2026-11-17 to 11-21",
+  "openings": [
+    {"criterion": "Qa=631&Qo=3846", "message": 7916}
+  ],
+  "lines": [
+    {"message": 7711, "choices": [{"reply": 7984, "quest": 640, "completes": 3913, "params": [[30, 3913]], "next": 7985, "criterion": "Qa=640&Qo<3913&Qo>3912&PO>11389,5"}, {"reply": 17128, "next": 14633, "quest": 1318, "criterion": "Qa=1318&Qo>7213"}]},
+    {"message": 14633, "choices": [{"reply": 17129, "next": 14634, "quest": 1318}]},
+    {"message": 14634, "choices": [{"reply": 17127, "next": 14635, "quest": 1318}]},
+    {"message": 14635, "choices": [{"reply": 17126, "quest": 1318}]},
+    {"message": 7916, "choices": [{"reply": 7930, "next": 7917, "quest": 631, "completes": 3846, "params": [[30, 3846]], "criterion": "Qa=631&Qo=3846"}]},
+    {"message": 7917, "choices": []},
+    {"message": 7985, "choices": []}
+  ],
+  "why": "As the official server says it, with no quest under way. Ernest Leh for 1318: «Susurrar» (17128) -> no kokoko oil left (14634) -> Estefan Dor of the Paradise tavern (14635). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Ernest Leh [-77,-45] (Dofus pour les noobs, «Épis d'Emi»): takes it for drugs, then understands (7917) after reply 7930."
+},
+    {
+  "npc": 1260,
+  "map": 54531089,
+  "opening": 7712,
+  "openings": [
+    {"quest": 1942, "message": 7712},
+    {"after": 571, "before": 572, "message": 8125},
+    {"quest": 572, "message": 8125},
+    {"after": 572, "before": 573, "message": 8299},
+    {"quest": 573, "message": 8299},
+    {"after": 573, "before": 574, "message": 8301},
+    {"quest": 574, "message": 8301},
+    {"after": 574, "before": 575, "message": 8303},
+    {"quest": 575, "message": 8303},
+    {"after": 575, "message": 8304},
+    {"criterion": "Qa=676&Qo>4157&Qo<4159", "message": 7712},
+    {"criterion": "Qa=615&Qo>3724&Qo<3725", "message": 7777},
+    {"quest": 531, "message": 7733}
+  ],
+  "lines": [
+    {"message": 7712, "choices": [{"reply": 7985, "quest": 640, "completes": 3914, "params": [[30, 3914]], "next": 7986, "criterion": "Qa=640&Qo<3914&Qo>3913&PO=11390"}, {"reply": 7725, "next": 7733}, {"reply": 7846}, {"reply": 35582, "next": 29616, "quest": 1942, "afterObjective": 13502, "beforeObjective": 13503, "completes": 13503, "params": [[30, 13503]]}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}, {"reply": 7794, "next": 7763, "afterObjective": 3721, "beforeObjective": 3722, "quest": 615, "completes": 3722, "params": [[30, 3722]]}, {"reply": 8408, "next": 8358, "criterion": "Qa=676&Qo=4158", "quest": 676, "completes": 4158, "params": [[30, 4158]]}]},
+    {"message": 7733, "choices": [{"reply": 7726, "startsQuest": 531, "params": [[34, 531]], "criterion": "PL>99&PJ>26,199&Qa!531"}, {"reply": 7727, "quest": 531, "completes": 3657, "params": [[30, 3657]], "next": 7734, "holds": 13108, "holdsCount": 10, "criterion": "PO>13108,9"}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 8125, "choices": [{"reply": 8114, "startsQuest": 572, "params": [[34, 572]], "criterion": "PL>149&Qa!572"}, {"reply": 8115, "quest": 572, "completes": 3997, "params": [[30, 3997]], "next": 8128, "completesAll": [3997, 3998], "holds": 11166, "holdsCount": 40, "criterion": "PO>11167,4"}, {"reply": 7725, "next": 7733}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 8128, "choices": []},
+    {"message": 8299, "choices": [{"reply": 8332, "startsQuest": 573, "params": [[34, 573]], "criterion": "PL>159&Qa!573"}, {"reply": 8333, "quest": 573, "completes": 4131, "params": [[30, 4131]], "completesAll": [4131, 4132], "holds": 11168, "holdsCount": 40, "criterion": "PO>11169,4"}, {"reply": 7725, "next": 7733}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 8301, "choices": [{"reply": 8335, "startsQuest": 574, "params": [[34, 574]], "criterion": "PL>169&Qa!574"}, {"reply": 8336, "quest": 574, "completes": 4133, "params": [[30, 4133]], "next": 8302, "completesAll": [4133, 4134], "holds": 11170, "holdsCount": 40, "criterion": "PO>11171,4"}, {"reply": 7725, "next": 7733}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 8302, "choices": []},
+    {"message": 8303, "choices": [{"reply": 8337, "startsQuest": 575, "params": [[34, 575]], "criterion": "PL>169&Qa!575"}, {"reply": 8338, "quest": 575, "completes": 4135, "params": [[30, 4135]], "next": 8304, "completesAll": [4135, 4136], "holds": 11172, "holdsCount": 40, "criterion": "PO>11173,4"}, {"reply": 7725, "next": 7733}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 8304, "choices": [{"reply": 7725, "next": 7733}, {"reply": 8320, "next": 8289, "quest": 674, "completes": 4129, "params": [[30, 4129]], "criterion": "Qa=674&Qo=4129"}]},
+    {"message": 7734, "choices": []},
+    {"message": 29616, "choices": [{"reply": 35581, "quest": 1942, "gives": 19421}]},
+    {"message": 8289, "choices": []},
+    {"message": 7763, "choices": [{"reply": 7768, "next": 7764}, {"reply": 7769, "next": 7764}, {"reply": 7772, "next": 7764}, {"reply": 7770, "next": 7764}, {"reply": 7771}]},
+    {"message": 7764, "choices": []},
+    {"message": 7777, "choices": [{"reply": 7767, "gives": 11203, "afterObjective": 3724, "beforeObjective": 3725, "quest": 615, "completes": 3725, "params": [[30, 3725]]}]},
+    {"message": 8358, "choices": []},
+    {"message": 7986, "choices": []}
+  ],
+  "why": "Eric Azaraille's botanical favours (572 «Feliz como un lirio», 573 «En el nombre de la micosis», 574 «El colmo de Los Colmillos», 575 «Villa floreada», Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»): after 571 his opening is the offer of 572 (8125, lilies; thanks 8128), then 573 (offer 8299, no thanks line of its own: the client folds it into the next offer), 574 (offer 8301, thanks 8302) and 575 (offer 8303, thanks 8304). The offers double as reminders (no separate client line). Accept replies (8114, 8332, 8335, 8337) are inferred: the client's «Aceptar.» precedes each hand-in reply (8115, 8333, 8336, 8338). Server criterion Sc=702 not modelled. Review fix: his default opening is the client's line 7712 (7725 «¿Puedo ayudarte en algo?» -> 7733, the pitch of «Panecillos floreados» 531, accept 7726; hand-in 7727 with 10 of 13108 -> thanks 7734; 7846 «Hasta luego.»); 7725 is also offered on the lines of 572-575 so 531 stays reachable. Start criteria of 572/573/574 now PL>149/159/169 as in the quests. Re-review fix: 531 is daily in the client data (repeatType 1) and Finished stays true after the first hand-in, so Qf!531 on 7725 and 7726 hid the pitch for good; both now carry only the quest's own PL>99&PJ>26,199 plus Qa!531 and CanStart decides when it opens again. Eric Azaraille (1942): takes Zrid's list (13503) and hands over the crate of potions (19421). INFERRED: that 35581 gives the crate. Dofus pour les noobs («Algue au rythme»). Eric Azaraille (1942): while the quest is under way he opens on the menu line that carries Zrid's list reply. «La enfermedad» (674, Dofus pour les noobs, «Le mal a dit» (674, «La enfermedad»)): «Vengo a buscar las plantas para Albert Pess.» (8320) -> 8289: his manuva roots were stolen, he says where they grow (objective 4129)."
+},
+    {
+  "npc": 956,
+  "map": 88605704,
+  "opening": 7988,
+  "lines": [
+    {"message": 7988, "choices": [{"reply": 7987, "quest": 640, "completes": 3916, "params": [[30, 3916]], "next": 7988, "criterion": "Qa=640&Qo<3916&Qo>3915&PO=11390"}, {"reply": 7988, "quest": 640, "completes": 3919, "params": [[30, 3919]], "next": 7989, "criterion": "Qa=640&Qo<3919&Qo>3916&PO=11390&PO>8832,9&PO=8777&PO>11328,4", "completesAll": [3917, 3918, 3919], "takes": 11390, "gives": 11391}]},
+    {"message": 7989, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=640&Qo<3919&Qo>3916", "message": 7988}
+  ]
 }
   ]
 }

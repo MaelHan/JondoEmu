@@ -4398,6 +4398,21 @@
   {"file":"npcs/dialogues.json","npc":1326,"map":0,"line":7947,"reply":81643},
   {"file":"npcs/dialogues.json","npc":1326,"map":0,"line":7949,"reply":7960}
   ],
+  "640": [
+  {"file":"npcs/dialogues.json","npc":1327,"map":54169431,"line":7983,"reply":7982,"startsQuest":640},
+  {"file":"npcs/dialogues.json","npc":1272,"map":54532127,"line":7711,"reply":7984,"completes":3913},
+  {"file":"npcs/dialogues.json","npc":1260,"map":54531089,"line":7712,"reply":7985,"completes":3914},
+  {"file":"npcs/dialogues.json","npc":914,"map":88604676,"line":4058,"reply":7986,"completes":3915},
+  {"file":"npcs/dialogues.json","npc":956,"map":88605704,"line":7988,"reply":7988,"completes":3919},
+  {"file":"quests/objectives.json","quest":640,"objective":3906,"map":54170452,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3907,"map":54169940,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3908,"map":54169941,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3909,"map":54168916,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3910,"map":54167894,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3911,"map":54166869,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3921,"kind":"click","_list":"bindings"},
+  {"file":"quests/objectives.json","quest":640,"objective":3921,"kind":"walk","map":54170452,"cells":[235],"_list":"bindings"}
+  ],
   "641": [
   {"file":"npcs/dialogues.json","npc":1328,"map":0,"opening":7954},
   {"file":"npcs/dialogues.json","npc":1328,"map":0,"opening":7956},

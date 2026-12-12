@@ -20362,6 +20362,14 @@
     {"quest": 1910, "objective": 13085, "kind": "order", "anyOrder": true},
     {"quest": 1910, "objective": 13086, "kind": "beat", "anyOrder": true, "map": 183502848, "monsters": [4986, 4987, 4988], "allMonsters": true},
     {"quest": 1910, "objective": 13087, "kind": "beat", "anyOrder": true, "map": 183501834, "monsters": [4989, 4990], "allMonsters": true},
-    {"quest": 1910, "objective": 13088, "kind": "beat", "anyOrder": true, "map": 183502864, "monsters": [4986, 4988, 4989], "allMonsters": true}
+    {"quest": 1910, "objective": 13088, "kind": "beat", "anyOrder": true, "map": 183502864, "monsters": [4986, 4988, 4989], "allMonsters": true},
+    {"quest": 640, "objective": 3906, "kind": "enter", "map": 54170452, "anyOrder": true, "gives": [{"item": 11389, "count": 1}, {"item": 11390, "count": 1}]},
+    {"quest": 640, "objective": 3907, "kind": "enter", "map": 54169940, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
+    {"quest": 640, "objective": 3908, "kind": "enter", "map": 54169941, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
+    {"quest": 640, "objective": 3909, "kind": "enter", "map": 54168916, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
+    {"quest": 640, "objective": 3910, "kind": "enter", "map": 54167894, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
+    {"quest": 640, "objective": 3911, "kind": "enter", "map": 54166869, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
+    {"quest": 640, "objective": 3921, "kind": "click", "afterObjectives": [3920], "elements": [{"map": 54170452, "element": 456566}], "requires": [{"item": 11391, "count": 1}], "spends": true, "stayOnMap": true},
+    {"quest": 640, "objective": 3921, "kind": "walk", "map": 54170452, "cells": [235], "afterObjectives": [3920], "requires": [{"item": 11391, "count": 1}], "spends": true, "why": "The shared basin prop has no walkable adjacent cell on this map. The exposed eastern rim also accepts the creature."}
   ]
 }
