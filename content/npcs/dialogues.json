@@ -56,6 +56,9 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5917, "map": 206045189, "opening": 43034, "lines": [{"message": 43034, "choices": [{"reply": 56088, "criterion": "Qa=2162&Qo>16843&Qo<16847&HA=237"}, {"reply": 56089, "criterion": "HA!237"}]}]},
+    {"npc": 5916, "map": 204999171, "opening": 43033, "lines": [{"message": 43033, "choices": [{"reply": 56086, "criterion": "Qa=2162&Qo>16843&Qo<16846&HA=237"}, {"reply": 56087, "criterion": "HA!237"}]}]},
+    {"npc": 5915, "map": 209455110, "opening": 43032, "lines": [{"message": 43032, "choices": [{"reply": 56084, "criterion": "Qa=2162&Qo>16843&Qo<16845&HA=237"}, {"reply": 56085, "criterion": "HA!237"}]}]},
     {"npc": 5990, "map": 210764548, "opening": 44544, "lines": [{"message": 44544, "choices": [{"reply": 58240, "next": 44545, "criterion": "Qf=2149&PL>179&PO=23556&Qf=2159&Qa!2203&Qf!2203"}, {"reply": 58279, "next": 44570, "criterion": "Qa=2203"}]}, {"message": 44545, "choices": [{"reply": 58239, "next": 44546}]}, {"message": 44546, "choices": [{"reply": 58238, "next": 44547}]}, {"message": 44547, "choices": [{"reply": 58237, "next": 44548}]}, {"message": 44548, "choices": [{"reply": 58236, "next": 44549}]}, {"message": 44549, "choices": [{"reply": 58235, "next": 44550}]}, {"message": 44550, "choices": [{"reply": 58234, "next": 44551}]}, {"message": 44551, "choices": [{"reply": 58233, "next": 44552}]}, {"message": 44552, "choices": [{"reply": 58231, "startsQuest": 2203, "criterion": "Qf=2149&PL>179&PO=23556&Qf=2159&Qa!2203&Qf!2203", "params": [[34, 2203]]}, {"reply": 58232}]}, {"message": 44570, "choices": [{"reply": 58278, "quest": 2203, "completes": 17071, "criterion": "Qa=2203&Qo<17071&PO=23850&PO=23851&PO=23852&PO=23853&PO=23854", "takesAll": [23850, 23851, 23852, 23853, 23854], "params": [[30, 17071]]}, {"reply": 58280, "quest": 2203, "completes": 17072, "criterion": "Qa=2203&Qo<17072&PO=23845&PO=23846&PO=23847&PO=23848&PO=23849", "takesAll": [23845, 23846, 23847, 23848, 23849], "params": [[30, 17072]]}, {"reply": 58281, "quest": 2203, "completes": 17073, "criterion": "Qa=2203&Qo<17073&PO=23855&PO=23856&PO=23857&PO=23858&PO=23859", "takesAll": [23855, 23856, 23857, 23858, 23859], "params": [[30, 17073]]}, {"reply": 58282, "quest": 2203, "completes": 17074, "criterion": "Qa=2203&Qo<17074&PO=23860&PO=23861&PO=23862&PO=23863&PO=23864", "takesAll": [23860, 23861, 23862, 23863, 23864], "params": [[30, 17074]]}, {"reply": 58283, "quest": 2203, "completes": 17075, "criterion": "Qa=2203&Qo<17075&PO=23865&PO=23866&PO=23867&PO=23868&PO=23869", "takesAll": [23865, 23866, 23867, 23868, 23869], "params": [[30, 17075]]}, {"reply": 58284, "quest": 2203, "completes": 17076, "criterion": "Qa=2203&Qo<17076&PO=23870&PO=23871&PO=23872&PO=23873&PO=23874", "takesAll": [23870, 23871, 23872, 23873, 23874], "params": [[30, 17076]]}, {"reply": 58285, "quest": 2203, "completes": 17077, "criterion": "Qa=2203&Qo<17077&PO=23875&PO=23876&PO=23877&PO=23878&PO=23879&PO=23880&PO=23881", "takesAll": [23875, 23876, 23877, 23878, 23879, 23880, 23881], "params": [[30, 17077]]}, {"reply": 58286, "quest": 2203, "completes": 17079, "criterion": "Qa=2203&Qo<17079&PO=23882&PO=23883&PO=23884&PO=23885&PO=23886", "takesAll": [23882, 23883, 23884, 23885, 23886], "params": [[30, 17079]]}]}]},
     {"npc": 6051, "map": 211294210, "opening": 44126, "lines": [{"message": 44126, "choices": [{"reply": 58158, "next": 44497, "criterion": "Qa=2205&Qo>17143&Qo<17144"}]}, {"message": 44497, "choices": [{"reply": 58157, "quest": 2205, "completes": 17144, "criterion": "Qa=2205&Qo>17143&Qo<17144"}]}]},
     {"npc": 6085, "map": 211295232, "opening": 44417, "lines": [{"message": 44417, "choices": [{"reply": 58024, "next": 44418, "criterion": "Qa=2205&Qo>17146&Qo<17147"}]}, {"message": 44418, "choices": [{"reply": 58023, "quest": 2205, "completes": 17147, "criterion": "Qa=2205&Qo>17146&Qo<17147", "showsNpc": 6090}]}]},
@@ -48802,45 +48805,7 @@
       ],
       "why": "Bolgrot's spirit in the abyssal dimension: «Noto una presencia familiar alrededor de ti... ¡la de mi detestado señor!» (21638). «Extinción de los fuegos» (1654): «Ponerse el velo astral y luchar contra Bolgrot» (25995), with the Velo astral (16947), is 9982 and the fight (npc_fights.json); once the veil is on, the same reply is offered again, doing nothing more than the fight, until he is beaten (9983) -- a reply whose objective is done is not shown; «Voy a salir de la dimensión abisal» (26570) goes back up to the top of the rock. Beaten, «*gruñe de rabia*» (22066), and «Voy a salir de la dimensión abisal» (26571)."
     },
-  {
-      "npc": 5814,
-      "map": 206307841,
-      "opening": 42382,
-      "openings": [
-        { "after": 2166, "message": 42390 },
-        { "quest": 2166, "message": 42384 }
-      ],
-      "lines": [
-        {
-          "message": 42382,
-          "choices": [
-            { "reply": 55200, "next": 42383 },
-            { "reply": 55209 }
-          ]
-        },
-        {
-          "message": 42383,
-          "choices": [
-            { "reply": 55201, "startsQuest": 2166, "params": [[34, 2166]], "next": 42384 },
-            { "reply": 55202 }
-          ]
-        },
-        {
-          "message": 42384,
-          "choices": [
-            { "reply": 55210, "quest": 2166, "next": 42390, "completesAll": [16767, 16768, 16769, 16770, 16771, 16772, 16773], "params": [[30, 16773]] },
-            { "reply": 55203, "startsQuest": 2166, "params": [[34, 2166]] }
-          ]
-        },
-        {
-          "message": 42390,
-          "choices": [
-            { "reply": 56080 }
-          ]
-        }
-      ],
-      "why": "Genkyatto's adept in Pandala [20,-30], in front of the bank. Dofus pour les noobs («Nékinékologie»): «Cuéntame más cosas» (55200) and the god's creed (42383), «Aceptar sin dudar» (55201) starts it, he asks for the resources (42384); «Darle los recursos que has reunido» (55210) hands over all seven at once, thanks (42390). The hand-over is the engine's own «bring» objective (the reply is offered only with the items carried, and takes them)."
-    },
+  {"npc": 5814, "map": 206307841, "opening": 42382, "openings": [{"after": 2166, "message": 42390}, {"quest": 2166, "message": 42384}], "lines": [{"message": 42382, "choices": [{"reply": 55200, "next": 42383}, {"reply": 55209}, {"reply": 56079, "next": 43025, "criterion": "Qa=2162&Qo<16843&PO!23586"}, {"reply": 56083, "next": 43029, "criterion": "Qa=2162&Qo>16845&Qo>16846&Qo>16847&Qo<16923&PO=23586"}]}, {"message": 42383, "choices": [{"reply": 55201, "startsQuest": 2166, "params": [[34, 2166]], "next": 42384}, {"reply": 55202}]}, {"message": 42384, "choices": [{"reply": 55210, "quest": 2166, "next": 42390, "completesAll": [16767, 16768, 16769, 16770, 16771, 16772, 16773], "params": [[30, 16773]]}, {"reply": 55203, "startsQuest": 2166, "params": [[34, 2166]]}]}, {"message": 42390, "choices": [{"reply": 56080}]}, {"message": 43025, "choices": [{"reply": 56078, "next": 43026}]}, {"message": 43026, "choices": [{"reply": 56077, "next": 43027}]}, {"message": 43027, "choices": [{"reply": 56076, "next": 43028}]}, {"message": 43028, "choices": [{"reply": 56075, "quest": 2162, "completes": 16843, "gives": 23586, "criterion": "Qa=2162&Qo<16843&PO!23586"}]}, {"message": 43029, "choices": [{"reply": 56082, "next": 43030, "criterion": "Qa=2162&Qo>16845&Qo>16846&Qo>16847&Qo<16923&PO=23586"}]}, {"message": 43030, "choices": [{"reply": 56081, "next": 43031}]}, {"message": 43031, "choices": [{"reply": 56080, "quest": 2162, "completes": 16923, "criterion": "Qa=2162&Qo>16845&Qo>16846&Qo>16847&Qo<16923&PO=23586", "takes": 23586, "gives": 23587}]}], "why": "Genkyatto's adept in Pandala [20,-30], in front of the bank. Dofus pour les noobs (\u00abN\u00e9kin\u00e9kologie\u00bb): \u00abCu\u00e9ntame m\u00e1s cosas\u00bb (55200) and the god's creed (42383), \u00abAceptar sin dudar\u00bb (55201) starts it, he asks for the resources (42384); \u00abDarle los recursos que has reunido\u00bb (55210) hands over all seven at once, thanks (42390). The hand-over is the engine's own \u00abbring\u00bb objective (the reply is offered only with the items carried, and takes them)."},
   {
       "npc": 5670,
       "map": 207619074,
@@ -53309,163 +53274,7 @@
       ],
       "why": "Brote aletargado in the clearing: «Trata de conversar con el brote» (16260). It does not wake: 41615, «Murmullar para despertar al brote» 54181, 41616, «Insistir un poco proyectando un perfume de menta e hibisco» 54180, 41617, «Renunciar y girarte hacia la flor-espíritu» 54179 closes it. Dofus pour les noobs («Dites-le avec des fleurs»). Order INFERRED."
     },
-  {
-      "npc": 5557,
-      "map": 0,
-      "opening": 41635,
-      "openings": [
-        { "quest": 2161, "objective": 16668, "pending": 16669, "message": 41988 },
-        { "quest": 2161, "objective": 16667, "pending": 16668, "message": 41982 },
-        { "quest": 2164, "objective": 16257, "message": 41649 },
-        { "quest": 2164, "objective": 16255, "pending": 16257, "message": 41643 }
-      ],
-      "lines": [
-        {
-          "message": 41635,
-          "choices": [
-            { "reply": 54199, "next": 41636, "quest": 2164, "beforeObjective": 16255, "afterObjective": 16605 },
-            { "reply": 54197 },
-            { "quest": 2161, "completes": 16667, "params": [[30, 16667]], "afterObjective": 16666, "beforeObjective": 16667, "criterion": "Qf=2164|Qo>16255", "next": 41978, "reply": 54608 }
-          ]
-        },
-        {
-          "message": 41636,
-          "choices": [
-            { "reply": 54198, "next": 41637 }
-          ]
-        },
-        {
-          "message": 41637,
-          "choices": [
-            { "quest": 2164, "completes": 16255, "params": [[30, 16255]], "reply": 54205, "next": 41639 },
-            { "reply": 54197 }
-          ]
-        },
-        {
-          "message": 41639,
-          "choices": [
-            { "reply": 54204, "next": 41640 }
-          ]
-        },
-        {
-          "message": 41640,
-          "choices": [
-            { "reply": 54203, "next": 41641 }
-          ]
-        },
-        {
-          "message": 41641,
-          "choices": [
-            { "reply": 54202, "next": 41642 }
-          ]
-        },
-        {
-          "message": 41642,
-          "choices": [
-            { "reply": 54201, "next": 41643 }
-          ]
-        },
-        {
-          "message": 41643,
-          "choices": [
-            { "quest": 2164, "completes": 16256, "params": [[30, 16256]], "completesAll": [16256, 16257], "next": 41644, "reply": 54208 },
-            { "reply": 54200 }
-          ]
-        },
-        {
-          "message": 41644,
-          "choices": [
-            { "reply": 54207, "next": 41645 }
-          ]
-        },
-        {
-          "message": 41645,
-          "choices": [
-            { "reply": 54206, "next": 41646 }
-          ]
-        },
-        {
-          "message": 41646,
-          "choices": [
-            { "reply": 54211, "next": 41647 }
-          ]
-        },
-        {
-          "message": 41647,
-          "choices": [
-            { "reply": 54210, "next": 41648 }
-          ]
-        },
-        {
-          "message": 41648,
-          "choices": [
-            { "reply": 54209 }
-          ]
-        },
-        {
-          "message": 41649,
-          "choices": [
-            { "reply": 54212 }
-          ]
-        },
-        {
-          "message": 41978,
-          "choices": [
-            { "reply": 54607, "next": 41979 }
-          ]
-        },
-        {
-          "message": 41979,
-          "choices": [
-            { "reply": 54606, "next": 41980 }
-          ]
-        },
-        {
-          "message": 41980,
-          "choices": [
-            { "reply": 54605, "next": 41981 }
-          ]
-        },
-        {
-          "message": 41981,
-          "choices": [
-            { "reply": 54604, "next": 41982 }
-          ]
-        },
-        {
-          "message": 41982,
-          "choices": [
-            { "reply": 54603 },
-            { "quest": 2161, "completes": 16668, "params": [[30, 16668]], "next": 41985, "reply": 54613 }
-          ]
-        },
-        {
-          "message": 41985,
-          "choices": [
-            { "reply": 54612, "next": 41986 }
-          ]
-        },
-        {
-          "message": 41986,
-          "choices": [
-            { "reply": 54611, "next": 41987 }
-          ]
-        },
-        {
-          "message": 41987,
-          "choices": [
-            { "reply": 54610, "next": 41988 }
-          ]
-        },
-        {
-          "message": 41988,
-          "choices": [
-            { "reply": 54609, "quest": 2161, "afterObjective": 16668, "beforeObjective": 16669, "criterion": "PO!23351", "gives": 23351 }
-          ]
-        }
-      ],
-      "why": "Sobomori the witch of Plantala, in her house [24,-31]. Her act 41635, «Creo que exageras un poco el papel de vieja bruja» 54199, 41636, 54198, 41637 and «Estoy buscando una manera de comunicarme con las flores» (54205, the one DPLN quotes) closes «Encuentra un modo de dialogar con la flor» (16255), 41639-41642 are her price (drool of the sapodagua and of the drunk poacher, 41643). Handing over the two drools (54208, the engine's own bring objectives 16256 and 16257, offered only with both carried) -> 41644-41648: the pot-pourri that teaches the language of the flowers, and the two to practise on. Dofus pour les noobs («Dites-le avec des fleurs»). The order of 54204/54203/54202/54201 and of 54207-54209 is INFERRED. The hand-over reply names 16256 first, so that it is offered as soon as 16255 is done (the engine judges a reply by its first objective). «El sauce del paseante» (2161): «¿Puedes ayudarme a transformar a Inataba en árbol?» (54608, 16667; DPLN's note: only after «Dites-le avec des fleurs» got her asking for help) -> 41978-41982 (54607-54604), «Irte a enfrentarte a Kodámade» (54603); the leaf of Kodámade (23350, 16668, the engine's own bring objective) is handed over by 54613 -> 41985-41988 (54612-54610) and «Llevarte el filtro» (54609) gives the philtre 23351. The order is INFERRED from the client's ids. Review fix: the 2164 chain 54199 -> 16255 is offered only once the spirit has been tried (16605), the order of the objectives (16254, 16605, 16255)."
-    },
+  {"npc": 5557, "map": 0, "opening": 41635, "openings": [{"quest": 2161, "objective": 16668, "pending": 16669, "message": 41988}, {"quest": 2161, "objective": 16667, "pending": 16668, "message": 41982}, {"quest": 2164, "objective": 16257, "message": 41649}, {"quest": 2164, "objective": 16255, "pending": 16257, "message": 41643}], "lines": [{"message": 41635, "choices": [{"reply": 54199, "next": 41636, "quest": 2164, "beforeObjective": 16255, "afterObjective": 16605}, {"reply": 54197}, {"quest": 2161, "completes": 16667, "params": [[30, 16667]], "afterObjective": 16666, "beforeObjective": 16667, "criterion": "Qf=2164|Qo>16255", "next": 41978, "reply": 54608}, {"reply": 55925, "next": 42996, "criterion": "Pm=207618058&Qc=2162&Qa!2162&Qf!2162"}, {"reply": 56054, "next": 43005, "criterion": "Pm=207618058&Qa=2162&Qo>16923&Qo<16848&PO=23587"}]}, {"message": 41636, "choices": [{"reply": 54198, "next": 41637}]}, {"message": 41637, "choices": [{"quest": 2164, "completes": 16255, "params": [[30, 16255]], "reply": 54205, "next": 41639}, {"reply": 54197}]}, {"message": 41639, "choices": [{"reply": 54204, "next": 41640}]}, {"message": 41640, "choices": [{"reply": 54203, "next": 41641}]}, {"message": 41641, "choices": [{"reply": 54202, "next": 41642}]}, {"message": 41642, "choices": [{"reply": 54201, "next": 41643}]}, {"message": 41643, "choices": [{"quest": 2164, "completes": 16256, "params": [[30, 16256]], "completesAll": [16256, 16257], "next": 41644, "reply": 54208}, {"reply": 54200}]}, {"message": 41644, "choices": [{"reply": 54207, "next": 41645}]}, {"message": 41645, "choices": [{"reply": 54206, "next": 41646}]}, {"message": 41646, "choices": [{"reply": 54211, "next": 41647}]}, {"message": 41647, "choices": [{"reply": 54210, "next": 41648}]}, {"message": 41648, "choices": [{"reply": 54209}]}, {"message": 41649, "choices": [{"reply": 54212}]}, {"message": 41978, "choices": [{"reply": 54607, "next": 41979}]}, {"message": 41979, "choices": [{"reply": 54606, "next": 41980}]}, {"message": 41980, "choices": [{"reply": 54605, "next": 41981}]}, {"message": 41981, "choices": [{"reply": 54604, "next": 41982}]}, {"message": 41982, "choices": [{"reply": 54603}, {"quest": 2161, "completes": 16668, "params": [[30, 16668]], "next": 41985, "reply": 54613}]}, {"message": 41985, "choices": [{"reply": 54612, "next": 41986}]}, {"message": 41986, "choices": [{"reply": 54611, "next": 41987}]}, {"message": 41987, "choices": [{"reply": 54610, "next": 41988}]}, {"message": 41988, "choices": [{"reply": 54609, "quest": 2161, "afterObjective": 16668, "beforeObjective": 16669, "criterion": "PO!23351", "gives": 23351}]}, {"message": 42996, "choices": [{"reply": 56047, "next": 42997}]}, {"message": 42997, "choices": [{"reply": 56046, "next": 42998}]}, {"message": 42998, "choices": [{"reply": 56045, "next": 42999}]}, {"message": 42999, "choices": [{"reply": 56044, "next": 43000}]}, {"message": 43000, "choices": [{"reply": 56052, "next": 43001}]}, {"message": 43001, "choices": [{"reply": 56051, "next": 43002}]}, {"message": 43002, "choices": [{"reply": 56050, "next": 43003, "criterion": "Qc=2162&Qa!2162&Qf!2162", "startsQuest": 2162, "params": [[34, 2162]]}]}, {"message": 43003, "choices": [{"reply": 56049, "next": 43004}, {"reply": 56053}]}, {"message": 43004, "choices": [{"reply": 56048}]}, {"message": 43005, "choices": [{"reply": 56062, "next": 43006}]}, {"message": 43006, "choices": [{"reply": 56061, "next": 43007}]}, {"message": 43007, "choices": [{"reply": 56060, "next": 43008}]}, {"message": 43008, "choices": [{"reply": 56059, "next": 43009}]}, {"message": 43009, "choices": [{"reply": 56058, "next": 43010}]}, {"message": 43010, "choices": [{"reply": 56057, "next": 43011}]}, {"message": 43011, "choices": [{"reply": 56056, "next": 43012}]}, {"message": 43012, "choices": [{"reply": 56055, "quest": 2162, "completes": 16848, "criterion": "Qa=2162&Qo>16923&Qo<16848&PO=23587"}]}], "why": "Sobomori the witch of Plantala, in her house [24,-31]. Her act 41635, \u00abCreo que exageras un poco el papel de vieja bruja\u00bb 54199, 41636, 54198, 41637 and \u00abEstoy buscando una manera de comunicarme con las flores\u00bb (54205, the one DPLN quotes) closes \u00abEncuentra un modo de dialogar con la flor\u00bb (16255), 41639-41642 are her price (drool of the sapodagua and of the drunk poacher, 41643). Handing over the two drools (54208, the engine's own bring objectives 16256 and 16257, offered only with both carried) -> 41644-41648: the pot-pourri that teaches the language of the flowers, and the two to practise on. Dofus pour les noobs (\u00abDites-le avec des fleurs\u00bb). The order of 54204/54203/54202/54201 and of 54207-54209 is INFERRED. The hand-over reply names 16256 first, so that it is offered as soon as 16255 is done (the engine judges a reply by its first objective). \u00abEl sauce del paseante\u00bb (2161): \u00ab\u00bfPuedes ayudarme a transformar a Inataba en \u00e1rbol?\u00bb (54608, 16667; DPLN's note: only after \u00abDites-le avec des fleurs\u00bb got her asking for help) -> 41978-41982 (54607-54604), \u00abIrte a enfrentarte a Kod\u00e1made\u00bb (54603); the leaf of Kod\u00e1made (23350, 16668, the engine's own bring objective) is handed over by 54613 -> 41985-41988 (54612-54610) and \u00abLlevarte el filtro\u00bb (54609) gives the philtre 23351. The order is INFERRED from the client's ids. Review fix: the 2164 chain 54199 -> 16255 is offered only once the spirit has been tried (16605), the order of the objectives (16254, 16605, 16255)."},
   {
       "npc": 5574,
       "map": 205520897,
