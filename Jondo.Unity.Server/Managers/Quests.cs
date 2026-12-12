@@ -1298,6 +1298,7 @@ namespace Jondo.Unity.Server.Managers
                 {
                     if (binding.UseMarks != 0)
                     {
+                        await using var npcChanges = CriterionActors.TrackQuestNpcs(session);
                         var (item, count) = binding.Requires[0];
                         if (!await Equipment.TakeAndRememberUseAsync(session, item, count, binding.UseMarks)) return false;
                         await session.SendAsync(InfoMessages.ItemChange(InfoMessages.ItemLost, count, item));
