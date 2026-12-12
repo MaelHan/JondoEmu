@@ -128611,9 +128611,13 @@
       "opening": 33740,
       "openings": [{"message": 35347, "criterion": "Qa=2076&Qo>14965&Qo>14966&Qo>14967"}],
         "lines": [
+        {"message": 34334, "choices": [{"reply": 43240, "startsQuest": 2068, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL>179"}]},
+        {"message": 34333, "choices": [{"reply": 43239, "startsQuest": 2068, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL>109&PL<180"}]},
+        {"message": 34332, "choices": [{"reply": 43234, "startsQuest": 2068, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL<110"}]},
+        {"message": 34331, "choices": [{"reply": 43235, "next": 34332, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL<110"}, {"reply": 43236, "next": 34333, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL>109&PL<180"}, {"reply": 43237, "next": 34334, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066&PL>179"}]},
         {
           "message": 33740,
-          "choices": [{"reply": 41077, "next": 33748, "beforeQuest": 2057, "criterion": "Qf=2056&Sc=945"},
+          "choices": [{"reply": 45196, "quest": 2068, "completes": 14960, "criterion": "Qa=2068&(Qo>14900|Qo>14901|Qo>14902)"},{"reply": 43238, "next": 34331, "beforeQuest": 2068, "criterion": "PL>19&Qf=2066"},{"reply": 41077, "next": 33748, "beforeQuest": 2057, "criterion": "Qf=2056&Sc=945"},
             { "reply": 45240, "next": 34994, "beforeQuest": 2072, "criterion": "PL>19&Qf=2066&Qa!2072" },
             { "reply": 45251, "next": 35003, "quest": 2072, "completes": 14929, "params": [[30, 14929]] },
             { "reply": 41074, "quest": 2056, "afterObjective": 14798, "beforeObjective": 14799, "next": 33741 },

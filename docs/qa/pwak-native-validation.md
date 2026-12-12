@@ -11,9 +11,12 @@ The fork recorded five of the sixteen quests before this pass. The seasonal even
 | 2070 | Harvested the rare ear of wheat, used it to lure Shokipik, defeated it, and delivered the chocolate. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
 | 2077 | Looted the proof of combat, gathered the prepared ordinary ingredients, crafted three rations in the vat, delivered a ration to each guard, and reported back. | 1,443,749 XP, 21,990 kamas, 5 coupons (20917) |
 | 2057 | Accepted from Lilivonne, fought Kadillak, escorted Brig to Mama Ayuto, and reported to Brig. | 2,887,499 XP, 43,980 kamas, 5 coupons (20917) |
+| 2068 | Accepted at level 200, defeated the Priestess of Kao, and reported to Lilivonne. | 5,774,999 XP, 87,960 kamas, 5 coupons (20917) |
 
 The picture fights ran with a temporary loot bonus on the isolated server. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
 
 For 2077, the four ordinary recipe ingredients were prepared on the test character. The fight drop, workshop output, consumption of each ration, and final reward were verified in the client.
 
 The already-counted prerequisite 2056 was prepared in the isolated quest journal for the 2057 test. The new quest itself was completed in the client.
+
+The 2068 test used travel directly to the final room. The lower-level dungeon branches are wired by level and were not played in this pass.
