@@ -5048,6 +5048,9 @@
     {"npc": 4550, "map": 54171473, "reply": 38896, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014101", "solo": true, "marks": -2014101, "monsters": [{"monster": 5362, "grade": 0}]},
     {"npc": 4550, "map": 54173007, "reply": 38897, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014102", "solo": true, "marks": -2014102, "monsters": [{"monster": 5362, "grade": 0}]},
     {"npc": 4550, "map": 54172494, "reply": 38898, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014103", "solo": true, "marks": -2014103, "monsters": [{"monster": 5362, "grade": 0}]},
-    {"npc": 4550, "map": 54174540, "reply": 38899, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "solo": true, "marks": -2014104, "monsters": [{"monster": 5362, "grade": 0}]}
+    {"npc": 4550, "map": 54174540, "reply": 38899, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "solo": true, "marks": -2014104, "monsters": [{"monster": 5362, "grade": 0}]},
+    {"map": 183502848, "element": 511246, "criterion": "Qa=1910&Qo<13086", "solo": false, "monsters": [{"monster": 4986, "grade": 0}, {"monster": 4987, "grade": 0}, {"monster": 4988, "grade": 0}]},
+    {"map": 183501834, "element": 511247, "criterion": "Qa=1910&Qo<13087", "solo": false, "monsters": [{"monster": 4989, "grade": 0}, {"monster": 4990, "grade": 0}]},
+    {"map": 183502864, "element": 511317, "criterion": "Qa=1910&Qo<13088", "solo": false, "monsters": [{"monster": 4986, "grade": 0}, {"monster": 4988, "grade": 0}, {"monster": 4989, "grade": 0}]}
   ]
 }

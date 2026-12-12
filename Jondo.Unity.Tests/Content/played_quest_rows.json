@@ -14196,6 +14196,20 @@
   {"file":"quests/objectives.json","objective":13159,"quest":1909,"kind":"objectives","_list":"bindings"},
   {"file":"quests/objectives.json","map":175637504,"objective":13073,"quest":1909,"kind":"enter","_list":"bindings"}
   ],
+  "1910": [
+  {"file":"npcs/dialogues.json","npc":4079,"map":183501830,"line":28842,"reply":34587,"startsQuest":1910},
+  {"file":"npcs/dialogues.json","npc":4079,"map":183501830,"line":28838,"reply":34600,"completes":13089},
+  {"file":"quests/objectives.json","quest":1910,"objective":13082,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13083,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13084,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13085,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13086,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13087,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":1910,"objective":13088,"_list":"bindings"},
+  {"file":"fights/npc_fights.json","map":183502848,"element":511246,"_list":"fights"},
+  {"file":"fights/npc_fights.json","map":183501834,"element":511247,"_list":"fights"},
+  {"file":"fights/npc_fights.json","map":183502864,"element":511317,"_list":"fights"}
+  ],
   "1911": [
   {"file":"fights/npc_fights.json","map":171966475,"element":511296,"_list":"fights"},
   {"file":"interactives/messages.json","map":181403656,"element":511295,"_list":"messages"},

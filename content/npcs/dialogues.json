@@ -147233,6 +147233,21 @@
   "lines": [
     {"message": 32143, "choices": [{"reply": 38899, "quest": 2014, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104"}]}
   ]
+},
+    {
+  "npc": 4079,
+  "map": 183501830,
+  "opening": 28838,
+  "lines": [
+    {"message": 28838, "choices": [{"reply": 34601, "next": 28846, "gives": 19170, "criterion": "Qf=1910"}, {"reply": 34597}, {"reply": 34592, "next": 28839, "criterion": "Qf=626&PL>179&Sc=703&Qa!1910&Qf!1910"}, {"reply": 34600, "next": 28844, "quest": 1910, "completes": 13089, "params": [[30, 13089]], "criterion": "Qa=1910&Qo<13089&Qo>13082&Qo>13083&Qo>13084&Qo>13085&Qo>13086&Qo>13087&Qo>13088"}]},
+    {"message": 28846, "choices": []},
+    {"message": 28839, "choices": [{"reply": 34591, "next": 28840}]},
+    {"message": 28840, "choices": [{"reply": 34590, "next": 28841}]},
+    {"message": 28841, "choices": [{"reply": 34589, "next": 28842}]},
+    {"message": 28842, "choices": [{"reply": 34587, "startsQuest": 1910, "params": [[34, 1910]], "criterion": "Qf=626&PL>179&Sc=703&Qa!1910&Qf!1910"}, {"reply": 34588}]},
+    {"message": 28844, "choices": []}
+  ],
+  "why": "The fisher gives the ghost inverluza to the one who finished his quest, for the raft offering of Ivory quest 1909. The fisher gives the ghost inverluza to the one who finished his quest, for the raft offering of Ivory quest 1909."
 }
   ]
 }
