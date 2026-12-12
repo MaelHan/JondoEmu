@@ -36,8 +36,25 @@ namespace JondoOpenWorld
             public int Order = int.MinValue;            // the sorting order last given to the copy
         }
         private static readonly List<OverlayCopy> OverlayCopies = new List<OverlayCopy>();
+        private static readonly Dictionary<IntPtr, Material> FadeMaterial = new Dictionary<IntPtr, Material>();
+        internal static bool _fadeUnder = true;    // console "fadeunder 0|1": the ground fade's copies over the whole ground, as before
+        // A ground fade's copy (ids -1000 and -2000 less the slot, FadeGroundLayer).
+        private static bool IsFadeUnder(bool background, int piece) => _fadeUnder && background && piece <= -1000;
+        private static readonly HashSet<int> FadeSubs = new HashSet<int>();
+        private static readonly List<OverlayCopy> FadeKept = new List<OverlayCopy>();
+        internal static bool _fadeKeep = true;     // console "fadekeep 0": the ground fade's copies made again at each cull
+        public static int FadeKeptN;
         private static GameObject _overlayRoot;
-        public static int OverlaysMade, OverlaysFeathered;
+        public static int OverlaysMade, OverlaysFeathered, OverlaysKept;
+
+        // A copy's key holds where its map's rectangle lies in the layer's space. A neighbour's decor is baked (its
+        // vertices moved by its map's offset, see Bake), so that place moved with every step although nothing
+        // changed: each feathered piece and ground fade was clipped and written again in the cull after a step
+        // (6 ms of it), while ShiftOverlays had already moved the copy with its layer. Measured from the offset the
+        // vertices were moved by, the key holds while the copy does. Quarter units: the rectangle's lower edge
+        // lies on a half unit, where a plain rounding flipped with the float noise.
+        private static Vector3 BakedOffset(Mesh mesh) => mesh != null && Baked.TryGetValue(mesh.Pointer, out var b) ? b.off : default(Vector3);
+        private static long Quarter(float v) => (long)Math.Round(v * 4f);
 
         private struct OvVertex { public Vector3 P; public Vector2 Uv; public Color C; }
 
@@ -96,9 +113,10 @@ namespace JondoOpenWorld
                 var lo = t.InverseTransformPoint(new Vector3(own.xMin, own.yMin, t.position.z));
                 var hi = t.InverseTransformPoint(new Vector3(own.xMax, own.yMax, t.position.z));
                 float x0 = lo.x, y0 = lo.y, x1 = hi.x, y1 = hi.y;
-                long shape = unchecked(((((long)Math.Round(x0) * 31 + (long)Math.Round(y0)) * 31 + (left ? 1 : 0) + (right ? 2 : 0) + (low ? 4 : 0) + (high ? 8 : 0)) * 31 + (long)band) * 31 + piece);
+                var bo = BakedOffset(l.Mesh);
+                long shape = unchecked(((((long)Quarter(x0 - bo.x) * 31 + Quarter(y0 - bo.y)) * 31 + (left ? 1 : 0) + (right ? 2 : 0) + (low ? 4 : 0) + (high ? 8 : 0)) * 31 + (long)band) * 31 + piece);
                 var copy = OverlayCopies.Find(o => o.MeshPtr == l.Mesh.Pointer && o.Piece == piece);
-                if (copy != null && copy.Shape == shape && Alive(copy.Go)) { copy.Stamp = _cullStamp; return true; }
+                if (copy != null && copy.Shape == shape && Alive(copy.Go)) { copy.Stamp = _cullStamp; OverlaysKept++; return true; }
 
                 // The cut lines: each shared edge, and the inner side of its band.
                 var lines = new List<(int axis, float at)>();
@@ -185,6 +203,21 @@ namespace JondoOpenWorld
                     else if (free.HasProperty("_StencilComp")) free.SetFloat("_StencilComp", 8f);
                     FreeMaterial[mat.Pointer] = free;
                 }
+                // The ground fade's copy sorts with the ground, one queue after its own slot: over the ground of the map
+                // beside (its tiles' queue) and under what that map lays on its ground in later queues - the flat walls
+                // and roofs of its houses. Sorted over the whole ground, a light of the map to the west lay over a house
+                // of Madrestam as a green veil with a straight edge.
+                bool fadeUnder = IsFadeUnder(l.Background, piece);
+                if (fadeUnder)
+                {
+                    if (!FadeMaterial.TryGetValue(mat.Pointer, out var fm) || !Alive(fm))
+                    {
+                        fm = new Material(free) { name = "OpenWorld ground fade" };
+                        FadeMaterial[mat.Pointer] = fm;
+                    }
+                    if (fm.renderQueue != mat.renderQueue + 1) fm.renderQueue = mat.renderQueue + 1;
+                    free = fm;
+                }
 
                 if (copy == null || !Alive(copy.Go))
                 {
@@ -207,7 +240,7 @@ namespace JondoOpenWorld
                 copy.Rend.sharedMaterial = free;
                 copy.Rend.sortingLayerID = layer.sortingLayerID;
                 // Over every map's ground (order -1000), under the decor.
-                copy.Order = layer.sortingOrder + (l.Background ? 1 : 0);                 // a standing one sorts with its layer by queue
+                copy.Order = layer.sortingOrder + (l.Background && !fadeUnder ? 1 : 0);   // a standing one sorts with its layer by queue
                 copy.Rend.sortingOrder = copy.Order;
                 copy.Mesh.Clear();
                 copy.Mesh.vertices = P.ToArray(); copy.Mesh.uv = U.ToArray(); copy.Mesh.colors = C.ToArray();
@@ -230,6 +263,18 @@ namespace JondoOpenWorld
         internal static bool _groundFade = true;
         internal static float _groundFadeBand = 200f;
         internal static float _groundFadeSolid = 0.9f;
+        /// <summary>
+        /// Opaque ground run one way over the map drawn before it (off by default). In Madrestam it smeared the grass
+        /// of the map to the west over the paving of the one beside it, a pale green veil with a straight top where
+        /// the strip ended, where both maps met cleanly without it. The faint lights (the glow that made the step in
+        /// the Treechnid forest) still fade both ways.
+        /// </summary>
+        internal static bool _groundFadeOpaque = false;
+        /// <summary>A piece wider or taller than this share of its map is not faded past it (0: no limit). It was 0.6 while
+        /// the copies sorted over the whole ground: a whole-map light of the map west of Madrestam lay over a house
+        /// there. Sorted with the ground now (IsFadeUnder), such a light fades past its edge as it should: without it,
+        /// the glow of the Treechnid forest ended in a hard vertical line (luminance 36 -> 90 in a pixel).</summary>
+        internal static float WholeMapPiece = 0f;
         public static int GroundFades;
 
         public static string GroundFadeNote = "-";
@@ -273,7 +318,7 @@ namespace JondoOpenWorld
                 if (GroundFadeNotes.Count > 64) GroundFadeNotes.Clear();
                 GroundFadeNotes[who] = $"sides {(left ? "L" : "")}{(right ? "R" : "")}{(low ? "D" : "")}{(high ? "U" : "")}: nothing past them";
                 if (!left && !right && !low && !high) { GroundFadeNotes[who] = "no map drawn before it beside it"; return 0; }
-                int hidden = 0, sharedN = 0;
+                int hidden = 0, sharedN = 0, wholeN = 0;
 
                 // The tiles that run past a fading side, and how far each does.
                 const float past = 4f;
@@ -290,10 +335,13 @@ namespace JondoOpenWorld
                     if (low && colsIn && b.y0 < own.yMin - past) { reach[2].Add(own.yMin - b.y0); any = true; }
                     if (high && colsIn && b.y1 > own.yMax + past) { reach[3].Add(b.y1 - own.yMax); any = true; }
                     if (!any) continue;
+                    // A piece over most of its map (its tint, a whole-map light) is no glow at an edge: run past the side
+                    // it laid a rectangle of its colour over the map beside, with straight edges (Madrestam, 68551172).
+                    if (WholeMapPiece > 0f && (b.x1 - b.x0 > WholeMapPiece * (own.xMax - own.xMin) || b.y1 - b.y0 > WholeMapPiece * (own.yMax - own.yMin))) { wholeN++; continue; }
                     if (shared(b)) { sharedN++; continue; }
                     taken.Add(c); sum = unchecked(sum * 31 + c);
                 }
-                GroundFadeNotes[who] = $"sides {(left ? "L" : "")}{(right ? "R" : "")}{(low ? "D" : "")}{(high ? "U" : "")}: {taken.Count} tiles past them, {sharedN} shared, {hidden} hidden in the layer";
+                GroundFadeNotes[who] = $"sides {(left ? "L" : "")}{(right ? "R" : "")}{(low ? "D" : "")}{(high ? "U" : "")}: {taken.Count} tiles past them, {sharedN} shared, {wholeN} over most of the map, {hidden} hidden in the layer";
                 if (taken.Count == 0) return 0;
                 // A side whose tiles barely pass it (a sliver) has nothing to fade.
                 // A light thins out in its own picture: it fades over the whole band, or as far as it reaches.
@@ -306,8 +354,44 @@ namespace JondoOpenWorld
                 var hi = t.InverseTransformPoint(new Vector3(own.xMax, own.yMax, t.position.z));
                 float x0 = lo.x, y0 = lo.y, x1 = hi.x, y1 = hi.y;
                 long shape = 17;
-                foreach (float f in new[] { x0, y0, x1, y1, wl, wr, wlo, whi, (float)taken.Count }) shape = unchecked(shape * 31 + (long)Math.Round(f));
+                void Mix(float f) => shape = unchecked(shape * 31 + (long)Math.Round(f));
+                void MixAt(float f, float off) => shape = unchecked(shape * 31 + Quarter(f - off));
+                var bo = BakedOffset(l.Mesh);
+                MixAt(x0, bo.x); MixAt(y0, bo.y); MixAt(x1, bo.x); MixAt(y1, bo.y); Mix(wl); Mix(wr); Mix(wlo); Mix(whi); Mix(taken.Count);
                 shape = unchecked(shape * 31 + sum);
+
+                // The same pieces, band and place as when the copies were made: they stand, and the clipping below is
+                // not done again (it made lists for every triangle of every fading layer at each cull: the most of
+                // the mod's garbage left while walking).
+                if (_fadeKeep)
+                {
+                    FadeSubs.Clear();
+                    foreach (int piece in taken)
+                    {
+                        int start = p.First[piece];
+                        int sub = 0;
+                        while (sub + 1 < p.IndexStart.Length && p.SubStart[sub + 1] <= start) sub++;
+                        FadeSubs.Add(sub);
+                    }
+                    IntPtr meshPtr = l.Mesh.Pointer;
+                    bool allKept = FadeSubs.Count > 0;
+                    FadeKept.Clear();
+                    foreach (int sub in FadeSubs)
+                    {
+                        int id = (bothWays ? -2000 : -1000) - sub;
+                        OverlayCopy copy = null;
+                        foreach (var o in OverlayCopies) if (o.MeshPtr == meshPtr && o.Piece == id) { copy = o; break; }
+                        if (copy == null || copy.Shape != shape || !Alive(copy.Go)) { allKept = false; break; }
+                        FadeKept.Add(copy);
+                    }
+                    if (allKept)
+                    {
+                        foreach (var copy in FadeKept) copy.Stamp = _cullStamp;
+                        FadeKeptN++;
+                        GroundFadeNotes[who] += $", {FadeKept.Count} copies as they were";
+                        return taken.Count;
+                    }
+                }
 
                 var lines = new List<(int axis, float at)> { (0, x0), (0, x1), (1, y0), (1, y1) };
                 if (wl > 0f) lines.Add((0, x0 - wl));
@@ -379,7 +463,7 @@ namespace JondoOpenWorld
                     if (acc.I.Count == 0) continue;
                     int id = (bothWays ? -2000 : -1000) - sub;
                     var copy = OverlayCopies.Find(o => o.MeshPtr == l.Mesh.Pointer && o.Piece == id);
-                    if (copy != null && copy.Shape == shape && Alive(copy.Go)) { copy.Stamp = _cullStamp; made++; continue; }
+                    if (copy != null && copy.Shape == shape && Alive(copy.Go)) { copy.Stamp = _cullStamp; made++; OverlaysKept++; continue; }
                     if (PutOverlayCopy(l, acc.start, id, shape, layer, t, copy, acc.P, acc.U, acc.C, acc.I)) { made++; GroundFades++; }
                 }
                 GroundFadeNotes[who] += $", band left {wl:0} right {wr:0} low {wlo:0} high {whi:0}, {made} copies";
@@ -400,7 +484,7 @@ namespace JondoOpenWorld
             foreach (var o in OverlayCopies)
             {
                 if (!Alive(o.Go) || !Alive(o.Layer)) continue;
-                int want = o.Layer.sortingOrder + (o.Sub < 0 ? 1 : 0);
+                int want = o.Layer.sortingOrder + (o.Sub < 0 && !IsFadeUnder(true, o.Piece) ? 1 : 0);
                 if (o.Order == want) continue;
                 o.Rend.sortingOrder = want; o.Order = want;
                 OverlayOrdersSet++;
@@ -470,6 +554,6 @@ namespace JondoOpenWorld
         }
 
         internal static string OverlayStats() =>
-            $"ground fade {_groundFade} band {_groundFadeBand} solid {_groundFadeSolid}: {GroundFades} made, last {GroundFadeNote}; {string.Join(" | ", GroundFadeNotes.Select(kv => kv.Key + ": " + kv.Value))}; overlays feathered {_featherOverlays} band {_overlayBand} max {_overlayFeatherMax} size {_overlayFeatherSize}: copies {OverlayCopies.Count}, made {OverlaysMade}, written {OverlaysFeathered}; {_overlayNote}";
+            $"ground fade {_groundFade} band {_groundFadeBand} solid {_groundFadeSolid} opaque {_groundFadeOpaque}: {GroundFades} made, last {GroundFadeNote}; {string.Join(" | ", GroundFadeNotes.Select(kv => kv.Key + ": " + kv.Value))}; overlays feathered {_featherOverlays} band {_overlayBand} max {_overlayFeatherMax} size {_overlayFeatherSize}: copies {OverlayCopies.Count}, made {OverlaysMade}, written {OverlaysFeathered}, kept {OverlaysKept}; {_overlayNote}";
     }
 }

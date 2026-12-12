@@ -109,6 +109,8 @@ namespace JondoOpenWorld
             LoadPreferences();
             PatchDisplayables(HarmonyInstance);
             PatchSortOrder(HarmonyInstance);
+            PatchActorMessages(HarmonyInstance);
+            PatchNeighbourStates(HarmonyInstance);
             PatchBorders(HarmonyInstance);
             PatchCursor(HarmonyInstance);
             PatchLoads(HarmonyInstance);
@@ -295,7 +297,7 @@ namespace JondoOpenWorld
             long ti = Clock(); IconTick(); VolumeTick(); Spend("late.icons", ti); VoidTick();
             long t1 = Clock(); OrderTick(); ElementTick(); Spend("late.order", t1);
             if (_watchedName != null) WatchObjTick("late");
-            t1 = Clock(); CropTick(); Spend("late.crops", t1); t1 = Clock(); BackdropTick(); OverlayTick(); VeilTick(); ScreenColourTick(); Spend("late.backdrops", t1);
+            t1 = Clock(); CropTick(); Spend("late.crops", t1); t1 = Clock(); BackdropTick(); OverlayTick(); VeilTick(); ScreenColourTick(); Spend("late.backdrops", t1); t1 = Clock(); ViewHoleTick(); Spend("late.holes", t1);
             AnimWatchTick();
             WhiteWatchTick();
             SpritesTick();
@@ -421,6 +423,19 @@ namespace JondoOpenWorld
                     break;
                 case "gcsched":
                     GcCommand(a, sb);
+                    break;
+                case "fadeunder":
+                    if (a.Length > 1) { _fadeUnder = a[1] == "1"; foreach (var o in OverlayCopies) o.Shape = 0; _culledSignature = int.MinValue; _cullAgain = true; }
+                    sb.AppendLine($"ground fade copies sorted with the ground, a queue after their slot: {_fadeUnder}");
+                    break;
+                case "fadekeep":
+                    if (a.Length > 1) _fadeKeep = a[1] == "1";
+                    sb.AppendLine($"ground fade copies kept when unchanged {_fadeKeep}: {FadeKeptN} times");
+                    break;
+                case "marginidx":
+                    // Console "marginidx [0|1]": the margin rule's two piece indexes kept between culls (1) or built at each (0).
+                    if (a.Length > 1) _marginReuse = a[1] == "1";
+                    sb.AppendLine($"margin indexes kept {_marginReuse}: built {MarginIndexBuilt}, kept {MarginIndexKept}");
                     break;
                 case "orphans":
                 {
@@ -977,6 +992,10 @@ namespace JondoOpenWorld
                     break;
                 case "matshare": SharedMaterials(sb); break;
                 case "ghostcheck": GhostCheck(sb); break;
+                case "ghostruntime":
+                    if (a.Length > 1) { _ghostRuntime = a[1] != "0"; if (_ghost == null) FreeGhostCache(); }
+                    sb.AppendLine($"ghost copies of textures made at run time: {_ghostRuntime}");
+                    break;
                 case "backdrops": BackdropList(sb); break;
                 case "sortorder": sb.AppendLine($"sort order: threw {SortOrderFailures}, skipped {SortOrderSkips}, known dead {DeadSorters.Count}"); break;
                 case "frames":
@@ -1011,7 +1030,41 @@ namespace JondoOpenWorld
                     // Console "members [methods]": what the client's map renderer holds (names and types), to look for data.
                     var mt = typeof(MapRenderer);
                     var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly;
-                    if (a.Length > 2 && a[1] == "type")
+                    if (a.Length > 2 && a[1] == "takes")
+                    {
+                        // "members takes Name": every method of the client with a parameter of that type (who handles a message).
+                        string wanted = a[2];
+                        var asm = typeof(Il2Cpp.ehl).Assembly;
+                        Type[] types;
+                        try { types = asm.GetTypes(); }
+                        catch (System.Reflection.ReflectionTypeLoadException rex) { types = rex.Types; }
+                        catch (Exception ex) { sb.AppendLine("types: " + ex.Message); types = new Type[0]; }
+                        int looked = 0, found = 0;
+                        foreach (var t in types)
+                        {
+                            try
+                            {
+                                if (t == null || t.Name == wanted) continue;
+                                looked++;
+                                foreach (var m in t.GetMethods(flags))
+                                {
+                                    try
+                                    {
+                                        var ps = m.GetParameters();
+                                        bool takes = false;
+                                        foreach (var p in ps) if (p.ParameterType.Name == wanted) takes = true;
+                                        if (!takes) continue;
+                                        found++;
+                                        sb.AppendLine($"  {t.FullName}.{m.Name}({string.Join(", ", ps.Select(p => p.ParameterType.Name))}) -> {m.ReturnType.Name}");
+                                    }
+                                    catch { }
+                                }
+                            }
+                            catch { }
+                        }
+                        sb.AppendLine($"{asm.GetName().Name}: {looked} types looked at, {found} methods take {wanted}");
+                    }
+                    else if (a.Length > 2 && a[1] == "type")
                     {
                         // "members type Name [Name...]": the same for any type of the client, found by its short or full name.
                         foreach (string wantedName in a.Skip(2))
@@ -1795,6 +1848,8 @@ namespace JondoOpenWorld
                     sb.AppendLine($"slow frames (over {_slowMs} ms): {SlowFrames.Count}");
                     foreach (var line in SlowFrames) sb.AppendLine(line);
                     SlowFrames.Clear();
+                    sb.AppendLine("actor messages: " + string.Join(" ", ActorMessages));
+                    ActorMessages.Clear();
                     break;
                 case "textures":
                 {
@@ -1866,10 +1921,12 @@ namespace JondoOpenWorld
                     break;
                 }
                 case "groundfade":
-                    // "groundfade [0|1] [band] [solid]": solid ground faded out past its map over the map drawn before it.
+                    // "groundfade [0|1] [band] [solid] [opaque 0|1] [whole share]": ground faded out past its map over the map drawn before it.
                     if (a.Length > 1) _groundFade = a[1] == "1";
                     if (a.Length > 2) _groundFadeBand = float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
                     if (a.Length > 3) _groundFadeSolid = float.Parse(a[3], System.Globalization.CultureInfo.InvariantCulture);
+                    if (a.Length > 4) _groundFadeOpaque = a[4] == "1";
+                    if (a.Length > 5) WholeMapPiece = float.Parse(a[5], System.Globalization.CultureInfo.InvariantCulture);
                     if (a.Length > 1) { _culledSignature = int.MinValue; _cullAgain = true; }
                     sb.AppendLine(OverlayStats());
                     break;
@@ -1904,8 +1961,9 @@ namespace JondoOpenWorld
                     sb.AppendLine($"orphan margins drawn {_orphanMargins}: {OrphanMargins} so far, {MarginsKept} margin pieces kept");
                     break;
                 case "pano":
-                    SetMode(int.Parse(a[1]));
-                    sb.AppendLine("mode " + a[1]);
+                    // With no number it says the mode it is in, as the other switches do.
+                    if (a.Length > 1) SetMode(int.Parse(a[1]));
+                    sb.AppendLine("mode " + _mode);
                     break;
                 case "create":
                 {
@@ -2051,6 +2109,10 @@ namespace JondoOpenWorld
                     break;
                 case "particles":
                     ParticleReport(sb);
+                    break;
+                case "holes":
+                    // holes [0]: squares of the world in view with a map not drawn yet (ViewHoles.cs); 0 starts again
+                    ViewHolesCommand(a, sb);
                     break;
                 case "veil":
                     // veil [0|1] [band] [order] [trace] [screen 0|1] [flip 0|1] [wander]: the veils over the empty squares around the drawn maps (Veil.cs)
