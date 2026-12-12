@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5896, "map": 209977344, "opening": 44644, "lines": [{"message": 44644, "choices": [{"reply": 58366, "next": 44646, "criterion": "Qa=2203&Qo<17079&Qf=2179&Ue!-220358363"}]}, {"message": 44646, "choices": [{"reply": 58364, "next": 44645, "criterion": "Qa=2203&Qo<17079&Qf=2179&Ue!-220358363&PO=24002"}, {"reply": 58365}]}, {"message": 44645, "choices": [{"reply": 58363, "criterion": "Qa=2203&Qo<17079&Qf=2179&Ue!-220358363&PO=24002", "takes": 24002, "gives": 23883, "marks": -220358363}]}]},
     {"npc": 5737, "map": 189268737, "opening": 42196, "lines": [{"message": 42196, "choices": [{"reply": 54903, "marks": -21573301, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue!-21573301", "hidesNpcs": [5737], "showsNpc": 5756}]}]},
     {"npc": 5756, "map": 189268737, "opening": 42198, "lines": [{"message": 42198, "choices": [{"reply": 54907, "marks": -21573302, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573301&Ue!-21573302", "hidesNpcs": [5756], "showsNpc": 5757}]}]},
     {"npc": 5757, "map": 189268737, "opening": 42200, "lines": [{"message": 42200, "choices": [{"reply": 54910, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573302"}]}]},
