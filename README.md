@@ -629,7 +629,7 @@ played through.
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
-| Wanted Notices | `██████████` **95%** | 78/82 |
+| Wanted Notices | `██████████` **96%** | 79/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `█████████░` **91%** | 50/55 |
 | Enurado | `██████████` **100%** | 33/33 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **48.5%** | **959/1976** |
+| **All quests** | **48.6%** | **960/1976** |
 
 **Pandala Island (12 December 2026): 50/55 (91%).** Quest 2202 (En ce jardin qui nous unit) was completed in the isolated native client. The native client verified the temple and ritual, both Dofus in the garden, the apparition's solo encounter, and the final dialogue. The reflection summoned twenty breaths. An earlier defeat granted no quest credit and a real victory required a uniform color. The isolated retest resumed the previously played ritual checkpoint, used fast travel and filtered background idle turn passes. The quest paid 2,624,999 XP and 43,980 kamas. The Dofus Tacheté was claimed from achievement 3082.
 
