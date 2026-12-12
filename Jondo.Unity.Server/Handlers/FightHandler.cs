@@ -14207,10 +14207,14 @@ namespace Jondo.Unity.Server.Handlers
                 // not one a monster.
                 int Held(int item) => Managers.Equipment.HowMany(item) + (loot.TryGetValue(item, out int rolled) ? rolled : 0);
 
+                // WantedHandler awards this captive when the quest registers the capture.
+                // The client's loot tables also list it and would otherwise replace the occupied follower slot.
+                int captive = Managers.WantedPosters.ByMonster(monster.MonsterId)?.Follower ?? 0;
                 var table = DatabaseManager.GetMonsterDrops(monster.MonsterId, monster.GradeIndex);
                 foreach (var drop in Enumerable.Repeat(table, passes).SelectMany(t => t))
                 {
                     // A quest's item to whoever is on it.
+                    if (drop.ObjectId == captive) continue;
                     if (!SeLoLleva(fight, drop.ReceiverCriterion, Held, monster.MonsterId)) continue;
 
                     // Prospecting first, as the tooltip: «obtention de base» times its multiplier; and
@@ -14237,7 +14241,7 @@ namespace Jondo.Unity.Server.Handlers
                 foreach (var drop in Enumerable.Repeat(DatabaseManager.GetMonsterGlobalDrops(monster.MonsterId), passes).SelectMany(t => t))
                 {
                     // The anomaly fragment's row is the client's display of it: rolled below instead.
-                    if (drop.ObjectId == Managers.AnomalyLoot.Fragment) continue;
+                    if (drop.ObjectId == Managers.AnomalyLoot.Fragment || drop.ObjectId == captive) continue;
                     if (!SeLoLleva(fight, drop.ReceiverCriterion, Held, monster.MonsterId)) continue;
 
                     double probabilidad = extra > 0

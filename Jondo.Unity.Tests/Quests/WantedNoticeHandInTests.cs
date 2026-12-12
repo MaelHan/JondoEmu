@@ -1,13 +1,15 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.IO;
 using System.Text.Json;
 using Jondo.Unity.Launcher;
+using Jondo.Unity.Protocol.Game.Wire;
 using Jondo.Unity.Server;
 using Jondo.Unity.Server.Handlers;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
-using Jondo.Unity.Tests.Economy;
 using Jondo.Unity.World.Fights;
 using Microsoft.Data.Sqlite;
 using Xunit;
@@ -47,9 +49,8 @@ public sealed class WantedNoticeHandInTests
             Clear(character);
             try
             {
-                await using var pipe = await ClientPipe.OpenAsync(character, character, map);
-                using var scope = SessionContext.Push(pipe.Session);
-                pipe.Session.State.CharacterLevel = 200;
+                var session = CreateSession(character, map);
+                using var scope = SessionContext.Push(session);
                 QuestEngine.LoadFrom(character);
                 var log = QuestEngine.Log!;
                 // Start with an accepted notice so the test isolates the capture and hand-in handlers.
@@ -60,9 +61,9 @@ public sealed class WantedNoticeHandInTests
                 fight.AddPlayer(new Fighter { Id = character, Level = 200, MaxHP = 1000, CurrentHP = 1000 });
                 fight.AddMonster(new Fighter { Id = -1, MonsterId = wanted.Monster, IsMonster = true, Level = 1, MaxHP = 100, CurrentHP = 0 });
 
-                await WantedHandler.FightEndedAsync(pipe.ToClient, fight, won: false);
+                await WantedHandler.FightEndedAsync(session.Stream!, fight, won: false);
                 Assert.False(log.ObjectiveDone(wanted.Catch));
-                await WantedHandler.FightEndedAsync(pipe.ToClient, fight, won: true);
+                await WantedHandler.FightEndedAsync(session.Stream!, fight, won: true);
                 Assert.True(log.ObjectiveDone(wanted.Catch), $"Missing capture: quest {wanted.Quest}");
                 Assert.Equal(1, Equipment.HowMany(wanted.Follower));
                 Assert.Contains((long)jailer.Deliver, WantedHandler.OpeningReplies(jailer.Npc, map));
@@ -72,17 +73,17 @@ public sealed class WantedNoticeHandInTests
                     .GroupBy(item => item.Item)
                     .ToDictionary(group => group.Key, group => group.Sum(item => item.Count));
                 var before = rewards.Keys.ToDictionary(item => item, item => Equipment.HowMany(item));
-                var beforeKamas = pipe.Session.State.Kamas;
-                await WantedHandler.ReplyAsync(pipe.ToClient, jailer.Npc, map, jailer.Deliver);
+                var beforeKamas = session.State.Kamas;
+                await WantedHandler.ReplyAsync(session.Stream!, jailer.Npc, map, jailer.Deliver);
                 Assert.True(log.Finished(wanted.Quest), $"Missing delivery: quest {wanted.Quest}");
                 Assert.Equal(0, Equipment.HowMany(wanted.Follower));
                 Assert.DoesNotContain((long)jailer.Deliver, WantedHandler.OpeningReplies(jailer.Npc, map));
                 foreach (var reward in rewards)
                     Assert.Equal(before[reward.Key] + reward.Value, Equipment.HowMany(reward.Key));
-                long firstKamas = pipe.Session.State.Kamas;
+                long firstKamas = session.State.Kamas;
                 Assert.True(firstKamas >= beforeKamas);
-                await WantedHandler.ReplyAsync(pipe.ToClient, jailer.Npc, map, jailer.Deliver);
-                Assert.Equal(firstKamas, pipe.Session.State.Kamas);
+                await WantedHandler.ReplyAsync(session.Stream!, jailer.Npc, map, jailer.Deliver);
+                Assert.Equal(firstKamas, session.State.Kamas);
                 foreach (var reward in rewards)
                     Assert.Equal(before[reward.Key] + reward.Value, Equipment.HowMany(reward.Key));
             }
@@ -91,6 +92,74 @@ public sealed class WantedNoticeHandInTests
                 Clear(character);
             }
         }
+    }
+
+    [Fact]
+    public async Task Wanted_loot_omits_the_captive_and_hand_in_removes_legacy_copies()
+    {
+        const int Quest = 1686, Monster = 4275, Captive = 17481;
+        const long Character = 8_906_500_086, Map = 73534465;
+        DatabaseManager.EnsureProgressionTables();
+        MapManager.Initialize();
+        QuestEngine.Load();
+        QuestEngine.ReloadContent();
+        using var data = JsonDocument.Parse(File.ReadAllText(Paths.WantedJson));
+        WantedPosters.LoadFrom(data.RootElement);
+        Assert.Contains(DatabaseManager.GetMonsterDrops(Monster, 0), drop => drop.ObjectId == Captive);
+
+        Clear(Character);
+        try
+        {
+            var session = CreateSession(Character, Map);
+            using var scope = SessionContext.Push(session);
+            QuestEngine.LoadFrom(Character);
+            var log = QuestEngine.Log!;
+            log.Restore(Quest, 2321, null, false);
+
+            var fight = new FightInstance(Character, Map, 0);
+            fight.AddPlayer(new Fighter { Id = Character, Level = 200, MaxHP = 1000, CurrentHP = 1000 });
+            fight.AddMonster(new Fighter { Id = -1, MonsterId = Monster, IsMonster = true, Level = 80, MaxHP = 100, CurrentHP = 0 });
+
+            var roll = typeof(FightHandler).GetMethod("RollLoot", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var loot = Assert.IsType<Dictionary<int, int>>(roll.Invoke(null, new object?[] { fight, 10000, null, null }));
+            Assert.DoesNotContain(Captive, loot.Keys);
+            Assert.Contains(JondoCoin.TemplateId, loot.Keys);
+
+            await WantedHandler.FightEndedAsync(session.Stream!, fight, won: true);
+            Assert.True(BonusSlots.IsBonusSlot(Assert.Single(Equipment.All, item => item.Template == Captive).Position));
+            Assert.Empty(session.State.PendingSlotItems);
+
+            // Model an existing character that had already received a duplicate as loot.
+            Assert.True(await Equipment.GiveAsync(session, Captive, 1));
+            Assert.Equal(2, Equipment.HowMany(Captive));
+            var jailer = WantedPosters.ByQuest(Quest)!.To(3064)!;
+            session.State.MapId = 217449476;
+            await WantedHandler.ReplyAsync(session.Stream!, jailer.Npc, session.State.MapId, jailer.Deliver);
+            Assert.True(log.Finished(Quest));
+            Assert.Equal(0, Equipment.HowMany(Captive));
+
+            using var db = new SqliteConnection(DatabaseManager.WorldConnectionString);
+            db.Open();
+            using var query = db.CreateCommand();
+            query.CommandText = "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId=$character AND Gid=$captive";
+            query.Parameters.AddWithValue("$character", Character);
+            query.Parameters.AddWithValue("$captive", Captive);
+            Assert.Equal(0L, query.ExecuteScalar());
+        }
+        finally
+        {
+            Clear(Character);
+        }
+    }
+
+    private static GameSession CreateSession(long character, long map)
+    {
+        var session = new GameSession(new GameCodec(), _ => Task.CompletedTask);
+        session.BindAccount(character, 1);
+        session.State.CharacterId = character;
+        session.State.CharacterLevel = 200;
+        session.State.MapId = map;
+        return session;
     }
 
     private static void Clear(long character)

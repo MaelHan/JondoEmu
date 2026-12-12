@@ -77,17 +77,17 @@ namespace Jondo.Unity.Server.Handlers
         internal static async Task LetGoAsync(NetworkStream stream, WantedPosters.Criminal criminal)
         {
             if (criminal.Follower == 0) return;
-            var item = Equipment.All.FirstOrDefault(i => i.Template == criminal.Follower);
-            if (item == null) return;
-            if (BonusSlots.IsBonusSlot(item.Position))
-            {
+            var worn = Equipment.All.Where(i => i.Template == criminal.Follower
+                && BonusSlots.IsBonusSlot(i.Position)).ToList();
+            foreach (var item in worn)
                 await AlterationHandler.RemoveSlotItemAsync(SessionContext.Current, item);
+
+            // A capture made before the loot filter may have left another copy in the bag.
+            int remaining = Equipment.HowMany(criminal.Follower);
+            if (remaining > 0)
+                await Equipment.TakeAsync(stream, criminal.Follower, remaining);
+            if (worn.Count > 0)
                 await SlotLookHandler.RedrawAsync(SessionContext.Current);
-            }
-            else
-            {
-                await Equipment.TakeAsync(stream, criminal.Follower, 1);
-            }
         }
 
         /// <summary>Whether this character is after him: the quest in hand, and he is not caught yet.</summary>
