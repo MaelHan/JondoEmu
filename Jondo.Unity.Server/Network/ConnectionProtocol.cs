@@ -890,7 +890,7 @@ namespace Jondo.Unity.Server.Network
         /// and it carries who it is for.
         /// </summary>
         public static byte[] BuildChatLine(string who, long characterId, long accountId,
-                                           string text, int channel, Pb? links = null)
+                                           string text, int channel, Pb? links = null, bool fromAdmin = false)
             => Pb.New()
                 .Str(3, DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:sszzz"))
                 .Str(4, who ?? "")
@@ -899,6 +899,7 @@ namespace Jondo.Unity.Server.Network
                 .Str(7, text ?? "")
                 .Msg(8, links ?? Pb.New())
                 .VarIfNotZero(9, channel)
+                .VarIfNotZero(10, fromAdmin ? 1 : 0)
                 .Build();
 
         // ─── Groups ─────────────────────────────────────────────────────────────
