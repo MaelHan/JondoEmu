@@ -80,6 +80,9 @@
     "Quest bands go below -2000000 by quest id: quest 2198's groups are -2198001 and down."
   ],
   "groups": [
+    {"map": 206833667, "group": -1033823, "remove": true},
+    {"map": 206833667, "group": -1033824, "remove": true},
+    {"map": 206833667, "group": -1033825, "remove": true},
     {
       "map": 99090957,
       "group": -2000000,
