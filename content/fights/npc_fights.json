@@ -36,6 +36,7 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 6054, "map": 211290112, "reply": 58309, "criterion": "Qa=2202&Qo>17068&Qo<17069", "arena": 211291136, "solo": true, "defeatFree": true, "incarnates": {"monster": 6313, "grade": 1, "actionPoints": 10}, "monsters": [{"monster": 6314, "grade": 0}], "winMap": 211291136, "winCell": 282, "uniformWin": {"monsters": [6315, 6316], "states": [1916, 1917], "minimum": 20}},
     {"npc": 5757, "map": 189268737, "reply": 54910, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573302", "solo": true, "monsters": [{"monster": 6331, "grade": 0}, {"monster": 6331, "grade": 0}, {"monster": 6331, "grade": 0}, {"monster": 6331, "grade": 0}]},
     {"npc": 5877, "map": 209456136, "reply": 56138, "criterion": "Qa=2162&Qo>16859&Qo<16860", "solo": false, "monsters": [{"monster": 6448, "grade": 0}, {"monster": 6448, "grade": 0}, {"monster": 6448, "grade": 0}]},
     {"npc": 5883, "map": 209457160, "reply": 56145, "criterion": "Qa=2162&Qo>16862&Qo<16863&PO=23606", "solo": false, "monsters": [{"monster": 6450, "grade": 0}, {"monster": 6449, "grade": 0}, {"monster": 6449, "grade": 0}]},

@@ -484,8 +484,34 @@ namespace Jondo.Unity.Server.Managers
                 WinMessage = (int)Long(row, "winMessage"),
                 AllyProof = allyProof,
                 Antidotes = antidotes,
+                UniformWin = ReadUniformWin(row),
             };
             return rules.IsEmpty ? Jondo.Unity.World.Fights.FightInstance.QuestRules.None : rules;
+        }
+
+        private static Jondo.Unity.World.Fights.FightInstance.UniformStateWin? ReadUniformWin(JsonElement row)
+        {
+            if (!row.TryGetProperty("uniformWin", out var rule) || rule.ValueKind != JsonValueKind.Object
+                || !rule.TryGetProperty("minimum", out var minimumValue)
+                || minimumValue.ValueKind != JsonValueKind.Number
+                || !minimumValue.TryGetInt32(out int minimum) || minimum < 2)
+                return null;
+
+            var monsters = PositiveIds(rule, "monsters");
+            var states = PositiveIds(rule, "states");
+            return monsters.Length > 0 && states.Length > 0 ? new(monsters, states, minimum) : null;
+        }
+
+        private static int[] PositiveIds(JsonElement row, string property)
+        {
+            if (!row.TryGetProperty(property, out var ids) || ids.ValueKind != JsonValueKind.Array)
+                return Array.Empty<int>();
+
+            var result = new List<int>();
+            foreach (var id in ids.EnumerateArray())
+                if (id.ValueKind == JsonValueKind.Number && id.TryGetInt32(out int value) && value > 0)
+                    result.Add(value);
+            return result.Distinct().ToArray();
         }
 
         private static List<(int, int)> Pairs(JsonElement row, string name, string what)

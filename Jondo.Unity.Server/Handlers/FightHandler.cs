@@ -13065,7 +13065,9 @@ namespace Jondo.Unity.Server.Handlers
         {
             bool alliesAlive = fight.SigueVivo(FightInstance.Azules);
             // A quest's fight may be won without a kill: the five yokais asleep at once.
-            bool enemiesAlive = fight.SigueVivo(FightInstance.Rojos) && !fight.EnemiesAllHoldTheWinState();
+            bool enemiesAlive = fight.SigueVivo(FightInstance.Rojos)
+                                && !fight.EnemiesAllHoldTheWinState()
+                                && !fight.MatchingFightersShareAWinState();
 
             // The Fin du rêve does not end with a wave: the next one comes in.
             if (alliesAlive && !enemiesAlive && await NextDreamWaveAsync(stream, fight)) return false;

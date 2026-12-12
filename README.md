@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `████████░░` **79%** | 65/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `████████░░` **89%** | 49/55 |
+| Pandala Island | `█████████░` **91%** | 50/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **47.8%** | **945/1976** |
+| **All quests** | **47.9%** | **946/1976** |
+
+**Pandala Island (12 December 2026): 50/55 (91%).** Quest 2202 (En ce jardin qui nous unit) was completed in the isolated native client. The native client verified the temple and ritual, both Dofus in the garden, the apparition's solo encounter, and the final dialogue. The reflection summoned twenty breaths. An earlier defeat granted no quest credit and a real victory required a uniform color. The isolated retest resumed the previously played ritual checkpoint, used fast travel and filtered background idle turn passes. The quest paid 2,624,999 XP and 43,980 kamas. The Dofus Tacheté was claimed from achievement 3082.
 
 **Pandala Island (12 December 2026): 49/55 (89%).** Quest 2162 (Si loin, si proches) was completed in the isolated native client. Restored and checked the idol recipe, three Oniyami groups, spring, shrine guardian, library, Grobe quest dialogues, lunar travel, final encounters and Mona's reunion. The test used one previously validated prerequisite fixture, prepared ordinary crafting materials and an isolated combat character. On the mushroom map the fixture kept a single original monster group, and the isolated client filtered immediate idle turn passes. The fight and victory still ran through the native client. The quest paid 4,711,727 XP, 64,560 kamas, 5 Madura Eyes (7403) and 5 Kapokaza (7408).
 
