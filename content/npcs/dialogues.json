@@ -150068,6 +150068,17 @@
   "openings": [
     {"criterion": "Qs=1219&Qo<4031&Qo<4033", "message": 7723}
   ]
+},
+    {
+  "npc": 1299,
+  "map": 54165299,
+  "opening": 7934,
+  "lines": [
+    {"message": 7934, "choices": [{"reply": 7947, "next": 7935, "criterion": "PL>99&Qf=617&Qa!618&Qf!618"}, {"reply": 7949, "quest": 618, "completes": 3880, "criterion": "Qs=1176&Qo<3880&Qo>3858&Qo>3859&Qo>3860&Qo>3861&Qo>3862&Qo>3863&Qo>3864&Qo>3865&Qo>3866&Qo>3867&Qo>3868&Qo>3869&Qo>3870&Qo>3871&Qo>3872&Qo>3873&Qo>3874&Qo>3875&Qo>3876&Qo>3877&Qo>3878&Qo>3879", "next": 7937, "params": [[30, 3880]]}]},
+    {"message": 7935, "choices": [{"reply": 7948, "startsQuest": 618, "criterion": "PL>99&Qf=617&Qa!618&Qf!618", "next": 7936, "params": [[34, 618]], "giftStacks": [{"item": 11369, "count": 11}]}]},
+    {"message": 7936, "choices": []},
+    {"message": 7937, "choices": []}
+  ]
 }
   ]
 }

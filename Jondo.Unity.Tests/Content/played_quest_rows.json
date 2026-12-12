@@ -4226,6 +4226,21 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":617,"objective":4039,"kind":"click"},
   {"file":"npcs/spawns.json","_list":"spawns","npc":1290,"map":54531097,"cell":358}
   ],
+  "618": [
+  {"file":"npcs/dialogues.json","npc":1299,"map":54165299,"line":7935,"reply":7948,"startsQuest":618},
+  {"file":"npcs/dialogues.json","npc":1299,"map":54165299,"line":7934,"reply":7949,"completes":3880},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3859,"kind":"click","map":54168880},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3861,"kind":"click","map":54166831},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3863,"kind":"click","map":54165300},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3865,"kind":"beat","map":54162740},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3867,"kind":"beat","map":54162743},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3869,"kind":"click","map":54162239},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3871,"kind":"click","map":54163774},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3873,"kind":"beat","map":54164287},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3875,"kind":"click","map":54165822},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3877,"kind":"beat","map":54166842},
+  {"file":"quests/objectives.json","_list":"bindings","quest":618,"objective":3879,"kind":"click","map":54168888}
+  ],
   "619": [
   {"file":"npcs/dialogues.json","npc":1257,"map":0,"line":7722,"reply":7918},
   {"file":"npcs/dialogues.json","npc":1285,"map":54176049,"opening":7686},
