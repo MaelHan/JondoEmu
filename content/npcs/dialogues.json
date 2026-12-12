@@ -58,7 +58,70 @@
   "dialogues": [
     {"npc": 6015, "map": 215221248, "opening": 46236, "lines": [{"message": 46236, "choices": [{"reply": 61283, "next": 46237}, {"reply": 61284, "teleport": 211288068, "cell": 327}]}, {"message": 46237, "choices": [{"reply": 61282, "next": 46238}]}, {"message": 46238, "choices": [{"reply": 61281, "next": 46239, "criterion": "PO=25166"}]}, {"message": 46239, "choices": [{"reply": 61280, "next": 46240}]}, {"message": 46240, "choices": [{"reply": 61279, "next": 46241}]}, {"message": 46241, "choices": [{"reply": 61278, "next": 46242}]}, {"message": 46242, "choices": [{"reply": 61277}]}]},
     {"npc": 6243, "map": 215221248, "opening": 46232, "lines": [{"message": 46232, "choices": [{"reply": 61269, "next": 46231}, {"reply": 61276, "teleport": 211288068, "cell": 327}]}, {"message": 46231, "choices": [{"reply": 61272, "quest": 2408, "completes": 18050, "showsNpc": 6015}, {"reply": 61274, "next": 46235}, {"reply": 61271, "next": 46234}, {"reply": 61268, "next": 46233}]}, {"message": 46235, "choices": [{"reply": 61273}]}, {"message": 46234, "choices": [{"reply": 61270}]}, {"message": 46233, "choices": [{"reply": 61267}]}]},
-    {"npc": 6049, "map": 210503174, "opening": 45785, "lines": [{"message": 45785, "choices": [{"reply": 60749, "next": 45786, "criterion": "Qa=2407&Qo>18131&Qo<18133"}]}, {"message": 45786, "choices": [{"reply": 60748, "next": 45787, "criterion": "Qa=2407&Qo>18131&Qo<18133"}]}, {"message": 45787, "choices": [{"reply": 60746, "criterion": "Qa=2407&Qo>18131&Qo<18133"}]}]},
+    {
+      "npc": 6049,
+      "map": 210503174,
+      "opening": 45785,
+      "lines": [
+        {
+          "message": 45785,
+          "choices": [
+            {
+              "reply": 60749,
+              "next": 45786,
+              "criterion": "Qa=2407&Qo>18131&Qo<18133"
+            }
+          ]
+        },
+        {
+          "message": 45786,
+          "choices": [
+            {
+              "reply": 60748,
+              "next": 45787,
+              "criterion": "Qa=2407&Qo>18131&Qo<18133"
+            }
+          ]
+        },
+        {
+          "message": 45787,
+          "choices": [
+            {
+              "reply": 60746,
+              "criterion": "Qa=2407&Qo>18131&Qo<18133"
+            }
+          ]
+        },
+        {
+          "message": 45788,
+          "choices": [
+            {
+              "reply": 60753,
+              "next": 45789,
+              "criterion": "Qa=2407&Qo>18133&Qo<18134"
+            }
+          ]
+        },
+        {
+          "message": 45789,
+          "choices": [
+            {
+              "reply": 60751,
+              "quest": 2407,
+              "completes": 18134,
+              "gives": 25133,
+              "criterion": "Qa=2407&Qo>18133&Qo<18134"
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "message": 45788,
+          "criterion": "Qa=2407&Qo>18133&Qo<18134"
+        }
+      ]
+    },
     {"npc": 5596, "map": 207624192, "opening": 45780, "lines": [{"message": 45780, "choices": [{"reply": 60741, "quest": 2407, "completes": 18130, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue=-2407183"}]}]},
     {"npc": 5583, "map": 207624192, "opening": 45881, "lines": [{"message": 45881, "choices": [{"reply": 60871, "marks": -2407183, "showsNpc": 5596}]}]},
     {"npc": 6211, "map": 207624192, "opening": 45772, "lines": [{"message": 45772, "choices": [{"reply": 60733, "next": 45773}]}, {"message": 45773, "choices": [{"reply": 60732, "marks": -2407182, "showsNpc": 5583}]}]},
@@ -74,6 +137,14 @@
         {
           "message": 45781,
           "criterion": "Qa=2407&Qo>18130&Qo<18131"
+        },
+        {
+          "message": 45790,
+          "criterion": "Qa=2407&Qo>18136&Qo<18137"
+        },
+        {
+          "message": 45792,
+          "criterion": "Qa=2407&Qo>18137&Qo<18138"
         }
       ],
       "lines": [
@@ -144,6 +215,88 @@
               "quest": 2407,
               "completes": 18131,
               "criterion": "Qa=2407&Qo>18130&Qo<18131"
+            }
+          ]
+        },
+        {
+          "message": 45790,
+          "choices": [
+            {
+              "reply": 60762,
+              "next": 45791,
+              "quest": 2407,
+              "completes": 18137,
+              "criterion": "Qa=2407&Qo>18136&Qo<18137&PO=25153"
+            }
+          ]
+        },
+        {
+          "message": 45791,
+          "choices": [
+            {
+              "reply": 60761,
+              "next": 45792
+            }
+          ]
+        },
+        {
+          "message": 45792,
+          "choices": [
+            {
+              "reply": 60760,
+              "next": 45793,
+              "criterion": "Qa=2407&Qo>18137&Qo<18138"
+            }
+          ]
+        },
+        {
+          "message": 45793,
+          "choices": [
+            {
+              "reply": 60759,
+              "next": 45794
+            }
+          ]
+        },
+        {
+          "message": 45794,
+          "choices": [
+            {
+              "reply": 60758,
+              "next": 45795
+            }
+          ]
+        },
+        {
+          "message": 45795,
+          "choices": [
+            {
+              "reply": 60757,
+              "next": 45796
+            }
+          ]
+        },
+        {
+          "message": 45796,
+          "choices": [
+            {
+              "reply": 60756,
+              "next": 45797
+            },
+            {
+              "reply": 60755,
+              "next": 45797
+            }
+          ]
+        },
+        {
+          "message": 45797,
+          "choices": [
+            {
+              "reply": 60754,
+              "quest": 2407,
+              "completes": 18138,
+              "criterion": "Qa=2407&Qo>18137&Qo<18138"
             }
           ]
         }

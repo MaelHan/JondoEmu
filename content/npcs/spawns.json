@@ -52,7 +52,13 @@
   "spawns": [
     {"map": 215221248, "npc": 6015, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18050&Qo<18051"},
     {"map": 215221248, "npc": 6243, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18049&Qo<18050"},
-    {"map": 210503174, "npc": 6049, "cell": 327, "orientation": 3, "criterion": "Qa=2407&Qo>18131&Qo<18133"},
+    {
+      "map": 210503174,
+      "npc": 6049,
+      "cell": 327,
+      "orientation": 3,
+      "criterion": "Qa=2407&Qo>18131&Qo<18134"
+    },
     {"map": 207624192, "npc": 5596, "cell": 368, "orientation": 3, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue=-2407183"},
     {"map": 207624192, "npc": 5583, "cell": 359, "orientation": 3, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue=-2407182&Ue!-2407183"},
     {"map": 207624192, "npc": 6211, "cell": 313, "orientation": 1, "criterion": "Qa=2407&Qo>18129&Qo<18130&Ue!-2407182"},
@@ -61,7 +67,7 @@
       "npc": 6110,
       "cell": 333,
       "orientation": 3,
-      "criterion": "Qa=2407&Qo>18135&Qo<18131"
+      "criterion": "(Qa=2407&Qo>18135&Qo<18131)|(Qa=2407&Qo>18136&Qo<18137)|(Qa=2407&Qo>18137&Qo<18138)"
     },
     {"map": 207094784, "npc": 6209, "cell": 327, "orientation": 3, "criterion": "(Qa=2407&Qo>18127&Qo<18128)|(Qa=2407&Qo>18128&Qo<18129&PO!25144)"},
     {"map": 205261569, "npc": 6116, "cell": 310, "orientation": 5, "criterion": "Qa=2407&Qo>18124&Qo<18153", "why": "G\u00e9n\u00e9ral Kozaru at the [27,-27] pier after finding Supahi's trail. Inferred cell."},

@@ -21,6 +21,9 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2407, "objective": 18137, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60762], "afterObjectives": [18136]},
+    {"quest": 2407, "objective": 18136, "kind": "use", "item": 25133, "map": 210897154, "afterObjectives": [18134], "requires": [{"item": 25133, "count": 1}], "spends": true, "gives": [{"item": 25153, "count": 1}]},
+    {"quest": 2407, "objective": 18134, "kind": "reply", "map": 210503174, "npc": 6049, "replies": [60751], "afterObjectives": [18133]},
     {"quest": 2408, "objective": 18050, "kind": "reply", "map": 215221248, "npc": 6243, "replies": [61272], "afterObjectives": [18049]},
     {"quest": 2408, "objective": 18049, "kind": "reply", "map": 211288068, "npc": 6002, "replies": [61177], "afterObjectives": [18048]},
     {"quest": 2408, "objective": 18048, "kind": "enter", "map": 210764548, "entrySubAreas": [956, 957], "afterObjectives": [18047]},
