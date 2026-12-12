@@ -493,7 +493,9 @@ namespace Jondo.Unity.Server.Managers
                 };
             }
 
-            if (slot < 0 || slot > Equipment.LastWornSlot || facts.OccupiedEquipmentSlot == null)
+            if ((slot < 0 || slot > Equipment.LastWornSlot) && !BonusSlots.IsBonusSlot(slot))
+                return Answer.Unknown;
+            if (facts.OccupiedEquipmentSlot == null)
                 return Answer.Unknown;
 
             bool? occupied = facts.OccupiedEquipmentSlot(slot);
