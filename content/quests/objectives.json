@@ -21,6 +21,13 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2408, "objective": 18047, "kind": "reply", "npc": 5949, "map": 211293186, "replies": [61164], "afterObjectives": [18046]},
+    {"quest": 2408, "objective": 18046, "kind": "read", "elements": [{"map": 211293186, "element": 520858}]},
+    {"quest": 2160, "objective": 18093, "kind": "reply", "npc": 6000, "map": 204998144, "replies": [60903]},
+    {"quest": 2406, "objective": 18057, "kind": "reply", "map": 207623176, "npc": 6167, "replies": [61118], "afterObjectives": [18054, 18055, 18056]},
+    {"quest": 2406, "objective": 18056, "kind": "quests", "quests": [2160], "anyOrder": true},
+    {"quest": 2406, "objective": 18055, "kind": "quests", "quests": [2407], "anyOrder": true},
+    {"quest": 2406, "objective": 18054, "kind": "quests", "quests": [2408], "anyOrder": true},
     {"quest": 2202, "objective": 17069, "kind": "beat", "map": 211290112, "monster": 6314, "afterObjectives": [17068]},
     {"quest": 2162, "objective": 16859, "kind": "click", "afterObjectives": [16858], "mapCleared": true, "elements": [{"map": 206833667, "element": 520366}], "requires": [{"item": 23606, "count": 1}]},
     {"quest": 2162, "objective": 16860, "kind": "beat", "afterObjectives": [16859], "map": 209456136, "monster": 6448},
