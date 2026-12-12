@@ -56,6 +56,8 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5919, "map": 207095299, "opening": 43081, "lines": [{"message": 43081, "choices": [{"reply": 56132, "quest": 2162, "completes": 16857, "criterion": "Qa=2162&Qo>16856&Qo<16857&Ue=-2162057"}]}]},
+    {"npc": 5869, "map": 207094274, "opening": 43082, "lines": [{"message": 43082, "choices": [{"reply": 56137, "next": 43083, "criterion": "Qa=2162&Qo>16857&Qo<16858&Ue=520371"}]}, {"message": 43083, "choices": [{"reply": 56136, "next": 43084}]}, {"message": 43084, "choices": [{"reply": 56135, "next": 43085}]}, {"message": 43085, "choices": [{"reply": 56134, "next": 43086}]}, {"message": 43086, "choices": [{"reply": 56133, "quest": 2162, "completes": 16858, "gives": 23606, "criterion": "Qa=2162&Qo>16857&Qo<16858&Ue=520371"}]}]},
     {"npc": 5906, "map": 207622148, "opening": 43056, "lines": [{"message": 43056, "choices": [{"reply": 56104, "gives": 23675, "criterion": "Qa=2162&Qo>16853&Qo<16854&Ue=-2162053&PO!23675"}]}]},
     {"npc": 5918, "map": 209458182, "opening": 43057, "lines": [{"message": 43057, "choices": [{"reply": 56105, "criterion": "Qa=2162&Qo>16854&Qo<16855&PO=23675&Ue!-2162055"}]}]},
     {"npc": 5856, "map": 209455112, "opening": 43035, "lines": [{"message": 43035, "choices": []}]},
@@ -87507,95 +87509,8 @@
       ],
       "why": "Ken Tucky in Frigost village [-80,-46] (Dofus pour les noobs («La marche de l'impératrice»)): 7925 -> 7926 -> 7927 (the quest's step dialog, «Vale» 7937 starts it); each of the six güina hand-overs (Mamagüina 11368, the follower of the original, here an item dropped by the monster) is one of the replies «Te confío esta mamagüina» (3851-3856); after the fifth 7929, after the sixth he is caught (7930 -> 7931). «Accepter de ne rien dire» (7945) ends it with 25000 kamas (7932); «Denunciar» (7944) leaves the choice for Clyde Parker. INFERRED order of the replies: the client carries sentences and answers but not which go together. After the sixth hand-over a returning player gets 7931 again through 7936 (opening stays the step line). Ken Tucky [-80,-46] (Dofus pour les noobs, «Épis d'Emi»): his runny nose (7914), reply 7929, the needle too big (7915)."
     },
-  {
-      "npc": 5843,
-      "map": 210243586,
-      "opening": 42526,
-      "lines": [
-        {
-          "message": 42526,
-          "choices": [
-            { "reply": 68065, "quest": 2447, "afterObjective": 18514, "beforeObjective": 18515, "next": 50768 },
-            { "reply": 55519 },
-            { "reply": 55407, "next": 42527, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871 },
-            { "reply": 55406, "next": 42528, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871 }
-          ]
-        },
-        {
-          "message": 50768,
-          "choices": [
-            { "reply": 68064, "next": 50769 }
-          ]
-        },
-        {
-          "message": 50769,
-          "choices": [
-            { "reply": 68062, "next": 50770 }
-          ]
-        },
-        {
-          "message": 50770,
-          "choices": [
-            { "reply": 68063, "next": 50771 }
-          ]
-        },
-        {
-          "message": 50771,
-          "choices": [
-            { "reply": 68060, "quest": 2447 }
-          ]
-        },
-        {
-          "message": 42527,
-          "choices": [
-            { "reply": 55404, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871, "completes": 16871, "params": [[30, 16871]] }
-          ]
-        },
-        {
-          "message": 42528,
-          "choices": [
-            { "reply": 55403, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871, "completes": 16871, "params": [[30, 16871]] }
-          ]
-        }
-      ],
-      "why": "«Cuando se caldean las ánimas» (2447): after the fight Kumijo understands the intruder is no enemy, hears about the fire spirit and asks, through Inali, for fried tofu for the sacred messengers (Dofus pour les noobs: «Accepter»). Her way out stays on her greeting. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Kumijo after «Jusqu'à leur dernier soupir» (2180 16871): thanked and ready to lend a flame; both thank-you replies close «Encuentra el fuego perdido de la kitsu». Dofus pour les noobs («Requiem pour un Yokai»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
-  {
-      "npc": 5831,
-      "map": 207095299,
-      "opening": 42988,
-      "openings": [
-        { "quest": 2447, "objective": 18515, "pending": 18516, "message": 43077 }
-      ],
-      "lines": [
-        {
-          "message": 43077,
-          "choices": [
-            { "reply": 68068, "quest": 2447, "afterObjective": 18515, "beforeObjective": 18516, "criterion": "PO=26753", "next": 50772 }
-          ]
-        },
-        {
-          "message": 50772,
-          "choices": [
-            { "reply": 68067, "next": 50773 }
-          ]
-        },
-        {
-          "message": 50773,
-          "choices": [
-            { "reply": 68066, "teleport": 221250560 }
-          ]
-        },
-        {
-          "message": 42988,
-          "choices": [
-            { "reply": 68069, "criterion": "Qa=2447&Qo>18516&PO!26750", "gives": 26750 },
-            { "reply": 56039, "quest": 2198, "teleport": 210243586, "criterion": "Qa=2198&Qo>16802&Qo<16803" }
-          ]
-        }
-      ],
-      "why": "«Cuando se caldean las ánimas» (2447): the delicacies of the kitsus are handed to Jibakurei as agreed with Kumijo, and Inali's will takes the shape of a little kitsu (item 26750) that follows the character; he gives it again when lost (Dofus pour les noobs). The dungeon door replies are still added by the engine. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Jibakurei lets the character into the Casa de los Espiritus when carrying something important for Kumijo (2198 16803)."
-    },
+  {"npc": 5843, "map": 210243586, "opening": 42526, "lines": [{"message": 42526, "choices": [{"reply": 68065, "quest": 2447, "afterObjective": 18514, "beforeObjective": 18515, "next": 50768}, {"reply": 55519}, {"reply": 55407, "next": 42527, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871}, {"reply": 55406, "next": 42528, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871}, {"reply": 56129, "next": 43078, "criterion": "Qa=2162&Qo>16856&Qo<16857"}]}, {"message": 50768, "choices": [{"reply": 68064, "next": 50769}]}, {"message": 50769, "choices": [{"reply": 68062, "next": 50770}]}, {"message": 50770, "choices": [{"reply": 68063, "next": 50771}]}, {"message": 50771, "choices": [{"reply": 68060, "quest": 2447}]}, {"message": 42527, "choices": [{"reply": 55404, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871, "completes": 16871, "params": [[30, 16871]]}]}, {"message": 42528, "choices": [{"reply": 55403, "quest": 2180, "afterObjective": 16870, "beforeObjective": 16871, "completes": 16871, "params": [[30, 16871]]}]}, {"message": 43078, "choices": [{"reply": 56128, "next": 43079}]}, {"message": 43079, "choices": [{"reply": 56127, "marks": -2162057, "teleport": 207095299, "criterion": "Qa=2162&Qo>16856&Qo<16857"}]}], "why": "\u00abCuando se caldean las \u00e1nimas\u00bb (2447): after the fight Kumijo understands the intruder is no enemy, hears about the fire spirit and asks, through Inali, for fried tofu for the sacred messengers (Dofus pour les noobs: \u00abAccepter\u00bb). Her way out stays on her greeting. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Kumijo after \u00abJusqu'\u00e0 leur dernier soupir\u00bb (2180 16871): thanked and ready to lend a flame; both thank-you replies close \u00abEncuentra el fuego perdido de la kitsu\u00bb. Dofus pour les noobs (\u00abRequiem pour un Yokai\u00bb). INFERRED: reply-to-line pairing follows the message order of the client texts."},
+  {"npc": 5831, "map": 207095299, "opening": 42988, "openings": [{"quest": 2447, "objective": 18515, "pending": 18516, "message": 43077}], "lines": [{"message": 43077, "choices": [{"reply": 68068, "quest": 2447, "afterObjective": 18515, "beforeObjective": 18516, "criterion": "PO=26753", "next": 50772}, {"reply": 56125, "teleport": 210243586, "criterion": "Qa=2162&Qo>16856&Qo<16857"}]}, {"message": 50772, "choices": [{"reply": 68067, "next": 50773}]}, {"message": 50773, "choices": [{"reply": 68066, "teleport": 221250560}]}, {"message": 42988, "choices": [{"reply": 68069, "criterion": "Qa=2447&Qo>18516&PO!26750", "gives": 26750}, {"reply": 56039, "quest": 2198, "teleport": 210243586, "criterion": "Qa=2198&Qo>16802&Qo<16803"}, {"reply": 56126, "next": 43077, "criterion": "Qa=2162&Qo>16856&Qo<16857"}]}], "why": "\u00abCuando se caldean las \u00e1nimas\u00bb (2447): the delicacies of the kitsus are handed to Jibakurei as agreed with Kumijo, and Inali's will takes the shape of a little kitsu (item 26750) that follows the character; he gives it again when lost (Dofus pour les noobs). The dungeon door replies are still added by the engine. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Jibakurei lets the character into the Casa de los Espiritus when carrying something important for Kumijo (2198 16803)."},
   {
       "npc": 1291,
       "map": 54531097,
@@ -116007,76 +115922,7 @@
       ],
       "why": "The kitsunebi of Kumijo (2180 16900): «Acercar la mano al fuego» twice gives the flame (23577) and closes «Llévate una llama del kitsunebi de Kumijo». Dofus pour les noobs («Requiem pour un Yokai»). INFERRED: reply-to-line pairing follows the message order of the client texts."
     },
-  {
-      "npc": 5841,
-      "map": 209453058,
-      "opening": 42853,
-      "lines": [
-        {
-          "message": 42853,
-          "choices": [
-            { "reply": 55803, "next": 42854, "quest": 2180, "afterObjective": 16905, "beforeObjective": 16922 },
-            { "reply": 56006, "next": 42961, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914 },
-            { "reply": 56008, "next": 42966, "quest": 2180, "afterObjective": 16914, "criterion": "PO!23705" }
-          ]
-        },
-        {
-          "message": 42854,
-          "choices": [
-            { "reply": 55802, "next": 42855, "quest": 2180, "afterObjective": 16905, "beforeObjective": 16922 }
-          ]
-        },
-        {
-          "message": 42855,
-          "choices": [
-            { "reply": 55805, "next": 42856, "quest": 2180, "completes": 16922, "params": [[30, 16922]], "afterObjective": 16905, "beforeObjective": 16922 }
-          ]
-        },
-        {
-          "message": 42856,
-          "choices": [
-            { "reply": 56107, "quest": 2180 }
-          ]
-        },
-        {
-          "message": 42961,
-          "choices": [
-            { "reply": 56005, "next": 42962, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914 }
-          ]
-        },
-        {
-          "message": 42962,
-          "choices": [
-            { "reply": 56004, "next": 42963, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914 }
-          ]
-        },
-        {
-          "message": 42963,
-          "choices": [
-            { "reply": 56003, "next": 42964, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914 }
-          ]
-        },
-        {
-          "message": 42964,
-          "choices": [
-            { "reply": 56002, "next": 42965, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914, "completes": 16914, "params": [[30, 16914]] }
-          ]
-        },
-        {
-          "message": 42965,
-          "choices": [
-            { "reply": 56001, "quest": 2180, "afterObjective": 16914, "gives": 23705, "criterion": "PO!23705" }
-          ]
-        },
-        {
-          "message": 42966,
-          "choices": [
-            { "reply": 56007, "quest": 2180, "afterObjective": 16914, "gives": 23705, "criterion": "PO!23705" }
-          ]
-        }
-      ],
-      "why": "Hakamori (2180 16922): her magic fights the curse but not the Cima Maldita; she asks for the soul thief's grimoire and sends the player to Melazutam. Dofus pour les noobs («Maudite disparition» / Cima Maldita). INFERRED: reply-to-line pairing follows the message order of the client texts. Hakamori (2180 16914): the grimoire is handed over, she ties the charm 23705 (30 minutes) and renews it on request. Dofus pour les noobs («Maudite disparition» / Cima Maldita). INFERRED: reply-to-line pairing follows the message order of the client texts. The grimoire stays in the bag (the give-item objective 16914 needs it held when the reply completes); the charm 23705 is handed over on the closing reply."
-    },
+  {"npc": 5841, "map": 209453058, "opening": 42853, "lines": [{"message": 42853, "choices": [{"reply": 55803, "next": 42854, "quest": 2180, "afterObjective": 16905, "beforeObjective": 16922}, {"reply": 56006, "next": 42961, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914}, {"reply": 56008, "next": 42966, "quest": 2180, "afterObjective": 16914, "criterion": "PO!23705"}, {"reply": 56120, "next": 43060, "criterion": "Qa=2162&Qo>16855&Qo<16856"}]}, {"message": 42854, "choices": [{"reply": 55802, "next": 42855, "quest": 2180, "afterObjective": 16905, "beforeObjective": 16922}]}, {"message": 42855, "choices": [{"reply": 55805, "next": 42856, "quest": 2180, "completes": 16922, "params": [[30, 16922]], "afterObjective": 16905, "beforeObjective": 16922}]}, {"message": 42856, "choices": [{"reply": 56107, "quest": 2180}]}, {"message": 42961, "choices": [{"reply": 56005, "next": 42962, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914}]}, {"message": 42962, "choices": [{"reply": 56004, "next": 42963, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914}]}, {"message": 42963, "choices": [{"reply": 56003, "next": 42964, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914}]}, {"message": 42964, "choices": [{"reply": 56002, "next": 42965, "quest": 2180, "afterObjective": 16913, "beforeObjective": 16914, "completes": 16914, "params": [[30, 16914]]}]}, {"message": 42965, "choices": [{"reply": 56001, "quest": 2180, "afterObjective": 16914, "gives": 23705, "criterion": "PO!23705"}]}, {"message": 42966, "choices": [{"reply": 56007, "quest": 2180, "afterObjective": 16914, "gives": 23705, "criterion": "PO!23705"}]}, {"message": 43060, "choices": [{"reply": 56119, "next": 43061}]}, {"message": 43061, "choices": [{"reply": 56118, "next": 43062}]}, {"message": 43062, "choices": [{"reply": 56117, "next": 43063}]}, {"message": 43063, "choices": [{"reply": 56116, "next": 43064}]}, {"message": 43064, "choices": [{"reply": 56115, "next": 43065}]}, {"message": 43065, "choices": [{"reply": 56113, "next": 43066}, {"reply": 56114}]}, {"message": 43066, "choices": [{"reply": 56112, "next": 43067}]}, {"message": 43067, "choices": [{"reply": 56111, "next": 43068}]}, {"message": 43068, "choices": [{"reply": 56109, "next": 43069}, {"reply": 56110, "next": 43073}]}, {"message": 43069, "choices": [{"reply": 56108, "next": 43070}]}, {"message": 43070, "choices": [{"reply": 56107, "next": 43071}]}, {"message": 43071, "choices": [{"reply": 56106, "next": 43072, "quest": 2162, "completes": 16856, "criterion": "Qa=2162&Qo>16855&Qo<16856"}]}, {"message": 43072, "choices": []}, {"message": 43073, "choices": [{"reply": 56121, "next": 43074}]}, {"message": 43074, "choices": [{"reply": 56124, "next": 43075}]}, {"message": 43075, "choices": [{"reply": 56123, "next": 43076}]}, {"message": 43076, "choices": [{"reply": 56122, "quest": 2162, "completes": 16856, "criterion": "Qa=2162&Qo>16855&Qo<16856"}]}], "why": "Hakamori (2180 16922): her magic fights the curse but not the Cima Maldita; she asks for the soul thief's grimoire and sends the player to Melazutam. Dofus pour les noobs (\u00abMaudite disparition\u00bb / Cima Maldita). INFERRED: reply-to-line pairing follows the message order of the client texts. Hakamori (2180 16914): the grimoire is handed over, she ties the charm 23705 (30 minutes) and renews it on request. Dofus pour les noobs (\u00abMaudite disparition\u00bb / Cima Maldita). INFERRED: reply-to-line pairing follows the message order of the client texts. The grimoire stays in the bag (the give-item objective 16914 needs it held when the reply completes); the charm 23705 is handed over on the closing reply."},
   {
       "npc": 5839,
       "map": 209454088,
