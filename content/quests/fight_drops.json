@@ -11,6 +11,7 @@
     "bosses' 5 %, per flavour and per monster."
   ],
   "drops": [
+    {"item": 23891, "percent": 100, "monsters": [6575, 6576, 6577, 6578], "criterion": "Qa=2203&(PB=956|PB=957)&Ms=0", "why": "The guardians of the two celestial realms' four harvestable resources yield these Words."},
     {"item": 18812, "percent": 100, "monsters": [1155, 1156, 1157, 1158], "criterion": "Qa=1863&Qo>12405&Qo<12406&PO<18812,20&(Pm=181141512|Pm=181141514|Pm=181142538)", "why": "Recovery for Champallucination players who already collected 20 contaminated fungus remains but lost them before the native handover. Never overlaps the original Qo=12405 loot table, and stops at 20 or once objective 12406 is completed. Same four monsters and three original maps."},
     {
       "item": 19563,
