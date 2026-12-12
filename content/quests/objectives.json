@@ -21,6 +21,14 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2203, "objective": 17071, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17072, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17073, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17074, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17075, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17076, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17077, "kind": "order", "anyOrder": true},
+    {"quest": 2203, "objective": 17079, "kind": "order", "anyOrder": true},
     {"quest": 2205, "objective": 17146, "kind": "reply", "map": 211295232, "npc": 6081, "afterObjectives": [17145]},
     {"quest": 2205, "objective": 17151, "kind": "talk", "map": 211294214, "npc": 6098, "afterObjectives": [17150]},
     {"quest": 2205, "objective": 17153, "kind": "click", "elements": [{"map": 211294214, "element": 520763}], "afterObjectives": [17152], "stayOnMap": true, "gives": [{"item": 24060, "count": 1}]},

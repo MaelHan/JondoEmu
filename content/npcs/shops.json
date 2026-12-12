@@ -63,6 +63,7 @@
     "purchaseConditions": "An optional item criterion gates both catalogue visibility and purchase, scoped to that vendor."
   },
   "shops": [
+    {"npc": 5765, "currency": 0, "items": [{"gid": 24145, "price": 2000, "criterion": "Qf=2159"}]},
     {
       "npc": 606,
       "currency": 13052,
