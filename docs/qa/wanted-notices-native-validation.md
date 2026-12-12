@@ -7,7 +7,7 @@ The catalogue contains 82 quests. The ordinary capture and delivery handlers cov
 - Wanted captives are granted by the quest capture handler. They are excluded from ordinary loot. Hand-ins remove the equipped captive and any old duplicate that stayed in the bag.
 - Ordinary monster groups can appear on five public Otomai’s Ark maps, letting Armada the Invincible spawn there.
 - Atcham’s designated contact is the Colonel’s Krosmoglob. The separate Astrub jailer entry belongs to Fouduglen.
-- The Count Harebourg notice credits the dungeon exit after the boss victory. This notice remains outside the native completions below until its final reward is observed.
+- The Count Harebourg notice credits the dungeon exit after the boss victory. The native run confirmed the victory, exit to map 112204547, and the final reward paid by the Baron.
 
 - Flasho is handed in at Baka Laive’s map in the Buried Village militia. Its quest marker points to a different map without either listed jailer.
 
@@ -25,6 +25,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 551 | Dremoan | 1281 | 4 Ice Kamas, 1,680 Avitons |
 | 552 | Flasho | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 553 | Viti Glourson | 1281 | 4 Ice Kamas and 1,860 Avitons |
+| 630 | Count Harebourg | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1290 | Mekamouth | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1291 | le Psikopompe | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1292 | le Chevalier de Glace | 1999 | 5 Ice Kamas, 2,040 Avitons |
@@ -69,4 +70,4 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 80 distinct Wanted Notices so far. The new client evidence covers 15 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 81 distinct Wanted Notices so far. The new client evidence covers 16 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
