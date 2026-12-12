@@ -114704,6 +114704,12 @@
         "message": 42743,
         "choices": [
           {
+            "reply": 55665,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "buyPrice": 4444,
+            "teleport": 209453066
+          },
+          {
             "reply": 55668,
             "next": 42744,
             "quest": 2198
@@ -114766,6 +114772,12 @@
         "choices": [
           {
             "reply": 55665,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "buyPrice": 4444,
+            "teleport": 209453066
+          },
+          {
+            "reply": 55665,
             "quest": 2198,
             "afterObjective": 16788,
             "beforeObjective": 16789,
@@ -114793,6 +114805,12 @@
       {
         "message": 42745,
         "choices": [
+          {
+            "reply": 55666,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "buyPrice": 4444,
+            "teleport": 209453066
+          },
           {
             "reply": 55666,
             "quest": 2198,
@@ -115702,76 +115720,173 @@
       "why": "Pesadillorla 5282 at the Sadida temple [-1,9] (Dofus pour les noobs, «Quatre contre un»: «Équipez votre Attrape Cauchemar ... puis parlez au Horlemar pour lancer le combat»): «Capturar al pesadillorla con el atrapapesadillas» (50526) starts the fight, alone. Reply wiring INFERRED from the guide and the order of the client's message and reply ids (the client holds no dialogue graph). Pesadillorla 5282 at the Sadida temple [-1,9] (Dofus pour les noobs, «Quatre contre un»: «Équipez votre Attrape Cauchemar ... puis parlez au Horlemar pour lancer le combat»): «Capturar al pesadillorla con el atrapapesadillas» (50526) starts the fight, alone. Reply wiring INFERRED from the guide and the order of the client's message and reply ids (the client holds no dialogue graph)."
     },
   {
-      "npc": 5824,
-      "map": 209453066,
-      "opening": 42737,
-      "lines": [
-        {
-          "message": 42737,
-          "choices": [
-            { "reply": 55655, "quest": 2198, "afterObjective": 16789, "beforeObjective": 16790, "completes": 16790, "params": [[30, 16790]], "teleport": 209454090 },
-            { "reply": 55656, "quest": 2198, "teleport": 206831621 }
-          ]
-        }
-      ],
-      "why": "Karon on the junk (2198 16790): «Seguir con la travesía» closes «Navega sobre el río Akeranzu» and sails on to the Ether. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5824,
+    "map": 209453066,
+    "opening": 42737,
+    "lines": [
+      {
+        "message": 42737,
+        "choices": [
+          {
+            "reply": 55655,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "teleport": 209454090
+          },
+          {
+            "reply": 55655,
+            "quest": 2198,
+            "afterObjective": 16789,
+            "beforeObjective": 16790,
+            "completes": 16790,
+            "params": [
+              [
+                30,
+                16790
+              ]
+            ],
+            "teleport": 209454090
+          },
+          {
+            "reply": 55656,
+            "quest": 2198,
+            "teleport": 206831621
+          }
+        ]
+      }
+    ],
+    "why": "Karon on the junk (2198 16790): «Seguir con la travesía» closes «Navega sobre el río Akeranzu» and sails on to the Ether. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
-      "npc": 5824,
-      "map": 209454090,
-      "opening": 42741,
-      "openings": [
-        { "criterion": "Qa=2198&Qo>16791", "message": 42740 }
-      ],
-      "lines": [
-        {
-          "message": 42741,
-          "choices": [
-            { "reply": 55659, "quest": 2198 },
-            { "reply": 55660, "quest": 2198 },
-            { "reply": 55661, "quest": 2198, "teleport": 206831621 }
-          ]
-        },
-        {
-          "message": 42740,
-          "choices": [
-            { "reply": 55657, "quest": 2198, "teleport": 209455114 },
-            { "reply": 55658, "quest": 2198, "teleport": 206831621 }
-          ]
-        }
-      ],
-      "why": "Karon in the Ether (2198 16791): «Enfrentarte a los lémures» starts the fight; once won, «Navegar río abajo» sails on. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5824,
+    "map": 209454090,
+    "opening": 42741,
+    "openings": [
+      {
+        "criterion": "Qa=2198&Qo>16791",
+        "message": 42740
+      },
+      {
+        "message": 42740,
+        "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354"
+      }
+    ],
+    "lines": [
+      {
+        "message": 42741,
+        "choices": [
+          {
+            "reply": 55659,
+            "quest": 2198
+          },
+          {
+            "reply": 55660,
+            "quest": 2198
+          },
+          {
+            "reply": 55661,
+            "quest": 2198,
+            "teleport": 206831621
+          }
+        ]
+      },
+      {
+        "message": 42740,
+        "choices": [
+          {
+            "reply": 55657,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "teleport": 209455114
+          },
+          {
+            "reply": 55657,
+            "quest": 2198,
+            "teleport": 209455114
+          },
+          {
+            "reply": 55658,
+            "quest": 2198,
+            "teleport": 206831621
+          }
+        ]
+      }
+    ],
+    "why": "Karon in the Ether (2198 16791): «Enfrentarte a los lémures» starts the fight; once won, «Navegar río abajo» sails on. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
-      "npc": 5824,
-      "map": 209455114,
-      "opening": 42742,
-      "lines": [
-        {
-          "message": 42742,
-          "choices": [
-            { "reply": 55663, "quest": 2198, "afterObjective": 16791, "beforeObjective": 16792, "completes": 16792, "params": [[30, 16792]], "teleport": 209456138 },
-            { "reply": 55664, "quest": 2198, "teleport": 206831621 }
-          ]
-        }
-      ],
-      "why": "Karon downstream (2198 16792): «Seguir con la travesía» closes «Retoma el viaje a lo largo del río». Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5824,
+    "map": 209455114,
+    "opening": 42742,
+    "lines": [
+      {
+        "message": 42742,
+        "choices": [
+          {
+            "reply": 55663,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "teleport": 209456138
+          },
+          {
+            "reply": 55663,
+            "quest": 2198,
+            "afterObjective": 16791,
+            "beforeObjective": 16792,
+            "completes": 16792,
+            "params": [
+              [
+                30,
+                16792
+              ]
+            ],
+            "teleport": 209456138
+          },
+          {
+            "reply": 55664,
+            "quest": 2198,
+            "teleport": 206831621
+          }
+        ]
+      }
+    ],
+    "why": "Karon downstream (2198 16792): «Seguir con la travesía» closes «Retoma el viaje a lo largo del río». Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
-      "npc": 5824,
-      "map": 209456138,
-      "opening": 42739,
-      "lines": [
-        {
-          "message": 42739,
-          "choices": [
-            { "reply": 55653, "quest": 2198, "criterion": "Qo>16793", "afterObjective": 16793, "beforeObjective": 16794, "completes": 16794, "params": [[30, 16794]], "teleport": 209457162 },
-            { "reply": 55651, "quest": 2198, "teleport": 206831621 }
-          ]
-        }
-      ],
-      "why": "Karon at the ruins of lost dreams (2198 16794): once the visitor is greeted, «Continuar el viaje» sails to the shore of the Sea of Dust. The call to the visitor (55652) is not a separate step here: the visitor is already on the map. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5824,
+    "map": 209456138,
+    "opening": 42739,
+    "lines": [
+      {
+        "message": 42739,
+        "choices": [
+          {
+            "reply": 55653,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354",
+            "teleport": 209457162
+          },
+          {
+            "reply": 55653,
+            "quest": 2198,
+            "criterion": "Qo>16793",
+            "afterObjective": 16793,
+            "beforeObjective": 16794,
+            "completes": 16794,
+            "params": [
+              [
+                30,
+                16794
+              ]
+            ],
+            "teleport": 209457162
+          },
+          {
+            "reply": 55651,
+            "quest": 2198,
+            "teleport": 206831621
+          }
+        ]
+      }
+    ],
+    "why": "Karon at the ruins of lost dreams (2198 16794): once the visitor is greeted, «Continuar el viaje» sails to the shore of the Sea of Dust. The call to the visitor (55652) is not a separate step here: the visitor is already on the map. Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
       "npc": 5827,
       "map": 209456138,
@@ -115819,99 +115934,215 @@
       "why": "The visitor passing through (2198 16793): he thinks the place is a creation of the character's mind; answering that it recalls the Domaine des Dieux closes «Saluda al visitante». Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
     },
   {
-      "npc": 5825,
-      "map": 209457162,
-      "opening": 42761,
-      "openings": [
-        { "criterion": "Qa=2198&Qo>16795&Qo<16797", "message": 42766 },
-        { "criterion": "Qa=2198&Qo>16796", "message": 42768 }
-      ],
-      "lines": [
-        {
-          "message": 42761,
-          "choices": [
-            { "reply": 55689, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42766,
-          "choices": [
-            { "reply": 55702, "next": 42767, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42767,
-          "choices": [
-            { "reply": 55701, "next": 42769, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42769,
-          "choices": [
-            { "reply": 55699, "next": 42770, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42770,
-          "choices": [
-            { "reply": 55709, "next": 42771, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42771,
-          "choices": [
-            { "reply": 55708, "next": 42772, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42772,
-          "choices": [
-            { "reply": 55707, "next": 42773, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42773,
-          "choices": [
-            { "reply": 55706, "next": 42774, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42774,
-          "choices": [
-            { "reply": 55703, "next": 42775, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42775,
-          "choices": [
-            { "reply": 55705, "next": 42776, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42776,
-          "choices": [
-            { "reply": 55704, "next": 42777, "quest": 2198, "gives": 23599 }
-          ]
-        },
-        {
-          "message": 42777,
-          "choices": [
-            { "reply": 55711, "next": 42778, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42778,
-          "choices": [
-            { "reply": 55710, "quest": 2198, "afterObjective": 16795, "beforeObjective": 16796, "completes": 16796, "params": [[30, 16796]] }
-          ]
-        },
-        {
-          "message": 42768,
-          "choices": []
-        }
-      ],
-      "why": "The wandering guide on the shore (2198 16795-16796): «Ayudar al guía errante a vencer a los lémures» starts the fight; afterwards he tells the ronin's story and hands over the hoshinotama globe (23599). Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5825,
+    "map": 209457162,
+    "opening": 42761,
+    "openings": [
+      {
+        "criterion": "Qa=2198&Qo>16795&Qo<16797",
+        "message": 42766
+      },
+      {
+        "criterion": "Qa=2198&Qo>16796",
+        "message": 42768
+      },
+      {
+        "message": 44639,
+        "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354"
+      }
+    ],
+    "lines": [
+      {
+        "message": 42761,
+        "choices": [
+          {
+            "reply": 55689,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42766,
+        "choices": [
+          {
+            "reply": 55702,
+            "next": 42767,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42767,
+        "choices": [
+          {
+            "reply": 55701,
+            "next": 42769,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42769,
+        "choices": [
+          {
+            "reply": 55699,
+            "next": 42770,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42770,
+        "choices": [
+          {
+            "reply": 55709,
+            "next": 42771,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42771,
+        "choices": [
+          {
+            "reply": 55708,
+            "next": 42772,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42772,
+        "choices": [
+          {
+            "reply": 55707,
+            "next": 42773,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42773,
+        "choices": [
+          {
+            "reply": 55706,
+            "next": 42774,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42774,
+        "choices": [
+          {
+            "reply": 55703,
+            "next": 42775,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42775,
+        "choices": [
+          {
+            "reply": 55705,
+            "next": 42776,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42776,
+        "choices": [
+          {
+            "reply": 55704,
+            "next": 42777,
+            "quest": 2198,
+            "gives": 23599
+          }
+        ]
+      },
+      {
+        "message": 42777,
+        "choices": [
+          {
+            "reply": 55711,
+            "next": 42778,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42778,
+        "choices": [
+          {
+            "reply": 55710,
+            "quest": 2198,
+            "afterObjective": 16795,
+            "beforeObjective": 16796,
+            "completes": 16796,
+            "params": [
+              [
+                30,
+                16796
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 42768,
+        "choices": []
+      },
+      {
+        "message": 44639,
+        "choices": [
+          {
+            "reply": 58357,
+            "next": 44640,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354"
+          }
+        ]
+      },
+      {
+        "message": 44640,
+        "choices": [
+          {
+            "reply": 58356,
+            "next": 44641,
+            "criterion": "Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354&PO=23965&PO=23957",
+            "takesAll": [
+              23965,
+              23957
+            ],
+            "gives": 23884,
+            "marks": -220358354
+          },
+          {
+            "reply": 58353
+          }
+        ]
+      },
+      {
+        "message": 44641,
+        "choices": [
+          {
+            "reply": 58355,
+            "next": 44642
+          }
+        ]
+      },
+      {
+        "message": 44642,
+        "choices": [
+          {
+            "reply": 58354
+          }
+        ]
+      }
+    ],
+    "why": "The wandering guide on the shore (2198 16795-16796): «Ayudar al guía errante a vencer a los lémures» starts the fight; afterwards he tells the ronin's story and hands over the hoshinotama globe (23599). Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
       "npc": 5826,
       "map": 209457162,

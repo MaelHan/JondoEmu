@@ -12150,7 +12150,7 @@
       "npc": 5824,
       "cell": 290,
       "orientation": 1,
-      "criterion": "(Qa=2198&Qo>16787)|(Qa=2478&Qo>18795&Qo<18798&Qf=2198&HA=88)",
+      "criterion": "((Qa=2198&Qo>16787)|(Qa=2478&Qo>18795&Qo<18798&Qf=2198&HA=88))|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)",
       "why": "Karon le Trépasseur at the misty pontoon [37,-47] (2198 16789). INFERRED cell. INFERRED cell. Quest2478 extends visibility only with Qf2198 and HA88; the historical clause remains verbatim."
     },
     {
@@ -12328,12 +12328,12 @@
       "criterion": "Qa=2099&Qo=15706",
       "why": "The Pesadillorla of the Sadida temple [-1,9] once the runes are awake (Dofus pour les noobs, «Quatre contre un»). INFERRED cell: open floor."
     },
-    {"map": 209453066, "npc": 5824, "cell": 327, "orientation": 1, "criterion": "Qa=2198&Qo>16788&Qo<16791", "why": "Karon aboard the junk at the start of the Akeranzu (2198 16790). INFERRED cell. INFERRED cell."},
-    {"map": 209454090, "npc": 5824, "cell": 192, "orientation": 1, "criterion": "Qa=2198&Qo>16790&Qo<16792", "why": "Karon aboard the junk in the Ether (2198 16791-16792). INFERRED cell. INFERRED cell."},
-    {"map": 209455114, "npc": 5824, "cell": 459, "orientation": 1, "criterion": "Qa=2198&Qo>16791&Qo<16793", "why": "Karon aboard the junk downstream (2198 16792). INFERRED cell. INFERRED cell."},
-    {"map": 209456138, "npc": 5824, "cell": 384, "orientation": 1, "criterion": "Qa=2198&Qo>16792&Qo<16795", "why": "Karon aboard the junk at the ruins of lost dreams (2198 16793-16794). INFERRED cell. INFERRED cell."},
+    {"map": 209453066, "npc": 5824, "cell": 327, "orientation": 1, "criterion": "(Qa=2198&Qo>16788&Qo<16791)|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)", "why": "Karon aboard the junk at the start of the Akeranzu (2198 16790). INFERRED cell. INFERRED cell."},
+    {"map": 209454090, "npc": 5824, "cell": 192, "orientation": 1, "criterion": "(Qa=2198&Qo>16790&Qo<16792)|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)", "why": "Karon aboard the junk in the Ether (2198 16791-16792). INFERRED cell. INFERRED cell."},
+    {"map": 209455114, "npc": 5824, "cell": 459, "orientation": 1, "criterion": "(Qa=2198&Qo>16791&Qo<16793)|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)", "why": "Karon aboard the junk downstream (2198 16792). INFERRED cell. INFERRED cell."},
+    {"map": 209456138, "npc": 5824, "cell": 384, "orientation": 1, "criterion": "(Qa=2198&Qo>16792&Qo<16795)|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)", "why": "Karon aboard the junk at the ruins of lost dreams (2198 16793-16794). INFERRED cell. INFERRED cell."},
     {"map": 209456138, "npc": 5827, "cell": 398, "orientation": 1, "criterion": "Qa=2198&Qo>16792&Qo<16794", "why": "The visitor passing through the ruins of lost dreams (2198 16793). INFERRED cell. INFERRED cell."},
-    {"map": 209457162, "npc": 5825, "cell": 296, "orientation": 1, "criterion": "Qa=2198&Qo>16794&Qo<16797", "why": "The wandering guide on the shore of the Sea of Dust (2198 16795-16796). INFERRED cell."},
+    {"map": 209457162, "npc": 5825, "cell": 296, "orientation": 1, "criterion": "(Qa=2198&Qo>16794&Qo<16797)|(Qa=2203&Qo<17079&Qf=2198&HA=88&Ue!-220358354)", "why": "The wandering guide on the shore of the Sea of Dust (2198 16795-16796). INFERRED cell."},
     {"map": 209457162, "npc": 5826, "cell": 268, "orientation": 1, "criterion": "Qa=2198&Qo>16794&Qo<16796", "why": "The adventurous soul beside the guide (2198 16795). INFERRED cell."},
     {"map": 209191171, "npc": 5911, "cell": 312, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16798", "why": "Kitsou de foudre, west wind [19,-35] (2198 16798). INFERRED cell."},
     {"map": 209193217, "npc": 5913, "cell": 312, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16799", "why": "Kitsou de sable, east wind [23,-33] (2198 16799). INFERRED cell."},
