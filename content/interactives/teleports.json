@@ -3197,6 +3197,8 @@
       "toMap": 183500802,
       "toCell": 436,
       "why": "Route to Ilyzaelle. Native interaction 511239 was used on map 183632898 and reached map 183500802 at the reconstructed walkable landing."
-    }
+    },
+    {"map": 188744199, "element": 77781, "npc": 4326, "cell": 259, "gfx": 0, "type": -1, "skill": 0, "toMap": 190055682, "toCell": 258, "why": "Abrazelon to the Sacred Isle for the summon mastery trial."},
+    {"map": 190055682, "element": 77766, "npc": 7584, "cell": 256, "gfx": 0, "type": -1, "skill": 0, "toMap": 188744199, "toCell": 272, "why": "Marissa returns the player to Astrub at any stage of the trial."}
   ]
 }
