@@ -11,6 +11,7 @@
     "PO!marker, so it is gone for whoever holds the marker until the marker wears off."
   ],
   "lifetimes": [
+    {"item": 25223, "minutes": 5, "why": "Tanukang Jei's five-minute retry after a wrong spirit in quest 2408."},
     {"item": 24085, "minutes": 5, "why": "Sandanwa 2189: the five-minute timer starts when Torte Hou throws the pebble. Its location token remains after expiration until the player retrieves the stone."},
     {
       "item": 23631,

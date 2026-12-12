@@ -33,6 +33,8 @@ namespace Jondo.Unity.Server.Handlers
         /// <summary>One of an NPC's swaps: what it gives for what.</summary>
         public sealed class Recipe
         {
+            public long MapId { get; init; }
+            public string Criterion { get; init; } = "";
             public IReadOnlyList<(int Item, int Count)> Gives { get; init; } = Array.Empty<(int, int)>();
             public IReadOnlyList<(int Item, int Count)> Takes { get; init; } = Array.Empty<(int, int)>();
         }
@@ -69,7 +71,13 @@ namespace Jondo.Unity.Server.Handlers
                     int npc = row.GetProperty("npc").GetInt32();
                     var recipes = new List<Recipe>();
                     foreach (var r in row.GetProperty("recipes").EnumerateArray())
-                        recipes.Add(new Recipe { Gives = Pairs(r.GetProperty("gives")), Takes = Pairs(r.GetProperty("takes")) });
+                        recipes.Add(new Recipe
+                        {
+                            MapId = r.TryGetProperty("map", out var map) ? map.GetInt64() : 0,
+                            Criterion = r.TryGetProperty("criterion", out var criterion) ? criterion.GetString() ?? "" : "",
+                            Gives = Pairs(r.GetProperty("gives")),
+                            Takes = Pairs(r.GetProperty("takes")),
+                        });
                     all[npc] = recipes;
                 }
                 Console.WriteLine($"[Barter] {all.Count} NPC(s) barter.");
@@ -155,8 +163,12 @@ namespace Jondo.Unity.Server.Handlers
             }
             if (laid.Count == 0 || !Recipes.TryGetValue(barter.NpcId, out var recipes)) return new();
 
+            using var context = SessionContext.Push(session);
+
             int Times(Recipe r)
             {
+                if (r.MapId != 0 && r.MapId != session.MapId) return 0;
+                if (r.Criterion.Length > 0 && !ItemCriteria.Holds(r.Criterion)) return 0;
                 if (r.Takes.Count != laid.Count) return 0;
                 int k = 0;
                 foreach (var (item, count) in r.Takes)

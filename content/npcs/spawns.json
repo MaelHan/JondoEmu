@@ -50,6 +50,14 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 6244, "map": 215221248, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18051&Qo<18052"},
+    {"npc": 6265, "map": 215221248, "cell": 410, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"},
+    {"npc": 6264, "map": 215221248, "cell": 412, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223"},
+    {"npc": 6263, "map": 215221248, "cell": 411, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223"},
+    {"npc": 6262, "map": 215221248, "cell": 410, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223"},
+    {"npc": 6261, "map": 215221248, "cell": 412, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408510&Ue!-2408511&PO!25223"},
+    {"npc": 6260, "map": 215221248, "cell": 411, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408510&Ue!-2408511&PO!25223"},
+    {"npc": 6259, "map": 215221248, "cell": 410, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408510&Ue!-2408511&PO!25223"},
     {"npc": 5679, "map": 204998403, "cell": 340, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407195"},
     {"npc": 5643, "map": 207618054, "cell": 326, "orientation": 1, "criterion": "Qa=2407&Qo>18147&Qo<18148&Ue!-2407190"},
     {"npc": 5837, "map": 207624192, "cell": 368, "orientation": 3, "criterion": "Qa=2407&Qo>18145&Qo<18146&Ue=-2407188"},
@@ -59,7 +67,7 @@
     {"npc": 6110, "map": 210764034, "cell": 315, "orientation": 1, "criterion": "Qa=2407&Qo>18142&Qo<18149&Ue=-2407185&Ue!-2407186"},
     {"npc": 6110, "map": 210764035, "cell": 315, "orientation": 1, "criterion": "Qa=2407&Qo>18142&Qo<18149&Ue!-2407185"},
     {"npc": 6110, "map": 211288068, "cell": 367, "orientation": 1, "criterion": "Qa=2407&Qo>18141&Qo<18142&Ue=-2407184"},
-    {"map": 215221248, "npc": 6015, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18050&Qo<18051"},
+    {"map": 215221248, "npc": 6015, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue!-2408510"},
     {"map": 215221248, "npc": 6243, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18049&Qo<18050"},
     {
       "map": 210503174,
@@ -245,7 +253,7 @@
     {"npc": 5860, "map": 206833157, "cell": 314, "orientation": 3, "criterion": "Qa=2165&Qo>16931&Qo<16933"},
     {"npc": 5929, "map": 206963202, "cell": 369, "orientation": 3, "criterion": "Qa=2165&Qo>16932&Qo<16934"},
     {"npc": 5929, "map": 209456130, "cell": 400, "orientation": 3, "criterion": "Qa=2165&Qo>16934&Qo<16936"},
-    {"npc": 6019, "map": 211295238, "cell": 343, "orientation": 1, "criterion": "Qa=2169|Qa=2203"},
+    {"npc": 6019, "map": 211295238, "cell": 343, "orientation": 1, "criterion": "(Qa=2169|Qa=2203)|(Qa=2408&Qo>18051&Qo<18052)"},
     {"npc": 5729, "map": 205521410, "cell": 324, "orientation": 3, "criterion": "Qa=2186&Qo>16619&Qo<16620&PO!23284"},
     {"npc": 5721, "map": 206045702, "cell": 229, "orientation": 3, "criterion": "Qa=2186&Qo>16621&Qo<16624"},
     {"npc": 5722, "map": 209192708, "cell": 107, "orientation": 3, "criterion": "Qa=2186&Qo>16624&Qo<16626"},
