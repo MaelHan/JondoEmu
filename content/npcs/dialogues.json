@@ -54561,17 +54561,10 @@
         { "after": 622, "message": 8110 }
       ],
       "lines": [
-        {"message": 8109, "choices": [{"reply": 8518, "quest": 677, "completes": 4306, "criterion": "Qa=677&Qo<4306&Qo>4305", "params": [[30, 4306]], "next": 8485}, {"reply": 8218, "startsQuest": 622, "params": [[34, 622]], "criterion": "Qf!622&Qa!622", "door": "key"}, {"reply": 8219, "startsQuest": 622, "params": [[34, 622]], "criterion": "Qf!622&Qa!622", "door": "keyring"}, {"reply": 8218, "door": "key"}, {"reply": 8219, "door": "keyring"}]},
-        {
-          "message": 8110,
-          "choices": [
-            { "reply": 8218, "door": "key" },
-            { "reply": 8219, "door": "keyring" },
-            { "reply": 8220, "passage": 1358220 },
-            { "reply": 8221, "passage": 1358221 }
-          ]
-        },
-        {"message": 8485, "choices": [{"reply": 8518, "quest": 677, "completes": 4306, "criterion": "Qa=677&Qo<4306&Qo>4305", "params": [[30, 4306]]}]}
+        {"message": 8109, "choices": [{"reply": 8120, "quest": 594, "completes": 4000, "params": [[30, 4000]], "next": 8132, "criterion": "Qa=594&Qo<4000&Qo>3999"}, {"reply": 8518, "quest": 677, "completes": 4306, "criterion": "Qa=677&Qo<4306&Qo>4305", "params": [[30, 4306]], "next": 8485}, {"reply": 8218, "startsQuest": 622, "params": [[34, 622]], "criterion": "Qf!622&Qa!622", "door": "key"}, {"reply": 8219, "startsQuest": 622, "params": [[34, 622]], "criterion": "Qf!622&Qa!622", "door": "keyring"}, {"reply": 8218, "door": "key"}, {"reply": 8219, "door": "keyring"}]},
+        {"message": 8110, "choices": [{"reply": 8218, "door": "key"}, {"reply": 8219, "door": "keyring"}, {"reply": 8220, "passage": 1358220}, {"reply": 8221, "passage": 1358221}, {"reply": 8120, "quest": 594, "completes": 4000, "params": [[30, 4000]], "next": 8132, "criterion": "Qa=594&Qo<4000&Qo>3999"}]},
+        {"message": 8485, "choices": [{"reply": 8518, "quest": 677, "completes": 4306, "criterion": "Qa=677&Qo<4306&Qo>4305", "params": [[30, 4306]]}]},
+        {"message": 8132, "choices": []}
       ],
       "why": "The guardian of the Obsidiantre's Hypogeum (Hipogeo del Obsidiantre), quest 622 (Dofus pour les noobs, the Frigost dungeon quests): the key reply (8218) or the keyring (8219) starts 622 and opens the dungeon door as the template did; once the quest is done or under way it only opens the door. INFERRED start (the client has no accept reply, the key is the offer). Once the Obsidiantre is beaten (objective 4060) the guardian greets the winner with the client's line 8110, the one of the hand-in objective 4061 (Dofus pour les noobs: talk to him afterwards). Once the quest is finished the guardian greets with the client's line 8110 (the one of the hand-in objective 4061) and keeps the key and keyring replies, so the dungeon can be entered again. (The «come and see» hand-over is done before he picks his line, so an `after` opening is the only way it can be heard.) Re-review fix 2: the client's travel replies of line 8110, 8220 (Lágrimas de Uronigrido) and 8221 (Grieta Bú), lead to the dungeon's exit map and to the zaap map of subarea 606 (the client's associatedZaapMapId) through passages 1358220/1358221 (teleports.json)."
     },
@@ -149877,9 +149870,10 @@
   "map": 54169431,
   "opening": 7951,
   "lines": [
-    {"message": 7951, "choices": [{"reply": 7981, "next": 7983, "criterion": "PL>139&Qa!640&Qf!640"}, {"reply": 7983, "quest": 640, "completes": 3912, "params": [[30, 3912]], "next": 7984, "criterion": "Qa=640&Qo<3912&Qo>3906&Qo>3907&Qo>3908&Qo>3909&Qo>3910&Qo>3911&PO=11390&PO>11389,5"}]},
+    {"message": 7951, "choices": [{"reply": 8119, "quest": 594, "completes": 3999, "params": [[30, 3999]], "next": 8131, "criterion": "Qa=594&Qo<3999"}, {"reply": 7981, "next": 7983, "criterion": "PL>139&Qa!640&Qf!640"}, {"reply": 7983, "quest": 640, "completes": 3912, "params": [[30, 3912]], "next": 7984, "criterion": "Qa=640&Qo<3912&Qo>3906&Qo>3907&Qo>3908&Qo>3909&Qo>3910&Qo>3911&PO=11390&PO>11389,5"}]},
     {"message": 7983, "choices": [{"reply": 7982, "startsQuest": 640, "params": [[34, 640]], "criterion": "PL>139&Qa!640&Qf!640"}]},
-    {"message": 7984, "choices": []}
+    {"message": 7984, "choices": []},
+    {"message": 8131, "choices": []}
   ]
 },
     {
@@ -150965,6 +150959,49 @@
     {"message": 8098, "choices": [{"reply": 8089, "next": 8097, "criterion": "Qa=593&Qo<3987&Qo>3986"}]},
     {"message": 8097, "choices": [{"reply": 8090, "quest": 593, "completes": 3987, "params": [[30, 3987]], "criterion": "Qa=593&Qo<3987&Qo>3986", "gives": 11464, "next": 8099}]},
     {"message": 8099, "choices": []}
+  ]
+},
+    {
+  "npc": 1255,
+  "map": 54531095,
+  "opening": 7715,
+  "openings": [
+    {"quest": 1284, "message": 7715},
+    {"quest": 1283, "message": 7715},
+    {"quest": 1282, "message": 7715}
+  ],
+  "lines": [
+    {"message": 7715, "choices": [{"reply": 8116, "next": 8129, "criterion": "PL>129&Qf=593&Qf=621&Qa!594&Qf!594"}, {"reply": 8122, "quest": 594, "completes": 4002, "params": [[30, 4002]], "next": 8135, "criterion": "Qa=594&Qo<4002&Qo>4001"}, {"reply": 8125, "quest": 594, "completes": 4004, "params": [[30, 4004]], "next": 8137, "criterion": "Qa=594&Qo<4004&Qo>4003"}, {"reply": 16478, "next": 14166, "beforeQuest": 1282, "criterion": "Qa!1282"}, {"reply": 16479, "quest": 1282, "completes": 7121, "params": [[30, 7121]], "next": 14167, "gives": 13909, "criterion": "Qa=1282&Qo<7121"}, {"reply": 16480, "quest": 1282, "completes": 7123, "params": [[30, 7123]], "next": 14168, "criterion": "Qa=1282&Qo>7122&Qo<7123"}, {"reply": 16493, "next": 14175, "criterion": "((Qa=1282&Qo>7121&Qo<7122&PO!13909&PO!13886)|(Qa=1283&Qo>7127&Qo<7128&PO!13910&PO!13887))|(Qa=1284&Qo>7133&Qo<7134&PO!13911&PO!13888)"}, {"reply": 16483, "next": 14169, "beforeQuest": 1283, "criterion": "Qa!1283"}, {"reply": 16484, "quest": 1283, "completes": 7127, "params": [[30, 7127]], "next": 14170, "gives": 13910, "criterion": "Qa=1283&Qo<7127"}, {"reply": 16485, "quest": 1283, "completes": 7129, "params": [[30, 7129]], "next": 14171, "criterion": "Qa=1283&Qo>7128&Qo<7129"}, {"reply": 16488, "next": 14172, "beforeQuest": 1284, "criterion": "Qa!1284"}, {"reply": 16489, "quest": 1284, "completes": 7133, "params": [[30, 7133]], "next": 14173, "gives": 13911, "criterion": "Qa=1284&Qo<7133"}, {"reply": 16490, "quest": 1284, "completes": 7135, "params": [[30, 7135]], "next": 14174, "criterion": "Qa=1284&Qo>7134&Qo<7135"}]},
+    {"message": 14166, "choices": [{"reply": 16476, "startsQuest": 1282, "params": [[34, 1282]]}, {"reply": 16477}]},
+    {"message": 14167, "choices": []},
+    {"message": 14168, "choices": []},
+    {"message": 14175, "choices": [{"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13911, "buyPrice": 1000, "criterion": "Qa=1284&Qo>7133&Qo<7134&PO!13911&PO!13888"}, {"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13910, "buyPrice": 1000, "criterion": "Qa=1283&Qo>7127&Qo<7128&PO!13910&PO!13887"}, {"reply": 16491, "next": 14176, "refusedNext": 14177, "buyItem": 13909, "buyPrice": 1000, "criterion": "Qa=1282&Qo>7121&Qo<7122&PO!13909&PO!13886"}, {"reply": 16492}]},
+    {"message": 14176, "choices": []},
+    {"message": 14177, "choices": []},
+    {"message": 14169, "choices": [{"reply": 16481, "startsQuest": 1283, "params": [[34, 1283]]}, {"reply": 16482}]},
+    {"message": 14170, "choices": []},
+    {"message": 14171, "choices": []},
+    {"message": 14172, "choices": [{"reply": 16486, "startsQuest": 1284, "params": [[34, 1284]]}, {"reply": 16487}]},
+    {"message": 14173, "choices": []},
+    {"message": 14174, "choices": []},
+    {"message": 8129, "choices": [{"reply": 8117, "startsQuest": 594, "params": [[34, 594]], "criterion": "PL>129&Qf=593&Qf=621&Qa!594&Qf!594", "gives": 11467}]},
+    {"message": 8135, "choices": []},
+    {"message": 8137, "choices": []}
+  ],
+  "why": "As the official server says it, with no quest under way.",
+  "_source": "official server packet captures, 2026-11-17 to 11-21"
+},
+    {
+  "npc": 1361,
+  "map": 57152769,
+  "opening": 8133,
+  "lines": [
+    {"message": 8133, "choices": [{"reply": 8123, "next": 8136, "criterion": "Qa=594&Qs=1205&Qo<4003"}, {"reply": 8121, "quest": 594, "completes": 4001, "params": [[30, 4001]], "next": 8134, "criterion": "Qa=594&Qo<4001&Qo>4000", "takes": 11467}]},
+    {"message": 8136, "choices": [{"reply": 8124, "quest": 594, "criterion": "Qa=594&Qs=1205&Qo<4003"}]},
+    {"message": 8134, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=594&Qs=1205&Qo<4003", "message": 8136}
   ]
 }
   ]

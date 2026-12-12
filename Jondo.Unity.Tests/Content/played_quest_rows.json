@@ -4093,6 +4093,10 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":593,"objective":3986,"kind":"click"},
   {"file":"npcs/dialogues.json","npc":1355,"map":54531089,"line":8097,"reply":8090,"completes":3987}
   ],
+  "594": [
+  {"file":"npcs/dialogues.json","npc":1255,"map":54531095,"line":8129,"reply":8117,"startsQuest":594},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":1361,"map":57152769,"reply":8124}
+  ],
   "599": [
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"opening":7871},
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"line":7869,"reply":7883}
