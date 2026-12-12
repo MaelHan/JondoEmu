@@ -35,6 +35,34 @@ namespace Jondo.Unity.Tests.Combat
             => new MonsterTactics.Spell { Id = id, Grade = 1, Cost = cost, MinRange = min, MaxRange = max, Damage = damage, PerTurn = perTurn };
 
         [Fact]
+        public void Glourdorak_marks_an_eligible_player_while_invulnerable()
+        {
+            const int markId = 2545;
+            if (SpellEffects.De(markId, 1).Count == 0) return;
+
+            var monster = Monster(ap: 12, mp: 0);
+            monster.MonsterId = 3373;
+            monster.Buffs.PonerEstado(56);
+            var eligible = Player(10, CellAt(Centre, 4));
+            var onCooldown = Player(11, CellAt(Centre, 4, 1));
+            onCooldown.Buffs.PonerEstado(94);
+            var fight = new FightInstance(1, 1);
+            fight.AddMonster(monster);
+            fight.AddPlayer(eligible);
+            fight.AddPlayer(onCooldown);
+            var board = new MonsterTactics.Board
+            {
+                Fighters = new[] { monster, eligible, onCooldown },
+                Reach = (row, caster, from, aim) => EffectEngine.ReachOf(fight, caster, row, from, aim),
+            };
+            var spells = Jondo.Unity.Server.Handlers.FightHandler.TacticsFor(monster, new[] { (markId, 1), (2549, 1) });
+            Assert.NotNull(spells.Single(spell => spell.Id == markId).ShieldReleaseMark);
+            var cast = Assert.IsType<MonsterTactics.Action>(MonsterTactics.Next(board, monster, spells));
+            Assert.Equal(markId, cast.Spell.Id);
+            Assert.Equal(eligible.CellId, cast.TargetCell);
+        }
+
+        [Fact]
         public void A_replacement_spell_aims_at_its_eligible_ally()
         {
             const int replacementSpell = 2415;

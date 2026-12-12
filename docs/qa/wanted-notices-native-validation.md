@@ -26,6 +26,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 552 | Flasho | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 553 | Viti Glourson | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 630 | Count Harebourg | 1999 | 5 Ice Kamas, 2,040 Avitons |
+| 1289 | Glourdorak | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1290 | Mekamouth | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1291 | le Psikopompe | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1292 | le Chevalier de Glace | 1999 | 5 Ice Kamas, 2,040 Avitons |
@@ -70,6 +71,6 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The remaining notice is Glourdorak (1289). In the two-client native run, both escorts were defeated. Glourdorak retained his invulnerability through round 24, and the run ended after the second tester fell. The server log shows attacks but no cast of Gloursofulgur (2545). Completion and payout are pending.
+Glourdorak (1289) used Gloursofulgur in the two-client native retest. Ending the marked character's turn beside Glourdorak lifted his invulnerability. The other character defeated him during that opening, and the jailer paid the reward after delivery.
 
-The project can identify 81 distinct Wanted Notices so far. The new client evidence covers 16 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 82 distinct Wanted Notices so far. The new client evidence covers 17 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.

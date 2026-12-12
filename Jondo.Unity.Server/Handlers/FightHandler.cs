@@ -12018,6 +12018,13 @@ namespace Jondo.Unity.Server.Handlers
                     && effects.Any(effect => !effect.ForClientOnly && effect.TargetMask == "C"
                         && effect.EffectId == 111 && effect.DiceNum >= data.APCost);
 
+                var shieldReleaseMark = effects.FirstOrDefault(effect => !effect.ForClientOnly
+                    && effect.EffectId == 792 && effect.Triggers == "TE" && effect.DiceNum > 0
+                    && NamesEnemiesOnly(effect.TargetMask ?? "")
+                    && Managers.SpellEffects.De(effect.DiceNum, Math.Max(1, effect.DiceSide)).Any(child =>
+                        !child.ForClientOnly && child.Forma == 'Q' && child.Tamano == 1
+                        && child.EffectId == Jondo.Unity.World.Combat.EffectSupport.DisableState && child.Value == 56));
+
                 bool damages = false, hurtsAllies = false, summons = false, mechanics = false, mechanicsOnEnemies = false;
                 bool hooks = false, hooksOnEnemies = false, doesSomethingAtOnce = false;
                 int zone = 0, removal = 0, buff = 0, escape = 0;
@@ -12177,6 +12184,7 @@ namespace Jondo.Unity.Server.Handlers
                     Grade = grade,
                     Strips = StrippingRows(spell, grade),
                     ShieldRelease = shieldRelease,
+                    ShieldReleaseMark = shieldReleaseMark,
                     DamageMasks = damageMasks,
                     StripsThroughChild = StrippingRowsThroughChild(spell, grade),
                     Cost = data.APCost,
