@@ -15,6 +15,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 
 | Quest | Wanted criminal | Jailer ID | Reward |
 | --- | --- | --- | --- |
+| 1606 | Sicogne | 2358 | 2,040 Avitons |
 | 1622 | Tyranne la Terrible | 2185 | 480 Avitons; reopening the dialogue offered no second payout |
 | 1623 | Naganita | 2185 | 720 Avitons |
 | 1624 | Nenufor Tilotus | 2185 | 960 Avitons |
@@ -33,6 +34,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1688 | le Prince Marchand | 3064 | 10 Alitons |
 | 1761 | Buldalazred | 3338 | 2,040 Avitons |
 | 1767 | le Homard Medali | 3338 | 2,040 Avitons |
+| 1834 | le Khepricorne | 3605 | 2,040 Avitons |
 | 1857 | Predagob | 2185 | 1,860 Avitons |
 | 1922 | Gobrechaun | 3064 | 11 Alitons |
 | 1923 | la Vashkiwi | 3064 | 12 Alitons |
@@ -43,5 +45,6 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1930 | le Sans Visage | 3064 | 19 Alitons |
 | 1932 | Darma | 3064 | 14 Alitons |
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
+| 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 61 distinct Wanted Notices so far. The new client evidence covers 28 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 64 distinct Wanted Notices so far. The new client evidence covers 31 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
