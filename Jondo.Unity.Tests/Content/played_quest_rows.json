@@ -4455,6 +4455,26 @@
   {"file":"npcs/spawns.json","npc":1344,"map":54174539,"cell":357,"_list":"spawns"},
   {"file":"quests/objectives.json","map":54174539,"objective":3923,"quest":644,"monster":2889,"kind":"beat","_list":"bindings"}
   ],
+  "646": [
+  {"file":"npcs/dialogues.json","npc":1250,"map":54534171,"line":8067,"reply":8058},
+  {"file":"npcs/dialogues.json","npc":1250,"map":54534171,"line":8067,"reply":8059},
+  {"file":"npcs/dialogues.json","npc":1250,"map":54534171,"line":8112,"reply":8100},
+  {"file":"npcs/dialogues.json","npc":1250,"map":54534171,"line":8113,"reply":8101},
+  {"file":"npcs/dialogues.json","npc":1291,"map":54531097,"line":23758,"reply":28532},
+  {"file":"npcs/dialogues.json","npc":1291,"map":54531097,"line":23758,"reply":28533},
+  {"file":"npcs/dialogues.json","npc":1291,"map":54531097,"line":23758,"reply":28534},
+  {"file":"npcs/dialogues.json","npc":1360,"map":54531105,"line":8127,"reply":8369},
+  {"file":"npcs/dialogues.json","npc":1320,"map":54173998,"line":8348,"reply":8395},
+  {"file":"npcs/dialogues.json","npc":1362,"map":54789135,"line":8341,"reply":8381},
+  {"file":"npcs/dialogues.json","npc":1237,"map":54535191,"line":8344,"reply":8389},
+  {"file":"npcs/dialogues.json","npc":1317,"map":54163771,"line":8336,"reply":8375},
+  {"file":"quests/objectives.json","quest":646,"objective":3969,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":646,"objective":3970,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":646,"objective":3971,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":646,"objective":3972,"_list":"bindings"},
+  {"file":"npcs/spawns.json","npc":1396,"map":54534171,"cell":329,"_list":"spawns"},
+  {"file":"npcs/shops.json","npc":1396,"_list":"shops"}
+  ],
   "648": [
   {"file":"world/dungeon_exits.json","_list":"exits","dungeon":62,"bossRoom":57938689,"room":57939713},
   {"file":"npcs/dialogues.json","npc":1363,"map":57939713,"line":8154,"reply":8147,"completes":4009}

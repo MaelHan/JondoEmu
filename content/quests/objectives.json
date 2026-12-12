@@ -20370,6 +20370,10 @@
     {"quest": 640, "objective": 3910, "kind": "enter", "map": 54167894, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
     {"quest": 640, "objective": 3911, "kind": "enter", "map": 54166869, "anyOrder": true, "gives": [{"item": 11389, "count": 1}]},
     {"quest": 640, "objective": 3921, "kind": "click", "afterObjectives": [3920], "elements": [{"map": 54170452, "element": 456566}], "requires": [{"item": 11391, "count": 1}], "spends": true, "stayOnMap": true},
-    {"quest": 640, "objective": 3921, "kind": "walk", "map": 54170452, "cells": [235], "afterObjectives": [3920], "requires": [{"item": 11391, "count": 1}], "spends": true, "why": "The shared basin prop has no walkable adjacent cell on this map. The exposed eastern rim also accepts the creature."}
+    {"quest": 640, "objective": 3921, "kind": "walk", "map": 54170452, "cells": [235], "afterObjectives": [3920], "requires": [{"item": 11391, "count": 1}], "spends": true, "why": "The shared basin prop has no walkable adjacent cell on this map. The exposed eastern rim also accepts the creature."},
+    {"quest": 646, "objective": 3969, "kind": "order", "anyOrder": true},
+    {"quest": 646, "objective": 3970, "kind": "order", "anyOrder": true},
+    {"quest": 646, "objective": 3971, "kind": "order", "anyOrder": true},
+    {"quest": 646, "objective": 3972, "kind": "order", "anyOrder": true}
   ]
 }
