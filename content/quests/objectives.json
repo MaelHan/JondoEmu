@@ -21,6 +21,7 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2407, "objective": 18139, "kind": "click", "elements": [{"map": 209458182, "element": 521328}], "criterion": "Qa=2407&Qo>18138&Qo<18139&Qf=2162&PO!25134", "gives": [{"item": 25134, "count": 1}], "onlyGives": true},
     {"quest": 2407, "objective": 18137, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60762], "afterObjectives": [18136]},
     {"quest": 2407, "objective": 18136, "kind": "use", "item": 25133, "map": 210897154, "afterObjectives": [18134], "requires": [{"item": 25133, "count": 1}], "spends": true, "gives": [{"item": 25153, "count": 1}]},
     {"quest": 2407, "objective": 18134, "kind": "reply", "map": 210503174, "npc": 6049, "replies": [60751], "afterObjectives": [18133]},
