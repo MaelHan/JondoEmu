@@ -21899,419 +21899,494 @@
       "why": "Tronky Tranky in the Ancestral Domain's exit room: well done against the drowsy Ancestral Treechnid (11972); «Salir del Territorio Ancestral» leaves (dungeon_exits.json)."
     },
   {
-    "npc": 2854,
-    "map": 0,
-    "opening": 20550,
-    "openings": [
-      {
-        "canStart": 2445,
-        "message": 50674
-      },
-      {
-        "quest": 2444,
-        "objective": 18485,
-        "pending": 18486,
-        "message": 50667
-      },
-      {
-        "after": 1621,
-        "holds": 16206,
-        "message": 20595
-      },
-      {
-        "quest": 1621,
-        "objective": 9582,
-        "pending": 9583,
-        "message": 20592
-      },
-      {
-        "quest": 1621,
-        "objective": 9578,
-        "pending": 9579,
-        "message": 20563
-      },
-      {
-        "canStart": 1621,
-        "message": 20558
-      },
-      {
-        "message": 46289,
-        "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
-      }
-    ],
-    "lines": [
-      {
-        "message": 20550,
-        "choices": [
-          {
-            "reply": 24601,
-            "next": 20551,
-            "quest": 1620,
-            "beforeObjective": 9571
-          },
-          {
-            "reply": 24610,
-            "next": 20562,
-            "quest": 1621,
-            "beforeObjective": 9578,
-            "gives": 16334
-          }
-        ]
-      },
-      {
-        "message": 20551,
-        "choices": [
-          {
-            "reply": 24600,
-            "next": 20552
-          }
-        ]
-      },
-      {
-        "message": 20552,
-        "names": true,
-        "choices": [
-          {
-            "reply": 24598,
-            "next": 20553
-          }
-        ]
-      },
-      {
-        "message": 20553,
-        "choices": [
-          {
-            "reply": 24599,
-            "next": 20554
-          }
-        ]
-      },
-      {
-        "message": 20554,
-        "names": true,
-        "choices": [
-          {
-            "reply": 24597,
-            "quest": 1620,
-            "completes": 9571,
-            "params": [
-              [
-                30,
-                9571
+      "npc": 2854,
+      "map": 0,
+      "opening": 20550,
+      "openings": [
+        {
+          "message": 54214,
+          "criterion": "Qa=2488&Qo>18975&Qo<18976"
+        },
+        {
+          "canStart": 2445,
+          "message": 50674
+        },
+        {
+          "quest": 2444,
+          "objective": 18485,
+          "pending": 18486,
+          "message": 50667
+        },
+        {
+          "after": 1621,
+          "holds": 16206,
+          "message": 20595
+        },
+        {
+          "quest": 1621,
+          "objective": 9582,
+          "pending": 9583,
+          "message": 20592
+        },
+        {
+          "quest": 1621,
+          "objective": 9578,
+          "pending": 9579,
+          "message": 20563
+        },
+        {
+          "canStart": 1621,
+          "message": 20558
+        },
+        {
+          "message": 46289,
+          "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
+        }
+      ],
+      "lines": [
+        {
+          "message": 20550,
+          "choices": [
+            {
+              "reply": 24601,
+              "next": 20551,
+              "quest": 1620,
+              "beforeObjective": 9571
+            },
+            {
+              "reply": 24610,
+              "next": 20562,
+              "quest": 1621,
+              "beforeObjective": 9578,
+              "gives": 16334
+            }
+          ]
+        },
+        {
+          "message": 20551,
+          "choices": [
+            {
+              "reply": 24600,
+              "next": 20552
+            }
+          ]
+        },
+        {
+          "message": 20552,
+          "names": true,
+          "choices": [
+            {
+              "reply": 24598,
+              "next": 20553
+            }
+          ]
+        },
+        {
+          "message": 20553,
+          "choices": [
+            {
+              "reply": 24599,
+              "next": 20554
+            }
+          ]
+        },
+        {
+          "message": 20554,
+          "names": true,
+          "choices": [
+            {
+              "reply": 24597,
+              "quest": 1620,
+              "completes": 9571,
+              "params": [
+                [
+                  30,
+                  9571
+                ]
+              ],
+              "next": 20555
+            }
+          ]
+        },
+        {
+          "message": 20555,
+          "choices": [
+            {
+              "reply": 24596
+            }
+          ]
+        },
+        {
+          "message": 20558,
+          "choices": [
+            {
+              "reply": 24606,
+              "next": 20559
+            }
+          ]
+        },
+        {
+          "message": 20559,
+          "choices": [
+            {
+              "reply": 24607,
+              "next": 20560
+            }
+          ]
+        },
+        {
+          "message": 20560,
+          "choices": [
+            {
+              "reply": 24605,
+              "startsQuest": 1621,
+              "params": [
+                [
+                  34,
+                  1621
+                ]
+              ],
+              "next": 20561,
+              "gives": 16334
+            },
+            {
+              "reply": 24603,
+              "startsQuest": 1621,
+              "params": [
+                [
+                  34,
+                  1621
+                ]
+              ],
+              "next": 20562,
+              "gives": 16334
+            },
+            {
+              "reply": 24608
+            }
+          ]
+        },
+        {
+          "message": 20561,
+          "choices": [
+            {
+              "reply": 24604
+            }
+          ]
+        },
+        {
+          "message": 20562,
+          "choices": [
+            {
+              "reply": 24602
+            }
+          ]
+        },
+        {
+          "message": 20563,
+          "choices": [
+            {
+              "reply": 24613,
+              "next": 20564
+            }
+          ]
+        },
+        {
+          "message": 20564,
+          "choices": [
+            {
+              "reply": 24612,
+              "next": 20565
+            }
+          ]
+        },
+        {
+          "message": 20565,
+          "choices": [
+            {
+              "reply": 24611
+            }
+          ]
+        },
+        {
+          "message": 20592,
+          "names": true,
+          "choices": [
+            {
+              "reply": 24647,
+              "next": 20593
+            }
+          ]
+        },
+        {
+          "message": 20593,
+          "choices": [
+            {
+              "reply": 24642,
+              "next": 20594,
+              "gives": 16206
+            }
+          ]
+        },
+        {
+          "message": 20594,
+          "choices": [
+            {
+              "reply": 24641
+            }
+          ]
+        },
+        {
+          "message": 20595,
+          "choices": [
+            {
+              "reply": 24649,
+              "next": 20596
+            }
+          ]
+        },
+        {
+          "message": 20596,
+          "choices": [
+            {
+              "reply": 24648,
+              "next": 20597,
+              "takes": 16206
+            }
+          ]
+        },
+        {
+          "message": 20597,
+          "choices": [
+            {
+              "reply": 24646,
+              "next": 20598
+            }
+          ]
+        },
+        {
+          "message": 20598,
+          "names": true,
+          "choices": [
+            {
+              "reply": 24645
+            }
+          ]
+        },
+        {
+          "message": 50667,
+          "choices": [
+            {
+              "reply": 67924,
+              "next": 50668
+            }
+          ]
+        },
+        {
+          "message": 50668,
+          "choices": [
+            {
+              "reply": 67930,
+              "next": 50669
+            }
+          ]
+        },
+        {
+          "message": 50669,
+          "choices": [
+            {
+              "reply": 67922,
+              "next": 50670
+            }
+          ]
+        },
+        {
+          "message": 50670,
+          "choices": [
+            {
+              "reply": 67921,
+              "next": 50671
+            }
+          ]
+        },
+        {
+          "message": 50671,
+          "choices": []
+        },
+        {
+          "message": 50674,
+          "choices": [
+            {
+              "reply": 67929,
+              "next": 50672
+            }
+          ]
+        },
+        {
+          "message": 50672,
+          "choices": [
+            {
+              "reply": 67929,
+              "startsQuest": 2445,
+              "params": [
+                [
+                  34,
+                  2445
+                ]
               ]
-            ],
-            "next": 20555
-          }
-        ]
-      },
-      {
-        "message": 20555,
-        "choices": [
-          {
-            "reply": 24596
-          }
-        ]
-      },
-      {
-        "message": 20558,
-        "choices": [
-          {
-            "reply": 24606,
-            "next": 20559
-          }
-        ]
-      },
-      {
-        "message": 20559,
-        "choices": [
-          {
-            "reply": 24607,
-            "next": 20560
-          }
-        ]
-      },
-      {
-        "message": 20560,
-        "choices": [
-          {
-            "reply": 24605,
-            "startsQuest": 1621,
-            "params": [
-              [
-                34,
-                1621
-              ]
-            ],
-            "next": 20561,
-            "gives": 16334
-          },
-          {
-            "reply": 24603,
-            "startsQuest": 1621,
-            "params": [
-              [
-                34,
-                1621
-              ]
-            ],
-            "next": 20562,
-            "gives": 16334
-          },
-          {
-            "reply": 24608
-          }
-        ]
-      },
-      {
-        "message": 20561,
-        "choices": [
-          {
-            "reply": 24604
-          }
-        ]
-      },
-      {
-        "message": 20562,
-        "choices": [
-          {
-            "reply": 24602
-          }
-        ]
-      },
-      {
-        "message": 20563,
-        "choices": [
-          {
-            "reply": 24613,
-            "next": 20564
-          }
-        ]
-      },
-      {
-        "message": 20564,
-        "choices": [
-          {
-            "reply": 24612,
-            "next": 20565
-          }
-        ]
-      },
-      {
-        "message": 20565,
-        "choices": [
-          {
-            "reply": 24611
-          }
-        ]
-      },
-      {
-        "message": 20592,
-        "names": true,
-        "choices": [
-          {
-            "reply": 24647,
-            "next": 20593
-          }
-        ]
-      },
-      {
-        "message": 20593,
-        "choices": [
-          {
-            "reply": 24642,
-            "next": 20594,
-            "gives": 16206
-          }
-        ]
-      },
-      {
-        "message": 20594,
-        "choices": [
-          {
-            "reply": 24641
-          }
-        ]
-      },
-      {
-        "message": 20595,
-        "choices": [
-          {
-            "reply": 24649,
-            "next": 20596
-          }
-        ]
-      },
-      {
-        "message": 20596,
-        "choices": [
-          {
-            "reply": 24648,
-            "next": 20597,
-            "takes": 16206
-          }
-        ]
-      },
-      {
-        "message": 20597,
-        "choices": [
-          {
-            "reply": 24646,
-            "next": 20598
-          }
-        ]
-      },
-      {
-        "message": 20598,
-        "names": true,
-        "choices": [
-          {
-            "reply": 24645
-          }
-        ]
-      },
-      {
-        "message": 50667,
-        "choices": [
-          {
-            "reply": 67924,
-            "next": 50668
-          }
-        ]
-      },
-      {
-        "message": 50668,
-        "choices": [
-          {
-            "reply": 67930,
-            "next": 50669
-          }
-        ]
-      },
-      {
-        "message": 50669,
-        "choices": [
-          {
-            "reply": 67922,
-            "next": 50670
-          }
-        ]
-      },
-      {
-        "message": 50670,
-        "choices": [
-          {
-            "reply": 67921,
-            "next": 50671
-          }
-        ]
-      },
-      {
-        "message": 50671,
-        "choices": []
-      },
-      {
-        "message": 50674,
-        "choices": [
-          {
-            "reply": 67929,
-            "next": 50672
-          }
-        ]
-      },
-      {
-        "message": 50672,
-        "choices": [
-          {
-            "reply": 67929,
-            "startsQuest": 2445,
-            "params": [
-              [
-                34,
-                2445
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "message": 46289,
-        "choices": [
-          {
-            "reply": 61346,
-            "next": 46295,
-            "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
-          }
-        ]
-      },
-      {
-        "message": 46295,
-        "choices": [
-          {
-            "reply": 61359,
-            "next": 46296,
-            "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
-          }
-        ]
-      },
-      {
-        "message": 46296,
-        "choices": [
-          {
-            "reply": 61357,
-            "next": 46297
-          }
-        ]
-      },
-      {
-        "message": 46297,
-        "choices": [
-          {
-            "reply": 61356,
-            "next": 46298
-          }
-        ]
-      },
-      {
-        "message": 46298,
-        "choices": [
-          {
-            "reply": 61355,
-            "next": 46299
-          }
-        ]
-      },
-      {
-        "message": 46299,
-        "choices": [
-          {
-            "reply": 61354,
-            "next": 46300
-          }
-        ]
-      },
-      {
-        "message": 46300,
-        "choices": [
-          {
-            "reply": 61353,
-            "next": 46301
-          }
-        ]
-      },
-      {
-        "message": 46301,
-        "choices": [
-          {
-            "reply": 61352,
-            "takes": 25148,
-            "marks": -2408532,
-            "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
-          }
-        ]
-      }
-    ],
-    "why": "Silvosse, protector of the month of Flovor, in the Dark Forest's clearing [-11,-13]: this forest was here before the twelvers (20550). «Munster lève le mystère» of Dofus pour les noobs: «was it you who asked to meet me?», it was (20551, «Presentarte»), he knows who you are (20552), Lasoberaña will never leave the forest, no soldiers (20553), he keeps the arakhais from Amakna if Allister keeps away (20554, «Sí, les transmitiré el mensaje»: 9571), the Tree of Life's sap protect you (20555). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «Muchos cuerboks en la cabeza» (2444): Silvosse's warning about the evil of the Dark Forest. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). «Bien plantados» (2445): Silvosse sends the visitor to meditate in the forest of Plantala for the spiritual amber. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies)."
-  },
+            }
+          ]
+        },
+        {
+          "message": 54214,
+          "choices": [
+            {
+              "reply": 72689,
+              "next": 54215
+            }
+          ]
+        },
+        {
+          "message": 54215,
+          "choices": [
+            {
+              "reply": 72688,
+              "next": 54216
+            }
+          ]
+        },
+        {
+          "message": 54216,
+          "choices": [
+            {
+              "reply": 72687,
+              "next": 54217
+            }
+          ]
+        },
+        {
+          "message": 54217,
+          "choices": [
+            {
+              "reply": 72686,
+              "next": 54218
+            }
+          ]
+        },
+        {
+          "message": 54218,
+          "choices": [
+            {
+              "reply": 72685,
+              "next": 54219
+            }
+          ]
+        },
+        {
+          "message": 54219,
+          "choices": [
+            {
+              "reply": 72683,
+              "next": 54220
+            }
+          ]
+        },
+        {
+          "message": 54220,
+          "choices": [
+            {
+              "reply": 72682,
+              "quest": 2488,
+              "completes": 18976,
+              "params": [
+                [
+                  30,
+                  18976
+                ]
+              ],
+              "criterion": "Qa=2488&Qo>18975&Qo<18976"
+            }
+          ]
+        },
+        {
+          "message": 46289,
+          "choices": [
+            {
+              "reply": 61346,
+              "next": 46295,
+              "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
+            }
+          ]
+        },
+        {
+          "message": 46295,
+          "choices": [
+            {
+              "reply": 61359,
+              "next": 46296,
+              "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
+            }
+          ]
+        },
+        {
+          "message": 46296,
+          "choices": [
+            {
+              "reply": 61357,
+              "next": 46297
+            }
+          ]
+        },
+        {
+          "message": 46297,
+          "choices": [
+            {
+              "reply": 61356,
+              "next": 46298
+            }
+          ]
+        },
+        {
+          "message": 46298,
+          "choices": [
+            {
+              "reply": 61355,
+              "next": 46299
+            }
+          ]
+        },
+        {
+          "message": 46299,
+          "choices": [
+            {
+              "reply": 61354,
+              "next": 46300
+            }
+          ]
+        },
+        {
+          "message": 46300,
+          "choices": [
+            {
+              "reply": 61353,
+              "next": 46301
+            }
+          ]
+        },
+        {
+          "message": 46301,
+          "choices": [
+            {
+              "reply": 61352,
+              "takes": 25148,
+              "marks": -2408532,
+              "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532"
+            }
+          ]
+        }
+      ],
+      "why": "Silvosse, protector of the month of Flovor, in the Dark Forest's clearing [-11,-13]: this forest was here before the twelvers (20550). «Munster lève le mystère» of Dofus pour les noobs: «was it you who asked to meet me?», it was (20551, «Presentarte»), he knows who you are (20552), Lasoberaña will never leave the forest, no soldiers (20553), he keeps the arakhais from Amakna if Allister keeps away (20554, «Sí, les transmitiré el mensaje»: 9571), the Tree of Life's sap protect you (20555). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «L'art de la langue de bois» (1621) of Dofus pour les noobs: a war avoided, the forest no battlefield (20558), the plants no longer talk to him (20559), they would open up to a stranger (20560), a touch on the forehead, the wood tongue (20561, 20562: the roleplay enchantment 16334, lost in a fight; «La verdad es que he perdido la labia palítica» gives it again); a bwork mage around, does the Soft Oak bear a grudge? (20563), fight the forest's guardian (20564, 20565); a pact with the bontarians? a doll sent by Sadida (20592), this stone to lure her into the Dark Forest's well bucket (20593: the enchanted stone 16206), friends to help (20594); «she attacked me», the stone? (20595), one of the most fearsome foes he knows (20596: 9587), a fragment for you (20597), «may the Tree of Life protect you» (20598). «Muchos cuerboks en la cabeza» (2444): Silvosse's warning about the evil of the Dark Forest. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). «Bien plantados» (2445): Silvosse sends the visitor to meditate in the forest of Plantala for the spiritual amber. Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies)."
+    },
   {
       "npc": 2855,
       "map": 0,

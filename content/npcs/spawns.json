@@ -7776,14 +7776,7 @@
       "criterion": "Qa=1732",
       "why": "Sered at the plateau of Ryluglugló [25,26] (1732, objective 11000); INFERRED cell."
     },
-    {
-      "map": 147850754,
-      "npc": 2854,
-      "cell": 285,
-      "orientation": 3,
-      "criterion": "((Qa=1620&Qo>9570)|Qf=1620|(Qa=2444&Qo>18484)|Qf=2444)|(Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532)",
-      "why": "Silvosse in the Dark Forest's clearing [-11,-13], brought by the statue (Munster lifts the mystery) and waiting there at the end of the amber quest (2444, Dofus pour les noobs), then on. INFERRED cell."
-    },
+    {"map": 147850754, "npc": 2854, "cell": 285, "orientation": 3, "criterion": "(((Qa=1620&Qo>9570)|Qf=1620|(Qa=2444&Qo>18484)|Qf=2444)|(Qa=2488&Qo>18975&Qo<18976))|(Qa=2408&Qo>18059&Qo<18060&Qf=1621&PO=25148&Ue!-2408532)", "why": "Silvosse in the Dark Forest's clearing [-11,-13], brought by the statue (Munster lifts the mystery) and waiting there at the end of the amber quest (2444, Dofus pour les noobs), then on. INFERRED cell."},
     {
       "map": 154642,
       "npc": 2655,
@@ -12443,7 +12436,7 @@
     {"map": 209192198, "npc": 5914, "cell": 344, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16800", "why": "Kitsou de nuee, north wind [21,-38] (2198 16800). INFERRED cell."},
     {"map": 209192193, "npc": 5912, "cell": 327, "orientation": 1, "criterion": "Qa=2198&Qo>16797&Qo<16801", "why": "Kitsou de pluie, south wind [21,-33] (2198 16801). INFERRED cell."},
     {"map": 210243586, "npc": 5907, "cell": 219, "orientation": 1, "criterion": "Qa=2180&Qf=2198&Qo>16870&Qo<16900", "why": "The kitsunebi of Kumijo (2180 16900): the flame to take along. INFERRED cell."},
-    {"map": 209453058, "npc": 5841, "cell": 296, "orientation": 1, "criterion": "(((Qa=2180)|(Qa=2162&Qo>16855&Qo<16856))|(Qa=2407&Qo>18147&Qo<18148&Ue!-2407194))|(Qa=2160&Qo>18117&Qo<18119&PO!23705)", "why": "Hakamori, the witch of the ruined hut of Grobe [37,-42] (2180 16922, 16914). INFERRED cell."},
+    {"map": 209453058, "npc": 5841, "cell": 296, "orientation": 1, "criterion": "(((Qa=2180)|(Qa=2162&Qo>16855&Qo<16857))|(Qa=2407&Qo>18147&Qo<18148&Ue!-2407194))|(Qa=2160&Qo>18117&Qo<18119&PO!23705)", "why": "Hakamori, the witch of the ruined hut of Grobe [37,-42] (2180 16922, 16914). INFERRED cell."},
     {"map": 207094785, "npc": 5840, "cell": 310, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},
     {"map": 207095812, "npc": 5840, "cell": 268, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},
     {"map": 207095302, "npc": 5840, "cell": 269, "orientation": 1, "criterion": "Qa=2180&Qo>16907&Qo<16908", "why": "The tortured spirit of Tonam Etamwa beside the tomb (2180 16908). INFERRED cell."},
