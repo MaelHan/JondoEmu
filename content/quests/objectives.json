@@ -20600,6 +20600,9 @@
     {"quest": 1331, "objective": 7395, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1291", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
     {"quest": 1331, "objective": 7396, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1292", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
     {"quest": 1331, "objective": 7397, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1293", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
-    {"quest": 1331, "objective": 7398, "kind": "objectives", "anyOrder": true, "criterion": "Qf=630", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."}
+    {"quest": 1331, "objective": 7398, "kind": "objectives", "anyOrder": true, "criterion": "Qf=630", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 593, "objective": 3984, "kind": "order", "anyOrder": true, "afterObjectives": [3983]},
+    {"quest": 593, "objective": 3985, "kind": "order", "anyOrder": true, "afterObjectives": [3983]},
+    {"quest": 593, "objective": 3986, "kind": "click", "anyOrder": true, "afterObjectives": [3983], "onlyGives": true, "stayOnMap": true, "givesEach": true, "gives": [{"item": 11463, "count": 5}], "criterion": "Ue=-59301&PO<11463,5", "elements": [{"map": 54167380, "element": 538273}, {"map": 54168407, "element": 538272}, {"map": 54168919, "element": 457960}, {"map": 54169431, "element": 538277}, {"map": 54169429, "element": 457959}, {"map": 54169940, "element": 457958}, {"map": 54170453, "element": 538274}, {"map": 54170454, "element": 538276}, {"map": 54170964, "element": 457956}]}
   ]
 }

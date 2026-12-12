@@ -4088,6 +4088,11 @@
   {"file":"quests/objectives.json","map":55836672,"objective":3760,"quest":591,"kind":"walk","_list":"bindings"},
   {"file":"quests/objectives.json","objective":3761,"quest":591,"kind":"click","_list":"bindings"}
   ],
+  "593": [
+  {"file":"npcs/dialogues.json","npc":1247,"map":54535199,"line":8081,"reply":8073,"startsQuest":593},
+  {"file":"quests/objectives.json","_list":"bindings","quest":593,"objective":3986,"kind":"click"},
+  {"file":"npcs/dialogues.json","npc":1355,"map":54531089,"line":8097,"reply":8090,"completes":3987}
+  ],
   "599": [
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"opening":7871},
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"line":7869,"reply":7883}
