@@ -20579,6 +20579,21 @@
     {"quest": 2012, "objective": 14310, "kind": "reply", "map": 194778112, "npc": 4507},
     {"quest": 2012, "objective": 14311, "kind": "reply", "map": 194778112, "npc": 4526},
     {"quest": 2012, "objective": 14313, "kind": "reply", "map": 194778112, "npc": 4526},
-    {"quest": 2012, "objective": 14312, "kind": "beat", "map": 194778112, "monster": 5353, "afterObjectives": [14311]}
+    {"quest": 2012, "objective": 14312, "kind": "beat", "map": 194778112, "monster": 5353, "afterObjectives": [14311]},
+    {"quest": 1568, "objective": 9053, "kind": "click", "elements": [{"map": 140509185, "element": 485625}], "afterObjectives": [], "stayOnMap": true, "gives": [{"item": 15662, "count": 1}]},
+    {"quest": 1568, "objective": 9054, "kind": "click", "elements": [{"map": 140510465, "element": 485626}], "afterObjectives": [9053], "stayOnMap": true, "gives": [{"item": 15663, "count": 1}]},
+    {"quest": 1568, "objective": 9055, "kind": "click", "elements": [{"map": 140510469, "element": 485627}], "afterObjectives": [9054], "stayOnMap": true, "gives": [{"item": 15664, "count": 1}]},
+    {"quest": 1568, "objective": 9056, "kind": "reply", "map": 140509187, "npc": 2634},
+    {"quest": 1568, "objective": 9057, "kind": "reply", "map": 54164282, "npc": 1997},
+    {"quest": 1568, "objective": 9058, "kind": "use", "map": 54163257, "item": 15665, "spends": true, "afterObjectives": [9057], "showsNpc": 2637, "requires": [{"item": 15665, "count": 1}]},
+    {"quest": 1568, "objective": 9059, "kind": "reply", "map": 54163257, "npc": 2637},
+    {"quest": 1568, "objective": 9060, "kind": "use", "map": 54171982, "item": 15666, "spends": true, "afterObjectives": [9059], "showsNpc": 2638, "requires": [{"item": 15666, "count": 1}]},
+    {"quest": 1568, "objective": 9061, "kind": "reply", "map": 54171982, "npc": 2638},
+    {"quest": 1568, "objective": 9062, "kind": "use", "map": 60033541, "item": 15667, "spends": true, "afterObjectives": [9061], "showsNpc": 2639, "requires": [{"item": 15667, "count": 1}]},
+    {"quest": 1568, "objective": 9063, "kind": "reply", "map": 60033541, "npc": 2639},
+    {"quest": 1568, "objective": 9064, "kind": "use", "map": 54169419, "item": 15668, "spends": true, "afterObjectives": [9063], "showsNpc": 2640, "requires": [{"item": 15668, "count": 1}]},
+    {"quest": 1568, "objective": 9065, "kind": "reply", "map": 54169419, "npc": 2640},
+    {"quest": 1568, "objective": 9068, "kind": "enter", "map": 140777472, "afterObjectives": [9067]},
+    {"quest": 1568, "objective": 9069, "kind": "reply", "npc": 2635, "map": 140777472}
   ]
 }

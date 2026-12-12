@@ -62778,14 +62778,7 @@
       "map": 140777472,
       "opening": 19070,
       "lines": [
-        {
-          "message": 19070,
-          "choices": [
-            { "reply": 34502, "next": 28768, "quest": 1906, "afterObjective": 13045, "beforeObjective": 13046 },
-            { "reply": 22729, "teleport": 140641537 },
-            { "reply": 22731 }
-          ]
-        },
+        {"message": 19070, "choices": [{"reply": 22736, "criterion": "Qa=1568&Qo<9069&Qo>9068", "next": 19072}, {"reply": 22729}, {"reply": 34502, "next": 28768, "quest": 1906, "afterObjective": 13045, "beforeObjective": 13046}, {"reply": 22729, "teleport": 140641537}, {"reply": 22731}]},
         {
           "message": 28768,
           "choices": [
@@ -62800,7 +62793,8 @@
             { "reply": 34500 },
             { "reply": 34499, "teleport": 140641537 }
           ]
-        }
+        },
+        {"message": 19072, "choices": [{"reply": 22737, "quest": 1568, "completes": 9069, "criterion": "Qa=1568&Qo<9069&Qo>9068", "params": [[30, 9069]], "holds": 15669, "teleport": 140641537}]}
       ],
       "why": "The whale's spirit, Kidibom, at the exit of the Belly of the Whale. «Se frayer un chemin à travers les déchets digestifs pour sortir» (22729) leaves for the beach outside [-85,-59], 140641537, where the dungeon's keeper stands; «Rester encore un peu» stays. «Examen de paso» (1906), 13046 «Obtén la bendición de un espíritu psicopompo»: Dofus pour les noobs, «À la fin du donjon parlez à l'Esprit de Kidibom \"Demander à l'esprit de bénir le masque mortuaire\"». He agrees, in his drawling voice, to guide you to Onekros' gates (28768, 28769); feeling the mask's energy (34501) leads there, and either last reply is the blessing (19168, «Bendición de Kidibom»)."
     },
@@ -150832,6 +150826,67 @@
     {"message": 32034, "choices": [{"reply": 38782, "criterion": "Qa=2012&Qo<14310&Qo>14309", "next": 32035}]},
     {"message": 32035, "choices": [{"reply": 38781, "criterion": "Qa=2012&Qo<14310&Qo>14309", "next": 32036}]},
     {"message": 32036, "choices": [{"reply": 38780, "quest": 2012, "completes": 14310, "params": [[30, 14310]], "criterion": "Qa=2012&Qo<14310&Qo>14309"}]}
+  ]
+},
+    {
+  "npc": 2634,
+  "map": 140509187,
+  "opening": 18994,
+  "lines": [
+    {"message": 18994, "choices": [{"reply": 22651, "next": 18996, "criterion": "PL>179&Qa!1568&Qf!1568"}, {"reply": 22653, "quest": 1568, "completes": 9056, "criterion": "Qa=1568&Qo<9056&Qo>9055", "params": [[30, 9056]], "takesAll": [15662, 15663, 15664], "gives": 15661, "next": 18999}, {"reply": 22661, "quest": 1568, "completes": 9066, "criterion": "Qa=1568&Qo<9066&Qo>9065", "params": [[30, 9066]], "next": 19016}, {"reply": 22662, "quest": 1568, "completes": 9070, "criterion": "Qa=1568&Qo<9070&Qo>9069", "params": [[30, 9070]], "next": 19018}]},
+    {"message": 18996, "choices": [{"reply": 22652, "next": 18997, "criterion": "PL>179&Qa!1568&Qf!1568"}]},
+    {"message": 18997, "choices": [{"reply": 22649, "next": 18998, "startsQuest": 1568, "criterion": "PL>179&Qa!1568&Qf!1568", "params": [[34, 1568]]}]},
+    {"message": 18998, "choices": []},
+    {"message": 18999, "choices": []},
+    {"message": 19016, "choices": []},
+    {"message": 19018, "choices": []}
+  ]
+},
+    {
+  "npc": 1997,
+  "map": 54164282,
+  "opening": 14818,
+  "lines": [
+    {"message": 14818, "choices": [{"reply": 22656, "quest": 1568, "completes": 9057, "criterion": "Qa=1568&Qo<9057&Qo>9056", "params": [[30, 9057]], "holds": 15660, "alsoGives": [15665, 15666, 15667, 15668], "next": 19003}, {"reply": 17530, "next": 14948, "criterion": "Qa=1287&Qo>7438&Qo<7441"}]},
+    {"message": 14948, "choices": []},
+    {"message": 19003, "choices": []}
+  ],
+  "why": "Otto Ktono for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the question about suspicious movements (17530 -> 14948, the Voila magazine hint). INFERRED: the wiring."
+},
+    {
+  "npc": 2637,
+  "map": 54163257,
+  "opening": 19004,
+  "lines": [
+    {"message": 19004, "choices": [{"reply": 22657, "quest": 1568, "completes": 9059, "criterion": "Qa=1568&Qo<9059&Qo>9058", "params": [[30, 9059]], "next": 19005}]},
+    {"message": 19005, "choices": []}
+  ]
+},
+    {
+  "npc": 2638,
+  "map": 54171982,
+  "opening": 19007,
+  "lines": [
+    {"message": 19007, "choices": [{"reply": 22658, "quest": 1568, "completes": 9061, "criterion": "Qa=1568&Qo<9061&Qo>9060", "params": [[30, 9061]], "next": 19008}]},
+    {"message": 19008, "choices": []}
+  ]
+},
+    {
+  "npc": 2639,
+  "map": 60033541,
+  "opening": 19010,
+  "lines": [
+    {"message": 19010, "choices": [{"reply": 22659, "quest": 1568, "completes": 9063, "criterion": "Qa=1568&Qo<9063&Qo>9062", "params": [[30, 9063]], "next": 19011}]},
+    {"message": 19011, "choices": []}
+  ]
+},
+    {
+  "npc": 2640,
+  "map": 54169419,
+  "opening": 19013,
+  "lines": [
+    {"message": 19013, "choices": [{"reply": 22660, "quest": 1568, "completes": 9065, "criterion": "Qa=1568&Qo<9065&Qo>9064", "params": [[30, 9065]], "next": 19014}]},
+    {"message": 19014, "choices": []}
   ]
 }
   ]

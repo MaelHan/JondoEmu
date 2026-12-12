@@ -720,6 +720,7 @@
     {"dungeon": 103, "bossRoom": 176164864, "room": 176165888, "cell": 328, "npc": 3685, "replies": [31747], "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim. Restores the native post-boss room before the existing guardian exit."},
     {"dungeon": 56, "bossRoom": 56365056, "room": 56365058, "cell": 286, "npc": 1357, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."},
     {"dungeon": 57, "bossRoom": 57155841, "room": 57157377, "cell": 286, "npc": 1358, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."},
-    {"dungeon": 62, "bossRoom": 57938689, "room": 57939713, "cell": 297, "npc": 1363, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."}
+    {"dungeon": 62, "bossRoom": 57938689, "room": 57939713, "cell": 297, "npc": 1363, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."},
+    {"dungeon": 84, "bossRoom": 140776448, "room": 140777472, "cell": 442, "npc": 2635, "replies": [22729], "why": "After Protozorreur the winners land in the Whale’s exit chamber, where Kidibom offers a route outside and receives quest visitors."}
   ]
 }

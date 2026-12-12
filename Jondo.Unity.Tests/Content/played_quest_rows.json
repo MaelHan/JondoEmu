@@ -9583,6 +9583,12 @@
   {"file":"npcs/dialogues.json","npc":2443,"map":76287498,"opening":18925},
   {"file":"npcs/dialogues.json","npc":2443,"map":76287498,"line":18924,"reply":22581}
   ],
+  "1568": [
+  {"file":"npcs/dialogues.json","npc":2634,"map":140509187,"line":18997,"reply":22649,"startsQuest":1568},
+  {"file":"quests/objectives.json","_list":"bindings","quest":1568,"objective":9053,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":1568,"objective":9058,"kind":"use","map":54163257},
+  {"file":"quests/objectives.json","_list":"bindings","quest":1568,"objective":9069,"kind":"reply","map":140777472}
+  ],
   "1569": [
   {"file":"fights/npc_fights.json","npc":1251,"map":54534177,"reply":22674,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1251,"map":0,"opening":19030},

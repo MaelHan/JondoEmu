@@ -3198,6 +3198,7 @@
       "toCell": 436,
       "why": "Route to Ilyzaelle. Native interaction 511239 was used on map 183632898 and reached map 183500802 at the reconstructed walkable landing."
     },
-    {"map": 54165815, "element": 1286001, "npc": 1300, "cell": 277, "gfx": 0, "type": -1, "skill": 0, "toMap": 55836672, "toCell": 478, "why": "Waldos uses the existing landing at the base of the frozen-lake crane."}
+    {"map": 54165815, "element": 1286001, "npc": 1300, "cell": 277, "gfx": 0, "type": -1, "skill": 0, "toMap": 55836672, "toCell": 478, "why": "Waldos uses the existing landing at the base of the frozen-lake crane."},
+    {"map": 140773376, "element": 485631, "cell": 268, "gfx": 701957, "type": -1, "skill": 184, "toMap": 140774400, "toCell": 442, "why": "Ventre de la baleine: the annex after room two has a visible door and no ordinary border to room three. The client catalogue gives the door element and cell. The landing cell is inferred from the next room’s walkable entrance."}
   ]
 }
