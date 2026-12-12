@@ -56,6 +56,9 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 4809, "map": 197002246, "opening": 33756, "lines": [{"message": 33756, "choices": [{"reply": 41088, "next": 33757, "quest": 2057, "completes": 14803, "criterion": "Qa=2057&Qo>14802&Qo<14803"}, {"reply": 41087, "quest": 2057, "criterion": "Qa=2057&Qo>14803&Qo<14805"}]}, {"message": 33757, "choices": [{"reply": 41087}]}, {"message": 33759, "choices": [{"reply": 41093, "next": 33760}]}, {"message": 33760, "choices": [{"reply": 41092, "next": 33761}]}, {"message": 33761, "choices": [{"reply": 41091, "next": 33762}]}, {"message": 33762, "choices": [{"reply": 41090, "next": 33763}]}, {"message": 33763, "choices": [{"reply": 41089, "quest": 2057, "completes": 14806, "gives": 20823, "criterion": "Qa=2057&Qo>14805&Qo<14806"}, {"reply": 43504, "quest": 2057, "criterion": "Qa=2057&Qo>14806&Qo<14807"}]}], "openings": [{"message": 33759, "criterion": "Qa=2057&Qo>14805&Qo<14806"}]},
+    {"npc": 4814, "map": 197002246, "opening": 33769, "lines": [{"message": 33769, "choices": [{"reply": 41102, "quest": 2057, "completes": 14804, "next": 33770, "criterion": "Qa=2057&Qo>14803&Qo<14805"}]}, {"message": 33770, "choices": [{"reply": 41101, "next": 33771}]}, {"message": 33771, "choices": [{"reply": 41100, "next": 33772}]}, {"message": 33772, "choices": [{"reply": 41099, "quest": 2057, "criterion": "Qa=2057&Qo>14804&Qo<14805"}]}, {"message": 34962, "choices": [{"reply": 45193, "quest": 2057, "criterion": "Qa=2057&Qo>14804&Qo<14805"}]}]},
+    {"npc": 4809, "map": 14551301, "opening": 33764, "lines": [{"message": 33764, "choices": [{"reply": 41098, "quest": 2057, "completes": 14808, "criterion": "Qa=2057&Qo>14807&Qo<14808", "next": 33765}]}, {"message": 33765, "choices": [{"reply": 41097, "next": 33766}]}, {"message": 33766, "choices": []}, {"message": 33767, "choices": []}, {"message": 33768, "choices": []}]},
     {"npc": 4839, "map": 197132288, "opening": 33827, "openings": [{"message": 35366, "criterion": "Qa=2077&Qo>14975&Qo>14976&Qo>14977"}, {"message": 35364, "criterion": "Qa=2077&Qo>14969&Qo<14973"}, {"message": 35363, "criterion": "Qa=2077&Qo<14969"}], "lines": [{"message": 33827, "choices": [{"reply": 46741, "next": 35361, "beforeQuest": 2077, "criterion": "PL>19&Qf=2066"}]}, {"message": 35361, "choices": [{"reply": 46743, "startsQuest": 2077, "beforeQuest": 2077, "criterion": "PL>19&Qf=2066"}]}, {"message": 35363, "choices": [{"reply": 46746, "quest": 2077, "completes": 14969, "criterion": "PO=21100", "next": 35364}]}, {"message": 35364, "choices": [{"reply": 46748, "quest": 2077, "completes": 14973, "completesAll": [14970, 14971, 14972, 14973], "criterion": "PO>20853,2&PO>6765,14&PO>395,8&PO>1634,2", "next": 35365}]}, {"message": 35365, "choices": [{"reply": 46747}]}, {"message": 35366, "choices": [{"reply": 46750, "quest": 2077, "completes": 14978, "criterion": "Qa=2077&Qo>14975&Qo>14976&Qo>14977"}]}]},
     {"npc": 4815, "map": 196870146, "opening": 34307, "lines": [{"message": 34307, "choices": [{"reply": 46751, "quest": 2077, "completes": 14975, "beforeObjective": 14975, "criterion": "Qa=2077&Qo>14974&PO=21106"}]}]},
     {"npc": 4919, "map": 196346369, "opening": 35360, "lines": [{"message": 35360, "choices": [{"reply": 46752, "quest": 2077, "completes": 14976, "beforeObjective": 14976, "criterion": "Qa=2077&Qo>14974&PO=21106"}]}]},
@@ -49149,10 +49152,11 @@
       "npc": 389,
       "map": 14551301,
       "opening": 1627,
-      "openings": [
+      "openings": [{"message": 34537, "criterion": "Qa=2057&Qo>14806&Qo<14807&PO=20823"},
         { "quest": 1653, "objective": 9953, "pending": 9954, "message": 1628 }
       ],
       "lines": [
+        {"message": 34537, "choices": [{"reply": 43503, "quest": 2057, "completes": 14807, "takes": 20823, "criterion": "Qa=2057&Qo>14806&Qo<14807&PO=20823", "showsNpc": 4809, "next": 34537}, {"reply": 43502, "quest": 2057, "criterion": "Qa=2057&Qo>14807"}]},
         {
           "message": 1628,
           "choices": [
@@ -128609,7 +128613,7 @@
         "lines": [
         {
           "message": 33740,
-          "choices": [
+          "choices": [{"reply": 41077, "next": 33748, "beforeQuest": 2057, "criterion": "Qf=2056&Sc=945"},
             { "reply": 45240, "next": 34994, "beforeQuest": 2072, "criterion": "PL>19&Qf=2066&Qa!2072" },
             { "reply": 45251, "next": 35003, "quest": 2072, "completes": 14929, "params": [[30, 14929]] },
             { "reply": 41074, "quest": 2056, "afterObjective": 14798, "beforeObjective": 14799, "next": 33741 },
@@ -128690,7 +128694,7 @@
         },
         {
           "message": 33749,
-          "choices": [
+          "choices": [{"reply": 45195, "startsQuest": 2057, "beforeQuest": 2057, "criterion": "Qf=2056&Sc=945"},
             { "reply": 45195, "quest": 2056, "afterObjective": 14800, "completes": 14801, "params": [[30, 14801]] }
           ]
         },
