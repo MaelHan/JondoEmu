@@ -50,6 +50,12 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 5748, "map": 206045190, "cell": 288, "orientation": 3, "criterion": "(Qa=2157&Qo>16630&Qo=16645&PO=23317&Qf=2150&POE23094,1&Ue!-21574501)|(Qa=2157&Qo>16630&Qo=16645&PO=23317&Qf=2150&Ue=-21574501)"},
+    {"npc": 5739, "map": 205522436, "cell": 315, "orientation": 3, "criterion": "(Qa=2157&Qo>16630&Qo=16636&PO=23317&Qf=2164&HA=89&Ue!-21573601)|(Qa=2157&Qo>16630&Qo=16636&PO=23317&Qf=2164&Ue=-21573601)"},
+    {"npc": 5736, "map": 206309379, "cell": 315, "orientation": 3, "criterion": "Qa=2157&Qo>16630&Qo=16632&PO=23317&PK=13&(SD=7|Ue=-21573201)"},
+    {"npc": 5736, "map": 206308355, "cell": 303, "orientation": 3, "criterion": "Qa=2157&Qo>16630&Qo=16632&PO=23317&PK=13&(SD>4&SD<7|Ue=-21573201)"},
+    {"npc": 5736, "map": 206307843, "cell": 314, "orientation": 3, "criterion": "Qa=2157&Qo>16630&Qo=16632&PO=23317&PK=13&(SD>2&SD<5|Ue=-21573201)"},
+    {"npc": 5736, "map": 206307842, "cell": 310, "orientation": 3, "criterion": "Qa=2157&Qo>16630&Qo=16632&PO=23317&PK=13&(SD<3|Ue=-21573201)"},
     {"map": 206045184, "npc": 5645, "cell": 314, "remove": true},
     {"npc": 5986, "map": 211290112, "cell": 315, "orientation": 3, "criterion": "Qa=2408&Qo>18062&Qo>18066&Qo>18070&Qo>18074&Qo>18078&Qo<18079"},
     {"npc": 5614, "map": 205260289, "cell": 356, "orientation": 3, "criterion": "Qa=2408&Qo>18064&Qo<18065&Ue=-2408633"},
@@ -14201,7 +14207,7 @@
       "npc": 5577,
       "cell": 286,
       "orientation": 1,
-      "criterion": "Qa=2488&Qf=2164&PO=28688&Qo<18960",
+      "criterion": "(Qa=2488&Qf=2164&PO=28688&Qo<18960)|(Qa=2157&Qo>16630&Qo=16636&PO=23317&Qf=2164&HA!89&Ue!-21573601)",
       "why": "Wanakotoba invokes Rosal Native placement inferred."
     },
     {

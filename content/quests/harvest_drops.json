@@ -10,6 +10,7 @@
     "pío (the client's own loot row); the other four come from the jobs, one of each."
   ],
   "drops": [
+    {"resource": 311, "item": 23333, "criterion": "Qa=2157&Qo>16630&Qo=16632&PO=23317&Pm=206308354&PO!23333&Ue!-21573201"},
     {
       "resource": 289,
       "item": 19646,

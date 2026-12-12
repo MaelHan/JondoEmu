@@ -36,6 +36,7 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {"npc": 5739, "map": 205522436, "reply": 54937, "solo": true, "criterion": "Qa=2157&Qo>16630&Qo=16636&PO=23317&Qf=2164&HA=89&Ue!-21573601", "marks": -21573601, "monsters": [{"monster": 6332, "grade": 0}]},
     {"npc": 6266, "map": 206176773, "reply": 61428, "criterion": "Qa=2408&Qo>18071&Qo<18072&Ue=-2408711", "solo": true, "allies": [{"monster": 6667, "grade": 0, "controlled": true}], "monsters": [{"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}]},
     {"npc": 6266, "map": 206176773, "reply": 61427, "criterion": "Qa=2408&Qo>18071&Qo<18072&Ue=-2408711", "solo": true, "allies": [{"monster": 6667, "grade": 0, "controlled": true}], "monsters": [{"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}]},
     {"npc": 6271, "map": 205521410, "reply": 61381, "criterion": "Qa=2408&Qo>18059&Qo<18060&Qf=1621&Ue=-2408532", "grants": [19919, 19920], "monsters": [{"monster": 6661, "grade": 0}, {"monster": 6660, "grade": 0}, {"monster": 6660, "grade": 0}, {"monster": 6660, "grade": 0}], "passives": [{"monster": 6661, "spell": 19924}, {"monster": 6660, "spell": 19932}, {"monster": 6715, "spell": 19932}]},
