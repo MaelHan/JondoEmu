@@ -11972,7 +11972,7 @@
       "criterion": "Qa=1599&Qo>9306&Qo<9307",
       "why": "Agent Daniels (2702) at the outpost [1,6] for the last talk of 1599 (Dofus pour les noobs, «L'étendue Gödelique»). INFERRED cell as above."
     },
-    {"map": 207624194, "npc": 5675, "cell": 301, "orientation": 1, "criterion": "Qa=2198&Qo<16780", "why": "Samurai Khu beside the Daimya in the bamboo palace [22,-29] (2198 16778, Dofus pour les noobs «Jusqu'à leur dernier soupir»). INFERRED cell."},
+    {"map": 207624194, "npc": 5675, "cell": 301, "orientation": 1, "criterion": "(Qa=2198&Qo<16780)|(Qa=2203&Qo<17079&Qf=2201&Ue!-220358349)", "why": "Samurai Khu beside the Daimya in the bamboo palace [22,-29] (2198 16778, Dofus pour les noobs «Jusqu'à leur dernier soupir»). INFERRED cell."},
     {"map": 209457158, "npc": 5821, "cell": 259, "orientation": 1, "criterion": "Qa=2198", "why": "The old kozaru of the wind temple [23,-36] (2198 16781 and later). INFERRED cell."},
     {"map": 209192707, "npc": 5822, "cell": 253, "orientation": 1, "criterion": "Qa=2198&Qo>16780&Qo<16783", "why": "The mountain woman of Airedala [22,-35] harassed by kozarus (2198 16782). INFERRED cell."},
     {"map": 209454082, "npc": 5854, "cell": 288, "orientation": 1, "criterion": "", "why": "Namabiru of the Cemetery Inn [36,-43]; she sells «Dernière pour la route» (23595) for 2000 kamas (2198). INFERRED cell."},

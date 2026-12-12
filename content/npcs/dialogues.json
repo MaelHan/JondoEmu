@@ -113448,43 +113448,116 @@
       "why": "Malhechor del futuro (2723) (Dofus pour les noobs, «L'étendue Gödelique»): 19341 -> 23069 -> 19342 -> 23068 -> 19343 -> 23067 -> 19344 closes 9290; 19345/19346 afterwards. Reply wiring INFERRED from the guide and the order of the client's message and reply ids (the client holds no dialogue graph). Malhechor del futuro (2723) (Dofus pour les noobs, «L'étendue Gödelique»): 19341 -> 23069 -> 19342 -> 23068 -> 19343 -> 23067 -> 19344 closes 9290; 19345/19346 afterwards. Reply wiring INFERRED from the guide and the order of the client's message and reply ids (the client holds no dialogue graph)."
     },
   {
-      "npc": 5675,
-      "map": 207624194,
-      "opening": 41181,
-      "lines": [
-        {
-          "message": 41181,
-          "choices": [
-            { "reply": 55497, "next": 42595, "quest": 2198, "afterObjective": 16777, "beforeObjective": 16778, "completes": 16778, "params": [[30, 16778]] }
-          ]
-        },
-        {
-          "message": 42595,
-          "choices": [
-            { "reply": 55496, "next": 42596, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42596,
-          "choices": [
-            { "reply": 55495, "next": 42597, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42597,
-          "choices": [
-            { "reply": 55494, "next": 42598, "quest": 2198 }
-          ]
-        },
-        {
-          "message": 42598,
-          "choices": [
-            { "reply": 55493, "quest": 2198 }
-          ]
-        }
-      ],
-      "why": "Samurai Khu (2198 16778): the ronin nicknamed the wandering guide, his story and the advice to go to Airedala's wind temple (client messages 42595-42598). Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5675,
+    "map": 207624194,
+    "opening": 41181,
+    "lines": [
+      {
+        "message": 41181,
+        "choices": [
+          {
+            "reply": 55497,
+            "next": 42595,
+            "quest": 2198,
+            "afterObjective": 16777,
+            "beforeObjective": 16778,
+            "completes": 16778,
+            "params": [
+              [
+                30,
+                16778
+              ]
+            ]
+          },
+          {
+            "reply": 58348,
+            "next": 44636,
+            "criterion": "Qa=2203&Qo<17079&Qf=2201&Ue!-220358349"
+          }
+        ]
+      },
+      {
+        "message": 42595,
+        "choices": [
+          {
+            "reply": 55496,
+            "next": 42596,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42596,
+        "choices": [
+          {
+            "reply": 55495,
+            "next": 42597,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42597,
+        "choices": [
+          {
+            "reply": 55494,
+            "next": 42598,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 42598,
+        "choices": [
+          {
+            "reply": 55493,
+            "quest": 2198
+          }
+        ]
+      },
+      {
+        "message": 44635,
+        "choices": [
+          {
+            "reply": 58348,
+            "next": 44636,
+            "criterion": "Qa=2203&Qo<17079&Qf=2201&Ue!-220358349"
+          }
+        ]
+      },
+      {
+        "message": 44636,
+        "choices": [
+          {
+            "reply": 58352,
+            "next": 44637
+          }
+        ]
+      },
+      {
+        "message": 44637,
+        "choices": [
+          {
+            "reply": 58349,
+            "criterion": "Qa=2203&Qo<17079&Qf=2201&Ue!-220358349&PO=23891",
+            "takes": 23891,
+            "gives": 23882,
+            "marks": -220358349
+          },
+          {
+            "reply": 58350
+          }
+        ]
+      }
+    ],
+    "why": "Samurai Khu (2198 16778): the ronin nicknamed the wandering guide, his story and the advice to go to Airedala's wind temple (client messages 42595-42598). Dofus pour les noobs («Jusqu'à leur dernier soupir»). INFERRED: reply-to-line pairing follows the message order of the client texts.",
+    "openings": [
+      {
+        "message": 44635,
+        "criterion": "Qa=2203&Qo<17079&Qf=2201&Ue!-220358349&(Qa!2198|Qo>16779)"
+      }
+    ]
+  },
   {
       "npc": 5821,
       "map": 209457158,
@@ -118748,66 +118821,214 @@
       "why": "Shoshy, the scribe of the library (2201 17021-17022): he read Musashwan's last manuscript thanks to Tareo Dokodo, who commemorates him on Grobe (43998). Dofus pour les noobs («Deux souffles, une inspiration»). INFERRED: message-to-reply pairing follows the message order and the client text ids."
     },
   {
-      "npc": 6013,
-      "map": 211293190,
-      "opening": 43999,
-      "lines": [
-        {"message": 44896, "choices": [{"reply": 58706, "next": 44897}]},
-        {"message": 44897, "choices": [{"reply": 58705, "next": 44898}]},
-        {"message": 44898, "choices": [{"reply": 58704, "next": 44899}]},
-        {"message": 44899, "choices": [{"reply": 58703, "next": 44900}]},
-        {"message": 44900, "choices": [{"reply": 58702, "next": 44901}]},
-        {"message": 44901, "choices": [{"reply": 58701, "next": 44902}]},
-        {"message": 44902, "choices": [{"reply": 58700, "next": 44903}]},
-        {"message": 44903, "choices": [{"reply": 58699, "quest": 2190, "completes": 17203}]},
-        {
-          "message": 43999,
-          "choices": [
-          {"reply": 58707, "next": 44896, "criterion": "Qa=2190&Qo>17202&Qo<17203"},
-            { "reply": 57475, "next": 44000, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 },
-            { "reply": 57479, "next": 44004, "quest": 2201, "afterObjective": 17023, "beforeObjective": 17024 }
-          ]
-        },
-        {
-          "message": 44000,
-          "choices": [
-            { "reply": 57474, "next": 44001, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 }
-          ]
-        },
-        {
-          "message": 44001,
-          "choices": [
-            { "reply": 57473, "next": 44002, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 }
-          ]
-        },
-        {
-          "message": 44002,
-          "choices": [
-            { "reply": 57472, "next": 44003, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 }
-          ]
-        },
-        {
-          "message": 44003,
-          "choices": [
-            { "reply": 57471, "next": 44003, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 },
-            { "reply": 57470, "quest": 2201, "afterObjective": 17022, "beforeObjective": 17023 }
-          ]
-        },
-        {
-          "message": 44004,
-          "choices": [
-            { "reply": 57478, "next": 44005, "quest": 2201, "afterObjective": 17023, "beforeObjective": 17024 }
-          ]
-        },
-        {
-          "message": 44005,
-          "choices": [
-            { "reply": 57477, "quest": 2201, "afterObjective": 17023, "beforeObjective": 17024, "completes": 17024, "params": [[30, 17024]] }
-          ]
-        }
-      ],
-      "why": "Tareo Dokodo, the samurai of the crypt of Grobe (2201 17023-17024): he lets the character read the testament, asks for the ritual fight against the spectres (57470) and gives the transcribed page «No te alejes nunca del Camino» (44004). Reply 57476 is not placed. Dofus pour les noobs («Deux souffles, une inspiration»). INFERRED: message-to-reply pairing follows the message order and the client text ids."
-    },
+    "npc": 6013,
+    "map": 211293190,
+    "opening": 43999,
+    "lines": [
+      {
+        "message": 44896,
+        "choices": [
+          {
+            "reply": 58706,
+            "next": 44897
+          }
+        ]
+      },
+      {
+        "message": 44897,
+        "choices": [
+          {
+            "reply": 58705,
+            "next": 44898
+          }
+        ]
+      },
+      {
+        "message": 44898,
+        "choices": [
+          {
+            "reply": 58704,
+            "next": 44899
+          }
+        ]
+      },
+      {
+        "message": 44899,
+        "choices": [
+          {
+            "reply": 58703,
+            "next": 44900
+          }
+        ]
+      },
+      {
+        "message": 44900,
+        "choices": [
+          {
+            "reply": 58702,
+            "next": 44901
+          }
+        ]
+      },
+      {
+        "message": 44901,
+        "choices": [
+          {
+            "reply": 58701,
+            "next": 44902
+          }
+        ]
+      },
+      {
+        "message": 44902,
+        "choices": [
+          {
+            "reply": 58700,
+            "next": 44903
+          }
+        ]
+      },
+      {
+        "message": 44903,
+        "choices": [
+          {
+            "reply": 58699,
+            "quest": 2190,
+            "completes": 17203
+          }
+        ]
+      },
+      {
+        "message": 43999,
+        "choices": [
+          {
+            "reply": 58707,
+            "next": 44896,
+            "criterion": "Qa=2190&Qo>17202&Qo<17203"
+          },
+          {
+            "reply": 57475,
+            "next": 44000,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          },
+          {
+            "reply": 57479,
+            "next": 44004,
+            "quest": 2201,
+            "afterObjective": 17023,
+            "beforeObjective": 17024
+          },
+          {
+            "reply": 58361,
+            "next": 44643,
+            "criterion": "Qa=2203&Qo<17079&(Qf=2201|Qa=2201&Qo>17023)&Ue!-220358360"
+          }
+        ]
+      },
+      {
+        "message": 44000,
+        "choices": [
+          {
+            "reply": 57474,
+            "next": 44001,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          }
+        ]
+      },
+      {
+        "message": 44001,
+        "choices": [
+          {
+            "reply": 57473,
+            "next": 44002,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          }
+        ]
+      },
+      {
+        "message": 44002,
+        "choices": [
+          {
+            "reply": 57472,
+            "next": 44003,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          }
+        ]
+      },
+      {
+        "message": 44003,
+        "choices": [
+          {
+            "reply": 57471,
+            "next": 44003,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          },
+          {
+            "reply": 57470,
+            "quest": 2201,
+            "afterObjective": 17022,
+            "beforeObjective": 17023
+          }
+        ]
+      },
+      {
+        "message": 44004,
+        "choices": [
+          {
+            "reply": 57478,
+            "next": 44005,
+            "quest": 2201,
+            "afterObjective": 17023,
+            "beforeObjective": 17024
+          }
+        ]
+      },
+      {
+        "message": 44005,
+        "choices": [
+          {
+            "reply": 57477,
+            "quest": 2201,
+            "afterObjective": 17023,
+            "beforeObjective": 17024,
+            "completes": 17024,
+            "params": [
+              [
+                30,
+                17024
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 44643,
+        "choices": [
+          {
+            "reply": 58360,
+            "criterion": "Qa=2203&Qo<17079&(Qf=2201|Qa=2201&Qo>17023)&Ue!-220358360&PO=23892",
+            "takes": 23892,
+            "gives": 23885,
+            "marks": -220358360
+          },
+          {
+            "reply": 58359
+          }
+        ]
+      }
+    ],
+    "why": "Tareo Dokodo, the samurai of the crypt of Grobe (2201 17023-17024): he lets the character read the testament, asks for the ritual fight against the spectres (57470) and gives the transcribed page «No te alejes nunca del Camino» (44004). Reply 57476 is not placed. Dofus pour les noobs («Deux souffles, une inspiration»). INFERRED: message-to-reply pairing follows the message order and the client text ids."
+  },
   {
       "npc": 6016,
       "map": 205259778,
