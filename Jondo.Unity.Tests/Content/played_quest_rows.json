@@ -6108,7 +6108,6 @@
   ],
   "1286": [
   {"file":"npcs/dialogues.json","npc":1300,"map":54165815,"line":14808,"reply":17336,"startsQuest":1286},
-  {"file":"quests/objectives.json","quest":1286,"objective":7151,"_list":"bindings"},
   {"file":"monsters/groups.json","map":55836672,"group":-1286001,"_list":"groups"},
   {"file":"interactives/teleports.json","map":54165815,"element":1286001,"toMap":55836672,"_list":"passages"},
   {"file":"npcs/dialogues.json","npc":1300,"map":54165815,"line":14813,"reply":17349,"completes":7152},
