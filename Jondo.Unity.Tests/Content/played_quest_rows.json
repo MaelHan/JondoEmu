@@ -4585,6 +4585,10 @@
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8445},
   {"file":"quests/objectives.json","objective":7186,"quest":1317,"kind":"objectives","_list":"bindings"}
   ],
+  "651": [
+  {"file":"npcs/dialogues.json","npc":1237,"map":54535191,"line":8160,"reply":8156,"startsQuest":651},
+  {"file":"quests/objectives.json","_list":"bindings","quest":651,"objective":4072,"kind":"objectives"}
+  ],
   "652": [
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8443},
   {"file":"npcs/dialogues.json","npc":1246,"map":0,"line":7728,"reply":8444},
