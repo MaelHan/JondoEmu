@@ -56,6 +56,10 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6276, "map": 209191172, "opening": 46365, "lines": [{"message": 46365, "choices": [{"reply": 61463, "marks": -2408753, "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue!-2408753&Ue=-2408752", "cells": [326], "hidesNpcs": [6276]}, {"reply": 61464}]}], "openings": []},
+    {"npc": 6276, "map": 209193217, "opening": 46365, "lines": [{"message": 46365, "choices": [{"reply": 61463, "marks": -2408752, "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue!-2408752&Ue=-2408751", "cells": [307], "hidesNpcs": [6276]}, {"reply": 61464}]}], "openings": []},
+    {"npc": 6276, "map": 209192194, "opening": 46365, "lines": [{"message": 46365, "choices": [{"reply": 61463, "marks": -2408751, "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue!-2408751", "cells": [344], "hidesNpcs": [6276]}, {"reply": 61464}]}], "openings": []},
+    {"npc": 6266, "map": 209192198, "opening": 46344, "lines": [{"message": 46344, "choices": [{"reply": 61435, "next": 46345, "criterion": "Qa=2408&Qo>18075&Qo<18076"}]}, {"message": 46345, "choices": [{"reply": 61434, "quest": 2408, "completes": 18076, "criterion": "Qa=2408&Qo>18075&Qo<18076"}]}, {"message": 46346, "choices": [{"reply": 61439, "criterion": "Qa=2408&Qo>18077&Qo<18078&POE!25248"}, {"reply": 61438, "next": 46346, "criterion": "Qa=2408&Qo>18077&Qo<18078&POE=25248", "cells": [340], "marks": -2408754}, {"reply": 61437, "next": 46346, "criterion": "Qa=2408&Qo>18077&Qo<18078&POE=25248&Ue=-2408754", "cells": [340], "marks": -2408755}, {"reply": 61436, "quest": 2408, "completes": 18078, "criterion": "Qa=2408&Qo>18077&Qo<18078&POE=25248&Ue=-2408755", "cells": [340]}]}], "openings": [{"message": 46346, "criterion": "Qa=2408&Qo>18077&Qo<18078"}]},
     {"npc": 6266, "map": 204997889, "opening": 46331, "lines": [{"message": 46331, "choices": [{"reply": 61409, "next": 46332, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068", "marks": -2408671}]}, {"message": 46332, "choices": [{"reply": 61407, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068&Ue=-2408671"}, {"reply": 61408}]}, {"message": 46333, "choices": [{"reply": 61410, "teleport": 207620110, "cell": 343, "criterion": "Qa=2408&Qo>18068&Qo<18069"}]}, {"message": 46334, "choices": [{"reply": 61413, "next": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248", "marks": -2408672}, {"reply": 61414, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE!25248"}, {"reply": 61412, "next": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248&Ue=-2408672", "marks": -2408673}, {"reply": 61411, "quest": 2408, "completes": 18070, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248&Ue=-2408673"}]}], "openings": [{"message": 46332, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068&Ue=-2408671"}, {"message": 46333, "criterion": "Qa=2408&Qo>18068&Qo<18069"}, {"message": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070"}]},
     {"npc": 6244, "map": 215221248, "opening": 46264, "openings": [{"message": 46267, "criterion": "Qa=2408&Qo>18051&Qo<18052&Ue=-2408513"}], "lines": [{"message": 46264, "choices": [{"reply": 61322, "next": 46265, "criterion": "Qa=2408&Qo>18051&Qo<18052"}, {"reply": 61335, "teleport": 211288068, "cell": 327}]}, {"message": 46265, "choices": [{"reply": 61321, "next": 46266}]}, {"message": 46266, "choices": [{"reply": 61320, "next": 46267, "marks": -2408513}]}, {"message": 46267, "choices": [{"reply": 61319, "teleport": 211288068, "cell": 327}, {"reply": 61328, "next": 46268, "criterion": "Qa=2408&Qo>18051&Qo<18052&PO=25245"}]}, {"message": 46268, "choices": [{"reply": 61327, "next": 46269}]}, {"message": 46269, "choices": [{"reply": 61326, "next": 46270}]}, {"message": 46270, "choices": [{"reply": 61325, "next": 46271}]}, {"message": 46271, "choices": [{"reply": 61324, "next": 46272}]}, {"message": 46272, "choices": [{"reply": 61323, "teleport": 211288068, "cell": 327, "quest": 2408, "completes": 18052, "criterion": "Qa=2408&Qo>18051&Qo<18052&PO=25245", "takes": 25245, "gives": 25248}]}]},
     {"npc": 6265, "map": 215221248, "opening": 46255, "lines": [{"message": 46255, "choices": [{"reply": 61318, "next": 46263, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61304, "next": 46256, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61306, "next": 46257, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61308, "next": 46258, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61310, "next": 46259, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61312, "next": 46260, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61314, "next": 46261, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61316, "next": 46262, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}]}, {"message": 46263, "choices": [{"reply": 61317, "quest": 2408, "completes": 18051, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "showsNpc": 6244, "hidesNpcs": [6265]}]}, {"message": 46256, "choices": [{"reply": 61303, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46257, "choices": [{"reply": 61305, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46258, "choices": [{"reply": 61307, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46259, "choices": [{"reply": 61309, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46260, "choices": [{"reply": 61311, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46261, "choices": [{"reply": 61313, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46262, "choices": [{"reply": 61315, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}]},
@@ -109402,58 +109406,167 @@
       "why": "Fortachobz grande (7669) guarding the top of the Toorbz [24,23]: «Demander à voir les reines» (79798, «Pedir ver a las reinas») is answered that the queens are not available (58348) (2522, Dofus pour les noobs, «Têtes de ponte»). Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph). Fortachobz grande (7669) guarding the top of the Toorbz [24,23]: «Demander à voir les reines» (79798, «Pedir ver a las reinas») is answered that the queens are not available (58348) (2522, Dofus pour les noobs, «Têtes de ponte»). Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph). Fortachobz grande (7669), once the queens were refused (19307): «Darle la llave y entrar» (79792) is the guardian's key reply of the Puesto de Control del Bzupervibzor (dungeon 163, key 31649) (2522, Dofus pour les noobs, «Têtes de ponte»). Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph). Fortachobz grande (7669) after the checkpoint boss (19308): the player demands to be taken before the queens (79799) and is led up to the chamber of map 236979200 where 19309 is held (2522, Dofus pour les noobs, «Têtes de ponte»). Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph)."
     },
   {
-      "npc": 5625,
-      "map": 209192199,
-      "opening": 40788,
-      "openings": [
-        { "quest": 2155, "objective": 16502, "pending": 16503, "message": 41459 }
-      ],
-      "lines": [
-        {
-          "message": 40788,
-          "choices": [
-            { "reply": 53143, "next": 40789, "quest": 2155, "afterObjective": 16487, "beforeObjective": 16488 }
-          ]
-        },
-        {
-          "message": 40789,
-          "choices": [
-            { "reply": 53142, "next": 40790, "quest": 2155, "afterObjective": 16487, "beforeObjective": 16488 }
-          ]
-        },
-        {
-          "message": 40790,
-          "choices": [
-            { "reply": 53141, "next": 40791, "quest": 2155, "afterObjective": 16487, "beforeObjective": 16488 }
-          ]
-        },
-        {
-          "message": 40791,
-          "choices": [
-            { "reply": 53140, "quest": 2155, "afterObjective": 16487, "beforeObjective": 16488, "completes": 16488, "params": [[30, 16488]] }
-          ]
-        },
-        {
-          "message": 41459,
-          "choices": [
-            { "reply": 53974, "next": 41460, "quest": 2155, "afterObjective": 16502, "beforeObjective": 16503 }
-          ]
-        },
-        {
-          "message": 41460,
-          "choices": [
-            { "reply": 53973, "next": 41461, "quest": 2155, "afterObjective": 16502, "beforeObjective": 16503, "gives": 23124 }
-          ]
-        },
-        {
-          "message": 41461,
-          "choices": [
-            { "reply": 53972, "quest": 2155, "afterObjective": 16502, "completes": 16503, "params": [[30, 16503]] }
-          ]
-        }
-      ],
-      "why": "The Wind Spirit of the Airedala summit, «El equilibrio de fuerzas». Dofus pour les noobs («L'équilibre des forces»): arrival (40788..40791, replies 53143, 53142, 53141, 53140) and the verdict (41459..41461, 53974, 53973 hands the Garra del viento 23124, 53972). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5625,
+    "map": 209192199,
+    "opening": 40788,
+    "openings": [
+      {
+        "quest": 2155,
+        "objective": 16502,
+        "pending": 16503,
+        "message": 41459
+      },
+      {
+        "message": 46366,
+        "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue=-2408753"
+      }
+    ],
+    "lines": [
+      {
+        "message": 40788,
+        "choices": [
+          {
+            "reply": 53143,
+            "next": 40789,
+            "quest": 2155,
+            "afterObjective": 16487,
+            "beforeObjective": 16488
+          }
+        ]
+      },
+      {
+        "message": 40789,
+        "choices": [
+          {
+            "reply": 53142,
+            "next": 40790,
+            "quest": 2155,
+            "afterObjective": 16487,
+            "beforeObjective": 16488
+          }
+        ]
+      },
+      {
+        "message": 40790,
+        "choices": [
+          {
+            "reply": 53141,
+            "next": 40791,
+            "quest": 2155,
+            "afterObjective": 16487,
+            "beforeObjective": 16488
+          }
+        ]
+      },
+      {
+        "message": 40791,
+        "choices": [
+          {
+            "reply": 53140,
+            "quest": 2155,
+            "afterObjective": 16487,
+            "beforeObjective": 16488,
+            "completes": 16488,
+            "params": [
+              [
+                30,
+                16488
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 41459,
+        "choices": [
+          {
+            "reply": 53974,
+            "next": 41460,
+            "quest": 2155,
+            "afterObjective": 16502,
+            "beforeObjective": 16503
+          }
+        ]
+      },
+      {
+        "message": 41460,
+        "choices": [
+          {
+            "reply": 53973,
+            "next": 41461,
+            "quest": 2155,
+            "afterObjective": 16502,
+            "beforeObjective": 16503,
+            "gives": 23124
+          }
+        ]
+      },
+      {
+        "message": 41461,
+        "choices": [
+          {
+            "reply": 53972,
+            "quest": 2155,
+            "afterObjective": 16502,
+            "completes": 16503,
+            "params": [
+              [
+                30,
+                16503
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "message": 46366,
+        "choices": [
+          {
+            "reply": 61469,
+            "next": 46367,
+            "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue=-2408753"
+          },
+          {
+            "reply": 61468,
+            "next": 46367,
+            "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue=-2408753"
+          }
+        ]
+      },
+      {
+        "message": 46367,
+        "choices": [
+          {
+            "reply": 61467,
+            "next": 46368
+          }
+        ]
+      },
+      {
+        "message": 46368,
+        "choices": [
+          {
+            "reply": 61466,
+            "next": 46369
+          }
+        ]
+      },
+      {
+        "message": 46369,
+        "choices": [
+          {
+            "reply": 61465,
+            "quest": 2408,
+            "completes": 18077,
+            "teleport": 209192198,
+            "cell": 340,
+            "criterion": "Qa=2408&Qo>18076&Qo<18077&Ue=-2408753"
+          }
+        ]
+      }
+    ],
+    "why": "The Wind Spirit of the Airedala summit, «El equilibrio de fuerzas». Dofus pour les noobs («L'équilibre des forces»): arrival (40788..40791, replies 53143, 53142, 53141, 53140) and the verdict (41459..41461, 53974, 53973 hands the Garra del viento 23124, 53972). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
       "npc": 5626,
       "map": 209192199,

@@ -21,10 +21,10 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
-    {"quest": 2408, "objective": 18078, "kind": "order", "anyOrder": true},
-    {"quest": 2408, "objective": 18077, "kind": "order", "anyOrder": true},
-    {"quest": 2408, "objective": 18076, "kind": "order", "anyOrder": true},
-    {"quest": 2408, "objective": 18075, "kind": "order", "anyOrder": true},
+    {"quest": 2408, "objective": 18078, "kind": "reply", "map": 209192198, "npc": 6266, "replies": [61436], "anyOrder": true, "afterObjectives": [18077]},
+    {"quest": 2408, "objective": 18077, "kind": "reply", "map": 209192199, "npc": 5625, "replies": [61465], "anyOrder": true, "afterObjectives": [18076]},
+    {"quest": 2408, "objective": 18076, "kind": "reply", "map": 209192198, "npc": 6266, "replies": [61434], "anyOrder": true, "afterObjectives": [18075]},
+    {"quest": 2408, "objective": 18075, "kind": "enter", "map": 209192198, "showsNpc": 6266, "anyOrder": true, "afterObjectives": [18052]},
     {"quest": 2408, "objective": 18074, "kind": "order", "anyOrder": true},
     {"quest": 2408, "objective": 18073, "kind": "order", "anyOrder": true},
     {"quest": 2408, "objective": 18072, "kind": "order", "anyOrder": true},
