@@ -4365,6 +4365,13 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4099,"kind":"order"},
   {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4101,"kind":"order"}
   ],
+  "633": [
+  {"file":"npcs/dialogues.json","npc":1251,"map":54534177,"line":8305,"reply":8341,"startsQuest":633},
+  {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4137,"kind":"click","map":54162743},
+  {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4138,"kind":"click","map":60034565},
+  {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4139,"kind":"click","map":60035589},
+  {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4140,"kind":"click","map":60036613}
+  ],
   "635": [
   {"file":"fights/npc_fights.json","map":54166358,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1323,"map":0,"line":7972,"reply":7971},
@@ -16732,6 +16739,13 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14342,"map":54164293,"kind":"enter"},
   {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14346,"map":194775048,"kind":"enter"},
   {"file":"quests/objectives.json","_list":"bindings","quest":2017,"objective":14351,"map":54168390,"kind":"enter"}
+  ],
+  "2018": [
+  {"file":"npcs/dialogues.json","npc":4513,"map":194775044,"line":32153,"reply":38908,"startsQuest":2018},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14355,"kind":"reply","map":194777092},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14358,"kind":"beat","map":54165303},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14361,"kind":"beat","map":54168356},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14364,"kind":"beat","map":54176048}
   ],
   "2036": [
   {"file":"npcs/dialogues.json","npc":4349,"map":0,"line":31378,"reply":39526},

@@ -20489,6 +20489,17 @@
     {"quest": 632, "objective": 4095, "kind": "reply", "map": 188744199, "npc": 4326, "anyOrder": true},
     {"quest": 632, "objective": 4096, "kind": "reply", "map": 188744198, "npc": 4345, "anyOrder": true},
     {"quest": 632, "objective": 4100, "kind": "reply", "map": 54174510, "npc": 1261, "anyOrder": true},
-    {"quest": 632, "objective": 4103, "kind": "reply", "map": 54534177, "npc": 1251, "anyOrder": true}
+    {"quest": 632, "objective": 4103, "kind": "reply", "map": 54534177, "npc": 1251, "anyOrder": true},
+    {"quest": 633, "objective": 4137, "kind": "click", "map": 54162743, "elements": [{"map": 54162743, "element": 458284}], "afterObjectives": [], "stayOnMap": true, "gives": [{"item": 11793, "count": 1}]},
+    {"quest": 633, "objective": 4138, "kind": "click", "map": 60034565, "elements": [{"map": 60034565, "element": 458285}], "afterObjectives": [4137], "stayOnMap": true, "gives": [{"item": 11793, "count": 1}]},
+    {"quest": 633, "objective": 4139, "kind": "click", "map": 60035589, "elements": [{"map": 60035589, "element": 458286}], "afterObjectives": [4138], "stayOnMap": true, "gives": [{"item": 11793, "count": 1}]},
+    {"quest": 633, "objective": 4140, "kind": "click", "map": 60036613, "elements": [{"map": 60036613, "element": 458287}], "afterObjectives": [4139], "stayOnMap": true, "gives": [{"item": 11793, "count": 1}]},
+    {"quest": 2018, "objective": 14355, "kind": "reply", "map": 194777092, "npc": 4536, "replies": [38914]},
+    {"quest": 2018, "objective": 14357, "kind": "reply", "map": 54165303},
+    {"quest": 2018, "objective": 14358, "kind": "beat", "map": 54165303, "monster": 5365, "afterObjectives": [14357]},
+    {"quest": 2018, "objective": 14360, "kind": "reply", "map": 54168356},
+    {"quest": 2018, "objective": 14361, "kind": "beat", "map": 54168356, "monster": 5363, "afterObjectives": [14360]},
+    {"quest": 2018, "objective": 14363, "kind": "reply", "map": 54176048},
+    {"quest": 2018, "objective": 14364, "kind": "beat", "map": 54176048, "monster": 5368, "afterObjectives": [14363]}
   ]
 }

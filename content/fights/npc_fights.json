@@ -5063,6 +5063,12 @@
     {"npc": 4550, "map": 54174540, "reply": 38899, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "solo": true, "marks": -2014104, "monsters": [{"monster": 5362, "grade": 0}]},
     {"map": 183502848, "element": 511246, "criterion": "Qa=1910&Qo<13086", "solo": false, "monsters": [{"monster": 4986, "grade": 0}, {"monster": 4987, "grade": 0}, {"monster": 4988, "grade": 0}]},
     {"map": 183501834, "element": 511247, "criterion": "Qa=1910&Qo<13087", "solo": false, "monsters": [{"monster": 4989, "grade": 0}, {"monster": 4990, "grade": 0}]},
-    {"map": 183502864, "element": 511317, "criterion": "Qa=1910&Qo<13088", "solo": false, "monsters": [{"monster": 4986, "grade": 0}, {"monster": 4988, "grade": 0}, {"monster": 4989, "grade": 0}]}
+    {"map": 183502864, "element": 511317, "criterion": "Qa=1910&Qo<13088", "solo": false, "monsters": [{"monster": 4986, "grade": 0}, {"monster": 4988, "grade": 0}, {"monster": 4989, "grade": 0}]},
+    {"npc": 4538, "map": 54165303, "reply": 38921, "criterion": "Qa=2018&Qo<14358&Qo>14357", "solo": false, "monsters": [{"monster": 5365, "grade": 0}, {"monster": 5366, "grade": 0}]},
+    {"npc": 4537, "map": 54165303, "reply": 38919, "criterion": "Qa=2018&Qo<14358&Qo>14357", "solo": false, "monsters": [{"monster": 5365, "grade": 0}, {"monster": 5366, "grade": 0}]},
+    {"npc": 4539, "map": 54168356, "reply": 38923, "criterion": "Qa=2018&Qo<14361&Qo>14360", "solo": false, "monsters": [{"monster": 5363, "grade": 0}, {"monster": 5367, "grade": 0}, {"monster": 5364, "grade": 0}]},
+    {"npc": 4540, "map": 54168356, "reply": 38925, "criterion": "Qa=2018&Qo<14361&Qo>14360", "solo": false, "monsters": [{"monster": 5363, "grade": 0}, {"monster": 5367, "grade": 0}, {"monster": 5364, "grade": 0}]},
+    {"npc": 4541, "map": 54168356, "reply": 38927, "criterion": "Qa=2018&Qo<14361&Qo>14360", "solo": false, "monsters": [{"monster": 5363, "grade": 0}, {"monster": 5367, "grade": 0}, {"monster": 5364, "grade": 0}]},
+    {"npc": 4542, "map": 54176048, "reply": 38933, "criterion": "Qa=2018&Qo<14364&Qo>14363", "solo": false, "monsters": [{"monster": 5368, "grade": 0}]}
   ]
 }
