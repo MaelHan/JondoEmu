@@ -56,6 +56,9 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5737, "map": 189268737, "opening": 42196, "lines": [{"message": 42196, "choices": [{"reply": 54903, "marks": -21573301, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue!-21573301", "hidesNpcs": [5737], "showsNpc": 5756}]}]},
+    {"npc": 5756, "map": 189268737, "opening": 42198, "lines": [{"message": 42198, "choices": [{"reply": 54907, "marks": -21573302, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573301&Ue!-21573302", "hidesNpcs": [5756], "showsNpc": 5757}]}]},
+    {"npc": 5757, "map": 189268737, "opening": 42200, "lines": [{"message": 42200, "choices": [{"reply": 54910, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573302"}]}]},
     {"npc": 5877, "map": 209456136, "opening": 43087, "lines": [{"message": 43087, "choices": [{"reply": 56138, "criterion": "Qa=2162&Qo>16859&Qo<16860"}, {"reply": 56139, "teleport": 206833667}]}]},
     {"npc": 5855, "map": 209457160, "opening": 43092, "lines": [{"message": 43092, "choices": [{"reply": 56143, "next": 43094, "criterion": "Qa=2162&Qo>16861&Qo<16862"}]}, {"message": 43094, "choices": [{"reply": 56142, "next": 43095}]}, {"message": 43095, "choices": [{"reply": 56141, "quest": 2162, "completes": 16862, "criterion": "Qa=2162&Qo>16861&Qo<16862"}, {"reply": 56140, "quest": 2162, "completes": 16862, "criterion": "Qa=2162&Qo>16861&Qo<16862"}]}]},
     {"npc": 5883, "map": 209457160, "opening": 43098, "lines": [{"message": 43098, "choices": [{"reply": 56145, "criterion": "Qa=2162&Qo>16862&Qo<16863&PO=23606"}, {"reply": 56146, "teleport": 206833667}]}]},

@@ -17910,7 +17910,11 @@
     16,
     -26
    ],
-   "spawns": []
+   "spawns": [
+    {"npc": 5737, "cell": 315, "orientation": 3, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue!-21573301"},
+    {"npc": 5756, "cell": 315, "orientation": 3, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573301&Ue!-21573302"},
+    {"npc": 5757, "cell": 315, "orientation": 3, "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16633&CS>499&Ue=-21573302"}
+   ]
   },
   {
    "map": 189530112,
