@@ -344,6 +344,9 @@ namespace Jondo.Unity.Server.Managers
 
             public bool HasRows => Rows.Count > 0;
 
+            /// <summary>A scripted cast that drops the caster's shield and restores the AP it costs.</summary>
+            public bool ShieldRelease { get; init; }
+
             /// <summary>
             /// The rows that strip an invulnerability when the spell is cast (951 or 952 on a state
             /// that shields): what makes the blow worth aiming at one who holds it. A summary
@@ -2477,6 +2480,8 @@ namespace Jondo.Unity.Server.Managers
         internal static double ValueOfCast(Board board, Spell spell, Fighter monster, int from, int aim,
                                            List<Fighter> enemies, List<Fighter> allies, Fighter target)
         {
+            if (spell.ShieldRelease && monster.Buffs.TieneEstado(56))
+                return ScriptedStep * spell.Cost;
             if (!spell.HasRows) return Value(spell, monster, target, aim, from, enemies, allies, board);
             if (ThroughPortals(board, spell, monster, from, aim) is { } through)
             {

@@ -12011,6 +12011,12 @@ namespace Jondo.Unity.Server.Handlers
                 var data = DatabaseManager.GetSpellCombatData(spell, grade);
                 if (data == null || data.APCost < 0) continue;
                 var limits = LimitesDeGrado(spell, grade);
+                var effects = Managers.SpellEffects.De(spell, grade);
+                bool shieldRelease = data.APCost > 0
+                    && effects.Any(effect => !effect.ForClientOnly && effect.TargetMask == "C"
+                        && effect.EffectId == Jondo.Unity.World.Combat.EffectSupport.DisableState && effect.Value == 56)
+                    && effects.Any(effect => !effect.ForClientOnly && effect.TargetMask == "C"
+                        && effect.EffectId == 111 && effect.DiceNum >= data.APCost);
 
                 bool damages = false, hurtsAllies = false, summons = false, mechanics = false, mechanicsOnEnemies = false;
                 bool hooks = false, hooksOnEnemies = false, doesSomethingAtOnce = false;
@@ -12170,6 +12176,7 @@ namespace Jondo.Unity.Server.Handlers
                     Id = spell,
                     Grade = grade,
                     Strips = StrippingRows(spell, grade),
+                    ShieldRelease = shieldRelease,
                     DamageMasks = damageMasks,
                     StripsThroughChild = StrippingRowsThroughChild(spell, grade),
                     Cost = data.APCost,
@@ -12219,7 +12226,7 @@ namespace Jondo.Unity.Server.Handlers
                     // and so is a monster's that only hides its own side (HidesItsSideOnly), kills
                     // (KillsEnemiesOnly) or trades places with one of its own (SwapsWithItsSide).
                     Rows = Managers.PlayerSpells.Contains(spell) || HidesItsSideOnly(spell, grade) || KillsEnemiesOnly(spell, grade)
-                           || SwapsWithItsSide(spell, grade) || RevivesOrOnlyPulls(spell, grade)
+                           || SwapsWithItsSide(spell, grade) || RevivesOrOnlyPulls(spell, grade) || shieldRelease
                            || Managers.SpellEffects.De(spell, grade).Any(effect => !effect.ForClientOnly
                                && (effect.EffectId is Managers.MonsterTactics.KillsAndReplaces
                                                    or Managers.MonsterTactics.KillsAndReplacesBySummon))

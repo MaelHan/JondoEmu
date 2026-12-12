@@ -74,6 +74,26 @@ namespace Jondo.Unity.Tests.Combat
         }
 
         [Fact]
+        public void A_refunded_shield_release_goes_before_normal_attacks()
+        {
+            const int release = 8551, attack = 8554;
+            if (SpellEffects.De(release, 1).Count == 0) return;
+
+            var caster = Monster(ap: 17, mp: 0);
+            caster.MonsterId = 4816;
+            caster.Buffs.PonerEstado(56);
+            var player = Player(1, CellAt(Centre, 2));
+            var board = Board(caster, player);
+            var spells = Jondo.Unity.Server.Handlers.FightHandler.TacticsFor(
+                caster, new[] { (release, 1), (attack, 1) });
+
+            Assert.Equal(release, MonsterTactics.Next(board, caster, spells)!.Spell.Id);
+
+            caster.CurrentAP = 15;
+            Assert.Equal(attack, MonsterTactics.Next(board, caster, spells)!.Spell.Id);
+        }
+
+        [Fact]
         public void A_protected_ally_retreats_even_at_full_health()
         {
             var ally = Monster(mp: 2);
