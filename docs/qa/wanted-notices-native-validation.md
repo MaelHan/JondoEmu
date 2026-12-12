@@ -1,0 +1,34 @@
+# Wanted Notices native validation
+
+The catalogue contains 82 quests. The ordinary capture and delivery handlers cover 81. The Count Harebourg notice (630) uses the dungeon exit and a final conversation with Baron d’Ouillard.
+
+## Restored behaviour
+
+- Wanted captives are granted by the quest capture handler. They are excluded from ordinary loot. Hand-ins remove the equipped captive and any old duplicate that stayed in the bag.
+- Ordinary monster groups can appear on five public Otomai’s Ark maps, letting Armada the Invincible spawn there.
+- Atcham’s designated contact is the Colonel’s Krosmoglob. The separate Astrub jailer entry belongs to Fouduglen.
+- The Count Harebourg notice credits the dungeon exit after the boss victory. This notice remains outside the native completions below until its final reward is observed.
+
+## Completed in the native client
+
+The private 3.6.10.11 client used a boosted level-200 QA character, prepared alignment prerequisites for Bonta and QA travel between maps. The recorded runs used the quest poster, a real encounter with its wanted criminal, a capture and the jailer’s actual dialogue. The quest journal and inventory deltas verified completion and payment. The 1682, 1686 and 1687 captures are recorded in the battle journal. The earlier 1682 run also reproduced the duplicate captive, and its hand-in removed both copies for one payment.
+
+| Quest | Wanted criminal | Jailer ID | Reward |
+| --- | --- | --- | --- |
+| 1622 | Tyranne la Terrible | 2185 | 480 Avitons; reopening the dialogue offered no second payout |
+| 1623 | Naganita | 2185 | 720 Avitons |
+| 1624 | Nenufor Tilotus | 2185 | 960 Avitons |
+| 1625 | Fojumo | 2185 | 1,200 Avitons |
+| 1626 | Anatak Diskedor | 2185 | 1,440 Avitons |
+| 1627 | le Guerrier du K.O | 2185 | 1,680 Avitons |
+| 1628 | le Grand Kongoku | 2185 | 2,040 Avitons |
+| 1680 | Sam Sagaz | 3064 | 2 Alitons |
+| 1682 | Roub' Ignolles | 3064 | 4 Alitons |
+| 1683 | Bouss Baybe | 3064 | 5 Alitons |
+| 1684 | Nono le Wobot | 3064 | 6 Alitons |
+| 1685 | Armada l'Invincible | 3064 | 7 Alitons |
+| 1686 | Dragodingo | 3064 | 8 Alitons |
+| 1687 | Degolas | 3064 | 9 Alitons |
+| 1688 | le Prince Marchand | 3064 | 10 Alitons |
+
+The project can identify 48 distinct Wanted Notices so far. The new client evidence covers 15 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
