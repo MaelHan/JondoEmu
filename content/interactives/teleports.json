@@ -3197,6 +3197,7 @@
       "toMap": 183500802,
       "toCell": 436,
       "why": "Route to Ilyzaelle. Native interaction 511239 was used on map 183632898 and reached map 183500802 at the reconstructed walkable landing."
-    }
+    },
+    {"map": 54165815, "element": 1286001, "npc": 1300, "cell": 277, "gfx": 0, "type": -1, "skill": 0, "toMap": 55836672, "toCell": 478, "why": "Waldos uses the existing landing at the base of the frozen-lake crane."}
   ]
 }

@@ -20322,6 +20322,7 @@
     {"quest": 583, "objective": 7144, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
     {"quest": 583, "objective": 7145, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
     {"quest": 583, "objective": 7146, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
-    {"quest": 583, "objective": 7147, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."}
+    {"quest": 583, "objective": 7147, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 1286, "objective": 7151, "kind": "beat", "monster": 3370, "fightMaps": [55836672], "why": "Record the quest encounter in the lake depths."}
   ]
 }

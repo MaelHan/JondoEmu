@@ -147110,12 +147110,55 @@
   "npc": 1300,
   "map": 54165815,
   "opening": 14803,
+  "openings": [
+    {"criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286", "message": 14802},
+    {"criterion": "Qa=1286&Qo<7151", "message": 14814},
+    {"criterion": "Qa=1286&Qo>7151&Qo<7152", "message": 14813}
+  ],
   "lines": [
     {"message": 14803, "choices": [{"reply": 17340, "next": 14804, "quest": 583}]},
     {"message": 14804, "choices": [{"reply": 17339, "next": 14806, "quest": 583, "completes": 7150, "params": [[30, 7150]]}, {"reply": 17335, "next": 14805}]},
     {"message": 14805, "choices": []},
-    {"message": 14806, "choices": []}
+    {"message": 14806, "choices": [{"reply": 17338, "next": 14807, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}, {"reply": 17337, "next": 14808, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}]},
+    {"message": 14802, "choices": [{"reply": 17342, "next": 14806, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}]},
+    {"message": 14807, "choices": [{"reply": 17337, "next": 14808, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}]},
+    {"message": 14808, "choices": [{"reply": 17336, "startsQuest": 1286, "params": [[34, 1286]], "passage": 1286001, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}]},
+    {"message": 14814, "choices": [{"reply": 17348, "passage": 1286001, "criterion": "Qa=1286&Qo<7151"}]},
+    {"message": 14813, "choices": [{"reply": 17349, "quest": 1286, "completes": 7152, "params": [[30, 7152]], "criterion": "Qa=1286&Qo>7151&Qo<7152"}]}
   ]
+},
+    {
+  "npc": 1237,
+  "map": 54535191,
+  "opening": 7692,
+  "lines": [
+    {"message": 7692, "choices": [{"reply": 17355, "next": 14815, "criterion": "Qa=1286&Qo>7152&Qo<7153"}, {"reply": 7723, "quest": 613, "completes": 3669, "params": [[30, 3669]], "next": 7709}, {"reply": 7738, "next": 7709, "criterion": "Qf=613", "beforeQuest": 614}, {"reply": 8149, "next": 8156, "criterion": "Qf=613", "beforeQuest": 649}, {"reply": 8151, "next": 8157, "quest": 649, "params": [[30, 4065]], "criterion": "Qf=612&Qf=613&Qf=614&Qf=615", "completesAll": [4065]}, {"reply": 8154, "quest": 650, "completes": 4066, "completesAll": [4011, 4066], "params": [[30, 4066]], "next": 8159, "criterion": "Qa=650&Qo=4011"}, {"reply": 7846}, {"reply": 17005, "next": 14539, "quest": 1317, "afterObjective": 7187, "beforeObjective": 7188}, {"reply": 17044, "next": 14571, "quest": 1317, "afterObjective": 7192, "beforeObjective": 7194, "completes": 7193, "params": [[30, 7193]]}, {"reply": 17095, "next": 14608, "quest": 1317, "afterObjective": 7206, "beforeObjective": 7207, "completes": 7207, "params": [[30, 7207]]}, {"reply": 17108, "next": 14621, "quest": 1317, "afterObjective": 7210, "beforeObjective": 7211, "completes": 7211, "params": [[30, 7211]]}, {"reply": 17108, "next": 14621, "criterion": "Qf=1317&Qf!1318&Qa!1318"}, {"reply": 7906, "next": 7889, "quest": 582, "completes": 3815, "params": [[30, 3815]], "criterion": "Qa=582&Qo<3815"}, {"reply": 8315, "next": 8280, "quest": 674, "completes": 4121, "params": [[30, 4121]], "gives": 11700, "criterion": "Qa=674&Qo=4121&Qf=649"}, {"reply": 8315, "next": 8281, "criterion": "Qa=674&Qo=4121&Qf!649"}, {"reply": 8010, "next": 8018, "quest": 643, "afterObjective": 3929, "beforeObjective": 3930, "completes": 3930, "params": [[30, 3930]]}, {"reply": 17402, "next": 14847, "quest": 654, "completes": 4015, "params": [[30, 4015]], "criterion": "Qa=654&Qo>4248&Qo>4249&Qo>4250&Qo>4251&Qo>4252&Qo>4253&Qo>4254"}]},
+    {"message": 7709, "choices": [{"reply": 8156, "startsQuest": 614, "params": [[34, 614]]}]},
+    {"message": 8156, "choices": [{"reply": 8150, "startsQuest": 649, "params": [[34, 649]]}]},
+    {"message": 8157, "choices": [{"reply": 8152, "next": 8158}]},
+    {"message": 8158, "choices": [{"reply": 8153, "startsQuest": 650, "params": [[34, 650]]}]},
+    {"message": 8159, "choices": []},
+    {"message": 14539, "choices": [{"reply": 17004, "next": 14540, "quest": 1317}]},
+    {"message": 14540, "choices": [{"reply": 17003, "next": 14541, "quest": 1317}]},
+    {"message": 14541, "choices": [{"reply": 17001, "quest": 1317}, {"reply": 17002, "quest": 1317}]},
+    {"message": 14571, "choices": [{"reply": 17043, "quest": 1317}]},
+    {"message": 14608, "choices": [{"reply": 17094, "next": 14609, "quest": 1317}]},
+    {"message": 14609, "choices": [{"reply": 17093, "next": 14610, "quest": 1317}]},
+    {"message": 14610, "choices": [{"reply": 17092, "next": 14611, "quest": 1317}, {"reply": 17091, "quest": 1317}]},
+    {"message": 14611, "choices": []},
+    {"message": 14621, "choices": [{"reply": 17111, "next": 14622}, {"reply": 17110, "next": 14623}]},
+    {"message": 14622, "choices": [{"reply": 17114, "next": 14623}]},
+    {"message": 14623, "choices": [{"reply": 17115, "startsQuest": 1318, "params": [[34, 1318]]}]},
+    {"message": 7889, "choices": []},
+    {"message": 8280, "choices": []},
+    {"message": 8281, "choices": []},
+    {"message": 8018, "choices": []},
+    {"message": 14847, "choices": []},
+    {"message": 14815, "choices": [{"reply": 17354, "next": 14816, "criterion": "Qa=1286&Qo>7152&Qo<7153"}]},
+    {"message": 14816, "choices": [{"reply": 17353, "next": 14817, "criterion": "Qa=1286&Qo>7152&Qo<7153"}]},
+    {"message": 14817, "choices": [{"reply": 17352, "quest": 1286, "completes": 7153, "params": [[30, 7153]], "criterion": "Qa=1286&Qo>7152&Qo<7153"}]}
+  ],
+  "why": "'A Frosty Mayor' (613): talking to the mayor ends it (3669), she gives the list of the town's people to meet (7709, 'If you want to get to know the region better'); Dofus pour les noobs 'A Frosty Mayor': 'The quest ends by speaking to her'. 'Full Contact' (614, Dofus pour les noobs 'Full Contact': 'Talk to Mayor Cantille: she asks you to meet most of the inhabitants'): its step line 7709 is reached right after 613 (7723) or, later, by 'Ask for information about Frigost.' (7738); 'Ok.' (8156) on it starts 614. 'Leave.' (7846) leaves. INFERRED: which of her replies sits on 7709 and on the greeting. 'The Frozen Lake' (650, Dofus pour les noobs 'The Frozen Lake'): after 577, 578, 628, 629 and 579 are done, 'Fishing has started again in the Frozen Lake.' (8154) closes 4011 and 4066 and she answers 8159. INFERRED: 8154 is the reply the client carries for it; the catalogue's step line for the next quest, 8160, is not hooked up (651 needs seven further quests). Cantile for 1317: the three concerns (7187), the report on the magicians (7193), the Nordes (7207). Quest 1317 ('Curses!'), Dofus pour les noobs 'Curses!'; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116). Cantile after 1317: the three leads, then 'Start your quest.' hands over 1318. Quest 1318 ('Snow Business'), Dofus pour les noobs 'Snow Business'; line and reply pairing INFERRED from the client message order (lines 14621-14625, replies 17109-17116). A character who finished 1317 and has not begun 1318 can still announce the decision (17108) and hear the leads. 'The Ice Foundry' (582): the mayor's answer about the ice village (7889) after 7906, which ticks 3815. 'The Illness' (674, Dofus pour les noobs, 'The Illness' (674, 'The Illness')): 'Ask for extra funds for the medical research.' (8315) after 'Welcome to Frigost' (649) hands the funds pledge (11700, objective 4121) with 8280; without it 8281. 643: 8010 'Betray Ghislaine and Jean-Louis' -> 8018 (denounce them, objective 3930). Dofus pour les noobs (By the Skin of Your Teeth)."
 }
   ]
 }

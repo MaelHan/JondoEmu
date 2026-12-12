@@ -6106,6 +6106,14 @@
   {"file":"quests/objectives.json","_list":"bindings","objective":7138},
   {"file":"interactives/workshops.json","_list":"stations","map":54531099,"element":480510}
   ],
+  "1286": [
+  {"file":"npcs/dialogues.json","npc":1300,"map":54165815,"line":14808,"reply":17336,"startsQuest":1286},
+  {"file":"quests/objectives.json","quest":1286,"objective":7151,"_list":"bindings"},
+  {"file":"monsters/groups.json","map":55836672,"group":-1286001,"_list":"groups"},
+  {"file":"interactives/teleports.json","map":54165815,"element":1286001,"toMap":55836672,"_list":"passages"},
+  {"file":"npcs/dialogues.json","npc":1300,"map":54165815,"line":14813,"reply":17349,"completes":7152},
+  {"file":"npcs/dialogues.json","npc":1237,"map":54535191,"line":14817,"reply":17352,"completes":7153}
+  ],
   "1287": [
   {"file":"fights/npc_fights.json","npc":1998,"map":54161209,"reply":17536,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1276,"map":0,"line":7826,"reply":17529},

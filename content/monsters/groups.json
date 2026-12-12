@@ -1037,7 +1037,8 @@
       "members": [{"monster": 2911, "grade": 0}],
       "criterion": "Qa=615&Qo>3726&Qo<3728",
       "why": "La Bestia (2911) in the pen of Albert Pess's cellar, alone: «Il faut donc lancer le combat contre la Bête pour récupérer l'échantillon. Le combat peut se faire à plusieurs» (Dofus pour les noobs («Les monologues du vaccin»)); its blood 11204 drops under Qs=1139 in the monster's own table. Visible only while the last objective (3728) is pending. INFERRED cell."
-    }
+    },
+    {"map": 55836672, "group": -1286001, "cell": 312, "orientation": 1, "members": [{"monster": 3370, "grade": 0}], "criterion": "Qa=1286&Qo<7151", "why": "The encounter remains available in the lake depths until the quest victory."}
 
   ]
 }
