@@ -23,6 +23,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1627 | le Guerrier du K.O | 2185 | 1,680 Avitons |
 | 1628 | le Grand Kongoku | 2185 | 2,040 Avitons |
 | 1680 | Sam Sagaz | 3064 | 2 Alitons |
+| 1681 | Maître Boulet | 3064 | 3 Alitons |
 | 1682 | Roub' Ignolles | 3064 | 4 Alitons |
 | 1683 | Bouss Baybe | 3064 | 5 Alitons |
 | 1684 | Nono le Wobot | 3064 | 6 Alitons |
@@ -32,10 +33,13 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1688 | le Prince Marchand | 3064 | 10 Alitons |
 | 1761 | Buldalazred | 3338 | 2,040 Avitons |
 | 1767 | le Homard Medali | 3338 | 2,040 Avitons |
+| 1857 | Predagob | 2185 | 1,860 Avitons |
 | 1922 | Gobrechaun | 3064 | 11 Alitons |
 | 1923 | la Vashkiwi | 3064 | 12 Alitons |
 | 1924 | Jérart Dupaindur | 3064 | 13 Alitons |
 | 1926 | Mogligli | 3064 | 15 Alitons |
 | 1927 | Glandaf l'Aigri | 3064 | 16 Alitons |
+| 1929 | Carter le Pillard | 3064 | 18 Alitons |
+| 1930 | le Sans Visage | 3064 | 19 Alitons |
 
-The project can identify 55 distinct Wanted Notices so far. The new client evidence covers 22 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 59 distinct Wanted Notices so far. The new client evidence covers 26 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
