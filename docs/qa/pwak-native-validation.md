@@ -7,5 +7,6 @@ The fork recorded five of the sixteen quests before this pass. The seasonal even
 | 2066 | Accepted at Ding Dong, used both winged bells, and talked to Lilivonne Kah. Previously counted. | 721,874 XP, 10,995 kamas, 2 coupons (20917) |
 | 2071 | Accepted from the guard, defeated the Waddict leader in a solo encounter, and reported back. | 721,874 XP, 10,995 kamas, 5 coupons (20917) |
 | 2076 | Accepted from Lilivonne, defeated all three Croquants in distinct solo encounters, and reported back. | 721,874 XP, 10,995 kamas, 3 coupons (20917) |
+| 2067 | Accepted from Apou Lhin, looted all ten pictures in two native fights, and delivered them in the museum. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
 
-Quest 2067 starts from Apou Lhin in the museum. The loot and the final delivery still need native verification. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
+The picture fights ran with a temporary loot bonus on the isolated server. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
