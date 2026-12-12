@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `██████████` **100%** | 82/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `█████████░` **98%** | 54/55 |
+| Pandala Island | `██████████` **100%** | 55/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -664,6 +664,8 @@ played through.
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
 | **All quests** | **49.0%** | **968/1976** |
+
+**Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 
 **Pandala Island (12 December 2026): 54/55 (98%).** Quest 2203 was completed in the isolated native client. The seven roaming haiku sources and their collection with Kigob were exercised in a dedicated replay. QA shortened the cooldown, scheduled the next marker, and guaranteed five of the drops. Production uses a two-hour cooldown and random drops. The full native handover test used prepared tradable poems for its eight collections. The quest paid 5,249,999 XP, 87,960 kamas, and items 23942 and 24043.
 

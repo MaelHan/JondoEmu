@@ -316,6 +316,11 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public bool Alone { get; init; }
 
+        /// <summary>Whether the character must win with another player or a companion.</summary>
+        public bool Together { get; init; }
+
+        public bool AllowsFightParty(bool alone) => alone ? !Together : !Alone;
+
         /// <summary>
         /// A fight the quest wants LOST («lost»): the beat binding ticks when the character loses
         /// to <see cref="MonsterId"/>, and a win leaves it open. Scripted defeats such as being
@@ -635,6 +640,9 @@ namespace Jondo.Unity.World.Quests
 
         /// <summary>Why this row says what it says. Never read by the server; read by people.</summary>
         public string Why { get; init; } = "";
+
+        /// <summary>An authored clue the player can read in the quest's field journal.</summary>
+        public string FieldNote { get; init; } = "";
 
         /// <summary>The client's generic "Utiliser", skill 114, element action 3.</summary>
         public const int DefaultSkill = 114;
@@ -1045,6 +1053,7 @@ namespace Jondo.Unity.World.Quests
                     && countPerMonster.ValueKind == JsonValueKind.True,
                 Unarmed = row.TryGetProperty("unarmed", out var unarmed) && unarmed.ValueKind == JsonValueKind.True,
                 Alone = row.TryGetProperty("alone", out var aloneRow) && aloneRow.ValueKind == JsonValueKind.True,
+                Together = row.TryGetProperty("together", out var together) && together.ValueKind == JsonValueKind.True,
                 Lost = row.TryGetProperty("lost", out var lost) && lost.ValueKind == JsonValueKind.True,
                 OrDefeat = row.TryGetProperty("orDefeat", out var orDefeat) && orDefeat.ValueKind == JsonValueKind.True,
                 WinMarks = Int(row, "winMarks"),
@@ -1101,6 +1110,9 @@ namespace Jondo.Unity.World.Quests
                 // Not `Int(...) == 0 ? default : value`, because -1 IS the default and 0 is a
                 // legitimate type: whether the row said anything has to be asked separately.
                 TypeId = hasType ? Int(row, "type") : QuestBinding.DefaultType,
+                FieldNote = row.TryGetProperty("fieldNote", out var note) && note.ValueKind == JsonValueKind.String
+                    ? note.GetString() ?? ""
+                    : "",
                 Why = row.TryGetProperty("why", out var why) && why.ValueKind == JsonValueKind.String
                     ? why.GetString() ?? ""
                     : "",
