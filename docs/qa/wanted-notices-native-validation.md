@@ -9,12 +9,16 @@ The catalogue contains 82 quests. The ordinary capture and delivery handlers cov
 - Atcham’s designated contact is the Colonel’s Krosmoglob. The separate Astrub jailer entry belongs to Fouduglen.
 - The Count Harebourg notice credits the dungeon exit after the boss victory. This notice remains outside the native completions below until its final reward is observed.
 
+- Flasho is handed in at Baka Laive’s map in the Buried Village militia. Its quest marker points to a different map without either listed jailer.
+
 ## Completed in the native client
 
-The private 3.6.10.11 client used a boosted level-200 QA character, prepared alignment prerequisites for Bonta and QA travel between maps. The Frigost access prerequisite for the Viti Glourson notice was prepared in the QA fixture. The recorded runs used the quest poster, a real encounter with its wanted criminal, a capture and the jailer’s actual dialogue. The quest journal and inventory deltas verified completion and payment. The 1682, 1686 and 1687 captures are recorded in the battle journal. The earlier 1682 run also reproduced the duplicate captive, and its hand-in removed both copies for one payment.
+The private 3.6.10.11 client used a boosted level-200 QA character, prepared alignment prerequisites for Bonta and QA travel between maps. Frigost access was prepared in the QA fixture. Fuji Givrefoux’s capture and hand-in occurred in separate native QA sessions. The recorded runs used the quest poster, a real encounter with its wanted criminal, a capture and the jailer’s actual dialogue. The quest journal and inventory deltas verified completion and payment. The 1682, 1686 and 1687 captures are recorded in the battle journal. The earlier 1682 run also reproduced the duplicate captive, and its hand-in removed both copies for one payment.
 
 | Quest | Wanted criminal | Jailer ID | Reward |
 | --- | --- | --- | --- |
+| 550 | Fuji Givrefoux | 1281 | 4 Ice Kamas and 1,560 Avitons |
+| 552 | Flasho | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 553 | Viti Glourson | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 1565 | Pantèroz | 2358 | 1,080 Avitons |
 | 1606 | Sicogne | 2358 | 2,040 Avitons |
@@ -49,4 +53,4 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 66 distinct Wanted Notices so far. The new client evidence covers 33 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 68 distinct Wanted Notices so far. The new client evidence covers 35 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.

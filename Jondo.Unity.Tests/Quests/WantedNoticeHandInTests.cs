@@ -32,6 +32,8 @@ public sealed class WantedNoticeHandInTests
         WantedPosters.LoadFrom(data.RootElement);
 
         Assert.Equal(81, WantedPosters.All.Count);
+        var flasho = WantedPosters.ByQuest(552)!;
+        Assert.Contains(Npcs.AllSpawns, spawn => spawn.MapId == flasho.Map && spawn.NpcId == 1281);
         Assert.Equal(2358, Assert.Single(WantedPosters.ByQuest(1714)!.Jailers).Npc);
         Assert.DoesNotContain(WantedPosters.All.SelectMany(wanted => wanted.Jailers)
             .Where(report => report.Deliver != 0)
