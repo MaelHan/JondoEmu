@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6266, "map": 204997889, "opening": 46331, "lines": [{"message": 46331, "choices": [{"reply": 61409, "next": 46332, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068", "marks": -2408671}]}, {"message": 46332, "choices": [{"reply": 61407, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068&Ue=-2408671"}, {"reply": 61408}]}, {"message": 46333, "choices": [{"reply": 61410, "teleport": 207620110, "cell": 343, "criterion": "Qa=2408&Qo>18068&Qo<18069"}]}, {"message": 46334, "choices": [{"reply": 61413, "next": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248", "marks": -2408672}, {"reply": 61414, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE!25248"}, {"reply": 61412, "next": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248&Ue=-2408672", "marks": -2408673}, {"reply": 61411, "quest": 2408, "completes": 18070, "criterion": "Qa=2408&Qo>18069&Qo<18070&POE=25248&Ue=-2408673"}]}], "openings": [{"message": 46332, "criterion": "Qa=2408&Qo>18052&Qo>18067&Qo<18068&Ue=-2408671"}, {"message": 46333, "criterion": "Qa=2408&Qo>18068&Qo<18069"}, {"message": 46334, "criterion": "Qa=2408&Qo>18069&Qo<18070"}]},
     {"npc": 6244, "map": 215221248, "opening": 46264, "openings": [{"message": 46267, "criterion": "Qa=2408&Qo>18051&Qo<18052&Ue=-2408513"}], "lines": [{"message": 46264, "choices": [{"reply": 61322, "next": 46265, "criterion": "Qa=2408&Qo>18051&Qo<18052"}, {"reply": 61335, "teleport": 211288068, "cell": 327}]}, {"message": 46265, "choices": [{"reply": 61321, "next": 46266}]}, {"message": 46266, "choices": [{"reply": 61320, "next": 46267, "marks": -2408513}]}, {"message": 46267, "choices": [{"reply": 61319, "teleport": 211288068, "cell": 327}, {"reply": 61328, "next": 46268, "criterion": "Qa=2408&Qo>18051&Qo<18052&PO=25245"}]}, {"message": 46268, "choices": [{"reply": 61327, "next": 46269}]}, {"message": 46269, "choices": [{"reply": 61326, "next": 46270}]}, {"message": 46270, "choices": [{"reply": 61325, "next": 46271}]}, {"message": 46271, "choices": [{"reply": 61324, "next": 46272}]}, {"message": 46272, "choices": [{"reply": 61323, "teleport": 211288068, "cell": 327, "quest": 2408, "completes": 18052, "criterion": "Qa=2408&Qo>18051&Qo<18052&PO=25245", "takes": 25245, "gives": 25248}]}]},
     {"npc": 6265, "map": 215221248, "opening": 46255, "lines": [{"message": 46255, "choices": [{"reply": 61318, "next": 46263, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61304, "next": 46256, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61306, "next": 46257, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61308, "next": 46258, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61310, "next": 46259, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61312, "next": 46260, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61314, "next": 46261, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}, {"reply": 61316, "next": 46262, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"}]}, {"message": 46263, "choices": [{"reply": 61317, "quest": 2408, "completes": 18051, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "showsNpc": 6244, "hidesNpcs": [6265]}]}, {"message": 46256, "choices": [{"reply": 61303, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46257, "choices": [{"reply": 61305, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46258, "choices": [{"reply": 61307, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46259, "choices": [{"reply": 61309, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46260, "choices": [{"reply": 61311, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46261, "choices": [{"reply": 61313, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}, {"message": 46262, "choices": [{"reply": 61315, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6265]}]}]},
     {"npc": 6264, "map": 215221248, "opening": 46253, "lines": [{"message": 46253, "choices": [{"reply": 61301, "next": 46254, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223"}, {"reply": 61302}]}, {"message": 46254, "choices": [{"reply": 61300, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223", "gives": 25223, "hidesNpcs": [6262, 6263, 6264]}]}]},
@@ -101895,83 +101896,206 @@
       "why": "Kuatalo at the frog bridge [23,-22]. 2153: before the wish 41456 «Dicen que esta es la cascada preferida de Akwanokima... Lanza unos kamas al agua» (53969 -> 41457); after it 41452 «Veo un zollo...» -> 53968 -> 41454 -> 53967 -> 41455 -> 53970 -> 41458 -> 53971 «Escuchar la llamada de la cascada» closes 16427 (Dofus pour les noobs («La jetée des enfants perdus»)). INFERRED: reply-to-line pairing follows the message order of the client texts."
     },
   {
-      "npc": 5623,
-      "map": 207620110,
-      "opening": 41489,
-      "openings": [
-        { "quest": 2153, "objective": 16428, "pending": 16429, "message": 41499 }
-      ],
-      "lines": [
-        {
-          "message": 41489,
-          "choices": [
-            { "reply": 61451, "next": 41490, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41490,
-          "choices": [
-            { "reply": 54010, "next": 41491, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41491,
-          "choices": [
-            { "reply": 54011, "next": 41492, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41492,
-          "choices": [
-            { "reply": 54012, "next": 41493, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41493,
-          "choices": [
-            { "reply": 54015, "next": 41494, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41494,
-          "choices": [
-            { "reply": 54014, "next": 41495, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41495,
-          "choices": [
-            { "reply": 54013, "next": 41496, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41496,
-          "choices": [
-            { "reply": 54020, "next": 41497, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41497,
-          "choices": [
-            { "reply": 54018, "next": 41498, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41498,
-          "choices": [
-            { "reply": 54017, "next": 41499, "quest": 2153, "beforeObjective": 16428 }
-          ]
-        },
-        {
-          "message": 41499,
-          "choices": [
-            { "reply": 54019, "quest": 2153, "beforeObjective": 16428, "completes": 16428, "params": [[30, 16428]] },
-            { "reply": 61447, "quest": 2153, "afterObjective": 16428, "beforeObjective": 16429, "teleport": 204998403 }
-          ]
-        }
-      ],
-      "why": "Akwanokima, the Water Spirit (207620110, the bridge's twin map). 2153: hello (61451) -> 41490 -> 54010 -> 41491 -> 54011 -> 41492 -> 54012 -> 41493 -> 54015 -> 41494 -> 54014 -> 41495 -> 54013 -> 41496 -> 54020 -> 41497 -> 54018 -> 41498 -> 54017 -> 41499 -> 54019 closes 16428; «Dejarte llevar por la magia de las aguas para volver por donde has venido» (61447) returns to the zollos' fields (Dofus pour les noobs («La jetée des enfants perdus»)). INFERRED: reply-to-line pairing follows the message order of the client texts."
-    },
+    "npc": 5623,
+    "map": 207620110,
+    "opening": 41489,
+    "openings": [
+      {
+        "quest": 2153,
+        "objective": 16428,
+        "pending": 16429,
+        "message": 41499
+      },
+      {
+        "message": 46352,
+        "criterion": "Qa=2408&Qo>18068&Qo<18069"
+      }
+    ],
+    "lines": [
+      {
+        "message": 41489,
+        "choices": [
+          {
+            "reply": 61451,
+            "next": 41490,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41490,
+        "choices": [
+          {
+            "reply": 54010,
+            "next": 41491,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41491,
+        "choices": [
+          {
+            "reply": 54011,
+            "next": 41492,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41492,
+        "choices": [
+          {
+            "reply": 54012,
+            "next": 41493,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41493,
+        "choices": [
+          {
+            "reply": 54015,
+            "next": 41494,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41494,
+        "choices": [
+          {
+            "reply": 54014,
+            "next": 41495,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41495,
+        "choices": [
+          {
+            "reply": 54013,
+            "next": 41496,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41496,
+        "choices": [
+          {
+            "reply": 54020,
+            "next": 41497,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41497,
+        "choices": [
+          {
+            "reply": 54018,
+            "next": 41498,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41498,
+        "choices": [
+          {
+            "reply": 54017,
+            "next": 41499,
+            "quest": 2153,
+            "beforeObjective": 16428
+          }
+        ]
+      },
+      {
+        "message": 41499,
+        "choices": [
+          {
+            "reply": 54019,
+            "quest": 2153,
+            "beforeObjective": 16428,
+            "completes": 16428,
+            "params": [
+              [
+                30,
+                16428
+              ]
+            ]
+          },
+          {
+            "reply": 61447,
+            "quest": 2153,
+            "afterObjective": 16428,
+            "beforeObjective": 16429,
+            "teleport": 204998403
+          }
+        ]
+      },
+      {
+        "message": 46352,
+        "choices": [
+          {
+            "reply": 61451,
+            "next": 46353,
+            "criterion": "Qa=2408&Qo>18068&Qo<18069"
+          }
+        ]
+      },
+      {
+        "message": 46353,
+        "choices": [
+          {
+            "reply": 61450,
+            "next": 46354
+          }
+        ]
+      },
+      {
+        "message": 46354,
+        "choices": [
+          {
+            "reply": 61449,
+            "next": 46355
+          }
+        ]
+      },
+      {
+        "message": 46355,
+        "choices": [
+          {
+            "reply": 61448,
+            "next": 46355,
+            "marks": -2408674,
+            "criterion": "Qa=2408&Qo>18068&Qo<18069&Ue!-2408674"
+          },
+          {
+            "reply": 61447,
+            "teleport": 204997889,
+            "cell": 343,
+            "quest": 2408,
+            "completes": 18069,
+            "criterion": "Qa=2408&Qo>18068&Qo<18069"
+          }
+        ]
+      }
+    ],
+    "why": "Akwanokima, the Water Spirit (207620110, the bridge's twin map). 2153: hello (61451) -> 41490 -> 54010 -> 41491 -> 54011 -> 41492 -> 54012 -> 41493 -> 54015 -> 41494 -> 54014 -> 41495 -> 54013 -> 41496 -> 54020 -> 41497 -> 54018 -> 41498 -> 54017 -> 41499 -> 54019 closes 16428; «Dejarte llevar por la magia de las aguas para volver por donde has venido» (61447) returns to the zollos' fields (Dofus pour les noobs («La jetée des enfants perdus»)). INFERRED: reply-to-line pairing follows the message order of the client texts."
+  },
   {
       "npc": 5620,
       "map": 204998403,

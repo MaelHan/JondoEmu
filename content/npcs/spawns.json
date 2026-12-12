@@ -50,6 +50,7 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"npc": 6266, "map": 204997889, "cell": 326, "orientation": 3, "criterion": "(Qa=2408&Qo>18052&Qo>18067&Qo<18068)|(Qa=2408&Qo>18068&Qo<18069)|(Qa=2408&Qo>18069&Qo<18070)"},
     {"npc": 6244, "map": 215221248, "cell": 397, "orientation": 1, "criterion": "Qa=2408&Qo>18051&Qo<18052"},
     {"npc": 6265, "map": 215221248, "cell": 410, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408512&PO!25223"},
     {"npc": 6264, "map": 215221248, "cell": 412, "orientation": 3, "criterion": "Qa=2408&Qo>18050&Qo<18051&Ue=-2408511&Ue!-2408512&PO!25223"},
@@ -10106,7 +10107,7 @@
       "npc": 5623,
       "cell": 300,
       "orientation": 3,
-      "criterion": "Qa=2153&Qo>16427&Qo<16429",
+      "criterion": "(Qa=2153&Qo>16427&Qo<16429)|(Qa=2408&Qo>18068&Qo<18069)",
       "why": "Akwanokima at her place (16428). «La jetée des enfants perdus» (2153), Dofus pour les noobs («La jetée des enfants perdus»). INFERRED cell: a free walkable cell of the map."
     },
     {"map": 182978573, "npc": 4267, "cell": 297, "orientation": 1, "criterion": "Qa=1950&Qo>13637&Qo<13651", "why": "Manale at [-27,27] (1950). Dofus pour les noobs («Du feu de dieu»). INFERRED cell."},
