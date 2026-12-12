@@ -21,6 +21,7 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"objective": 14919, "quest": 2070, "kind": "gather", "item": 289, "criterion": "PB=3&PO=20828", "why": "The ordinary wheat harvest credits the objective once its quest bonus ear has been awarded."},
     {"quest": 2407, "objective": 18152, "kind": "reply", "map": 207624192, "npc": 6110, "replies": [60869], "afterObjectives": [18151]},
     {"quest": 2407, "objective": 18148, "kind": "reply", "map": 207624192, "npc": 5560, "replies": [60882], "afterObjectives": [18147]},
     {"quest": 2407, "objective": 18147, "kind": "reply", "map": 207624192, "npc": 5560, "replies": [60872], "afterObjectives": [18146]},

@@ -50,6 +50,7 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 196871178, "npc": 4881, "cell": 296, "orientation": 3, "criterion": "Sc=945&Qa=2070&Qo>14920&Qo<14921", "why": "The Shokipik appears after the wheat is used on its objective map. Cell inferred."},
     {"map": 196870154, "npc": 4914, "cell": 300, "orientation": 3, "criterion": "Qa=2076&Qo<14965", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},
     {"map": 196871172, "npc": 4916, "cell": 300, "orientation": 3, "criterion": "Qa=2076&Qo<14966", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},
     {"map": 197002246, "npc": 4915, "cell": 299, "orientation": 3, "criterion": "Qa=2076&Qo<14967", "why": "Place the croquant on a walkable cell of its quest objective map. Cell inferred."},

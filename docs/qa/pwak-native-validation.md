@@ -8,5 +8,9 @@ The fork recorded five of the sixteen quests before this pass. The seasonal even
 | 2071 | Accepted from the guard, defeated the Waddict leader in a solo encounter, and reported back. | 721,874 XP, 10,995 kamas, 5 coupons (20917) |
 | 2076 | Accepted from Lilivonne, defeated all three Croquants in distinct solo encounters, and reported back. | 721,874 XP, 10,995 kamas, 3 coupons (20917) |
 | 2067 | Accepted from Apou Lhin, looted all ten pictures in two native fights, and delivered them in the museum. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
+| 2070 | Harvested the rare ear of wheat, used it to lure Shokipik, defeated it, and delivered the chocolate. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
+| 2077 | Looted the proof of combat, gathered the prepared ordinary ingredients, crafted three rations in the vat, delivered a ration to each guard, and reported back. | 1,443,749 XP, 21,990 kamas, 5 coupons (20917) |
 
 The picture fights ran with a temporary loot bonus on the isolated server. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
+
+For 2077, the four ordinary recipe ingredients were prepared on the test character. The fight drop, workshop output, consumption of each ration, and final reward were verified in the client.

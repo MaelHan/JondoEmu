@@ -655,7 +655,7 @@ played through.
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Fleaster Island | `??????????` **50%** | 8/16 |
+| Fleaster Island | `??????????` **63%** | 10/16 |
 | Evil Forest | `██████████` **100%** | 4/4 |
 | Almanax | `░░░░░░░░░░` **1%** | 4/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **48.9%** | **967/1976** |
+| **All quests** | **49.0%** | **969/1976** |
 
 **Pandala Island (12 December 2026): 51/55 (93%).** Quest 2407 (Le Dernier Rempart) was completed in the isolated native client. The rescue of Supahi, Go game, parchment collection and assembly, Shumu's memories, Migi Ude fight, six votes and final hearing were checked. The three fragments dropped in native fights. The isolated test used travel shortcuts, boosted combat equipment, and a loot multiplier. The final dialogue also granted five Flexible Crystals (23903). The quest paid 2,624,999 XP and 43,980 kamas.
 
