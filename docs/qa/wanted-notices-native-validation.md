@@ -15,6 +15,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 
 | Quest | Wanted criminal | Jailer ID | Reward |
 | --- | --- | --- | --- |
+| 1565 | Pantèroz | 2358 | 1,080 Avitons |
 | 1606 | Sicogne | 2358 | 2,040 Avitons |
 | 1622 | Tyranne la Terrible | 2185 | 480 Avitons; reopening the dialogue offered no second payout |
 | 1623 | Naganita | 2185 | 720 Avitons |
@@ -47,4 +48,4 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 64 distinct Wanted Notices so far. The new client evidence covers 31 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 65 distinct Wanted Notices so far. The new client evidence covers 32 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.

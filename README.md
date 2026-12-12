@@ -629,7 +629,7 @@ played through.
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
-| Wanted Notices | `████████░░` **78%** | 64/82 |
+| Wanted Notices | `████████░░` **79%** | 65/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `████████░░` **89%** | 49/55 |
 | Enurado | `██████████` **100%** | 33/33 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **47.8%** | **944/1976** |
+| **All quests** | **47.8%** | **945/1976** |
 
 **Pandala Island (12 December 2026): 49/55 (89%).** Quest 2162 (Si loin, si proches) was completed in the isolated native client. Restored and checked the idol recipe, three Oniyami groups, spring, shrine guardian, library, Grobe quest dialogues, lunar travel, final encounters and Mona's reunion. The test used one previously validated prerequisite fixture, prepared ordinary crafting materials and an isolated combat character. On the mushroom map the fixture kept a single original monster group, and the isolated client filtered immediate idle turn passes. The fight and victory still ran through the native client. The quest paid 4,711,727 XP, 64,560 kamas, 5 Madura Eyes (7403) and 5 Kapokaza (7408).
 
