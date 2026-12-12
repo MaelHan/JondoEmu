@@ -134,6 +134,7 @@ namespace Jondo.Unity.Server.Managers
             long value = condition.Value;
             switch (condition.Code)
             {
+                case "FC": return facts.State == null ? Answer.Unknown : Compare(FleasterHideAndSeek.RetryStatus(facts.State.CharacterId), op, value);
                 case "PL": return facts.State == null ? Answer.Unknown : Compare(facts.State.CharacterLevel, op, value);
                 case "Pm": return Compare(facts.MapId, op, value);
                 case "PB": return Compare(DatabaseManager.SubAreaOfMap(facts.MapId), op, value);
