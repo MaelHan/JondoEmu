@@ -5070,6 +5070,8 @@
     {"npc": 4540, "map": 54168356, "reply": 38925, "criterion": "Qa=2018&Qo<14361&Qo>14360", "solo": false, "monsters": [{"monster": 5363, "grade": 0}, {"monster": 5367, "grade": 0}, {"monster": 5364, "grade": 0}]},
     {"npc": 4541, "map": 54168356, "reply": 38927, "criterion": "Qa=2018&Qo<14361&Qo>14360", "solo": false, "monsters": [{"monster": 5363, "grade": 0}, {"monster": 5367, "grade": 0}, {"monster": 5364, "grade": 0}]},
     {"npc": 4542, "map": 54176048, "reply": 38933, "criterion": "Qa=2018&Qo<14364&Qo>14363", "solo": false, "monsters": [{"monster": 5368, "grade": 0}]},
-    {"npc": 1351, "map": 54166335, "reply": 8055, "criterion": "Qa=634&Qo<3959&Qo>3958", "solo": false, "monsters": [{"monster": 2928, "grade": 0}]}
+    {"npc": 1351, "map": 54166335, "reply": 8055, "criterion": "Qa=634&Qo<3959&Qo>3958", "solo": false, "monsters": [{"monster": 2928, "grade": 0}]},
+    {"npc": 4506, "map": 194775046, "reply": 38752, "criterion": "Qa=2019&Qo<14300&Qo>14299", "solo": true, "monsters": [{"monster": 5327, "grade": 0}, {"monster": 5329, "grade": 0}, {"monster": 5330, "grade": 0}, {"monster": 5331, "grade": 0}, {"monster": 5328, "grade": 0}, {"monster": 5329, "grade": 0}, {"monster": 5330, "grade": 0}, {"monster": 5331, "grade": 0}], "allies": [{"monster": 5317, "grade": 0}, {"monster": 5318, "grade": 0}, {"monster": 5324, "grade": 0}, {"monster": 5325, "grade": 0}, {"monster": 5326, "grade": 0}]},
+    {"npc": 4520, "map": 108922368, "reply": 38765, "criterion": "Qa=2019&Qo<14297&Qo>14296", "solo": true, "monsters": [{"monster": 5323, "grade": 0}], "allies": []}
   ]
 }

@@ -150709,6 +150709,95 @@
   "lines": [
     {"message": 8487, "choices": [{"reply": 8520, "quest": 677, "completes": 4308, "criterion": "Qa=677&Qo<4308&Qo>4307", "params": [[30, 4308]], "next": 8487}, {"reply": 8520, "quest": 677, "completes": 4308, "criterion": "Qa=677&Qo<4308&Qo>4307", "params": [[30, 4308]]}]}
   ]
+},
+    {
+  "npc": 4496,
+  "map": 194905088,
+  "opening": 31843,
+  "lines": [
+    {"message": 31843, "choices": [{"reply": 38534, "next": 31844, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011"}]},
+    {"message": 31844, "choices": [{"reply": 38532, "next": 31845, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011"}]},
+    {"message": 31845, "choices": [{"reply": 38531, "next": 31846, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011"}]},
+    {"message": 31846, "choices": [{"reply": 38530, "next": 31847, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011"}]},
+    {"message": 31847, "choices": [{"reply": 38529, "next": 31848, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011"}]},
+    {"message": 31848, "choices": [{"reply": 38528, "startsQuest": 2011, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011", "params": [[34, 2011]]}]}
+  ]
+},
+    {
+  "npc": 4501,
+  "map": 194775300,
+  "opening": 31864,
+  "lines": [
+    {"message": 31864, "choices": [{"reply": 38556, "quest": 2011, "completes": 14267, "params": [[30, 14267]], "criterion": "Qa=2011&Qo<14267", "next": 31865}, {"reply": 38569, "criterion": "Qa=2011&Qo>14268&Qo<14270&Qf=2019", "next": 31868, "quest": 2011, "completes": 14269, "params": [[30, 14269]]}]},
+    {"message": 31865, "choices": [{"reply": 38558, "quest": 2011, "completes": 14268, "params": [[30, 14268]], "criterion": "Qa=2011&Qo<14268&Qo>14267", "next": 31867}]},
+    {"message": 31867, "choices": [{"reply": 38559, "startsQuest": 2019, "criterion": "Qa=2011&Qo>14268&Qo<14269&Sc=702&Qa!2019&Qf!2019", "params": [[34, 2019]]}]},
+    {"message": 31868, "choices": [{"reply": 38568, "quest": 2011, "completes": 14270, "params": [[30, 14270]], "criterion": "Qa=2011&Qo<14270&Qo>14269", "next": 31869}]},
+    {"message": 31869, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=2011&Qo>14268&Qo<14269&Sc=702&Qa!2019&Qf!2019", "message": 31867}
+  ]
+},
+    {
+  "npc": 4506,
+  "map": 194775046,
+  "opening": 32002,
+  "lines": [
+    {"message": 32002, "choices": [{"reply": 38756, "quest": 2019, "completes": 14293, "params": [[30, 14293]], "criterion": "Qa=2019&Qo<14293&Qo>14292", "next": 32007}, {"reply": 38759, "criterion": "Qa=2019&Qo<14302&Qo>14301", "next": 32008}, {"reply": 38752, "criterion": "Qa=2019&Qo<14300&Qo>14299"}, {"reply": 38751, "next": 32003, "criterion": "Qa=2019&Qo<14291"}]},
+    {"message": 32003, "choices": [{"reply": 38750, "next": 32004, "criterion": "Qa=2019&Qo<14291"}]},
+    {"message": 32004, "choices": [{"reply": 38754, "next": 32005, "criterion": "Qa=2019&Qo<14291"}]},
+    {"message": 32005, "choices": [{"reply": 38753, "next": 32006, "criterion": "Qa=2019&Qo<14291"}]},
+    {"message": 32006, "choices": [{"reply": 38752, "quest": 2019, "completes": 14291, "params": [[30, 14291]], "criterion": "Qa=2019&Qo<14291"}]},
+    {"message": 32007, "choices": []},
+    {"message": 32009, "choices": [{"reply": 38757, "quest": 2019, "completes": 14302, "params": [[30, 14302]], "criterion": "Qa=2019&Qo<14302&Qo>14301"}]},
+    {"message": 32008, "choices": [{"reply": 38758, "criterion": "Qa=2019&Qo<14302&Qo>14301", "next": 32009}]}
+  ]
+},
+    {
+  "npc": 4522,
+  "map": 194775046,
+  "opening": 32025,
+  "lines": [
+    {"message": 32025, "choices": [{"reply": 38772, "criterion": "Qa=2019&Qo<14292&Qo>14291", "next": 32026}]},
+    {"message": 32026, "choices": [{"reply": 38771, "criterion": "Qa=2019&Qo<14292&Qo>14291", "next": 32027}]},
+    {"message": 32027, "choices": [{"reply": 38770, "criterion": "Qa=2019&Qo<14292&Qo>14291", "next": 32028}]},
+    {"message": 32028, "choices": [{"reply": 38769, "quest": 2019, "completes": 14292, "params": [[30, 14292]], "criterion": "Qa=2019&Qo<14292&Qo>14291"}]},
+    {"message": 32023, "choices": [{"reply": 38768, "criterion": "Qa=2019&Qo<14301&Qo>14300", "next": 32024}]},
+    {"message": 32024, "choices": [{"reply": 38767, "quest": 2019, "completes": 14301, "params": [[30, 14301]], "criterion": "Qa=2019&Qo<14301&Qo>14300"}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=2019&Qo<14301&Qo>14300", "message": 32023}
+  ]
+},
+    {
+  "npc": 2003,
+  "map": 108922368,
+  "opening": null,
+  "lines": [
+    {"message": null, "choices": [{"reply": 38773, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32029}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294", "next": 32031}]},
+    {"message": 32029, "choices": [{"reply": 38775, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32030}]},
+    {"message": 32030, "choices": [{"reply": 38774, "quest": 2019, "completes": 14294, "params": [[30, 14294]], "criterion": "Qa=2019&Qo<14294&Qo>14293"}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294&PO>19936,7", "next": 32031}]},
+    {"message": 32031, "choices": [{"reply": 38778, "criterion": "Qa=2019&Qo<14296&Qo>14295", "next": 32032}]},
+    {"message": 32032, "choices": [{"reply": 38777, "criterion": "Qa=2019&Qo>14295&Qo<14299&PO!19937", "gives": 19937, "next": 32033}]},
+    {"message": 32033, "choices": [{"reply": 38776, "criterion": "Qa=2019&Qo<14296&Qo>14295"}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=2019&Qo<14295&Qo>14294&PO>19936,7", "message": 32030},
+    {"criterion": "Qa=2019&Qo>14295&Qo<14299&PO!19937", "message": 32032}
+  ]
+},
+    {
+  "npc": 4520,
+  "map": 108922368,
+  "opening": 32017,
+  "lines": [
+    {"message": 32017, "choices": [{"reply": 38764, "quest": 2019, "completes": 14296, "params": [[30, 14296]], "criterion": "Qa=2019&Qo<14296&Qo>14295", "next": 32018}]},
+    {"message": 32018, "choices": [{"reply": 38763, "criterion": "Qa=2019&Qo<14297&Qo>14296", "next": 32019}]},
+    {"message": 32019, "choices": [{"reply": 38765, "criterion": "Qa=2019&Qo<14297&Qo>14296"}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=2019&Qo<14297&Qo>14296", "message": 32019}
+  ]
 }
   ]
 }

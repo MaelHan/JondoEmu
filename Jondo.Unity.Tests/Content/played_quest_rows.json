@@ -16759,6 +16759,11 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14361,"kind":"beat","map":54168356},
   {"file":"quests/objectives.json","_list":"bindings","quest":2018,"objective":14364,"kind":"beat","map":54176048}
   ],
+  "2019": [
+  {"file":"npcs/dialogues.json","npc":4501,"map":194775300,"line":31867,"reply":38559,"startsQuest":2019},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2019,"objective":14299,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2019,"objective":14300,"kind":"beat","map":194775046}
+  ],
   "2036": [
   {"file":"npcs/dialogues.json","npc":4349,"map":0,"line":31378,"reply":39526},
   {"file":"npcs/dialogues.json","npc":2205,"map":122421248,"line":16694,"reply":39440},

@@ -20554,6 +20554,21 @@
     {"quest": 677, "objective": 4307, "kind": "reply", "map": 54172488, "npc": 1369},
     {"quest": 677, "objective": 4308, "kind": "reply", "map": 60037122, "npc": 1392},
     {"quest": 677, "objective": 4309, "kind": "enter", "map": 54165827, "afterObjectives": [4308]},
-    {"quest": 677, "objective": 4310, "kind": "beat", "map": 54165827, "monster": 2983, "afterObjectives": [4309], "spawns": {"monster": 2983, "count": 1, "attacks": false}}
+    {"quest": 677, "objective": 4310, "kind": "beat", "map": 54165827, "monster": 2983, "afterObjectives": [4309], "spawns": {"monster": 2983, "count": 1, "attacks": false}},
+    {"quest": 2011, "objective": 14267, "kind": "reply", "map": 194775300, "npc": 4501},
+    {"quest": 2011, "objective": 14268, "kind": "reply", "map": 194775300, "npc": 4501},
+    {"quest": 2011, "objective": 14269, "kind": "reply", "map": 194775300, "npc": 4501},
+    {"quest": 2011, "objective": 14270, "kind": "reply", "map": 194775300, "npc": 4501},
+    {"quest": 2019, "objective": 14291, "kind": "reply", "map": 194775046, "npc": 4506},
+    {"quest": 2019, "objective": 14292, "kind": "reply", "map": 194775046, "npc": 4522},
+    {"quest": 2019, "objective": 14293, "kind": "reply", "map": 194775046, "npc": 4506},
+    {"quest": 2019, "objective": 14294, "kind": "reply", "map": 108922368, "npc": 2003},
+    {"quest": 2019, "objective": 14295, "kind": "reply", "map": 108922368, "npc": 2003},
+    {"quest": 2019, "objective": 14296, "kind": "reply", "map": 108922368, "npc": 4520},
+    {"quest": 2019, "objective": 14301, "kind": "reply", "map": 194775046, "npc": 4522},
+    {"quest": 2019, "objective": 14302, "kind": "reply", "map": 194775046, "npc": 4506},
+    {"quest": 2019, "objective": 14298, "kind": "enter", "map": 194775046, "afterObjectives": [14297]},
+    {"quest": 2019, "objective": 14299, "kind": "click", "elements": [{"map": 194775046, "element": 516412}], "afterObjectives": [14298], "requires": [{"item": 19937, "count": 1}], "spends": true, "stayOnMap": true},
+    {"quest": 2019, "objective": 14300, "kind": "beat", "map": 194775046, "monster": 5327, "afterObjectives": [14299]}
   ]
 }
