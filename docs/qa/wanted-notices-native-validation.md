@@ -23,6 +23,7 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 551 | Dremoan | 1281 | 4 Ice Kamas, 1,680 Avitons |
 | 552 | Flasho | 1281 | 4 Ice Kamas and 1,860 Avitons |
 | 553 | Viti Glourson | 1281 | 4 Ice Kamas and 1,860 Avitons |
+| 1291 | le Psikopompe | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1292 | le Chevalier de Glace | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1293 | Culbutœuf | 1999 | 5 Ice Kamas, 2,040 Avitons |
 | 1519 | Aigripoil | 2358 | 1,320 Avitons |
@@ -62,4 +63,4 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1933 | le Fantôme Braïdeur | 3064 | 20 Alitons |
 | 2524 | Ganos | 2358 | 2,040 Avitons |
 
-The project can identify 75 distinct Wanted Notices so far. The new client evidence covers 10 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 76 distinct Wanted Notices so far. The new client evidence covers 11 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
