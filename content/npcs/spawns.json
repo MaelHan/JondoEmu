@@ -50,6 +50,7 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 205261569, "npc": 6116, "cell": 310, "orientation": 5, "criterion": "Qa=2407&Qo>18124&Qo<18153", "why": "G\u00e9n\u00e9ral Kozaru at the [27,-27] pier after finding Supahi's trail. Inferred cell."},
     {"map": 204998144, "npc": 6000, "cell": 367, "orientation": 1, "criterion": "Qa=2160&Qo<18094", "why": "Kwamabie above the bridge at [20,-23], visible until the shaman has heard her warning. Inferred cell."},
     {"npc": 5949, "map": 211293186, "cell": 318, "orientation": 3, "criterion": "(Qa=2406&PL>179&Qa!2408&Qf!2408)|(Qa=2408&Qo<18048)", "why": "Shodowa at the Forbidden Tavern calligraphy workshop. Inferred walkable cell."},
     {"npc": 6110, "map": 207624194, "cell": 329, "orientation": 3, "criterion": "Qa=2406&PL>179&Qa!2407&Qf!2407", "why": "Wulan briefs the player in the Bamboo Palace. Inferred walkable cell."},

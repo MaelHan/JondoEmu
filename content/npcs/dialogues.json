@@ -56,6 +56,7 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 6116, "map": 205261569, "opening": 45753, "openings": [{"message": 45760, "criterion": "Qa=2407&Qo>18126&Qo<18153"}, {"message": 45755, "criterion": "Qa=2407&Qo>18125&Qo<18126"}], "lines": [{"message": 45753, "choices": [{"reply": 60715, "next": 45754, "criterion": "Qa=2407&Qo>18124&Qo<18125"}]}, {"message": 45754, "choices": [{"reply": 60714, "next": 45755, "quest": 2407, "completes": 18125, "criterion": "Qa=2407&Qo>18124&Qo<18125"}]}, {"message": 45755, "choices": [{"reply": 60713, "criterion": "Qa=2407&Qo>18125&Qo<18126"}, {"reply": 60712, "criterion": "Qa=2407&Qo>18125&Qo<18126"}]}, {"message": 45760, "choices": [{"reply": 60718, "next": 45761, "criterion": "Qa=2407&Qo>18126&Qo<18153"}]}, {"message": 45761, "choices": [{"reply": 60716, "quest": 2407, "completes": 18153, "criterion": "Qa=2407&Qo>18126&Qo<18153"}]}]},
     {"npc": 6000, "map": 204998144, "opening": 45902, "openings": [{"message": 45906, "criterion": "Qa=2160&Qo>18093&Qo<18094"}], "lines": [{"message": 45902, "choices": [{"reply": 60902, "next": 45903}]}, {"message": 45903, "choices": [{"reply": 60898, "next": 45904}, {"reply": 60900, "next": 45905}, {"reply": 60903, "next": 45906, "quest": 2160, "completes": 18093, "criterion": "Qa=2160&Qo<18093&PO=7112"}]}, {"message": 45904, "choices": [{"reply": 60897}, {"reply": 60903, "next": 45906, "quest": 2160, "completes": 18093, "criterion": "Qa=2160&Qo<18093&PO=7112"}]}, {"message": 45905, "choices": [{"reply": 60897}]}, {"message": 45906, "choices": [{"reply": 60905, "next": 45907}]}, {"message": 45907, "choices": [{"reply": 60910, "next": 45908}]}, {"message": 45908, "choices": [{"reply": 60909, "next": 45909}]}, {"message": 45909, "choices": [{"reply": 60908, "next": 45910}]}, {"message": 45910, "choices": [{"reply": 60907, "next": 45911}]}, {"message": 45911, "choices": [{"reply": 60906, "marks": -2160093}]}]},
     {
       "npc": 5949,
@@ -58163,7 +58164,7 @@
           "choices": [
             { "reply": 53756, "next": 41287, "quest": 2151, "afterObjective": 16392, "beforeObjective": 16393 },
             { "reply": 53777, "next": 41293, "quest": 2151, "afterObjective": 16402, "beforeObjective": 16403 },
-            { "reply": 60711, "next": 45750, "quest": 2407 },
+            {"reply": 60711, "next": 45750, "quest": 2407, "criterion": "Qa=2407&Qo<18124"},
             { "reply": 53762, "next": 41286 },
             { "reply": 53759, "next": 41285 }
           ]
@@ -58243,7 +58244,7 @@
         {
           "message": 45752,
           "choices": [
-            { "reply": 60708 }
+            {"reply": 60708, "marks": -2407181}
           ]
         }
       ],
