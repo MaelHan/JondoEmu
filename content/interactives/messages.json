@@ -1725,6 +1725,7 @@
     {"map": 110892033, "element": 480588, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
     {"map": 110893569, "element": 480593, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
     {"map": 110893572, "element": 480592, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
-    {"map": 194774018, "element": 516413, "message": 0, "criterion": "Qa=2013&Qo>14329&Qo<14330&PO=19945&PO!19946", "takes": [{"item": 19945, "count": 1}], "gives": [{"item": 19946, "count": 1}]}
+    {"map": 194774018, "element": 516413, "message": 0, "criterion": "Qa=2013&Qo>14329&Qo<14330&PO=19945&PO!19946", "takes": [{"item": 19945, "count": 1}], "gives": [{"item": 19946, "count": 1}]},
+    {"map": 190055682, "element": 520751, "skill": 184, "takes": [{"item": 24053, "count": 1}], "gives": [{"item": 29512, "count": 1}], "criterion": "PO=24053&PO!29512&PT!18646", "what": "Sacred Isle stele: exchange a won Control Pentacle for the native Summon Mastery scroll, which teaches the common spell pair."}
   ]
 }

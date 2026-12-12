@@ -3279,6 +3279,8 @@
     {"map": 183764992, "element": 511622, "cell": 546, "gfx": 3518, "type": -1, "skill": 114, "toMap": 88086290, "toCell": 269, "why": "Feca temple: the second exit arrow leads outside [12,5]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
     {"map": 17048576, "element": 504852, "cell": 456, "gfx": 3507, "type": -1, "skill": 114, "toMap": 185862661, "toCell": 415, "why": "Enutrof temple: the exit arrow leads back outside [-1,-4]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
     {"map": 17048576, "element": 504853, "cell": 469, "gfx": 3507, "type": -1, "skill": 114, "toMap": 185862661, "toCell": 415, "why": "Enutrof temple: the second exit arrow leads back outside [-1,-4]. Route from the native world graph; the arrival is a reconstructed walkable cell."},
-    {"map": 17048584, "element": 504847, "cell": 385, "gfx": 3507, "type": -1, "skill": 114, "toMap": 17048582, "toCell": 311, "why": "Enutrof temple: the basement exit returns beside the stairs. Route from the native world graph; the arrival is a reconstructed walkable cell."}
+    {"map": 17048584, "element": 504847, "cell": 385, "gfx": 3507, "type": -1, "skill": 114, "toMap": 17048582, "toCell": 311, "why": "Enutrof temple: the basement exit returns beside the stairs. Route from the native world graph; the arrival is a reconstructed walkable cell."},
+    {"map": 188744199, "element": 77781, "npc": 4326, "cell": 259, "gfx": 0, "type": -1, "skill": 0, "toMap": 190055682, "toCell": 258, "why": "Abrazelon to the Sacred Isle for the summon mastery trial."},
+    {"map": 190055682, "element": 77766, "npc": 7584, "cell": 256, "gfx": 0, "type": -1, "skill": 0, "toMap": 188744199, "toCell": 272, "why": "Marissa returns the player to Astrub at any stage of the trial."}
   ]
 }
