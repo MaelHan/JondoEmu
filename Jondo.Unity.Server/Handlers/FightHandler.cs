@@ -9015,7 +9015,7 @@ namespace Jondo.Unity.Server.Handlers
                         c.DamageElement, c.Sobre, damageRoll, c.DamageDistance,
                         c.CriticalDamage, c.DamageSpellBonus,
                         fromTurnTrigger: disparador != Managers.EffectEngine.AlLanzar,
-                        turnTrigger: disparador, unshieldedSelfHit: c.UnshieldedSelfHit);
+                        turnTrigger: disparador, ignoreReappliedShield: c.IgnoreReappliedShield);
                     if (c.Sobre.IsAlive && c.Sobre.CurrentHP != lifeBefore)
                         await RefrescarLaVidaAsync(stream, fight, c.Sobre, quienLanza);
                     continue;
@@ -10739,8 +10739,9 @@ namespace Jondo.Unity.Server.Handlers
                                                Fighter target, int sacadoDelDado, int lejosDelCentro,
                                                bool critical, int? capturedSpellBonus = null,
                                                bool fulmina = false, bool fromTurnTrigger = false,
-                                               string turnTrigger = null, bool unshieldedSelfHit = false)
+                                               string turnTrigger = null, bool ignoreReappliedShield = false)
         {
+            Fighter selectedTarget = target;
             // A copy goes at the first point of damage and takes none; a poison, which arrives
             // on a turn trigger, does not count. And the original's copies all go when HE is
             // hit -- and he takes the damage as anybody.
@@ -10843,7 +10844,12 @@ namespace Jondo.Unity.Server.Handlers
             bool deSuVida = (deUnModo && !porPuntos) || Managers.EffectEngine.PegaSegunLoErosionado(efecto.EffectId);
             if (deUnModo)
             {
-                baseDamage = Managers.EffectEngine.BaseDelModo(efecto, sacadoDelDado, caster, target, fight);
+                // Death hooks run before the killing blow is written to the summon's HP.
+                // Its scripted debit reads the life lost at death, including that final blow.
+                baseDamage = ignoreReappliedShield && ReferenceEquals(selectedTarget, target)
+                    && Managers.EffectEngine.IsSummonDeathDebit(efecto, caster, target)
+                    ? (int)((long)caster.MaxHP * sacadoDelDado / 100)
+                    : Managers.EffectEngine.BaseDelModo(efecto, sacadoDelDado, caster, target, fight);
                 Program.LogDebug($"[Fight] Effect {efecto.EffectId} ({Managers.EffectEngine.ModoDe(efecto.EffectId)}) " +
                                  $"hits {baseDamage} with the dice at {sacadoDelDado}.");
             }
@@ -11052,10 +11058,10 @@ namespace Jondo.Unity.Server.Handlers
 
             // INVULNERABLE, now that the blow is worked out (see the state's note above): the
             // damage it would have done is what its "initial damage" triggers read.
-            // The authored self-debit between a state removal and its reapplication must
+            // The authored life debit between a state removal and its reapplication must
             // retain the state at its own row, not the state after the entire nested spell.
             // Never bypass another fighter's immunity, including a redirected blow.
-            if (!fulmina && !(unshieldedSelfHit && ReferenceEquals(caster, target))
+            if (!fulmina && !(ignoreReappliedShield && ReferenceEquals(selectedTarget, target))
                 && Managers.SpellStates.ShieldsFromBlow(target, lejos))
             {
                 await ChallengeWatcher.CountMaxiluboHitAsync(stream, fight, caster, target);

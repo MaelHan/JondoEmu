@@ -665,6 +665,14 @@ played through.
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
 | **All quests** | **48.8%** | **964/1976** |
 
+**Pandala Island candidate validation (12 December 2026): 3 additional native completions.**
+
+- Quest 2408 (Par ce serment s'ecrit le monde) reached the final dragon dialogue and paid 5,249,999 XP, 87,960 kamas, one item 24999 and five items 23824. The run resumed previously played oath checkpoints. The Fire Spirit was tested with an alternate appearance because its regular model was invisible in this client.
+- Quest 2160 (Une bien etrange prophetie) passed the parade fight, the cave with Barnabe, the second fight and the return to Surivitna. It paid 2,624,999 XP, 43,980 kamas and five items 23825. A dock NPC placement was corrected in the candidate. The client used prepared supplies, fast travel and boosted characteristics.
+- Quest 2406 (Quand l'eveil n'est qu'un songe) closed after its three quest requirements and the return to Draconiros. It paid 1,312,499 XP, 21,990 kamas and five items 23902.
+
+The table above tracks the published quest content. These three candidate completions were verified with checkpointed native runs and the candidate content is pending integration.
+
 **Pandala Island (12 December 2026): 51/55 (93%).** Quest 2407 (Le Dernier Rempart) was completed in the isolated native client. The rescue of Supahi, Go game, parchment collection and assembly, Shumu's memories, Migi Ude fight, six votes and final hearing were checked. The three fragments dropped in native fights. The isolated test used travel shortcuts, boosted combat equipment, and a loot multiplier. The final dialogue also granted five Flexible Crystals (23903). The quest paid 2,624,999 XP and 43,980 kamas.
 
 **Pandala Island (12 December 2026): 50/55 (91%).** Quest 2202 (En ce jardin qui nous unit) was completed in the isolated native client. The native client verified the temple and ritual, both Dofus in the garden, the apparition's solo encounter, and the final dialogue. The reflection summoned twenty breaths. An earlier defeat granted no quest credit and a real victory required a uniform color. The isolated retest resumed the previously played ritual checkpoint, used fast travel and filtered background idle turn passes. The quest paid 2,624,999 XP and 43,980 kamas. The Dofus Tacheté was claimed from achievement 3082.
