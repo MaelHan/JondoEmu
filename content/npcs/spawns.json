@@ -15855,6 +15855,9 @@
       "orientation": 1,
       "why": "Quest2479 authored phase override of derived Nascherite6922 at its preserved cell384. Before acceptance only native intro template6843 is present; after acceptance6922 takes over. Native giver templates and future2479/2480 states retained. Prepared2478 scene on226494977 is untouched.",
       "criterion": "Qa=2479|Qf=2479|Qa=2480|Qf=2480"
-    }
+    },
+    {"npc": 1279, "map": 54163769, "cell": 313, "orientation": 1, "criterion": "Qa=583|(Qf=581&Qf=582&Sc=703)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1273, "map": 54165815, "cell": 261, "orientation": 1, "criterion": "Qa=583&Qo>7148", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1300, "map": 54165815, "cell": 277, "orientation": 1, "criterion": "Qa=583&Qo>7148", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }

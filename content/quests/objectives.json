@@ -20315,6 +20315,13 @@
     {"quest": 1311, "objective": 7172, "kind": "beat", "monster": 3397, "fightMaps": [109576707], "why": "The repeat must be won in this dungeon boss encounter."},
     {"quest": 630, "objective": 3995, "kind": "enter", "map": 112204547, "afterObjectives": [3994], "why": "The Count Harebourg wanted notice credits the post-boss exit room after the dungeon victory, before reporting to Baron d'Ouillard."},
     {"quest": 1315, "objective": 7176, "kind": "beat", "monster": 3416, "fightMaps": [112203523], "why": "The repeat must be won in this dungeon boss encounter."},
-    {"quest": 656, "objective": 4016, "kind": "reply", "npc": 1365, "map": 54791183, "replies": [8172], "afterElement": -6564016}
+    {"quest": 656, "objective": 4016, "kind": "reply", "npc": 1365, "map": 54791183, "replies": [8172], "afterElement": -6564016},
+    {"quest": 583, "objective": 7148, "kind": "click", "elements": [{"map": 54166331, "element": 480512}], "anyOrder": true, "stayOnMap": true, "onlyGives": true, "gives": [{"item": 13963, "count": 1}], "criterion": "PO!13963&PO!13964", "why": "Collect frozen fur at the lakeside quest prop. Its handover to Mac completes the journal objective."},
+    {"quest": 583, "objective": 7142, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 583, "objective": 7143, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 583, "objective": 7144, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 583, "objective": 7145, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 583, "objective": 7146, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."},
+    {"quest": 583, "objective": 7147, "kind": "order", "anyOrder": true, "why": "The suit materials can be gathered in any order before the handover to Mac."}
   ]
 }

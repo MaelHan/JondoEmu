@@ -87796,6 +87796,7 @@
         {
           "message": 7828,
           "choices": [
+            {"reply": 16527, "next": 14212, "quest": 583, "completes": 7149, "params": [[30, 7149]], "criterion": "Qa=583&Qo>7148&Qo<7149&PO=13966"},
             { "reply": 7844, "quest": 591, "completes": 3759, "params": [[30, 3759]], "next": 7829, "criterion": "Qa=591&Qo=3759" },
             { "reply": 7864, "next": 51004, "criterion": "PL>109&Qf=577&Qa!578&Qf!578" },
             { "reply": 7866, "criterion": "Qa=578&Qo=3782" },
@@ -87833,7 +87834,8 @@
           "choices": [
             { "reply": 68339, "startsQuest": 579, "params": [[34, 579]] }
           ]
-        }
+        },
+        {"message": 14212, "choices": []}
       ],
       "why": "Mel at the Mansot dungeon entrance [-64,-55] (Dofus pour les noobs («Les chasseurs»)): «¿Sabes algo de Gerard, el cazador?» (7844) closes 3759; he left for the cavern (7829). INFERRED order of the replies: the client carries sentences and answers but not which go together. 578/628/629 (Dofus pour les noobs «La pêche à Mel», «Mel odieuse», «Mel au drame»): «Parlez à Mel pour lancer la quête... combattre un groupe de mansots... retournez voir Mel et annoncez lui la mort»; finishing one starts the next («la quête se lance automatiquement»), the last starts 579 on the step dialog 7853. Start replies 7864 (offer help) then 68332/68335/68337, fights 7866/7868/7870, reports 68336/68338/7871. INFERRED order of the replies."
     },
@@ -147082,6 +147084,38 @@
           "message": 52225
         }
       ]
-    }
+    },
+    {
+  "npc": 1279,
+  "map": 54163769,
+  "opening": 7872,
+  "lines": [
+    {"message": 7872, "choices": [{"reply": 16505, "next": 14185, "criterion": "Qf=581&Qf=582&Sc=703&Qa!583&Qf!583"}, {"reply": 16507, "next": 14187, "quest": 583, "criterion": "Qa=583&Qo<7142&PO=13962&PO=13963", "takesAll": [13951, 13953, 13955, 13957, 13959], "takesCount": 4, "completesAll": [7142, 7143, 7144, 7145, 7146]}, {"reply": 7884, "quest": 600, "completes": 3798, "params": [[30, 3798]], "next": 7873, "holds": 11269}, {"reply": 8202, "quest": 663, "completes": 4046, "params": [[30, 4046]], "next": 8194, "holds": 11542}, {"reply": 7846}, {"reply": 7903, "next": 7887, "criterion": "PL>59&Qf=581&Qa!582&Qf!582"}, {"reply": 7915, "next": 7897, "quest": 582, "completes": 3825, "params": [[30, 3825]], "criterion": "Qa=582&Qo>3824&Qo<3825"}, {"reply": 7917, "next": 7899, "quest": 582, "completes": 3827, "params": [[30, 3827]], "criterion": "Qa=582&Qo>3826&Qo<3827"}]},
+    {"message": 7873, "choices": []},
+    {"message": 8194, "choices": []},
+    {"message": 7887, "choices": [{"reply": 7904, "startsQuest": 582, "params": [[34, 582]]}]},
+    {"message": 7897, "choices": []},
+    {"message": 7899, "choices": []},
+    {"message": 14185, "choices": [{"reply": 16504, "next": 14186, "criterion": "Qf=581&Qf=582&Sc=703&Qa!583&Qf!583"}, {"reply": 16503}]},
+    {"message": 14186, "choices": [{"reply": 16502, "startsQuest": 583, "criterion": "Qf=581&Qf=582&Sc=703&Qa!583&Qf!583", "params": [[34, 583]]}]},
+    {"message": 14187, "choices": [{"reply": 16506, "next": 14188, "quest": 583, "criterion": "Qa=583&Qo>7146&Qo<7147&PO=13962&PO=13963", "takes": 13962, "takesAll": [13963], "completesAll": [7147, 7148], "gives": 13966}]},
+    {"message": 14188, "choices": []}
+  ],
+  "why": "Mac Friguer, the handyman of the ice village, map 54163769 [-60,-57] (objective 3798): «Manitas genial» (600, «Bricoleur de génie»): «Toma: goma de mascar.» (7884) hands the chewing gum (11269, which starts the quest by its item effect 34) over, 3798; his thanks are 7873 (the gum for the snow thruster, the drill's steering box and the thermostat). The quest's reward is the item 18652. «Envío» (663): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8202 (4046) and his thanks (8194) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» «La fonte des glaces» (582): «Vengo de parte de Aurora Boreal» (7903) -> 7887 (ask the mayor), «Vale» (7904) starts it; after Valy's prototypes the talk 7897 (30 vaccine doses to fetch from Albert Pess), then the doses (7917, 7899). INFERRED reply 7915 for the middle talk (the only free reply of his list).",
+  "openings": [
+    {"criterion": "Qa=583&Qo>7146&Qo<7147", "message": 14187}
+  ]
+},
+    {
+  "npc": 1300,
+  "map": 54165815,
+  "opening": 14803,
+  "lines": [
+    {"message": 14803, "choices": [{"reply": 17340, "next": 14804, "quest": 583}]},
+    {"message": 14804, "choices": [{"reply": 17339, "next": 14806, "quest": 583, "completes": 7150, "params": [[30, 7150]]}, {"reply": 17335, "next": 14805}]},
+    {"message": 14805, "choices": []},
+    {"message": 14806, "choices": []}
+  ]
+}
   ]
 }
