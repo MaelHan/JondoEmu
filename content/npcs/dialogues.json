@@ -98392,7 +98392,8 @@
           "choices": [
             { "reply": 7920, "next": 7902, "criterion": "Pm=54161741&Qa=592&Qo>3828&Qo<3932&PO!34132" },
             { "reply": 8015, "quest": 592, "completes": 3932, "params": [[30, 3932]], "holds": 34132, "next": 8020, "criterion": "Pm=54162771&Qa=592&Qo=3932&Ue=-592001" },
-            { "reply": 8017, "quest": 592, "completes": 3830, "teleport": 59244544, "mutation": 11404, "criterion": "Pm=54162771&Qa=592&Qo>3932&Qo<3831" },
+            { "reply": 8017, "quest": 592, "completes": 3830, "teleport": 59244544, "mutation": 11404, "criterion": "Pm=54162771&Qa=592&Qo>3932&Qo<3830&Qo<3831" },
+            { "reply": 8017, "teleport": 59244544, "mutation": 11404, "criterion": "Pm=54162771&Qa=592&Qo>3932&Qo>3830&Qo<3831" },
             { "reply": 8019, "quest": 592, "completes": 3832, "params": [[30, 3832]], "next": 8021, "criterion": "Pm=54162771&Qa=592&Qo>3831&Qo=3832" }
           ]
         },
@@ -98406,7 +98407,8 @@
         {
           "message": 8020,
           "choices": [
-            { "reply": 8017, "quest": 592, "completes": 3830, "teleport": 59244544, "mutation": 11404, "criterion": "Qa=592&Qo>3932&Qo<3831" },
+            { "reply": 8017, "quest": 592, "completes": 3830, "teleport": 59244544, "mutation": 11404, "criterion": "Qa=592&Qo>3932&Qo<3830&Qo<3831" },
+            { "reply": 8017, "teleport": 59244544, "mutation": 11404, "criterion": "Qa=592&Qo>3932&Qo>3830&Qo<3831" },
             { "reply": 8016 }
           ]
         },
