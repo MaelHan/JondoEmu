@@ -28,7 +28,7 @@
     {"quest": 2157, "objective": 16636, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
     {"quest": 2157, "objective": 16637, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
     {"quest": 2157, "objective": 16638, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
-    {"quest": 2157, "objective": 16639, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
+    {"quest": 2157, "objective": 16639, "kind": "click", "anyOrder": true, "afterObjectives": [16630], "onlyGives": true, "spends": true, "elements": [{"map": 205261057, "element": 519622}], "criterion": "Qa=2157&Qo>16630&PO=23317&Qo<16639&Ue!-215716639", "stayOnMap": true, "requires": [{"item": 23334, "count": 1}], "useMarks": -215716639, "showsNpc": 5742},
     {"quest": 2157, "objective": 16640, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
     {"quest": 2157, "objective": 16641, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
     {"quest": 2157, "objective": 16642, "kind": "order", "anyOrder": true, "afterObjectives": [16630]},
