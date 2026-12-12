@@ -21,6 +21,13 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2162, "objective": 16859, "kind": "click", "afterObjectives": [16858], "mapCleared": true, "elements": [{"map": 206833667, "element": 520366}], "requires": [{"item": 23606, "count": 1}]},
+    {"quest": 2162, "objective": 16860, "kind": "beat", "afterObjectives": [16859], "map": 209456136, "monster": 6448},
+    {"quest": 2162, "objective": 16861, "kind": "enter", "afterObjectives": [16860], "map": 209457160, "requires": [{"item": 23606, "count": 1}]},
+    {"quest": 2162, "objective": 16862, "kind": "reply", "afterObjectives": [16861], "map": 209457160, "npc": 5855},
+    {"quest": 2162, "objective": 16863, "kind": "beat", "afterObjectives": [16862], "map": 209457160, "monster": 6450},
+    {"quest": 2162, "objective": 16864, "kind": "reply", "afterObjectives": [16863], "map": 209457160, "npc": 5702},
+    {"quest": 2162, "objective": 16865, "kind": "reply", "afterObjectives": [16864], "map": 207093760, "npc": 5702},
     {"quest": 2162, "objective": 16856, "kind": "reply", "map": 209453058, "npc": 5841, "afterObjectives": [16855]},
     {"quest": 2162, "objective": 16857, "kind": "reply", "map": 207095299, "npc": 5919, "afterObjectives": [16856]},
     {"quest": 2162, "objective": 16858, "kind": "reply", "map": 207094274, "npc": 5869, "afterObjectives": [16857]},

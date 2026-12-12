@@ -175,6 +175,7 @@
     "client's dungeon data gives as the lair's entrance cell, which this client's map does not walk."
   ],
   "passages": [
+    {"map": 206833667, "element": 520366, "cell": 400, "gfx": 301962, "type": 0, "skill": 114, "toMap": 209456136, "toCell": 428, "criterion": "Qa=2162&Qo>16859&PO=23606", "refusal": 1271},
     {"map": 209458182, "element": 520117, "cell": 311, "gfx": 38351, "type": -1, "skill": 114, "toMap": 207623172, "toCell": 145},
     {"map": 211291136, "element": 520857, "cell": 217, "gfx": 67534, "type": 0, "skill": 114, "toMap": 211290112, "toCell": 282},
     {"map": 210764546, "element": 520628, "cell": 286, "gfx": 303480, "type": 0, "skill": 114, "toMap": 211295238, "toCell": 493, "criterion": "PO=23904"},
