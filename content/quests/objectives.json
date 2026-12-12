@@ -21,6 +21,16 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2205, "objective": 17146, "kind": "reply", "map": 211295232, "npc": 6081, "afterObjectives": [17145]},
+    {"quest": 2205, "objective": 17151, "kind": "talk", "map": 211294214, "npc": 6098, "afterObjectives": [17150]},
+    {"quest": 2205, "objective": 17153, "kind": "click", "elements": [{"map": 211294214, "element": 520763}], "afterObjectives": [17152], "stayOnMap": true, "gives": [{"item": 24060, "count": 1}]},
+    {"quest": 2205, "objective": 17154, "kind": "reply", "map": 211295232, "npc": 6081, "afterObjectives": [17153]},
+    {"quest": 2205, "objective": 17158, "kind": "talk", "map": 210766086, "npc": 6100, "afterObjectives": [17157]},
+    {"quest": 2205, "objective": 17159, "kind": "reply", "map": 210766086, "npc": 6100, "afterObjectives": [17158]},
+    {"quest": 2205, "objective": 17160, "kind": "reply", "map": 210766086, "npc": 6100, "afterObjectives": [17159]},
+    {"quest": 2205, "objective": 17161, "kind": "reply", "map": 211295232, "npc": 6081, "afterObjectives": [17160]},
+    {"quest": 2205, "objective": 17163, "kind": "beat", "map": 211295232, "monster": 6540, "afterObjectives": [17162]},
+    {"quest": 2205, "objective": 17164, "kind": "reply", "map": 211295232, "npc": 5994, "afterObjectives": [17163]},
     {"quest": 2205, "objective": 17136, "kind": "talk", "map": 211295232, "npc": 6081},
     {"quest": 2205, "objective": 17140, "kind": "beat", "monsters": [6586, 6587, 6588], "map": 206176773, "afterObjectives": [17139]},
     {"quest": 2205, "objective": 17141, "kind": "reply", "map": 211295232, "npc": 6081, "afterObjectives": [17140]},

@@ -6,6 +6,7 @@
     "  { map, element, gfx, type, skills, why }"
   ],
   "stations": [
+    {"map": 211294210, "element": 520772, "gfx": 303559, "type": 298, "skills": [394]},
     {
       "map": 211295234,
       "element": 520706,
