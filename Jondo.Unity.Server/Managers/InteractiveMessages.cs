@@ -71,6 +71,9 @@ namespace Jondo.Unity.Server.Managers
             /// <summary>Seconds before a capped resource can be collected again; zero retains the one-time rule.</summary>
             public int RespawnSeconds { get; init; }
 
+            /// <summary>Kamas required to receive the hand-out. Zero means free.</summary>
+            public long KamasCost { get; init; }
+
             /// <summary>
             /// The interactive type it is declared with («type»), the client's name for it on hover;
             /// zero for the quest default: the Xelorium's «Clock That's 7 Minutes Fast» (249).
@@ -179,6 +182,7 @@ namespace Jondo.Unity.Server.Managers
                         Takes = Gifts(row, "takes"),
                         UpTo = Caps(row),
                         RespawnSeconds = Math.Max(0, (int)Number(row, "respawnSeconds")),
+                        KamasCost = Math.Max(0, Number(row, "kamasCost")),
                         Cases = cases,
                         Type = (int)Number(row, "type"),
                         Criterion = row.TryGetProperty("criterion", out var criterion)

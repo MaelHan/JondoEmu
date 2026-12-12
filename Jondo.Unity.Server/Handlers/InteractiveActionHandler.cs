@@ -386,6 +386,11 @@ namespace Jondo.Unity.Server.Handlers
             }
             var gifts = InteractiveMessages.HandOut(said, Equipment.HowMany);
             if (gifts.Length == 0) return;
+            if (session.State.Kamas < said.KamasCost)
+            {
+                await session.SendAsync(new TextInformationEvent(TextInformationType.TextInformationError, InfoMessages.NotEnoughKamas, []));
+                return;
+            }
 
             // A handcrafted quest recipe is a genuine trade: no ingredient is spent unless
             // the resulting item can be given, and every ingredient is available at once.
@@ -402,6 +407,7 @@ namespace Jondo.Unity.Server.Handlers
             foreach (var (ingredient, quantity) in said.Takes)
                 if (!await Equipment.TakeAsync(session, ingredient, quantity)) return;
 
+            bool handedOut = false;
             foreach (var (item, count) in gifts)
             {
                 // a roleplay buff goes on as the official server put it on (Sufokia's 538581: iqx «Desarranjo
@@ -409,6 +415,13 @@ namespace Jondo.Unity.Server.Handlers
                 if (!await QuestFollowers.GiveAsync(session.Stream, item, count)) continue;
                 await session.SendAsync(InfoMessages.ItemChange(InfoMessages.ItemGained, count, item));
                 Console.WriteLine($"[InteractiveMessages] Element {elementId} on {mapId} gives {count}x{item}.");
+                handedOut = true;
+            }
+            if (handedOut && said.KamasCost > 0)
+            {
+                session.State.Kamas -= said.KamasCost;
+                CharacterRewards.Save();
+                await session.SendAsync(new KamasUpdateEvent(session.State.Kamas));
             }
         }
 
