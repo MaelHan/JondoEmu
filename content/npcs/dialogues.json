@@ -98760,8 +98760,51 @@
       "npc": 2633,
       "map": 0,
       "opening": 19055,
+      "openings": [
+        {"message": 19036, "criterion": "Qa=1570&Qo>9087&Qo<9088&(POE15681|POE15682|POE15683)"},
+        {"message": 19039, "criterion": "Qa=1570&Qo>9087&Qo<9088&PO!15681&PO!15682&PO!15683"},
+        {"message": 19035, "criterion": "Qa=1570&Qo>9086&Qo<9088&(POE15681|POE15682|POE15683)"},
+        {"message": 19061, "criterion": "Qa=1570&Qo>9085&Qo<9088&PO!15678&PO!15679&PO!15680&PO!15681&PO!15682&PO!15683"}
+      ],
       "lines": [
-        {"message": 19055, "choices": [{"reply": 35777, "next": 29771, "quest": 1947, "afterObjective": 13567, "beforeObjective": 13568}, {"reply": 22743, "next": 19075, "quest": 1569, "afterObjective": 9074, "beforeObjective": 9075}, {"reply": 22744, "next": 19078, "holds": 15671, "afterObjective": 9078, "beforeObjective": 9079, "gives": 15672, "givesCount": 1, "quest": 1569, "completes": 9079, "params": [[30, 9079]]}]},
+        {"message": 19055, "choices": [
+          {"reply": 35777, "next": 29771, "quest": 1947, "afterObjective": 13567, "beforeObjective": 13568},
+          {"reply": 22743, "next": 19075, "quest": 1569, "afterObjective": 9074, "beforeObjective": 9075},
+          {"reply": 22744, "next": 19078, "holds": 15671, "afterObjective": 9078, "beforeObjective": 9079, "gives": 15672, "givesCount": 1, "quest": 1569, "completes": 9079, "params": [[30, 9079]]},
+          {"reply": 22712, "next": 19045, "canStart": 1570},
+          {"reply": 22714, "next": 19058, "quest": 1570, "beforeObjective": 9085},
+          {"reply": 22717, "next": 19059, "quest": 1570, "completesAll": [9082, 9083, 9084, 9085], "criterion": "Qo<9085&PO>15673,4&PO>15674,4&PO>15676,4&PO>15675,4"},
+          {"reply": 22701, "next": 19047, "quest": 1570, "afterQuest": true}
+        ]},
+        {"message": 19045, "choices": [{"reply": 22711, "next": 19056, "canStart": 1570}]},
+        {"message": 19056, "choices": [{"reply": 22710, "next": 19057, "canStart": 1570}]},
+        {"message": 19057, "choices": [{"reply": 22709, "startsQuest": 1570, "canStart": 1570, "gives": 15677, "params": [[34, 1570]]}]},
+        {"message": 19058, "choices": [
+          {"reply": 22713},
+          {"reply": 22717, "next": 19059, "quest": 1570, "completesAll": [9082, 9083, 9084, 9085], "criterion": "Qo<9085&PO>15673,4&PO>15674,4&PO>15676,4&PO>15675,4"}
+        ]},
+        {"message": 19059, "choices": [{"reply": 22716, "next": 19060}]},
+        {"message": 19060, "choices": [{"reply": 22718, "quest": 1570, "givesOneOf": [15678, 15679, 15680], "takes": 15677, "criterion": "Qo>9085&Qo<9086&PO!15678&PO!15679&PO!15680"}]},
+        {"message": 19061, "choices": [
+          {"reply": 22720, "next": 19062, "holds": 15677},
+          {"reply": 22719, "next": 19062, "takes": 15684, "givesOneOf": [15678, 15679, 15680], "criterion": "PO!15677&PO!15678&PO!15679&PO!15680"}
+        ]},
+        {"message": 19062, "choices": [{"reply": 22715, "givesOneOf": [15678, 15679, 15680], "takes": 15677, "criterion": "PO!15678&PO!15679&PO!15680"}]},
+        {"message": 19035, "choices": [{"reply": 22690, "next": 19036, "quest": 1570, "completes": 9087, "params": [[30, 9087]], "criterion": "POE15681|POE15682|POE15683"}]},
+        {"message": 19036, "choices": [{"reply": 22689, "next": 19037}]},
+        {"message": 19037, "choices": [{"reply": 22688, "next": 19038}]},
+        {"message": 19038, "choices": [{"reply": 22687, "next": 19039, "takes": 15681, "criterion": "POE15681"}, {"reply": 22687, "next": 19039, "takes": 15682, "criterion": "POE15682"}, {"reply": 22687, "next": 19039, "takes": 15683, "criterion": "POE15683"}]},
+        {"message": 19039, "choices": [{"reply": 22686, "next": 19040}]},
+        {"message": 19040, "choices": [{"reply": 22685, "quest": 1570, "completes": 9088, "params": [[30, 9088]], "next": 19041}]},
+        {"message": 19041, "choices": []},
+        {"message": 19047, "choices": [
+          {"reply": 22703, "takes": 15687, "gives": 15678, "next": 19048, "criterion": "PO!15678&PO!15679&PO!15680"},
+          {"reply": 22705, "takes": 15686, "gives": 15679, "next": 19049, "criterion": "PO!15678&PO!15679&PO!15680"},
+          {"reply": 22707, "takes": 15685, "gives": 15680, "next": 19050, "criterion": "PO!15678&PO!15679&PO!15680"}
+        ]},
+        {"message": 19048, "choices": []},
+        {"message": 19049, "choices": []},
+        {"message": 19050, "choices": []},
         {
           "message": 29771,
           "choices": [
@@ -98779,8 +98822,23 @@
         {"message": 19077, "choices": []},
         {"message": 19078, "choices": []}
       ],
-      "why": "Ninae Charpe at [-84,-60] (1947, 13568): the krobes in the Silent Wrecks. INFERRED: the opening line 19055 and the reply order. Dofus pour les noobs («Krobe en bourg»)."
+      "why": "Ninae Charpe at [-84,-60] (1947, 13568): the krobes in the Silent Wrecks. Quest 1570: Ninae supplies the sampler, takes five samples of each kind, and offers one of the three experimental solutions. She reverses the transformation when the player returns. Reply pairing and solution selection were inferred from the client templates and the Ponctions létales walkthrough."
     },
+    {"npc": 2642, "map": 140510469, "opening": 19063, "lines": [{"message": 19063, "choices": [
+      {"reply": 22721, "quest": 1570, "completes": 9086, "params": [[30, 9086]], "takes": 15678, "gives": 15681, "criterion": "Pn!26"},
+      {"reply": 22721, "quest": 1570, "afterObjective": 9086, "beforeObjective": 9087, "takes": 15678, "gives": 15681, "criterion": "Pn!26"},
+      {"reply": 22721, "quest": 1570, "afterQuest": true, "takes": 15678, "gives": 15681, "criterion": "Pn!26"}
+    ]}]},
+    {"npc": 2643, "map": 140510467, "opening": 19064, "lines": [{"message": 19064, "choices": [
+      {"reply": 22722, "quest": 1570, "completes": 9086, "params": [[30, 9086]], "takes": 15679, "gives": 15682, "criterion": "Pn!26"},
+      {"reply": 22722, "quest": 1570, "afterObjective": 9086, "beforeObjective": 9087, "takes": 15679, "gives": 15682, "criterion": "Pn!26"},
+      {"reply": 22722, "quest": 1570, "afterQuest": true, "takes": 15679, "gives": 15682, "criterion": "Pn!26"}
+    ]}]},
+    {"npc": 2644, "map": 140510465, "opening": 19065, "lines": [{"message": 19065, "choices": [
+      {"reply": 22723, "quest": 1570, "completes": 9086, "params": [[30, 9086]], "takes": 15680, "gives": 15683, "criterion": "Pn!26"},
+      {"reply": 22723, "quest": 1570, "afterObjective": 9086, "beforeObjective": 9087, "takes": 15680, "gives": 15683, "criterion": "Pn!26"},
+      {"reply": 22723, "quest": 1570, "afterQuest": true, "takes": 15680, "gives": 15683, "criterion": "Pn!26"}
+    ]}]},
   {
       "npc": 4309,
       "map": 0,

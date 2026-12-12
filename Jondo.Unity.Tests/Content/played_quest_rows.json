@@ -9484,6 +9484,11 @@
   {"file":"quests/objectives.json","objective":9077,"quest":1569,"kind":"click","_list":"bindings"},
   {"file":"quests/objectives.json","objective":9076,"quest":1569,"kind":"click","_list":"bindings"}
   ],
+  "1570": [
+  {"file":"npcs/dialogues.json","npc":2633,"map":0,"line":19040,"reply":22685,"completes":9088},
+  {"file":"npcs/dialogues.json","npc":2644,"map":140510465,"line":19065,"reply":22723,"completes":9086,"gives":15683},
+  {"file":"npcs/spawns.json","npc":2644,"map":140510465,"cell":301,"_list":"spawns"}
+  ],
   "1571": [
   {"file":"npcs/dialogues.json","npc":37,"map":0,"line":81,"reply":22894},
   {"file":"npcs/dialogues.json","npc":37,"map":0,"line":19209,"reply":22895},
