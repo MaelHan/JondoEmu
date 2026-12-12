@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `██████████` **100%** | 82/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `█████████░` **93%** | 51/55 |
+| Pandala Island | `█████████░` **96%** | 53/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,15 +663,15 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **48.8%** | **964/1976** |
+| **All quests** | **48.9%** | **967/1976** |
 
-**Pandala Island candidate validation (12 December 2026): 3 additional native completions.**
+**Pandala Island (12 December 2026): 53/55 (96%).** Quest 2406 (Quand l’éveil n’est qu’un songe) closed after its three quest requirements and the return to Draconiros. It paid 1,312,499 XP, 21,990 kamas and five items 23902.
 
-- Quest 2408 (Par ce serment s'ecrit le monde) reached the final dragon dialogue and paid 5,249,999 XP, 87,960 kamas, one item 24999 and five items 23824. The run resumed previously played oath checkpoints. The Fire Spirit was tested with an alternate appearance because its regular model was invisible in this client.
-- Quest 2160 (Une bien etrange prophetie) passed the parade fight, the cave with Barnabe, the second fight and the return to Surivitna. It paid 2,624,999 XP, 43,980 kamas and five items 23825. A dock NPC placement was corrected in the candidate. The client used prepared supplies, fast travel and boosted characteristics.
-- Quest 2406 (Quand l'eveil n'est qu'un songe) closed after its three quest requirements and the return to Draconiros. It paid 1,312,499 XP, 21,990 kamas and five items 23902.
+**Pandala Island (12 December 2026): 52/55 (95%).** Quest 2160 (Une bien étrange prophétie) passed the parade fight, the cave with Barnabé, the second fight and the return to Surivitna. It paid 2,624,999 XP, 43,980 kamas and five items 23825. The native run used prepared supplies, fast travel and boosted characteristics.
 
-The table above tracks the published quest content. These three candidate completions were verified with checkpointed native runs and the candidate content is pending integration.
+**Pandala Island (12 December 2026): 51/55 (93%).** Quest 2408 (Par ce serment s’écrit le monde) reached the final dragon dialogue and paid 5,249,999 XP, 87,960 kamas, one item 24999 and five items 23824. The run resumed previously played oath checkpoints. The Fire Spirit uses a temporary visible appearance while its original model is unavailable in this client.
+
+The three completions and all item grants persisted across a restart. The Pandala count was reconciled against the 55 native quest IDs. The upstream table reported 30 at the starting point, with 29 individual Pandala IDs in its ledger. Présence d’esprits (2157) and the haiku quest (2203) still require complete native coverage.
 
 **Pandala Island (12 December 2026): 51/55 (93%).** Quest 2407 (Le Dernier Rempart) was completed in the isolated native client. The rescue of Supahi, Go game, parchment collection and assembly, Shumu's memories, Migi Ude fight, six votes and final hearing were checked. The three fragments dropped in native fights. The isolated test used travel shortcuts, boosted combat equipment, and a loot multiplier. The final dialogue also granted five Flexible Crystals (23903). The quest paid 2,624,999 XP and 43,980 kamas.
 
