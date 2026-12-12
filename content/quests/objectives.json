@@ -20600,6 +20600,22 @@
     {"quest": 1331, "objective": 7395, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1291", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
     {"quest": 1331, "objective": 7396, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1292", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
     {"quest": 1331, "objective": 7397, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1293", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
-    {"quest": 1331, "objective": 7398, "kind": "objectives", "anyOrder": true, "criterion": "Qf=630", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."}
+    {"quest": 1331, "objective": 7398, "kind": "objectives", "anyOrder": true, "criterion": "Qf=630", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 2011, "objective": 14272, "kind": "reply", "npc": 4507, "map": 194778112},
+    {"quest": 2011, "objective": 14273, "kind": "reply", "npc": 4507, "map": 194778112},
+    {"quest": 2011, "objective": 14274, "kind": "reply", "npc": 4496, "map": 194905088},
+    {"quest": 2011, "objective": 14383, "kind": "reply", "npc": 1901, "map": 103548416},
+    {"quest": 2011, "objective": 14275, "kind": "reply", "npc": 3923, "map": 173015560},
+    {"quest": 2011, "objective": 14276, "kind": "reply", "npc": 4443, "map": 192414726},
+    {"quest": 2011, "objective": 14277, "kind": "reply", "npc": 4310, "map": 192415748},
+    {"quest": 2011, "objective": 14279, "kind": "reply", "npc": 4310, "map": 192415748},
+    {"quest": 2011, "objective": 14280, "kind": "reply", "npc": 4378, "map": 191102976},
+    {"quest": 2011, "objective": 14281, "kind": "reply", "npc": 4378, "map": 191102976},
+    {"quest": 2011, "objective": 14278, "kind": "read", "elements": [{"map": 192414724, "element": 516373}], "afterObjectives": [14277]},
+    {"quest": 2011, "objective": 14384, "kind": "read", "elements": [{"map": 192414724, "element": 516374}], "afterObjectives": [14277]},
+    {"quest": 2011, "objective": 14282, "kind": "beat", "map": 183768070, "monster": 5320, "afterObjectives": [14281]},
+    {"quest": 2011, "objective": 14385, "kind": "read", "item": 19989, "afterObjectives": [14282]},
+    {"quest": 2011, "objective": 14283, "kind": "reply", "map": 194775300, "npc": 4501},
+    {"quest": 2011, "objective": 14284, "kind": "reply", "map": 194775300, "npc": 4501}
   ]
 }

@@ -1714,6 +1714,7 @@
       "toMap": 225969667,
       "toCell": 453,
       "why": "Native-validated normal archive entry: existing non-ownable House84 at223480587/529081 leads to225969667. Landing453 remains a reconstructed walkable cell. A separate184 alternative coexisted on the test server; it is not credited or included in this selected publication. No quest flags, items or rewards are granted by this route."
-    }
+    },
+    {"map": 194775300, "element": 516411, "message": 0, "criterion": "Qa=2011&Qo<14284&Qo>14283&PO<19987,2", "gives": [{"item": 19987, "count": 1, "upTo": 2}], "respawnSeconds": 1, "what": "The bucket supplies the water Brikke uses to temper the hammer."}
   ]
 }

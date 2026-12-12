@@ -5075,6 +5075,7 @@
     {"npc": 4520, "map": 108922368, "reply": 38765, "criterion": "Qa=2019&Qo<14297&Qo>14296", "solo": true, "monsters": [{"monster": 5323, "grade": 0}], "allies": []},
     {"npc": 4523, "map": 194776322, "reply": 38800, "criterion": "Qa=2012&Qo<14307&Qo>14306", "monsters": [{"monster": 5356, "grade": 0}, {"monster": 5357, "grade": 0}], "solo": false},
     {"npc": 4526, "map": 194778112, "reply": 38794, "criterion": "Qa=2012&Qo<14312&Qo>14311", "monsters": [{"monster": 5353, "grade": 0}], "solo": true, "waves": [{"turns": 3, "monsters": [{"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5353, "grade": 0}, {"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5355, "grade": 0}]}]},
-    {"npc": 4526, "map": 194778112, "reply": 38799, "criterion": "Qa=2012&Qo<14312&Qo>14311", "monsters": [{"monster": 5353, "grade": 0}], "solo": true, "waves": [{"turns": 3, "monsters": [{"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5353, "grade": 0}, {"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5355, "grade": 0}]}]}
+    {"npc": 4526, "map": 194778112, "reply": 38799, "criterion": "Qa=2012&Qo<14312&Qo>14311", "monsters": [{"monster": 5353, "grade": 0}], "solo": true, "waves": [{"turns": 3, "monsters": [{"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5353, "grade": 0}, {"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5355, "grade": 0}]}]},
+    {"npc": 4514, "map": 183768070, "reply": 38621, "criterion": "Qa=2011&Qo<14282&Qo>14281", "solo": false, "monsters": [{"monster": 5320, "grade": 0}, {"monster": 5321, "grade": 0}, {"monster": 5321, "grade": 0}, {"monster": 5322, "grade": 0}, {"monster": 5322, "grade": 0}]}
   ]
 }
