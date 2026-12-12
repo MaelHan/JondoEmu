@@ -80,6 +80,12 @@ namespace Jondo.Unity.Server.Managers
             /// </summary>
             public int Type { get; init; }
 
+            /// <summary>A nearby actor revealed by a successful use of this element.</summary>
+            public int ShowsNpc { get; init; }
+
+            /// <summary>The character marker persisted when the actor is revealed.</summary>
+            public int RevealMark { get; init; }
+
             /// <summary>
             /// An item criterion the hand-out waits on (<see cref="ItemCriteria"/>), empty for none:
             /// the scroll's own «PT!24015&amp;PT!24016», not to whoever already knows the spell.
@@ -185,6 +191,8 @@ namespace Jondo.Unity.Server.Managers
                         KamasCost = Math.Max(0, Number(row, "kamasCost")),
                         Cases = cases,
                         Type = (int)Number(row, "type"),
+                        ShowsNpc = (int)Number(row, "showsNpc"),
+                        RevealMark = (int)Number(row, "revealMark"),
                         Criterion = row.TryGetProperty("criterion", out var criterion)
                                     && criterion.ValueKind == JsonValueKind.String ? criterion.GetString() ?? "" : "",
                     };

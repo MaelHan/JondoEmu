@@ -10,6 +10,7 @@
     "Source: official server packet captures, 2026-11-17 to 11-21."
   ],
   "messages": [
+    {"map": 209456130, "element": 520863, "message": 0, "skill": 114, "criterion": "Qa=2203&Qo<17079&Qf=2165&Ue!-220358379", "showsNpc": 6121, "revealMark": -220352086},
     {"map": 207094274, "element": 520371, "message": 0, "skill": 114, "criterion": "Qa=2162&Qo>16857&Qo<16858"},
     {"map": 204997632, "element": 520696, "message": 0, "skill": 114, "kamasCost": 2000, "criterion": "Qa=2162&Qo>16848&Qo<16852&PO!23608&PO!23609", "gives": [{"item": 23608, "count": 1}]},
     {"map": 209455112, "element": 520375, "message": 0, "skill": 114, "criterion": "Qa=2162&Qo>16849&Qo<16850&(PO=23608|PO=23609)"},

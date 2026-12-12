@@ -199,6 +199,12 @@ namespace Jondo.Unity.Server.Handlers
             // it is one of their objectives; as the official server does it: in use, then the message.
             if (said != null)
             {
+                if (said.ShowsNpc > 0 && said.Criterion.Length > 0 && !ItemCriteria.Holds(said.Criterion))
+                {
+                    await session.SendAsync(new TextInformationEvent(TextInformationType.TextInformationError,
+                        ItemCriteria.RefusalOf(said.Criterion), []));
+                    return;
+                }
                 await session.SendAsync(InteractiveUseMessages.Started(session, elementId, said.Skill));
                 // The lever of a plate gate (gates.json "lever"): it opens the door only while the others
                 // stand on the slabs in the room's shape, and says so when they do not.
@@ -226,6 +232,16 @@ namespace Jondo.Unity.Server.Handlers
                 // A lever of an ordered row opens and sends only when the row is complete.
                 bool complete = InteractiveMessages.Pull(SessionContext.State.CharacterId, mapId, said);
                 await OpenAsync(session, mapId, said, complete);
+                if (complete && said.ShowsNpc > 0 && said.RevealMark < 0)
+                {
+                    if (session.State.ElementsUsed.Add(said.RevealMark))
+                    {
+                        DatabaseManager.RememberElement(session.CharacterId, said.RevealMark);
+                        await NpcHandler.ComesInAsync(session, said.ShowsNpc);
+                    }
+                    await InteractiveUseMessages.ReleaseAsync(session, elementId, said.Skill,
+                        Interactives.ByElementId(mapId, elementId).Cell, said.Type);
+                }
                 if (said.Emote != 0) await Emotes.LearnAsync(session, said.Emote);
                 Console.WriteLine($"[InteractiveMessages] Element {elementId} on {mapId} says {said.Message}.");
                 if (said.ToMap != 0 && complete) await TeleportHandler.ToMapAsync(session, said.ToMap, said.ToCell);
