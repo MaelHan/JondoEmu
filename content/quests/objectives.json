@@ -20638,6 +20638,18 @@
     {"quest": 651, "objective": 4069, "kind": "objectives", "anyOrder": true, "criterion": "Qf=592"},
     {"quest": 651, "objective": 4070, "kind": "objectives", "anyOrder": true, "criterion": "Qf=593"},
     {"quest": 651, "objective": 4071, "kind": "objectives", "anyOrder": true, "criterion": "Qf=594"},
-    {"quest": 651, "objective": 4072, "kind": "objectives", "anyOrder": true, "criterion": "Qf=595"}
+    {"quest": 651, "objective": 4072, "kind": "objectives", "anyOrder": true, "criterion": "Qf=595"},
+    {"quest": 1321, "objective": 7369, "kind": "reply", "map": 111675392, "npc": 2036, "replies": [17435]},
+    {"quest": 1321, "objective": 7374, "kind": "reply", "map": 111675392, "npc": 2036, "replies": [17443]},
+    {"quest": 1321, "objective": 7349, "kind": "reply", "map": 108789760, "npc": 2002},
+    {"quest": 1321, "objective": 7350, "kind": "reply", "map": 108925440, "npc": 2049},
+    {"quest": 1321, "objective": 7351, "kind": "reply", "map": 109056515, "npc": 2034},
+    {"quest": 1321, "objective": 7352, "kind": "reply", "map": 108925440, "npc": 2049},
+    {"quest": 1321, "objective": 7353, "kind": "reply", "map": 54534169, "npc": 1244},
+    {"quest": 1321, "objective": 7354, "kind": "reply", "map": 54536217, "npc": 1257},
+    {"quest": 1321, "objective": 7357, "kind": "reply", "map": 54531097, "npc": 1290},
+    {"quest": 1321, "objective": 7371, "kind": "reply", "map": 111675392, "npc": 2035},
+    {"quest": 1321, "objective": 7376, "kind": "reply", "map": 108922368, "npc": 1999, "replies": [17444]},
+    {"quest": 1321, "objective": 7365, "kind": "enter", "map": 111675392, "afterObjectives": [7357]}
   ]
 }

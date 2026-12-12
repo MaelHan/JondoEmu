@@ -6469,6 +6469,11 @@
   {"file":"quests/objectives.json","objective":7201,"quest":1317,"kind":"reply","_list":"bindings"},
   {"file":"quests/objectives.json","map":111673344,"objective":7203,"quest":1317,"kind":"enter","_list":"bindings"}
   ],
+  "1321": [
+  {"file":"npcs/dialogues.json","npc":1999,"map":108922368,"line":14859,"reply":17418,"startsQuest":1321},
+  {"file":"interactives/teleports.json","_list":"passages","map":54173996,"element":480604,"toMap":111675392},
+  {"file":"npcs/dialogues.json","npc":2036,"map":111675392,"line":14874,"reply":17443,"completes":7374}
+  ],
   "1331": [
   {"file":"npcs/dialogues.json","npc":1999,"map":108922368,"line":14809,"reply":17343,"startsQuest":1331},
   {"file":"quests/objectives.json","_list":"bindings","quest":1331,"objective":7393,"kind":"objectives"},
