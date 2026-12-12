@@ -444,7 +444,7 @@
     {"file":"npcs/dialogues.json","npc":6932,"map":224658185,"line":52446,"reply":70255},
     {"file":"npcs/dialogues.json","npc":6932,"map":224658185,"line":52447,"reply":70254},
     {"file":"npcs/spawns.json","_list":"spawns","npc":6884,"map":223348736,"cell":356},
-    {"file":"npcs/spawns.json","_list":"spawns","npc":6884,"map":224790533,"cell":356},
+    {"file":"npcs/spawns.json","_list":"spawns","npc":6884,"map":224790533,"cell":240},
     {"file":"npcs/spawns.json","_list":"spawns","npc":6933,"map":224657410,"cell":342},
     {"file":"npcs/spawns.json","_list":"spawns","npc":6933,"map":224790532,"cell":341},
     {"file":"npcs/spawns.json","_list":"spawns","npc":6934,"map":224923648,"cell":296},

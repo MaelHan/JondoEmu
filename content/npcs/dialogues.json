@@ -53895,10 +53895,123 @@
         {
           "message": 8457,
           "choices": [
-            { "reply": 8474, "startsQuest": 625, "params": [[34, 625]], "criterion": "Qf!625&Qa!625", "door": "key" },
-            { "reply": 8475, "startsQuest": 625, "params": [[34, 625]], "criterion": "Qf!625&Qa!625", "door": "keyring" },
-            { "reply": 8474, "door": "key" },
-            { "reply": 8475, "door": "keyring" }
+            {
+              "reply": 8474,
+              "startsQuest": 625,
+              "params": [
+                [
+                  34,
+                  625
+                ]
+              ],
+              "criterion": "Qf!625&Qa!625",
+              "door": "key"
+            },
+            {
+              "reply": 8475,
+              "startsQuest": 625,
+              "params": [
+                [
+                  34,
+                  625
+                ]
+              ],
+              "criterion": "Qf!625&Qa!625",
+              "door": "keyring"
+            },
+            {
+              "reply": 8474,
+              "door": "key"
+            },
+            {
+              "reply": 8475,
+              "door": "keyring"
+            },
+            {
+              "reply": 38845,
+              "criterion": "Qa=2017&PO=19955&Qo>14342&Qo=14343",
+              "next": 32094,
+              "quest": 2017,
+              "completes": 14343,
+              "params": [
+                [
+                  30,
+                  14343
+                ]
+              ]
+            },
+            {
+              "reply": 38845,
+              "criterion": "Qa=2017&PO=19955&Qo>14343&Qo=14344",
+              "next": 32094
+            },
+            {
+              "reply": 38852,
+              "criterion": "Qa=2017&PO=19955&Qo>14344&Qo=14345",
+              "next": 32096
+            }
+          ]
+        },
+        {
+          "message": 32094,
+          "choices": [
+            {
+              "reply": 38844,
+              "next": 32095
+            }
+          ]
+        },
+        {
+          "message": 32096,
+          "choices": [
+            {
+              "reply": 38851,
+              "next": 32097
+            }
+          ]
+        },
+        {
+          "message": 32097,
+          "choices": [
+            {
+              "reply": 38850,
+              "next": 32098
+            }
+          ]
+        },
+        {
+          "message": 32098,
+          "choices": [
+            {
+              "reply": 38849,
+              "next": 32099
+            }
+          ]
+        },
+        {
+          "message": 32095,
+          "choices": [
+            {
+              "reply": 38846,
+              "criterion": "Qa=2017&PO=19955&Qo>14343&Qo=14344"
+            }
+          ]
+        },
+        {
+          "message": 32099,
+          "choices": [
+            {
+              "reply": 38848,
+              "criterion": "Qa=2017&PO=19955&Qo>14344",
+              "quest": 2017,
+              "completes": 14345,
+              "params": [
+                [
+                  30,
+                  14345
+                ]
+              ]
+            }
           ]
         }
       ],
@@ -145937,291 +146050,6 @@
       "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit."
     },
   {
-      "npc": 1370,
-      "map": 0,
-      "opening": 8308,
-      "lines": [
-        {
-          "message": 8308,
-          "choices": [
-            { "reply": 8569, "next": 8520, "quest": 683, "criterion": "Qa=683&Qo<4463", "completes": 4463, "params": [[30, 4463]] }
-          ]
-        },
-        {
-          "message": 8520,
-          "choices": []
-        }
-      ],
-      "why": "Ambient line 8308 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8569 -> 8520 ends the talk objective 4463 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
-    },
-  {
-      "npc": 1373,
-      "map": 0,
-      "opening": 8238,
-      "lines": [
-        {
-          "message": 8238,
-          "choices": [
-            { "reply": 8573, "next": 8524, "quest": 683, "criterion": "Qa=683&Qo<4467", "completes": 4467, "params": [[30, 4467]] }
-          ]
-        },
-        {
-          "message": 8524,
-          "choices": []
-        }
-      ],
-      "why": "Ambient line 8238 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8573 -> 8524 ends the talk objective 4467 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
-    },
-  {
-      "npc": 1374,
-      "map": 0,
-      "opening": 8318,
-      "lines": [
-        {
-          "message": 8318,
-          "choices": [
-            { "reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]] }
-          ]
-        },
-        {
-          "message": 8525,
-          "choices": []
-        }
-      ],
-      "why": "Ambient line 8318 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8574 -> 8525 ends the talk objective 4468 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
-    },
-  {
-      "npc": 1406,
-      "map": 0,
-      "opening": 8514,
-      "openings": [
-        { "quest": 683, "pending": 4469, "message": 8515 },
-        { "criterion": "Qf=683", "message": 8517 }
-      ],
-      "lines": [
-        {
-          "message": 8514,
-          "choices": [
-            { "reply": 8565, "startsQuest": 683, "params": [[34, 683]], "criterion": "PL>149&Sc=702&Qa!683&Qf!683" }
-          ]
-        },
-        {
-          "message": 8515,
-          "choices": [
-            { "reply": 8566, "next": 8516, "quest": 683, "criterion": "Qa=683&Qo>4461&Qo>4462&Qo>4463&Qo>4464&Qo>4465&Qo>4466&Qo>4467&Qo>4468&Qo<4469", "completes": 4469, "params": [[30, 4469]] }
-          ]
-        },
-        {
-          "message": 8516,
-          "choices": []
-        },
-        {
-          "message": 8517,
-          "choices": []
-        }
-      ],
-      "why": "Gaby Yarnhoygan, Buried Village [-74,-73], for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»)): 8514 asks to poll the villagers (8565 «Vale.» starts the quest), 8515 is his line while the opinions are being gathered, 8566 «Darle la opinión de la gente del pueblo» hands them in once the eight talks are ticked (8516: he decides to buy the doll), 8517 after the quest. INFERRED: the wiring of replies to lines."
-    },
-  {
-      "npc": 4491,
-      "map": 0,
-      "opening": 31800,
-      "lines": [
-        {
-          "message": 31800,
-          "choices": [
-            { "reply": 38461, "next": 31801 },
-            { "reply": 38470, "next": 31810, "quest": 2010, "afterObjective": 14263, "beforeObjective": 14264, "completes": 14264, "params": [[30, 14264]] },
-            { "reply": 38527, "next": 31840, "quest": 2010, "afterObjective": 14266, "beforeObjective": 14265 }
-          ]
-        },
-        {
-          "message": 31801,
-          "choices": [
-            { "reply": 38459, "next": 31802 }
-          ]
-        },
-        {
-          "message": 31802,
-          "choices": [
-            { "reply": 38459, "next": 31803 }
-          ]
-        },
-        {
-          "message": 31803,
-          "choices": [
-            { "reply": 38458, "next": 31804, "startsQuest": 2010, "params": [[34, 2010]], "criterion": "Qf=624&PL>49&Sc=702&Qa!2010&Qf!2010" }
-          ]
-        },
-        {
-          "message": 31804,
-          "choices": [
-            { "reply": 38462, "next": 31805 }
-          ]
-        },
-        {
-          "message": 31805,
-          "choices": [
-            { "reply": 38463, "next": 31806 }
-          ]
-        },
-        {
-          "message": 31806,
-          "choices": []
-        },
-        {
-          "message": 31810,
-          "choices": [
-            { "reply": 38469, "next": 31811 },
-            { "reply": 38468 }
-          ]
-        },
-        {
-          "message": 31811,
-          "choices": []
-        },
-        {
-          "message": 31840,
-          "choices": [
-            { "reply": 38526, "next": 31841, "quest": 2010, "completes": 14265, "params": [[30, 14265]], "afterObjective": 14266, "beforeObjective": 14265 }
-          ]
-        },
-        {
-          "message": 31841,
-          "choices": [
-            { "reply": 38524 }
-          ]
-        }
-      ],
-      "why": "Jemor Monte (Hierrofrio gate) for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the explanation (31800 -> 31801 -> 31802 -> 31803), «Yo podria ayudarte» (38458) starts the quest and its step line 31804; «He intentado abrir la puerta» (38470 -> 31810) ends the talk objective 14264; «He podido abrir la puerta» (38527 -> 31840) and the jar (38526 -> 31841) end the quest. INFERRED: the wiring of replies to lines (the client gives lines and replies unlinked)."
-    },
-  {
-      "npc": 4504,
-      "map": 0,
-      "opening": 31824,
-      "openings": [
-        { "quest": 2010, "pending": 14261, "message": 31825 },
-        { "quest": 2010, "pending": 14262, "message": 31825 }
-      ],
-      "lines": [
-        {
-          "message": 31824,
-          "choices": [
-            { "reply": 38492 }
-          ]
-        },
-        {
-          "message": 31825,
-          "choices": [
-            { "reply": 38491, "next": 31826 }
-          ]
-        },
-        {
-          "message": 31826,
-          "choices": [
-            { "reply": 38489, "next": 31827 },
-            { "reply": 38490 },
-            { "reply": 38480 }
-          ]
-        },
-        {
-          "message": 31827,
-          "choices": [
-            { "reply": 38481 },
-            { "reply": 38482 },
-            { "reply": 38483 },
-            { "reply": 38484 },
-            { "reply": 38485 },
-            { "reply": 38486, "next": 31828, "buyPrice": 1000 },
-            { "reply": 38487 },
-            { "reply": 38488 }
-          ]
-        },
-        {
-          "message": 31828,
-          "choices": [
-            { "reply": 38504, "next": 31829 }
-          ]
-        },
-        {
-          "message": 31829,
-          "choices": [
-            { "reply": 38494 },
-            { "reply": 38495 },
-            { "reply": 38498, "next": 31830, "buyPrice": 1000 },
-            { "reply": 38499 },
-            { "reply": 38500 },
-            { "reply": 38501 },
-            { "reply": 38502 },
-            { "reply": 38503 }
-          ]
-        },
-        {
-          "message": 31830,
-          "choices": [
-            { "reply": 38496, "next": 31831, "quest": 2010, "afterObjective": 14261, "beforeObjective": 14262 }
-          ]
-        },
-        {
-          "message": 31831,
-          "choices": []
-        }
-      ],
-      "why": "Lambik, innkeeper of the Barco ebrio, for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the two rounds, «De la Morve Subite» (38486) then «De la Chauffe» (38498), as the walkthrough names them; the other drinks end the talk with nothing served. Each served round charges 1000 kamas (buyPrice with no item; the client's «No tienes suficientes kamas» when short). INFERRED: the price (the guide only says «des kamas», 759747 «un paquet de kamas») and the reply-to-line wiring; reply 38496 (Le remercier et prendre la chope) hands over the Jarra de la amistad. His ambient line 31824 stays the opening."
-    },
-  {
-      "npc": 4509,
-      "map": 0,
-      "opening": 31816,
-      "openings": [
-        { "quest": 2010, "pending": 14259, "message": 31818 },
-        { "quest": 2010, "pending": 14260, "message": 31817 }
-      ],
-      "lines": [
-        {
-          "message": 31816,
-          "choices": []
-        },
-        {
-          "message": 31818,
-          "choices": [
-            { "reply": 38473, "next": 31819 }
-          ]
-        },
-        {
-          "message": 31819,
-          "choices": [
-            { "reply": 38472, "next": 31820 }
-          ]
-        },
-        {
-          "message": 31820,
-          "choices": [
-            { "reply": 38478, "next": 31821 }
-          ]
-        },
-        {
-          "message": 31821,
-          "choices": [
-            { "reply": 38477, "next": 31822 }
-          ]
-        },
-        {
-          "message": 31822,
-          "choices": [
-            { "reply": 38474, "quest": 2010, "afterObjective": 14258, "beforeObjective": 14259 }
-          ]
-        },
-        {
-          "message": 31817,
-          "choices": [
-            { "reply": 38471 }
-          ]
-        }
-      ],
-      "why": "Rompehielos taponano on [-70,-69] for «Llama, amigo y entra» (2010, Dofus pour les noobs («Frappez, ami, et entrez»)): the talk 31818 -> ... -> 31822, «Mostrarle que eres un terror absoluto» (38474) starts the fight (npc_fights); after it 31817 sends the player to the tavern. INFERRED: the wiring of replies to lines."
-    },
-  {
       "npc": 1365,
       "map": 54790159,
       "opening": 8167,
@@ -146776,28 +146604,6 @@
     ],
     "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
   },
-    {
-      "npc": 1324,
-      "map": 0,
-      "opening": 7977,
-      "lines": [
-        {
-          "message": 7977,
-          "choices": [
-            { "reply": 7976, "next": 7978, "gives": 11387, "criterion": "Qa=635&Qo>3895&Qo<3896", "quest": 635, "completes": 3896, "params": [[30, 3896]] }
-          ]
-        },
-        {
-          "message": 7978,
-          "choices": []
-        }
-      ],
-      "why": "Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines. Tomas the Cafe (Gaston) at his pipes [-67,-59] for «A Practical Joke?» (635,Dofus pour les noobs (Une blague vaseuse ?)): «Te han mutado a Las Lágrimas de Uronigrido» (7976 -> 7978) makes him follow (follower item 11387). His grumble 7977 is the opening. INFERRED: the wiring of replies to lines."
-    },
-    {"npc": 2632, "map": 0, "opening": 19027, "openings": [{"quest": 1569, "pending": 9074, "message": 19019}], "lines": [{"message": 19027, "choices": [{"reply": 22668, "next": 19024}, {"reply": 22672, "next": 19028, "criterion": "PL>179&Qa!1569&Qf!1569"}, {"reply": 22678, "next": 19034, "afterObjective": 9080, "beforeObjective": 9081, "quest": 1569, "completes": 9081, "params": [[30, 9081]]}]}, {"message": 19024, "choices": [{"reply": 22667, "next": 19025}]}, {"message": 19025, "choices": []}, {"message": 19028, "choices": [{"reply": 22671, "startsQuest": 1569, "params": [[34, 1569]]}]}, {"message": 19019, "choices": [{"reply": 22663, "next": 19029, "afterObjective": 9073, "beforeObjective": 9074, "quest": 1569, "completes": 9074, "params": [[30, 9074]]}]}, {"message": 19029, "choices": []}, {"message": 19034, "choices": []}], "why": "Captain Pol Guatson at the Peñón de los Albatroces for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): he proposes the clean-up (19028, «Vale.» 22671 starts the quest), sends the wounded player to Ninae Charpe (19019 -> 19029) and congratulates on the success (22678 -> 19034). His ambient line 19027 stays the opening with the mayor's chat (19024/19025). INFERRED: the wiring of the replies to the lines (the client gives lines and replies unlinked)."},
-    {"npc": 2641, "map": 0, "opening": 19031, "lines": [{"message": 19031, "choices": [{"reply": 22676, "next": 19032}, {"reply": 22677, "next": 19033, "holds": 15672, "afterObjective": 9079, "beforeObjective": 9080, "quest": 1569, "completes": 9080, "params": [[30, 9080]]}]}, {"message": 19032, "choices": []}, {"message": 19033, "choices": []}], "why": "Disney Jolt in the Belly of the Whale's fourth room for «Grand corps malade» (1569, Dofus pour les noobs («Grand corps malade»)): «Donnez l'inoculateur de Ninae Charpe à Disnez Loth»: 22677 hands the inoculator 15672 (19033). 22676 -> 19032 is his ambient chat. INFERRED: the wiring."},
-    {"npc": 1997, "map": 0, "opening": 14818, "lines": [{"message": 14818, "choices": [{"reply": 17530, "next": 14948, "criterion": "Qa=1287&Qo>7438&Qo<7441"}]}, {"message": 14948, "choices": []}], "why": "Otto Ktono for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the question about suspicious movements (17530 -> 14948, the Voila magazine hint). INFERRED: the wiring."},
-    {"npc": 1998, "map": 0, "opening": 14951, "openings": [{"criterion": "Qa=1287&Qo>7442&Qo<7443", "message": 14955}], "lines": [{"message": 14951, "choices": [{"reply": 17533, "next": 14952}]}, {"message": 14952, "choices": [{"reply": 17536, "quest": 1287, "afterObjective": 7441, "beforeObjective": 7442}, {"reply": 17535}]}, {"message": 14955, "choices": [{"reply": 17543, "next": 14956, "quest": 1287, "completes": 7443, "params": [[30, 7443]]}]}, {"message": 14956, "choices": []}], "why": "Dolores Kimal for «Calde... ¡Ras!» (1287, Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»)): the accusation (17533 -> 14952), «Obligarla a hablar por la fuerza» (17536) starts the fight, «Exijo que me expliques...» (17543) ends the quest after it. INFERRED: the wiring. The post-fight opening is gated on the objectives (7442 ticked, 7443 not), not on pending, which also matched before the fight."},
     {
   "npc": 1298,
   "map": 54166322,
@@ -149436,6 +149242,7 @@
       "map": 224921602,
       "opening": 52213,
       "lines": [
+        {"message": 52213, "choices": []},
         {
           "message": 52215,
           "choices": [
