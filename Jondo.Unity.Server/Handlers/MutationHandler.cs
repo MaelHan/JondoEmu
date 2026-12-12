@@ -22,6 +22,15 @@ namespace Jondo.Unity.Server.Handlers
     /// </remarks>
     public static class MutationHandler
     {
+        /// <summary>The pirate transformation belongs to the two rooms of Lafairé's wreck.</summary>
+        internal static async Task LeavePirateWreckAsync(GameSession session)
+        {
+            if (session.MapId is 59244544 or 59245568) return;
+            using var context = SessionContext.Push(session);
+            if (Equipment.InSlot(Mutations.Slot)?.Template == 11404)
+                await EndAsync(session);
+        }
+
         /// <summary>
         /// Mutates the character in session with the mutation item <paramref name="template"/>:
         /// whatever mutation he had goes, the new one comes. False when the item makes no mutation

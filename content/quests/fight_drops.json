@@ -270,15 +270,6 @@
       "why": "577: «vous droperez l'anneau automatiquement sur le combat de la dernière salle» (Dofus pour les noobs, Pêche en eaux gelées); the last room of the Mansot Royal dungeon is the Morsagüino Real (2848). The ring is Damar's alliance (11261), once he has told of it."
     },
     {
-      "item": 34132,
-      "percent": 100,
-      "monsters": [
-        2917
-      ],
-      "criterion": "PT=413&Qa=592&Qo<3932&PO!34132",
-      "why": "«Prefiere morir en el mar» (592): the soul of Guzmán Onelsako (monster 2917, souls criterion 'Qo=3829&PO!34132') falls from the fight when the soul stone caught it (Dofus pour les noobs («Prefiere morir en el mar»))."
-    },
-    {
       "item": 21186,
       "percent": 100,
       "monsters": [5868],

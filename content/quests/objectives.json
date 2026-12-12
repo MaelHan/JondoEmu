@@ -10720,17 +10720,18 @@
   {
    "objective": 3829,
    "quest": 592,
-   "kind": "beat",
-   "monster": 2917,
+   "kind": "gather",
+   "item": 34132,
    "map": 54161741,
    "afterObjectives": [3828],
-   "why": "«Captura el alma de Guzmán Onelsako»: beating the soul (2917) with the soul stone; it drops the soul item 34132 (Dofus pour les noobs («Prefiere morir en el mar»))."
+   "why": "Capture Lafairé Danlsak's soul: his captured soul (34132) is granted when the spell is active and the empty stone is spent. Winning the duel alone leaves this objective open for another attempt."
   },
   {
    "objective": 3833,
    "quest": 592,
    "kind": "click",
    "elements": [{"map": 54159687, "element": 457020}],
+   "afterObjectives": [3832],
    "gives": [{"item": 11297, "count": 1}],
    "why": "«Consigue el botín»: the chest at [-52,-71] holds no treasure but a letter (Dofus pour les noobs («Prefiere morir en el mar»)), element 457020 of map 54159687."
   },
