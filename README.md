@@ -629,7 +629,7 @@ played through.
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
-| Wanted Notices | `██████░░░░` **59%** | 48/82 |
+| Wanted Notices | `██████░░░░` **63%** | 52/82 |
 | Srambad | `██████████` **100%** | 33/33 |
 | Pandala Island | `████████░░` **87%** | 48/55 |
 | Enurado | `██████████` **100%** | 33/33 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **46.9%** | **927/1976** |
+| **All quests** | **47.1%** | **931/1976** |
 
 **Pandala Island (12 December 2026): 48/55 (87%).** Quest 2205 (Des aliments extraordinaires pour un chacha extraordinaire) was completed in the isolated native client. The four dishes were obtained and handed over through real craft, crypt and wild fights, and the last Bakénéko encounter was won with Nemaki as an ally. Niki gave the Mam Coon sauce. The test used boosted stats, travel shortcuts, ordinary prepared ingredients, and a drop bonus on isolated one-monster groups. The fried mosquito was restored once after the first handover exposed a double debit. The quest paid 2,624,999 XP and 43,980 kamas.
 

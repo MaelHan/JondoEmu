@@ -30,5 +30,9 @@ The private 3.6.10.11 client used a boosted level-200 QA character, prepared ali
 | 1686 | Dragodingo | 3064 | 8 Alitons |
 | 1687 | Degolas | 3064 | 9 Alitons |
 | 1688 | le Prince Marchand | 3064 | 10 Alitons |
+| 1761 | Buldalazred | 3338 | 2,040 Avitons |
+| 1767 | le Homard Medali | 3338 | 2,040 Avitons |
+| 1922 | Gobrechaun | 3064 | 11 Alitons |
+| 1924 | Jérart Dupaindur | 3064 | 13 Alitons |
 
-The project can identify 48 distinct Wanted Notices so far. The new client evidence covers 15 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
+The project can identify 52 distinct Wanted Notices so far. The new client evidence covers 19 distinct quests. The previous README reported 35 without identifying every quest. The existing played-quest locks and commit `ea6e60c` identify 33 previous IDs. The counter uses the union of identifiable previous IDs and completed native runs to avoid counting an unidentified older run twice.
