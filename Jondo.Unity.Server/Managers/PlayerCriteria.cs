@@ -135,6 +135,7 @@ namespace Jondo.Unity.Server.Managers
             switch (condition.Code)
             {
                 case "FC": return facts.State == null ? Answer.Unknown : Compare(FleasterHideAndSeek.RetryStatus(facts.State.CharacterId), op, value);
+                case "FP": return facts.State == null ? Answer.Unknown : Truth(PuzzleMarks.Has(facts.State.CharacterId, "fleaster-letter-6", DateTimeOffset.Now), op);
                 case "FM": return facts.State == null ? Answer.Unknown : Compare(FleasterCacao.Pose(facts.State), op, value);
                 case "FD": return facts.State == null ? Answer.Unknown : Truth(FleasterCacao.Disguised, op);
                 case "PL": return facts.State == null ? Answer.Unknown : Compare(facts.State.CharacterLevel, op, value);
