@@ -50,6 +50,18 @@
     "lines send one to, at the right-hand corner of the room's counter. No capture shows the room."
   ],
   "spawns": [
+    {"map": 197002244, "npc": 4805, "cell": 464, "orientation": 1, "criterion": "Qa=2058&Qo<14809"},
+    {"map": 196870154, "npc": 4836, "cell": 271, "orientation": 3, "criterion": "Qa=2058&Qo>14809"},
+    {"map": 197133318, "npc": 4838, "cell": 269, "orientation": 3, "criterion": "Qa=2058&Qo>14809"},
+    {"map": 196346884, "npc": 4835, "cell": 272, "orientation": 3, "criterion": "Qa=2058&Qo>14809"},
+    {"map": 196345858, "npc": 4808, "cell": 276, "orientation": 3, "criterion": "Qa=2058&Qo>14814&Qo<14903"},
+    {"map": 197264388, "npc": 4813, "cell": 315, "orientation": 1, "criterion": "Qa=2058|Qf=2058"},
+    {"map": 106434562, "npc": 4808, "cell": 274, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL<110"},
+    {"map": 197398530, "npc": 4808, "cell": 273, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL>109&PL<180"},
+    {"map": 197660674, "npc": 4808, "cell": 274, "orientation": 3, "criterion": "Qa=2058&Qo>14810&PL>179"},
+    {"map": 197132290, "npc": 4844, "cell": 275, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
+    {"map": 197132292, "npc": 4843, "cell": 276, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
+    {"map": 197264388, "npc": 4862, "cell": 275, "orientation": 3, "criterion": "Qa=2058&Qo>14816&Qo<14903"},
     {"map": 196871168, "npc": 4858, "cell": 264, "orientation": 3, "criterion": "Sc=945"},
     {"map": 196345856, "npc": 4858, "cell": 264, "orientation": 3, "criterion": "Qa=2065&Sc=945"},
     {"map": 196345856, "npc": 4859, "cell": 264, "orientation": 3, "criterion": "Qa=2065&Sc=945"},

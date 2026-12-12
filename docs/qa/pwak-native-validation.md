@@ -13,6 +13,7 @@ The fork recorded five of the sixteen quests before this pass. The seasonal even
 | 2057 | Accepted from Lilivonne, fought Kadillak, escorted Brig to Mama Ayuto, and reported to Brig. | 2,887,499 XP, 43,980 kamas, 5 coupons (20917) |
 | 2068 | Accepted at level 200, defeated the Priestess of Kao, and reported to Lilivonne. | 5,774,999 XP, 87,960 kamas, 5 coupons (20917) |
 | 2065 | Started the hide-and-seek round, found the real Charli, collected the reward, and checked that a second round is unavailable on the same day. | 1,443,749 XP, 21,990 kamas, 3 coupons (20917) |
+| 2058 | Looted and handed in ten eggs, performed four oriented emotes, received the first Cacao Dofus, interviewed three workers, defeated the Priestess of Kao, delivered the steward's list items, and passed the gate in disguise. | 5,774,999 XP, 87,960 kamas, 8 coupons (20917) |
 
 The picture fights ran with a temporary loot bonus on the isolated server. The new encounter NPCs for 2071 and 2076 use inferred walkable cells on the quest objective maps.
 
@@ -23,3 +24,5 @@ The already-counted prerequisite 2056 was prepared in the isolated quest journal
 The 2068 test used travel directly to the final room. The lower-level dungeon branches are wired by level and were not played in this pass.
 
 A separate native run selected a decoy, received the failure token, and showed only the wait reply at the starting NPC. The cooldown is held in memory for the server process.
+
+For 2058, the test character received the three ordinary attitudes and the four ordinary resource types as setup. All ten eggs and the three locks of hair were obtained in the client. The disguise uses an existing anonymous Chocomancien look because appearance 1450 is absent from the shipped catalogue. The level-200 dungeon branch was played.
