@@ -16706,6 +16706,12 @@
   {"file":"interactives/floor_passages.json","map":194905088,"cell":546,"toMap":60038146,"toCell":275,"_list":"passages"},
   {"file":"interactives/floor_passages.json","map":60038146,"cell":108,"toMap":194905088,"toCell":547,"_list":"passages"}
   ],
+  "2012": [
+  {"file":"npcs/dialogues.json","npc":4508,"map":194778114,"line":31879,"reply":38575,"startsQuest":2012},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2012,"objective":14304,"kind":"enter"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2012,"objective":14307,"kind":"beat","map":194776322},
+  {"file":"quests/objectives.json","_list":"bindings","quest":2012,"objective":14312,"kind":"beat","map":194778112}
+  ],
   "2014": [
   {"file":"npcs/dialogues.json","npc":4504,"map":194774020,"line":32126,"reply":38875,"startsQuest":2014},
   {"file":"npcs/dialogues.json","npc":4504,"map":194774020,"line":32137,"reply":38893,"gives":19960},

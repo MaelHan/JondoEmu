@@ -111906,13 +111906,7 @@
       "map": 194776322,
       "opening": 32058,
       "lines": [
-        {
-          "message": 32058,
-          "choices": [
-            { "reply": 79688, "next": 58275, "quest": 2517, "criterion": "Qo>19367&Qo<19369" },
-            { "reply": 79689 }
-          ]
-        },
+        {"message": 32058, "choices": [{"reply": 38801, "criterion": "Qa=2012&Qo<14307&Qo>14306", "next": 32059}, {"reply": 38802, "criterion": "Qa=2012&Qo<14308&Qo>14307&PO!19941", "gives": 19941}, {"reply": 79688, "next": 58275, "quest": 2517, "criterion": "Qo>19367&Qo<19369"}, {"reply": 79689}]},
         {
           "message": 58275,
           "choices": [
@@ -111948,7 +111942,8 @@
           "choices": [
             { "reply": 79682 }
           ]
-        }
+        },
+        {"message": 32059, "choices": [{"reply": 38800, "criterion": "Qa=2012&Qo<14307&Qo>14306"}]}
       ],
       "why": "Chef Tapotiño (4523) in the Martegel kingdom [-65,-72] (Dofus pour les noobs, «La proie des vérités»): «Annoncer que vous avez un cadeau pour lui de la part de Brenshi» (79688), the player hands over the potée (79687) and mentions the blue apple (79685); the thief ate it and is a goblin hiding near by. Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph). Chef Tapotiño (4523) in the Martegel kingdom [-65,-72] (Dofus pour les noobs, «La proie des vérités»): «Annoncer que vous avez un cadeau pour lui de la part de Brenshi» (79688), the player hands over the potée (79687) and mentions the blue apple (79685); the thief ate it and is a goblin hiding near by. Reply wiring INFERRED from the client's message order and the guide (the client holds no dialogue graph)."
     },
@@ -150797,6 +150792,46 @@
   ],
   "openings": [
     {"criterion": "Qa=2019&Qo<14297&Qo>14296", "message": 32019}
+  ]
+},
+    {
+  "npc": 4508,
+  "map": 194778114,
+  "opening": 31879,
+  "lines": [
+    {"message": 31879, "choices": [{"reply": 38574, "quest": 2011, "completes": 14271, "params": [[30, 14271]], "criterion": "Qa=2011&Qo<14271&Qo>14270"}, {"reply": 38575, "startsQuest": 2012, "criterion": "Qa=2011&Qo>14271&Qo<14272&Sc=702&Qa!2012&Qf!2012", "params": [[34, 2012]]}, {"reply": 38576, "teleport": 194778112, "criterion": "Qa=2012&Qo<14304"}]}
+  ]
+},
+    {
+  "npc": 4526,
+  "map": 194778112,
+  "opening": 32045,
+  "lines": [
+    {"message": 32045, "choices": [{"reply": 38788, "criterion": "Qa=2012&Qo<14305&Qo>14304", "next": 32046}, {"reply": 38798, "criterion": "Qa=2012&Qo<14311&Qo>14310", "next": 32052}, {"reply": 38799, "criterion": "Qa=2012&Qo<14312&Qo>14311"}, {"reply": 38792, "quest": 2012, "criterion": "Qa=2012&Qo>14307&Qo<14309&PO=19940&PO=19941", "completesAll": [14308, 14309], "takesAll": [19941, 19940], "next": 32049}]},
+    {"message": 32046, "choices": [{"reply": 38787, "criterion": "Qa=2012&Qo<14305&Qo>14304", "next": 32047}]},
+    {"message": 32047, "choices": [{"reply": 38786, "criterion": "Qa=2012&Qo<14305&Qo>14304", "next": 32048}]},
+    {"message": 32048, "choices": [{"reply": 38785, "quest": 2012, "completes": 14305, "params": [[30, 14305]], "criterion": "Qa=2012&Qo<14305&Qo>14304"}]},
+    {"message": 32049, "choices": [{"reply": 38791, "criterion": "Qa=2012&Qo<14310&Qo>14309", "next": 32050}]},
+    {"message": 32052, "choices": [{"reply": 38797, "criterion": "Qa=2012&Qo<14311&Qo>14310", "next": 32053}]},
+    {"message": 32053, "choices": [{"reply": 38796, "criterion": "Qa=2012&Qo<14311&Qo>14310", "next": 32054}]},
+    {"message": 32054, "choices": [{"reply": 38795, "quest": 2012, "completes": 14311, "params": [[30, 14311]], "criterion": "Qa=2012&Qo<14311&Qo>14310", "next": 32055}]},
+    {"message": 32055, "choices": [{"reply": 38794, "criterion": "Qa=2012&Qo<14312&Qo>14311"}]},
+    {"message": 32042, "choices": [{"reply": 38784, "quest": 2012, "completes": 14313, "params": [[30, 14313]], "criterion": "Qa=2012&Qo<14313&Qo>14312", "next": 32043}]},
+    {"message": 32050, "choices": []},
+    {"message": 32043, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=2012&Qo<14313&Qo>14312", "message": 32042}
+  ]
+},
+    {
+  "npc": 4507,
+  "map": 194778112,
+  "opening": 32034,
+  "lines": [
+    {"message": 32034, "choices": [{"reply": 38782, "criterion": "Qa=2012&Qo<14310&Qo>14309", "next": 32035}]},
+    {"message": 32035, "choices": [{"reply": 38781, "criterion": "Qa=2012&Qo<14310&Qo>14309", "next": 32036}]},
+    {"message": 32036, "choices": [{"reply": 38780, "quest": 2012, "completes": 14310, "params": [[30, 14310]], "criterion": "Qa=2012&Qo<14310&Qo>14309"}]}
   ]
 }
   ]
