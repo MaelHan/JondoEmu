@@ -7,6 +7,8 @@
     "  { npc, recipes: [ { gives: [ { item, count } ], takes: [ { item, count } ] } ], why }"
   ],
   "barters": [
+    {"npc": 6035, "recipes": [{"takes": [{"item": 23855, "count": 1}], "gives": [{"item": 23859, "count": 1}]}, {"takes": [{"item": 23856, "count": 1}], "gives": [{"item": 23859, "count": 1}]}]},
+    {"npc": 6028, "recipes": [{"takes": [{"item": 23857, "count": 1}], "gives": [{"item": 23859, "count": 1}]}, {"takes": [{"item": 23858, "count": 1}], "gives": [{"item": 23859, "count": 1}]}]},
     {
       "npc": 836,
       "recipes": [
