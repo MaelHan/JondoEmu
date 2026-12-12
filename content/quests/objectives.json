@@ -20594,6 +20594,12 @@
     {"quest": 1568, "objective": 9064, "kind": "use", "map": 54169419, "item": 15668, "spends": true, "afterObjectives": [9063], "showsNpc": 2640, "requires": [{"item": 15668, "count": 1}]},
     {"quest": 1568, "objective": 9065, "kind": "reply", "map": 54169419, "npc": 2640},
     {"quest": 1568, "objective": 9068, "kind": "enter", "map": 140777472, "afterObjectives": [9067]},
-    {"quest": 1568, "objective": 9069, "kind": "reply", "npc": 2635, "map": 140777472}
+    {"quest": 1568, "objective": 9069, "kind": "reply", "npc": 2635, "map": 140777472},
+    {"quest": 1331, "objective": 7393, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1289", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 1331, "objective": 7394, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1290", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 1331, "objective": 7395, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1291", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 1331, "objective": 7396, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1292", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 1331, "objective": 7397, "kind": "objectives", "anyOrder": true, "criterion": "Qf=1293", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."},
+    {"quest": 1331, "objective": 7398, "kind": "objectives", "anyOrder": true, "criterion": "Qf=630", "why": "The White Walkers advances when the corresponding Frigost III wanted notice is turned in."}
   ]
 }
