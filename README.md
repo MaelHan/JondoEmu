@@ -631,7 +631,7 @@ played through.
 | Kingdom of Amakna | `██████████` **100%** | 38/38 |
 | Wanted Notices | `██████████` **100%** | 82/82 |
 | Srambad | `██████████` **100%** | 33/33 |
-| Pandala Island | `█████████░` **91%** | 50/55 |
+| Pandala Island | `█████████░` **93%** | 51/55 |
 | Enurado | `██████████` **100%** | 33/33 |
 | Xelorium | `██████████` **100%** | 28/28 |
 | Cania | `██████████` **100%** | 26/26 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **48.7%** | **963/1976** |
+| **All quests** | **48.8%** | **964/1976** |
+
+**Pandala Island (12 December 2026): 51/55 (93%).** Quest 2407 (Le Dernier Rempart) was completed in the isolated native client. The rescue of Supahi, Go game, parchment collection and assembly, Shumu's memories, Migi Ude fight, six votes and final hearing were checked. The three fragments dropped in native fights. The isolated test used travel shortcuts, boosted combat equipment, and a loot multiplier. The final dialogue also granted five Flexible Crystals (23903). The quest paid 2,624,999 XP and 43,980 kamas.
 
 **Pandala Island (12 December 2026): 50/55 (91%).** Quest 2202 (En ce jardin qui nous unit) was completed in the isolated native client. The native client verified the temple and ritual, both Dofus in the garden, the apparition's solo encounter, and the final dialogue. The reflection summoned twenty breaths. An earlier defeat granted no quest credit and a real victory required a uniform color. The isolated retest resumed the previously played ritual checkpoint, used fast travel and filtered background idle turn passes. The quest paid 2,624,999 XP and 43,980 kamas. The Dofus Tacheté was claimed from achievement 3082.
 
