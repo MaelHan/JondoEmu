@@ -4372,6 +4372,13 @@
   {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4139,"kind":"click","map":60035589},
   {"file":"quests/objectives.json","_list":"bindings","quest":633,"objective":4140,"kind":"click","map":60036613}
   ],
+  "634": [
+  {"file":"npcs/dialogues.json","npc":1351,"map":54170912,"line":8027,"reply":8023,"startsQuest":634},
+  {"file":"quests/objectives.json","_list":"bindings","quest":634,"objective":3947,"kind":"beat","map":54170912},
+  {"file":"quests/objectives.json","_list":"bindings","quest":634,"objective":3949,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":634,"objective":3953,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":634,"objective":3959,"kind":"beat","map":54166335}
+  ],
   "635": [
   {"file":"fights/npc_fights.json","map":54166358,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1323,"map":0,"line":7972,"reply":7971},
