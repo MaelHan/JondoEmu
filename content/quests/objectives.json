@@ -20664,6 +20664,18 @@
     {"quest": 1319, "objective": 7261, "kind": "reply", "map": 110892036, "npc": 2031, "replies": [17225]},
     {"quest": 1319, "objective": 7267, "kind": "reply", "map": 54169887, "npc": 1241, "replies": [17226], "anyOrder": true, "afterObjectives": [7261]},
     {"quest": 1319, "objective": 7270, "kind": "reply", "map": 110892036, "npc": 2031, "replies": [17247]},
-    {"quest": 1319, "objective": 7271, "kind": "reply", "map": 108791296, "npc": 2000, "replies": [17248]}
+    {"quest": 1319, "objective": 7271, "kind": "reply", "map": 108791296, "npc": 2000, "replies": [17248]},
+    {"quest": 1320, "objective": 7288, "kind": "enter", "map": 108796187, "afterObjectives": [7287], "requires": [{"item": 14181, "count": 1}]},
+    {"quest": 1320, "objective": 7289, "kind": "click", "afterObjectives": [7288], "criterion": "Ue=-132001", "requires": [{"item": 14181, "count": 1}], "spends": true, "stayOnMap": true, "elements": [{"map": 108796187, "element": 480584}]},
+    {"quest": 1320, "objective": 7290, "kind": "beat", "map": 109316098, "monsters": [3425, 3426, 3427], "allMonsters": true, "afterObjectives": [7289]},
+    {"quest": 1320, "objective": 7292, "kind": "click", "anyOrder": true, "afterObjectives": [7291], "stayOnMap": true, "elements": [{"map": 108796187, "element": 480587}], "gives": [{"item": 14179, "count": 1}]},
+    {"quest": 1320, "objective": 7293, "kind": "click", "anyOrder": true, "afterObjectives": [7291], "stayOnMap": true, "elements": [{"map": 109315072, "element": 480586}], "gives": [{"item": 14180, "count": 1}]},
+    {"quest": 1320, "objective": 7294, "kind": "reply", "map": 109316098, "npc": 2033, "replies": [17270], "anyOrder": true, "afterObjectives": [7292, 7293], "requires": [{"item": 14179, "count": 1}], "spends": true},
+    {"quest": 1320, "objective": 7295, "kind": "reply", "map": 109316098, "npc": 2033, "replies": [17270], "anyOrder": true, "afterObjectives": [7292, 7293], "requires": [{"item": 14180, "count": 1}], "spends": true},
+    {"quest": 1320, "objective": 7296, "kind": "enter", "map": 108794654, "requires": [{"item": 14181, "count": 1}], "afterObjectives": [7295]},
+    {"quest": 1320, "objective": 7297, "kind": "beat", "map": 108794654, "monsters": [3404, 3407, 3408], "allMonsters": true, "orDefeat": true, "afterObjectives": [7296], "requires": [{"item": 14181, "count": 1}], "spends": true},
+    {"quest": 1320, "objective": 7287, "kind": "reply", "map": 108797714, "npc": 2033, "replies": [17264]},
+    {"quest": 1320, "objective": 7291, "kind": "reply", "map": 109316098, "npc": 2033, "replies": [17268]},
+    {"quest": 1320, "objective": 7298, "kind": "reply", "map": 108791296, "npc": 2001, "replies": [17292]}
   ]
 }

@@ -5078,6 +5078,9 @@
     {"npc": 4526, "map": 194778112, "reply": 38799, "criterion": "Qa=2012&Qo<14312&Qo>14311", "monsters": [{"monster": 5353, "grade": 0}], "solo": true, "waves": [{"turns": 3, "monsters": [{"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5353, "grade": 0}, {"monster": 5354, "grade": 0}]}, {"turns": 3, "monsters": [{"monster": 5355, "grade": 0}]}]},
     {"npc": 1361, "map": 57152769, "reply": 8124, "criterion": "Qa=594&Qs=1205&Qo<4003", "solo": false, "monsters": [{"monster": 2938, "grade": 0}]},
     {"npc": 1398, "map": 64226304, "reply": 8527, "solo": false, "criterion": "Qa=595&Qo<4323&Qo>4321", "monsters": [{"monster": 2993, "grade": 0}, {"monster": 2993, "grade": 0}, {"monster": 2993, "grade": 0}]},
-    {"npc": 2031, "map": 110892036, "reply": 17213, "solo": false, "criterion": "Qa=1319&Qo<7260&Qo>7258", "monsters": [{"monster": 3423, "grade": 0}]}
+    {"npc": 2031, "map": 110892036, "reply": 17213, "solo": false, "criterion": "Qa=1319&Qo<7260&Qo>7258", "monsters": [{"monster": 3423, "grade": 0}]},
+    {"map": 108796187, "enter": true, "solo": false, "defeatFree": true, "criterion": "Qa=1320&Qo<7289&Qo>7288", "marks": -132001, "loseMarks": -132001, "monsters": [{"monster": 3404, "grade": 0}, {"monster": 3407, "grade": 0}]},
+    {"npc": 2033, "map": 109316098, "reply": 17267, "solo": false, "criterion": "Qa=1320&Qo<7290&Qo>7289", "monsters": [{"monster": 3425, "grade": 0}, {"monster": 3426, "grade": 0}, {"monster": 3427, "grade": 0}]},
+    {"npc": 2033, "map": 108794654, "reply": 17290, "solo": false, "defeatFree": true, "criterion": "Qa=1320&Qo<7297&Qo>7296", "monsters": [{"monster": 3404, "grade": 0}, {"monster": 3407, "grade": 0}, {"monster": 3408, "grade": 0}]}
   ]
 }

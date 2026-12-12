@@ -151250,6 +151250,53 @@
     {"message": 14723, "choices": []}
   ],
   "why": "Bisale Vinlenta (Eric Azaraille), the alchemist of the Frigost greenhouse [-76,-40]: «Ciento veintitrés flores que no son como las demás» (566-569, Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»). The default line (7831) is his refusal to talk farming; «¿Necesitas ayuda?» (7885) leads to the first request (7874: yuca lelé, tulipán Acea, campanilla de invierno), «Vale, voy a buscarlo.» (7886) is 566 and «Toma las plantas.» (7887) hands the three objectives over (3799-3801; thanks 7875). The next requests are his openings once the last is done (567: 7876, rosa Nelson and mimosa modas, thanks 7877; 568: 7878, ruibarbo de papá, thanks 7879; 569: 8070, sauce berreón, thanks 8073) with his reminders while under way (8207-8209). The reply texts of the later requests are the client's own accept and hand-in replies (7891, 7889, 8068, 7892, 8061, 8062). «Envío» (660): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8199 (4043) and his thanks (8191) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» Second part of the alchemist's series (570 «¡Mi reino por un jardín de rosas!» and 571 «Flores enrojecedoras», Dofus pour les noobs «Ciento veintitrés flores que no son como las demás»): once 569 is done his opening is the offer of 570 (8074, «Ir por las flores.» 8064, 40 and 5 flowers), reminder 8210, hand-in «Toma las plantas.» 8065 with thanks 8075; then 571 (offer 8076, accept 8067, reminder 8211, hand-in 8069, thanks 8077); his line after is 8212. Accept replies 8064/8067 are inferred from the client's reply order. Review fix: the letter hand-in of «Tercer envío» (660, reply 8199 -> 8191, bring objective 4043) is also offered on the openings 8074, 8210, 8076, 8211 and 8212, so it stays reachable after 569 and after 571; the closing line 8212 also gets «Hasta luego.» (7846). «La enfermedad» (674, Dofus pour les noobs, «Le mal a dit» (674, «La enfermedad»)): «¿Me das una planta experimental?» (8317) after «Ciento veintitrés flores que no son como las demás» (566) gives the experimental plant (11703, objective 4124) unless the cereal was taken (8287); without 566 her 8285 (pairings INFERRED). Review fix: the carried-item tests of the «La enfermedad» (674) replies read PO=item (carries it), not PO>item."
+},
+    {
+  "npc": 2001,
+  "map": 108791296,
+  "opening": 14488,
+  "lines": [
+    {"message": 14488, "choices": [{"reply": 17263, "next": 14744, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1320&Qf!1320"}, {"reply": 17292, "quest": 1320, "completes": 7298, "params": [[30, 7298]], "criterion": "Qa=1320&Qo<7298&Qo>7297", "next": 14769}, {"reply": 17263, "next": 14744, "startsQuest": 1320, "params": [[34, 1320]], "criterion": "Qa=1325&Qa!1320&Qf!1320"}, {"reply": 16936, "next": 14491, "criterion": "Qa=1299&PO>14150,0"}]},
+    {"message": 14744, "choices": [{"reply": 17262, "startsQuest": 1320, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1320&Qf!1320", "params": [[34, 1320]]}]},
+    {"message": 14491, "choices": [{"reply": 16935, "next": 14492}]},
+    {"message": 14492, "choices": [{"reply": 16934, "next": 14493, "quest": 1299}]},
+    {"message": 14493, "choices": []},
+    {"message": 14769, "choices": []}
+  ],
+  "why": "Karla Shnikoff (Karla Shnikoff): 1299 hand-over 16936 -> 14491 -> 16935 -> 14492 -> 16934 -> 14493 (Dofus pour les noobs 'Passer du Cocalane'). 17263 -> 14744 keeps quest 1320 (her catalogue step dialog) startable once a tree exists. INFERRED reply order. Karla Shnikoff (Karla Shnikoff): 1299 hand-over 16936 -> 14491 -> 16935 -> 14492 -> 16934 -> 14493 (Dofus pour les noobs 'Passer du Cocalane'). 17263 -> 14744 keeps quest 1320 (her catalogue step dialog) startable once a tree exists. INFERRED reply order."
+},
+    {
+  "npc": 2033,
+  "map": 108797714,
+  "opening": 14745,
+  "lines": [
+    {"message": 14745, "choices": [{"reply": 17265, "next": 14746, "criterion": "Qa=1320&Qo<7287"}]},
+    {"message": 14746, "choices": [{"reply": 17264, "quest": 1320, "completes": 7287, "params": [[30, 7287]], "criterion": "Qa=1320&Qo<7287", "gives": 14181}]}
+  ]
+},
+    {
+  "npc": 2033,
+  "map": 109316098,
+  "opening": 14748,
+  "lines": [
+    {"message": 14748, "choices": [{"reply": 17267, "criterion": "Qa=1320&Qo<7290&Qo>7289"}]},
+    {"message": 14749, "choices": [{"reply": 17268, "quest": 1320, "completes": 7291, "params": [[30, 7291]], "criterion": "Qa=1320&Qo<7291&Qo>7290", "next": 14750}]},
+    {"message": 14750, "choices": [{"reply": 17270, "next": 14751, "criterion": "Qa=1320&Qo<7295&Qo>7293", "afterObjectives": [7292, 7293], "quest": 1320}]},
+    {"message": 14751, "choices": [{"reply": 17269, "criterion": "Qa=1320&Qo<7296&Qo>7295", "gives": 14181}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=1320&Qo<7296&Qo>7295", "message": 14751},
+    {"criterion": "Qa=1320&Qo<7295&Qo>7293", "message": 14750},
+    {"criterion": "Qa=1320&Qo<7291&Qo>7290", "message": 14749}
+  ]
+},
+    {
+  "npc": 2033,
+  "map": 108794654,
+  "opening": 14767,
+  "lines": [
+    {"message": 14767, "choices": [{"reply": 17290, "criterion": "Qa=1320&Qo<7297&Qo>7296"}]}
+  ]
 }
   ]
 }

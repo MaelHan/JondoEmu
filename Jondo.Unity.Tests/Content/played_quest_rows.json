@@ -6474,6 +6474,11 @@
   {"file":"fights/npc_fights.json","_list":"fights","npc":2031,"map":110892036,"reply":17213},
   {"file":"quests/objectives.json","_list":"bindings","quest":1319,"objective":7268,"kind":"reply"}
   ],
+  "1320": [
+  {"file":"npcs/dialogues.json","npc":2001,"map":108791296,"line":14744,"reply":17262,"startsQuest":1320},
+  {"file":"fights/npc_fights.json","_list":"fights","map":108796187,"enter":true,"marks":-132001},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":2033,"map":108794654,"reply":17290}
+  ],
   "1321": [
   {"file":"npcs/dialogues.json","npc":1999,"map":108922368,"line":14859,"reply":17418,"startsQuest":1321},
   {"file":"interactives/teleports.json","_list":"passages","map":54173996,"element":480604,"toMap":111675392},
