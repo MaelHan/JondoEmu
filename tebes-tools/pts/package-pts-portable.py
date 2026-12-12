@@ -83,6 +83,20 @@ def main():
     copy_if_new(release / launcher_manifest["full"], kit / "Jondo Emulator Launcher.exe", launcher_manifest["sha256"])
     for relative in (".jondo-root", "JondoFix/JondoFix.dll", "JondoModLoader/JondoModLoader.dll"):
         copy_if_new(build / "source" / relative, kit / relative, linux_files[relative]["sha256"])
+    bundled_mods = (
+        "mods/heroes/manifest.json", "mods/heroes/Heroes.dll",
+        "mods/headhunters/manifest.json", "mods/headhunters/Headhunters.dll",
+    )
+    server_archive = release / f"JondoEmu-{args.version}-linux-x64.zip"
+    with zipfile.ZipFile(server_archive) as server_zip:
+        for relative in bundled_mods:
+            member, = [name for name in server_zip.namelist()
+                       if name == relative or name.endswith("/" + relative)]
+            contents = server_zip.read(member)
+            checked = linux_files[relative]
+            if len(contents) != checked["size"] or hashlib.sha256(contents).hexdigest() != checked["sha256"]:
+                raise ValueError(f"Bundled client mod differs from the server manifest: {relative}")
+            write_if_new(kit / relative, contents)
     for filename in ("Lancer-PTS.ps1", "Lancer-PTS.cmd", "LIRE-MOI.txt"):
         content = (templates / (filename + ".in")).read_bytes()
         content = content.replace(b"__PTS_ENDPOINT__", authority.encode("ascii"))
@@ -98,6 +112,7 @@ def main():
     # This allowlist is deliberate: the test launcher may already have generated logs.
     names = [".jondo-root", "Jondo Emulator Launcher.exe", "JondoFix/JondoFix.dll",
              "JondoModLoader/JondoModLoader.dll", "Lancer-PTS.ps1", "Lancer-PTS.cmd", "LIRE-MOI.txt", "release.json"]
+    names.extend(bundled_mods)
     files = []
     for name in names:
         path = kit / name
