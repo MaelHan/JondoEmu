@@ -21,6 +21,7 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {"quest": 2162, "objective": 16854, "kind": "enter", "map": 209458182, "afterObjectives": [16853], "requires": [{"item": 23675, "count": 1}]},
     {"quest": 2162, "objective": 16850, "kind": "click", "afterObjectives": [16849], "elements": [{"map": 209455112, "element": 520375}], "stayOnMap": true, "criterion": "Qa=2162&Qo>16849&Qo<16850&(PO=23608|PO=23609)"},
     {"quest": 2162, "objective": 16851, "kind": "talk", "afterObjectives": [16850], "map": 209455112, "npc": 5856, "criterion": "Qa=2162&Qo>16850&Qo<16851&(PO=23608|PO=23609)"},
     {"quest": 2162, "objective": 16852, "kind": "beat", "afterObjectives": [16851], "map": 209455112, "monster": 6445},

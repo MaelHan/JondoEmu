@@ -56,6 +56,8 @@
     "  alsoLeaves    other NPCs of the map who go with the one spoken to (the dummy that was Riberico)."
   ],
   "dialogues": [
+    {"npc": 5906, "map": 207622148, "opening": 43056, "lines": [{"message": 43056, "choices": [{"reply": 56104, "gives": 23675, "criterion": "Qa=2162&Qo>16853&Qo<16854&Ue=-2162053&PO!23675"}]}]},
+    {"npc": 5918, "map": 209458182, "opening": 43057, "lines": [{"message": 43057, "choices": [{"reply": 56105, "criterion": "Qa=2162&Qo>16854&Qo<16855&PO=23675&Ue!-2162055"}]}]},
     {"npc": 5856, "map": 209455112, "opening": 43035, "lines": [{"message": 43035, "choices": []}]},
     {"npc": 5858, "map": 209455112, "opening": 43039, "lines": [{"message": 43039, "choices": [{"reply": 56092, "next": 43040, "criterion": "Qa=2162&Qo>16851&Qo<16852&(PO=23608|PO=23609)"}, {"reply": 56090}]}, {"message": 43040, "choices": [{"reply": 56091, "criterion": "Qa=2162&Qo>16851&Qo<16852&(PO=23608|PO=23609)"}, {"reply": 56093, "criterion": "Qa=2162&Qo>16851&Qo<16852&(PO=23608|PO=23609)"}]}]},
     {"npc": 5776, "map": 209455112, "opening": 43046, "lines": [{"message": 43046, "choices": [{"reply": 56100, "next": 43047, "criterion": "Qa=2162&Qo>16852&Qo<16853&PO=23587"}]}, {"message": 43047, "choices": [{"reply": 56099, "next": 43048}]}, {"message": 43048, "choices": [{"reply": 56098, "next": 43049}]}, {"message": 43049, "choices": [{"reply": 56097, "next": 43050}]}, {"message": 43050, "choices": [{"reply": 56096, "next": 43051, "criterion": "Qa=2162&Qo>16852&Qo<16853&PO=23587"}]}, {"message": 43051, "choices": [{"reply": 56095, "next": 43052}]}, {"message": 43052, "choices": [{"reply": 56094, "next": 43053}]}, {"message": 43053, "choices": [{"reply": 56103, "next": 43054}]}, {"message": 43054, "choices": [{"reply": 56102, "next": 43055}]}, {"message": 43055, "choices": [{"reply": 56101, "quest": 2162, "completes": 16853, "takes": 23587, "gives": 23605, "criterion": "Qa=2162&Qo>16852&Qo<16853&PO=23587"}]}]},
@@ -46704,85 +46706,7 @@
       ],
       "why": "Meriana, out of the hooded sorceress' cloak (16972, 16973), lets the character take the Dofus (20247). Once it is done she sends him back to the World of Twelve (16903, «Abandonar este lugar»): INFERRED, to the Temple of the Twelve in Astrub, where the portal to Incarnam is."
     },
-  {
-      "npc": 704,
-      "map": 207622148,
-      "opening": 2926,
-      "lines": [
-        {
-          "message": 2926,
-          "choices": [
-            { "reply": 21800, "next": 18190, "quest": 1521, "beforeObjective": 8651 },
-            { "reply": 53364, "next": 40981, "quest": 2150, "afterObjective": 16372, "beforeObjective": 16373 },
-            { "reply": 53368, "next": 40983, "quest": 2150, "afterObjective": 16373, "beforeObjective": 16374 },
-            { "reply": 53019, "next": 40704, "quest": 2152, "afterObjective": 16439, "beforeObjective": 16440 },
-            { "reply": 53856, "quest": 2156, "criterion": "Qa=2156&Qo<16565", "next": 41358 },
-            { "reply": 55492, "next": 42593, "quest": 2198, "beforeObjective": 16777 }
-          ]
-        },
-        {
-          "message": 18190,
-          "choices": [
-            { "reply": 21799, "next": 18191 }
-          ]
-        },
-        {
-          "message": 18191,
-          "choices": [
-            { "reply": 21798, "quest": 1521, "completes": 8651, "params": [[30, 8651]] }
-          ]
-        },
-        {
-          "message": 40981,
-          "choices": [
-            { "reply": 53363, "next": 40982 }
-          ]
-        },
-        {
-          "message": 40982,
-          "choices": [
-            { "reply": 53362, "quest": 2150, "marks": -2150001 }
-          ]
-        },
-        {
-          "message": 40983,
-          "choices": [
-            { "reply": 53367, "next": 40984 }
-          ]
-        },
-        {
-          "message": 40984,
-          "choices": [
-            { "reply": 53366, "next": 40985 }
-          ]
-        },
-        {
-          "message": 40985,
-          "choices": [
-            { "reply": 53365, "quest": 2150, "beforeObjective": 16374, "gives": 23136, "completes": 16374, "params": [[30, 16374]] }
-          ]
-        },
-        {
-          "message": 40704,
-          "choices": [
-            { "reply": 53018, "quest": 2152, "completes": 16440, "params": [[30, 16440]], "buyPrice": 1000, "gives": 23127 }
-          ]
-        },
-        {
-          "message": 41358,
-          "choices": [
-            { "reply": 53855, "gives": 23207, "quest": 2156, "completes": 16565, "params": [[30, 16565]] }
-          ]
-        },
-        {
-          "message": 42593,
-          "choices": [
-            { "reply": 55491, "quest": 2198 }
-          ]
-        }
-      ],
-      "why": "Narber Rihen Levihawa, Pandala's librarian: «Buenas, amigo de la cultura» (2926). «Le livre des Taures», Pandala's library [21,-27] («Parlez à Narber Rihen Levihawa ... Narber n'a malheureusement pas le livre ni idée de l'endroit ou il pourrait se trouver»): 21800, 18190, 21799, 18191, and «Adiós» (21798) is objective 8651. «En la encrucijada de los mundos» (2150): «Vengo a solucionar el problema de los yokais.» (53364): not to kill them (40981, 53363), the noisy yokais upstairs (40982), «Dirigirte hacia las risas y las voces.» (53362) leaves the mark -2150001 that shows them; once they are quiet (16373), «Los espíritus se han marchado.» (53368), the sound of silence (40983, 53367, 40984), «El pandarín me ha exigido una serie de recomendaciones...» (53366), the document (40985), «Gracias, ¡hasta luego!» (53365) does 16374 and gives his recommendation (23136). Dofus pour les noobs («À la croisée des mondes»): «rencontrer Narber Rihen Levihawa et lui annoncer que vous êtes là pour mettre un terme au brouhaha» and «annoncer à Narber Rihen Levihawa que les esprits sont partis … vous remet donc 1 x Recommandation de Narber Rihen Levihawa». «Au nom de l'Art»: «¿Tienes el libro ese de los geoglifos?» (53019) -> 40704 (a thousand kamas); «Comprar el libro» (53018) charges 1000 kamas, hands «Los geoglifos para torpes» (23127) and closes 16440 (Dofus pour les noobs («Au nom de l'Art»)). Pandawushu paths (2156): 53856 -> 41358, 53855 = 16565 hands the book 23207. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs («Les voies du Pandawushu»). 2198 16777: «Estudia las leyendas de Pandala»: 55492 asks about the kitsu book, 42593 points to the anthology upstairs, 55491 leaves toward the stairs. Dofus pour les noobs («Jusqu'à leur dernier soupir»)."
-    },
+  {"npc": 704, "map": 207622148, "opening": 2926, "lines": [{"message": 2926, "choices": [{"reply": 21800, "next": 18190, "quest": 1521, "beforeObjective": 8651}, {"reply": 53364, "next": 40981, "quest": 2150, "afterObjective": 16372, "beforeObjective": 16373}, {"reply": 53368, "next": 40983, "quest": 2150, "afterObjective": 16373, "beforeObjective": 16374}, {"reply": 53019, "next": 40704, "quest": 2152, "afterObjective": 16439, "beforeObjective": 16440}, {"reply": 53856, "quest": 2156, "criterion": "Qa=2156&Qo<16565", "next": 41358}, {"reply": 55492, "next": 42593, "quest": 2198, "beforeObjective": 16777}, {"reply": 55773, "next": 42834, "criterion": "Qa=2162&Qo>16853&Qo<16854"}]}, {"message": 18190, "choices": [{"reply": 21799, "next": 18191}]}, {"message": 18191, "choices": [{"reply": 21798, "quest": 1521, "completes": 8651, "params": [[30, 8651]]}]}, {"message": 40981, "choices": [{"reply": 53363, "next": 40982}]}, {"message": 40982, "choices": [{"reply": 53362, "quest": 2150, "marks": -2150001}]}, {"message": 40983, "choices": [{"reply": 53367, "next": 40984}]}, {"message": 40984, "choices": [{"reply": 53366, "next": 40985}]}, {"message": 40985, "choices": [{"reply": 53365, "quest": 2150, "beforeObjective": 16374, "gives": 23136, "completes": 16374, "params": [[30, 16374]]}]}, {"message": 40704, "choices": [{"reply": 53018, "quest": 2152, "completes": 16440, "params": [[30, 16440]], "buyPrice": 1000, "gives": 23127}]}, {"message": 41358, "choices": [{"reply": 53855, "gives": 23207, "quest": 2156, "completes": 16565, "params": [[30, 16565]]}]}, {"message": 42593, "choices": [{"reply": 55491, "quest": 2198}]}, {"message": 42834, "choices": [{"reply": 55772, "marks": -2162053, "criterion": "Qa=2162&Qo>16853&Qo<16854"}]}], "why": "Narber Rihen Levihawa, Pandala's librarian: \u00abBuenas, amigo de la cultura\u00bb (2926). \u00abLe livre des Taures\u00bb, Pandala's library [21,-27] (\u00abParlez \u00e0 Narber Rihen Levihawa ... Narber n'a malheureusement pas le livre ni id\u00e9e de l'endroit ou il pourrait se trouver\u00bb): 21800, 18190, 21799, 18191, and \u00abAdi\u00f3s\u00bb (21798) is objective 8651. \u00abEn la encrucijada de los mundos\u00bb (2150): \u00abVengo a solucionar el problema de los yokais.\u00bb (53364): not to kill them (40981, 53363), the noisy yokais upstairs (40982), \u00abDirigirte hacia las risas y las voces.\u00bb (53362) leaves the mark -2150001 that shows them; once they are quiet (16373), \u00abLos esp\u00edritus se han marchado.\u00bb (53368), the sound of silence (40983, 53367, 40984), \u00abEl pandar\u00edn me ha exigido una serie de recomendaciones...\u00bb (53366), the document (40985), \u00abGracias, \u00a1hasta luego!\u00bb (53365) does 16374 and gives his recommendation (23136). Dofus pour les noobs (\u00ab\u00c0 la crois\u00e9e des mondes\u00bb): \u00abrencontrer Narber Rihen Levihawa et lui annoncer que vous \u00eates l\u00e0 pour mettre un terme au brouhaha\u00bb and \u00abannoncer \u00e0 Narber Rihen Levihawa que les esprits sont partis \u2026 vous remet donc 1 x Recommandation de Narber Rihen Levihawa\u00bb. \u00abAu nom de l'Art\u00bb: \u00ab\u00bfTienes el libro ese de los geoglifos?\u00bb (53019) -> 40704 (a thousand kamas); \u00abComprar el libro\u00bb (53018) charges 1000 kamas, hands \u00abLos geoglifos para torpes\u00bb (23127) and closes 16440 (Dofus pour les noobs (\u00abAu nom de l'Art\u00bb)). Pandawushu paths (2156): 53856 -> 41358, 53855 = 16565 hands the book 23207. Reply-to-line order INFERRED from the client's lines and the walkthrough; Dofus pour les noobs (\u00abLes voies du Pandawushu\u00bb). 2198 16777: \u00abEstudia las leyendas de Pandala\u00bb: 55492 asks about the kitsu book, 42593 points to the anthology upstairs, 55491 leaves toward the stairs. Dofus pour les noobs (\u00abJusqu'\u00e0 leur dernier soupir\u00bb)."},
   {
       "npc": 783,
       "map": 152849,
