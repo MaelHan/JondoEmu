@@ -4105,6 +4105,12 @@
   {"file":"npcs/dialogues.json","npc":1255,"map":54531095,"line":8129,"reply":8117,"startsQuest":594},
   {"file":"fights/npc_fights.json","_list":"fights","npc":1361,"map":57152769,"reply":8124}
   ],
+  "595": [
+  {"file":"npcs/dialogues.json","npc":1270,"map":54168362,"line":8490,"reply":8524,"startsQuest":595},
+  {"file":"interactives/teleports.json","_list":"passages","map":54171475,"element":480617,"toMap":64226304},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":1398,"map":64226304,"reply":8527},
+  {"file":"quests/objectives.json","_list":"bindings","quest":595,"objective":4507,"kind":"reply"}
+  ],
   "599": [
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"opening":7871},
   {"file":"npcs/dialogues.json","npc":1306,"map":0,"line":7869,"reply":7883}
