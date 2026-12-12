@@ -4343,6 +4343,28 @@
   {"file":"npcs/dialogues.json","npc":1317,"map":0,"line":7922,"reply":7933},
   {"file":"npcs/spawns.json","npc":1322,"map":54172454,"cell":300,"_list":"spawns"}
   ],
+  "632": [
+  {"file":"npcs/dialogues.json","npc":1251,"map":54534177,"line":8222,"reply":8230,"startsQuest":632},
+  {"file":"npcs/dialogues.json","npc":1251,"map":54534177,"line":7714,"reply":8236,"completes":4103},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4074,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4075,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4076,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4077,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4078,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4079,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4080,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4081,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4082,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4083,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4084,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4087,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4088,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4089,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4086,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4092,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4099,"kind":"order"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":632,"objective":4101,"kind":"order"}
+  ],
   "635": [
   {"file":"fights/npc_fights.json","map":54166358,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1323,"map":0,"line":7972,"reply":7971},
