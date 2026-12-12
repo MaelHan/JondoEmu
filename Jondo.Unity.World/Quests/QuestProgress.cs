@@ -27,6 +27,9 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public DateTime FinishedAt { get; internal set; }
 
+        /// <summary>The saved start of a timed attempt, in Unix seconds.</summary>
+        public long AttemptStartedAt { get; set; }
+
         /// <summary>
         /// The objectives ticked off on the step in hand.
         /// </summary>
@@ -465,7 +468,7 @@ namespace Jondo.Unity.World.Quests
                 text.Append(objective);
             }
 
-            if (run.Counted.Count == 0) return text.ToString();
+            if (run.Counted.Count == 0 && run.AttemptStartedAt == 0) return text.ToString();
 
             text.Append('|');
             bool first = true;
@@ -476,6 +479,7 @@ namespace Jondo.Unity.World.Quests
                 first = false;
             }
 
+            if (run.AttemptStartedAt > 0) text.Append('|').Append(run.AttemptStartedAt);
             return text.ToString();
         }
 
@@ -498,6 +502,9 @@ namespace Jondo.Unity.World.Quests
             }
 
             if (halves.Length < 2) return;
+
+            if (halves.Length >= 3 && long.TryParse(halves[2], out long started) && started > 0)
+                into.AttemptStartedAt = started;
 
             foreach (string piece in halves[1].Split(','))
             {

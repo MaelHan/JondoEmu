@@ -580,6 +580,7 @@ namespace Jondo.Unity.Server.Managers
                     continue;
                 }
                 if (binding.Kind != QuestBindingKind.Click) continue;
+                if (binding.QuestId == SnowmanContestQuest && !PlayerCriteria.Met("Qt<642,300", mapId)) continue;
                 // Only the named action counts: «Ir a Astrub.» of a temple's statue is a way, not a prayer.
                 var elementAction = binding.ElementActions.GetValueOrDefault((mapId, elementId));
                 if (elementAction.Read) continue;
@@ -2246,6 +2247,8 @@ namespace Jondo.Unity.Server.Managers
             await using var npcChanges = CriterionActors.TrackQuestNpcs(session);
             var run = log.Start(questId);
             if (run == null) return false;
+            if (questId == SnowmanContestQuest)
+                run.AttemptStartedAt = new DateTimeOffset(QuestLog.Clock()).ToUnixTimeSeconds();
 
             // A quest taken again gathers afresh: the fresh carrots of a daily are there for the
             // picking the next day too, and were remembered as taken for the whole session.
@@ -3097,6 +3100,21 @@ namespace Jondo.Unity.Server.Managers
             if (run == null || run.Finished || !run.Done.Remove(objectiveId)) return false;
             Save(questId, run);
             return true;
+        }
+
+        private const int SnowmanContestQuest = 642;
+
+        internal static async Task RestartSnowmanContestAsync(GameSession session)
+        {
+            using var context = SessionContext.Push(session);
+            var run = Log?.Run(SnowmanContestQuest);
+            if (run == null || run.Finished || run.StepId != 1182) return;
+            run.Done.Clear();
+            run.DoneAt.Clear();
+            run.Counted.Clear();
+            run.AttemptStartedAt = new DateTimeOffset(QuestLog.Clock()).ToUnixTimeSeconds();
+            Save(SnowmanContestQuest, run);
+            await SendStepAsync(session, SnowmanContestQuest, progressUpdate: true);
         }
 
         private static void Save(int questId, QuestRun run)

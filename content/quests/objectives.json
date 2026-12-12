@@ -10720,6 +10720,11 @@
    "map": 54161741,
    "why": "«Encuentra el alma de Guzmán Onelsako en La Cuna de Alma»: it closes on stepping onto the map [-56,-77] (Dofus pour les noobs («Prefiere morir en el mar»))."
   },
+  {"quest": 642, "objective": 3887, "kind": "click", "elements": [{"map": 54174542, "element": 539679}], "why": "Inspect Sufur and Elcaste's shared creation at [-81,-78]."},
+  {"quest": 642, "objective": 3888, "kind": "click", "elements": [{"map": 54171475, "element": 539816}], "why": "Inspect Nico's creation at [-75,-83]."},
+  {"quest": 642, "objective": 3889, "kind": "click", "elements": [{"map": 54173518, "element": 539814}], "why": "Inspect Joe Froid's creation at [-79,-78]."},
+  {"quest": 642, "objective": 3890, "kind": "click", "elements": [{"map": 54173522, "element": 539817}], "why": "Inspect Jojo Akim's creation at [-79,-82]."},
+  {"quest": 642, "objective": 3891, "kind": "click", "elements": [{"map": 54172493, "element": 539813}], "why": "Inspect Klétor's creation at [-77,-77]."},
   {
    "objective": 3829,
    "quest": 592,

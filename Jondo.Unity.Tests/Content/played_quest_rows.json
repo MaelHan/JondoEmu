@@ -4396,6 +4396,15 @@
   {"file":"npcs/dialogues.json","npc":1328,"map":0,"line":7954,"reply":7962},
   {"file":"npcs/dialogues.json","npc":1328,"map":0,"line":7954,"reply":7963}
   ],
+  "642": [
+  {"file":"npcs/dialogues.json","npc":1331,"map":54171983,"line":59643,"reply":81573,"startsQuest":642},
+  {"file":"npcs/dialogues.json","npc":1331,"map":54171983,"line":59646,"reply":7965,"completes":3892,"gives":11196,"givesCount":4},
+  {"file":"quests/objectives.json","_list":"bindings","quest":642,"objective":3887,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":642,"objective":3888,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":642,"objective":3889,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":642,"objective":3890,"kind":"click"},
+  {"file":"quests/objectives.json","_list":"bindings","quest":642,"objective":3891,"kind":"click"}
+  ],
   "643": [
   {"file":"fights/npc_fights.json","map":54176554,"_list":"fights"},
   {"file":"npcs/dialogues.json","npc":1237,"map":0,"line":7692,"reply":8010},
