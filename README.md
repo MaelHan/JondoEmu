@@ -623,7 +623,7 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `████████░░` **85%** | 194/228 |
+| Frigost Island | `████████░░` **86%** | 195/228 |
 | World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **49.3%** | **974/1976** |
+| **All quests** | **49.3%** | **975/1976** |
 
 **Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 

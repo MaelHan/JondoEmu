@@ -4743,6 +4743,11 @@
   {"file":"interactives/teleports.json","map":168165888,"element":535715,"toCell":467,"_list":"passages"},
   {"file":"interactives/floor_passages.json","map":168165888,"cell":483,"toCell":261,"_list":"passages"}
   ],
+  "677": [
+  {"file":"npcs/dialogues.json","npc":1251,"map":54534177,"line":8453,"reply":8470,"startsQuest":677},
+  {"file":"quests/objectives.json","_list":"bindings","quest":677,"objective":4309,"kind":"enter","map":54165827},
+  {"file":"quests/objectives.json","_list":"bindings","quest":677,"objective":4310,"kind":"beat","map":54165827}
+  ],
   "679": [
   {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8429,"reply":8624},
   {"file":"npcs/dialogues.json","npc":1378,"map":0,"line":8430,"reply":8452},
