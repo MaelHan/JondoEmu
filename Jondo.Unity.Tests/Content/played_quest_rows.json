@@ -4088,6 +4088,14 @@
   {"file":"quests/objectives.json","map":55836672,"objective":3760,"quest":591,"kind":"walk","_list":"bindings"},
   {"file":"quests/objectives.json","objective":3761,"quest":591,"kind":"click","_list":"bindings"}
   ],
+  "592": [
+  {"file":"npcs/dialogues.json","npc":1257,"map":0,"line":7900,"reply":7919,"startsQuest":592},
+  {"file":"npcs/dialogues.json","npc":1257,"map":0,"line":7722,"reply":8021,"completes":3834},
+  {"file":"npcs/dialogues.json","npc":1308,"map":0,"line":7901,"reply":8015,"completes":3932},
+  {"file":"npcs/dialogues.json","npc":1308,"map":0,"line":7901,"reply":8017,"teleport":59244544},
+  {"file":"quests/objectives.json","quest":592,"objective":3829,"item":34132,"_list":"bindings"},
+  {"file":"quests/objectives.json","quest":592,"objective":3833,"_list":"bindings"}
+  ],
   "593": [
   {"file":"npcs/dialogues.json","npc":1247,"map":54535199,"line":8081,"reply":8073,"startsQuest":593},
   {"file":"quests/objectives.json","_list":"bindings","quest":593,"objective":3986,"kind":"click"},

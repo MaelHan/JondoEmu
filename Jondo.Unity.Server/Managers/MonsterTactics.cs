@@ -628,6 +628,21 @@ namespace Jondo.Unity.Server.Managers
                     && (summon == null || option.Score > summon.Score)) summon = option;
             }
 
+            // In the wreck the cannonball's blast is its only attack. A target on its cross
+            // is worth firing at even when the ordinary damage planner finds no profitable move.
+            if (best == null && monster.MonsterId == 2921
+                && board.Fighters.Any(f => f.IsAlive && f.MonsterId == 2918 && f.TeamId == monster.TeamId))
+            {
+                var blast = spells.FirstOrDefault(spell => spell.Id == 2438);
+                var origin = MapGeometry.CellToPoint(monster.CellId);
+                if (blast != null && blast.Cost <= monster.CurrentAP
+                    && board.Fighters.Any(f => f.IsAlive && f.TeamId != monster.TeamId
+                        && IsOnWreckBlastCross(origin, f.CellId))
+                    && CanCast(board, blast, monster, monster.CellId, monster.CellId, monster))
+                    return new Action(new[] { monster.CellId }, blast, monster, monster.CellId, TimerWorth,
+                        TimerWorth, monster.CurrentAP, monster.CurrentMP);
+            }
+
             // Its creature before the blow that would leave no AP for it: one that comes out plays
             // the rest of the fight, and weighed per AP against a single blow it never came out.
             // Toxina (5187) spent seven rounds on her Vengeance aiguisée and never cast her
@@ -647,6 +662,12 @@ namespace Jondo.Unity.Server.Managers
                 if (boost != null && boost.Score >= BoostShare * best.Score) return boost;
             }
             return best;
+        }
+
+        private static bool IsOnWreckBlastCross((int X, int Y) origin, int target)
+        {
+            var point = MapGeometry.CellToPoint(target);
+            return point.X == origin.X || point.Y == origin.Y;
         }
 
         /// <summary>
@@ -1904,7 +1925,9 @@ namespace Jondo.Unity.Server.Managers
                                         blows[enemy] = had + taken * echo.Share;
                                     }
                                 }
-                                else value -= blow * (who.EsInvocado ? 1.0 : 2.0);
+                                // In the wreck, cannonball fire can also damage the rebel spirit and nearby cannonballs.
+                                else if (caster.MonsterId != 2921 || spellId != 2438 || who.MonsterId is not (2918 or 2921))
+                                    value -= blow * (who.EsInvocado ? 1.0 : 2.0);
                             }
                         }
                         continue;
