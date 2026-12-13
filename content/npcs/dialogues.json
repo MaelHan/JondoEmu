@@ -13785,6 +13785,7 @@
         {
           "message": 30614,
           "choices": [
+        {"reply": 36951, "params": [905], "quest": 2008, "afterObjective": 14195, "beforeObjective": 14191},
             { "reply": 36951, "params": [905], "quest": 2008, "completes": 14195, "afterObjective": 14190 },
             { "reply": 36952 }
           ]
