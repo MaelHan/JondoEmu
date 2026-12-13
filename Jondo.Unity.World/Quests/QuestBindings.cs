@@ -231,7 +231,8 @@ namespace Jondo.Unity.World.Quests
         /// </summary>
         public bool AllMaps { get; init; }
 
-        /// <summary>Every distinct map and element must be used; saved progress survives relog.</summary>
+        /// <summary>Every distinct (map, element) must be used. The quest's saved counted field
+        /// carries a bit mask, in stable map/element order, so reconnecting does not duplicate progress.</summary>
         public bool AllElements { get; init; }
 
         /// <summary>Units given by one eligible GivesEach prop; Gives.Count remains the inventory cap.</summary>

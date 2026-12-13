@@ -147,7 +147,7 @@ Password: test
 
 It is an **administrator**, so every command and the [admin window (F10)](#-admin-window-f10) can be tried with it, and it comes with characters already made. For a player account of your own, use **CREATE ACCOUNT** in the launcher.
 
-> ⚠️ The test account's password is published right here. Before opening a server to other machines (`JONDO_PUBLIC_BIND=1`), change it or delete the account: anybody who knows it is an administrator.
+> ⚠️ The test account's password is published right here. Before opening a server to other machines (`JONDO_PUBLIC_BIND=1`), change it or lower its role (a deleted one comes back at the next start): anybody who knows it is an administrator.
 
 ### The Dofus client
 
@@ -177,7 +177,7 @@ One machine runs the server; everybody else only installs and starts the launche
 
 **On the server's machine**
 
-1. Change the test account's password or delete the account: anybody who knows it is an administrator.
+1. Change the test account's password or lower its role: anybody who knows it is an administrator.
 2. Open the server to the network: run `setx JONDO_PUBLIC_BIND 1` in a terminal, then start the launcher again. The server's log says *Network binding: the whole network*.
 3. Let the TCP ports **5555, 5556, 6337, 8888 and 15881** in: allow `Jondo Server.exe` when Windows asks. Over the internet, either forward those five ports on the router, or put every machine on one virtual network (Hamachi, ZeroTier, Tailscale…), which needs no forwarding.
 

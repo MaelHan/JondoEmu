@@ -109,6 +109,7 @@ namespace JondoOpenWorld
             LoadPreferences();
             PatchDisplayables(HarmonyInstance);
             PatchSortOrder(HarmonyInstance);
+            PatchNeighbourTicks(HarmonyInstance);
             PatchActorMessages(HarmonyInstance);
             PatchNeighbourStates(HarmonyInstance);
             PatchBorders(HarmonyInstance);
@@ -181,7 +182,11 @@ namespace JondoOpenWorld
                 {
                     var cam = Camera.allCameras.FirstOrDefault(c => c.orthographic);
                     var cp = cam != null ? PositionOf(cam.transform) : default(Vector3);
-                    BurstLog.AppendLine($"{_frame} cam {cp.x:0},{cp.y:0} want {_camAt.x:0},{_camAt.y:0} centre {_centerId} recentred {_recentredFrame} dt {Time.unscaledDeltaTime * 1000f:0} player {_lastPlayer.x:0},{_lastPlayer.y:0} unseen {_frame - _playerSeen}");
+                    BurstLog.AppendLine($"{_frame} cam {cp.x:0},{cp.y:0} want {_camAt.x:0},{_camAt.y:0} centre {_centerId} recentred {_recentredFrame} dt {Time.unscaledDeltaTime * 1000f:0} player {_lastPlayer.x:0},{_lastPlayer.y:0} unseen {_frame - _playerSeen}" +
+                        $" real {(Alive(_player) ? $"{PositionOf(_player).x:0},{PositionOf(_player).y:0}" : "-")}" +
+                        $" stand {(_standGo != null && _standHolding ? $"{PositionOf(_standGo.transform).x:0},{PositionOf(_standGo.transform).y:0}" : "-")}" +
+                        $" slide {(_slideStart >= 0f ? $"{(Time.unscaledTime - _slideStart) / _slideLength:0.00}" : "-")} walkon {_frame - _walkOnFrame} pace {WalkPace():0} step {Math.Sqrt(Vec.Sq(_walkVel)):0}" + SpriteSign() + (_sentThisFrame.Length > 0 ? " sent " + _sentThisFrame : ""));
+                    _sentThisFrame.Clear();
                 }
                 catch { }
                 if (--_burstLeft == 0)
@@ -564,6 +569,13 @@ namespace JondoOpenWorld
                     if (a.Length > 2) UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds = ulong.Parse(a[2]) * 1000UL;
                     sb.AppendLine($"background loading {Application.backgroundLoadingPriority}; gc {UnityEngine.Scripting.GarbageCollector.GCMode} incremental {UnityEngine.Scripting.GarbageCollector.isIncremental} " +
                                   $"slice {UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds / 1000} us; heap {GC.GetTotalMemory(false) / 1048576} MB managed (mod)");
+                    break;
+                case "nupdate":
+                    if (a.Length > 1) _skipNeighbourUpdate = a[1] == "1";
+                    sb.AppendLine(NeighbourTicksNote());
+                    break;
+                case "allocprobe":
+                    AllocProbeCommand(a, sb);
                     break;
                 case "alloc":
                     // The report covers what was tracked so far; "alloc 1" then starts afresh, "alloc 0" stops.
@@ -1729,7 +1741,8 @@ namespace JondoOpenWorld
                 case "actors":
                     if (a.Length > 1) SetLiveActors(a[1] == "1");
                     if (a.Length > 2) _pauseHidden = a[2] != "0";
-                    sb.AppendLine(ActorStats());
+                    if (a.Length > 3) _pauseMargin = float.Parse(a[3], System.Globalization.CultureInfo.InvariantCulture);
+                    sb.AppendLine($"pause margin {_pauseMargin}; " + ActorStats());
                     break;
                 case "movestate":
                 {
@@ -2093,6 +2106,15 @@ namespace JondoOpenWorld
                     if (a.Length > 1) { _shadowCentreCut = a[1] != "0"; _prepareCutLater = a[1] == "2"; }
                     sb.AppendLine($"shadow cut as the current map {_shadowCentreCut}, in the frame after the first load step {_prepareCutLater}");
                     break;
+                case "standpace":
+                    // standpace [slowest share of the walk's pace] [most units/s the arrival slide adds] [walks past 0/1] [coast s] [walks its poses 0/1]
+                    if (a.Length > 1) _standSlowest = float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture);
+                    if (a.Length > 2) _slideRate = float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
+                    if (a.Length > 3) _standOvershoot = a[3] != "0";
+                    if (a.Length > 4) _slideCoastMost = float.Parse(a[4], System.Globalization.CultureInfo.InvariantCulture);
+                    if (a.Length > 5) _standWalks = a[5] != "0";
+                    sb.AppendLine($"stand-in at least {_standSlowest:0.00} of the walk's pace (now {WalkPace():0} units/s), slide adds at most {_slideRate:0} units/s; stand-in missing {_standMissing:0.00} s, walk restarts {_walkRestart:0.00} s after; walks past the arrival cell {_standOvershoot} (last {_standGoesOn}), slide coasted {SlideCoastFrames} frames (at most {_slideCoastMost:0.00} s); stand-in walks its poses {_standWalks}: {StandInsWalked} walked, {StandPosesShown} poses shown, {PosesKept} kept");
+                    break;
                 case "fasthop":
                     // fasthop [0|1] [arrival wait in frames]: the client's map change fades skipped on a walk into a drawn neighbour
                     if (a.Length > 1) _fastHop = a[1] != "0";
@@ -2109,6 +2131,11 @@ namespace JondoOpenWorld
                     break;
                 case "particles":
                     ParticleReport(sb);
+                    break;
+                case "movenearer":
+                    // Console "movenearer [0|1]": a map drawn far off that a nearer cell names comes there (maps that loop).
+                    if (a.Length > 1) _moveNearer = a[1] == "1";
+                    sb.AppendLine($"move nearer {_moveNearer}: {MapsMoved} maps moved");
                     break;
                 case "holes":
                     // holes [0]: squares of the world in view with a map not drawn yet (ViewHoles.cs); 0 starts again
@@ -2171,6 +2198,26 @@ namespace JondoOpenWorld
                     sb.AppendLine("unknown");
                     break;
             }
+        }
+
+        /// <summary>For the burst log: each part of the character's sprite this frame (its mesh and vertex count:
+        /// the client rewrites the same mesh for every pose).</summary>
+        private static string SpriteSign()
+        {
+            try
+            {
+                if (!Alive(_player)) return " sprite -";
+                var sb = new System.Text.StringBuilder(" sprite");
+                foreach (var mr in _player.GetComponentsInChildren<MeshRenderer>(false))
+                {
+                    if (mr == null || !mr.enabled) continue;
+                    var mf = mr.GetComponent<MeshFilter>();
+                    var sm = mf != null ? mf.sharedMesh : null;
+                    sb.Append($" {(sm == null ? 0 : (long)sm.Pointer & 0xFFFFF):x}/{(sm == null ? 0 : sm.vertexCount)}");
+                }
+                return sb.ToString();
+            }
+            catch (Exception ex) { return " sprite ! " + ex.GetType().Name; }
         }
     }
 }

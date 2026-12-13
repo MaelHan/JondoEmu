@@ -95,6 +95,8 @@ namespace Jondo.Unity.Server.Handlers
             long fightId = System.Threading.Interlocked.Increment(ref _nextFightId);
             // A board the fight is sent to on purpose -- a quest's arena -- rather than the map's own.
             bool namedArena = arenaMapId > 0;
+            long abyssBossArena = Managers.GuildRaidManager.AbyssBossArenaOf(mapId, mobGroup);
+            if (arenaMapId <= 0) arenaMapId = abyssBossArena;
             if (arenaMapId <= 0) arenaMapId = Managers.GuildRaidGuardians.ArenaOf(mobGroup, mapId);
             if (arenaMapId <= 0) arenaMapId = MapManager.ResolveArenaMapId(mapId);
             var fight = new FightInstance(fightId, mapId, arenaMapId) { OpenerId = GameState.CharacterId };
@@ -152,6 +154,8 @@ namespace Jondo.Unity.Server.Handlers
                 && marked.Red.Count > 0 && marked.Blue.Count >= mobGroup.Members.Count)
             {
                 fight.SetPlacementCells(marked.Red, marked.Blue);
+                if (arenaMapId == abyssBossArena || fight.Reglas == FightRules.GigalodonEscape)
+                    fight.PeopleCap = Math.Min(marked.Red.Count, Managers.GuildRaidManager.AbyssBossPeopleCap);
             }
             // And a quest's arena that flags its own placement is placed as its map marks it, when
             // both sides fit (MapPlacements): the Laberinto de las almas puts the soulless mummy on
@@ -224,8 +228,8 @@ namespace Jondo.Unity.Server.Handlers
             fight.LoseMarks = loseMarks;
             fight.WinItems = mobGroup.WinItems ?? Array.Empty<int>();
 
-            // All of an ordinary group; of a dungeon room's, the first clamp(players, 4, 8).
-            int players = fight.Azul.Count(f => !f.IsMonster);
+            // A companion occupies a player place when determining the size of a modular group.
+            int players = fight.CombatSlotsIn(FightInstance.Azules);
             var inFront = new List<Fighter>();
             foreach (var member in MobSpawnManager.MembersFor(mobGroup, players))
             {
@@ -263,6 +267,7 @@ namespace Jondo.Unity.Server.Handlers
             Managers.GuildRaidReina.OnFightCreated(fight);
             Managers.GuildRaidPrincesa.OnFightCreated(fight);
             Managers.GuildRaidSanctuary.OnFightCreated(fight);
+            Managers.GuildRaidWillorque.OnFightCreated(fight);
             Managers.Gargandias.OnFightCreated(fight);
 
             // A tax collector or a prism attacked: the fight learns whose it is, and its fighter
@@ -2212,7 +2217,7 @@ namespace Jondo.Unity.Server.Handlers
         private static (IReadOnlyList<(int Spell, int Grade)> Spells, IReadOnlyList<(int Slot, int Spell)> Bar,
             bool WithWeapon) PlayedCharacterLayout(Fighter played)
         {
-            if (_controlledBars.TryGetValue(played, out var controlled))
+            if (_controlledCharacters.TryGetValue(played, out var controlled))
                 return (controlled.Layout.Spells, controlled.Slots, controlled.Layout.WithWeapon);
 
             return (played.HechizosDeInvocado, played.HechizosDeInvocado
@@ -2521,12 +2526,15 @@ namespace Jondo.Unity.Server.Handlers
         /// The fight a character of this account would be put straight back into: running, not
         /// over, and the character still alive in it. Null when the login is an ordinary one.
         /// </summary>
-        public static FightInstance? FightToRejoin(long characterId)
+        public static FightInstance? FightToRejoin(long characterId, bool includeControlled = false)
         {
             var fight = FightOf(characterId);
             if (fight == null || fight.State == Jondo.Unity.World.Fights.FightState.Ended) return null;
             var mine = fight.Buscar(characterId);
-            return mine != null && mine.IsAlive ? fight : null;
+            if (mine == null || !mine.IsAlive) return null;
+            // A controlled character's fight resumes through its controller's character.
+            return includeControlled || !mine.IsPlayedAlly || mine.DrivenBy == 0 || mine.DrivenBy == characterId
+                ? fight : null;
         }
 
         /// <summary>
@@ -2723,7 +2731,12 @@ namespace Jondo.Unity.Server.Handlers
             await session.SendAsync(new Game.FightSynchronizeEvent(FightersInPlayOrder(fight)
                 .Select(f => BoardFighter(fight, f, ongoing: true, tellLife: true)).ToArray()));
 
-            if (ResumedTurn(fight) is { } turn) await session.SendAsync(turn);
+            if (ResumedTurn(fight) is { } turn)
+            {
+                if (fight.CurrentFighter is { } current && current.ControlledBy(me))
+                    await ShowWeaponOfAsync(session, current);
+                await session.SendAsync(turn);
+            }
 
             if (fight.Reglas.HayRetos) await ChallengeHandler.SendFinalListAsync(session, fight);
 
@@ -9111,6 +9124,7 @@ namespace Jondo.Unity.Server.Handlers
                     // the Princesa's Volonté de la Reine.
                     await Managers.GuildRaidReina.SecondPhaseAsync(stream, fight, quienLanza);
                     await Managers.GuildRaidPrincesa.SecondPhaseAsync(stream, fight, quienLanza);
+                    await Managers.GuildRaidWillorque.OnSceneAsync(stream, fight, quienLanza);
                     continue;
                 }
                 if (c.Choice > 0)
@@ -10693,6 +10707,7 @@ namespace Jondo.Unity.Server.Handlers
                 {
                     EffectId = linea.Effect,
                     EffectUid = -(++cual),
+                    Element = linea.Element,
                     DiceNum = linea.Min + bonus,
                     DiceSide = linea.Max + bonus,
                     Forma = zona.Shape,
@@ -12732,7 +12747,7 @@ namespace Jondo.Unity.Server.Handlers
             var dungeon = Managers.DungeonManager.OfRoom(fight.RoleplayMapId);
             if (dungeon == null) return;
 
-            int size = MobSpawnManager.MembersFor(where.Group, fight.PeopleIn(FightInstance.Azules)).Count;
+            int size = MobSpawnManager.MembersFor(where.Group, fight.CombatSlotsIn(FightInstance.Azules)).Count;
             int follows = Managers.DimensionDungeons.RulesOf(dungeon);
             var once = dungeon.Bosses.Concat(Managers.DimensionDungeons.BesideTheBoss(follows)).ToList();
             var waves = Managers.DimensionDungeons.Plan(where.Group.Members, once, size, fight.FightId, follows);
@@ -13165,6 +13180,7 @@ namespace Jondo.Unity.Server.Handlers
                 foreach (var sesion in gente) await policy.RestoreFollowerPresenceAsync(sesion);
             await FightOffTheMapAsync(fight);
 
+            await Managers.GuildRaidManager.SanctuaryFightReturnedAsync(fight, azulGana);
             await FightOverForTheWorldAsync(fight, azulGana);
         }
 
@@ -13352,7 +13368,8 @@ namespace Jondo.Unity.Server.Handlers
             }
             else
             {
-                loot = won ? RollFightLoot(fight, extraDeRetos, out caidos) : new Dictionary<int, int>();
+                loot = won && fight.Reglas != FightRules.GigalodonEscape
+                    ? RollFightLoot(fight, extraDeRetos, out caidos) : new Dictionary<int, int>();
             }
 
             NpcHarvests.FightEnded(session, fight.FightId, won, caidos.Select(item => item.ItemId));
@@ -14018,6 +14035,12 @@ namespace Jondo.Unity.Server.Handlers
                 // different numbers following each other.
                 await ATodosAsync(fight, new Game.FightNewRoundEvent(0, fight.RoundNumber));
                 Program.LogDebug($"[Fight] Round {fight.RoundNumber} starts.");
+
+                if (fight.State == FightState.Ended)
+                {
+                    await EndFightAsync(fight);
+                    return;
+                }
 
                 // Unpredictable points out another enemy on every global turn.
                 await ChallengeWatcher.RoundStartedAsync(stream, fight);

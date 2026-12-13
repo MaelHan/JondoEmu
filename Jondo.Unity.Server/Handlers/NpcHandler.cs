@@ -595,7 +595,11 @@ namespace Jondo.Unity.Server.Handlers
 
                 // The Gigalodón comes out for whoever takes the chest (the guides); the raid ends
                 // with its fight. Only where there is no Gigalodón to fight does taking it end the raid.
-                if (await Managers.GuildRaidManager.StartGigalodonAsync(stream, who, mapa)) return;
+                if (cual == Raids.Gigalodon)
+                {
+                    await Managers.GuildRaidManager.StartGigalodonAsync(stream, who, mapa);
+                    return;
+                }
 
                 long guild = raid?.GuildId ?? 0;
                 long puntos = await Managers.RaidChests.TakeAsync(who);
@@ -1001,12 +1005,12 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         /// <summary>An NPC of this map comes in, for this character (jsn), without a word.</summary>
-        public static async Task ComesInAsync(GameSession session, int npcId, bool questStateAlreadyTracked = true)
+        public static async Task ComesInAsync(GameSession session, int npcId, bool includeQuestActors = false)
         {
             using var context = SessionContext.Push(session);
             long mapId = session.MapId;
             var spawn = Npcs.OnMap(mapId).FirstOrDefault(s => s.NpcId == npcId);
-            if (spawn == null || (questStateAlreadyTracked && CriterionActors.FollowsQuestState(spawn))) return;
+            if (spawn == null || (!includeQuestActors && CriterionActors.FollowsQuestState(spawn))) return;
             await session.SendAsync(MapActorMessages.NpcShown(spawn, mapId));
         }
 

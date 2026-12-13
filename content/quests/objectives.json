@@ -19485,495 +19485,209 @@
         69943
       ]
     },
-  {
-   "objective": 14263,
-   "quest": 2010,
-   "kind": "click",
-   "elements": [{"map": 194905088, "element": 516269}],
-   "why": "«Trata de abrir las puertas del reino de los Martillelo» (757510): clicking the closed gate (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-   "objective": 14258,
-   "quest": 2010,
-   "kind": "enter",
-   "map": 194772996,
-   "afterObjectives": [14264],
-   "why": "«Ve a ver a los taponanos» (757497): the Rompehielos taponanos stand on [-70,-69] south of the gate (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-   "objective": 14259,
-   "quest": 2010,
-   "kind": "beat",
-   "monster": 5347,
-   "map": 194772996,
-   "afterObjectives": [14258],
-   "why": "«Demuestra a los taponanos que sabes luchar» (757506): the fight against two Rompehielos taponanos (5347) (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-   "objective": 14260,
-   "quest": 2010,
-   "kind": "enter",
-   "map": 194774020,
-   "afterObjectives": [14259],
-   "why": "«Entra en la taberna del Barco ebrio» (757507): the tavern map (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-   "objective": 14261,
-   "quest": 2010,
-   "kind": "talk",
-   "npc": 4504,
-   "map": 194774020,
-   "afterObjectives": [14260],
-   "why": "«Conversa con el tabernero» (757508): Lambik (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-   "objective": 14262,
-   "quest": 2010,
-   "kind": "reply",
-   "replies": [38496],
-   "gives": [{"item": 19935}],
-   "afterObjectives": [14261],
-   "why": "«Paga unas rondas generales a los taponanos» (759733): the second round is served and Lambik hands over the Jarra de la amistad (19935) (Dofus pour les noobs («Frappez, ami, et entrez»)). Each round is charged through the reply's buyPrice (1000 kamas, INFERRED: the guide and the client only say «kamas»)."
-  },
-  {
-   "objective": 14266,
-   "quest": 2010,
-   "kind": "click",
-   "elements": [{"map": 194905088, "element": 516269}],
-   "afterObjectives": [14262],
-   "why": "«Trata de atravesar de nuevo las puertas del reino de los Martillelo» (757512): the gate now opens (Dofus pour les noobs («Frappez, ami, et entrez»))."
-  },
-  {
-    "quest": 2482,
-    "objective": 18816,
-    "kind": "reply",
-    "anyOrder": true,
-    "npc": 6951,
-    "map": 224658181,
-    "replies": [
-      69814
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18819,
-    "kind": "reply",
-    "anyOrder": true,
-    "npc": 6951,
-    "map": 224658181,
-    "replies": [
-      69818
-    ],
-    "afterObjectives": [
-      18816
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit.",
-    "requires": [
-      {
-        "item": 27745,
-        "count": 1
-      }
-    ],
-    "spends": true
-  },
-  {
-    "quest": 2482,
-    "objective": 18818,
-    "kind": "enter",
-    "anyOrder": true,
-    "map": 224790533,
-    "requires": [
-      {
-        "item": 27751,
-        "count": 1
-      }
-    ],
-    "spends": true,
-    "afterObjectives": [
-      18819
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18817,
-    "kind": "reply",
-    "anyOrder": true,
-    "npc": 6950,
-    "map": 224789506,
-    "replies": [
-      69822
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18820,
-    "kind": "beat",
-    "anyOrder": true,
-    "map": 224789506,
-    "npc": 6950,
-    "monster": 7299,
-    "afterObjectives": [
-      18817
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18823,
-    "kind": "click",
-    "anyOrder": true,
-    "map": 224788995,
-    "elements": [
-      {
-        "map": 224788995,
-        "element": 529510
-      }
-    ],
-    "stayOnMap": true,
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18827,
-    "kind": "reply",
-    "anyOrder": true,
-    "map": 224790533,
-    "npc": 6954,
-    "replies": [
-      69804
-    ],
-    "afterObjectives": [
-      18823
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18825,
-    "kind": "order",
-    "anyOrder": true,
-    "map": 224790533,
-    "afterObjectives": [
-      18827
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18826,
-    "kind": "click",
-    "anyOrder": true,
-    "map": 224788995,
-    "elements": [
-      {
-        "map": 224788995,
-        "element": 529510
-      }
-    ],
-    "stayOnMap": true,
-    "requires": [
-      {
-        "item": 27746,
-        "count": 1
-      }
-    ],
-    "spends": true,
-    "showsNpc": 6953,
-    "afterObjectives": [
-      18825
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18828,
-    "kind": "reply",
-    "anyOrder": true,
-    "map": 224788995,
-    "npc": 6953,
-    "replies": [
-      69824
-    ],
-    "afterObjectives": [
-      18826
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18829,
-    "kind": "enter",
-    "anyOrder": true,
-    "map": 224790533,
-    "requires": [
-      {
-        "item": 27750,
-        "count": 1
-      }
-    ],
-    "spends": true,
-    "afterObjectives": [
-      18828
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
-  {
-    "quest": 2482,
-    "objective": 18830,
-    "kind": "reply",
-    "anyOrder": false,
-    "map": 224790533,
-    "npc": 6954,
-    "replies": [
-      69808,
-      69809
-    ],
-    "afterObjectives": [
-      18816,
-      18819,
-      18818,
-      18817,
-      18820,
-      18823,
-      18827,
-      18825,
-      18826,
-      18828,
-      18829
-    ],
-    "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
-  },
     {
-   "objective": 3897,
-   "quest": 635,
-   "kind": "enter",
-   "map": 54166358,
-   "afterObjectives": [3896],
-   "requires": [{"item": 11387, "count": 1}],
-   "why": "«Escort Tomas the Cafe to Larry Tutthe» (312744): the extractor yard [-65,-86] reached with Tomas following (the follower item 11387 he gives on being told of his transfer); Dofus pour les noobs (Une blague vaseuse ?)."
-  },
+      "quest": 2482,
+      "objective": 18816,
+      "kind": "reply",
+      "anyOrder": true,
+      "npc": 6951,
+      "map": 224658181,
+      "replies": [
+        69814
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 3899,
-   "quest": 635,
-   "kind": "click",
-   "elements": [{"map": 54168406, "element": 458100}],
-   "afterObjectives": [3898],
-   "anyOrder": true,
-   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54168406; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
-  },
+      "quest": 2482,
+      "objective": 18819,
+      "kind": "reply",
+      "anyOrder": true,
+      "npc": 6951,
+      "map": 224658181,
+      "replies": [
+        69818
+      ],
+      "afterObjectives": [
+        18816
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit.",
+      "requires": [
+        {
+          "item": 27745,
+          "count": 1
+        }
+      ],
+      "spends": true
+    },
     {
-   "objective": 3900,
-   "quest": 635,
-   "kind": "click",
-   "elements": [{"map": 54168404, "element": 458101}],
-   "afterObjectives": [3898],
-   "anyOrder": true,
-   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54168404; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
-  },
+      "quest": 2482,
+      "objective": 18818,
+      "kind": "enter",
+      "anyOrder": true,
+      "map": 224790533,
+      "requires": [
+        {
+          "item": 27751,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "afterObjectives": [
+        18819
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 3901,
-   "quest": 635,
-   "kind": "click",
-   "elements": [{"map": 54169430, "element": 458098}],
-   "afterObjectives": [3898],
-   "anyOrder": true,
-   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54169430; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
-  },
+      "quest": 2482,
+      "objective": 18817,
+      "kind": "reply",
+      "anyOrder": true,
+      "npc": 6950,
+      "map": 224789506,
+      "replies": [
+        69822
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 3902,
-   "quest": 635,
-   "kind": "click",
-   "elements": [{"map": 54169940, "element": 458099}],
-   "afterObjectives": [3898],
-   "anyOrder": true,
-   "why": "«Inspect the extractor» (886128-886131): the extractor (drawing 21443) of the map 54169940; Dofus pour les noobs (Une blague vaseuse ?). INFERRED: the element, the map's only drawing 21443 prop."
-  },
+      "quest": 2482,
+      "objective": 18820,
+      "kind": "beat",
+      "anyOrder": true,
+      "map": 224789506,
+      "npc": 6950,
+      "monster": 7299,
+      "afterObjectives": [
+        18817
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 4161,
-   "quest": 676,
-   "kind": "walk",
-   "map": 168165888,
-   "cells": [481],
-   "afterObjectives": [4160],
-   "requires": [{"item": 1463, "count": 1}],
-   "spends": true,
-   "gives": [{"item": 11845, "count": 1}],
-   "why": "«Consigue la brisa cuadramental» (885704): «Il ne vous reste plus qu'a vous placer sur la croix dessinee au sol» with the Element Flask (1463) -> the Quadramental Breeze Potion (11845, «0 pod», its text: the breeze captured with the flask). Dofus pour les noobs (Et l'emmental ?). INFERRED: the cross is cell 481 (the guide's screenshot, X cell below the tree); the flask is spent."
-  },
+      "quest": 2482,
+      "objective": 18823,
+      "kind": "click",
+      "anyOrder": true,
+      "map": 224788995,
+      "elements": [
+        {
+          "map": 224788995,
+          "element": 529510
+        }
+      ],
+      "stayOnMap": true,
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 9071,
-   "quest": 1569,
-   "kind": "click",
-   "elements": [{"map": 140510465, "element": 485628}],
-   "anyOrder": true,
-   "why": "«Limpia el Peñón de los Albatroces» (885734): the first heap of rubbish, on [-83,-59] (Dofus pour les noobs («Grand corps malade»): «Cliquez alors sur les déchets»). The map has two props; 485628 shares its drawing (46794) with the heap of the next map. INFERRED: which of the two it is."
-  },
+      "quest": 2482,
+      "objective": 18827,
+      "kind": "reply",
+      "anyOrder": true,
+      "map": 224790533,
+      "npc": 6954,
+      "replies": [
+        69804
+      ],
+      "afterObjectives": [
+        18823
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 9072,
-   "quest": 1569,
-   "kind": "click",
-   "elements": [{"map": 140509441, "element": 485629}],
-   "anyOrder": true,
-   "why": "«Limpia el Peñón de los Albatroces» (885735): the second heap, on [-84,-59]; the map's only prop (drawing 46794, as the first heap). Dofus pour les noobs («Grand corps malade»)."
-  },
+      "quest": 2482,
+      "objective": 18825,
+      "kind": "order",
+      "anyOrder": true,
+      "map": 224790533,
+      "afterObjectives": [
+        18827
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 9073,
-   "quest": 1569,
-   "kind": "click",
-   "elements": [{"map": 140510469, "element": 485627}, {"map": 140510469, "element": 485630}],
-   "anyOrder": true,
-   "why": "«Limpia el Peñón de los Albatroces» (885736): the third heap, on [-83,-61] (Dofus pour les noobs («Grand corps malade»)); the map has two props and both are tied. INFERRED: which of the two is the heap."
-  },
+      "quest": 2482,
+      "objective": 18826,
+      "kind": "click",
+      "anyOrder": true,
+      "map": 224788995,
+      "elements": [
+        {
+          "map": 224788995,
+          "element": 529510
+        }
+      ],
+      "stayOnMap": true,
+      "requires": [
+        {
+          "item": 27746,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "showsNpc": 6953,
+      "afterObjectives": [
+        18825
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 9076,
-   "quest": 1569,
-   "kind": "click",
-   "elements": [{"map": 113248771, "element": 480992}],
-   "gives": [{"item": 15670, "count": 1}],
-   "afterObjectives": [9075],
-   "anyOrder": true,
-   "why": "«Consigue una planta legre en los invernaderos de los Jardines Invernales» (885737): Appy Plant (15670, quest item), the plant of the second greenhouse, entered from [-58,-72] (Dofus pour les noobs («Grand corps malade»): «Entrez dans la serre et allez sur la gauche. Vous pourrez alors récupérer une Plante Ureuse»), room 113248771 (the other prop, 480993, is a jar). INFERRED: the element."
-  },
+      "quest": 2482,
+      "objective": 18828,
+      "kind": "reply",
+      "anyOrder": true,
+      "map": 224788995,
+      "npc": 6953,
+      "replies": [
+        69824
+      ],
+      "afterObjectives": [
+        18826
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 9077,
-   "quest": 1569,
-   "kind": "click",
-   "elements": [{"map": 113247749, "element": 485639}],
-   "gives": [{"item": 15671, "count": 1}],
-   "afterObjectives": [9075],
-   "anyOrder": true,
-   "why": "«Consigue una planta érea en los invernaderos de los Jardines Invernales» (885738): Herbuss (15671, quest item), the plant of the first greenhouse, entered from [-60,-69] through 110888967 -> 113246725 -> its door (Dofus pour les noobs («Grand corps malade»): «Entrez dans la serre et allez tout droit. Cliquez sur l'Herbe Usse»). 485639 is the room's only prop. INFERRED: the element."
-  },
+      "quest": 2482,
+      "objective": 18829,
+      "kind": "enter",
+      "anyOrder": true,
+      "map": 224790533,
+      "requires": [
+        {
+          "item": 27750,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "afterObjectives": [
+        18828
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
-   "objective": 7432,
-   "quest": 1287,
-   "kind": "click",
-   "elements": [{"map": 56885760, "element": 480691}],
-   "why": "«Inspeccionar las tuberías» (886026): the pipe on [-59,-71] (Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): «cliquez sur le tuyau»). INFERRED: the element (the map's only interactive without a skill, graphic 31326)."
-  },
-    {
-   "objective": 4248,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [4020],
-   "why": "Client text 884349 (capture): ticks once the wanted-poster quest 544 (Se busca: Jalalut) is done, its last objective 4020 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4249,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [3842],
-   "why": "Client text 884350 (capture): ticks once the wanted-poster quest 545 (Se busca: Elpin Giino) is done, its last objective 3842 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4250,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [4018],
-   "why": "Client text 884353 (capture): ticks once the wanted-poster quest 546 (Se busca: Katigru) is done, its last objective 4018 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4251,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [3840],
-   "why": "Client text 884354 (capture): ticks once the wanted-poster quest 547 (Se busca: Phantomeyt) is done, its last objective 3840 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4252,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [3838],
-   "why": "Client text 884355 (capture): ticks once the wanted-poster quest 548 (Se busca: Vengadora Enmascarada) is done, its last objective 3838 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4253,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [3836],
-   "why": "Client text 884356 (capture): ticks once the wanted-poster quest 549 (Se busca: YeCh'Ti) is done, its last objective 3836 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {
-   "objective": 4254,
-   "quest": 654,
-   "kind": "objectives",
-   "afterObjectives": [7315],
-   "why": "Client text 884357 (capture): ticks once the wanted-poster quest 1332 (Se busca: doctor Eggob) is done, its last objective 7315 ticked. Dofus pour les noobs («Ennemis d'état»): «capturer et toucher la récompense de toutes les quêtes suivantes»."
-  },
-    {"quest": 1270, "objective": 7046, "anyOrder": true, "elements": [{"map": 54177061, "element": 480453}], "gives": [{"item": 13857, "count": 1}]},
-    {"quest": 1270, "objective": 7047, "anyOrder": true, "elements": [{"map": 54168885, "element": 480454}], "gives": [{"item": 13857, "count": 1}]},
-    {"quest": 1270, "objective": 7048, "anyOrder": true, "elements": [{"map": 54163255, "element": 480455}], "gives": [{"item": 13857, "count": 1}]},
-    {"quest": 1270, "objective": 7050, "kind": "gather", "map": 54531093, "item": 13874, "afterObjectives": [7049]},
-    {"quest": 1271, "objective": 7052, "anyOrder": true, "elements": [{"map": 54169887, "element": 480456}], "gives": [{"item": 13858, "count": 1}]},
-    {"quest": 1271, "objective": 7053, "anyOrder": true, "elements": [{"map": 54166333, "element": 480457}], "gives": [{"item": 13858, "count": 1}]},
-    {"quest": 1271, "objective": 7054, "anyOrder": true, "elements": [{"map": 54165301, "element": 480458}], "gives": [{"item": 13858, "count": 1}]},
-    {"quest": 1271, "objective": 7056, "kind": "gather", "map": 54531101, "item": 13875, "afterObjectives": [7055]},
-    {"quest": 1272, "objective": 7058, "anyOrder": true, "elements": [{"map": 54167850, "element": 480459}], "gives": [{"item": 13859, "count": 1}]},
-    {"quest": 1272, "objective": 7059, "anyOrder": true, "elements": [{"map": 54163770, "element": 480460}], "gives": [{"item": 13859, "count": 1}]},
-    {"quest": 1272, "objective": 7060, "anyOrder": true, "elements": [{"map": 54165311, "element": 480461}], "gives": [{"item": 13859, "count": 1}]},
-    {"quest": 1272, "objective": 7062, "kind": "gather", "map": 54531091, "item": 13876, "afterObjectives": [7061]},
-    {"quest": 1274, "objective": 7070, "anyOrder": true, "elements": [{"map": 54167844, "element": 480465}], "gives": [{"item": 13861, "count": 1}]},
-    {"quest": 1274, "objective": 7071, "anyOrder": true, "elements": [{"map": 54166837, "element": 480466}], "gives": [{"item": 13861, "count": 1}]},
-    {"quest": 1274, "objective": 7072, "anyOrder": true, "elements": [{"map": 54160698, "element": 480467}], "gives": [{"item": 13861, "count": 1}]},
-    {"quest": 1274, "objective": 7074, "kind": "gather", "map": 54531105, "item": 13878, "afterObjectives": [7073]},
-    {"quest": 1275, "objective": 7076, "anyOrder": true, "elements": [{"map": 54175535, "element": 480468}], "gives": [{"item": 13862, "count": 1}]},
-    {"quest": 1275, "objective": 7077, "anyOrder": true, "elements": [{"map": 54167855, "element": 480469}], "gives": [{"item": 13862, "count": 1}]},
-    {"quest": 1275, "objective": 7078, "anyOrder": true, "elements": [{"map": 54163768, "element": 480470}], "gives": [{"item": 13862, "count": 1}]},
-    {"quest": 1275, "objective": 7080, "kind": "gather", "map": 54531087, "item": 13879, "afterObjectives": [7079]},
-    {"quest": 1276, "objective": 7082, "anyOrder": true, "elements": [{"map": 54176556, "element": 480471}], "gives": [{"item": 13863, "count": 1}]},
-    {"quest": 1276, "objective": 7083, "anyOrder": true, "elements": [{"map": 54166329, "element": 480472}], "gives": [{"item": 13863, "count": 1}]},
-    {"quest": 1276, "objective": 7084, "anyOrder": true, "elements": [{"map": 54165297, "element": 480473}], "gives": [{"item": 13863, "count": 1}]},
-    {"quest": 1276, "objective": 7086, "kind": "gather", "map": 54532111, "item": 13880, "afterObjectives": [7085]},
-    {"quest": 1277, "objective": 7088, "anyOrder": true, "elements": [{"map": 54176048, "element": 480474}], "gives": [{"item": 13864, "count": 1}]},
-    {"quest": 1277, "objective": 7089, "anyOrder": true, "elements": [{"map": 54169907, "element": 480475}], "gives": [{"item": 13864, "count": 1}]},
-    {"quest": 1277, "objective": 7090, "anyOrder": true, "elements": [{"map": 54164279, "element": 480476}], "gives": [{"item": 13864, "count": 1}]},
-    {"quest": 1277, "objective": 7092, "kind": "gather", "map": 54531087, "item": 13881, "afterObjectives": [7091]},
-    {"quest": 1278, "objective": 7094, "anyOrder": true, "elements": [{"map": 54175025, "element": 480477}], "gives": [{"item": 13865, "count": 1}]},
-    {"quest": 1278, "objective": 7095, "anyOrder": true, "elements": [{"map": 54167351, "element": 480478}], "gives": [{"item": 13865, "count": 1}]},
-    {"quest": 1278, "objective": 7096, "anyOrder": true, "elements": [{"map": 54166332, "element": 480479}], "gives": [{"item": 13865, "count": 1}]},
-    {"quest": 1278, "objective": 7098, "kind": "gather", "map": 54531087, "item": 13882, "afterObjectives": [7097]},
-    {"quest": 1279, "objective": 7100, "anyOrder": true, "elements": [{"map": 54168354, "element": 480480}], "gives": [{"item": 13866, "count": 1}]},
-    {"quest": 1279, "objective": 7101, "anyOrder": true, "elements": [{"map": 54166838, "element": 480481}], "gives": [{"item": 13866, "count": 1}]},
-    {"quest": 1279, "objective": 7102, "anyOrder": true, "elements": [{"map": 54160699, "element": 480482}], "gives": [{"item": 13866, "count": 1}]},
-    {"quest": 1279, "objective": 7104, "kind": "gather", "map": 54531087, "item": 13883, "afterObjectives": [7103]},
-    {"quest": 1280, "objective": 7106, "anyOrder": true, "elements": [{"map": 54173487, "element": 480483}], "gives": [{"item": 13867, "count": 1}]},
-    {"quest": 1280, "objective": 7107, "anyOrder": true, "elements": [{"map": 54165302, "element": 480484}], "gives": [{"item": 13867, "count": 1}]},
-    {"quest": 1280, "objective": 7108, "anyOrder": true, "elements": [{"map": 54162233, "element": 480485}], "gives": [{"item": 13867, "count": 1}]},
-    {"quest": 1280, "objective": 7110, "kind": "gather", "map": 54531087, "item": 13884, "afterObjectives": [7109]},
-    {"quest": 1281, "objective": 7112, "anyOrder": true, "elements": [{"map": 54167846, "element": 480486}], "gives": [{"item": 13868, "count": 1}]},
-    {"quest": 1281, "objective": 7113, "anyOrder": true, "elements": [{"map": 54167862, "element": 480487}], "gives": [{"item": 13868, "count": 1}]},
-    {"quest": 1281, "objective": 7114, "anyOrder": true, "elements": [{"map": 54162744, "element": 480488}], "gives": [{"item": 13868, "count": 1}]},
-    {"quest": 1281, "objective": 7116, "kind": "gather", "map": 54531103, "item": 13885, "afterObjectives": [7115]},
-    {"quest": 1282, "objective": 7118, "anyOrder": true, "elements": [{"map": 54168356, "element": 480489}], "gives": [{"item": 13869, "count": 1}]},
-    {"quest": 1282, "objective": 7119, "anyOrder": true, "elements": [{"map": 54166327, "element": 480490}], "gives": [{"item": 13869, "count": 1}]},
-    {"quest": 1282, "objective": 7120, "anyOrder": true, "elements": [{"map": 54163262, "element": 480491}], "gives": [{"item": 13869, "count": 1}]},
-    {"quest": 1282, "objective": 7122, "kind": "gather", "map": 54531095, "item": 13886, "afterObjectives": [7121]},
-    {"quest": 1283, "objective": 7124, "anyOrder": true, "elements": [{"map": 54177577, "element": 480492}], "gives": [{"item": 13870, "count": 1}]},
-    {"quest": 1283, "objective": 7125, "anyOrder": true, "elements": [{"map": 54167860, "element": 480493}], "gives": [{"item": 13870, "count": 1}]},
-    {"quest": 1283, "objective": 7126, "anyOrder": true, "elements": [{"map": 54167868, "element": 480494}], "gives": [{"item": 13870, "count": 1}]},
-    {"quest": 1283, "objective": 7128, "kind": "gather", "map": 54531095, "item": 13887, "afterObjectives": [7127]},
-    {"quest": 1284, "objective": 7130, "anyOrder": true, "elements": [{"map": 54177069, "element": 480495}], "gives": [{"item": 13871, "count": 1}]},
-    {"quest": 1284, "objective": 7131, "anyOrder": true, "elements": [{"map": 54165810, "element": 480496}], "gives": [{"item": 13871, "count": 1}]},
-    {"quest": 1284, "objective": 7132, "anyOrder": true, "elements": [{"map": 54164281, "element": 480497}], "gives": [{"item": 13871, "count": 1}]},
-    {"quest": 1284, "objective": 7134, "kind": "gather", "map": 54531095, "item": 13888, "afterObjectives": [7133]},
-    {"quest": 1285, "objective": 7136, "anyOrder": true, "elements": [{"map": 54177576, "element": 480498}], "gives": [{"item": 13872, "count": 1}]},
-    {"quest": 1285, "objective": 7137, "anyOrder": true, "elements": [{"map": 54168369, "element": 480499}], "gives": [{"item": 13872, "count": 1}]},
-    {"quest": 1285, "objective": 7138, "anyOrder": true, "elements": [{"map": 54163767, "element": 480500}], "gives": [{"item": 13872, "count": 1}]},
-    {"quest": 1285, "objective": 7140, "kind": "gather", "map": 54531099, "item": 13889, "afterObjectives": [7139]},
-    {"quest": 1273, "objective": 7064, "anyOrder": true, "elements": [{"map": 54177066, "element": 480462}], "gives": [{"item": 13860, "count": 1}]},
-    {"quest": 1273, "objective": 7065, "anyOrder": true, "elements": [{"map": 54169911, "element": 480463}], "gives": [{"item": 13860, "count": 1}]},
-    {"quest": 1273, "objective": 7066, "anyOrder": true, "elements": [{"map": 54165817, "element": 480464}], "gives": [{"item": 13860, "count": 1}]},
-    {"quest": 1273, "objective": 7068, "kind": "gather", "map": 54531097, "item": 13877, "afterObjectives": [7067]},
-    {"quest": 652, "objective": 4236, "kind": "objectives", "criterion": "Qf=565|Qf=575", "why": "Finishing either ten-quest research chain opens the final report. Both terminal quests require their preceding nine."},
-    {"quest": 606, "objective": 4325, "elements": [{"map": 62128648, "element": 458521}], "requires": [{"item": 11275, "count": 1}], "spends": true, "why": "Feed the Serlecc through the sign in its chamber using the quest egg."},
-    {"quest": 606, "objective": 4326, "elements": [{"map": 54165311, "element": 458522}], "afterObjectives": [4325], "why": "Recover the Serlecc remains in the Forest of Lost Pines."},
-    {"quest": 694, "objective": 4517, "kind": "quests", "quests": [695], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4518, "kind": "quests", "quests": [696], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4519, "kind": "quests", "quests": [697], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4520, "kind": "quests", "quests": [698], "why": "The city commission records a completed capture mission."},
+      "quest": 2482,
+      "objective": 18830,
+      "kind": "reply",
+      "anyOrder": false,
+      "map": 224790533,
+      "npc": 6954,
+      "replies": [
+        69808,
+        69809
+      ],
+      "afterObjectives": [
+        18816,
+        18819,
+        18818,
+        18817,
+        18820,
+        18823,
+        18827,
+        18825,
+        18826,
+        18828,
+        18829
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit."
+    },
     {
       "quest": 2478,
       "objective": 18784,
@@ -20206,28 +19920,6 @@
       "winMarks": -2478031,
       "_source": "Native objective18788/map224658185; scripted four-bibliophile victory. Runtime routing reconstructed."
     },
-    {"quest": 2015, "objective": 14366, "map": 194777096, "kind": "beat", "monster": 2932, "elements": [{"map": 194777096, "element": 516486}], "spawns": {"monster": 2932, "count": 1, "with": [2933, 2934, 2935, 2936], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
-    {"quest": 2015, "objective": 14367, "map": 194775040, "kind": "beat", "monster": 2933, "elements": [{"map": 194775040, "element": 516488}], "spawns": {"monster": 2933, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
-    {"quest": 2015, "objective": 14368, "map": 194778114, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
-    {"quest": 2015, "objective": 14369, "map": 194778116, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
-    {"quest": 2015, "objective": 14370, "map": 194773254, "kind": "beat", "monster": 2934, "elements": [{"map": 194773254, "element": 516487}], "spawns": {"monster": 2934, "count": 1, "with": [2932, 2933, 2935, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
-    {"quest": 2015, "objective": 14371, "map": 194905088, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
-    {"quest": 2015, "objective": 14372, "map": 194772994, "kind": "beat", "monster": 2935, "elements": [{"map": 194772994, "element": 516489}], "spawns": {"monster": 2935, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
-    {"quest": 2016, "objective": 14376, "kind": "order", "afterObjectives": [14375], "why": "Challenge the impostor after questioning them."},
-    {"quest": 2016, "objective": 14378, "kind": "order", "afterObjectives": [14377], "why": "Challenge the impostor after questioning them."},
-    {"quest": 2016, "objective": 14381, "kind": "order", "afterObjectives": [14380], "why": "Challenge the impostor after questioning them."},
-    {"quest": 919, "objective": 5595, "kind": "order", "afterObjectives": [5594], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
-    {"quest": 919, "objective": 5596, "kind": "order", "afterObjectives": [5594, 5595], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
-    {"quest": 919, "objective": 5597, "kind": "order", "afterObjectives": [5596], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
-    {"quest": 2017, "objective": 14344, "kind": "beat", "map": 54164293, "monster": 5334, "why": "Win the dedicated encounter with Dundivad."},
-    {"quest": 2017, "objective": 14349, "kind": "beat", "map": 194775048, "monster": 5332, "why": "Win the dedicated encounter with Dundivad."},
-    {"quest": 2017, "objective": 14353, "kind": "beat", "map": 54168390, "monster": 5338, "why": "Win the dedicated encounter with Dundivad."},
-    {"quest": 2017, "objective": 14342, "kind": "enter", "map": 54164293, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [], "why": "Dundivad must be with the player when they reach the destination."},
-    {"quest": 2017, "objective": 14346, "kind": "enter", "map": 194775048, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14345], "why": "Dundivad must be with the player when they reach the destination."},
-    {"quest": 2017, "objective": 14351, "kind": "enter", "map": 54168390, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14350], "why": "Dundivad must be with the player when they reach the destination."},
-    {"quest": 1288, "objective": 7449, "kind": "order", "afterObjectives": [7448], "why": "Fight both creatures after speaking to the engineers."},
-    {"quest": 694, "objective": 4521, "kind": "quests", "quests": [699], "why": "The city commission records a completed capture mission."},
-    {"quest": 694, "objective": 4522, "kind": "quests", "quests": [700], "why": "The city commission records a completed capture mission."},
     {
       "quest": 2479,
       "objective": 18877,
@@ -20601,6 +20293,605 @@
         18907,
         18908
       ]
-    }
+    },
+    {
+      "quest": 2480,
+      "objective": 18832,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 209192196
+    },
+    {
+      "quest": 2480,
+      "objective": 18833,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652
+    },
+    {
+      "quest": 2480,
+      "objective": 18834,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18835,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18836,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18837,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18838,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18839,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "anyOrder": true,
+      "afterObjectives": [
+        18833
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18840,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6982,
+      "map": 224923652,
+      "afterObjectives": [
+        18834,
+        18835,
+        18836,
+        18837,
+        18838,
+        18839
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18910,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 7010,
+      "map": 224923652,
+      "afterObjectives": [
+        18840
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18841,
+      "kind": "beat",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "map": 184686337,
+      "monster": 4967,
+      "afterObjectives": [
+        18910
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18842,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 4057,
+      "map": 184685313
+    },
+    {
+      "quest": 2480,
+      "objective": 18843,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 2933,
+      "map": 219152384
+    },
+    {
+      "quest": 2480,
+      "objective": 18844,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 4057,
+      "map": 184685313
+    },
+    {
+      "quest": 2480,
+      "objective": 18845,
+      "kind": "beat",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "map": 184685313,
+      "npc": 2933,
+      "monsters": [
+        7278,
+        7279,
+        7280
+      ],
+      "allMonsters": true,
+      "afterObjectives": [
+        18844
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18846,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 4057,
+      "map": 184685313
+    },
+    {
+      "quest": 2480,
+      "objective": 18847,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6922,
+      "map": 226494979
+    },
+    {
+      "quest": 2480,
+      "objective": 18848,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6922,
+      "map": 226494979
+    },
+    {
+      "quest": 2480,
+      "objective": 18849,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 7004,
+      "map": 226494979
+    },
+    {
+      "quest": 2480,
+      "objective": 18850,
+      "kind": "beat",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "map": 224923650,
+      "npc": 7005,
+      "monster": 7296,
+      "lost": true,
+      "afterObjectives": [
+        18849
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18851,
+      "kind": "beat",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "map": 224922624,
+      "npc": 7005,
+      "monster": 7288,
+      "afterObjectives": [
+        18850
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18852,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 7006,
+      "map": 224922624
+    },
+    {
+      "quest": 2480,
+      "objective": 18853,
+      "kind": "order",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit.",
+      "npc": 6922,
+      "map": 226494979,
+      "afterObjectives": [
+        18832,
+        18833,
+        18834,
+        18835,
+        18836,
+        18837,
+        18838,
+        18839,
+        18840,
+        18910,
+        18841,
+        18842,
+        18843,
+        18844,
+        18845,
+        18846,
+        18847,
+        18848,
+        18849,
+        18850,
+        18851,
+        18852
+      ]
+    },
+    {
+      "quest": 2480,
+      "objective": 18836,
+      "kind": "click",
+      "map": 210633218,
+      "elements": [
+        {
+          "map": 210633218,
+          "element": 520854
+        }
+      ],
+      "afterObjectives": [
+        18833
+      ],
+      "anyOrder": true,
+      "onlyGives": true,
+      "givesEach": true,
+      "gives": [
+        {
+          "item": 27767,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true,
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit. Native well prop; the nearby incense described by52245 has no identified inventory object. No invented incense debit."
+    },
+    {
+      "quest": 2480,
+      "objective": 18839,
+      "kind": "click",
+      "map": 210765058,
+      "elements": [
+        {
+          "map": 210765058,
+          "element": 520853
+        }
+      ],
+      "afterObjectives": [
+        18833
+      ],
+      "anyOrder": true,
+      "onlyGives": true,
+      "givesEach": true,
+      "gives": [
+        {
+          "item": 27768,
+          "count": 1
+        }
+      ],
+      "stayOnMap": true,
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit. Native well prop; the nearby incense described by52245 has no identified inventory object. No invented incense debit."
+    },
+    {
+      "quest": 2481,
+      "objective": 18799,
+      "kind": "reply",
+      "map": 226492929,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6843,
+      "replies": [
+        69752
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18800,
+      "kind": "reply",
+      "map": 223217171,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6843,
+      "replies": [
+        69765
+      ],
+      "afterObjectives": [
+        18799
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18802,
+      "kind": "reply",
+      "map": 223217171,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6843,
+      "replies": [
+        69766
+      ],
+      "afterObjectives": [
+        18800
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18803,
+      "kind": "reply",
+      "map": 223217171,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6948,
+      "replies": [
+        69767
+      ],
+      "afterObjectives": [
+        18802
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18804,
+      "kind": "reply",
+      "map": 223217171,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 5824,
+      "replies": [
+        69770
+      ],
+      "afterObjectives": [
+        18803
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18805,
+      "kind": "order",
+      "map": 227280130,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "afterObjectives": [
+        18804
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18807,
+      "kind": "reply",
+      "map": 227281156,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 5824,
+      "replies": [
+        69776
+      ],
+      "afterObjectives": [
+        18806
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18809,
+      "kind": "click",
+      "map": 223217171,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "elements": [
+        {
+          "map": 223217171,
+          "element": 529369
+        }
+      ],
+      "afterObjectives": [
+        18807
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18810,
+      "kind": "order",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "afterObjectives": [
+        18809
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18811,
+      "kind": "reply",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6843,
+      "replies": [
+        69778
+      ],
+      "afterObjectives": [
+        18810
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18812,
+      "kind": "click",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "elements": [
+        {
+          "map": 227280898,
+          "element": 529477
+        }
+      ],
+      "stayOnMap": true,
+      "afterObjectives": [
+        18811
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18813,
+      "kind": "reply",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 5824,
+      "replies": [
+        69786
+      ],
+      "afterObjectives": [
+        18812
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18814,
+      "kind": "reply",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 5824,
+      "replies": [
+        69782
+      ],
+      "afterObjectives": [
+        18813
+      ]
+    },
+    {
+      "quest": 2481,
+      "objective": 18815,
+      "kind": "reply",
+      "map": 227280898,
+      "why": "Quest2481 native 3.6 catalogue owns quest, objective, reward, NPC, text, item and map IDs. Dialogue edges, scene visibility and supplementary cells are reconstructed from native semantics, with the dated secondary quest guide used only for sequence corroboration. QA preparation, not native played.",
+      "npc": 6843,
+      "replies": [
+        69787
+      ],
+      "afterObjectives": [
+        18814
+      ]
+    },
+    {"quest": 1270, "objective": 7046, "anyOrder": true, "elements": [{"map": 54177061, "element": 480453}], "gives": [{"item": 13857, "count": 1}]},
+    {"quest": 1270, "objective": 7047, "anyOrder": true, "elements": [{"map": 54168885, "element": 480454}], "gives": [{"item": 13857, "count": 1}]},
+    {"quest": 1270, "objective": 7048, "anyOrder": true, "elements": [{"map": 54163255, "element": 480455}], "gives": [{"item": 13857, "count": 1}]},
+    {"quest": 1270, "objective": 7050, "kind": "gather", "map": 54531093, "item": 13874, "afterObjectives": [7049]},
+    {"quest": 1271, "objective": 7052, "anyOrder": true, "elements": [{"map": 54169887, "element": 480456}], "gives": [{"item": 13858, "count": 1}]},
+    {"quest": 1271, "objective": 7053, "anyOrder": true, "elements": [{"map": 54166333, "element": 480457}], "gives": [{"item": 13858, "count": 1}]},
+    {"quest": 1271, "objective": 7054, "anyOrder": true, "elements": [{"map": 54165301, "element": 480458}], "gives": [{"item": 13858, "count": 1}]},
+    {"quest": 1271, "objective": 7056, "kind": "gather", "map": 54531101, "item": 13875, "afterObjectives": [7055]},
+    {"quest": 1272, "objective": 7058, "anyOrder": true, "elements": [{"map": 54167850, "element": 480459}], "gives": [{"item": 13859, "count": 1}]},
+    {"quest": 1272, "objective": 7059, "anyOrder": true, "elements": [{"map": 54163770, "element": 480460}], "gives": [{"item": 13859, "count": 1}]},
+    {"quest": 1272, "objective": 7060, "anyOrder": true, "elements": [{"map": 54165311, "element": 480461}], "gives": [{"item": 13859, "count": 1}]},
+    {"quest": 1272, "objective": 7062, "kind": "gather", "map": 54531091, "item": 13876, "afterObjectives": [7061]},
+    {"quest": 1274, "objective": 7070, "anyOrder": true, "elements": [{"map": 54167844, "element": 480465}], "gives": [{"item": 13861, "count": 1}]},
+    {"quest": 1274, "objective": 7071, "anyOrder": true, "elements": [{"map": 54166837, "element": 480466}], "gives": [{"item": 13861, "count": 1}]},
+    {"quest": 1274, "objective": 7072, "anyOrder": true, "elements": [{"map": 54160698, "element": 480467}], "gives": [{"item": 13861, "count": 1}]},
+    {"quest": 1274, "objective": 7074, "kind": "gather", "map": 54531105, "item": 13878, "afterObjectives": [7073]},
+    {"quest": 1275, "objective": 7076, "anyOrder": true, "elements": [{"map": 54175535, "element": 480468}], "gives": [{"item": 13862, "count": 1}]},
+    {"quest": 1275, "objective": 7077, "anyOrder": true, "elements": [{"map": 54167855, "element": 480469}], "gives": [{"item": 13862, "count": 1}]},
+    {"quest": 1275, "objective": 7078, "anyOrder": true, "elements": [{"map": 54163768, "element": 480470}], "gives": [{"item": 13862, "count": 1}]},
+    {"quest": 1275, "objective": 7080, "kind": "gather", "map": 54531087, "item": 13879, "afterObjectives": [7079]},
+    {"quest": 1276, "objective": 7082, "anyOrder": true, "elements": [{"map": 54176556, "element": 480471}], "gives": [{"item": 13863, "count": 1}]},
+    {"quest": 1276, "objective": 7083, "anyOrder": true, "elements": [{"map": 54166329, "element": 480472}], "gives": [{"item": 13863, "count": 1}]},
+    {"quest": 1276, "objective": 7084, "anyOrder": true, "elements": [{"map": 54165297, "element": 480473}], "gives": [{"item": 13863, "count": 1}]},
+    {"quest": 1276, "objective": 7086, "kind": "gather", "map": 54532111, "item": 13880, "afterObjectives": [7085]},
+    {"quest": 1277, "objective": 7088, "anyOrder": true, "elements": [{"map": 54176048, "element": 480474}], "gives": [{"item": 13864, "count": 1}]},
+    {"quest": 1277, "objective": 7089, "anyOrder": true, "elements": [{"map": 54169907, "element": 480475}], "gives": [{"item": 13864, "count": 1}]},
+    {"quest": 1277, "objective": 7090, "anyOrder": true, "elements": [{"map": 54164279, "element": 480476}], "gives": [{"item": 13864, "count": 1}]},
+    {"quest": 1277, "objective": 7092, "kind": "gather", "map": 54531087, "item": 13881, "afterObjectives": [7091]},
+    {"quest": 1278, "objective": 7094, "anyOrder": true, "elements": [{"map": 54175025, "element": 480477}], "gives": [{"item": 13865, "count": 1}]},
+    {"quest": 1278, "objective": 7095, "anyOrder": true, "elements": [{"map": 54167351, "element": 480478}], "gives": [{"item": 13865, "count": 1}]},
+    {"quest": 1278, "objective": 7096, "anyOrder": true, "elements": [{"map": 54166332, "element": 480479}], "gives": [{"item": 13865, "count": 1}]},
+    {"quest": 1278, "objective": 7098, "kind": "gather", "map": 54531087, "item": 13882, "afterObjectives": [7097]},
+    {"quest": 1279, "objective": 7100, "anyOrder": true, "elements": [{"map": 54168354, "element": 480480}], "gives": [{"item": 13866, "count": 1}]},
+    {"quest": 1279, "objective": 7101, "anyOrder": true, "elements": [{"map": 54166838, "element": 480481}], "gives": [{"item": 13866, "count": 1}]},
+    {"quest": 1279, "objective": 7102, "anyOrder": true, "elements": [{"map": 54160699, "element": 480482}], "gives": [{"item": 13866, "count": 1}]},
+    {"quest": 1279, "objective": 7104, "kind": "gather", "map": 54531087, "item": 13883, "afterObjectives": [7103]},
+    {"quest": 1280, "objective": 7106, "anyOrder": true, "elements": [{"map": 54173487, "element": 480483}], "gives": [{"item": 13867, "count": 1}]},
+    {"quest": 1280, "objective": 7107, "anyOrder": true, "elements": [{"map": 54165302, "element": 480484}], "gives": [{"item": 13867, "count": 1}]},
+    {"quest": 1280, "objective": 7108, "anyOrder": true, "elements": [{"map": 54162233, "element": 480485}], "gives": [{"item": 13867, "count": 1}]},
+    {"quest": 1280, "objective": 7110, "kind": "gather", "map": 54531087, "item": 13884, "afterObjectives": [7109]},
+    {"quest": 1281, "objective": 7112, "anyOrder": true, "elements": [{"map": 54167846, "element": 480486}], "gives": [{"item": 13868, "count": 1}]},
+    {"quest": 1281, "objective": 7113, "anyOrder": true, "elements": [{"map": 54167862, "element": 480487}], "gives": [{"item": 13868, "count": 1}]},
+    {"quest": 1281, "objective": 7114, "anyOrder": true, "elements": [{"map": 54162744, "element": 480488}], "gives": [{"item": 13868, "count": 1}]},
+    {"quest": 1281, "objective": 7116, "kind": "gather", "map": 54531103, "item": 13885, "afterObjectives": [7115]},
+    {"quest": 1282, "objective": 7118, "anyOrder": true, "elements": [{"map": 54168356, "element": 480489}], "gives": [{"item": 13869, "count": 1}]},
+    {"quest": 1282, "objective": 7119, "anyOrder": true, "elements": [{"map": 54166327, "element": 480490}], "gives": [{"item": 13869, "count": 1}]},
+    {"quest": 1282, "objective": 7120, "anyOrder": true, "elements": [{"map": 54163262, "element": 480491}], "gives": [{"item": 13869, "count": 1}]},
+    {"quest": 1282, "objective": 7122, "kind": "gather", "map": 54531095, "item": 13886, "afterObjectives": [7121]},
+    {"quest": 1283, "objective": 7124, "anyOrder": true, "elements": [{"map": 54177577, "element": 480492}], "gives": [{"item": 13870, "count": 1}]},
+    {"quest": 1283, "objective": 7125, "anyOrder": true, "elements": [{"map": 54167860, "element": 480493}], "gives": [{"item": 13870, "count": 1}]},
+    {"quest": 1283, "objective": 7126, "anyOrder": true, "elements": [{"map": 54167868, "element": 480494}], "gives": [{"item": 13870, "count": 1}]},
+    {"quest": 1283, "objective": 7128, "kind": "gather", "map": 54531095, "item": 13887, "afterObjectives": [7127]},
+    {"quest": 1284, "objective": 7130, "anyOrder": true, "elements": [{"map": 54177069, "element": 480495}], "gives": [{"item": 13871, "count": 1}]},
+    {"quest": 1284, "objective": 7131, "anyOrder": true, "elements": [{"map": 54165810, "element": 480496}], "gives": [{"item": 13871, "count": 1}]},
+    {"quest": 1284, "objective": 7132, "anyOrder": true, "elements": [{"map": 54164281, "element": 480497}], "gives": [{"item": 13871, "count": 1}]},
+    {"quest": 1284, "objective": 7134, "kind": "gather", "map": 54531095, "item": 13888, "afterObjectives": [7133]},
+    {"quest": 1285, "objective": 7136, "anyOrder": true, "elements": [{"map": 54177576, "element": 480498}], "gives": [{"item": 13872, "count": 1}]},
+    {"quest": 1285, "objective": 7137, "anyOrder": true, "elements": [{"map": 54168369, "element": 480499}], "gives": [{"item": 13872, "count": 1}]},
+    {"quest": 1285, "objective": 7138, "anyOrder": true, "elements": [{"map": 54163767, "element": 480500}], "gives": [{"item": 13872, "count": 1}]},
+    {"quest": 1285, "objective": 7140, "kind": "gather", "map": 54531099, "item": 13889, "afterObjectives": [7139]},
+    {"quest": 1273, "objective": 7064, "anyOrder": true, "elements": [{"map": 54177066, "element": 480462}], "gives": [{"item": 13860, "count": 1}]},
+    {"quest": 1273, "objective": 7065, "anyOrder": true, "elements": [{"map": 54169911, "element": 480463}], "gives": [{"item": 13860, "count": 1}]},
+    {"quest": 1273, "objective": 7066, "anyOrder": true, "elements": [{"map": 54165817, "element": 480464}], "gives": [{"item": 13860, "count": 1}]},
+    {"quest": 1273, "objective": 7068, "kind": "gather", "map": 54531097, "item": 13877, "afterObjectives": [7067]},
+    {"quest": 652, "objective": 4236, "kind": "objectives", "criterion": "Qf=565|Qf=575", "why": "Finishing either ten-quest research chain opens the final report. Both terminal quests require their preceding nine."},
+    {"quest": 606, "objective": 4325, "elements": [{"map": 62128648, "element": 458521}], "requires": [{"item": 11275, "count": 1}], "spends": true, "why": "Feed the Serlecc through the sign in its chamber using the quest egg."},
+    {"quest": 606, "objective": 4326, "elements": [{"map": 54165311, "element": 458522}], "afterObjectives": [4325], "why": "Recover the Serlecc remains in the Forest of Lost Pines."},
+    {"quest": 694, "objective": 4517, "kind": "quests", "quests": [695], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4518, "kind": "quests", "quests": [696], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4519, "kind": "quests", "quests": [697], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4520, "kind": "quests", "quests": [698], "why": "The city commission records a completed capture mission."},
+    {"quest": 2015, "objective": 14366, "map": 194777096, "kind": "beat", "monster": 2932, "elements": [{"map": 194777096, "element": 516486}], "spawns": {"monster": 2932, "count": 1, "with": [2933, 2934, 2935, 2936], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14367, "map": 194775040, "kind": "beat", "monster": 2933, "elements": [{"map": 194775040, "element": 516488}], "spawns": {"monster": 2933, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14368, "map": 194778114, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14369, "map": 194778116, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14370, "map": 194773254, "kind": "beat", "monster": 2934, "elements": [{"map": 194773254, "element": 516487}], "spawns": {"monster": 2934, "count": 1, "with": [2932, 2933, 2935, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2015, "objective": 14371, "map": 194905088, "kind": "enter", "why": "This patrol point is clear when the player reaches it."},
+    {"quest": 2015, "objective": 14372, "map": 194772994, "kind": "beat", "monster": 2935, "elements": [{"map": 194772994, "element": 516489}], "spawns": {"monster": 2935, "count": 1, "with": [2932, 2934, 2936, 2937], "attacks": true}, "why": "The native patrol prop starts a fight with five Sakaï goblins. The exact mix of the five goblin species is inferred."},
+    {"quest": 2016, "objective": 14376, "kind": "order", "afterObjectives": [14375], "why": "Challenge the impostor after questioning them."},
+    {"quest": 2016, "objective": 14378, "kind": "order", "afterObjectives": [14377], "why": "Challenge the impostor after questioning them."},
+    {"quest": 2016, "objective": 14381, "kind": "order", "afterObjectives": [14380], "why": "Challenge the impostor after questioning them."},
+    {"quest": 919, "objective": 5595, "kind": "order", "afterObjectives": [5594], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
+    {"quest": 919, "objective": 5596, "kind": "order", "afterObjectives": [5594, 5595], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
+    {"quest": 919, "objective": 5597, "kind": "order", "afterObjectives": [5596], "why": "Defeat the dungeon boss before reporting and collecting the parcel."},
+    {"quest": 2017, "objective": 14344, "kind": "beat", "map": 54164293, "monster": 5334, "why": "Win the dedicated encounter with Dundivad."},
+    {"quest": 2017, "objective": 14349, "kind": "beat", "map": 194775048, "monster": 5332, "why": "Win the dedicated encounter with Dundivad."},
+    {"quest": 2017, "objective": 14353, "kind": "beat", "map": 54168390, "monster": 5338, "why": "Win the dedicated encounter with Dundivad."},
+    {"quest": 2017, "objective": 14342, "kind": "enter", "map": 54164293, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [], "why": "Dundivad must be with the player when they reach the destination."},
+    {"quest": 2017, "objective": 14346, "kind": "enter", "map": 194775048, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14345], "why": "Dundivad must be with the player when they reach the destination."},
+    {"quest": 2017, "objective": 14351, "kind": "enter", "map": 54168390, "requires": [{"item": 19955, "count": 1}], "afterObjectives": [14350], "why": "Dundivad must be with the player when they reach the destination."},
+    {"quest": 1288, "objective": 7449, "kind": "order", "afterObjectives": [7448], "why": "Fight both creatures after speaking to the engineers."},
+    {"quest": 694, "objective": 4521, "kind": "quests", "quests": [699], "why": "The city commission records a completed capture mission."},
+    {"quest": 694, "objective": 4522, "kind": "quests", "quests": [700], "why": "The city commission records a completed capture mission."}
   ]
 }

@@ -4514,10 +4514,6 @@
       "why": "Quest2475 native 3.6.10.11 quest/objective/reward, NPC text/reply, item, monster and asset IDs. Dialogue edges, state marks, landings and supplemental actor placement reconstructed. QA candidate only; native replay required; zero coverage credit.",
       "arena": 224920588
     },
-    { "npc": 4509, "map": 194772996, "reply": 38474,
-      "monsters": [ { "monster": 5347, "grade": 0 }, { "monster": 5347, "grade": 0 } ],
-      "criterion": "Qa=2010&Qo>14258&Qo<14259",
-      "why": "«Un combat se lance contre 2 x Brise-glace nimbos... peut se faire a plusieurs» (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the grade (0)." },
     {
       "npc": 6950,
       "map": 224789506,
@@ -4729,24 +4725,6 @@
       "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Native thorn image verified. Seven7301 plus one7300 from guide. Native item27748 drop only; the guide's50% click bonus and roughly300s respawn are NOT implemented by this candidate."
     },
     {
-      "map": 54166358,
-      "enter": true,
-      "solo": false,
-      "criterion": "Qa=635&Qo>3896&Qo<3898",
-      "monsters": [{"monster": 2865, "grade": 1}, {"monster": 2869, "grade": 3}, {"monster": 2866, "grade": 0}],
-      "marks": -635001,
-      "why": "635 «A Practical Joke?»: Dofus pour les noobs (Une blague vaseuse ?). «Une fois que vous arrivez sur la map, vous vous faites agresser par un groupe de 3 monstres des larmes d'Ouronigride»: the map's own native group (2865, 2869, 2866) attacks on arrival. INFERRED: the group is the map's own, from its monster table."
-    },
-    { "npc": 1251, "map": 54534177, "reply": 22674,
-      "monsters": [ { "monster": 3829, "grade": 0 } ],
-      "criterion": "Qa=1569&Qo>9078&Qo<9079",
-      "why": "«Un combat se lance contre un Pataugerbe (même si vous perdez, la quête se met à jour)» (Dofus pour les noobs («Grand corps malade»)): the Pathogerm (3829) alone against the player; it summons the Malamoeba (3822) by its own spells. INFERRED: the grade (0)." },
-    { "npc": 1998, "map": 54161209, "reply": 17536,
-      "monsters": [ { "monster": 3372, "grade": 0 }, { "monster": 3371, "grade": 0 }, { "monster": 3371, "grade": 0 } ],
-      "criterion": "Qa=1287&Qo>7440&Qo<7442",
-      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): «Dolores Kimo est accompagnee de deux Smilomouth dresses» (3371), the fight may be joined. INFERRED: the grades (0)." },
-    {"npc": 1298, "map": 54166322, "reply": 7855, "solo": true, "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259", "monsters": [{"monster": 2845, "grade": 0}, {"monster": 2847, "grade": 0}, {"monster": 2860, "grade": 0}], "winItems": [11259], "why": "The third trip triggers a solo fight with three local forest monsters."},
-    {
       "npc": 4443,
       "map": 227278848,
       "reply": 69687,
@@ -4801,13 +4779,6 @@
       "solo": false,
       "_source": "Native bibliophile variants7302-7305, native grade1 represented by zero-based grade0. Guide10f53 geometry matches native224658185 six pillars. Trigger and map routing reconstructed; not played."
     },
-    {"npc": 4544, "map": 194774016, "reply": 38943, "criterion": "Qa=2016&Qo=14376", "monsters": [{"monster": 5344, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
-    {"npc": 4545, "map": 194774274, "reply": 83096, "criterion": "Qa=2016&Qo=14378", "monsters": [{"monster": 5345, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
-    {"npc": 4546, "map": 194777090, "reply": 83098, "criterion": "Qa=2016&Qo=14381", "monsters": [{"monster": 5346, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
-    {"npc": 1393, "map": 54164293, "reply": 38846, "criterion": "Qa=2017&PO=19955&Qo=14344", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5334, "grade": 0}, {"monster": 5335, "grade": 0}, {"monster": 5336, "grade": 0}, {"monster": 5337, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
-    {"npc": 4534, "map": 194775048, "reply": 38853, "criterion": "Qa=2017&PO=19955&Qo=14349", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5332, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
-    {"npc": 4497, "map": 54168390, "reply": 38865, "criterion": "Qa=2017&PO=19955&Qo=14353", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5338, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
-    {"npc": 2070, "map": 56885760, "reply": 17744, "criterion": "Qa=1288&Qo>7448&Qo<7449", "monsters": [{"monster": 3439, "grade": 0}, {"monster": 3439, "grade": 0}], "why": "Confront the two native gas creatures in the pipe cavern."},
     {
       "npc": 7008,
       "map": 224921604,
@@ -5022,6 +4993,109 @@
       ],
       "criterion": "Qa=2479&PO!27795&Qo>18901&Qo<18904",
       "why": "Quest2479 resource encounter. Native catalogue defines each unchanged monster, grade1 and item drop criterion. Five-member placement roster corroborated by historical game screenshot guide-10m227.jpg and identity cards; historical values are not copied. No winItems, gives, resource injection, modified drops, summons preplaced or click completion."
-    }
+    },
+    {
+      "npc": 2933,
+      "map": 184685313,
+      "reply": 70103,
+      "solo": true,
+      "incarnates": {
+        "monster": 7277,
+        "grade": 1
+      },
+      "monsters": [
+        {
+          "monster": 7278,
+          "grade": 0
+        },
+        {
+          "monster": 7279,
+          "grade": 0
+        },
+        {
+          "monster": 7280,
+          "grade": 0
+        }
+      ],
+      "criterion": "Qa=2480&Qo>18844&Qo<18845",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit. Group1+1+1 corroborated by guide screenshots10n85/87/88/89 and native grade1 HP6000/4900/5500. Native incarnation16000HP12AP6MP and three spells; no invulnerability or stat override. Group grades use zero-based indexes:0 means native grade1. Incarnation grade remains1-based."
+    },
+    {
+      "npc": 7005,
+      "map": 224923650,
+      "reply": 70149,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7296,
+          "grade": 0
+        }
+      ],
+      "loseMap": 224922624,
+      "loseCell": 313,
+      "criterion": "Qa=2480&Qo>18849&Qo<18850",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit. Scripted loss uses native7296 and its actual lethal spell24944. Variant return is inferred from ordered native objectives; no fabricated win, no defeatFree/invulnerability override. Group grades use zero-based indexes:0 means native grade1. Incarnation grade remains1-based."
+    },
+    {
+      "npc": 7005,
+      "map": 224922624,
+      "reply": 70167,
+      "solo": true,
+      "monsters": [
+        {
+          "monster": 7288,
+          "grade": 0
+        }
+      ],
+      "allies": [
+        {
+          "monster": 7289,
+          "grade": 0
+        },
+        {
+          "monster": 7290,
+          "grade": 0
+        },
+        {
+          "monster": 7291,
+          "grade": 0
+        },
+        {
+          "monster": 7292,
+          "grade": 0
+        },
+        {
+          "monster": 7293,
+          "grade": 0
+        },
+        {
+          "monster": 7294,
+          "grade": 0
+        },
+        {
+          "monster": 7295,
+          "grade": 0
+        }
+      ],
+      "grants": [
+        24673,
+        24675,
+        24676,
+        24678,
+        24679,
+        24680,
+        24681
+      ],
+      "criterion": "Qa=2480&Qo>18850&Qo<18851",
+      "why": "Quest2480 QA reconstruction: native client3.6.10.10 quest, ordered objectives, rewards, message/reply IDs, monster/item/spell IDs unchanged. Dialogue edges, personal scene marks, new placements and variant transitions are authored inference. No native play or coverage credit. Seven native allied lances, native passives/state3697 protection, seven spells lent to the player. No ally stats, damage, cooldown, invulnerability or forced victory overrides. Group grades use zero-based indexes:0 means native grade1. Incarnation grade remains1-based."
+    },
+    {"npc": 1298, "map": 54166322, "reply": 7855, "solo": true, "criterion": "Qa=616&Qo>3765&Qo<3767&PO!11259", "monsters": [{"monster": 2845, "grade": 0}, {"monster": 2847, "grade": 0}, {"monster": 2860, "grade": 0}], "winItems": [11259], "why": "The third trip triggers a solo fight with three local forest monsters."},
+    {"npc": 4544, "map": 194774016, "reply": 38943, "criterion": "Qa=2016&Qo=14376", "monsters": [{"monster": 5344, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
+    {"npc": 4545, "map": 194774274, "reply": 83096, "criterion": "Qa=2016&Qo=14378", "monsters": [{"monster": 5345, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
+    {"npc": 4546, "map": 194777090, "reply": 83098, "criterion": "Qa=2016&Qo=14381", "monsters": [{"monster": 5346, "grade": 0}], "why": "A proven impostor fights when the player confronts them."},
+    {"npc": 1393, "map": 54164293, "reply": 38846, "criterion": "Qa=2017&PO=19955&Qo=14344", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5334, "grade": 0}, {"monster": 5335, "grade": 0}, {"monster": 5336, "grade": 0}, {"monster": 5337, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
+    {"npc": 4534, "map": 194775048, "reply": 38853, "criterion": "Qa=2017&PO=19955&Qo=14349", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5332, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
+    {"npc": 4497, "map": 54168390, "reply": 38865, "criterion": "Qa=2017&PO=19955&Qo=14353", "solo": true, "allies": [{"monster": 5361, "grade": 0}], "monsters": [{"monster": 5338, "grade": 0}], "why": "The native encounter is solo with Dundivad on the player’s side."},
+    {"npc": 2070, "map": 56885760, "reply": 17744, "criterion": "Qa=1288&Qo>7448&Qo<7449", "monsters": [{"monster": 3439, "grade": 0}, {"monster": 3439, "grade": 0}], "why": "Confront the two native gas creatures in the pipe cavern."}
   ]
 }
