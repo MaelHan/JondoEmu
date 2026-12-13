@@ -16038,6 +16038,14 @@
     {"npc": 1405, "map": 62129672, "cell": 326, "orientation": 1, "criterion": "Qa=598&Qo>4436&Qo<4451", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 1405, "map": 62132994, "cell": 314, "orientation": 1, "criterion": "Qa=598&Qo>4457&Qo<4460", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2027, "map": 60036103, "cell": 300, "orientation": 1, "criterion": "Qa=1318&Qo<7253&Qo>7250", "why": "Native quest actor on this map. Exact placement cell inferred."},
-    {"npc": 2027, "map": 54172489, "cell": 310, "orientation": 1, "criterion": "Qa=1318&Qo<7264&Qo>7254", "why": "Native quest actor on this map. Exact placement cell inferred."}
+    {"npc": 2027, "map": 54172489, "cell": 310, "orientation": 1, "criterion": "Qa=1318&Qo<7264&Qo>7254", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2067, "map": 108004876, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7482&Qo<7483", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2068, "map": 108004876, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7483&Qo<7484", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2069, "map": 111150345, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7485&Qo<7486", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2071, "map": 110365698, "cell": 257, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2063, "map": 110365698, "cell": 273, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2064, "map": 110365698, "cell": 287, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2065, "map": 110365698, "cell": 301, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2066, "map": 110365698, "cell": 315, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }

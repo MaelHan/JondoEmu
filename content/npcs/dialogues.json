@@ -101334,15 +101334,7 @@
       "map": 108793118,
       "opening": 14522,
       "lines": [
-        {
-          "message": 14522,
-          "choices": [
-            { "reply": 16968, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key" },
-            { "reply": 16969, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring" },
-            { "reply": 16968, "door": "key" },
-            { "reply": 16969, "door": "keyring" }
-          ]
-        }
+        {"message": 14522, "choices": [{"reply": 17574, "quest": 1323, "criterion": "Qa=1323&Qo>7472&Qo<7473", "completes": 7473, "params": [[30, 7473]]}, {"reply": 16968, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key"}, {"reply": 16969, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring"}, {"reply": 16968, "door": "key"}, {"reply": 16969, "door": "keyring"}]}
       ],
       "why": "Key keeper of Sylargh's Transporter (Dofus pour les noobs «Il faut mettre un terme aux maîtres», 1309): the key reply (16968) or the keyring (16969) starts the quest while its criteria hold and opens the door as the template did; afterwards they only open the door. INFERRED: the guide only says any NPC inside the four dungeons; the keeper's door replies are the ones we start from."
     },
@@ -101351,15 +101343,8 @@
       "map": 108925717,
       "opening": 14524,
       "lines": [
-        {
-          "message": 14524,
-          "choices": [
-            { "reply": 16973, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key" },
-            { "reply": 16974, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring" },
-            { "reply": 16973, "door": "key" },
-            { "reply": 16974, "door": "keyring" }
-          ]
-        }
+        {"message": 14524, "choices": [{"reply": 17983, "teleport": 110365698, "criterion": "Qa=1323&Qo>7479&Qo<7480"}, {"reply": 17579, "quest": 1323, "criterion": "Qa=1323&Qo>7475&Qo<7476", "completes": 7476, "params": [[30, 7476]]}, {"reply": 17984, "quest": 1323, "criterion": "Qa=1323&Qo>7478&Qo<7479", "next": 15295}, {"reply": 16973, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key"}, {"reply": 16974, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring"}, {"reply": 16973, "door": "key"}, {"reply": 16974, "door": "keyring"}]},
+        {"message": 15295, "choices": [{"reply": 17983, "teleport": 110365698, "criterion": "Qa=1323&Qo>7479&Qo<7481"}]}
       ],
       "why": "Key keeper of Klim's Private Room (Dofus pour les noobs «Il faut mettre un terme aux maîtres», 1309): the key reply (16973) or the keyring (16974) starts the quest while its criteria hold and opens the door as the template did; afterwards they only open the door. INFERRED: the guide only says any NPC inside the four dungeons; the keeper's door replies are the ones we start from."
     },
@@ -101368,15 +101353,9 @@
       "map": 108927238,
       "opening": 14528,
       "lines": [
-        {
-          "message": 14528,
-          "choices": [
-            { "reply": 16983, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key" },
-            { "reply": 16984, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring" },
-            { "reply": 16983, "door": "key" },
-            { "reply": 16984, "door": "keyring" }
-          ]
-        }
+        {"message": 14528, "choices": [{"reply": 17648, "quest": 1323, "criterion": "Qa=1323&Qo>7480&Qo<7481", "next": 15037}, {"reply": 16983, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "key"}, {"reply": 16984, "startsQuest": 1309, "params": [[34, 1309]], "criterion": "Qf=626&PL>49&Sc=703&Qf!1309&Qa!1309", "door": "keyring"}, {"reply": 16983, "door": "key"}, {"reply": 16984, "door": "keyring"}]},
+        {"message": 15037, "choices": [{"reply": 17647, "quest": 1323, "criterion": "Qa=1323&Qo>7480&Qo<7481", "next": 15038}]},
+        {"message": 15038, "choices": [{"reply": 17646, "quest": 1323, "criterion": "Qa=1323&Qo>7480&Qo<7481", "completes": 7481, "params": [[30, 7481]]}]}
       ],
       "why": "Key keeper of Mizz Frizz's Cold Forge (Dofus pour les noobs «Il faut mettre un terme aux maîtres», 1309): the key reply (16983) or the keyring (16984) starts the quest while its criteria hold and opens the door as the template did; afterwards they only open the door. INFERRED: the guide only says any NPC inside the four dungeons; the keeper's door replies are the ones we start from."
     },
@@ -150699,14 +150678,15 @@
   "map": 108922368,
   "opening": null,
   "lines": [
-    {"message": null, "choices": [{"reply": 17448, "next": 14885, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}, {"reply": 17478, "quest": 1322, "completes": 7417, "params": [[30, 7417]], "criterion": "Qa=1322&Qo<7417&Qo>7416"}, {"reply": 38773, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32029}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294", "next": 32031}]},
+    {"message": null, "choices": [{"reply": 17176, "next": 14667, "startsQuest": 1325, "criterion": "PL>179&Qf=598&Qf=626&Sc=703&Qa!1325&Qf!1325", "params": [[34, 1325]]}, {"reply": 17448, "next": 14885, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}, {"reply": 17478, "quest": 1322, "completes": 7417, "params": [[30, 7417]], "criterion": "Qa=1322&Qo<7417&Qo>7416"}, {"reply": 38773, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32029}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294", "next": 32031}]},
     {"message": 32029, "choices": [{"reply": 38775, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32030}, {"reply": 17448, "next": 14885, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}, {"reply": 17478, "quest": 1322, "completes": 7417, "params": [[30, 7417]], "criterion": "Qa=1322&Qo<7417&Qo>7416"}]},
     {"message": 32030, "choices": [{"reply": 38774, "quest": 2019, "completes": 14294, "params": [[30, 14294]], "criterion": "Qa=2019&Qo<14294&Qo>14293"}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294&PO>19936,7", "next": 32031}]},
     {"message": 32031, "choices": [{"reply": 38778, "criterion": "Qa=2019&Qo<14296&Qo>14295", "next": 32032}]},
     {"message": 32032, "choices": [{"reply": 38777, "criterion": "Qa=2019&Qo>14295&Qo<14299&PO!19937", "gives": 19937, "next": 32033}]},
     {"message": 32033, "choices": [{"reply": 38776, "criterion": "Qa=2019&Qo<14296&Qo>14295"}]},
     {"message": 14885, "choices": [{"reply": 17447, "next": 14886, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}]},
-    {"message": 14886, "choices": [{"reply": 17446, "startsQuest": 1322, "params": [[34, 1322]], "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}]}
+    {"message": 14886, "choices": [{"reply": 17446, "startsQuest": 1322, "params": [[34, 1322]], "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}]},
+    {"message": 14667, "choices": []}
   ],
   "openings": [
     {"criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322", "message": 32029},
@@ -150834,7 +150814,7 @@
   "map": 108922368,
   "opening": 14809,
   "lines": [
-    {"message": 14809, "choices": [{"reply": 17419, "next": 14859, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1321&Qf!1321"}, {"reply": 17445, "next": 14883, "holds": 14210, "criterion": "Qa=1321&Qo<7376&Qo>7374"}, {"reply": 17343, "next": 14810, "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331", "startsQuest": 1331, "params": [[34, 1331]]}, {"reply": 35166, "quest": 1912, "afterObjective": 13123, "beforeObjective": 13124, "next": 29313}, {"reply": 17343, "next": 14810}, {"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}, {"reply": 17344, "next": 14812, "criterion": "Qa=1334&PL>179&Qa!1335&Qf!1335"}, {"reply": 17363, "next": 14821, "quest": 1335, "afterObjective": 7345, "beforeObjective": 7346}, {"reply": 17366, "next": 14823, "quest": 1335, "afterObjective": 7347, "beforeObjective": 7348, "completes": 7348, "params": [[30, 7348]]}, {"reply": 17364, "next": 14824, "criterion": "Qf=1335&PL>179&Qa!1336&Qf!1336"}, {"reply": 17370, "next": 14826, "quest": 1336, "completes": 7377, "params": [[30, 7377]]}, {"reply": 17370, "next": 14826, "criterion": "Qf=1336&PL>179&Qa!1337&Qf!1337"}, {"reply": 17380, "next": 14832, "quest": 1337, "afterObjective": 7380, "beforeObjective": 7381, "completes": 7381, "params": [[30, 7381]]}, {"reply": 17389, "next": 14838, "quest": 1337, "afterObjective": 7383, "beforeObjective": 7384, "completes": 7384, "params": [[30, 7384]]}, {"reply": 17389, "next": 14838, "criterion": "Qf=1337&PL>179&Qa!1338&Qf!1338"}, {"reply": 17396, "next": 14843, "quest": 1338, "afterObjective": 7386, "beforeObjective": 7387, "completes": 7387, "params": [[30, 7387]]}, {"reply": 17396, "next": 14843, "criterion": "Qf=1338&PL>179&Qa!1339&Qf!1339"}, {"reply": 17398, "next": 14844, "quest": 1339, "afterObjective": 7388, "beforeObjective": 7389, "completes": 7389, "params": [[30, 7389]]}]},
+    {"message": 14809, "choices": [{"reply": 17566, "quest": 1323, "criterion": "Qa=1323&Qo<7469", "completes": 7469, "params": [[30, 7469]]}, {"reply": 17582, "quest": 1323, "criterion": "Qa=1323&Qo>7476&Qo<7477", "completes": 7477, "params": [[30, 7477]]}, {"reply": 17419, "next": 14859, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1321&Qf!1321"}, {"reply": 17445, "next": 14883, "holds": 14210, "criterion": "Qa=1321&Qo<7376&Qo>7374"}, {"reply": 17343, "next": 14810, "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331", "startsQuest": 1331, "params": [[34, 1331]]}, {"reply": 35166, "quest": 1912, "afterObjective": 13123, "beforeObjective": 13124, "next": 29313}, {"reply": 17343, "next": 14810}, {"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}, {"reply": 17344, "next": 14812, "criterion": "Qa=1334&PL>179&Qa!1335&Qf!1335"}, {"reply": 17363, "next": 14821, "quest": 1335, "afterObjective": 7345, "beforeObjective": 7346}, {"reply": 17366, "next": 14823, "quest": 1335, "afterObjective": 7347, "beforeObjective": 7348, "completes": 7348, "params": [[30, 7348]]}, {"reply": 17364, "next": 14824, "criterion": "Qf=1335&PL>179&Qa!1336&Qf!1336"}, {"reply": 17370, "next": 14826, "quest": 1336, "completes": 7377, "params": [[30, 7377]]}, {"reply": 17370, "next": 14826, "criterion": "Qf=1336&PL>179&Qa!1337&Qf!1337"}, {"reply": 17380, "next": 14832, "quest": 1337, "afterObjective": 7380, "beforeObjective": 7381, "completes": 7381, "params": [[30, 7381]]}, {"reply": 17389, "next": 14838, "quest": 1337, "afterObjective": 7383, "beforeObjective": 7384, "completes": 7384, "params": [[30, 7384]]}, {"reply": 17389, "next": 14838, "criterion": "Qf=1337&PL>179&Qa!1338&Qf!1338"}, {"reply": 17396, "next": 14843, "quest": 1338, "afterObjective": 7386, "beforeObjective": 7387, "completes": 7387, "params": [[30, 7387]]}, {"reply": 17396, "next": 14843, "criterion": "Qf=1338&PL>179&Qa!1339&Qf!1339"}, {"reply": 17398, "next": 14844, "quest": 1339, "afterObjective": 7388, "beforeObjective": 7389, "completes": 7389, "params": [[30, 7389]]}]},
     {"message": 29313, "choices": [{"reply": 35165, "quest": 1912, "completes": 13124, "params": [[30, 13124]], "next": 29314}]},
     {"message": 29314, "choices": []},
     {"message": 14810, "choices": [{"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}]},
@@ -151701,6 +151681,112 @@
   ],
   "openings": [
     {"criterion": "Qa=1318&Qo<7264&Qo>7262", "message": 14691}
+  ]
+},
+    {
+  "npc": 2025,
+  "map": 111286022,
+  "opening": 14739,
+  "lines": [
+    {"message": 14739, "choices": [{"reply": 17656, "quest": 1323, "criterion": "Qa=1323&Qo>7486&Qo<7487", "completes": 7487, "params": [[30, 7487]], "next": 15044}, {"reply": 17621, "quest": 1323, "criterion": "Qa=1323&Qo>7477&Qo<7478", "next": 15018}, {"reply": 17564, "next": 14739, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323"}, {"reply": 17564, "next": 14969, "startsQuest": 1323, "params": [[34, 1323]], "criterion": "Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Qa!1323&Qf!1323"}, {"reply": 17570, "next": 14975, "startsQuest": 1333, "params": [[34, 1333]], "criterion": "Qf=1326&PL>189&Qa!1333&Qf!1333"}, {"reply": 17412, "next": 14855, "criterion": "Qa=1301&PO>14152,0"}, {"reply": 17563, "startsQuest": 1323, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323", "params": [[34, 1323]]}]},
+    {"message": 14969, "choices": []},
+    {"message": 14975, "choices": []},
+    {"message": 14855, "choices": [{"reply": 17411, "next": 14856, "quest": 1301}]},
+    {"message": 14856, "choices": []},
+    {"message": 15018, "choices": []},
+    {"message": 15044, "choices": []}
+  ],
+  "why": "Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids. Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids."
+},
+    {
+  "npc": 2028,
+  "map": 109577731,
+  "opening": 14780,
+  "openings": [
+    {"criterion": "Qa=1912&Qo>13127", "message": 29327}
+  ],
+  "lines": [
+    {"message": 14780, "choices": [{"reply": 17567, "quest": 1323, "criterion": "Qa=1323&Qo>7471&Qo<7472", "completes": 7472, "params": [[30, 7472]]}, {"reply": 35179, "quest": 1912, "afterObjective": 13126, "beforeObjective": 13127, "next": 29318}, {"reply": 17538}]},
+    {"message": 29318, "choices": [{"reply": 35178, "quest": 1912, "next": 29319}]},
+    {"message": 29319, "choices": [{"reply": 35177, "quest": 1912, "next": 29320}]},
+    {"message": 29320, "choices": [{"reply": 35176, "quest": 1912, "next": 29321}]},
+    {"message": 29321, "choices": [{"reply": 35175, "quest": 1912, "next": 29322}]},
+    {"message": 29322, "choices": [{"reply": 35172, "quest": 1912, "next": 29323}]},
+    {"message": 29323, "choices": [{"reply": 35174, "quest": 1912, "next": 29324}, {"reply": 35171}]},
+    {"message": 29324, "choices": [{"reply": 35173}]},
+    {"message": 29327, "choices": [{"reply": 35184, "quest": 1912, "next": 29325}, {"reply": 17538}]},
+    {"message": 29325, "choices": [{"reply": 35181, "quest": 1912, "next": 29326}, {"reply": 35180}]},
+    {"message": 29326, "choices": [{"reply": 35183, "quest": 1912}, {"reply": 35182}]}
+  ],
+  "why": "«Une voix de crystal» (1912, 13127/13128): Nileza in his laboratory's exit room, «Parler du chant de Kallishindri» (Dofus pour les noobs, «Une voix de crystal»): the name does not ring a bell (29318, 29319), then he remembers the singer of crystals (29320), the crystal she gave him broke (29321), a fan had bound her voice to a stone (29322) and is an old sailor from Sufokia (29323). Second visit: 29327 with the same story again (29325, 29326, the client's duplicated lines). 35171/35173/35180/35182 are «Abandonar el laboratorio para ir a Sufokia». Reply order INFERRED from the message ids (the guide gives the story, not the replies)."
+},
+    {
+  "npc": 2071,
+  "map": 110365698,
+  "opening": 15196,
+  "lines": [
+    {"message": 15196, "choices": [{"reply": 17863, "teleport": 108925717}]}
+  ]
+},
+    {
+  "npc": 2067,
+  "map": 108004876,
+  "opening": 15040,
+  "lines": [
+    {"message": 15040, "choices": [{"reply": 17652, "quest": 1323, "criterion": "Qa=1323&Qo>7482&Qo<7483"}]}
+  ]
+},
+    {
+  "npc": 2068,
+  "map": 108004876,
+  "opening": 15041,
+  "lines": [
+    {"message": 15041, "choices": [{"reply": 17653, "quest": 1323, "criterion": "Qa=1323&Qo>7483&Qo<7484", "completes": 7484, "params": [[30, 7484]]}]}
+  ]
+},
+    {
+  "npc": 2069,
+  "map": 111150345,
+  "opening": 15042,
+  "lines": [
+    {"message": 15042, "choices": [{"reply": 17655, "quest": 1323, "criterion": "Qa=1323&Qo>7485&Qo<7486", "next": 15043}]},
+    {"message": 15043, "choices": [{"reply": 17654, "quest": 1323, "criterion": "Qa=1323&Qo>7485&Qo<7486", "completes": 7486, "params": [[30, 7486]]}]}
+  ]
+},
+    {
+  "npc": 2063,
+  "map": 110365698,
+  "opening": 15019,
+  "lines": [
+    {"message": 15019, "choices": [{"reply": 17623, "next": 15020, "criterion": "Qa=1323&Qo>7479&Qo<7481"}]},
+    {"message": 15020, "choices": [{"reply": 17622, "criterion": "Qa=1323&Qo>7479&Qo<7481", "marks": -13232063}]}
+  ]
+},
+    {
+  "npc": 2064,
+  "map": 110365698,
+  "opening": 15027,
+  "lines": [
+    {"message": 15027, "choices": [{"reply": 17636, "next": 15028, "criterion": "Qa=1323&Qo>7479&Qo<7481"}]},
+    {"message": 15028, "choices": [{"reply": 17635, "criterion": "Qa=1323&Qo>7479&Qo<7481", "marks": -13232064}]}
+  ]
+},
+    {
+  "npc": 2065,
+  "map": 110365698,
+  "opening": 15033,
+  "lines": [
+    {"message": 15033, "choices": [{"reply": 17643, "next": 15034, "criterion": "Qa=1323&Qo>7479&Qo<7481"}]},
+    {"message": 15034, "choices": [{"reply": 17642, "criterion": "Qa=1323&Qo>7479&Qo<7481", "marks": -13232065}]}
+  ]
+},
+    {
+  "npc": 2066,
+  "map": 110365698,
+  "opening": 15035,
+  "lines": [
+    {"message": 15035, "choices": [{"reply": 17645, "next": 15036, "criterion": "Qa=1323&Qo>7479&Qo<7481"}]},
+    {"message": 15036, "choices": [{"reply": 17644, "criterion": "Qa=1323&Qo>7479&Qo<7481", "marks": -13232066}]}
   ]
 }
   ]
