@@ -623,7 +623,7 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `██████████` **95%** | 217/228 |
+| Frigost Island | `██████████` **96%** | 218/228 |
 | World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **50.5%** | **997/1976** |
+| **All quests** | **50.5%** | **998/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -682,6 +682,8 @@ played through.
 **Maya la belle (598), 13 December 2026.** The isolated native client turned each of the seven valves, used the original copper handle, inspected the honey outside, and rescued Maya by winning the fight against three Gloursaya. The reward included five Ice Kamas, one item 11940 and Maya's scarf. The scarf is paid on victory by the scripted fight. The final encounter was replayed from its recorded QA checkpoint. QA shortened travel and temporarily removed two ambient groups that obscured the controller. The ambient groups remain in the published content.
 
 **Les rescapés du Village Enseveli (1330), 13 December 2026.** Grobidet offered the quest on the isolated native client. Its journal credited the three completed village quests and Grobidet awarded 6,064,732 XP, 95,712 kamas and four Ice Kamas. QA carried forward a prior recorded completion of Les rescapés de Frigost.
+
+**Mission Solution (1318), 13 December 2026.** The isolated native client tested the Bonta route, the oil purchase and actual Blérice loot, the S.L.O.P., the cart ambush, the scarecrow, the Djaulien escort and fight, and the ritual at Judas's marked position. The native final report paid 5,849,726 XP, 86,352 kamas, seven Ice Kamas and two each of items 11333 and 11943. QA prepared the remaining hearts and the Slip Iholo, shortened traversal and replayed the follower handover and fight from the affected checkpoints. The claw comes from the monster's original drop.
 
 **Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 

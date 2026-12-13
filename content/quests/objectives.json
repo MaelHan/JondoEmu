@@ -13440,22 +13440,8 @@
    "afterObjectives": [7222],
    "why": "«Lee el registro en la Torre de los Archivos»: the register on the lower shelf of the first floor (element 480575, gfx 702195). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224)."
   },
-  {
-   "objective": 7225,
-   "quest": 1318,
-   "kind": "click",
-   "elements": [{"map": 54167847, "element": 480576}],
-   "afterObjectives": [7224],
-   "why": "«Registra los alrededores en busca de una pista»: the red cart in Ed Othnas' field (element 480576, gfx 13111); the first click sets the Tromatic Killers on the player. Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224)."
-  },
-  {
-   "objective": 7227,
-   "quest": 1318,
-   "kind": "click",
-   "elements": [{"map": 54167847, "element": 480576}],
-   "afterObjectives": [7226],
-   "why": "«Registra la carreta»: the second click on the cart, after the Killers, finds the sack of transgenic Frostiz. Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224)."
-  },
+  {"quest": 1318, "objective": 7225, "kind": "objectives", "criterion": "Qa=1318&Ue=-13187226", "afterObjectives": [7224]},
+  {"objective": 7227, "quest": 1318, "kind": "click", "elements": [{"map": 54167847, "element": 480576}], "afterObjectives": [7226], "why": "«Registra la carreta»: the second click on the cart, after the Killers, finds the sack of transgenic Frostiz. Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224).", "gives": [{"item": 14025, "count": 1}], "stayOnMap": true},
   {
    "objective": 7249,
    "quest": 1318,
@@ -20792,6 +20778,24 @@
     {"quest": 1330, "objective": 7399, "kind": "objectives", "anyOrder": true, "criterion": "Qa=1330&Qf=596"},
     {"quest": 1330, "objective": 7400, "kind": "objectives", "anyOrder": true, "criterion": "Qa=1330&Qf=597"},
     {"quest": 1330, "objective": 7401, "kind": "objectives", "anyOrder": true, "criterion": "Qa=1330&Qf=598"},
-    {"quest": 1330, "objective": 7402, "kind": "reply", "npc": 1369, "map": 54172488, "replies": [17417], "afterObjectives": [7399, 7400, 7401], "criterion": "Qa=1330&Qf=596&Qf=597&Qf=598"}
+    {"quest": 1330, "objective": 7402, "kind": "reply", "npc": 1369, "map": 54172488, "replies": [17417], "afterObjectives": [7399, 7400, 7401], "criterion": "Qa=1330&Qf=596&Qf=597&Qf=598"},
+    {"quest": 1318, "objective": 7216, "kind": "reply", "map": 54532127, "npc": 1272, "replies": [17126], "anyOrder": true, "afterObjectives": [7214]},
+    {"quest": 1318, "objective": 7221, "kind": "reply", "map": 57279745, "npc": 1377, "replies": [17152], "anyOrder": true, "afterObjectives": [7220]},
+    {"quest": 1318, "objective": 7222, "kind": "reply", "map": 54534173, "npc": 1248, "replies": [17155], "anyOrder": true, "afterObjectives": [7221]},
+    {"quest": 1318, "objective": 7229, "kind": "reply", "map": 213909512, "npc": 2015, "replies": [17158], "anyOrder": true, "afterObjectives": [7227]},
+    {"quest": 1318, "objective": 7231, "kind": "reply", "map": 188745729, "npc": 1042, "replies": [17172], "anyOrder": true, "afterObjectives": [7227]},
+    {"quest": 1318, "objective": 7215, "kind": "reply", "map": 57279745, "npc": 1377, "replies": [17142], "anyOrder": true, "afterObjectives": [7214, 7217], "requires": [{"item": 14023, "count": 10}, {"item": 14024, "count": 1}], "spends": true},
+    {"quest": 1318, "objective": 7218, "kind": "reply", "map": 57279745, "npc": 1377, "replies": [17142], "anyOrder": true, "afterObjectives": [7215]},
+    {"quest": 1318, "objective": 7226, "kind": "objectives", "afterObjectives": [7225], "criterion": "Qa=1318&Ue=-13187226"},
+    {"quest": 1318, "objective": 7250, "anyOrder": true, "kind": "reply", "map": 54167893, "npc": 1355, "replies": [17197], "afterObjectives": [7249]},
+    {"quest": 1318, "objective": 7251, "anyOrder": true, "kind": "reply", "map": 54167893, "npc": 1355, "replies": [17209], "afterObjectives": [7250, 7264], "requires": [{"item": 14026, "count": 1}], "spends": true},
+    {"quest": 1318, "objective": 7252, "anyOrder": true, "kind": "reply", "map": 54167893, "npc": 1355, "replies": [17209], "afterObjectives": [7251], "requires": [{"item": 14027, "count": 1}], "spends": true},
+    {"quest": 1318, "objective": 7269, "anyOrder": true, "kind": "reply", "map": 54167893, "npc": 1355, "replies": [17209], "afterObjectives": [7252], "requires": [{"item": 14028, "count": 1}], "spends": true},
+    {"quest": 1318, "objective": 7272, "anyOrder": true, "kind": "reply", "map": 54167893, "npc": 1355, "replies": [17214], "afterObjectives": [7251, 7252, 7269]},
+    {"quest": 1318, "objective": 7253, "anyOrder": true, "kind": "reply", "map": 60036103, "npc": 2027, "replies": [17201], "afterObjectives": [7250], "gives": [{"item": 14172, "count": 1}]},
+    {"quest": 1318, "objective": 7254, "anyOrder": true, "kind": "enter", "map": 54172489, "afterObjectives": [7253], "criterion": "PO=14172"},
+    {"quest": 1318, "objective": 7262, "anyOrder": true, "kind": "reply", "map": 54172489, "npc": 2027, "replies": [17208], "afterObjectives": [7254], "requires": [{"item": 14172, "count": 1}], "spends": true},
+    {"quest": 1318, "objective": 7264, "anyOrder": true, "kind": "objectives", "criterion": "Qa=1318&Ue=-13187264", "afterObjectives": [7262]},
+    {"quest": 1318, "objective": 7273, "anyOrder": true, "kind": "reply", "map": 54535191, "npc": 1237, "replies": [17221], "afterObjectives": [7272]}
   ]
 }
