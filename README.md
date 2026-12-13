@@ -657,13 +657,13 @@ played through.
 | Guided Tutorial | `██████████` **100%** | 5/5 |
 | Fleaster Island | `███░░░░░░░` **31%** | 5/16 |
 | Evil Forest | `██████████` **100%** | 4/4 |
-| Almanax | `░░░░░░░░░░` **1%** | 4/390 |
+| Almanax | `██████████` **100%** | 390/390 |
 | Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **51.0%** | **1008/1976** |
+| **All quests** | **74.1%** | **1465/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -762,6 +762,12 @@ The three completions and all item grants persisted across a restart. The Pandal
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
+
+<!-- almanax-native-evidence-20261213 -->
+**Almanax native validation (13 December 2026): 390/390 (100%), +386 distinct quests.** Restoration and validation submitted in [PR #354 — Almanax full restored and tested](https://github.com/Keka-Bron/JondoEmu/pull/354). [Native walkthrough and reward report](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-report.md) · [Per-quest evidence manifest](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-manifest.json). The evidence describes the isolated QA preparation and reconstruction limits.
+
+The overall counter also reconciles an existing arithmetic gap: the existing area rows already summed to 1079 validations, while the overall counter displayed 1008. The new total is 1079 + 386 = **1465/1976 (74.1%)**; the 71-quest reconciliation is separate from the 386 new Almanax validations. Other area rows are unchanged.
+<!-- almanax-native-evidence-20261213:end -->
 
 **Valonia native validation (11 December 2026) — 16/16.** Une dernière volonté and L’heure des adieux were completed in the native client with their one-time rewards. The fork’s main branch contains 14 quest implementations. The two remaining implementations are included in [PR #316](https://github.com/Keka-Bron/JondoEmu/pull/316). See the [2480 native validation](docs/valonia-2480-native-validation.md) and [2481 native validation](docs/valonia-2481-native-validation.md).
 
