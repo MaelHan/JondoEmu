@@ -58392,7 +58392,7 @@
       "map": 140777472,
       "opening": 19070,
       "lines": [
-        {"message": 19070, "choices": [{"reply": 22736, "criterion": "Qa=1568&Qo<9069&Qo>9068", "next": 19072}, {"reply": 22729}, {"reply": 34502, "next": 28768, "quest": 1906, "afterObjective": 13045, "beforeObjective": 13046}, {"reply": 22729, "teleport": 140641537}, {"reply": 22731}]},
+        {"message": 19070, "choices": [{"reply": 22736, "criterion": "Qa=1568&Qo<9069&Qo>9068", "next": 19072}, {"reply": 34502, "next": 28768, "quest": 1906, "afterObjective": 13045, "beforeObjective": 13046}, {"reply": 22729, "teleport": 140641537}, {"reply": 22731}]},
         {
           "message": 28768,
           "choices": [
@@ -149604,9 +149604,9 @@
     {"after": 1964, "before": 1960, "message": 30865}
   ],
   "lines": [
-    {"message": 30864, "choices": [{"reply": 37275, "quest": 632, "completes": 4095, "criterion": "Qa=632&Qo<4095&Qo>4094", "params": [[30, 4095]], "next": 30866}, {"reply": 37282, "quest": 1677, "beforeObjective": 10307, "next": 30869, "afterObjective": 10306}, {"reply": 37272, "next": 30873, "completes": 13881, "params": [[30, 13881]]}, {"reply": 38245, "next": 31638, "beforeQuest": 1964}, {"reply": 38256, "quest": 1964, "completes": 14225, "params": [[30, 14225]], "next": 31649, "takes": 19771}, {"reply": 38265, "quest": 1964, "completes": 14229, "params": [[30, 14229]], "next": 31653, "takes": 19772}, {"reply": 38338, "quest": 1964, "completes": 14235, "params": [[30, 14235]], "next": 31708, "takes": 19773}]},
-    {"message": 30873, "names": true, "choices": [{"reply": 38245, "next": 31638, "beforeQuest": 1964}, {"reply": 38248}]},
-    {"message": 30865, "choices": [{"reply": 37273, "startsQuest": 1960, "params": [[34, 1960]]}]},
+    {"message": 30864, "choices": [{"reply": 77786, "passage": 77781, "criterion": "PT!18646&PO=24053"}, {"reply": 77780, "next": 57170, "criterion": "PT!18646&PO!29512"}, {"reply": 37275, "quest": 632, "completes": 4095, "criterion": "Qa=632&Qo<4095&Qo>4094", "params": [[30, 4095]], "next": 30866}, {"reply": 37282, "quest": 1677, "beforeObjective": 10307, "next": 30869, "afterObjective": 10306}, {"reply": 37272, "next": 30873, "completes": 13881, "params": [[30, 13881]]}, {"reply": 38245, "next": 31638, "beforeQuest": 1964}, {"reply": 38256, "quest": 1964, "completes": 14225, "params": [[30, 14225]], "next": 31649, "takes": 19771}, {"reply": 38265, "quest": 1964, "completes": 14229, "params": [[30, 14229]], "next": 31653, "takes": 19772}, {"reply": 38338, "quest": 1964, "completes": 14235, "params": [[30, 14235]], "next": 31708, "takes": 19773}]},
+    {"message": 30873, "names": true, "choices": [{"reply": 77780, "next": 57170, "criterion": "PT!18646&PO!29512"}, {"reply": 38245, "next": 31638, "beforeQuest": 1964}, {"reply": 38248}]},
+    {"message": 30865, "choices": [{"reply": 77780, "next": 57170, "criterion": "PT!18646&PO!29512"}, {"reply": 37273, "startsQuest": 1960, "params": [[34, 1960]]}]},
     {"message": 31638, "choices": [{"reply": 38247, "next": 31639}, {"reply": 38246}]},
     {"message": 31639, "choices": [{"reply": 38244, "next": 31640}]},
     {"message": 31640, "choices": [{"reply": 38243, "next": 31641}]},
@@ -149621,7 +149621,10 @@
     {"message": 30870, "choices": [{"reply": 37280, "next": 30871}]},
     {"message": 30871, "choices": [{"reply": 37281, "next": 30872}]},
     {"message": 30872, "choices": [{"reply": 37276, "quest": 1677, "completes": 10307, "params": [[30, 10307]]}]},
-    {"message": 30866, "choices": []}
+    {"message": 30866, "choices": []},
+    {"message": 57170, "choices": [{"reply": 77785, "next": 57171}]},
+    {"message": 57171, "choices": [{"reply": 77783, "next": 57172}, {"reply": 77784}]},
+    {"message": 57172, "choices": [{"reply": 77781, "passage": 77781}, {"reply": 77782}]}
   ],
   "why": "«Consejo de clase» (2009): «Presentarte.» (37272) is this class's objective (13881, effect 30), and leads to his greeting, 30873, «La consejera Archi me ha hablado de ti», then to his class quest. «Aquí huele a gas» (1960): once his class quest (1964) is done, he greets the character with Archi's summons (30865) and «Ir a la Torre del Consejo» hands it over. «Série animalière» of Dofus pour les noobs: an Osamodas wanted for the mines (31638), the Dofus (31639), the sniffing tofus and the toxic fumes (31640), an animal to stand them (31641), a digging boar and a troglodyte gobball, «Accepter» (31642, the line the step declares), the boar first (31643); the boar too aggressive (14225, 31649), the gobball a stomach on legs (14229, 31653), Lasy Lap's wauwau (31654), and the wauwau's exemplary behaviour and Timy saved (14235, 31708). «Les paroles s'envolent, les aigris restent»: his tofus never get it wrong, the whip (30869), the battered tofu examined (30870), two conversations recorded (30871), a whisperer sowing chaos (30872: 10307)."
 },
@@ -149649,7 +149652,8 @@
   "lines": [
     {"message": 7720, "choices": [{"reply": 8583, "quest": 595, "completes": 4476, "params": [[30, 4476]], "criterion": "Qa=595&Qo<4476", "next": 8535}, {"reply": 8244, "quest": 632, "completes": 4100, "criterion": "Qa=632&Qo<4100", "params": [[30, 4100]], "next": 8237}, {"reply": 7958, "next": 7948, "criterion": "Qa=639&Qo<3884&PO=11381"}]},
     {"message": 7948, "choices": [{"reply": 7959, "quest": 639, "completes": 3884, "params": [[30, 3884]], "buyPrice": 5000, "criterion": "Qa=639&Qo<3884"}, {"reply": 81645}]},
-    {"message": 8237, "choices": [{"reply": 8245, "criterion": "Qa=632&Qo<4102&Qo>4100&PO!11684&Qo<4101", "giftStacks": [{"item": 11684, "count": 2}]}]}
+    {"message": 8237, "choices": [{"reply": 8245, "criterion": "Qa=632&Qo<4102&Qo>4100&PO!11684&Qo<4101", "giftStacks": [{"item": 11684, "count": 2}]}]},
+    {"message": 8535, "choices": []}
   ],
   "why": "As the official server says it, with no quest under way. «Un cazador con mucha voz» (639): the wauwau team for Djauns (7958) costs 5000 kamas (7948, 7959: objective 3884) (Dofus pour les noobs, «Un chasseur qui a du coffre»).",
   "openings": [
@@ -149784,7 +149788,8 @@
     {"message": 8051, "choices": []},
     {"message": 8050, "choices": [{"reply": 8046, "quest": 634, "completes": 3948, "criterion": "Qa=634&Qo<3948", "params": [[30, 3948]], "next": 8051}]},
     {"message": 8062, "choices": [{"reply": 8046, "quest": 634, "completes": 3960, "criterion": "Qa=634&Qo<3960&Qo>3959&(SH>16&SH<21)", "params": [[30, 3960]], "next": 8063}]},
-    {"message": 8063, "choices": []}
+    {"message": 8063, "choices": []},
+    {"message": 8572, "choices": []}
   ],
   "why": "As the official server says it, with no quest under way.",
   "_source": "official server packet captures, 2026-11-17 to 11-21",
@@ -149946,7 +149951,8 @@
     {"message": 8024, "choices": [{"reply": 8621, "quest": 595, "completes": 4500, "params": [[30, 4500]], "criterion": "Qa=595&Qo<4500", "next": 8572}, {"reply": 8054, "quest": 634, "completes": 3956, "criterion": "Qa=634&Qo<3956&Qo>3955", "params": [[30, 3956]], "next": 8060, "takes": 11415}]},
     {"message": 8060, "choices": []},
     {"message": 8062, "choices": [{"reply": 8046, "quest": 634, "completes": 3960, "criterion": "Qa=634&Qo<3960&Qo>3959&(SH<17|SH>20)", "params": [[30, 3960]], "next": 8063}]},
-    {"message": 8063, "choices": []}
+    {"message": 8063, "choices": []},
+    {"message": 8572, "choices": []}
   ],
   "why": "As the official server says it, with no quest under way.",
   "_source": "official server packet captures, 2026-11-17 to 11-21"
@@ -149977,7 +149983,8 @@
     {"message": 8405, "choices": []},
     {"message": 8406, "choices": []},
     {"message": 8380, "choices": []},
-    {"message": 8617, "choices": []}
+    {"message": 8617, "choices": []},
+    {"message": 8616, "choices": []}
   ],
   "why": "'A Crystal-Clear Voice' (1912, 13123): Asselo at [-76,-71], 'Bring up her sister Kallishindri.' (Dofus pour les noobs, 'A Crystal-Clear Voice'): 35163 starts it, 29310-29312 are her sister's story and 35160 closes it. Reply order INFERRED from the message ids (the guide gives the story, not the replies). Her default line is 8314 (the sick-villager line 8219 needs a state the data does not give). 604 hand-over: 8401 -> 8351 -> 8400 -> 8352 (Dofus pour les noobs 'The Crystal Trance'). INFERRED order. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8571 -> 8522 ends the talk objective 4465 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
 },
@@ -150342,10 +150349,10 @@
     {"criterion": "Qa=1324&Qo>7512&Qo<7513", "message": 15183}
   ],
   "lines": [
-    {"message": 14809, "choices": [{"reply": 17832, "next": 15170, "criterion": "PL>189&Qa=1325&Qf=1323&Qo>7245&Sc=703&Qa!1324&Qf!1324"}, {"reply": 17566, "quest": 1323, "criterion": "Qa=1323&Qo<7469", "completes": 7469, "params": [[30, 7469]]}, {"reply": 17582, "quest": 1323, "criterion": "Qa=1323&Qo>7476&Qo<7477", "completes": 7477, "params": [[30, 7477]]}, {"reply": 17419, "next": 14859, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1321&Qf!1321"}, {"reply": 17445, "next": 14883, "holds": 14210, "criterion": "Qa=1321&Qo<7376&Qo>7374"}, {"reply": 17343, "next": 14810, "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331", "startsQuest": 1331, "params": [[34, 1331]]}, {"reply": 35166, "quest": 1912, "afterObjective": 13123, "beforeObjective": 13124, "next": 29313}, {"reply": 17343, "next": 14810}, {"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}, {"reply": 17344, "next": 14812, "criterion": "Qa=1334&PL>179&Qa!1335&Qf!1335"}, {"reply": 17363, "next": 14821, "quest": 1335, "afterObjective": 7345, "beforeObjective": 7346}, {"reply": 17366, "next": 14823, "quest": 1335, "afterObjective": 7347, "beforeObjective": 7348, "completes": 7348, "params": [[30, 7348]]}, {"reply": 17364, "next": 14824, "criterion": "Qf=1335&PL>179&Qa!1336&Qf!1336"}, {"reply": 17370, "next": 14826, "quest": 1336, "completes": 7377, "params": [[30, 7377]]}, {"reply": 17370, "next": 14826, "criterion": "Qf=1336&PL>179&Qa!1337&Qf!1337"}, {"reply": 17380, "next": 14832, "quest": 1337, "afterObjective": 7380, "beforeObjective": 7381, "completes": 7381, "params": [[30, 7381]]}, {"reply": 17389, "next": 14838, "quest": 1337, "afterObjective": 7383, "beforeObjective": 7384, "completes": 7384, "params": [[30, 7384]]}, {"reply": 17389, "next": 14838, "criterion": "Qf=1337&PL>179&Qa!1338&Qf!1338"}, {"reply": 17396, "next": 14843, "quest": 1338, "afterObjective": 7386, "beforeObjective": 7387, "completes": 7387, "params": [[30, 7387]]}, {"reply": 17396, "next": 14843, "criterion": "Qf=1338&PL>179&Qa!1339&Qf!1339"}, {"reply": 17398, "next": 14844, "quest": 1339, "afterObjective": 7388, "beforeObjective": 7389, "completes": 7389, "params": [[30, 7389]]}]},
+    {"message": 14809, "choices": [{"reply": 17832, "next": 15170, "criterion": "PL>189&Qa=1325&Qf=1323&Qo>7245&Sc=703&Qa!1324&Qf!1324"}, {"reply": 17566, "quest": 1323, "criterion": "Qa=1323&Qo<7469", "completes": 7469, "params": [[30, 7469]]}, {"reply": 17582, "quest": 1323, "criterion": "Qa=1323&Qo>7476&Qo<7477", "completes": 7477, "params": [[30, 7477]]}, {"reply": 17419, "next": 14859, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1321&Qf!1321"}, {"reply": 17445, "next": 14883, "holds": 14210, "criterion": "Qa=1321&Qo<7376&Qo>7374"}, {"reply": 17343, "next": 14810, "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331"}, {"reply": 35166, "quest": 1912, "afterObjective": 13123, "beforeObjective": 13124, "next": 29313}, {"reply": 17343, "next": 14810}, {"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}, {"reply": 17344, "next": 14812, "criterion": "Qa=1334&PL>179&Qa!1335&Qf!1335"}, {"reply": 17363, "next": 14821, "quest": 1335, "afterObjective": 7345, "beforeObjective": 7346}, {"reply": 17366, "next": 14823, "quest": 1335, "afterObjective": 7347, "beforeObjective": 7348, "completes": 7348, "params": [[30, 7348]]}, {"reply": 17364, "next": 14824, "criterion": "Qf=1335&PL>179&Qa!1336&Qf!1336"}, {"reply": 17370, "next": 14826, "quest": 1336, "completes": 7377, "params": [[30, 7377]]}, {"reply": 17370, "next": 14826, "criterion": "Qf=1336&PL>179&Qa!1337&Qf!1337"}, {"reply": 17380, "next": 14832, "quest": 1337, "afterObjective": 7380, "beforeObjective": 7381, "completes": 7381, "params": [[30, 7381]]}, {"reply": 17389, "next": 14838, "quest": 1337, "afterObjective": 7383, "beforeObjective": 7384, "completes": 7384, "params": [[30, 7384]]}, {"reply": 17389, "next": 14838, "criterion": "Qf=1337&PL>179&Qa!1338&Qf!1338"}, {"reply": 17396, "next": 14843, "quest": 1338, "afterObjective": 7386, "beforeObjective": 7387, "completes": 7387, "params": [[30, 7387]]}, {"reply": 17396, "next": 14843, "criterion": "Qf=1338&PL>179&Qa!1339&Qf!1339"}, {"reply": 17398, "next": 14844, "quest": 1339, "afterObjective": 7388, "beforeObjective": 7389, "completes": 7389, "params": [[30, 7389]]}]},
     {"message": 29313, "choices": [{"reply": 35165, "quest": 1912, "completes": 13124, "params": [[30, 13124]], "next": 29314}]},
     {"message": 29314, "choices": []},
-    {"message": 14810, "choices": [{"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}]},
+    {"message": 14810, "choices": [{"reply": 17347, "next": 14811, "criterion": "Qf=626&PL>179&Qa!1334&Qf!1334"}, {"reply": 17404, "next": 14848, "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331"}]},
     {"message": 14811, "choices": [{"reply": 17345, "next": 14812, "startsQuest": 1334, "params": [[34, 1334]]}, {"reply": 17346}]},
     {"message": 14812, "choices": [{"reply": 17344, "startsQuest": 1335, "params": [[34, 1335]]}]},
     {"message": 14821, "choices": [{"reply": 17362, "next": 14822, "quest": 1335, "afterObjective": 7345, "beforeObjective": 7346, "completes": 7346, "params": [[30, 7346]]}]},
@@ -150365,7 +150372,8 @@
     {"message": 15170, "choices": [{"reply": 17833, "startsQuest": 1324, "criterion": "PL>189&Qa=1325&Qf=1323&Qo>7245&Sc=703&Qa!1324&Qf!1324", "params": [[34, 1324]]}, {"reply": 17842, "quest": 1324, "criterion": "Qa=1324&Qo>7503&Qo<7504", "next": 15179}]},
     {"message": 15179, "choices": [{"reply": 17846, "quest": 1324, "criterion": "Qa=1324&Qo>7507&Qo<7508", "next": 15183}]},
     {"message": 15183, "choices": [{"reply": 17859, "quest": 1324, "criterion": "Qa=1324&Qo>7512&Qo<7513", "next": 15193}]},
-    {"message": 15193, "choices": []}
+    {"message": 15193, "choices": []},
+    {"message": 14848, "choices": [{"reply": 17403, "startsQuest": 1331, "params": [[34, 1331]], "criterion": "PL>179&Qf=626&Sc=703&Qa!1331&Qf!1331"}]}
   ],
   "why": "«Une voix de crystal» (1912, 13124): the guard captain of Frigost III's militia, «Savoir si le nom de Kallishindri lui est familier» (Dofus pour les noobs, «Une voix de crystal»): 35166 asks (29313: she died in the barracks), 35165 asks whether she left something (29314: her best friend's ghost may still haunt the place). Reply order INFERRED from the message ids (the guide gives the story, not the replies). Baron d'Ouillard (Valero Yizo) at the castle gate [-68,-78] gives and takes the whole 1334-1339 chain: 17347 'Busco aventuras' -> 14811 (accept 17345 starts 1334) -> 14812 (17344 starts 1335); the patrol report 17363/17362 shows the satchel (14822), 17366 ends 1335 (14823) -> 14824 starts 1336; 17370 ends 1336 -> 14826 starts 1337 and hands the enigmatic message 14211; 17380 brings the translation (14832-14833); 17389 ends 1337 -> 14838 -> 14839 starts 1338; 17396 ends 1338 -> 14843 starts 1339; 17398 ends 1339 (14844). INFERRED: the order of replies inside each talk (the guide names no ids); the step lines and their start replies are the client's. Dofus pour les noobs («La vie de château», «Le tour de guet», «Guerre froide», «Les desseins de Sylargh», «Vous avez demandé la peau lisse ?», «La dernière carte»)."
 },
@@ -150901,7 +150909,8 @@
   "lines": [
     {"message": 8318, "choices": [{"reply": 8414, "next": 8365, "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}, {"reply": 8416, "quest": 596, "completes": 4171, "params": [[30, 4171]], "criterion": "Qa=596&Qo<4171&Qo>4170"}, {"reply": 8418, "quest": 596, "completes": 4173, "params": [[30, 4173]], "criterion": "Qa=596&Qo<4173&Qo>4172"}, {"reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]]}]},
     {"message": 8525, "choices": []},
-    {"message": 8365, "choices": [{"reply": 8415, "startsQuest": 596, "params": [[34, 596]], "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}]}
+    {"message": 8365, "choices": [{"reply": 8415, "startsQuest": 596, "params": [[34, 596]], "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596", "next": 8364}]},
+    {"message": 8364, "choices": []}
   ],
   "why": "Ambient line 8318 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8574 -> 8525 ends the talk objective 4468 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
 },
@@ -151280,7 +151289,7 @@
     {"criterion": "Qa=1912&Qo>13127", "message": 29327}
   ],
   "lines": [
-    {"message": 14780, "choices": [{"reply": 17761, "quest": 1328, "criterion": "Qa=1328&Qo<7392", "next": 15130}, {"reply": 17767, "quest": 1328, "criterion": "Qa=1328&Qo>7491&Qo<7492", "next": 15137}, {"reply": 17328, "next": 14795, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}, {"reply": 17489, "quest": 1327, "criterion": "Qa=1327&Qo>7457&Qo<7458", "next": 14920}, {"reply": 17502, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462", "next": 14928}, {"reply": 17319, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14781}, {"reply": 17320, "quest": 1326, "criterion": "Qa=1326&Qo>7318&Qo<7321&PO=14039&PO=14040&PO=14041", "next": 14791}, {"reply": 17567, "quest": 1323, "criterion": "Qa=1323&Qo>7471&Qo<7472", "completes": 7472, "params": [[30, 7472]]}, {"reply": 35179, "quest": 1912, "afterObjective": 13126, "beforeObjective": 13127, "next": 29318}, {"reply": 17538}]},
+    {"message": 14780, "choices": [{"reply": 17761, "quest": 1328, "criterion": "Qa=1328&Qo<7392", "next": 15130}, {"reply": 17767, "quest": 1328, "criterion": "Qa=1328&Qo>7491&Qo<7492", "next": 15137}, {"reply": 17328, "next": 14792, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}, {"reply": 17489, "quest": 1327, "criterion": "Qa=1327&Qo>7457&Qo<7458", "next": 14920}, {"reply": 17502, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462", "next": 14928}, {"reply": 17319, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14781}, {"reply": 17320, "quest": 1326, "criterion": "Qa=1326&Qo>7318&Qo<7321&PO=14039&PO=14040&PO=14041", "next": 14791}, {"reply": 17567, "quest": 1323, "criterion": "Qa=1323&Qo>7471&Qo<7472", "completes": 7472, "params": [[30, 7472]]}, {"reply": 35179, "quest": 1912, "afterObjective": 13126, "beforeObjective": 13127, "next": 29318}, {"reply": 17538}]},
     {"message": 29318, "choices": [{"reply": 35178, "quest": 1912, "next": 29319}]},
     {"message": 29319, "choices": [{"reply": 35177, "quest": 1912, "next": 29320}]},
     {"message": 29320, "choices": [{"reply": 35176, "quest": 1912, "next": 29321}]},
@@ -151312,7 +151321,10 @@
     {"message": 15130, "choices": [{"reply": 17760, "quest": 1328, "criterion": "Qa=1328&Qo>7392&Qo<7491", "next": 15131}]},
     {"message": 15131, "choices": [{"reply": 17769, "quest": 1328, "criterion": "Qa=1328&Qo>7392&Qo<7491"}]},
     {"message": 15136, "choices": [{"reply": 17767, "quest": 1328, "criterion": "Qa=1328&Qo>7491&Qo<7492", "next": 15137}]},
-    {"message": 15137, "choices": [{"reply": 17766, "quest": 1328, "criterion": "Qa=1328&Qo>7491&Qo<7492"}]}
+    {"message": 15137, "choices": [{"reply": 17766, "quest": 1328, "criterion": "Qa=1328&Qo>7491&Qo<7492"}]},
+    {"message": 14792, "choices": [{"reply": 17322, "next": 14793, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}]},
+    {"message": 14793, "choices": [{"reply": 17323, "next": 14794, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}]},
+    {"message": 14794, "choices": [{"reply": 17321, "startsQuest": 1327, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327", "params": [[34, 1327]]}]}
   ],
   "why": "«Une voix de crystal» (1912, 13127/13128): Nileza in his laboratory's exit room, «Parler du chant de Kallishindri» (Dofus pour les noobs, «Une voix de crystal»): the name does not ring a bell (29318, 29319), then he remembers the singer of crystals (29320), the crystal she gave him broke (29321), a fan had bound her voice to a stone (29322) and is an old sailor from Sufokia (29323). Second visit: 29327 with the same story again (29325, 29326, the client's duplicated lines). 35171/35173/35180/35182 are «Abandonar el laboratorio para ir a Sufokia». Reply order INFERRED from the message ids (the guide gives the story, not the replies)."
 },
@@ -151573,7 +151585,8 @@
     {"message": 14958, "choices": [{"reply": 17546, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "next": 14959}]},
     {"message": 14959, "choices": [{"reply": 17545, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "completes": 7464, "params": [[30, 7464]]}]},
     {"message": 14962, "choices": [{"reply": 17550, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14963}]},
-    {"message": 14963, "choices": [{"reply": 17549, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14964}]}
+    {"message": 14963, "choices": [{"reply": 17549, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14964}]},
+    {"message": 14964, "choices": []}
   ]
 },
     {

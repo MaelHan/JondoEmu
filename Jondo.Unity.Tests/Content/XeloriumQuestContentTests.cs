@@ -34,19 +34,21 @@ public sealed class XeloriumQuestContentTests
     }
 
     [Theory]
-    [InlineData(1590, 22951, 9145, 15871)]
-    [InlineData(2339, 22952, 9146, 15872)]
-    public void Prerequisite_dialogue_awards_its_item_through_one_reply(int npc, int reply, int objective, int item)
+    [InlineData(1590, 0L, 22951, 9145, 15871)]
+    [InlineData(1590, 91753989L, 22951, 9145, 15871)]
+    [InlineData(2339, 130023939L, 22952, 9146, 15872)]
+    public void Prerequisite_dialogue_awards_its_item_through_one_reply(int npc, long map, int reply, int objective, int item)
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(Paths.ContentFile("npcs/dialogues.json")));
         var choices = doc.RootElement.GetProperty("dialogues").EnumerateArray()
-            .Where(x => x.GetProperty("npc").GetInt32() == npc)
+            .Where(x => x.GetProperty("npc").GetInt32() == npc && x.GetProperty("map").GetInt64() == map)
             .SelectMany(x => x.GetProperty("lines").EnumerateArray())
             .SelectMany(x => x.TryGetProperty("choices", out var c) ? c.EnumerateArray().ToArray() : Array.Empty<JsonElement>())
             .Where(x => x.TryGetProperty("reply", out var r) && r.GetInt32() == reply).ToArray();
         var choice = Assert.Single(choices);
         Assert.Equal(1592, choice.GetProperty("quest").GetInt32());
         Assert.Equal(objective, choice.GetProperty("completes").GetInt32());
+        Assert.Equal(objective, choice.GetProperty("beforeObjective").GetInt32());
         Assert.Equal(item, choice.GetProperty("gives").GetInt32());
     }
 
