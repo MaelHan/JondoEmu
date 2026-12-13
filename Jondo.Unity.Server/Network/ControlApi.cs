@@ -93,6 +93,9 @@ namespace Jondo.Unity.Server.Network
                     // JondoFix's monster group tooltip: its loot and achievements (ControlApiMonsterTooltip.cs).
                     case Prefijo + "monsters/tooltip": return ConSesion(cuerpo, cuenta => MonsterTooltip(cuerpo, cuenta));
                     case Prefijo + "palette/save": return ConSesion(cuerpo, cuenta => SavePalette(cuerpo, cuenta));
+                    case Prefijo + "account-services/state": return AccountServicesApi.Live.Respond("state", metodo, cuerpo);
+                    case Prefijo + "account-services/quote": return AccountServicesApi.Live.Respond("quote", metodo, cuerpo);
+                    case Prefijo + "account-services/purchase": return AccountServicesApi.Live.Respond("purchase", metodo, cuerpo);
 
                     // ─── Administration ─────────────────────────────────────────────────────
                     // They command the server, not an account. Role 4 and it is checked here,

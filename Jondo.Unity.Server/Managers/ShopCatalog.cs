@@ -89,6 +89,8 @@ internal sealed class ShopCatalog
             var article = Find(line.ArticleId);
             if (article is null || !article.Available(now))
                 throw new ShopException(409, "article_unavailable");
+            if (article.Deliveries.Any(d => d.Kind == "accountService"))
+                throw new ShopException(409, "account_service_parameters_required");
             if (line.Quantity > article.MaxQuantity)
                 throw new ShopException(400, "quantity_limit");
             if (article.PurchaseAlone && (lines.Length != 1 || line.Quantity != 1))
@@ -227,6 +229,8 @@ internal sealed record ShopArticle
                 || (delivery.BindingDays.HasValue && delivery.AccountBound)
                 || (delivery.Kind != "item" && (delivery.BindingDays.HasValue || delivery.AccountBound)))
                 throw new InvalidDataException($"Invalid binding for shop article {Id}.");
+            if (delivery.Reference is not null && delivery.Kind != "accountService")
+                throw new InvalidDataException($"Unexpected service reference for shop article {Id}.");
             bool supported = delivery.Kind switch
             {
                 "item" => delivery.Gid > 0 && delivery.Quantity <= 10_000,
@@ -235,10 +239,15 @@ internal sealed record ShopArticle
                 "havenbagTheme" => delivery.Gid > 0 && delivery.Quantity == 1,
                 "havenbagRooms" => delivery.Gid == 0 && delivery.Quantity <= HavenBagAccess.MaximumRooms - HavenBagAccess.BaseRooms,
                 "characterSlots" => delivery.Gid == 0 && delivery.Quantity <= CharacterSlotEntitlements.MaximumSlots,
+                "accountService" => delivery.Gid == 0 && delivery.Quantity == 1
+                    && delivery.Reference is "nickname" or "restoreCharacter",
                 _ => false
             };
             if (!supported) throw new InvalidDataException($"Unsupported delivery for shop article {Id}.");
         }
+        if (Deliveries.Any(d => d.Kind == "accountService")
+            && (Deliveries.Length != 1 || MaxQuantity != 1 || !PurchaseAlone || IsFree))
+            throw new InvalidDataException("An account service must be sold alone with quantity one.");
         if (Deliveries.Any(d => d.Kind == "ogrines") && OgrinePrice is not null)
             throw new InvalidDataException("Ogrine packs cannot be purchased with ogrines.");
     }
@@ -248,6 +257,7 @@ internal sealed record ShopDelivery
 {
     public string Kind { get; init; } = "";
     public string? Name { get; init; }
+    public string? Reference { get; init; }
     public int Gid { get; init; }
     public long Quantity { get; init; }
     public int? BindingDays { get; init; }

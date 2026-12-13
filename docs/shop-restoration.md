@@ -11,8 +11,12 @@ The catalogue in `content/shop/catalogue.json` was reviewed against the public
 [official DOFUS shop](https://store.ankama.com/fr/957-dofus/962-jeux-video) on
 13 December 2026. All nine listing pages, twenty categories and all 194 product
 detail pages were checked. Each article keeps its official URL, observation date,
-verified prices and delivery list. Product IDs remain the official shop IDs;
-delivered item IDs are independently matched against the native client data.
+verified prices and delivery list. These 194 product IDs remain the official shop
+IDs; delivered item IDs are independently matched against the native client data.
+The later [account-services extension](account-services.md) adds two functional
+services and nine explicitly dated historical offers, for 203 references and 182
+available offers. Historical offers use real official article IDs when known and
+clearly reserved server IDs otherwise.
 
 The server operator's selected conversion is **100 Jondo Coins per euro**. Decimal
 euro strings are converted exactly to integer coins. Existing ogrine prices stay
@@ -56,9 +60,9 @@ for a partial pack or a guessed substitute.
 
 The catalogue also records unavailable official offers with a reason where the
 private server cannot provide their actual service: physical merchandise,
-transfers between official accounts/servers, deleted-character recovery without
-a retained character, account-pseudonym selection, or recurring billing without
-a cancellation/renewal interface. The standard non-recurring subscription packs
+transfers between official accounts/servers or recurring billing without
+a cancellation/renewal interface. Account-pseudonym changes and restoration from
+retained character archives now have their own parameterized launcher checkout. The standard non-recurring subscription packs
 are separate products. Any DOFUS Retro entitlement included in an official pack
 is outside this Unity server and is described as such.
 
@@ -100,6 +104,10 @@ quantities, unsupported payment modes, duplicate cart lines and exhausted quotas
 are refused before a charge commits.
 
 ## Account services
+
+See [Account services and historical shop offers](account-services.md) for the
+account nickname and deleted-character restoration workflow, prices, eligibility,
+transaction/replay guarantees and archive limitations.
 
 Havre-Sac ownership is persistent and shared by the account. Kerubim and Amakna
 are the free themes. New accounts start with two rooms, and purchased rooms stop

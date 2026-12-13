@@ -45,6 +45,25 @@ namespace JondoFix
         private static uint CoinBalance => (uint)Math.Clamp(_jondoCoins.GetValueOrDefault(), 0, uint.MaxValue);
         [ThreadStatic] private static bool _openingCoinConfirmation;
 
+        private const string AccountServiceGuidance = "Configurez ce service dans le launcher → Services du compte. Choisissez le compte concerné, puis vérifiez le devis avant de confirmer.";
+
+        private static bool NeedsAccountConfiguration(BaseShopArticleData article)
+            => article != null && (article.id == 9402 || article.id == 1205);
+
+        internal static bool GuideAccountService(ShopUi ui)
+        {
+            if (!JondoFixMod.UseLocalRedirect || ui == null || !NeedsAccountConfiguration(ui.m_displayedArticle)) return false;
+            ui.fktz.bdgu(new Il2Cpp.bfv(AccountServiceGuidance));
+            return true;
+        }
+
+        internal static bool GuideAccountService(ShopArticle tile)
+        {
+            if (!JondoFixMod.UseLocalRedirect || tile == null || !NeedsAccountConfiguration(tile.data)) return false;
+            tile.m_bus.bdgu(new Il2Cpp.bfv(AccountServiceGuidance));
+            return true;
+        }
+
         internal static void OpenCoinConfirmation(ShopUi ui) => OpenCoinConfirmation(ui.OnBuyWithOgrins);
         internal static void OpenCoinConfirmation(ShopArticle tile) => OpenCoinConfirmation(tile.OnBuyWithOgrins);
 
@@ -209,6 +228,7 @@ namespace JondoFix
             if (!JondoFixMod.UseLocalRedirect) return;
             _confirmationAttempt = null;
             _confirmationUi = ui.Pointer;
+            if (NeedsAccountConfiguration(article)) return;
             var key = AttemptKey(article.id, ogrines);
             if (key == null) return;
             // A response lost after commit must retry the same cart. Only a completed receipt
@@ -299,6 +319,11 @@ namespace JondoFix
             // Bind the payment to the actual final confirmation callback and its saved quote.
             var attempt = _confirmedDispatch;
             _confirmedDispatch = null;
+            if (NeedsAccountConfiguration(article))
+            {
+                ShowError(handler, AccountServiceGuidance);
+                return true;
+            }
             if (attempt == null || attempt.AccountId != _accountId
                 || attempt.ArticleId != article.id.ToString(CultureInfo.InvariantCulture))
             {
@@ -415,7 +440,8 @@ namespace JondoFix
                 {
                     attempt.Busy = false;
                     if (code is "price_changed" or "catalogue_changed" or "cart_expired" or "article_unavailable"
-                        or "active_character_changed" or "cart_not_found" or "cart_changed")
+                        or "active_character_changed" or "cart_not_found" or "cart_changed"
+                        or "account_service_parameters_required")
                         attempt.Finished = true; // Definitively unpaid: a refreshed offer needs a fresh quote.
                     if (_accountId != attempt.AccountId) return;
                     // The cart remains available for a safe retry. Reopening its confirmation
@@ -476,6 +502,7 @@ namespace JondoFix
 
         private static string Explain(string code) => code switch
         {
+            "account_service_parameters_required" => AccountServiceGuidance,
             "insufficient_funds" or "insufficient_jondo_coins" or "insufficient_ogrines" => "Solde insuffisant pour cet achat.",
             "price_changed" or "catalogue_changed" => "Le prix a changé. Actualisez la boutique avant de confirmer.",
             "article_unavailable" => "Cet article est actuellement indisponible.",
@@ -581,6 +608,7 @@ namespace JondoFix
         private static bool Prefix(ShopUi __instance)
         {
             if (!JondoFixMod.UseLocalRedirect) return true;
+            if (NativeShop.GuideAccountService(__instance)) return false;
             NativeShop.OpenCoinConfirmation(__instance);
             return false;
         }
@@ -592,9 +620,22 @@ namespace JondoFix
         private static bool Prefix(ShopArticle __instance)
         {
             if (!JondoFixMod.UseLocalRedirect) return true;
+            if (NativeShop.GuideAccountService(__instance)) return false;
             NativeShop.OpenCoinConfirmation(__instance);
             return false;
         }
+    }
+
+    [HarmonyPatch(typeof(ShopUi), nameof(ShopUi.OnBuyWithOgrins))]
+    internal static class ShopDetailAccountConfiguration
+    {
+        private static bool Prefix(ShopUi __instance) => !NativeShop.GuideAccountService(__instance);
+    }
+
+    [HarmonyPatch(typeof(ShopArticle), nameof(ShopArticle.OnBuyWithOgrins))]
+    internal static class ShopTileAccountConfiguration
+    {
+        private static bool Prefix(ShopArticle __instance) => !NativeShop.GuideAccountService(__instance);
     }
 
     [HarmonyPatch(typeof(WebShopiHandler), "OnShopArticleCreateCartRequestAction")]
