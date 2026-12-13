@@ -110,4 +110,8 @@ The focused storage and HTTP-handler tests use invented account/character IDs an
 
 The launcher integration scenario connects the real window, client JSON and account API to an injected store with synthetic databases. Native potion-based character remodeling is a separate service and has its own validation.
 
+A native palette regression exposed stale ColorSet.originalColor1..6 fields left at zero after editing. The client now serializes the six current color1..6 values displayed by the picker. RGB zero remains a valid black value; the server does not reject or reinterpret black to hide a client serialization error.
+
+A consumed character-name potion now uses the native selection remodeling editor with required=1 and allowed=1. The previous world-entry message only supplied a suggestion to an already open input and could leave the purchased rename pending without a window. Existing pending name services are recovered by the selection flow without consuming another potion. A successful transaction updates only the character name and clears that pending right; an invalid or occupied name leaves it available for correction.
+
 The launcher integration test exercises the real JSON dispatcher and transactional store through an injected transport; it does not claim to test a TCP socket or Nginx. Public HTTPS routing and packaged native-client observations are verified separately during release validation.

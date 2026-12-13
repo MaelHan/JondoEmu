@@ -33,12 +33,11 @@ namespace JondoFix
         private static readonly HashSet<IntPtr> _hookedSlots = new HashSet<IntPtr>();
 
         /// <summary>
-        /// The RGB value of a palette colour: the original one when it has one (black, 0,
-        /// included), otherwise the colour shown, -1 being the client's "none".
+        /// The RGB value currently shown by the picker. Edited native ColorSet instances
+        /// populate color1..6 but leave originalColor1..6 at their default zero values.
         /// </summary>
-        private static int ExtractRgb(int original, Color c)
+        private static int ExtractRgb(Color c)
         {
-            if (original >= 0) return original;
             int r = Math.Clamp((int)Math.Round(c.r * 255f), 0, 255);
             int g = Math.Clamp((int)Math.Round(c.g * 255f), 0, 255);
             int b = Math.Clamp((int)Math.Round(c.b * 255f), 0, 255);
@@ -127,12 +126,12 @@ namespace JondoFix
 
                 var cols = new List<int>
                 {
-                    ExtractRgb(cs.originalColor1, cs.color1),
-                    ExtractRgb(cs.originalColor2, cs.color2),
-                    ExtractRgb(cs.originalColor3, cs.color3),
-                    ExtractRgb(cs.originalColor4, cs.color4),
-                    ExtractRgb(cs.originalColor5, cs.color5),
-                    ExtractRgb(cs.originalColor6, cs.color6)
+                    ExtractRgb(cs.color1),
+                    ExtractRgb(cs.color2),
+                    ExtractRgb(cs.color3),
+                    ExtractRgb(cs.color4),
+                    ExtractRgb(cs.color5),
+                    ExtractRgb(cs.color6)
                 };
 
                 _lastSaved = DateTime.UtcNow;
