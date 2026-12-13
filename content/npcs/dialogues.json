@@ -54618,15 +54618,9 @@
       "map": 62129672,
       "opening": 8459,
       "lines": [
-        {
-          "message": 8459,
-          "choices": [
-            { "reply": 8476, "startsQuest": 626, "params": [[34, 626]], "criterion": "Qf!626&Qa!626", "door": "key" },
-            { "reply": 8477, "startsQuest": 626, "params": [[34, 626]], "criterion": "Qf!626&Qa!626", "door": "keyring" },
-            { "reply": 8476, "door": "key" },
-            { "reply": 8477, "door": "keyring" }
-          ]
-        }
+        {"message": 8459, "choices": [{"reply": 8693, "next": 8652, "quest": 598, "criterion": "Qa=598&Qo<4436", "completes": 4436, "params": [[30, 4436]]}, {"reply": 8698, "next": 8658, "quest": 598, "completes": 4457, "params": [[30, 4457]], "criterion": "Qa=598&Qo>4456&Qo<4457"}, {"reply": 8476, "startsQuest": 626, "params": [[34, 626]], "criterion": "Qf!626&Qa!626", "door": "key"}, {"reply": 8477, "startsQuest": 626, "params": [[34, 626]], "criterion": "Qf!626&Qa!626", "door": "keyring"}, {"reply": 8476, "door": "key"}, {"reply": 8477, "door": "keyring"}]},
+        {"message": 8652, "choices": []},
+        {"message": 8658, "choices": []}
       ],
       "why": "The guardian of the Golosotes' Antechamber, quest 626 (Dofus pour les noobs, the Frigost dungeon quests): the key reply (8476) or the keyring (8477) starts 626 and opens the dungeon door as the template did; once the quest is done or under way it only opens the door. INFERRED start (the client has no accept reply, the key is the offer)."
     },
@@ -150190,10 +150184,12 @@
   "map": 54174025,
   "opening": 8238,
   "lines": [
-    {"message": 8238, "choices": [{"reply": 8666, "quest": 597, "completes": 4424, "params": [[30, 4424]], "criterion": "Qa=597&Qo<4424&Qo>4421", "next": 8615}, {"reply": 8246, "quest": 632, "completes": 4102, "criterion": "Qa=632&Qo<4102&Qo>4074&Qo>4075&Qo>4076&Qo>4077&Qo>4078&Qo>4079&Qo>4080&Qo>4081&Qo>4082&Qo>4083&Qo>4084&Qo>4085&Qo>4086&Qo>4087&Qo>4088&Qo>4089&Qo>4090&Qo>4091&Qo>4092&Qo>4093&Qo>4094&Qo>4095&Qo>4096&Qo>4097&Qo>4098&Qo>4099&Qo>4100&Qo>4101", "params": [[30, 4102]], "next": 8239}, {"reply": 8573, "next": 8524, "quest": 683, "criterion": "Qa=683&Qo<4467", "completes": 4467, "params": [[30, 4467]]}]},
+    {"message": 8238, "choices": [{"reply": 8691, "next": 8651, "criterion": "PL>149&Qf=597&Qf=625&Sc=702&Qa!598&Qf!598"}, {"reply": 8697, "next": 8657, "quest": 598, "completes": 4456, "params": [[30, 4456]], "criterion": "Qa=598&Qo>4454&Qo<4456"}, {"reply": 8666, "quest": 597, "completes": 4424, "params": [[30, 4424]], "criterion": "Qa=597&Qo<4424&Qo>4421", "next": 8615}, {"reply": 8246, "quest": 632, "completes": 4102, "criterion": "Qa=632&Qo<4102&Qo>4074&Qo>4075&Qo>4076&Qo>4077&Qo>4078&Qo>4079&Qo>4080&Qo>4081&Qo>4082&Qo>4083&Qo>4084&Qo>4085&Qo>4086&Qo>4087&Qo>4088&Qo>4089&Qo>4090&Qo>4091&Qo>4092&Qo>4093&Qo>4094&Qo>4095&Qo>4096&Qo>4097&Qo>4098&Qo>4099&Qo>4100&Qo>4101", "params": [[30, 4102]], "next": 8239}, {"reply": 8573, "next": 8524, "quest": 683, "criterion": "Qa=683&Qo<4467", "completes": 4467, "params": [[30, 4467]]}]},
     {"message": 8524, "choices": []},
     {"message": 8239, "choices": []},
-    {"message": 8615, "choices": []}
+    {"message": 8615, "choices": []},
+    {"message": 8651, "choices": [{"reply": 8692, "startsQuest": 598, "criterion": "PL>149&Qf=597&Qf=625&Sc=702&Qa!598&Qf!598", "params": [[34, 598]]}]},
+    {"message": 8657, "choices": []}
   ],
   "why": "Ambient line 8238 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8573 -> 8524 ends the talk objective 4467 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
 },
@@ -150623,12 +150619,14 @@
     {"criterion": "Qa=677&Qo<4307&Qo>4306", "message": 8486}
   ],
   "lines": [
-    {"message": 8309, "choices": [{"reply": 8671, "quest": 597, "completes": 4435, "params": [[30, 4435]], "criterion": "Qa=597&Qo<4435&Qo>4434", "next": 8627}, {"reply": 8519, "quest": 677, "completes": 4307, "criterion": "Qa=677&Qo<4307&Qo>4306", "params": [[30, 4307]], "next": 8486}, {"reply": 8343, "next": 8310}, {"reply": 17118, "next": 14627, "quest": 1318, "afterObjective": 7212, "beforeObjective": 7213}, {"reply": 8570, "next": 8521, "quest": 683, "criterion": "Qa=683&Qo<4464", "completes": 4464, "params": [[30, 4464]]}]},
+    {"message": 8309, "choices": [{"reply": 17415, "next": 14857, "criterion": "Qf=651&PL>139&Qa!1330&Qf!1330"}, {"reply": 17417, "next": 14858, "quest": 1330, "criterion": "Qa=1330&Qf=596&Qf=597&Qf=598", "params": [[30, 7402]]}, {"reply": 8671, "quest": 597, "completes": 4435, "params": [[30, 4435]], "criterion": "Qa=597&Qo<4435&Qo>4434", "next": 8627}, {"reply": 8519, "quest": 677, "completes": 4307, "criterion": "Qa=677&Qo<4307&Qo>4306", "params": [[30, 4307]], "next": 8486}, {"reply": 8343, "next": 8310}, {"reply": 17118, "next": 14627, "quest": 1318, "afterObjective": 7212, "beforeObjective": 7213}, {"reply": 8570, "next": 8521, "quest": 683, "criterion": "Qa=683&Qo<4464", "completes": 4464, "params": [[30, 4464]]}]},
     {"message": 8310, "choices": [{"reply": 17416}]},
     {"message": 14627, "choices": [{"reply": 17117}]},
     {"message": 8521, "choices": []},
     {"message": 8486, "choices": [{"reply": 8519, "quest": 677, "completes": 4307, "criterion": "Qa=677&Qo<4307&Qo>4306", "params": [[30, 4307]]}]},
-    {"message": 8627, "choices": []}
+    {"message": 8627, "choices": []},
+    {"message": 14857, "choices": [{"reply": 17413, "startsQuest": 1330, "params": [[34, 1330]]}]},
+    {"message": 14858, "choices": []}
   ],
   "why": "Ertsevlis (Grobidet), village chief of El Pueblo Sepultado. «Descubre cuál es la secta activa» (7213): «¿Sabes algo sobre una secta activa en la región?» (17118) is answered with 14627, he denies it (Dofus pour les noobs «Mission Solution»). The other lines are the template's greeting (8309, 8343 -> 8310). Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224). Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8570 -> 8521 ends the talk objective 4464 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
 },
@@ -151576,6 +151574,24 @@
   "lines": [
     {"message": 8624, "choices": [{"reply": 8670, "quest": 597, "completes": 4434, "params": [[30, 4434]], "criterion": "Qa=597&Qo<4434&Qo>4433", "next": 8625}]},
     {"message": 8625, "choices": []}
+  ]
+},
+    {
+  "npc": 1405,
+  "map": 62129672,
+  "opening": 8653,
+  "lines": [
+    {"message": 8653, "choices": [{"reply": 8694, "next": 8654, "quest": 598, "completes": 4455, "params": [[30, 4455]], "criterion": "Qa=598&Qo>4436&Qo<4455"}, {"reply": 8696, "next": 8656, "quest": 598, "completes": 4451, "params": [[30, 4451]], "criterion": "Qa=598&Qo<4451&Qo>4438&Qo>4440&Qo>4442&Qo>4444&Qo>4446&Qo>4448&Qo>4450"}]},
+    {"message": 8654, "choices": []},
+    {"message": 8656, "choices": []}
+  ]
+},
+    {
+  "npc": 1405,
+  "map": 62132994,
+  "opening": 8659,
+  "lines": [
+    {"message": 8659, "choices": [{"reply": 8699, "quest": 598, "criterion": "Qa=598&Qo>4458&Qo<5244"}]}
   ]
 }
   ]

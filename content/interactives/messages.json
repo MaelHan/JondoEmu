@@ -1715,6 +1715,7 @@
       "toCell": 453,
       "why": "Native-validated normal archive entry: existing non-ownable House84 at223480587/529081 leads to225969667. Landing453 remains a reconstructed walkable cell. A separate184 alternative coexisted on the test server; it is not credited or included in this selected publication. No quest flags, items or rewards are granted by this route."
     },
-    {"map": 64230400, "element": 458576, "message": 0, "type": -1, "skill": 114, "what": "The grille is the lever for the eight artisans."}
+    {"map": 64230400, "element": 458576, "message": 0, "type": -1, "skill": 114, "what": "The grille is the lever for the eight artisans."},
+    {"map": 62129922, "element": 458783, "message": 0, "type": -1, "skill": 114, "what": "Maya honey controller"}
   ]
 }
