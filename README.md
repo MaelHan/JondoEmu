@@ -623,7 +623,7 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `██████████` **98%** | 224/228 |
+| Frigost Island | `██████████` **99%** | 226/228 |
 | World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **50.8%** | **1004/1976** |
+| **All quests** | **50.9%** | **1006/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -697,6 +697,10 @@ The final native handover paid 6,299,999 XP, 105,552 kamas, ten Ice Kamas and tw
 **Le givre des révélations (1327), 13 December 2026.** The private native client read both temperature gauges, equipped the vibrating pick and mined the Taroudium, exchanged it for the enriched block, and received the winter-glass vial. The three Nordes accepted their offerings. The client defeated Count Harebourg through the telefrag mechanic, used the watch, drew the fluid from the Clepsydre and finished the discussion with Djaul and Jiva on the Bonta route. The journal closed with 6,299,999 XP, 105,552 kamas, ten Ice Kamas and one Count Harebourg scapula. QA shortened map travel and restored two prerequisites from earlier quests on the isolated character.
 
 **Mille et un jours, un destin (1328), 13 December 2026.** The private native client delivered the Clepsydre fluid, watched Nileza's experiment, recovered the potion and handed it to Cantile. Fine Razil accepted the Bonta report and the chosen Bienfaiteur de Frigost title was persisted in the wardrobe. The native final choice paid 1,574,999 XP, 26,388 kamas and three Ice Kamas. The final choice was replayed on the isolated character to verify the title grant. QA shortened map travel.
+
+Native run through both plate rooms with private QA characters, Grolloum, Frimar drops and three Anomalies. Nine repeat-farmed golden cogs supplied to the QA character. Verified final experience, kamas, five Ice Kamas and ten Cycloid Eyes.
+
+Native Bonta route with Jiva. Verified 787,499 XP and 13,194 kamas, then claimed achievement 922 through the game rewards panel and confirmed the Ice Dofus in inventory.
 
 **Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 

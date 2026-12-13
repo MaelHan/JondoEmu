@@ -119906,52 +119906,7 @@
       ],
       "why": "Timorous Vintydés (2726) beside the tear in the cave of the past [3,6] (Dofus pour les noobs, «Les origines du mal»): «Comprender que, quizá, hayas metido la pata» (23094) -> «Voy a decírselo a los otros» (19366), «Intentar retener al demonio por la fuerza» (23093) fights him alone; winning that fight closes 9309 (objectives.json), and the reply stays offered until it is won. Reply wiring INFERRED from the guide and the client's message order (the client holds no dialogue graph). Timorous Vintydés (2726) beside the tear in the cave of the past [3,6] (Dofus pour les noobs, «Les origines du mal»): «Comprender que, quizá, hayas metido la pata» (23094) -> «Voy a decírselo a los otros» (19366), «Intentar retener al demonio por la fuerza» (23093) fights him alone; winning that fight closes 9309 (objectives.json), and the reply stays offered until it is won. Reply wiring INFERRED from the guide and the client's message order (the client holds no dialogue graph). Reply 23093 now only starts the solo fight; 9309 ticks when the fight against him is won (Dofus pour les noobs, «Les origines du mal»: «Empêchez-le de procéder en le combattant! Le combat s'effectue seul»)."
     },
-  {
-      "npc": 646,
-      "map": 99094027,
-      "opening": null,
-      "openings": [
-        { "quest": 1585, "step": 2205, "message": 2660 }
-      ],
-      "lines": [
-        {
-          "message": 2660,
-          "choices": [
-            { "reply": 23098, "next": 19375 },
-            { "reply": 23097 }
-          ]
-        },
-        {
-          "message": 19375,
-          "choices": [
-            { "reply": 23124, "next": 19376 }
-          ]
-        },
-        {
-          "message": 19376,
-          "choices": [
-            { "reply": 23123, "next": 19377 }
-          ]
-        },
-        {
-          "message": 19377,
-          "choices": [
-            { "reply": 17584, "next": 19378 }
-          ]
-        },
-        {
-          "message": 19378,
-          "choices": [
-            { "reply": 17588, "next": 19379, "quest": 1585, "afterObjective": 9105, "beforeObjective": 9312, "completes": 9312, "params": [[30, 9312]] }
-          ]
-        },
-        {
-          "message": 19379,
-          "choices": []
-        }
-      ],
-      "why": "Henual (646) in the Time Watcher's room (Dofus pour les noobs, «De fil en aiguille»): busy with his clocks (2660), the player insists there is a serious problem (23098 -> 19375), tells him of the temporal tear (23124 -> 19376 'Horamundo demons on the Master Chronometer's grounds?'), 19377 'and you have nothing to do with it...', 17584 -> 19378 (needs silk thread and dimensional weft, to be brought to the tear), 17588 -> 19379 (weft from the Travellers' order, silkworms attracted by ephemera leaves in front of the Xelor temple; ticks 9312). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph). Henual (646) in the Time Watcher's room (Dofus pour les noobs, «De fil en aiguille»): busy with his clocks (2660), the player insists there is a serious problem (23098 -> 19375), tells him of the temporal tear (23124 -> 19376 'Horamundo demons on the Master Chronometer's grounds?'), 19377 'and you have nothing to do with it...', 17584 -> 19378 (needs silk thread and dimensional weft, to be brought to the tear), 17588 -> 19379 (weft from the Travellers' order, silkworms attracted by ephemera leaves in front of the Xelor temple; ticks 9312). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph)."
-    },
+  {"npc": 646, "map": 99094027, "opening": null, "openings": [{"quest": 1585, "step": 2205, "message": 2660}, {"criterion": "Qa=1333&Qo>7418&Qo<7419", "message": 2660}, {"criterion": "Qa=1333&Qo>7419&Qo<7422", "message": 2660}], "lines": [{"message": 2660, "choices": [{"reply": 23098, "next": 19375}, {"reply": 23097}, {"reply": 17581, "quest": 1333, "criterion": "Qa=1333&Qo>7418&Qo<7419", "next": 14986}, {"reply": 17589, "quest": 1333, "criterion": "Qa=1333&Qo>7419&Qo<7422&PO=14236&PO>14237,11&PO>14238,1", "next": 14988}]}, {"message": 19375, "choices": [{"reply": 23124, "next": 19376}]}, {"message": 19376, "choices": [{"reply": 23123, "next": 19377}]}, {"message": 19377, "choices": [{"reply": 17584, "next": 19378}]}, {"message": 19378, "choices": [{"reply": 17588, "next": 19379, "quest": 1585, "afterObjective": 9105, "beforeObjective": 9312, "completes": 9312, "params": [[30, 9312]]}]}, {"message": 19379, "choices": []}, {"message": 14986, "choices": [{"reply": 17584, "quest": 1333, "criterion": "Qa=1333&Qo>7418&Qo<7419", "next": 14987}]}, {"message": 14987, "choices": [{"reply": 17583, "quest": 1333, "criterion": "Qa=1333&Qo>7418&Qo<7419"}]}, {"message": 14988, "choices": [{"reply": 17588, "quest": 1333, "criterion": "Qa=1333&Qo>7422&Qo<7498", "next": 14989}]}, {"message": 14989, "choices": [{"reply": 17587, "quest": 1333, "criterion": "Qa=1333&Qo>7422&Qo<7498", "next": 14990}]}, {"message": 14990, "choices": [{"reply": 17586, "quest": 1333, "criterion": "Qa=1333&Qo>7422&Qo<7498", "next": 14991}]}, {"message": 14991, "choices": [{"reply": 17585, "quest": 1333, "criterion": "Qa=1333&Qo>7422&Qo<7498"}]}], "why": "Henual (646) in the Time Watcher's room (Dofus pour les noobs, «De fil en aiguille»): busy with his clocks (2660), the player insists there is a serious problem (23098 -> 19375), tells him of the temporal tear (23124 -> 19376 'Horamundo demons on the Master Chronometer's grounds?'), 19377 'and you have nothing to do with it...', 17584 -> 19378 (needs silk thread and dimensional weft, to be brought to the tear), 17588 -> 19379 (weft from the Travellers' order, silkworms attracted by ephemera leaves in front of the Xelor temple; ticks 9312). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph). Henual (646) in the Time Watcher's room (Dofus pour les noobs, «De fil en aiguille»): busy with his clocks (2660), the player insists there is a serious problem (23098 -> 19375), tells him of the temporal tear (23124 -> 19376 'Horamundo demons on the Master Chronometer's grounds?'), 19377 'and you have nothing to do with it...', 17584 -> 19378 (needs silk thread and dimensional weft, to be brought to the tear), 17588 -> 19379 (weft from the Travellers' order, silkworms attracted by ephemera leaves in front of the Xelor temple; ticks 9312). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph)."},
   {
       "npc": 2693,
       "map": 145229323,
@@ -151743,9 +151698,9 @@
     {"criterion": "Qa=1326&Qo>7280&Qo<7281", "message": 14736}
   ],
   "lines": [
-    {"message": 14739, "choices": [{"reply": 17494, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459", "next": 14921}, {"reply": 17498, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14925}, {"reply": 17282, "quest": 1326, "criterion": "Qa=1326&Qo>7286&Qo<7299", "next": 14759}, {"reply": 17289, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14762}, {"reply": 17656, "quest": 1323, "criterion": "Qa=1323&Qo>7486&Qo<7487", "completes": 7487, "params": [[30, 7487]], "next": 15044}, {"reply": 17621, "quest": 1323, "criterion": "Qa=1323&Qo>7477&Qo<7478", "next": 15018}, {"reply": 17564, "next": 14739, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323"}, {"reply": 17564, "next": 14969, "startsQuest": 1323, "params": [[34, 1323]], "criterion": "Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Qa!1323&Qf!1323"}, {"reply": 17570, "next": 14975, "startsQuest": 1333, "params": [[34, 1333]], "criterion": "Qf=1326&PL>189&Qa!1333&Qf!1333"}, {"reply": 17412, "next": 14855, "criterion": "Qa=1301&PO>14152,0"}, {"reply": 17563, "startsQuest": 1323, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323", "params": [[34, 1323]]}]},
+    {"message": 14739, "choices": [{"reply": 17573, "quest": 1333, "criterion": "Qa=1333&Qo>7430&Qo<7431", "next": 14978}, {"reply": 17494, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459", "next": 14921}, {"reply": 17498, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14925}, {"reply": 17282, "quest": 1326, "criterion": "Qa=1326&Qo>7286&Qo<7299", "next": 14759}, {"reply": 17289, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14762}, {"reply": 17656, "quest": 1323, "criterion": "Qa=1323&Qo>7486&Qo<7487", "completes": 7487, "params": [[30, 7487]], "next": 15044}, {"reply": 17621, "quest": 1323, "criterion": "Qa=1323&Qo>7477&Qo<7478", "next": 15018}, {"reply": 17564, "next": 14739, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323"}, {"reply": 17564, "next": 14969, "startsQuest": 1323, "params": [[34, 1323]], "criterion": "Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Qa!1323&Qf!1323"}, {"reply": 17570, "next": 14975, "startsQuest": 1333, "params": [[34, 1333]], "criterion": "Qf=1326&PL>189&Qa!1333&Qf!1333"}, {"reply": 17412, "next": 14855, "criterion": "Qa=1301&PO>14152,0"}, {"reply": 17563, "startsQuest": 1323, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323", "params": [[34, 1323]]}]},
     {"message": 14969, "choices": []},
-    {"message": 14975, "choices": []},
+    {"message": 14975, "choices": [{"reply": 17571, "next": 14976, "criterion": "Qa=1333&Qo<7391"}]},
     {"message": 14855, "choices": [{"reply": 17411, "next": 14856, "quest": 1301}]},
     {"message": 14856, "choices": []},
     {"message": 15018, "choices": []},
@@ -151765,7 +151720,10 @@
     {"message": 14923, "choices": [{"reply": 17491, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459"}]},
     {"message": 14925, "choices": [{"reply": 17497, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14926}]},
     {"message": 14926, "choices": [{"reply": 17496, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14927}]},
-    {"message": 14927, "choices": [{"reply": 17495, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461"}]}
+    {"message": 14927, "choices": [{"reply": 17495, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461"}]},
+    {"message": 14976, "choices": [{"reply": 17569, "next": 14977, "criterion": "Qa=1333&Qo<7391"}]},
+    {"message": 14977, "choices": [{"reply": 17568, "criterion": "Qa=1333&Qo<7391"}]},
+    {"message": 14978, "choices": []}
   ],
   "why": "Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids. Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids."
 },
@@ -152102,14 +152060,98 @@
   "map": 112204547,
   "opening": 15046,
   "lines": [
-    {"message": 15046, "choices": [{"reply": 17658, "startsQuest": 1328, "criterion": "PL>99&Sc=703&Qf=1327&Qa!1328&Qf!1328", "params": [[34, 1328]]}, {"reply": 17686, "quest": 1327, "criterion": "Qa=1327&Qo>7490&Qo<7489&Ps=1", "next": 15063}, {"reply": 17675, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15054}]},
+    {"message": 15046, "choices": [{"reply": 17667, "startsQuest": 1329, "next": 15049, "criterion": "Qf=612&Qf=613&Qf=614&Qf=619&Qf=620&Qf=621&Qf=622&Qf=623&Qf=624&Qf=625&Qf=626&Qf=649&Qf=650&Qf=651&Qf=652&Qf=653&Qf=655&Qf=919&Qf=1309&Qf=1330&Qf=1325&Qf=1310&Qf=1333&Qf=1334&Qf=1317&Qf=1318&Qf=1326&Qf=1327&(Qf=710|Qf=711|Qf=1316)&Qa!1329&Qf!1329", "params": [[34, 1329]]}, {"reply": 17666, "next": 15050, "criterion": "Qa=1329"}, {"reply": 17658, "startsQuest": 1328, "criterion": "PL>99&Sc=703&Qf=1327&Qa!1328&Qf!1328", "params": [[34, 1328]]}, {"reply": 17686, "quest": 1327, "criterion": "Qa=1327&Qo>7490&Qo<7489&Ps=1", "next": 15063}, {"reply": 17675, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15054}]},
     {"message": 15063, "choices": [{"reply": 17685, "quest": 1327, "criterion": "Qa=1327&Qo>7490&Qo<7489", "completes": 7489, "gives": 14243, "params": [[30, 7489]]}]},
     {"message": 15054, "choices": [{"reply": 17674, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15055}]},
     {"message": 15055, "choices": [{"reply": 17673, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15056}]},
     {"message": 15056, "choices": [{"reply": 17672, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15057}]},
     {"message": 15057, "choices": [{"reply": 17671, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15058}]},
     {"message": 15058, "choices": [{"reply": 17670, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15059}]},
-    {"message": 15059, "choices": [{"reply": 17669, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17679, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17682, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}]}
+    {"message": 15059, "choices": [{"reply": 17669, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17679, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17682, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}]},
+    {"message": 15049, "choices": [{"reply": 17666, "next": 15050, "criterion": "Qa=1329"}]},
+    {"message": 15050, "choices": [{"reply": 17665, "next": 15051, "criterion": "Qa=1329"}]},
+    {"message": 15051, "choices": [{"reply": 17664, "next": 15052, "criterion": "Qa=1329"}]},
+    {"message": 15052, "choices": [{"reply": 17663, "next": 15053, "criterion": "Qa=1329"}]},
+    {"message": 15053, "choices": [{"reply": 17662, "quest": 1329, "criterion": "Qa=1329", "completes": 7390, "params": [[30, 7390]]}]}
+  ]
+},
+    {
+  "npc": 1590,
+  "map": 91753989,
+  "opening": 11932,
+  "openings": [
+    {"quest": 1745, "objective": 11121, "message": 24058},
+    {"quest": 1745, "objective": 11113, "message": 24064},
+    {"quest": 1745, "objective": 11112, "message": 24062},
+    {"quest": 1745, "message": 24058}
+  ],
+  "lines": [
+    {"message": 11932, "choices": [{"reply": 17578, "quest": 1333, "criterion": "Qa=1333&Qo<7391", "next": 14980}, {"reply": 13517, "next": 12023}, {"reply": 29571, "next": 24620, "quest": 1769, "beforeObjective": 11351, "criterion": "Qo>11318&Qo>11319&Qo>11320&Qo>11321"}, {"reply": 21804, "next": 18193, "quest": 1521, "beforeObjective": 8652}, {"reply": 13518}, {"reply": 28568, "quest": 1736, "next": 23772, "afterObjective": 11039, "beforeObjective": 11040}, {"reply": 43562, "next": 34588, "criterion": "Qa=2064&Qo>14882&Qo<14884"}, {"reply": 17034, "next": 14560, "quest": 1317, "afterObjective": 7190, "beforeObjective": 7192}, {"reply": 22951, "next": 19255, "quest": 1592, "beforeObjective": 9145, "completes": 9145, "params": [[30, 9145]], "gives": 15871}, {"reply": 51162, "next": 39304, "quest": 2120, "afterObjective": 15905, "beforeObjective": 15907}]},
+    {"message": 12023, "choices": [{"reply": 13518}]},
+    {"message": 24620, "choices": [{"reply": 29572, "next": 24621}]},
+    {"message": 24621, "choices": [{"reply": 29573, "next": 24622}]},
+    {"message": 24622, "choices": [{"reply": 29592, "next": 24977}]},
+    {"message": 24977, "choices": [{"reply": 29960, "quest": 1769, "completes": 11351, "params": [[30, 11351]]}]},
+    {"message": 18193, "choices": [{"reply": 21803, "next": 18194}]},
+    {"message": 18194, "choices": [{"reply": 21802, "quest": 1521, "completes": 8652, "params": [[30, 8652]]}]},
+    {"message": 23772, "choices": [{"reply": 28567, "quest": 1736, "next": 23773}]},
+    {"message": 23773, "choices": [{"reply": 28566, "quest": 1736, "next": 23774}]},
+    {"message": 23774, "choices": [{"reply": 28565, "quest": 1736, "completes": 11040, "params": [[30, 11040]], "afterObjective": 11039, "beforeObjective": 11040}]},
+    {"message": 24058, "choices": [{"reply": 28951, "quest": 1745, "next": 24059, "beforeObjective": 11111, "holds": 17969}, {"reply": 28958, "quest": 1745, "next": 24065, "afterObjective": 11121, "beforeObjective": 11122, "holds": 18027}]},
+    {"message": 24059, "choices": [{"reply": 28949, "quest": 1745, "next": 24060}]},
+    {"message": 24060, "choices": [{"reply": 28948, "quest": 1745, "next": 24061}]},
+    {"message": 24061, "choices": [{"reply": 28947, "quest": 1745, "completes": 11111, "params": [[30, 11111]]}]},
+    {"message": 24062, "choices": [{"reply": 28955, "quest": 1745, "next": 24063, "afterObjective": 11112, "beforeObjective": 11113}]},
+    {"message": 24063, "choices": [{"reply": 28953, "quest": 1745, "next": 24064}]},
+    {"message": 24064, "choices": [{"reply": 28952, "quest": 1745, "afterObjective": 11112, "beforeObjective": 11113, "completes": 11113, "params": [[30, 11113]]}]},
+    {"message": 24065, "choices": [{"reply": 28957, "quest": 1745, "next": 24066, "completes": 11122, "params": [[30, 11122]]}]},
+    {"message": 24066, "choices": []},
+    {"message": 34588, "choices": [{"reply": 43561, "next": 34589}]},
+    {"message": 34589, "choices": [{"reply": 43560, "next": 34590}]},
+    {"message": 34590, "choices": [{"reply": 43559, "next": 34591}]},
+    {"message": 34591, "choices": [{"reply": 43558, "next": 34592}]},
+    {"message": 34592, "choices": [{"reply": 43557, "next": 34593}]},
+    {"message": 34593, "choices": [{"reply": 43556, "quest": 2064, "completes": 14884, "params": [[30, 14884]]}]},
+    {"message": 14560, "choices": [{"reply": 17033, "next": 14561, "quest": 1317}]},
+    {"message": 14561, "choices": [{"reply": 17032, "next": 14562, "quest": 1317, "gives": 14018}]},
+    {"message": 14562, "choices": [{"reply": 17031, "quest": 1317}]},
+    {"message": 19255, "choices": []},
+    {"message": 39304, "choices": [{"reply": 51161, "next": 39305}]},
+    {"message": 39305, "choices": [{"reply": 51160, "next": 39306}]},
+    {"message": 39306, "choices": [{"reply": 51159, "next": 39307}]},
+    {"message": 39307, "choices": [{"reply": 51158, "next": 39308}]},
+    {"message": 39308, "choices": [{"reply": 51157, "next": 39309}]},
+    {"message": 39309, "choices": [{"reply": 51156}]},
+    {"message": 14980, "choices": [{"reply": 17577, "quest": 1333, "criterion": "Qa=1333&Qo<7391", "next": 14981}]},
+    {"message": 14981, "choices": [{"reply": 17576, "quest": 1333, "criterion": "Qa=1333&Qo<7391", "next": 14982}]},
+    {"message": 14982, "choices": [{"reply": 17575, "quest": 1333, "criterion": "Qa=1333&Qo<7391"}]}
+  ],
+  "why": "Doctor Bu, archivist of Sufokia [20,25]: doctor in literature and more (11932), «Seguir escuchando», time fascinates him (12023), «Hasta luego». «Lo que el tiempo se llevó» (1769) as the screenshots of Dofus pour les noobs, «Au temps l'emportent les landes» show it, once the four skeletons are searched: «¿Puedes fechar los objetos…?» (24620), «Impacientarte» (24621), «¿Puedes describir los objetos?», the chain of 636, the ball of 436, the abacus of 536, the score nobody can date (24622), «Explicarle el problema de Juan Luis Erra y de los baglitchs», several epochs a hundred years apart (24977), «Gracias por la información. Voy a ir a ver a Juan Luis.» (11351). «Le livre des Taures», Sufokia's library [20,25] («Parlez cette fois-ci au Docteur Hou ... vous apprend que vous n'êtes pas le seul sur sa piste»): 21804, 18193, 21803, 18194, and «Adiós» (21802) is objective 8652. Doctor Bu, «Su nombre es Ninguno» (1736): the book «Veinte mil lenguas de viaje submarino» was already borrowed, the author is Julio Never (11040). Doctor Hou (1590), «Celle qui glougloutait dans les ténèbres» (1745, Dofus pour les noobs): the soggy book (28951, 24059-24061, 11111), whether Lavacroft's tales are true and Justine's house (28955, 24062-24064, 11113), the abominable statuette (28958, 28957, 11122). 2064 (Sera mejor antes): Bu's opinion on time travel, the diving suit and the cronoxygen to brew from time-elementals' leftovers (34588-34593). Reply order INFERRED from the message ids (Dofus pour les noobs gives the story, not the replies). Docteur Hou (7191); the Frozen Watch 14018 comes with 17032. Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116). Doctor Bu (1590) (Dofus pour les noobs, «Retour vers le présent»): 22951 puts him in the picture, he lends the sonic screwdriver (15871, 19255, 9145). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph). Doctor Bu (1590) (Dofus pour les noobs, «Retour vers le présent»): 22951 puts him in the picture, he lends the sonic screwdriver (15871, 19255, 9145). Reply wiring INFERRED from the DPLN order and the order of the client's message and reply ids (the client holds no dialogue graph). 2120: «Saludar al doctor y pedirle su ayuda.» (51162) and the replies 51161-51156 (39304-39309): the chronomagic helmet, the Selotrope document, the new ink, Librúho and the Xelor envoy; INFERRED reply order."
+},
+    {
+  "npc": 2059,
+  "map": 112592134,
+  "opening": 14996,
+  "lines": [
+    {"message": 14996, "choices": [{"reply": 17595, "quest": 1333, "criterion": "Qa=1333&Qo>7424&Qo<7425"}]}
+  ]
+},
+    {
+  "npc": 2060,
+  "map": 112461068,
+  "opening": 14997,
+  "lines": [
+    {"message": 14997, "choices": [{"reply": 17597, "quest": 1333, "criterion": "Qa=1333&Qo>7426&Qo<7427", "next": 14998}]},
+    {"message": 14998, "choices": [{"reply": 17596, "quest": 1333, "criterion": "Qa=1333&Qo>7426&Qo<7427"}]}
+  ]
+},
+    {
+  "npc": 2061,
+  "map": 112461062,
+  "opening": 14999,
+  "lines": [
+    {"message": 14999, "choices": [{"reply": 17599, "quest": 1333, "criterion": "Qa=1333&Qo>7428&Qo<7429", "next": 15000}]},
+    {"message": 15000, "choices": [{"reply": 17598, "quest": 1333, "criterion": "Qa=1333&Qo>7428&Qo<7429"}]}
   ]
 }
   ]

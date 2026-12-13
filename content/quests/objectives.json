@@ -20892,6 +20892,23 @@
     {"quest": 1328, "objective": 7493, "kind": "reply", "afterObjectives": [7492], "map": 54535191, "npc": 1237, "replies": [17771], "requires": [{"item": 14250, "count": 1}], "spends": true},
     {"quest": 1328, "objective": 7494, "kind": "objectives", "afterObjectives": [7493], "criterion": "(Ps=1&Qo>7495)|(Ps=0&Qo>7496)", "anyOrder": true},
     {"quest": 1328, "objective": 7495, "kind": "objectives", "afterObjectives": [7493], "criterion": "(Ps=2&Qo>7494)|(Ps=0&Qo>7496)", "anyOrder": true},
-    {"quest": 1328, "objective": 7496, "kind": "objectives", "afterObjectives": [7493], "criterion": "(Ps=2&Qo>7494)|(Ps=1&Qo>7495)", "anyOrder": true}
+    {"quest": 1328, "objective": 7496, "kind": "objectives", "afterObjectives": [7493], "criterion": "(Ps=2&Qo>7494)|(Ps=1&Qo>7495)", "anyOrder": true},
+    {"quest": 1333, "objective": 7391, "kind": "reply", "afterObjectives": [], "map": 91753989, "npc": 1590, "replies": [17575]},
+    {"quest": 1333, "objective": 7418, "kind": "enter", "afterObjectives": [7391], "map": 99090955},
+    {"quest": 1333, "objective": 7419, "kind": "reply", "afterObjectives": [7418], "map": 99094027, "npc": 646, "replies": [17583]},
+    {"quest": 1333, "objective": 7420, "kind": "reply", "afterObjectives": [7419], "map": 99094027, "npc": 646, "replies": [17589], "spends": true, "requires": [{"item": 14236, "count": 1}, {"item": 14237, "count": 12}, {"item": 14238, "count": 2}], "gives": [{"item": 14239, "count": 1}]},
+    {"quest": 1333, "objective": 7421, "kind": "objectives", "afterObjectives": [7420], "criterion": "Qo>7420"},
+    {"quest": 1333, "objective": 7422, "kind": "objectives", "afterObjectives": [7421], "criterion": "Qo>7421"},
+    {"quest": 1333, "objective": 7498, "kind": "enter", "afterObjectives": [7422], "map": 112460037, "anyOrder": true},
+    {"quest": 1333, "objective": 7423, "kind": "click", "afterObjectives": [7498], "anyOrder": true, "elements": [{"map": 112460037, "element": 480683}], "stayOnMap": true, "requires": [{"item": 14239, "count": 1}], "spends": true},
+    {"quest": 1333, "objective": 7424, "kind": "enter", "afterObjectives": [7423], "map": 112592134},
+    {"quest": 1333, "objective": 7425, "kind": "beat", "afterObjectives": [7424], "monster": 3434, "fightMaps": [112592134]},
+    {"quest": 1333, "objective": 7426, "kind": "enter", "afterObjectives": [7425], "map": 112461068},
+    {"quest": 1333, "objective": 7427, "kind": "beat", "afterObjectives": [7426], "monster": 3435, "fightMaps": [112461068]},
+    {"quest": 1333, "objective": 7428, "kind": "enter", "afterObjectives": [7427], "map": 112461062},
+    {"quest": 1333, "objective": 7429, "kind": "beat", "afterObjectives": [7428], "monster": 3436, "fightMaps": [112461062]},
+    {"quest": 1333, "objective": 7430, "kind": "click", "afterObjectives": [7429], "elements": [{"map": 112460037, "element": 480683}], "stayOnMap": true},
+    {"quest": 1333, "objective": 7431, "kind": "reply", "afterObjectives": [7430], "map": 111286022, "npc": 2025, "replies": [17573]},
+    {"quest": 1329, "objective": 7390, "kind": "reply", "afterObjectives": [], "map": 112204547, "npc": 2051, "replies": [17662]}
   ]
 }

@@ -12586,14 +12586,7 @@
       "criterion": "Qa=1600&Qo>9203&Qo<9206",
       "why": "Florin (2650) at the present's [2,2] after the fight (9205, Dofus pour les noobs, «Les visiteurs du futur»). INFERRED cell."
     },
-    {
-      "map": 99094027,
-      "npc": 646,
-      "cell": 298,
-      "orientation": 3,
-      "criterion": "Qa=1585",
-      "why": "Henual, the Time Watcher, in his clock room of the Amakna time building [2,1] (Dofus pour les noobs, «De fil en aiguille»). INFERRED cell and criterion; the two tile rooms before it are not wired (see the quest result)."
-    },
+    {"map": 99094027, "npc": 646, "cell": 298, "orientation": 3, "criterion": "(Qa=1585)|(Qa=1333&Qo>7418)", "why": "Henual, the Time Watcher, in his clock room of the Amakna time building [2,1] (Dofus pour les noobs, «De fil en aiguille»). INFERRED cell and criterion; the two tile rooms before it are not wired (see the quest result)."},
     {
       "map": 144442368,
       "npc": 2694,
@@ -16052,6 +16045,9 @@
     {"npc": 2013, "map": 111150342, "cell": 313, "orientation": 1, "criterion": "Qa=1326&Qo>7276&Qo<7280", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2024, "map": 108792832, "cell": 288, "orientation": 1, "criterion": "Qa=1326&Qo>7282&Qo<7285", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2052, "map": 112204547, "cell": 259, "orientation": 1, "criterion": "Qa=1327&Qo>7466", "why": "Native quest actor on this map. Exact placement cell inferred."},
-    {"npc": 2051, "map": 112204547, "cell": 285, "orientation": 1, "criterion": "(Qa=1327&Qo>7466)|Qf=1327", "why": "Native quest actor on this map. Exact placement cell inferred."}
+    {"npc": 2051, "map": 112204547, "cell": 285, "orientation": 1, "criterion": "(Qa=1327&Qo>7466)|Qf=1327", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2059, "map": 112592134, "cell": 344, "orientation": 1, "criterion": "Qa=1333&Qo>7423&Qo<7425", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2060, "map": 112461068, "cell": 300, "orientation": 1, "criterion": "Qa=1333&Qo>7425&Qo<7427", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2061, "map": 112461062, "cell": 343, "orientation": 1, "criterion": "Qa=1333&Qo>7427&Qo<7429", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }

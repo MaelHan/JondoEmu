@@ -5089,6 +5089,9 @@
     {"npc": 2027, "map": 54172489, "reply": 17206, "solo": true, "criterion": "Qa=1318&Qo<7264&Qo>7262", "marks": -13187264, "monsters": [{"monster": 3422, "grade": 0}]},
     {"npc": 2067, "map": 108004876, "reply": 17652, "criterion": "Qa=1323&Qo>7482&Qo<7483", "monsters": [{"monster": 3437, "grade": 0}, {"monster": 3438, "grade": 0}]},
     {"npc": 2034, "map": 112592142, "reply": 17847, "criterion": "Qa=1324&Qo>7510&Qo<7511", "monsters": [{"monster": 3440, "grade": 0}, {"monster": 3414, "grade": 0}, {"monster": 3414, "grade": 0}]},
-    {"map": 111150348, "element": 480583, "criterion": "Qa=1326&Qo>7282&Qo<7283&PO!14034", "monsters": [{"monster": 3424, "grade": 0}]}
+    {"map": 111150348, "element": 480583, "criterion": "Qa=1326&Qo>7282&Qo<7283&PO!14034", "monsters": [{"monster": 3424, "grade": 0}]},
+    {"npc": 2059, "map": 112592134, "reply": 17595, "criterion": "Qa=1333&Qo>7424&Qo<7425", "monsters": [{"monster": 3434, "grade": 0}]},
+    {"npc": 2060, "map": 112461068, "reply": 17596, "criterion": "Qa=1333&Qo>7426&Qo<7427", "monsters": [{"monster": 3435, "grade": 0}]},
+    {"npc": 2061, "map": 112461062, "reply": 17598, "criterion": "Qa=1333&Qo>7428&Qo<7429", "monsters": [{"monster": 3436, "grade": 0}]}
   ]
 }
