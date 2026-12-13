@@ -4,15 +4,20 @@ using Jondo.Unity.Server.Managers;
 namespace Jondo.Unity.Server.Network;
 
 /// <summary>The account's selection-screen characters, resolved before serialization.</summary>
-internal sealed class CharacterListMessages(Func<DbCharacter, EntityLook> look)
+internal sealed class CharacterListMessages(Func<DbCharacter, EntityLook> look,
+    Func<DbCharacter, CharacterRemodelingInformation?>? remodel = null)
 {
-    internal static CharacterListMessages Live { get; } = new(character => CharacterLookBuilder.SemanticLook(character));
+    internal static CharacterListMessages Live { get; } = new(character => CharacterLookBuilder.SemanticLook(character),
+        CharacterRemodel.SelectionFor);
 
     internal CharacterListEvent Snapshot(IReadOnlyList<DbCharacter> characters)
         => new(ConnectionProtocol.MostRecentFirst(characters).Select(Character).ToArray());
 
     private Character Character(DbCharacter character)
     {
+        if (remodel?.Invoke(character) is { } pending)
+            return new(character.Id, new CharacterComplementCaseCharacterRemodelingInformation(
+                pending with { Colors = pending.Colors.ToArray() }));
         var gender = character.Sex switch
         {
             0 => Gender.Male,

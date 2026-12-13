@@ -178,6 +178,9 @@ public sealed record CharacterSelectionEventCaseError(CharacterSelectionError Va
 
 public sealed record CharacterSelectionRequest(long CharacterId) : GameRequest;
 
+/// <summary>The native selection screen returns the character's purchased remodel before entering the world.</summary>
+public sealed record CharacterSelectionWithRemodelRequest(Character Character, long CharacterId) : GameRequest;
+
 public sealed record CharacterSelectionSuccess(Character Character);
 
 public enum CharacterState { NotConnected, InRolePlay, InFight, UnknownState }

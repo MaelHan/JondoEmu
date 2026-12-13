@@ -3423,6 +3423,18 @@
       "defaultOneofs": {},
       "kind": "event"
     },
+    "kvj": {
+      "name": "CharacterSelectionWithRemodelRequest",
+      "fields": {
+        "fzjq": "Character",
+        "fzjr": "CharacterId"
+      },
+      "oneofs": {},
+      "ignoredStableMembers": [],
+      "defaultOnAbsence": [],
+      "defaultOneofs": {},
+      "kind": "request"
+    },
     "kvl": {
       "name": "CharacterFirstSelectionRequest",
       "fields": {

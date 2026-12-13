@@ -81,8 +81,22 @@ server {
         limit_except POST { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
     }
+    # The native shop authenticates every request with the player's scoped API key.
+    # This never exposes the administrative or /api/test routes.
+    location = /json/Ankama/v5/Account/GetAccessTokenFromAnkamaApiKey {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/json/Shop/v1/(fr|en|de|es|pt)/shops/DOFUS_UNITY_INGAME/ {
+        limit_except GET POST PUT PATCH OPTIONS { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/json/Ankama/v5/Money/(OgrinsAccount|OgrinsAmount)$ {
+        limit_except GET { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
     # Explicit regex deny comes after the allowed regex locations.
-    location ~ ^/(api|json/Ankama)/ { return 404; }
+    location ~ ^/(api|json/(Ankama|Shop))/ { return 404; }
     location ~ /\. { deny all; }
     location / { try_files $uri $uri/ =404; }
 }
