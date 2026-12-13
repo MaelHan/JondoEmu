@@ -5087,6 +5087,7 @@
     {"map": 64228352, "arena": 64228356, "element": 458473, "type": -1, "solo": false, "criterion": "Qa=609&Qo<4212", "monsters": [{"monster": 2979, "grade": 0}], "why": "Starts the cave encounter on its existing interactive. Loot comes from the monster template."},
     {"npc": 1405, "map": 62132994, "reply": 8699, "solo": true, "criterion": "Qa=598&Qo>4458&Qo<5244", "marks": -5985244, "monsters": [{"monster": 8241, "grade": 0}, {"monster": 8241, "grade": 0}, {"monster": 8241, "grade": 0}], "winItems": [12077]},
     {"npc": 2027, "map": 54172489, "reply": 17206, "solo": true, "criterion": "Qa=1318&Qo<7264&Qo>7262", "marks": -13187264, "monsters": [{"monster": 3422, "grade": 0}]},
-    {"npc": 2067, "map": 108004876, "reply": 17652, "criterion": "Qa=1323&Qo>7482&Qo<7483", "monsters": [{"monster": 3437, "grade": 0}, {"monster": 3438, "grade": 0}]}
+    {"npc": 2067, "map": 108004876, "reply": 17652, "criterion": "Qa=1323&Qo>7482&Qo<7483", "monsters": [{"monster": 3437, "grade": 0}, {"monster": 3438, "grade": 0}]},
+    {"npc": 2034, "map": 112592142, "reply": 17847, "criterion": "Qa=1324&Qo>7510&Qo<7511", "monsters": [{"monster": 3440, "grade": 0}, {"monster": 3414, "grade": 0}, {"monster": 3414, "grade": 0}]}
   ]
 }
