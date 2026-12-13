@@ -3209,6 +3209,7 @@
     {"map": 64229376, "element": 504336, "cell": 225, "gfx": 3507, "type": -1, "skill": 114, "toMap": 60032001, "toCell": 220, "why": "The native left exit returns one walkable cell from the cave entrance."},
     {"map": 54166339, "element": 458577, "cell": 122, "gfx": 23876, "toMap": 64230400, "toCell": 282, "criterion": "Qa=611|(Pj>2,199|Pj>11,199|Pj>13,199|Pj>15,199|Pj>16,199|Pj>24,199|Pj>26,199|Pj>27,199|Pj>28,199|Pj>36,199|Pj>41,199|Pj>44,199|Pj>48,199|Pj>60,199|Pj>62,199|Pj>63,199|Pj>64,199|Pj>65,199|Pj>74,199|Pj>75,199|Pj>78,199|Pj>79,199)", "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
     {"map": 64230400, "element": 504333, "cell": 196, "gfx": 3507, "toMap": 54166339, "toCell": 136, "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
-    {"map": 56890883, "element": 504265, "cell": 405, "gfx": 3507, "type": -1, "skill": 114, "toMap": 57279745, "toCell": 282, "criterion": "Qa=596&(SH>19|SH<8)"}
+    {"map": 56890883, "element": 504265, "cell": 405, "gfx": 3507, "type": -1, "skill": 114, "toMap": 57279745, "toCell": 282, "criterion": "Qa=596&(SH>19|SH<8)"},
+    {"map": 111284486, "element": 480582, "cell": 268, "gfx": 40912, "type": -1, "skill": 184, "toMap": 111286022, "toCell": 430, "criterion": "POE14030,1"}
   ]
 }
