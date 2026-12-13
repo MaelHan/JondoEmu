@@ -69,10 +69,14 @@ namespace Jondo.Unity.Tests.Social
                     long other = Give(character, SexPotion);
                     var secondUse = new ObjectUseRequest(checked((int)other));
                     Assert.False(GameEntryDispatch.IsAllowed(pipe.Session, secondUse));
-                    Assert.Equal(GameEntryResult.Close,
-                        await GameNodeProxy.DispatchTypedAsync(pipe.Session, new(secondUse, 0), entry));
+                    // Recognized forbidden gameplay is Handled as a no-op, without invoking item use.
+                    await pipe.DispatchAsync(secondUse, entry);
+                    Equipment.LoadFrom(character);
+                    Assert.Equal(1, Equipment.ByUid(other)!.Quantity);
+                    Assert.Null(Equipment.ByUid(potion));
+                    Assert.Equal(CharacterRemodel.Change.Name, CharacterRemodel.PendingOf(character));
+                    Assert.False(pipe.Session.IsInWorld);
                     Assert.False(CharacterRemodel.RequestAndSpend(Account, character, other, SexPotion, CharacterRemodel.Change.Sex));
-                    Assert.NotNull(Equipment.ByUid(other));
                     Assert.False(CharacterSelectionHandler.SelectCharacter(character, Account));
 
                     // The selection payload grants only the name field, never an in-world suggestion popup.
