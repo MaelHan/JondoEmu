@@ -4172,6 +4172,19 @@
     {"file":"quests/objectives.json","_list":"bindings","quest":609,"objective":4214,"kind":"reply"},
     {"file":"quests/objectives.json","_list":"bindings","quest":609,"objective":4215,"kind":"reply"}
   ],
+  "610": [
+    {"file":"interactives/floor_passages.json","_list":"passages","map":60032001,"cell":221,"toMap":64229376,"toCell":226},
+    {"file":"interactives/teleports.json","_list":"passages","map":64229376,"element":504336,"toMap":60032001,"toCell":220},
+    {"file":"maps/gates.json","_list":"gates","map":64229376,"marks":-61001,"outside":282},
+    {"file":"maps/cells.json","_list":"cells","map":64229376,"cell":281},
+    {"file":"quests/objectives.json","_list":"bindings","quest":610,"objective":4314,"kind":"enter","map":64229376},
+    {"file":"quests/objectives.json","_list":"bindings","quest":610,"objective":4216,"kind":"click"},
+    {"file":"npcs/dialogues.json","npc":1381,"map":54532127,"line":10417,"reply":11411},
+    {"file":"npcs/dialogues.json","npc":1381,"map":54532127,"line":10422,"reply":11410,"quest":610},
+    {"file":"quests/objectives.json","_list":"bindings","quest":610,"objective":4217,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":610,"objective":4218,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":610,"objective":4219,"kind":"reply"}
+  ],
   "612": [
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"opening":48626},
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"line":48637,"reply":64753},

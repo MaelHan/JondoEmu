@@ -20698,6 +20698,11 @@
     {"quest": 609, "objective": 4313, "kind": "enter", "map": 64228352},
     {"quest": 609, "objective": 4213, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11411], "afterObjectives": [4212], "requires": [{"item": 11876, "count": 1}]},
     {"quest": 609, "objective": 4214, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11409], "afterObjectives": [4213], "spends": true, "requires": [{"item": 11876, "count": 1}, {"item": 11196, "count": 25}]},
-    {"quest": 609, "objective": 4215, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11409], "afterObjectives": [4214]}
+    {"quest": 609, "objective": 4215, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11409], "afterObjectives": [4214]},
+    {"quest": 610, "objective": 4314, "kind": "enter", "map": 64229376},
+    {"quest": 610, "objective": 4217, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11411], "afterObjectives": [4216], "requires": [{"item": 11876, "count": 1}]},
+    {"quest": 610, "objective": 4218, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11410], "afterObjectives": [4217], "spends": true, "requires": [{"item": 11876, "count": 1}, {"item": 11196, "count": 25}]},
+    {"quest": 610, "objective": 4219, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11410], "afterObjectives": [4218]},
+    {"quest": 610, "objective": 4216, "kind": "click", "afterObjectives": [4314], "elements": [{"map": 64229376, "element": 458476}], "stayOnMap": true, "criterion": "Qa=610&Qo<4216&Ue=-61001", "gives": [{"item": 11876, "count": 1}], "why": "The skeleton beyond the opened gate yields one box for the active quest."}
   ]
 }

@@ -573,6 +573,7 @@
       "toMap": 168165888,
       "toCell": 261,
       "why": "«Et l'emmental ?» (676,Dofus pour les noobs (Et l'emmental ?)): «Cellule de sortie»: the lower ledge's exit cell leads back up to the red cell 261. INFERRED: the cell (two to the right of the X cell 481 in the guide's screenshot) and the landing."
-    }
+    },
+    {"map": 60032001, "cell": 221, "toMap": 64229376, "toCell": 226, "criterion": "Qa=610|Qf=610", "why": "The native floor entrance beside the existing exit landing, replayed with the quest active."}
   ]
 }

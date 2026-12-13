@@ -3205,6 +3205,7 @@
     {"map": 56890883, "element": 458468, "cell": 273, "gfx": 22516, "toMap": 64227328, "toCell": 235, "criterion": "Qa=608|Qf=608", "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
     {"map": 64227328, "element": 458467, "cell": 223, "gfx": 11036, "toMap": 56890883, "toCell": 286, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
     {"map": 56888832, "element": 458470, "cell": 305, "gfx": 22449, "toMap": 64228352, "toCell": 472, "criterion": "Qa=609|Qf=609", "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
-    {"map": 64228352, "element": 504335, "cell": 486, "gfx": 3507, "toMap": 56888832, "toCell": 303, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."}
+    {"map": 64228352, "element": 504335, "cell": 486, "gfx": 3507, "toMap": 56888832, "toCell": 303, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 64229376, "element": 504336, "cell": 225, "gfx": 3507, "type": -1, "skill": 114, "toMap": 60032001, "toCell": 220, "why": "The native left exit returns one walkable cell from the cave entrance."}
   ]
 }
