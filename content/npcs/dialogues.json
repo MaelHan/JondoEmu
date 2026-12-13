@@ -150701,14 +150701,18 @@
   "map": 108922368,
   "opening": null,
   "lines": [
-    {"message": null, "choices": [{"reply": 38773, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32029}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294", "next": 32031}]},
-    {"message": 32029, "choices": [{"reply": 38775, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32030}]},
+    {"message": null, "choices": [{"reply": 17448, "next": 14885, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}, {"reply": 17478, "quest": 1322, "completes": 7417, "params": [[30, 7417]], "criterion": "Qa=1322&Qo<7417&Qo>7416"}, {"reply": 38773, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32029}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294", "next": 32031}]},
+    {"message": 32029, "choices": [{"reply": 38775, "criterion": "Qa=2019&Qo<14294&Qo>14293", "next": 32030}, {"reply": 17448, "next": 14885, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}, {"reply": 17478, "quest": 1322, "completes": 7417, "params": [[30, 7417]], "criterion": "Qa=1322&Qo<7417&Qo>7416"}]},
     {"message": 32030, "choices": [{"reply": 38774, "quest": 2019, "completes": 14294, "params": [[30, 14294]], "criterion": "Qa=2019&Qo<14294&Qo>14293"}, {"reply": 38779, "quest": 2019, "completes": 14295, "params": [[30, 14295]], "criterion": "Qa=2019&Qo<14295&Qo>14294&PO>19936,7", "next": 32031}]},
     {"message": 32031, "choices": [{"reply": 38778, "criterion": "Qa=2019&Qo<14296&Qo>14295", "next": 32032}]},
     {"message": 32032, "choices": [{"reply": 38777, "criterion": "Qa=2019&Qo>14295&Qo<14299&PO!19937", "gives": 19937, "next": 32033}]},
-    {"message": 32033, "choices": [{"reply": 38776, "criterion": "Qa=2019&Qo<14296&Qo>14295"}]}
+    {"message": 32033, "choices": [{"reply": 38776, "criterion": "Qa=2019&Qo<14296&Qo>14295"}]},
+    {"message": 14885, "choices": [{"reply": 17447, "next": 14886, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}]},
+    {"message": 14886, "choices": [{"reply": 17446, "startsQuest": 1322, "params": [[34, 1322]], "criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322"}]}
   ],
   "openings": [
+    {"criterion": "PL>179&Qa=1325&Sc=703&Qa!1322&Qf!1322", "message": 32029},
+    {"criterion": "Qa=1322&Qo<7417&Qo>7416", "message": 32029},
     {"criterion": "Qa=2019&Qo<14295&Qo>14294&PO>19936,7", "message": 32030},
     {"criterion": "Qa=2019&Qo>14295&Qo<14299&PO!19937", "message": 32032}
   ]
@@ -151256,12 +151260,13 @@
   "map": 108791296,
   "opening": 14488,
   "lines": [
-    {"message": 14488, "choices": [{"reply": 17263, "next": 14744, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1320&Qf!1320"}, {"reply": 17292, "quest": 1320, "completes": 7298, "params": [[30, 7298]], "criterion": "Qa=1320&Qo<7298&Qo>7297", "next": 14769}, {"reply": 17263, "next": 14744, "startsQuest": 1320, "params": [[34, 1320]], "criterion": "Qa=1325&Qa!1320&Qf!1320"}, {"reply": 16936, "next": 14491, "criterion": "Qa=1299&PO>14150,0"}]},
+    {"message": 14488, "choices": [{"reply": 17452, "quest": 1322, "completes": 7405, "params": [[30, 7405]], "criterion": "Qa=1322&Qo<7405&Qo>7404", "gives": 14216, "next": 14891}, {"reply": 17263, "next": 14744, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1320&Qf!1320"}, {"reply": 17292, "quest": 1320, "completes": 7298, "params": [[30, 7298]], "criterion": "Qa=1320&Qo<7298&Qo>7297", "next": 14769}, {"reply": 17263, "next": 14744, "startsQuest": 1320, "params": [[34, 1320]], "criterion": "Qa=1325&Qa!1320&Qf!1320"}, {"reply": 16936, "next": 14491, "criterion": "Qa=1299&PO>14150,0"}]},
     {"message": 14744, "choices": [{"reply": 17262, "startsQuest": 1320, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1320&Qf!1320", "params": [[34, 1320]]}]},
     {"message": 14491, "choices": [{"reply": 16935, "next": 14492}]},
     {"message": 14492, "choices": [{"reply": 16934, "next": 14493, "quest": 1299}]},
     {"message": 14493, "choices": []},
-    {"message": 14769, "choices": []}
+    {"message": 14769, "choices": []},
+    {"message": 14891, "choices": []}
   ],
   "why": "Karla Shnikoff (Karla Shnikoff): 1299 hand-over 16936 -> 14491 -> 16935 -> 14492 -> 16934 -> 14493 (Dofus pour les noobs 'Passer du Cocalane'). 17263 -> 14744 keeps quest 1320 (her catalogue step dialog) startable once a tree exists. INFERRED reply order. Karla Shnikoff (Karla Shnikoff): 1299 hand-over 16936 -> 14491 -> 16935 -> 14492 -> 16934 -> 14493 (Dofus pour les noobs 'Passer du Cocalane'). 17263 -> 14744 keeps quest 1320 (her catalogue step dialog) startable once a tree exists. INFERRED reply order."
 },
@@ -151296,6 +151301,65 @@
   "opening": 14767,
   "lines": [
     {"message": 14767, "choices": [{"reply": 17290, "criterion": "Qa=1320&Qo<7297&Qo>7296"}]}
+  ]
+},
+    {
+  "npc": 2041,
+  "map": 108007948,
+  "opening": 14887,
+  "lines": [
+    {"message": 14887, "choices": [{"reply": 17451, "next": 14888, "criterion": "Qa=1322&Qo<7404"}, {"reply": 17456, "quest": 1322, "completes": 7407, "params": [[30, 7407]], "criterion": "Qa=1322&Qo<7407&Qo>7406", "holds": 14217, "next": 14894}, {"reply": 17460, "quest": 1322, "completes": 7409, "params": [[30, 7409]], "criterion": "Qa=1322&Qo<7409&Qo>7408", "holds": 14217, "next": 14898}]},
+    {"message": 14888, "choices": [{"reply": 17450, "next": 14889, "criterion": "Qa=1322&Qo<7404"}]},
+    {"message": 14889, "choices": [{"reply": 17449, "quest": 1322, "completes": 7404, "params": [[30, 7404]], "criterion": "Qa=1322&Qo<7404", "next": 14890}]},
+    {"message": 14898, "choices": [{"reply": 17461, "quest": 1322, "completes": 7410, "params": [[30, 7410]], "criterion": "Qa=1322&Qo<7410&Qo>7409"}]},
+    {"message": 14890, "choices": []},
+    {"message": 14894, "choices": []}
+  ],
+  "openings": [
+    {"criterion": "Qa=1322&Qo<7410&Qo>7409", "message": 14898}
+  ]
+},
+    {
+  "npc": 1355,
+  "map": 54167893,
+  "opening": 14895,
+  "lines": [
+    {"message": 14895, "choices": [{"reply": 17458, "next": 14895, "criterion": "Qa=1322&Qo<7408&Qo>7407&Qf=593"}, {"reply": 17457, "quest": 1322, "completes": 7408, "params": [[30, 7408]], "criterion": "Qa=1322&Qo<7408&Qo>7407&Qf=593", "next": 14896}]},
+    {"message": 14896, "choices": []}
+  ]
+},
+    {
+  "npc": 2044,
+  "map": 108007948,
+  "opening": 14899,
+  "lines": [
+    {"message": 14899, "choices": [{"reply": 17463, "next": 14900, "criterion": "Qa=1322&Qo<7411&Qo>7410"}]},
+    {"message": 14900, "choices": [{"reply": 17462, "quest": 1322, "completes": 7411, "params": [[30, 7411]], "criterion": "Qa=1322&Qo<7411&Qo>7410", "gives": 14217}]}
+  ]
+},
+    {
+  "npc": 2043,
+  "map": 163082,
+  "opening": 14901,
+  "lines": [
+    {"message": 14901, "choices": [{"reply": 17471, "next": 14904, "criterion": "Qa=1322&Qo<7412&Qo>7411"}]},
+    {"message": 14904, "choices": [{"reply": 17470, "next": 14905, "criterion": "Qa=1322&Qo<7412&Qo>7411"}]},
+    {"message": 14905, "choices": [{"reply": 17469, "quest": 1322, "completes": 7412, "params": [[30, 7412]], "criterion": "Qa=1322&Qo<7412&Qo>7411", "next": 14906}]},
+    {"message": 14906, "choices": []}
+  ]
+},
+    {
+  "npc": 2043,
+  "map": 108007948,
+  "opening": 14907,
+  "lines": [
+    {"message": 14907, "choices": [{"reply": 17472, "quest": 1322, "completes": 7414, "params": [[30, 7414]], "criterion": "Qa=1322&Qo<7414&Qo>7413", "holds": 14217, "next": 14908}]},
+    {"message": 14908, "choices": [{"reply": 17476, "criterion": "Qa=1322&Qo<7415&Qo>7414"}]},
+    {"message": 14912, "choices": [{"reply": 17477, "quest": 1322, "completes": 7416, "params": [[30, 7416]], "criterion": "Qa=1322&Qo<7416&Qo>7415"}]}
+  ],
+  "openings": [
+    {"criterion": "Qa=1322&Qo<7416&Qo>7415", "message": 14912},
+    {"criterion": "Qa=1322&Qo<7415&Qo>7414", "message": 14908}
   ]
 }
   ]

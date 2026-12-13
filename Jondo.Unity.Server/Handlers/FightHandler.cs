@@ -66,7 +66,8 @@ namespace Jondo.Unity.Server.Handlers
                                                                long loseMapId = 0, int loseCellId = 0,
                                                                Managers.NpcFights.StartCells? startCells = null,
                                                                int loseMarks = 0, int protectedAlly = 0,
-                                                               int surviveUntilRound = 0)
+                                                               int surviveUntilRound = 0,
+                                                               bool invulnerableEnemies = false)
         {
             // In somebody else's dream only its owner starts the fights; a guest joins them.
             if (rules == null && await DreamHandler.GuestMayNotFightAsync(SessionContext.Current)) return;
@@ -241,6 +242,8 @@ namespace Jondo.Unity.Server.Handlers
                     : CasillaDeColocacionSobrante(fight, fight.RedPlacementCells.FirstOrDefault());
 
                 var monster = BuildMonsterFighter(member, monFighterId, monCellId);
+                if (invulnerableEnemies && fight.SurviveUntilRound > 0)
+                    monster.Buffs.PonerEstado(InvulnerableState);
                 inFront.Add(monster);
                 fight.AddMonster(monster);
             }
@@ -11819,6 +11822,9 @@ namespace Jondo.Unity.Server.Handlers
             var board = BoardOf(fight);
             if (fight.SurviveUntilRound > 0 && fight.IsProtectedAlly(monster))
             {
+                // Kasper Erra protects himself before retreating during the exorcism.
+                if (monster.MonsterId == 3433)
+                    await CastAtAsync(stream, fight, monster, 3675, 1, monster.CellId);
                 var escape = Managers.MonsterTactics.Reposition(board, monster, spells, retreat: true);
                 if (escape.Count > 1 && !await MonsterWalkAsync(stream, fight, monster, escape)) return;
                 await EndMonsterTurnAsync(stream, fight);

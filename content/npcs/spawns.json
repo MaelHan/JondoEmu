@@ -16018,6 +16018,12 @@
     {"npc": 2031, "map": 110892036, "cell": 356, "orientation": 1, "criterion": "Qa=1319", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2033, "map": 108797714, "cell": 323, "orientation": 1, "criterion": "Qa=1320&Qo<7288", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2033, "map": 109316098, "cell": 314, "orientation": 1, "criterion": "Qa=1320&Qo<7296&Qo>7289", "why": "Native quest actor on this map. Exact placement cell inferred."},
-    {"npc": 2033, "map": 108794654, "cell": 317, "orientation": 1, "criterion": "Qa=1320&Qo<7297&Qo>7296", "why": "Native quest actor on this map. Exact placement cell inferred."}
+    {"npc": 2033, "map": 108794654, "cell": 317, "orientation": 1, "criterion": "Qa=1320&Qo<7297&Qo>7296", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2041, "map": 108007948, "cell": 321, "orientation": 1, "criterion": "Qa=1322", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2044, "map": 108007948, "cell": 305, "orientation": 1, "criterion": "Qa=1322&Qo>7410", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2043, "map": 163082, "cell": 321, "orientation": 1, "criterion": "Qa=1322&Qo<7412&Qo>7411", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2043, "map": 108007948, "cell": 331, "orientation": 1, "criterion": "Qa=1322&Qo>7412", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"map": 108922368, "npc": 2003, "cell": 370, "remove": true},
+    {"map": 108922368, "npc": 2003, "cell": 311, "orientation": 1, "why": "Clear the interaction hitbox at the castle entrance."}
   ]
 }

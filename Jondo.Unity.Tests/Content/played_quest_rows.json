@@ -6484,6 +6484,11 @@
   {"file":"interactives/teleports.json","_list":"passages","map":54173996,"element":480604,"toMap":111675392},
   {"file":"npcs/dialogues.json","npc":2036,"map":111675392,"line":14874,"reply":17443,"completes":7374}
   ],
+  "1322": [
+  {"file":"npcs/dialogues.json","npc":2003,"map":108922368,"line":14886,"reply":17446,"startsQuest":1322},
+  {"file":"fights/npc_fights.json","_list":"fights","npc":2043,"map":108007948,"reply":17476,"protectedAlly":3433,"surviveUntilRound":11},
+  {"file":"quests/objectives.json","_list":"bindings","quest":1322,"objective":7415,"kind":"beat"}
+  ],
   "1331": [
   {"file":"npcs/dialogues.json","npc":1999,"map":108922368,"line":14809,"reply":17343,"startsQuest":1331},
   {"file":"quests/objectives.json","_list":"bindings","quest":1331,"objective":7393,"kind":"objectives"},
