@@ -20694,6 +20694,10 @@
     {"quest": 608, "objective": 4312, "kind": "enter", "map": 64227328},
     {"quest": 608, "objective": 4209, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11411], "afterObjectives": [4208], "requires": [{"item": 11876, "count": 1}]},
     {"quest": 608, "objective": 4210, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11408], "afterObjectives": [4209], "spends": true, "requires": [{"item": 11876, "count": 1}, {"item": 11196, "count": 25}]},
-    {"quest": 608, "objective": 4211, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11408], "afterObjectives": [4210]}
+    {"quest": 608, "objective": 4211, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11408], "afterObjectives": [4210]},
+    {"quest": 609, "objective": 4313, "kind": "enter", "map": 64228352},
+    {"quest": 609, "objective": 4213, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11411], "afterObjectives": [4212], "requires": [{"item": 11876, "count": 1}]},
+    {"quest": 609, "objective": 4214, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11409], "afterObjectives": [4213], "spends": true, "requires": [{"item": 11876, "count": 1}, {"item": 11196, "count": 25}]},
+    {"quest": 609, "objective": 4215, "kind": "reply", "npc": 1381, "map": 54532127, "replies": [11409], "afterObjectives": [4214]}
   ]
 }
