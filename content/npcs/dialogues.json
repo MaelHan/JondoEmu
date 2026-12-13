@@ -149617,7 +149617,7 @@
     {"criterion": "Qa=1286&Qo>7151&Qo<7152", "message": 14813}
   ],
   "lines": [
-    {"message": 14803, "choices": [{"reply": 17340, "next": 14804, "quest": 583}]},
+    {"message": 14803, "choices": [{"reply": 17336, "teleport": 111674368, "criterion": "Qf=583&Qa=1327&Qo>7459&Qo<7461"}, {"reply": 17340, "next": 14804, "quest": 583}]},
     {"message": 14804, "choices": [{"reply": 17339, "next": 14806, "quest": 583, "completes": 7150, "params": [[30, 7150]]}, {"reply": 17335, "next": 14805}]},
     {"message": 14805, "choices": []},
     {"message": 14806, "choices": [{"reply": 17338, "next": 14807, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}, {"reply": 17337, "next": 14808, "criterion": "Qf=583&Sc=703&Qa!1286&Qf!1286"}]},
@@ -151721,7 +151721,7 @@
     {"criterion": "Qa=1326&Qo>7280&Qo<7281", "message": 14736}
   ],
   "lines": [
-    {"message": 14739, "choices": [{"reply": 17282, "quest": 1326, "criterion": "Qa=1326&Qo>7286&Qo<7299", "next": 14759}, {"reply": 17289, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14762}, {"reply": 17656, "quest": 1323, "criterion": "Qa=1323&Qo>7486&Qo<7487", "completes": 7487, "params": [[30, 7487]], "next": 15044}, {"reply": 17621, "quest": 1323, "criterion": "Qa=1323&Qo>7477&Qo<7478", "next": 15018}, {"reply": 17564, "next": 14739, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323"}, {"reply": 17564, "next": 14969, "startsQuest": 1323, "params": [[34, 1323]], "criterion": "Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Qa!1323&Qf!1323"}, {"reply": 17570, "next": 14975, "startsQuest": 1333, "params": [[34, 1333]], "criterion": "Qf=1326&PL>189&Qa!1333&Qf!1333"}, {"reply": 17412, "next": 14855, "criterion": "Qa=1301&PO>14152,0"}, {"reply": 17563, "startsQuest": 1323, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323", "params": [[34, 1323]]}]},
+    {"message": 14739, "choices": [{"reply": 17494, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459", "next": 14921}, {"reply": 17498, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14925}, {"reply": 17282, "quest": 1326, "criterion": "Qa=1326&Qo>7286&Qo<7299", "next": 14759}, {"reply": 17289, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14762}, {"reply": 17656, "quest": 1323, "criterion": "Qa=1323&Qo>7486&Qo<7487", "completes": 7487, "params": [[30, 7487]], "next": 15044}, {"reply": 17621, "quest": 1323, "criterion": "Qa=1323&Qo>7477&Qo<7478", "next": 15018}, {"reply": 17564, "next": 14739, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323"}, {"reply": 17564, "next": 14969, "startsQuest": 1323, "params": [[34, 1323]], "criterion": "Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Qa!1323&Qf!1323"}, {"reply": 17570, "next": 14975, "startsQuest": 1333, "params": [[34, 1333]], "criterion": "Qf=1326&PL>189&Qa!1333&Qf!1333"}, {"reply": 17412, "next": 14855, "criterion": "Qa=1301&PO>14152,0"}, {"reply": 17563, "startsQuest": 1323, "criterion": "PL>179&Qa=1325&Qf=1319&Qf=1320&Qf=1321&Qf=1322&Qo>7241&Sc=703&Qa!1323&Qf!1323", "params": [[34, 1323]]}]},
     {"message": 14969, "choices": []},
     {"message": 14975, "choices": []},
     {"message": 14855, "choices": [{"reply": 17411, "next": 14856, "quest": 1301}]},
@@ -151737,7 +151737,13 @@
     {"message": 14765, "choices": [{"reply": 17285, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14766}]},
     {"message": 14766, "choices": [{"reply": 17284, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300", "next": 14768}]},
     {"message": 14768, "choices": [{"reply": 17291, "quest": 1326, "criterion": "Qa=1326&Qo>7299&Qo<7300"}]},
-    {"message": 14759, "choices": []}
+    {"message": 14759, "choices": []},
+    {"message": 14921, "choices": [{"reply": 17493, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459", "next": 14922}]},
+    {"message": 14922, "choices": [{"reply": 17492, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459", "next": 14923}]},
+    {"message": 14923, "choices": [{"reply": 17491, "quest": 1327, "criterion": "Qa=1327&Qo>7458&Qo<7459"}]},
+    {"message": 14925, "choices": [{"reply": 17497, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14926}]},
+    {"message": 14926, "choices": [{"reply": 17496, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461", "next": 14927}]},
+    {"message": 14927, "choices": [{"reply": 17495, "quest": 1327, "criterion": "Qa=1327&Qo>7460&Qo<7461"}]}
   ],
   "why": "Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids. Hazieff Taroun: 1301 hand-over, 17412 -> 14855 -> 17411 -> 14856 (Dofus pour les noobs 'Un string de caractere'). 17564/17570 keep 1323/1333 (his catalogue step dialogs 14969/14975) startable. INFERRED reply ids."
 },
@@ -151749,7 +151755,7 @@
     {"criterion": "Qa=1912&Qo>13127", "message": 29327}
   ],
   "lines": [
-    {"message": 14780, "choices": [{"reply": 17319, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14781}, {"reply": 17320, "quest": 1326, "criterion": "Qa=1326&Qo>7318&Qo<7321&PO=14039&PO=14040&PO=14041", "next": 14791}, {"reply": 17567, "quest": 1323, "criterion": "Qa=1323&Qo>7471&Qo<7472", "completes": 7472, "params": [[30, 7472]]}, {"reply": 35179, "quest": 1912, "afterObjective": 13126, "beforeObjective": 13127, "next": 29318}, {"reply": 17538}]},
+    {"message": 14780, "choices": [{"reply": 17328, "next": 14795, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}, {"reply": 17489, "quest": 1327, "criterion": "Qa=1327&Qo>7457&Qo<7458", "next": 14920}, {"reply": 17502, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462", "next": 14928}, {"reply": 17319, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14781}, {"reply": 17320, "quest": 1326, "criterion": "Qa=1326&Qo>7318&Qo<7321&PO=14039&PO=14040&PO=14041", "next": 14791}, {"reply": 17567, "quest": 1323, "criterion": "Qa=1323&Qo>7471&Qo<7472", "completes": 7472, "params": [[30, 7472]]}, {"reply": 35179, "quest": 1912, "afterObjective": 13126, "beforeObjective": 13127, "next": 29318}, {"reply": 17538}]},
     {"message": 29318, "choices": [{"reply": 35178, "quest": 1912, "next": 29319}]},
     {"message": 29319, "choices": [{"reply": 35177, "quest": 1912, "next": 29320}]},
     {"message": 29320, "choices": [{"reply": 35176, "quest": 1912, "next": 29321}]},
@@ -151770,7 +151776,14 @@
     {"message": 14788, "choices": [{"reply": 17311, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14789}]},
     {"message": 14789, "choices": [{"reply": 17310, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318", "next": 14790}]},
     {"message": 14790, "choices": [{"reply": 17309, "quest": 1326, "criterion": "Qa=1326&Qo>7317&Qo<7318"}]},
-    {"message": 14791, "choices": []}
+    {"message": 14791, "choices": []},
+    {"message": 14795, "choices": [{"reply": 17326, "next": 14796, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}]},
+    {"message": 14796, "choices": [{"reply": 17327, "next": 14797, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327"}]},
+    {"message": 14797, "choices": [{"reply": 17325, "startsQuest": 1327, "criterion": "PL>99&Sc=703&Qf=1326&Qa!1327&Qf!1327", "params": [[34, 1327]]}]},
+    {"message": 14920, "choices": [{"reply": 17490, "quest": 1327, "criterion": "Qa=1327&Qo>7457&Qo<7458"}]},
+    {"message": 14928, "choices": [{"reply": 17501, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462", "next": 14929}]},
+    {"message": 14929, "choices": [{"reply": 17500, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462", "next": 14930}]},
+    {"message": 14930, "choices": [{"reply": 17499, "quest": 1327, "criterion": "Qa=1327&Qo>7461&Qo<7462"}]}
   ],
   "why": "«Une voix de crystal» (1912, 13127/13128): Nileza in his laboratory's exit room, «Parler du chant de Kallishindri» (Dofus pour les noobs, «Une voix de crystal»): the name does not ring a bell (29318, 29319), then he remembers the singer of crystals (29320), the crystal she gave him broke (29321), a fan had bound her voice to a stone (29322) and is an old sailor from Sufokia (29323). Second visit: 29327 with the same story again (29325, 29326, the client's duplicated lines). 35171/35173/35180/35182 are «Abandonar el laboratorio para ir a Sufokia». Reply order INFERRED from the message ids (the guide gives the story, not the replies)."
 },
@@ -151906,7 +151919,7 @@
     {"quest": 1317, "objective": 7201, "pending": 7202, "message": 14595}
   ],
   "lines": [
-    {"message": 14591, "choices": [{"reply": 17069, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "teleport": 111673344}, {"reply": 17072, "next": 14593, "quest": 1317, "afterObjective": 7200, "beforeObjective": 7201}, {"reply": 17069, "quest": 1317, "afterObjective": 7202, "beforeObjective": 7203, "teleport": 111673344}]},
+    {"message": 14591, "choices": [{"reply": 17069, "teleport": 111673344, "criterion": "Qa=1327&Qo>7462&Qo<7463"}, {"reply": 17069, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "teleport": 111673344}, {"reply": 17072, "next": 14593, "quest": 1317, "afterObjective": 7200, "beforeObjective": 7201}, {"reply": 17069, "quest": 1317, "afterObjective": 7202, "beforeObjective": 7203, "teleport": 111673344}]},
     {"message": 14593, "choices": [{"reply": 17073, "next": 14595, "quest": 1317, "afterObjective": 7200, "beforeObjective": 7201, "criterion": "PO=14021&PO=13150&PO=14022"}, {"reply": 17071, "quest": 1317}]},
     {"message": 14595, "choices": [{"reply": 17075, "quest": 1317, "afterObjective": 7201, "beforeObjective": 7202}, {"reply": 17076, "quest": 1317}]},
     {"message": 14592, "choices": [{"reply": 17069, "quest": 1317, "afterObjective": 7202, "beforeObjective": 7203, "teleport": 111673344}]}
@@ -151924,7 +151937,7 @@
     {"criterion": "Qa=1909&Qo>13094&Qo<13097&Qf!1913", "message": 29040}
   ],
   "lines": [
-    {"message": 14604, "choices": [{"reply": 17303, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "next": 14773}, {"reply": 34816, "next": 29028, "quest": 1909, "beforeObjective": 13069}, {"reply": 34822, "next": 29030, "quest": 1909, "beforeObjective": 13069}, {"reply": 17087}, {"reply": 34833, "next": 29038, "quest": 1909, "beforeObjective": 13094, "completes": 13094, "params": [[30, 13094]]}, {"reply": 17090, "next": 14605, "quest": 1317, "afterObjective": 7205, "beforeObjective": 7207}]},
+    {"message": 14604, "choices": [{"reply": 17506, "next": 14931, "criterion": "Qa=1327&Qo>7462&Qo<7463&Ue!-13274630"}, {"reply": 17303, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "next": 14773}, {"reply": 34816, "next": 29028, "quest": 1909, "beforeObjective": 13069}, {"reply": 34822, "next": 29030, "quest": 1909, "beforeObjective": 13069}, {"reply": 17087}, {"reply": 34833, "next": 29038, "quest": 1909, "beforeObjective": 13094, "completes": 13094, "params": [[30, 13094]]}, {"reply": 17090, "next": 14605, "quest": 1317, "afterObjective": 7205, "beforeObjective": 7207}]},
     {"message": 29028, "choices": [{"reply": 34815, "next": 29029}]},
     {"message": 29029, "choices": [{"reply": 34821}]},
     {"message": 29030, "choices": [{"reply": 34820, "next": 29031}]},
@@ -151946,9 +151959,132 @@
     {"message": 14773, "choices": [{"reply": 17302, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "next": 14774}]},
     {"message": 14774, "choices": [{"reply": 17301, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "next": 14775}]},
     {"message": 14775, "choices": [{"reply": 17300, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302", "next": 14776}]},
-    {"message": 14776, "choices": [{"reply": 17299, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302"}]}
+    {"message": 14776, "choices": [{"reply": 17299, "quest": 1326, "criterion": "Qa=1326&Qo>7301&Qo<7302"}]},
+    {"message": 14931, "choices": [{"reply": 17505, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14932}]},
+    {"message": 14932, "choices": [{"reply": 17504, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14933}]},
+    {"message": 14933, "choices": [{"reply": 17503, "criterion": "Qa=1327&Qo>7462&Qo<7463&PO=14038", "takes": 14038, "marks": -13274630}]}
   ],
   "why": "Nordalie (1909), Dofus pour les noobs: talk to Atroskuld («Dire que vous êtes ici pour parler du destin de Dardondakal»), Clothurd, Lachandi, then Atroskuld again; she sends you to a Frigost dweller, an Uginak chief and an oracle fond of gnomes (13069 -> 13070). Nordalie (1909), Dofus pour les noobs: talk to Atroskuld («Dire que vous êtes ici pour parler du destin de Dardondakal»), Clothurd, Lachandi, then Atroskuld again; she sends you to a Frigost dweller, an Uginak chief and an oracle fond of gnomes (13069 -> 13070). Atroskuld, once the player is back from the three nordes' witnesses, asks if destiny can still change (Ivory quest 1909). Atroskuld's favours: Funestaro (1913) and the black warrior (1914); thread of Dardondakal 19171 (Dofus pour les noobs, Nordalie / Le bonheur est dans le spray / Une voix de cristal / Mort dans l'ame / Le guerrier noir; INFERRED order of the replies). 1913 'Muerto en vida': 'Annoncer la reussite de votre mission' (34841) closes 13158 and leads to the thread she gives (19171, 1909). Dofus pour les noobs (Le mort dans l'ame). Atroskulda (7206). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116)."
+},
+    {
+  "lines": [
+    {"choices": [{"reply": 17508, "next": 14934, "criterion": "Qa=1327&Qo>7462&Qo<7463&Ue=-13274630&Ue!-13274631"}, {"beforeObjective": 13069, "next": 29016, "quest": 1909, "reply": 34797}, {"reply": 17295}, {"afterObjective": 13094, "beforeObjective": 13095, "criterion": "Qf!1911&Qa!1911", "next": 29017, "quest": 1909, "reply": 34801}, {"afterObjective": 7203, "beforeObjective": 7205, "next": 14597, "quest": 1317, "reply": 17081}, {"criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488030&PO!14028", "next": 54500, "quest": 2488, "reply": 73087}], "message": 14596},
+    {"choices": [{"reply": 34796}], "message": 29016},
+    {"choices": [{"next": 29018, "reply": 34800}, {"next": 29019, "reply": 34799}], "message": 29017},
+    {"choices": [{"next": 29019, "reply": 34799}], "message": 29018},
+    {"choices": [{"params": [[34, 1911]], "reply": 34798, "startsQuest": 1911}, {"afterObjective": 13121, "beforeObjective": 13122, "completes": 13122, "next": 29020, "params": [[30, 13122]], "quest": 1911, "reply": 34803}], "message": 29019},
+    {"choices": [{"reply": 17295}], "message": 29020},
+    {"choices": [{"next": 14598, "quest": 1317, "reply": 17080}], "message": 14597},
+    {"choices": [{"next": 14599, "quest": 1317, "reply": 17079}], "message": 14598},
+    {"choices": [{"quest": 1317, "reply": 17078}], "message": 14599},
+    {"choices": [{"next": 54501, "reply": 73093}], "message": 54500},
+    {"choices": [{"next": 54502, "reply": 73092}], "message": 54501},
+    {"choices": [{"next": 54503, "reply": 73091}], "message": 54502},
+    {"choices": [{"next": 54504, "reply": 73090}], "message": 54503},
+    {"choices": [{"next": 54510, "reply": 73106}, {"next": 54505, "reply": 73089}, {"next": 54506, "reply": 73095}, {"next": 54507, "reply": 73097}, {"next": 54508, "reply": 73099}, {"next": 54509, "reply": 73101}, {"next": 54514, "reply": 73109}, {"reply": 73110}], "message": 54504},
+    {"choices": [{"next": 54504, "reply": 73088}], "message": 54505},
+    {"choices": [{"next": 54504, "reply": 73094}], "message": 54506},
+    {"choices": [{"next": 54504, "reply": 73096}], "message": 54507},
+    {"choices": [{"next": 54504, "reply": 73098}], "message": 54508},
+    {"choices": [{"next": 54504, "reply": 73100}], "message": 54509},
+    {"choices": [{"next": 54504, "reply": 73108}], "message": 54514},
+    {"choices": [{"criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&PO=28248&Ue!-2488031", "marks": -2488031, "next": 54511, "quest": 2488, "reply": 73105, "takes": 28248}, {"criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&PO!28248", "quest": 2488, "reply": 73107}], "message": 54510},
+    {"choices": [{"next": 54512, "reply": 73102}], "message": 54511},
+    {"choices": [{"criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488031&PO!14028", "gives": 14028, "next": 54513, "quest": 2488, "reply": 73103}], "message": 54512},
+    {"choices": [{"reply": 73104}], "message": 54513},
+    {"choices": [{"next": 54516, "reply": 73112}], "message": 54515},
+    {"choices": [{"criterion": "Qa=2488&Qo>18955&Qo<18965&PO=28688&Qf=1327&PO!28698&Ue=-2488031&PO!14028", "gives": 14028, "next": 54517, "quest": 2488, "reply": 73113}], "message": 54516},
+    {"choices": [{"reply": 73114}], "message": 54517},
+    {"message": 14934, "choices": [{"reply": 17511, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14936}]},
+    {"message": 14936, "choices": [{"reply": 17510, "criterion": "Qa=1327&Qo>7462&Qo<7463&Ue=-13274630&PO=14028", "takes": 14028, "marks": -13274631}]}
+  ],
+  "map": 111673344,
+  "npc": 2018,
+  "opening": 14596,
+  "openings": [
+    {"criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&Ue=-2488031&PO!14028", "message": 54516, "quest": 2488},
+    {"criterion": "Qa=2488&Qo>18955&Qo<18965&Qf=1327&PO=28688&Ue=-2488030&PO!14028", "message": 14596, "quest": 2488},
+    {"criterion": "Qa=1911", "message": 29019}
+  ],
+  "why": "Nordalie (1909): Clothurd finds the dragon's tale boring and points to her sisters (29016). Nordalie (1909): Clothurd finds the dragon's tale boring and points to her sisters (29016). Clothurd asks for a portion of happiness (Ivory quest 1911, step dialog 29019) (Dofus pour les noobs, Nordalie / Le bonheur est dans le spray / Une voix de cristal / Mort dans l'ame / Le guerrier noir; INFERRED order of the replies). «Le bonheur est dans le spray» (1911): «Lui donner sa part de bonheur» (34803) hands over the portion of happiness 19179; her thanks are 29020. (Dofus pour les noobs, «Le bonheur est dans le spray») Clothurde (7204). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116)."
+},
+    {
+  "npc": 2019,
+  "map": 111673344,
+  "opening": 14600,
+  "openings": [
+    {"criterion": "Qa=1912", "message": 29026},
+    {"criterion": "Qa=1909&Qo>13094&Qo<13096&Qf!1912", "message": 29023}
+  ],
+  "lines": [
+    {"message": 14600, "names": true, "choices": [{"reply": 17523, "next": 14940, "criterion": "Qa=1327&Qo>7462&Qo<7463&Ue=-13274631&(PO=14165|Ue=-13274632)", "takes": 14165, "refused": 14940, "marks": -13274632}, {"reply": 34806, "next": 29021, "quest": 1909, "beforeObjective": 13069}, {"reply": 17297}, {"reply": 17086, "next": 14601, "quest": 1317, "afterObjective": 7204, "beforeObjective": 7206}]},
+    {"message": 29021, "choices": [{"reply": 34805, "next": 29022}]},
+    {"message": 29022, "choices": [{"reply": 34804}]},
+    {"message": 29023, "choices": [{"reply": 34811, "next": 29024}]},
+    {"message": 29024, "choices": [{"reply": 34809, "next": 29025}]},
+    {"message": 29025, "choices": [{"reply": 34808, "next": 29026}]},
+    {"message": 29026, "choices": [{"reply": 34807, "startsQuest": 1912, "params": [[34, 1912]]}, {"reply": 34813, "quest": 1912, "afterObjective": 13137, "beforeObjective": 13138, "completes": 13138, "params": [[30, 13138]], "next": 29027}]},
+    {"message": 29027, "names": true, "choices": [{"reply": 34810, "quest": 1912}]},
+    {"message": 14601, "choices": [{"reply": 17085, "next": 14602, "quest": 1317}]},
+    {"message": 14602, "choices": [{"reply": 17084, "next": 14603, "quest": 1317}]},
+    {"message": 14603, "choices": [{"reply": 17083, "quest": 1317}]},
+    {"message": 14940, "choices": [{"reply": 17522, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14941}]},
+    {"message": 14941, "choices": [{"reply": 17521, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14942}]},
+    {"message": 14942, "choices": [{"reply": 17520, "quest": 1327, "criterion": "Qa=1327&Qo>7462&Qo<7463", "next": 14943}]},
+    {"message": 14943, "choices": [{"reply": 17519, "criterion": "Qa=1327&Qo>7462&Qo<7463&Ue=-13274631&PO=14018"}]}
+  ],
+  "why": "Nordalie (1909): Lachandi says the dragon's fate is in Atroskuld's hands (29021, 29022). Nordalie (1909): Lachandi says the dragon's fate is in Atroskuld's hands (29021, 29022). Lachandi asks for Kallishindri's voice (Ivory quest 1912, step dialog 29026) (Dofus pour les noobs, Nordalie / Le bonheur est dans le spray / Une voix de cristal / Mort dans l'ame / Le guerrier noir; INFERRED order of the replies). «Une voix de crystal» (1912, 13138): «Donner le crystal» to Lachandi at [-76,-80] (Dofus pour les noobs, «Une voix de crystal») (34813, her thanks 29027). Lachandi (7205). Quest 1317 («Malédiction !»), Dofus pour les noobs «Malédiction !»; line and reply pairing INFERRED from the client message order (lines 14519-14625, replies 16988-17116)."
+},
+    {
+  "npc": 2047,
+  "map": 112204547,
+  "opening": 14961,
+  "lines": [
+    {"message": 14961, "choices": [{"reply": 17547, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "next": 14958}, {"reply": 17552, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14961}, {"reply": 17551, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14962}]},
+    {"message": 14958, "choices": [{"reply": 17546, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "next": 14959}]},
+    {"message": 14959, "choices": [{"reply": 17545, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464"}]},
+    {"message": 14962, "choices": [{"reply": 17550, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14963}]},
+    {"message": 14963, "choices": [{"reply": 17549, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14964}]}
+  ]
+},
+    {
+  "npc": 2052,
+  "map": 112204547,
+  "opening": 15001,
+  "lines": [
+    {"message": 15001, "choices": [{"reply": 17650, "quest": 1327, "criterion": "Qa=1327&Qo>7466&Qo<7488&Ps=2", "next": 15039}, {"reply": 17620, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15009}, {"reply": 17603, "quest": 1327, "criterion": "Qa=1327&Qo>7467&Qo<7490", "next": 15004}]},
+    {"message": 15039, "choices": [{"reply": 17649, "quest": 1327, "criterion": "Qa=1327&Qo>7466&Qo<7488", "completes": 7488, "gives": 14242, "params": [[30, 7488]]}]},
+    {"message": 15009, "choices": [{"reply": 17619, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15010}]},
+    {"message": 15010, "choices": [{"reply": 17618, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15011}]},
+    {"message": 15011, "choices": [{"reply": 17617, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15012}]},
+    {"message": 15012, "choices": [{"reply": 17616, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15013}]},
+    {"message": 15013, "choices": [{"reply": 17615, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15014}]},
+    {"message": 15014, "choices": [{"reply": 17614, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15015}]},
+    {"message": 15015, "choices": [{"reply": 17613, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15016}]},
+    {"message": 15016, "choices": [{"reply": 17612, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15017}]},
+    {"message": 15017, "choices": [{"reply": 17628, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15021}, {"reply": 17631, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15024}, {"reply": 17639, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467", "next": 15030}]},
+    {"message": 15021, "choices": [{"reply": 17625, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467"}]},
+    {"message": 15024, "choices": [{"reply": 17630, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467"}]},
+    {"message": 15030, "choices": [{"reply": 17638, "quest": 1327, "criterion": "Qa=1327&Qo>7488&Qo<7467"}]},
+    {"message": 15004, "choices": [{"reply": 17611, "quest": 1327, "criterion": "Qa=1327&Qo>7467&Qo<7490", "next": 15007}, {"reply": 17607, "quest": 1327, "criterion": "Qa=1327&Qo>7467&Qo<7490", "next": 15005}]},
+    {"message": 15007, "choices": [{"reply": 17610, "quest": 1327, "criterion": "Qa=1327&Qo>7467&Qo<7490"}]},
+    {"message": 15005, "choices": [{"reply": 17606, "quest": 1327, "criterion": "Qa=1327&Qo>7467&Qo<7490"}]}
+  ]
+},
+    {
+  "npc": 2051,
+  "map": 112204547,
+  "opening": 15046,
+  "lines": [
+    {"message": 15046, "choices": [{"reply": 17686, "quest": 1327, "criterion": "Qa=1327&Qo>7490&Qo<7489&Ps=1", "next": 15063}, {"reply": 17675, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15054}]},
+    {"message": 15063, "choices": [{"reply": 17685, "quest": 1327, "criterion": "Qa=1327&Qo>7490&Qo<7489", "completes": 7489, "gives": 14243, "params": [[30, 7489]]}]},
+    {"message": 15054, "choices": [{"reply": 17674, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15055}]},
+    {"message": 15055, "choices": [{"reply": 17673, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15056}]},
+    {"message": 15056, "choices": [{"reply": 17672, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15057}]},
+    {"message": 15057, "choices": [{"reply": 17671, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15058}]},
+    {"message": 15058, "choices": [{"reply": 17670, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468", "next": 15059}]},
+    {"message": 15059, "choices": [{"reply": 17669, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17679, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}, {"reply": 17682, "quest": 1327, "criterion": "Qa=1327&Qo>7489&Qo<7468"}]}
+  ]
 }
   ]
 }
