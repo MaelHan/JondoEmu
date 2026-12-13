@@ -1905,6 +1905,15 @@ namespace Jondo.Unity.Server.Handlers
             // The alteration the reply puts on: Max Ymillán's «Supercaptura» for a medium soul stone.
             if (elegidaAhora != null && elegidaAhora.GivesAlteration != 0 && !sinPagar)
                 await AlterationHandler.GainAsync(stream, elegidaAhora.GivesAlteration);
+            if (elegidaAhora != null && !sinPagar
+                && elegidaAhora.ExtensionFields.TryGetValue("givesTitle", out var titleReward)
+                && titleReward.ValueKind == System.Text.Json.JsonValueKind.Number
+                && titleReward.TryGetInt32(out int titleId)
+                && Managers.Titles.All.Contains(titleId))
+            {
+                Managers.Titles.Grant(session.State.CharacterId, new[] { titleId });
+            }
+
             // And the ones it takes: the captured Kabombz handed to Goblasto.
             if (elegidaAhora != null && !sinPagar)
                 foreach (int alteration in elegidaAhora.TakesAlterations)
