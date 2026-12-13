@@ -146,6 +146,10 @@ public sealed record CharacterLevelUpEvent(int NewLevel) : GameEvent;
 
 public sealed record CharacterListEvent(IReadOnlyList<Character> Characters) : GameEvent;
 
+/// <summary>Ordinary selection cards plus separate purchased changes for the same character identities.</summary>
+public sealed record CharacterListWithRemodelingEvent(IReadOnlyList<Character> Characters,
+    IReadOnlyList<Character> CharactersToRemodel) : GameEvent;
+
 public sealed record CharacterListRequest() : GameRequest;
 
 public sealed record CharacterLook(EntityLook Look, int BreedId, string LastConnectionDate, string LastDisconnectionDate, CharacterLookComplementCase ComplementCase);

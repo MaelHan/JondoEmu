@@ -13,11 +13,25 @@ internal sealed class CharacterListMessages(Func<DbCharacter, EntityLook> look,
     internal CharacterListEvent Snapshot(IReadOnlyList<DbCharacter> characters)
         => new(ConnectionProtocol.MostRecentFirst(characters).Select(Character).ToArray());
 
+    internal GameEvent SelectionSnapshot(IReadOnlyList<DbCharacter> characters)
+    {
+        var ordered = ConnectionProtocol.MostRecentFirst(characters).ToArray();
+        var basic = ordered.Select(Character).ToArray();
+        var pending = new List<Character>();
+        foreach (var character in ordered)
+            if (remodel?.Invoke(character) is { } change)
+                pending.Add(new(character.Id, new CharacterComplementCaseCharacterRemodelingInformation(
+                    change with { Colors = change.Colors.ToArray() })));
+
+        // The native selection screen always reads basic information for every card.
+        // Its remodel event carries a second list; replacing a card's basic oneof makes
+        // the native list builder dereference null before the selection screen appears.
+        return pending.Count == 0 ? new CharacterListEvent(basic)
+            : new CharacterListWithRemodelingEvent(basic, pending.ToArray());
+    }
+
     private Character Character(DbCharacter character)
     {
-        if (remodel?.Invoke(character) is { } pending)
-            return new(character.Id, new CharacterComplementCaseCharacterRemodelingInformation(
-                pending with { Colors = pending.Colors.ToArray() }));
         var gender = character.Sex switch
         {
             0 => Gender.Male,

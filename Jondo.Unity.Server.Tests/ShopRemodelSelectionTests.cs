@@ -12,19 +12,73 @@ public sealed class ShopRemodelSelectionTests
     private static readonly CharacterRemodelingInformation Model = new("Remodeled", 1, [0x01112233],
         null, 0, Gender.Female, 8);
 
-    [Fact]
-    public void Pending_projection_exposes_the_native_remodel_case_and_detaches_colors()
+    [Theory]
+    [InlineData(16, 23)]
+    [InlineData(8, 31)]
+    public void Pending_selection_keeps_every_basic_card_and_a_separate_detached_remodel(int required, int allowed)
     {
         int[] colors = [0x01112233];
-        var model = Model with { Colors = colors, CharacterToRemodelInformation = new(8, 31) };
-        var projection = new CharacterListMessages(_ => throw new Exception("No ordinary look for pending remodel"), _ => model);
-        var snapshot = projection.Snapshot([new() { Id = CharacterId }]);
+        int[] lookColors = [0x01445566];
+        var model = Model with { Colors = colors, CharacterToRemodelInformation = new(required, allowed) };
+        var projection = new CharacterListMessages(_ => new(lookColors, 3, 1, [100], [], []),
+            character => character.Id == CharacterId ? model : null);
+        DbCharacter[] source = [
+            new() { Id = CharacterId + 1, Name = "Ordinary", Breed = 1, Sex = 1, Level = 42 },
+            new() { Id = CharacterId, Name = "Original", Breed = 8, Sex = 0, Level = 77,
+                LastConnection = "2026-12-13T10:00:00Z" }];
+        var snapshot = Assert.IsType<CharacterListWithRemodelingEvent>(projection.SelectionSnapshot(source));
         colors[0] = 0;
-        var character = Assert.Single(snapshot.Characters);
+        lookColors[0] = 0;
+        source[1].Name = "Changed after snapshot";
+        Assert.Equal(new[] { CharacterId, CharacterId + 1 }, snapshot.Characters.Select(character => character.Id));
+        // The native card builder reads the basic oneof unconditionally, including pending characters.
+        Assert.All(snapshot.Characters, character => Assert.IsType<CharacterComplementCaseCharacterBasicInformation>(character.ComplementCase));
+        var basic = Assert.IsType<CharacterComplementCaseCharacterBasicInformation>(snapshot.Characters[0].ComplementCase).Value;
+        Assert.Equal("Original", basic.Name);
+        Assert.Equal(77, basic.Level);
+        var appearance = Assert.IsType<CharacterBasicInformationComplementCaseCharacterLook>(basic.ComplementCase).Value;
+        Assert.Equal(8, appearance.BreedId);
+        Assert.Equal(new[] { 0x01445566 }, appearance.Look.Colors);
+        Assert.Equal(Gender.Male, Assert.IsType<CharacterLookComplementCaseBaseInformation>(appearance.ComplementCase).Value.Gender);
+        var character = Assert.Single(snapshot.CharactersToRemodel);
         Assert.Equal(CharacterId, character.Id);
         var offered = Assert.IsType<CharacterComplementCaseCharacterRemodelingInformation>(character.ComplementCase).Value;
+        Assert.Equal("Remodeled", offered.Name);
         Assert.Equal(new[] { 0x01112233 }, offered.Colors);
-        Assert.Equal(new CharacterToRemodelInformation(8, 31), offered.CharacterToRemodelInformation);
+        Assert.Equal(new CharacterToRemodelInformation(required, allowed), offered.CharacterToRemodelInformation);
+    }
+
+    [Fact]
+    public async Task Selection_service_sends_the_native_two_list_event_when_a_change_is_pending()
+    {
+        var frames = new List<byte[]>();
+        var session = new GameSession(Codec, bytes => { frames.Add(bytes.ToArray()); return Task.CompletedTask; });
+        session.BindAccount(9_130_000_002, 290);
+        var projection = new CharacterListMessages(_ => new([], 3, 1, [], [], []),
+            character => character.Id == CharacterId ? Model with { CharacterToRemodelInformation = new(16, 23) } : null);
+        var service = new CharacterListService(projection,
+            new(_ => throw new Exception("No gifts on list-only delivery"), _ => [], () => [], _ => { }));
+        await service.SendAsync(session, [new() { Id = CharacterId, Name = "Original", Breed = 8, Level = 77 },
+            new() { Id = CharacterId + 1, Name = "Ordinary", Breed = 1, Level = 42 }], withInitialization: false);
+        var frame = Assert.Single(frames);
+        var envelope = Codec.ReadEnvelope(frame);
+        Assert.Equal("kvq", envelope.Alias);
+        Assert.Equal(GameMessageKind.Event, envelope.Kind);
+        Assert.Null(envelope.Uid);
+        var payload = Assert.IsType<CharacterListWithRemodelingEvent>(Codec.Decode(frame).Content);
+        Assert.Equal(2, payload.Characters.Count);
+        Assert.All(payload.Characters, character => Assert.IsType<CharacterComplementCaseCharacterBasicInformation>(character.ComplementCase));
+        Assert.Equal(CharacterId, Assert.Single(payload.CharactersToRemodel).Id);
+    }
+
+    [Fact]
+    public void Selection_without_pending_changes_keeps_the_ordinary_list_event()
+    {
+        var projection = new CharacterListMessages(_ => new([], 3, 1, [], [], []), _ => null);
+        var snapshot = Assert.IsType<CharacterListEvent>(projection.SelectionSnapshot(
+            [new() { Id = CharacterId, Name = "Original", Breed = 8, Level = 77 }]));
+        Assert.IsType<CharacterComplementCaseCharacterBasicInformation>(Assert.Single(snapshot.Characters).ComplementCase);
+        Assert.Equal("kvi", Codec.ReadEnvelope(Codec.Encode(new(snapshot))).Alias);
     }
 
     [Theory]
