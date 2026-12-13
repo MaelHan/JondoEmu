@@ -1038,6 +1038,7 @@
     {"map": 175641857, "group": -2183300, "cell": 312, "orientation": 1, "modular": true, "members": [{"monster": 4763, "grade": 0}, {"monster": 4741, "grade": 0}, {"monster": 4742, "grade": 0}, {"monster": 4740, "grade": 0}, {"monster": 4739, "grade": 0}, {"monster": 4741, "grade": 0}, {"monster": 4742, "grade": 0}, {"monster": 4740, "grade": 0}], "why": "Restoration from native Tabasma4763, native map geometry and the guide contract: defeat Tabasma at14,-75 to open the third-part door11,-74 until he respawns. The authored modular roster, grade0, cell312, respawn interval and landing cells are reconstructed and require native verification. One Tabasma plus ordinary pyramid monsters, no special win item, quest mark or synthetic reward. The generated DB group replaced here contained three Tabasma and was not a reliable encounter definition."},
     {"map": 206833667, "group": -1033823, "remove": true},
     {"map": 206833667, "group": -1033824, "remove": true},
-    {"map": 206833667, "group": -1033825, "remove": true}
+    {"map": 206833667, "group": -1033825, "remove": true},
+    {"map": 55836672, "group": -1286001, "cell": 312, "orientation": 1, "members": [{"monster": 3370, "grade": 0}], "criterion": "Qa=1286&Qo<7151", "why": "The encounter remains available in the lake depths until the quest victory."}
   ]
 }

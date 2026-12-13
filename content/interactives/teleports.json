@@ -3257,6 +3257,19 @@
     {"map": 211295238, "element": 520868, "cell": 507, "gfx": 27525, "type": 0, "skill": 114, "toMap": 210764546, "toCell": 286},
     {"map": 211291136, "element": 520857, "cell": 217, "gfx": 67534, "type": 0, "skill": 114, "toMap": 211290112, "toCell": 282},
     {"map": 209458182, "element": 520117, "cell": 311, "gfx": 38351, "type": -1, "skill": 114, "toMap": 207623172, "toCell": 145},
-    {"map": 206833667, "element": 520366, "cell": 400, "gfx": 301962, "type": 0, "skill": 114, "toMap": 209456136, "toCell": 428, "criterion": "Qa=2162&Qo>16859&PO=23606", "refusal": 1271}
+    {"map": 206833667, "element": 520366, "cell": 400, "gfx": 301962, "type": 0, "skill": 114, "toMap": 209456136, "toCell": 428, "criterion": "Qa=2162&Qo>16859&PO=23606", "refusal": 1271},
+    {"map": 54165815, "element": 1286001, "npc": 1300, "cell": 277, "gfx": 0, "type": -1, "skill": 0, "toMap": 55836672, "toCell": 478, "why": "Waldos uses the existing landing at the base of the frozen-lake crane."},
+    {"map": 140773376, "element": 485631, "cell": 268, "gfx": 701957, "type": -1, "skill": 184, "toMap": 140774400, "toCell": 442, "why": "Ventre de la baleine: the annex after room two has a visible door and no ordinary border to room three. The client catalogue gives the door element and cell. The landing cell is inferred from the next room’s walkable entrance."},
+    {"map": 54171475, "element": 480617, "cell": 211, "gfx": 702047, "type": -1, "skill": 114, "toMap": 64226304, "toCell": 463, "criterion": "Qa=595&Qo>4320"},
+    {"map": 54173996, "element": 480604, "cell": 182, "gfx": 22164, "type": -1, "skill": 114, "toMap": 111675392, "toCell": 459, "criterion": "Qa=1321&Qo>7357"},
+    {"map": 56890883, "element": 458468, "cell": 273, "gfx": 22516, "toMap": 64227328, "toCell": 235, "criterion": "Qa=608|Qf=608", "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 64227328, "element": 458467, "cell": 223, "gfx": 11036, "toMap": 56890883, "toCell": 286, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 56888832, "element": 458470, "cell": 305, "gfx": 22449, "toMap": 64228352, "toCell": 472, "criterion": "Qa=609|Qf=609", "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 64228352, "element": 504335, "cell": 486, "gfx": 3507, "toMap": 56888832, "toCell": 303, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 64229376, "element": 504336, "cell": 225, "gfx": 3507, "type": -1, "skill": 114, "toMap": 60032001, "toCell": 220, "why": "The native left exit returns one walkable cell from the cave entrance."},
+    {"map": 54166339, "element": 458577, "cell": 122, "gfx": 23876, "toMap": 64230400, "toCell": 282, "criterion": "Qa=611|(Pj>2,199|Pj>11,199|Pj>13,199|Pj>15,199|Pj>16,199|Pj>24,199|Pj>26,199|Pj>27,199|Pj>28,199|Pj>36,199|Pj>41,199|Pj>44,199|Pj>48,199|Pj>60,199|Pj>62,199|Pj>63,199|Pj>64,199|Pj>65,199|Pj>74,199|Pj>75,199|Pj>78,199|Pj>79,199)", "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
+    {"map": 64230400, "element": 504333, "cell": 196, "gfx": 3507, "toMap": 54166339, "toCell": 136, "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
+    {"map": 56890883, "element": 504265, "cell": 405, "gfx": 3507, "type": -1, "skill": 114, "toMap": 57279745, "toCell": 282, "criterion": "Qa=596&(SH>19|SH<8)"},
+    {"map": 111284486, "element": 480582, "cell": 268, "gfx": 40912, "type": -1, "skill": 184, "toMap": 111286022, "toCell": 430, "criterion": "POE14030,1"}
   ]
 }

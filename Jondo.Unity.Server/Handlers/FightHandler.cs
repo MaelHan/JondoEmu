@@ -66,7 +66,8 @@ namespace Jondo.Unity.Server.Handlers
                                                                long loseMapId = 0, int loseCellId = 0,
                                                                Managers.NpcFights.StartCells? startCells = null,
                                                                int loseMarks = 0, int protectedAlly = 0,
-                                                               int surviveUntilRound = 0)
+                                                               int surviveUntilRound = 0,
+                                                               bool invulnerableEnemies = false)
         {
             // In somebody else's dream only its owner starts the fights; a guest joins them.
             if (rules == null && await DreamHandler.GuestMayNotFightAsync(SessionContext.Current)) return;
@@ -245,6 +246,8 @@ namespace Jondo.Unity.Server.Handlers
                     : CasillaDeColocacionSobrante(fight, fight.RedPlacementCells.FirstOrDefault());
 
                 var monster = BuildMonsterFighter(member, monFighterId, monCellId);
+                if (invulnerableEnemies && fight.SurviveUntilRound > 0)
+                    monster.Buffs.PonerEstado(InvulnerableState);
                 inFront.Add(monster);
                 fight.AddMonster(monster);
             }
@@ -6572,6 +6575,15 @@ namespace Jondo.Unity.Server.Handlers
                 // the first grade too, and every push brought out two pepitas.
                 var armables = grupo.Where(c => hasta < 0 || c.CasterConditionsHeld).ToList();
                 if (armables.Count == 0) continue;
+                // Harebourg's alternating clock phases replace each other's damage reaction.
+                // The next phase is scheduled separately as a delayed buff.
+                if (grupo.Key.Sobre.MonsterId == 3416 && grupo.Key.Sobre.Id == grupo.Key.Quien
+                    && grupo.Key.HechizoOrigen is 3647 or 3648)
+                {
+                    int previousPhase = grupo.Key.HechizoOrigen == 3647 ? 3648 : 3647;
+                    grupo.Key.Sobre.Buffs.ActiveSpells.RemoveAll(hook => hook.Hechizo == previousPhase
+                                                                        && hook.Lanzador == grupo.Key.Quien);
+                }
                 if (deConducta && hasta < 0 && grupo.Key.Sobre.Id == grupo.Key.Quien && !offATrigger)
                     Managers.EffectEngine.NoteBehaviourHook(grupo.Key.Sobre, grupo.Key.HechizoOrigen, grupo.Key.NivelOrigen);
                 else if (offATrigger && grupo.Key.Sobre.Id == grupo.Key.Quien)
@@ -11848,6 +11860,8 @@ namespace Jondo.Unity.Server.Handlers
             var board = BoardOf(fight);
             if (fight.SurviveUntilRound > 0 && fight.IsProtectedAlly(monster))
             {
+                if (monster.MonsterId == 3433)
+                    await CastAtAsync(stream, fight, monster, 3675, 1, monster.CellId);
                 var escape = Managers.MonsterTactics.Reposition(board, monster, spells, retreat: true);
                 if (escape.Count > 1 && !await MonsterWalkAsync(stream, fight, monster, escape)) return;
                 await EndMonsterTurnAsync(stream, fight);

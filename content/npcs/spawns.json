@@ -2909,6 +2909,7 @@
       "criterion": "Qa=1327|(Qf=1327&Qa!1328&Qf!1328)",
       "why": "Jiva on top of Count Harebourg's tower while «1327» is under way (its last objective, 7468, is to talk to her there) and until she has handed out «1328». The base layer placed her for everyone."
     },
+    {"npc": 2051, "map": 112204547, "cell": 285, "orientation": 1, "criterion": "(Qa=1327&Qo>7466)|Qf=1327", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {
       "map": 112204547,
       "npc": 2052,
@@ -2917,6 +2918,7 @@
       "criterion": "Qa=2049",
       "why": "Djaul on top of Count Harebourg's tower only while «2049» is under way (its objective 14667 is to talk to him there). The base layer placed him for everyone."
     },
+    {"npc": 2052, "map": 112204547, "cell": 259, "orientation": 1, "criterion": "Qa=1327&Qo>7466", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {
       "map": 112204547,
       "npc": 2008,
@@ -9048,6 +9050,33 @@
       "why": "Dofus pour les noobs («Pêche en eaux gelées»): Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38], beside Francky. INFERRED cell."
     },
     {
+      "map": 54531097,
+      "npc": 1290,
+      "cell": 358,
+      "orientation": 1,
+      "criterion": "Qa=582",
+      "why": "Kristina Pielhova (Valy Domidat) in the Frigost workshop [-75,-38] (Dofus pour les noobs, «La fonte des glaces»), same cell as her row for 577."
+    },
+    {
+      "map": 54531097,
+      "npc": 1290,
+      "cell": 358,
+      "orientation": 1,
+      "criterion": "Qa=635",
+      "why": "Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38] for «A Practical Joke?» (635): Dofus pour les noobs (Une blague vaseuse ?). Same cell as her rows for 577 and 582."
+    },
+    {
+      "map": 54531097,
+      "npc": 1290,
+      "cell": 358,
+      "orientation": 1,
+      "criterion": "Qa=1287&Qo>7432&Qo<7436",
+      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38], same cell as her other rows."
+    },
+    {"npc": 1290, "map": 54531097, "cell": 358, "orientation": 1, "criterion": "Qs=1219&Qo<4033&Qo<4031&Qf=589", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1290, "map": 54531097, "cell": 358, "orientation": 1, "criterion": "Qa=632&Qo<4091", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1290, "map": 54531097, "cell": 358, "orientation": 1, "criterion": "Qa=1321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {
       "map": 184287494,
       "npc": 4238,
       "cell": 356,
@@ -11020,14 +11049,7 @@
       "criterion": "Qa=2517&Qo>19368&Qo<19369",
       "why": "Suspicious barrel (7737) at [-65,-71], where the goblin hides after stealing the blue apple (2517 19369, Dofus pour les noobs, «La proie des vérités»). Cell chosen on the walkable cells."
     },
-    {
-      "map": 194776322,
-      "npc": 4523,
-      "cell": 350,
-      "orientation": 1,
-      "criterion": "Qa=2517&Qo>19367&Qo<19370",
-      "why": "Chef Tapotiño (Graillevent in French) (4523) at [-65,-72] in the Martegel kingdom, who kept the blue apple (2517 19368/19369, Dofus pour les noobs, «La proie des vérités»). Cell chosen on the walkable cells."
-    },
+    {"map": 194776322, "npc": 4523, "cell": 350, "orientation": 1, "criterion": "(Qa=2517&Qo>19367&Qo<19370)|(Qa=2012&Qo<14308&Qo>14305)", "why": "Chef Tapotiño (Graillevent in French) (4523) at [-65,-72] in the Martegel kingdom, who kept the blue apple (2517 19368/19369, Dofus pour les noobs, «La proie des vérités»). Cell chosen on the walkable cells."},
     {
       "map": 236453888,
       "npc": 7699,
@@ -11035,7 +11057,7 @@
       "orientation": 1,
       "why": "Arctalante (7699) in the room after the Coto del Venerable's boss (Dofus pour les noobs, «La proie des vérités» and «Devoir de réserve»): she comes between the player and the sleeping Venerable and, once the dungeon is won, offers the way out (79923). INFERRED cell, on the walkable cells."
     },
-  {"map": 57279745, "npc": 1377, "cell": 261, "orientation": 1, "criterion": "Qa=1318&Qo>7213&Qo<7222", "why": "Surlah Taite (Marta Angaha, 1377) in the Obsidiantre Hypogeum's first room, to the left of the entrance («tournez directement sur la gauche»), for 1318 (7214-7221). INFERRED cell."},
+  {"map": 57279745, "npc": 1377, "cell": 261, "orientation": 1, "criterion": "(Qa=596&(SH>19|SH<8))|(Qa=1318&Qo>7213&Qo<7222)", "why": "Surlah Taite (Marta Angaha, 1377) in the Obsidiantre Hypogeum's first room, to the left of the entrance («tournez directement sur la gauche»), for 1318 (7214-7221). INFERRED cell."},
   {"map": 57279745, "npc": 2029, "cell": 303, "orientation": 1, "criterion": "Qa=1318&Qo>7219&Qo<7221", "why": "The S.L.O.P. (2029) appears after the failed invocation (7219-7220). INFERRED cell."},
   {"map": 54790159, "npc": 2021, "cell": 318, "orientation": 1, "criterion": "Qa=1318&Qo>7216&Qo<7218", "why": "Estefan Dor, the smuggler of the Frigostian Paradise tavern [-77,-38], for 1318 (7217). INFERRED cell."},
   {"map": 60032000, "npc": 2022, "cell": 343, "orientation": 1, "criterion": "Qa=1318&Qo>7231&Qo<7250", "why": "Ed Othnas (Edmond Santo) outside the buried village for 1318 (7232-7249); the cell is the derived one. INFERRED cell."},
@@ -12106,14 +12128,7 @@
       "criterion": "Qa=1600&Qo>9203&Qo<9206",
       "why": "Florin (2650) at the present's [2,2] after the fight (9205, Dofus pour les noobs, «Les visiteurs du futur»). INFERRED cell."
     },
-    {
-      "map": 99094027,
-      "npc": 646,
-      "cell": 298,
-      "orientation": 3,
-      "criterion": "Qa=1585",
-      "why": "Henual, the Time Watcher, in his clock room of the Amakna time building [2,1] (Dofus pour les noobs, «De fil en aiguille»). INFERRED cell and criterion; the two tile rooms before it are not wired (see the quest result)."
-    },
+    {"map": 99094027, "npc": 646, "cell": 298, "orientation": 3, "criterion": "(Qa=1585)|(Qa=1333&Qo>7418)", "why": "Henual, the Time Watcher, in his clock room of the Amakna time building [2,1] (Dofus pour les noobs, «De fil en aiguille»). INFERRED cell and criterion; the two tile rooms before it are not wired (see the quest result)."},
     {
       "map": 144442368,
       "npc": 2694,
@@ -13034,14 +13049,6 @@
       "why": "Zobie, la grumete, arrived at the ice-village worksite [-60,-57] (Dofus pour les noobs, «La fonte des glaces»): escorted there, no attack. INFERRED cell."
     },
     {
-      "map": 54531097,
-      "npc": 1290,
-      "cell": 358,
-      "orientation": 1,
-      "criterion": "Qa=582",
-      "why": "Kristina Pielhova (Valy Domidat) in the Frigost workshop [-75,-38] (Dofus pour les noobs, «La fonte des glaces»), same cell as her row for 577."
-    },
-    {
       "map": 137365762,
       "npc": 1088,
       "cell": 402,
@@ -13739,26 +13746,11 @@
       "why": "The Krosmoglob of Rol Sterding at the travellers' outpost [-1,-6] for «Sanctuaires de famille» (1699, Dofus pour les noobs «Sanctuaires de famille»: «Retournez voir Rol Sterding en [-1,-6] à l'avant-poste. Parlez au Kosmoglob de Rol Sterding»). INFERRED cell."
     },
     {
-      "map": 54172488,
-      "npc": 1369,
-      "cell": 150,
-      "orientation": 3,
-      "why": "Ertsevlis (Grobidet), the village chief, in the Buried Village [-77,-72] for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»): «En [-77,-72] discutez avec le chef du village»). INFERRED cell."
-    },
-    {
       "map": 54172489,
       "npc": 1370,
       "cell": 228,
       "orientation": 3,
       "why": "Father Doby by the zaap of the Buried Village [-77,-73] for «Mer il et foux» (683, Dofus pour les noobs («Mer il et foux !»): «Direction le zaap en [-77,-73] pour parler au Père Doby»). INFERRED cell."
-    },
-    {
-      "map": 54531097,
-      "npc": 1290,
-      "cell": 358,
-      "orientation": 1,
-      "criterion": "Qa=635",
-      "why": "Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38] for «A Practical Joke?» (635): Dofus pour les noobs (Une blague vaseuse ?). Same cell as her rows for 577 and 582."
     },
     {
       "map": 234619137,
@@ -13911,14 +13903,6 @@
       "why": "Second Rompehielos taponano (Dofus pour les noobs («Frappez, ami, et entrez»)). INFERRED: the cell."
     },
     {
-      "map": 54531097,
-      "npc": 1290,
-      "cell": 358,
-      "orientation": 1,
-      "criterion": "Qa=1287&Qo>7432&Qo<7436",
-      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy Domidat (Kristina Pielhova) in the Frigost workshop [-75,-38], same cell as her other rows."
-    },
-    {
       "map": 56885760,
       "npc": 1290,
       "cell": 299,
@@ -13926,14 +13910,7 @@
       "criterion": "Qa=1287&Qo>7433&Qo<7438",
       "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Valy waits in front of the pipes [-59,-71]. INFERRED cell."
     },
-    {
-      "map": 54161209,
-      "npc": 1998,
-      "cell": 244,
-      "orientation": 1,
-      "criterion": "Qa=1287&Qo>7439&Qo<7444",
-      "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."
-    },
+    {"map": 54161209, "npc": 1998, "cell": 244, "orientation": 1, "criterion": "(Qa=1287&Qo>7439&Qo<7444)|(Qf=1287&Qa!1288&Qf!1288)", "why": "Dofus pour les noobs («Qu'est-ce qu'on a fait des tuyaux ?»): Dolores Kimo (Kimal) east of the Lost Pine Forest [-55,-57]. INFERRED cell."},
     {
       "map": 224660233,
       "npc": 6929,
@@ -16549,6 +16526,106 @@
     {"npc": 6120, "map": 204998658, "cell": 315, "orientation": 3, "criterion": "Qa=2203&Qo<17077&PO=24122&PO!24129"},
     {"npc": 6119, "map": 205260292, "cell": 315, "orientation": 3, "criterion": "Qa=2203&Qo<17077&PO=24121&PO!24129"},
     {"npc": 6119, "map": 205521414, "cell": 315, "orientation": 3, "criterion": "Qa=2203&Qo<17077&PO=24120&PO!24129"},
-    {"npc": 6119, "map": 211027202, "cell": 315, "orientation": 3, "criterion": "Qa=2203&Qo<17077&PO=24119&PO!24129"}
+    {"npc": 6119, "map": 211027202, "cell": 315, "orientation": 3, "criterion": "Qa=2203&Qo<17077&PO=24119&PO!24129"},
+    {"map": 140510469, "npc": 2642, "cell": 301, "orientation": 1, "criterion": "PO=15678", "why": "Ponctions létales: isolated Virustine at [-83,-61]. Cell inferred."},
+    {"map": 140510467, "npc": 2643, "cell": 301, "orientation": 1, "criterion": "PO=15679", "why": "Ponctions létales: isolated Bacterrib. Map and cell inferred from the three Salbatroces routes."},
+    {"map": 140510465, "npc": 2644, "cell": 301, "orientation": 1, "criterion": "PO=15680", "why": "Ponctions létales: isolated Tabacille. Map and cell inferred from the three Salbatroces routes."},
+    {"npc": 1279, "map": 54163769, "cell": 313, "orientation": 1, "criterion": "Qa=583|(Qf=581&Qf=582&Sc=703)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1273, "map": 54165815, "cell": 261, "orientation": 1, "criterion": "Qa=583&Qo>7148", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4504, "map": 194774020, "cell": 252, "orientation": 1, "criterion": "Qf=2010&PL>179&Qf=626&Sc=702", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4550, "map": 54171473, "cell": 230, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014101", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4550, "map": 54173007, "cell": 285, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014102", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4550, "map": 54172494, "cell": 433, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014103", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4550, "map": 54174540, "cell": 94, "orientation": 1, "criterion": "Qa=2014&Qo>14334&Qo<14339&Ue!-2014104", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 956, "map": 88605704, "cell": 316, "orientation": 1, "criterion": "Qa=640&Qo>3915&Qo<3919", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1362, "map": 54789135, "cell": 330, "orientation": 1, "criterion": "Qs=1196&Qo<3970", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1396, "map": 54534171, "cell": 329, "orientation": 1, "criterion": "Qf=646", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1261, "map": 54174510, "cell": 344, "orientation": 1, "criterion": "Qa=632&Qo<4101", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1373, "map": 54174025, "cell": 400, "orientation": 1, "criterion": "Qa=632&Qo<4102", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4513, "map": 194775044, "cell": 311, "orientation": 1, "criterion": "Qf=2010&Qf=646&PL>179&Sc=702", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4536, "map": 194777092, "cell": 300, "orientation": 1, "criterion": "Qa=2018&Qo<14355", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4538, "map": 54165303, "cell": 274, "orientation": 1, "criterion": "Qa=2018&Qo<14358&Qo>14356", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4537, "map": 54165303, "cell": 303, "orientation": 1, "criterion": "Qa=2018&Qo<14358&Qo>14356", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4539, "map": 54168356, "cell": 274, "orientation": 1, "criterion": "Qa=2018&Qo<14361&Qo>14359", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4540, "map": 54168356, "cell": 303, "orientation": 1, "criterion": "Qa=2018&Qo<14361&Qo>14359", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4541, "map": 54168356, "cell": 330, "orientation": 1, "criterion": "Qa=2018&Qo<14361&Qo>14359", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4542, "map": 54176048, "cell": 274, "orientation": 1, "criterion": "Qa=2018&Qo<14364&Qo>14362", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1351, "map": 54170912, "cell": 271, "orientation": 1, "criterion": "(SH>16&SH<21)&PL>109", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1350, "map": 54170912, "cell": 300, "orientation": 1, "criterion": "((SH>16&SH<21)&PL>109)|(Qs=1191&Qo<3948)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1301, "map": 54175017, "cell": 345, "orientation": 1, "criterion": "Qa=634&Qo<3934&Qo>3933", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1352, "map": 54535193, "cell": 316, "orientation": 1, "criterion": "Qa=634&Qo<3946&Qo>3945", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1354, "map": 68420613, "cell": 330, "orientation": 1, "criterion": "Qa=634&Qo<3955&Qo>3954", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1351, "map": 54166335, "cell": 301, "orientation": 1, "criterion": "Qa=634&Qo<3959&Qo>3958", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1273, "map": 54165815, "cell": 329, "orientation": 1, "criterion": "Qa=677&Qo<4300&Qo>4299", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4496, "map": 194905088, "cell": 330, "orientation": 1, "criterion": "Qf=2010&PL>179&Sc=702&Qa!2011&Qf!2011", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4501, "map": 194775300, "cell": 287, "orientation": 1, "criterion": "Qa=2011&Qo<14271", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4506, "map": 194775046, "cell": 315, "orientation": 1, "criterion": "Qa=2019&Qo<14302", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4522, "map": 194775046, "cell": 349, "orientation": 1, "criterion": "Qa=2019&Qo<14301&Qo>14291", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4520, "map": 108922368, "cell": 289, "orientation": 1, "criterion": "Qa=2019&Qo<14297&Qo>14295", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4508, "map": 194778114, "cell": 344, "orientation": 1, "criterion": "Qa=2011&Qo>14270&Qo<14273", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4526, "map": 194778112, "cell": 318, "orientation": 1, "criterion": "Qa=2012", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2637, "map": 54163257, "cell": 300, "orientation": 1, "criterion": "Qa=1568&Qo<9059&Qo>9058", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2638, "map": 54171982, "cell": 300, "orientation": 1, "criterion": "Qa=1568&Qo<9061&Qo>9060", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2639, "map": 60033541, "cell": 300, "orientation": 1, "criterion": "Qa=1568&Qo<9063&Qo>9062", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2640, "map": 54169419, "cell": 300, "orientation": 1, "criterion": "Qa=1568&Qo<9065&Qo>9064", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1319, "map": 54167893, "cell": 299, "orientation": 1, "criterion": "Qa=593&Qo<3989", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1355, "map": 54531089, "cell": 290, "orientation": 1, "criterion": "Qa=593&Qo<3987&Qo>3986", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1361, "map": 57152769, "cell": 310, "orientation": 1, "criterion": "Qa=594&Qo>4000&Qo<4003", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1398, "map": 64226304, "cell": 323, "orientation": 1, "criterion": "Qa=595&Qo>4321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1261, "map": 54174510, "cell": 344, "orientation": 1, "criterion": "Qa=595&Qs=1295", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1263, "map": 54534161, "cell": 334, "orientation": 1, "criterion": "Qa=595&(Qs=1295|Qs=1296)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1252, "map": 54534161, "cell": 306, "orientation": 1, "criterion": "Qa=595&Qs=1295", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1398, "map": 54168877, "cell": 324, "orientation": 1, "criterion": "Qa=595&(Qs=1297|Qs=1299)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1297, "map": 58204166, "cell": 317, "orientation": 1, "criterion": "Qa=595&Qs=1297", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1280, "map": 54173998, "cell": 151, "orientation": 1, "criterion": "Qa=595&Qs=1297", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1350, "map": 54175019, "cell": 303, "orientation": 1, "criterion": "Qa=595&Qs=1298", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1350, "map": 54170912, "cell": 329, "orientation": 1, "criterion": "Qa=595&Qs=1298", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2036, "map": 111675392, "cell": 287, "orientation": 1, "criterion": "Qa=1321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2049, "map": 108925440, "cell": 316, "orientation": 1, "criterion": "Qa=1321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2034, "map": 109056515, "cell": 312, "orientation": 1, "criterion": "Qa=1321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2035, "map": 111675392, "cell": 316, "orientation": 1, "criterion": "Qa=1321", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2031, "map": 110892036, "cell": 356, "orientation": 1, "criterion": "Qa=1319", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2033, "map": 108797714, "cell": 323, "orientation": 1, "criterion": "Qa=1320&Qo<7288", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2033, "map": 109316098, "cell": 314, "orientation": 1, "criterion": "Qa=1320&Qo<7296&Qo>7289", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2033, "map": 108794654, "cell": 317, "orientation": 1, "criterion": "Qa=1320&Qo<7297&Qo>7296", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2041, "map": 108007948, "cell": 321, "orientation": 1, "criterion": "Qa=1322", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2044, "map": 108007948, "cell": 305, "orientation": 1, "criterion": "Qa=1322&Qo>7410", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2043, "map": 163082, "cell": 321, "orientation": 1, "criterion": "Qa=1322&Qo<7412&Qo>7411", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2043, "map": 108007948, "cell": 331, "orientation": 1, "criterion": "Qa=1322&Qo>7412", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"map": 108922368, "npc": 2003, "cell": 370, "remove": true},
+    {"map": 108922368, "npc": 2003, "cell": 311, "orientation": 1, "why": "Clear the interaction hitbox at the castle entrance."},
+    {"npc": 1390, "map": 60032516, "cell": 319, "orientation": 1, "criterion": "Qa=596", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1388, "map": 60032516, "cell": 335, "orientation": 1, "criterion": "Qa=596", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1379, "map": 59771912, "cell": 333, "orientation": 1, "criterion": "Qa=596&Qs=1258&SH>7&SH<20", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1379, "map": 57279745, "cell": 301, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1380, "map": 57279745, "cell": 300, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1378, "map": 57279745, "cell": 289, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 57, "map": 99096077, "cell": 301, "orientation": 1, "criterion": "Qa=678", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1389, "map": 60036099, "cell": 363, "orientation": 1, "criterion": "Qa=596&Qo>4201&Qo<4202", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1389, "map": 60036099, "cell": 348, "orientation": 1, "criterion": "Qa=596&Qo>4202&Qo<4203", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1402, "map": 61868034, "cell": 312, "orientation": 1, "criterion": "Qa=597&Qo<4433", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1405, "map": 62129672, "cell": 326, "orientation": 1, "criterion": "Qa=598&Qo>4436&Qo<4451", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1405, "map": 62132994, "cell": 314, "orientation": 1, "criterion": "Qa=598&Qo>4457&Qo<4460", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2027, "map": 60036103, "cell": 300, "orientation": 1, "criterion": "Qa=1318&Qo<7253&Qo>7250", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2027, "map": 54172489, "cell": 310, "orientation": 1, "criterion": "Qa=1318&Qo<7264&Qo>7254", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2067, "map": 108004876, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7482&Qo<7483", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2068, "map": 108004876, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7483&Qo<7484", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2069, "map": 111150345, "cell": 271, "orientation": 1, "criterion": "Qa=1323&Qo>7485&Qo<7486", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2071, "map": 110365698, "cell": 257, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2063, "map": 110365698, "cell": 273, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2064, "map": 110365698, "cell": 287, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2065, "map": 110365698, "cell": 301, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2066, "map": 110365698, "cell": 315, "orientation": 1, "criterion": "Qa=1323&Qo>7479&Qo<7481", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2033, "map": 54169416, "cell": 314, "orientation": 1, "criterion": "Qa=1324&Qo>7502&Qo<7503", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2034, "map": 112592142, "cell": 282, "orientation": 1, "criterion": "Qa=1324&Qo>7509&Qo<7512", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2013, "map": 111150342, "cell": 313, "orientation": 1, "criterion": "Qa=1326&Qo>7276&Qo<7280", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2024, "map": 108792832, "cell": 288, "orientation": 1, "criterion": "Qa=1326&Qo>7282&Qo<7285", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1300, "map": 54165815, "cell": 277, "orientation": 1, "criterion": "((Qa=583&Qo>7148)|(Qf=583&Sc=703&Qa!1286&Qf!1286)|Qa=1286)|(Qf=583&Qa=1327&Qo>7459&Qo<7461)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2059, "map": 112592134, "cell": 344, "orientation": 1, "criterion": "Qa=1333&Qo>7423&Qo<7425", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2060, "map": 112461068, "cell": 300, "orientation": 1, "criterion": "Qa=1333&Qo>7425&Qo<7427", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 2061, "map": 112461062, "cell": 343, "orientation": 1, "criterion": "Qa=1333&Qo>7427&Qo<7429", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4529, "map": 194776324, "cell": 300, "orientation": 1, "criterion": "Qa=2013&Qo<14330", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4530, "map": 194774022, "cell": 328, "orientation": 1, "criterion": "Qa=2013&Qo>14325&Qo<14326", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 4549, "map": 194776324, "cell": 301, "orientation": 1, "criterion": "Qa=2013&Qo>14329&Qo<14330&Ue=-201314330", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }
