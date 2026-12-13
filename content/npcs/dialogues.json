@@ -149966,7 +149966,7 @@
   "map": 54171975,
   "opening": 8314,
   "lines": [
-    {"message": 8314, "choices": [{"reply": 8667, "quest": 597, "completes": 4425, "params": [[30, 4425]], "criterion": "Qa=597&Qo<4425&Qo>4424", "next": 8616}, {"reply": 8668, "next": 8617, "criterion": "Qa=597&Qo<4426&Qo>4425&PO>12048,9&PO>12049,9&PO>12050,9&PO>12051,9&PO>12052,9&PO>12053,9"}, {"reply": 8423, "next": 8380, "criterion": "Qa=678&Qo>4179&Qo<4183&PO>11847,2"}, {"reply": 8431, "quest": 596, "completes": 4199, "params": [[30, 4199]], "criterion": "Qa=596&Qo<4199&Qo>4178", "holds": 11851, "next": 8405}, {"reply": 8432, "quest": 596, "completes": 4201, "params": [[30, 4201]], "criterion": "Qa=596&Qo<4201&Qo>4200", "takes": 11852, "next": 8406}, {"reply": 8503, "quest": 677, "completes": 4278, "criterion": "Qa=677&Qo<4278", "params": [[30, 4278]], "next": 8465}, {"reply": 35163, "quest": 1912, "beforeObjective": 13123, "next": 29310}, {"reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0"}, {"reply": 8571, "next": 8522, "quest": 683, "criterion": "Qa=683&Qo<4465", "completes": 4465, "params": [[30, 4465]]}]},
+    {"message": 8314, "choices": [{"reply": 8667, "quest": 597, "completes": 4425, "params": [[30, 4425]], "criterion": "Qa=597&Qo<4425&Qo>4424", "next": 8616}, {"reply": 8668, "next": 8617, "criterion": "Qa=597&Qo<4426&Qo>4425&PO>12048,9&PO>12049,9&PO>12050,9&PO>12051,9&PO>12052,9&PO>12053,9"}, {"reply": 8423, "next": 8380, "criterion": "Qa=678&Qo>4179&Qo<4183&PO>11847,2"}, {"reply": 8431, "quest": 596, "completes": 4199, "params": [[30, 4199]], "criterion": "Qa=596&Qo<4199&Qo>4178", "holds": 11851, "next": 8405}, {"reply": 8432, "quest": 596, "completes": 4201, "params": [[30, 4201]], "criterion": "Qa=596&Qo<4201&Qo>4200", "next": 8406}, {"reply": 8503, "quest": 677, "completes": 4278, "criterion": "Qa=677&Qo<4278", "params": [[30, 4278]], "next": 8465}, {"reply": 35163, "quest": 1912, "beforeObjective": 13123, "next": 29310}, {"reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0"}, {"reply": 8571, "next": 8522, "quest": 683, "criterion": "Qa=683&Qo<4465", "completes": 4465, "params": [[30, 4465]]}]},
     {"message": 29310, "choices": [{"reply": 35162, "quest": 1912, "next": 29311}]},
     {"message": 29311, "choices": [{"reply": 35161, "quest": 1912, "next": 29312}]},
     {"message": 29312, "choices": [{"reply": 35160, "quest": 1912, "completes": 13123, "params": [[30, 13123]]}]},
@@ -150360,7 +150360,7 @@
     {"message": 14843, "choices": [{"reply": 17395, "startsQuest": 1339, "params": [[34, 1339]]}]},
     {"message": 14844, "choices": []},
     {"message": 14859, "choices": [{"reply": 17418, "startsQuest": 1321, "criterion": "PL>179&Qa=1325&Sc=703&Qa!1321&Qf!1321", "params": [[34, 1321]]}]},
-    {"message": 14883, "choices": [{"reply": 17444, "quest": 1321, "completes": 7376, "params": [[30, 7376]], "criterion": "Qa=1321&Qo<7376&Qo>7374", "takes": 14210, "next": 14884}]},
+    {"message": 14883, "choices": [{"reply": 17444, "quest": 1321, "completes": 7376, "params": [[30, 7376]], "criterion": "Qa=1321&Qo<7376&Qo>7374", "next": 14884}]},
     {"message": 14884, "choices": []},
     {"message": 15170, "choices": [{"reply": 17833, "startsQuest": 1324, "criterion": "PL>189&Qa=1325&Qf=1323&Qo>7245&Sc=703&Qa!1324&Qf!1324", "params": [[34, 1324]]}, {"reply": 17842, "quest": 1324, "criterion": "Qa=1324&Qo>7503&Qo<7504", "next": 15179}]},
     {"message": 15179, "choices": [{"reply": 17846, "quest": 1324, "criterion": "Qa=1324&Qo>7507&Qo<7508", "next": 15183}]},
@@ -150716,7 +150716,7 @@
   "lines": [
     {"message": 14695, "choices": [{"reply": 17213, "quest": 1319, "completes": 7259, "params": [[30, 7259]], "criterion": "Qa=1319&Qo<7259&Qo>7258"}, {"reply": 17213, "criterion": "Qa=1319&Qo<7260&Qo>7258&Qo>7259"}]},
     {"message": 14709, "choices": [{"reply": 17225, "quest": 1319, "completes": 7261, "params": [[30, 7261]], "criterion": "Qa=1319&Qo<7261&Qo>7260", "gives": 14178, "next": 14710}]},
-    {"message": 14710, "choices": [{"reply": 17247, "quest": 1319, "completes": 7270, "params": [[30, 7270]], "criterion": "Qa=1319&Qo<7270&Qo>7268", "takes": 14177, "next": 14731}]},
+    {"message": 14710, "choices": [{"reply": 17247, "quest": 1319, "completes": 7270, "params": [[30, 7270]], "criterion": "Qa=1319&Qo<7270&Qo>7268", "next": 14731}]},
     {"message": 14731, "choices": []}
   ],
   "openings": [
@@ -150899,7 +150899,7 @@
   "map": 54174025,
   "opening": 8318,
   "lines": [
-    {"message": 8318, "choices": [{"reply": 8414, "next": 8365, "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}, {"reply": 8416, "quest": 596, "completes": 4171, "params": [[30, 4171]], "criterion": "Qa=596&Qo<4171&Qo>4170", "takes": 11846}, {"reply": 8418, "quest": 596, "completes": 4173, "params": [[30, 4173]], "criterion": "Qa=596&Qo<4173&Qo>4172"}, {"reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]]}]},
+    {"message": 8318, "choices": [{"reply": 8414, "next": 8365, "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}, {"reply": 8416, "quest": 596, "completes": 4171, "params": [[30, 4171]], "criterion": "Qa=596&Qo<4171&Qo>4170"}, {"reply": 8418, "quest": 596, "completes": 4173, "params": [[30, 4173]], "criterion": "Qa=596&Qo<4173&Qo>4172"}, {"reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]]}]},
     {"message": 8525, "choices": []},
     {"message": 8365, "choices": [{"reply": 8415, "startsQuest": 596, "params": [[34, 596]], "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}]}
   ],
@@ -150910,7 +150910,7 @@
   "map": 60032516,
   "opening": 8416,
   "lines": [
-    {"message": 8416, "choices": [{"reply": 8417, "quest": 596, "completes": 4172, "params": [[30, 4172]], "criterion": "Qa=596&Qo<4172"}, {"reply": 8437, "quest": 596, "completes": 4206, "params": [[30, 4206]], "criterion": "Qa=596&Qo<4206&Qo>4205", "takes": 11851, "next": 8414}]},
+    {"message": 8416, "choices": [{"reply": 8417, "quest": 596, "completes": 4172, "params": [[30, 4172]], "criterion": "Qa=596&Qo<4172"}, {"reply": 8437, "quest": 596, "completes": 4206, "params": [[30, 4206]], "criterion": "Qa=596&Qo<4206&Qo>4205", "next": 8414}]},
     {"message": 8414, "choices": []}
   ]
 },
@@ -150983,7 +150983,7 @@
   "map": 57279745,
   "opening": 8374,
   "lines": [
-    {"message": 8374, "choices": [{"reply": 8424, "quest": 678, "completes": 4184, "params": [[30, 4184]], "criterion": "Qa=678&Qo<4184&Qo>4183", "takes": 11848, "next": 8382}]},
+    {"message": 8374, "choices": [{"reply": 8424, "quest": 678, "completes": 4184, "params": [[30, 4184]], "criterion": "Qa=678&Qo<4184&Qo>4183", "next": 8382}]},
     {"message": 8382, "choices": []}
   ]
 },
@@ -151033,7 +151033,7 @@
     {"quest": 679, "objective": 4262, "message": 8432}
   ],
   "lines": [
-    {"message": 8429, "choices": [{"reply": 8427, "quest": 678, "completes": 4197, "params": [[30, 4197]], "criterion": "Qa=678&Qo<4197&Qo>4196", "takes": 11849, "next": 8393}, {"reply": 8624, "next": 8430}]},
+    {"message": 8429, "choices": [{"reply": 8427, "quest": 678, "completes": 4197, "params": [[30, 4197]], "criterion": "Qa=678&Qo<4197&Qo>4196", "next": 8393}, {"reply": 8624, "next": 8430}]},
     {"message": 8430, "choices": [{"reply": 8452, "startsQuest": 679, "params": [[34, 679]], "next": 8574, "criterion": "PL>159&Qa!679&Qf!679"}]},
     {"message": 8574, "choices": []},
     {"message": 8431, "choices": [{"reply": 8453, "quest": 679, "completes": 4258, "params": [[30, 4258]], "next": 8434, "holds": 11304, "holdsCount": 1}, {"reply": 8454, "quest": 679, "completes": 4259, "params": [[30, 4259]], "next": 8435, "holds": 11305, "holdsCount": 1}, {"reply": 8455, "quest": 679, "completes": 4260, "params": [[30, 4260]], "next": 8436, "holds": 11901, "holdsCount": 1}, {"reply": 8456, "quest": 679, "completes": 4261, "params": [[30, 4261]], "next": 8437, "holds": 11902, "holdsCount": 1}]},
@@ -151571,7 +151571,7 @@
   "lines": [
     {"message": 14961, "choices": [{"reply": 17547, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "next": 14958}, {"reply": 17552, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14961}, {"reply": 17551, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14962}]},
     {"message": 14958, "choices": [{"reply": 17546, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "next": 14959}]},
-    {"message": 14959, "choices": [{"reply": 17545, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464"}]},
+    {"message": 14959, "choices": [{"reply": 17545, "quest": 1327, "criterion": "Qa=1327&Qo>7497&Qo<7464", "completes": 7464, "params": [[30, 7464]]}]},
     {"message": 14962, "choices": [{"reply": 17550, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14963}]},
     {"message": 14963, "choices": [{"reply": 17549, "quest": 1327, "criterion": "Qa=1327&Qo>7465&Qo<7466", "next": 14964}]}
   ]

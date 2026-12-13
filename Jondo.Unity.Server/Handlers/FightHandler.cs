@@ -11877,8 +11877,8 @@ namespace Jondo.Unity.Server.Handlers
             // fallen. The spell's own effects bring Wulan in and remove the first-phase buffs.
             if (monster.MonsterId == 6560 && fight.RoleplayMapId == 207624194
                 && monster.Buffs.TieneEstado(2161) && !monster.Buffs.TieneEstado(2162)
-                && !fight.Azul.Any(f => f.IsAlive && f.MonsterId == 6562)
-                && fight.Azul.FirstOrDefault(f => f.IsAlive && !f.IsMonster && !f.EsInvocado) is { } defender)
+                && !fight.Enemigos(monster.Id).Any(f => f.IsAlive && f.MonsterId == 6562)
+                && fight.Enemigos(monster.Id).FirstOrDefault(f => f.IsAlive && !f.IsMonster && !f.EsInvocado) is { } defender)
             {
                 await CastAtAsync(stream, fight, monster, 18679, 1, defender.CellId);
                 await EndMonsterTurnAsync(stream, fight);

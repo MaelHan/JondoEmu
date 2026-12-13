@@ -1,0 +1,213 @@
+{
+  "purpose": "Locator-only migration for preserved quest objectives after native-order refactoring. No quest, row or native play record is removed, and no new native play-through is claimed.",
+  "source_before_refactor": "d0c0b89eafa8194804fc483b735395dd9a03ee78",
+  "native_records_before": 972,
+  "native_records_after": 972,
+  "changed_locator_fields": "kind only",
+  "migrations": [
+    {
+      "quest": 597,
+      "objective": 4432,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4437,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4439,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4441,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4443,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4445,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4447,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4449,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4452,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4457,
+      "from_kind": "reply",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4458,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 598,
+      "objective": 4459,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 634,
+      "objective": 3959,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 678,
+      "objective": 4179,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 678,
+      "objective": 4185,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 678,
+      "objective": 4187,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 678,
+      "objective": 4188,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1322,
+      "objective": 7415,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1323,
+      "objective": 7483,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1323,
+      "objective": 7485,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1324,
+      "objective": 7511,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7233,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7234,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7235,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7236,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7241,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1325,
+      "objective": 7245,
+      "from_kind": "talk",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1326,
+      "objective": 7275,
+      "from_kind": "enter",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1327,
+      "objective": 7464,
+      "from_kind": "reply",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1327,
+      "objective": 7497,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1333,
+      "objective": 7425,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1333,
+      "objective": 7427,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1333,
+      "objective": 7429,
+      "from_kind": "beat",
+      "to_kind": "order"
+    },
+    {
+      "quest": 1333,
+      "objective": 7498,
+      "from_kind": "enter",
+      "to_kind": "order"
+    }
+  ]
+}
