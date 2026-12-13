@@ -72,7 +72,13 @@ namespace Jondo.Unity.Server.Handlers
 
         /// <summary>Are there challenges to offer in this fight?</summary>
         public static bool Any(FightInstance fight)
-            => Challenges.Pair(GroupLevel(fight), NoneFixed, _dado).Count > 0;
+            => PairFor(fight, NoneFixed).Count > 0;
+
+        /// <summary>Normal offers respect the party and enemy counts, excluding summons.</summary>
+        internal static IReadOnlyList<Challenges.Challenge> PairFor(FightInstance fight,
+                                                                  IReadOnlyCollection<int> alreadyFixed)
+            => Challenges.Pair(GroupLevel(fight), alreadyFixed, _dado,
+                fight.Azul.Count(ally => !ally.EsInvocado), fight.Rojo.Count(enemy => !enemy.EsInvocado));
 
         private static readonly int[] NoneFixed = Array.Empty<int>();
 
@@ -113,7 +119,7 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
-            var pair = Challenges.Pair(GroupLevel(fight), FixedIds(fight), _dado);
+            var pair = PairFor(fight, FixedIds(fight));
             // A test may ask for one challenge so a check does not wait on the draw (test API «challenge»).
             if (TestNextChallenge != 0 && Challenges.Get(TestNextChallenge) is { } wanted
                 && Array.IndexOf(FixedIds(fight), wanted.Id) < 0)
@@ -194,7 +200,7 @@ namespace Jondo.Unity.Server.Handlers
 
             while (fight.ChallengesPending)
             {
-                var pareja = Challenges.Pair(GroupLevel(fight), FixedIds(fight), _dado);
+                var pareja = PairFor(fight, FixedIds(fight));
                 if (pareja.Count == 0) break;
                 await FixAsync(fight, pareja[0].Id);
             }

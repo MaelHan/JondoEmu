@@ -12,7 +12,7 @@ using Xunit;
 namespace Jondo.Unity.Tests.Combat
 {
     /// <summary>
-    /// Four of the generic challenges, by their descriptions: «Manos limpias» (no direct damage),
+    /// Four of the generic challenges, by their descriptions: «Manos limpias» (no direct finishing blow),
     /// «Cada uno con su monstruo» (nobody else's enemy), «Espejo» (an ally behind the one who falls)
     /// and how «El dos por uno» and the others are offered at all.
     /// </summary>
@@ -64,18 +64,213 @@ namespace Jondo.Unity.Tests.Combat
                 Assert.Equal(id, Challenges.KindOf(id));
         }
 
-        [Fact]
-        public async Task Clean_hands_breaks_on_a_direct_hit_only()
+        [Theory]
+        [InlineData(false, true, false, false)]
+        [InlineData(true, true, false, true)]
+        [InlineData(true, false, false, false)]
+        [InlineData(true, true, true, false)]
+        public async Task Clean_hands_judges_the_finishing_blow(bool lethal, bool direct, bool summoned, bool broken)
         {
             if (!Available) return;
             Load();
-            await using var pipe = await ClientPipe.OpenAsync(8_960_100_001, 8_960_100_001, 191105026, "Uno");
-            var (fight, a, _, enemy) = Fight(ChallengeWatcher.ManosLimpias, 8_960_100_000);
+            const long character = 8_960_100_001;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, _, enemy) = Fight(ChallengeWatcher.ManosLimpias, character - 1);
+            Fighter attacker = a;
+            if (summoned)
+            {
+                attacker = Turret(a);
+                fight.AddPlayer(attacker);
+            }
 
-            await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, enemy, 10, a, 1, direct: false);   // a trap, a poison
-            Assert.DoesNotContain(ChallengeWatcher.ManosLimpias, fight.ChallengesBroken);
-            await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, enemy, 10, a, 1, direct: true);
-            Assert.Contains(ChallengeWatcher.ManosLimpias, fight.ChallengesBroken);
+            // The real damage path reports the hit after TakeDamage.
+            int damage = lethal ? enemy.CurrentHP : 10;
+            enemy.TakeDamage(damage);
+            await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, enemy, damage, attacker, 1, direct: direct);
+            Assert.Equal(broken, fight.ChallengesBroken.Contains(ChallengeWatcher.ManosLimpias));
+        }
+
+        [Fact]
+        public async Task Clean_hands_allows_direct_weakening_before_an_indirect_finish()
+        {
+            if (!Available) return;
+            Load();
+            const long character = 8_960_100_201;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, _, enemy) = Fight(ChallengeWatcher.ManosLimpias, character - 1);
+            try
+            {
+                enemy.TakeDamage(90);
+                await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, enemy, 90, a, 1, direct: true);
+                Assert.DoesNotContain(ChallengeWatcher.ManosLimpias, fight.ChallengesBroken);
+                enemy.TakeDamage(10);
+                await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, enemy, 10, a, 1, direct: false);
+                await ChallengeWatcher.DiedAsync(pipe.ToClient, fight, enemy, false, a);
+                Assert.DoesNotContain(ChallengeWatcher.ManosLimpias, fight.ChallengesBroken);
+                Assert.Equal(50, ChallengeWatcher.EndBonus(fight, won: true));
+            }
+            finally { ChallengeWatcher.Forget(fight); }
+        }
+
+        private static Fighter Turret(Fighter owner) => new()
+        {
+            Id = -5, TeamId = 0, CellId = 210, MaxHP = 50, CurrentHP = 50,
+            IsMonster = true, Invocador = owner.Id, Name = "Harpooner",
+        };
+
+        [Theory]
+        [InlineData(ChallengeWatcher.Intocable)]
+        [InlineData(ChallengeWatcher.Superviviente)]
+        public async Task A_turret_can_lose_life_or_die_without_failing_its_owners_challenge(int challenge)
+        {
+            if (!Available) return;
+            Load();
+            long character = 8_960_100_301 + challenge;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, _, enemy) = Fight(challenge, character - 1);
+            var turret = Turret(a);
+            fight.AddPlayer(turret);
+            if (challenge == ChallengeWatcher.Intocable)
+            {
+                turret.TakeDamage(10);
+                await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, turret, 10, enemy, 1);
+            }
+            else
+            {
+                turret.CurrentHP = 0;
+                await ChallengeWatcher.AllyDiedAsync(pipe.ToClient, fight, turret, enemy);
+            }
+            Assert.DoesNotContain(challenge, fight.ChallengesBroken);
+            Assert.Equal(50, ChallengeWatcher.EndBonus(fight, won: true));
+
+            if (challenge == ChallengeWatcher.Intocable)
+                await ChallengeWatcher.DamagedAsync(pipe.ToClient, fight, a, 10, enemy, 1);
+            else
+            {
+                a.CurrentHP = 0;
+                await ChallengeWatcher.AllyDiedAsync(pipe.ToClient, fight, a, enemy);
+            }
+            Assert.Contains(challenge, fight.ChallengesBroken);
+        }
+
+        [Fact]
+        public async Task A_boss_rule_that_explicitly_protects_summons_still_fails_on_a_turret_death()
+        {
+            if (!Available) return;
+            Load();
+            const int summonRule = 1067;
+            const long character = 8_960_100_401;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, _, enemy) = Fight(summonRule, character - 1);
+            var turret = Turret(a);
+            fight.AddPlayer(turret);
+            turret.CurrentHP = 0;
+            Assert.Equal(Challenges.BossRule.NoAllySummonKilledByEnemy, Challenges.Get(summonRule)!.Rule);
+
+            await ChallengeWatcher.AllyDiedAsync(pipe.ToClient, fight, turret, enemy);
+            Assert.Contains(summonRule, fight.ChallengesBroken);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task Distribution_ignores_turrets_as_participants_and_credits_their_kills_to_the_owner(bool turretKills)
+        {
+            if (!Available) return;
+            Load();
+            const long character = 8_960_100_501;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, b, enemy) = Fight(ChallengeWatcher.Reparto, character - 1);
+            var turret = Turret(a);
+            fight.AddPlayer(turret);
+            try
+            {
+                enemy.CurrentHP = 0;
+                await ChallengeWatcher.DiedAsync(pipe.ToClient, fight, enemy, false, turretKills ? turret : a);
+                var other = fight.Rojo[1];
+                other.CurrentHP = 0;
+                await ChallengeWatcher.DiedAsync(pipe.ToClient, fight, other, false, b);
+
+                Assert.Equal(50, ChallengeWatcher.EndBonus(fight, won: true));
+                Assert.Equal(50, await ChallengeWatcher.FightEndedAsync(pipe.ToClient, fight, won: true));
+                Assert.Contains(ChallengeWatcher.Reparto, ChallengeWatcher.WonIn(fight));
+            }
+            finally { ChallengeWatcher.Forget(fight); }
+        }
+
+        [Fact]
+        public async Task Distribution_still_requires_a_kill_by_every_non_summoned_ally()
+        {
+            if (!Available) return;
+            Load();
+            const long character = 8_960_100_511;
+            await using var pipe = await ClientPipe.OpenAsync(character, character, 191105026, "Uno");
+            var (fight, a, _, enemy) = Fight(ChallengeWatcher.Reparto, character - 1);
+            var turret = Turret(a);
+            fight.AddPlayer(turret);
+            try
+            {
+                enemy.CurrentHP = 0;
+                await ChallengeWatcher.DiedAsync(pipe.ToClient, fight, enemy, false, turret);
+                Assert.Equal(0, ChallengeWatcher.EndBonus(fight, won: true));
+                Assert.Equal(0, await ChallengeWatcher.FightEndedAsync(pipe.ToClient, fight, won: true));
+                Assert.Contains(ChallengeWatcher.Reparto, fight.ChallengesBroken);
+            }
+            finally { ChallengeWatcher.Forget(fight); }
+        }
+
+        [Theory]
+        [InlineData(33, 1, 2, false)]
+        [InlineData(33, 2, 2, true)]
+        [InlineData(37, 1, 2, false)]
+        [InlineData(44, 1, 2, false)]
+        [InlineData(44, 2, 2, true)]
+        [InlineData(44, 3, 2, false)]
+        [InlineData(44, 3, 3, true)]
+        [InlineData(46, 2, 1, false)]
+        [InlineData(46, 2, 2, true)]
+        [InlineData(46, 8, 8, true)]
+        [InlineData(42, 1, 3, false)]
+        [InlineData(42, 1, 4, true)]
+        public void Party_criteria_keep_their_parentheses_and_alternatives(int challenge, int players, int monsters, bool fits)
+        {
+            if (!Available) return;
+            Load();
+            Assert.Equal(fits, Challenges.FitsParty(Challenges.Get(challenge)!, players, monsters));
+        }
+
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(2, true)]
+        public void Normal_challenge_draws_apply_the_real_party_size(int players, bool survivorAllowed)
+        {
+            if (!Available) return;
+            Load();
+            var seen = new System.Collections.Generic.HashSet<int>();
+            for (int seed = 0; seed < 128; seed++)
+            {
+                var pair = Challenges.Pair(1000, System.Array.Empty<int>(), new System.Random(seed), players, 4);
+                Assert.NotEmpty(pair);
+                Assert.All(pair, c => Assert.True(Challenges.FitsParty(c, players, 4), c.Name));
+                foreach (var challenge in pair) seen.Add(challenge.Id);
+            }
+            Assert.Equal(survivorAllowed, seen.Contains(ChallengeWatcher.Superviviente));
+        }
+
+        [Fact]
+        public void Summoned_turrets_do_not_make_a_solo_fight_eligible_for_survivor()
+        {
+            if (!Available) return;
+            Load();
+            var (fight, a, b, _) = Fight(ChallengeWatcher.Superviviente, 8_960_100_600);
+            b.Invocador = a.Id; // the second allied fighter is a turret, not another participant
+            foreach (var enemy in fight.Rojo) enemy.Level = 100;
+            for (int draw = 0; draw < 64; draw++)
+            {
+                var pair = ChallengeHandler.PairFor(fight, System.Array.Empty<int>());
+                Assert.All(pair, c => Assert.True(Challenges.FitsParty(c, 1, 2), c.Name));
+                Assert.DoesNotContain(pair, c => c.Id == ChallengeWatcher.Superviviente);
+            }
         }
 
         [Fact]
