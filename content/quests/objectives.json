@@ -20746,6 +20746,22 @@
     {"quest": 678, "objective": 4195, "kind": "reply", "map": 99096077, "npc": 57, "replies": [8425], "anyOrder": true, "afterObjectives": [4188], "requires": [{"item": 11889, "count": 1}], "spends": true},
     {"quest": 678, "objective": 4196, "kind": "reply", "map": 99096077, "npc": 57, "replies": [8426], "afterObjectives": [4195], "anyOrder": true},
     {"quest": 678, "objective": 4197, "kind": "reply", "map": 57279745, "npc": 1378, "replies": [8427], "anyOrder": true, "afterObjectives": [4196]},
-    {"quest": 678, "objective": 4198, "kind": "reply", "map": 57279745, "npc": 1377, "replies": [8428], "afterObjectives": [4184, 4187, 4197]}
+    {"quest": 678, "objective": 4198, "kind": "reply", "map": 57279745, "npc": 1377, "replies": [8428], "afterObjectives": [4184, 4187, 4197]},
+    {"quest": 597, "objective": 4420, "kind": "reply", "map": 61868034, "npc": 1402, "replies": [8662]},
+    {"quest": 597, "objective": 4422, "kind": "reply", "map": 54171467, "npc": 1371, "replies": [8665], "anyOrder": true, "afterObjectives": [4421, 4424], "requires": [{"item": 11107, "count": 35}], "spends": true},
+    {"quest": 597, "objective": 4423, "kind": "reply", "map": 54171467, "npc": 1371, "replies": [8665], "anyOrder": true, "afterObjectives": [4422, 4424], "requires": [{"item": 12047, "count": 10}], "spends": true, "gives": [{"item": 12054, "count": 1}]},
+    {"quest": 597, "objective": 4426, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4425], "requires": [{"item": 12048, "count": 10}], "spends": true},
+    {"quest": 597, "objective": 4427, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4426], "requires": [{"item": 12049, "count": 10}], "spends": true},
+    {"quest": 597, "objective": 4428, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4427], "requires": [{"item": 12050, "count": 10}], "spends": true},
+    {"quest": 597, "objective": 4429, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4428], "requires": [{"item": 12051, "count": 10}], "spends": true},
+    {"quest": 597, "objective": 4430, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4429], "requires": [{"item": 12052, "count": 10}], "spends": true},
+    {"quest": 597, "objective": 4431, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8668], "afterObjectives": [4430], "requires": [{"item": 12053, "count": 10}], "spends": true, "gives": [{"item": 12055, "count": 1}, {"item": 12056, "count": 1}]},
+    {"quest": 597, "objective": 4432, "kind": "enter", "map": 61868034},
+    {"quest": 597, "objective": 4433, "kind": "enter", "map": 61868036, "afterObjectives": [4432], "criterion": "Qa=597&Ue=-5974432"},
+    {"quest": 597, "objective": 4434, "kind": "reply", "map": 54174023, "npc": 1403, "replies": [8670], "afterObjectives": [4433]},
+    {"quest": 597, "objective": 4424, "kind": "reply", "map": 54174025, "npc": 1373, "replies": [8666], "anyOrder": true, "afterObjectives": [4421]},
+    {"quest": 597, "objective": 4425, "kind": "reply", "map": 54171975, "npc": 1372, "replies": [8667], "anyOrder": true, "afterObjectives": [4424]},
+    {"quest": 597, "objective": 4421, "kind": "reply", "map": 54171467, "npc": 1371, "replies": [8663], "afterObjectives": [4420]},
+    {"quest": 597, "objective": 4435, "kind": "reply", "map": 54172488, "npc": 1369, "replies": [8671]}
   ]
 }

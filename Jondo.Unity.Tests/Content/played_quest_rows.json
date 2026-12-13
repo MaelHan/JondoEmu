@@ -4161,6 +4161,27 @@
     {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4210,"kind":"reply"},
     {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4211,"kind":"reply"}
   ],
+  "597": [
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4420,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4422,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4423,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4426,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4427,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4428,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4429,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4430,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4431,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4432,"kind":"enter"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4433,"kind":"enter"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4434,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4424,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4425,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4421,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":597,"objective":4435,"kind":"reply"},
+    {"file":"npcs/dialogues.json","npc":1281,"map":54171466,"line":8609,"reply":8661},
+    {"file":"npcs/dialogues.json","npc":1402,"map":61868034,"line":8619,"reply":8669},
+    {"file":"npcs/spawns.json","_list":"spawns","map":61868034,"npc":1402,"cell":312}
+  ],
   "596": [
     {"file":"quests/objectives.json","_list":"bindings","quest":596,"objective":4170,"kind":"click"},
     {"file":"quests/objectives.json","_list":"bindings","quest":596,"objective":4175,"kind":"enter"},
