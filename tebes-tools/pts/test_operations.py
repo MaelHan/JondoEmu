@@ -224,6 +224,45 @@ class OperationTests(unittest.TestCase):
         self.assertEqual((staged / 'bases').resolve(), self.root / 'shared/bases')
         self.assertTrue(list((self.root / 'failed-releases').glob('stale-orphan-*')))
 
+    def test_mod_preferences_survive_release_changes_and_backup_restore(self):
+        packages = [self.root / 'releases' / name for name in ('ai-one', 'ai-two')]
+        for package in packages:
+            package.mkdir()
+            pts.link_persistent_mod_data(package)
+        first = packages[0] / 'mods/data/heroes/ai-play.json'
+        second = packages[1] / 'mods/data/heroes/ai-play.json'
+        first.parent.mkdir()
+        first.write_text('[2]')
+        self.assertEqual(second.read_text(), '[2]')
+        persistent = self.root / 'shared/config/mod-data'
+        self.assertEqual(first.resolve(), persistent / 'heroes/ai-play.json')
+        self.assertEqual(persistent.stat().st_uid, persistent.parent.stat().st_uid)
+        self.assertEqual(persistent.stat().st_gid, persistent.parent.stat().st_gid)
+        self.running = False
+        backup = pts.create_backup('daily', self.old)
+        second.write_text('[3]')
+        pts.restore_backup(backup)
+        self.assertEqual(first.read_text(), '[2]')
+        self.assertEqual(second.read_text(), '[2]')
+
+    def test_mod_data_link_refuses_redirected_persistence(self):
+        redirected = self.root / 'shared/config/mod-data'
+        redirected.symlink_to(self.old, target_is_directory=True)
+        package = self.root / 'releases/no-redirect'
+        package.mkdir()
+        with self.assertRaisesRegex(ValueError, 'real persistent mod-data'):
+            pts.link_persistent_mod_data(package)
+        self.assertFalse((package / 'mods/data').exists())
+
+    def test_mod_data_link_refuses_bundled_player_preferences(self):
+        package = self.root / 'releases/bundled-data'
+        (package / 'mods/data/heroes').mkdir(parents=True)
+        existing = package / 'mods/data/heroes/ai-play.json'
+        existing.write_text('[99]')
+        with self.assertRaisesRegex(ValueError, 'Mutable mod data'):
+            pts.link_persistent_mod_data(package)
+        self.assertEqual(existing.read_text(), '[99]')
+
     def test_wal_database_backup_and_restore_preserve_committed_value(self):
         self.running = False
         # A cold server may still have WAL sidecars after an earlier crash. Keep

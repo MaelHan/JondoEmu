@@ -122,7 +122,8 @@ def verify_extract(archive, manifest, dest, version, source_sha=None):
     for entry in entries:
         p = safe_path(entry['path'])
         name, size, digest = str(p), entry['size'], entry['sha256']
-        if (name in expected or p.parts[0] in WRITABLE or name == RELEASE_RECORD
+        if (name in expected or p.parts[0] in WRITABLE or p.parts[:2] == ('mods', 'data')
+                or name == RELEASE_RECORD
                 or not isinstance(size, int) or size < 0 or not HEX256.fullmatch(digest)):
             raise ValueError('Duplicate, mutable, reserved or invalid manifest entry')
         total += size
@@ -136,7 +137,8 @@ def verify_extract(archive, manifest, dest, version, source_sha=None):
             p = safe_path(info.filename)
             mode = info.external_attr >> 16
             if (p.parts[0] != 'JondoEmu' or stat.S_ISLNK(mode)
-                    or (len(p.parts) > 1 and p.parts[1] in WRITABLE)):
+                    or (len(p.parts) > 1 and p.parts[1] in WRITABLE)
+                    or p.parts[1:3] == ('mods', 'data')):
                 raise ValueError('Unexpected archive root, mutable directory or link')
             if info.is_dir():
                 continue
@@ -386,6 +388,32 @@ def daily_backup():
             run('systemctl', 'start', UNIT, check=False)
 
 
+
+def link_persistent_mod_data(package):
+    # The native mod host writes to mods/data/<id>. Releases are read-only to the
+    # service; keep this state in config so existing backup/restore covers it too.
+    config = ROOT / 'shared' / 'config'
+    if config.is_symlink() or not config.is_dir():
+        raise ValueError('Expected a real persistent config directory')
+    persistent = config / 'mod-data'
+    if persistent.is_symlink() or (persistent.exists() and not persistent.is_dir()):
+        raise ValueError('Expected a real persistent mod-data directory')
+    if not persistent.exists():
+        persistent.mkdir(mode=0o750)
+        owner = config.stat()
+        os.chown(persistent, owner.st_uid, owner.st_gid)
+        persistent.chmod(0o750)
+    mods = package / 'mods'
+    if mods.is_symlink() or (mods.exists() and not mods.is_dir()):
+        raise ValueError('Expected a real packaged mods directory')
+    mods.mkdir(mode=0o755, exist_ok=True)
+    mods.chmod(0o755)
+    data = mods / 'data'
+    if data.exists() or data.is_symlink():
+        raise ValueError('Mutable mod data must not be included in a release')
+    data.symlink_to(persistent, target_is_directory=True)
+
+
 def stage(version, package_file, manifest_file, source_sha):
     target = ROOT / 'releases' / version
     with tempfile.TemporaryDirectory(prefix='.staging-', dir=ROOT / 'releases') as temp:
@@ -403,6 +431,7 @@ def stage(version, package_file, manifest_file, source_sha):
             path.chmod(0o755 if path.is_dir() else 0o644)
         for name in WRITABLE:
             (package / name).symlink_to(ROOT / 'shared' / name, target_is_directory=True)
+        link_persistent_mod_data(package)
         (package / 'Jondo Server').chmod(0o755)
         atomic_json(package / RELEASE_RECORD, record)
         package.rename(target)

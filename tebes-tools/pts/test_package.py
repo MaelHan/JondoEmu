@@ -66,6 +66,12 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_mutable_mod_preferences_rejected(self):
+        self.data['mods/data/heroes/ai-play.json'] = b'[2]'
+        self.archive_files()
+        with self.assertRaisesRegex(ValueError, 'mutable'):
+            self.verify()
+
     def test_unlisted_file_rejected(self):
         self.archive_files('JondoEmu/extra.txt')
         with self.assertRaises(ValueError):
