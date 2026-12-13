@@ -148,8 +148,48 @@ public static partial class FightHandler
         await InTurnAsync(fight, action);
     }
 
+    /// <summary>
+    /// The native grimoire remains the authority for class variants and grades. Automation never
+    /// uses staff/debug powers, or common spells that exist here only because an administrator
+    /// was given every learnable spell. Neither the fighter nor its manual bar is changed.
+    /// </summary>
+    internal static IReadOnlyList<(int Spell, int Grade)> CompanionAiSpellChoices(Fighter actor)
+    {
+        var available = actor.HechizosDeInvocado
+            .Where(spell => !AdminSpells.IsAdministrative(spell.Spell)).ToArray();
+        // These actors play their own creature/transformation spells, not the character's lessons.
+        if (actor.EsInvocado || !actor.IsCharacter || actor.IncarnatedMonster != 0) return available;
+
+        var learned = LearnedSpells.Of(actor.Id);
+        var allLearnable = LearnedSpells.Everything;
+        var unlearned = available
+            .Where(spell => LearnedSpells.Holds(allLearnable, spell.Spell)
+                            && !LearnedSpells.Holds(learned, spell.Spell))
+            .Select(spell => spell.Spell).ToHashSet();
+        if (unlearned.Count == 0) return available;
+
+        // A genuine loan remains playable even without a permanent scroll lesson. Read the
+        // companion's equipment, never the main character's ambient session. These are the
+        // normal extra sources used by FightSpellLayout.ForFight; native availability is still
+        // required by the final intersection below.
+        var borrowed = actor.GrantedSpells.Select(spell => spell.Spell).ToHashSet();
+        if (_controlledCharacters.TryGetValue(actor, out var participant))
+        {
+            using var context = SessionContext.Push(participant.Session);
+            int net = RideCapture.SpellOfEquippedNet();
+            if (net != 0) borrowed.Add(net);
+            borrowed.UnionWith(ItemLentSpells.OfWornItems().Select(spell => spell.Spell));
+            var (power, _) = LegendaryPets.PowerOfWornPet();
+            if (power != 0) borrowed.Add(power);
+            if (GuildRaidEfedra.SpellsFor(actor.Id) is { } chess)
+                borrowed.UnionWith(chess.Select(spell => spell.Spell));
+        }
+        return available.Where(spell => !unlearned.Contains(spell.Spell)
+                                       || borrowed.Contains(spell.Spell)).ToArray();
+    }
+
     private static List<MonsterTactics.Spell> CompanionAiSpells(Fighter actor)
-        => TacticsFor(actor, actor.HechizosDeInvocado);
+        => TacticsFor(actor, CompanionAiSpellChoices(actor));
 
     private static async Task PlayCompanionAiTurnAsync(FightInstance fight, GameSession controller,
         CompanionAiRunner runner)
@@ -186,8 +226,10 @@ public static partial class FightHandler
                 var actor = fight.CurrentFighter;
                 var board = BoardOf(fight);
                 var spells = CompanionAiSpells(actor);
+                var permitted = spells.Select(spell => (spell.Id, spell.Grade)).ToHashSet();
                 bool Allowed(MonsterTactics.Spell spell)
-                    => !runner.Refused.Contains(spell.Id)
+                    => permitted.Contains((spell.Id, spell.Grade))
+                       && !runner.Refused.Contains(spell.Id)
                        && SpellCriteria.Allows(actor, spell.Id, spell.Grade);
                 MonsterTactics.Action? action = plan != null && next < plan.Count
                     ? MonsterTactics.Revalidate(board, actor, plan[next]) : null;

@@ -46,8 +46,9 @@ public sealed class HeroesAiFightTests(ITestOutputHelper output)
         using (SessionContext.Push(world.Pipe.Session))
             await FightHandler.StartFightAsync(fight);
         Assert.Same(masterFirst ? master : hero, fight.CurrentFighter);
-        using (SessionContext.Push(world.Pipe.Session))
-            await FightHandler.ConfirmAsync(world.Pipe.ToClient);
+        using (await world.Pipe.Session.EnterTurnAsync())
+            await FightHandler.HandleCombatConfirmationAsync(world.Pipe.Session,
+                new Jondo.Unity.Protocol.Game.FightTurnReadyRequest(false));
         fight.CancelTurnTimer();
         Assert.False(fight.TurnAwaitingConfirmation);
         Assert.Equal(fight.CurrentFighter!.Id, fight.LastAnnouncedTurn.FighterId);
@@ -62,6 +63,83 @@ public sealed class HeroesAiFightTests(ITestOutputHelper output)
     {
         Assert.Equal("ok", world.Groups.SetAiPlay(world.Pipe.Session, true));
         await FightHandler.RefreshCompanionAutomationAsync(world.Pipe.Session).WaitAsync(TimeSpan.FromSeconds(20));
+    }
+
+    private static async Task ObserveAutomaticHeroTurn(HeroesAiTestWorld world, FightInstance fight,
+        Fighter master, Fighter hero)
+    {
+        Assert.Same(world.Pipe.ToClient, world.Pipe.Session.Stream);
+        Assert.True(world.Pipe.Session.IsInWorld);
+        Assert.Null(Assert.IsType<GameSession>(world.Groups.Find(hero.Id)!.Session).Stream);
+        Assert.Same(master, fight.CurrentFighter);
+        using (await world.Pipe.Session.EnterTurnAsync())
+            await FightHandler.HandleLiveRequestAsync(world.Pipe.Session,
+                new Jondo.Unity.Protocol.Game.FightTurnFinishRequest(false), 1);
+        await world.AwaitTurnEnd(master.Id);
+
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        bool observedHero = fight.CurrentFighter?.Id == hero.Id;
+        while (clock.Elapsed < TimeSpan.FromSeconds(8))
+        {
+            observedHero |= fight.CurrentFighter?.Id == hero.Id;
+            if (world.Casts(hero.Id) > 0 && fight.CurrentFighter?.Id != hero.Id) break;
+            if (fight.TurnAwaitingConfirmation || fight.FinPendiente != 0)
+                using (await world.Pipe.Session.EnterTurnAsync())
+                    await FightHandler.HandleCombatConfirmationAsync(world.Pipe.Session,
+                        new Jondo.Unity.Protocol.Game.FightTurnReadyRequest(false));
+            await Task.Delay(10);
+        }
+        Assert.True(observedHero, "Native turn handoff must reach the attached hero.");
+    }
+
+    [Fact]
+    public async Task AI_enabled_before_combat_starts_on_native_master_to_hero_handoff_without_explicit_wake()
+    {
+        await using var world = await HeroesAiTestWorld.Open(2);
+        Assert.Equal("ok", world.Groups.SetAiPlay(world.Pipe.Session, true));
+        var (fight, hero, master, enemy) = await Ready(world, 31110, masterFirst: true);
+        int enemyLife = enemy.CurrentHP;
+
+        // Only normal player packets after this point. No direct scheduler wake is permitted.
+        await ObserveAutomaticHeroTurn(world, fight, master, hero);
+
+        int casts = world.Casts(hero.Id, 31110);
+        output.WriteLine($"native handoff casts={casts} moves={world.Moves(hero.Id)} damage={enemyLife - enemy.CurrentHP} current={fight.CurrentFighter?.Id} awaiting={fight.TurnAwaitingConfirmation}");
+        Assert.True(casts > 0, "AI already ON must wake from the real turn-confirmation path.");
+        Assert.True(enemy.CurrentHP < enemyLife);
+        Assert.Equal(0, world.Casts(master.Id));
+        Assert.NotSame(hero, fight.CurrentFighter);
+    }
+
+    [Fact]
+    public async Task Administrator_companion_uses_class_spells_without_staff_or_unearned_common_spells()
+    {
+        await using var world = await HeroesAiTestWorld.Open(2);
+        world.AddAdministratorAccountFixture();
+        Assert.Equal("ok", world.Groups.SetAiPlay(world.Pipe.Session, true));
+        var (fight, hero, master, enemy) = await Ready(world, 31110, masterFirst: true, fullGrimoire: true);
+        Assert.True(AdminSpells.Para(world.Account));
+        Assert.Empty(LearnedSpells.Of(hero.Id));
+        Assert.All(AdminSpells.Granted, staff => Assert.Contains(staff, hero.HechizosDeInvocado));
+        var normal = SpellTable.KnownFor(hero.Breed, hero.Level, learned: [])
+            .Select(s => s.SpellId).ToHashSet();
+        var unearned = hero.HechizosDeInvocado.Where(s => !normal.Contains(s.Spell) &&
+            !AdminSpells.Granted.Contains(s)).Select(s => s.Spell).ToArray();
+        Assert.NotEmpty(unearned);
+        int enemyLife = enemy.CurrentHP;
+
+        await ObserveAutomaticHeroTurn(world, fight, master, hero);
+
+        int staffCasts = AdminSpells.Granted.Sum(s => world.Casts(hero.Id, s.Spell));
+        int normalCasts = normal.Sum(s => world.Casts(hero.Id, s));
+        int unearnedCasts = unearned.Sum(s => world.Casts(hero.Id, s));
+        output.WriteLine($"admin native handoff role={Jondo.Unity.Server.DatabaseManager.GetAccountRole(world.Account)} classCasts={normalCasts} staffCasts={staffCasts} unearnedCasts={unearnedCasts} moves={world.Moves(hero.Id)} damage={enemyLife - enemy.CurrentHP} doomCasts={world.Casts(hero.Id, AdminSpells.DoomDeMasas)}");
+        Assert.Equal(0, staffCasts);
+        Assert.Equal(0, unearnedCasts);
+        Assert.True(normalCasts > 0, "The admin-owned hero still has to perform actual class actions.");
+        Assert.InRange(enemy.CurrentHP, 1, enemyLife - 1);
+        Assert.Equal(0, world.Casts(master.Id));
+        Assert.All(AdminSpells.Granted, staff => Assert.Contains(staff, hero.HechizosDeInvocado));
     }
 
     [Theory]

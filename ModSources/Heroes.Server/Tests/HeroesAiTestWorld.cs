@@ -37,6 +37,7 @@ internal sealed class HeroesAiTestWorld : IAsyncDisposable
     internal ClientModCatalog Catalog { get; }
     internal ConcurrentQueue<GameEvent> Events { get; } = new();
     internal int OpeningCasts { get; set; }
+    private bool _administratorAccountFixture;
     internal string Token { get; } = Guid.NewGuid().ToString("N");
 
     private HeroesAiTestWorld(long account, long master, ClientPipe pipe)
@@ -144,6 +145,26 @@ internal sealed class HeroesAiTestWorld : IAsyncDisposable
         return id;
     }
 
+    internal void AddAdministratorAccountFixture()
+    {
+        Assert.InRange(Account, 8_900_000_421L, long.MaxValue);
+        Assert.False(_administratorAccountFixture);
+        using var db = new SqliteConnection(Paths.AuthConnectionString);
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = """
+            CREATE TABLE IF NOT EXISTS Accounts (Id INTEGER PRIMARY KEY, Login TEXT NOT NULL UNIQUE,
+                Password TEXT NOT NULL, Nickname TEXT NOT NULL, Role INTEGER NOT NULL DEFAULT 1);
+            INSERT INTO Accounts (Id, Login, Password, Nickname, Role)
+                VALUES ($id, $login, 'not-a-login-secret', 'QaAiAdminFixture', 5);
+            """;
+        command.Parameters.AddWithValue("$id", Account);
+        command.Parameters.AddWithValue("$login", "qa-ai-admin-fixture-" + Account);
+        command.ExecuteNonQuery();
+        _administratorAccountFixture = true;
+        Assert.True(AdminSpells.Para(Account));
+    }
+
     internal long OwnerOf(long id) => _characters.Single(c => c.Id == id).Account;
 
     internal long AddForeign()
@@ -227,6 +248,16 @@ internal sealed class HeroesAiTestWorld : IAsyncDisposable
             _reading.Dispose();
             foreach (var (id, account) in _characters)
                 DatabaseManager.DeleteCharacter(id, account);
+            if (_administratorAccountFixture)
+            {
+                using var db = new SqliteConnection(Paths.AuthConnectionString);
+                db.Open();
+                using var command = db.CreateCommand();
+                command.CommandText = "DELETE FROM Accounts WHERE Id=$id AND Login=$login;";
+                command.Parameters.AddWithValue("$id", Account);
+                command.Parameters.AddWithValue("$login", "qa-ai-admin-fixture-" + Account);
+                Assert.Equal(1, command.ExecuteNonQuery());
+            }
         }
     }
 }

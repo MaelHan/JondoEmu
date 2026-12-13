@@ -35,6 +35,11 @@ ordinaires (`WalkAsync`, `CastAsync`, `PassTurnOfAsync`), avec leurs validations
 Le tour, le maître, l’appartenance au groupe et le réglage sont revérifiés avant
 chaque action. Les verrous sont relâchés entre les actions.
 
+Les pouvoirs d?administration et de debug sont exclus des choix de l?IA, m?me
+sur un compte administrateur. Les sorts communs doivent ?tre r?ellement appris
+par le h?ros ; les capacit?s pr?t?es normalement par un objet, une invocation,
+une incarnation ou le combat restent disponibles. Le grimoire manuel ne change pas.
+
 Les choix restent heuristiques : le mode ne garantit ni une rotation optimale
 pour chaque classe, ni une stratégie de donjon, ni l’exploitation complète des
 combinaisons de placement et d’invocation. Il n’automatise pas le déplacement
