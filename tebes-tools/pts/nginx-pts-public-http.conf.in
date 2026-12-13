@@ -61,7 +61,7 @@ server {
         limit_except GET { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
     }
-    location ~ ^/api/heroes/(list|connect|disconnect|portrait|quests|autopass|loot|sheet|switch|create|name|preview)$ {
+    location ~ ^/api/heroes/(list|connect|disconnect|portrait|quests|autopass|loot|sheet|switch|create|name|preview|ai-play)$ {
         limit_except POST { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
     }
