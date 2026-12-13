@@ -150982,8 +150982,11 @@
   "npc": 1381,
   "map": 54532127,
   "opening": 10417,
+  "openings": [
+    {"criterion": "PO=11876&((Qa=608&Qo>4208&Qo<4211&Qo>4209))", "message": 10422}
+  ],
   "lines": [
-    {"message": 10417, "choices": [{"reply": 8623, "quest": 595, "completes": 4501, "params": [[30, 4501]], "criterion": "Qa=595&Qo<4501&Qo>4500", "next": 8573}, {"reply": 8585, "quest": 595, "completes": 4478, "params": [[30, 4478]], "criterion": "Qa=595&Qo<4478&Qo>4477", "next": 8537, "holds": 12000}, {"reply": 11401, "next": 10419}, {"reply": 11406, "next": 10421}]},
+    {"message": 10417, "choices": [{"reply": 11411, "next": 10422, "criterion": "PO=11876&((Qa=608&Qo>4208&Qo<4211))"}, {"reply": 8623, "quest": 595, "completes": 4501, "params": [[30, 4501]], "criterion": "Qa=595&Qo<4501&Qo>4500", "next": 8573}, {"reply": 8585, "quest": 595, "completes": 4478, "params": [[30, 4478]], "criterion": "Qa=595&Qo<4478&Qo>4477", "next": 8537, "holds": 12000}, {"reply": 11401, "next": 10419}, {"reply": 11406, "next": 10421}]},
     {"message": 10419, "choices": []},
     {"message": 10421, "choices": [{"reply": 11402, "next": 13782}, {"reply": 11403, "next": 13783}, {"reply": 11404, "next": 13784}, {"reply": 11405, "next": 13785}]},
     {"message": 13782, "choices": []},
@@ -150991,7 +150994,9 @@
     {"message": 13784, "choices": []},
     {"message": 13785, "choices": []},
     {"message": 8537, "choices": []},
-    {"message": 8573, "choices": []}
+    {"message": 8573, "choices": []},
+    {"message": 10422, "choices": [{"reply": 11408, "next": 8418, "quest": 608, "criterion": "Qa=608&Qo>4208&Qo<4211&Qo>4209&PO=11876&PO>11196,24", "params": [[30, 4211]]}]},
+    {"message": 8418, "choices": []}
   ],
   "why": "As the official server says it, with no quest under way.",
   "_source": "official server packet captures, 2026-11-17 to 11-21"

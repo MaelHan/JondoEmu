@@ -4150,6 +4150,17 @@
   {"file":"npcs/spawns.json","_list":"spawns","npc":1394,"map":62128648},
   {"file":"npcs/dialogues.json","npc":1394,"map":62128648,"line":8461,"reply":8480}
   ],
+  "608": [
+    {"file":"interactives/teleports.json","_list":"passages","map":56890883,"element":458468,"toMap":64227328,"toCell":235},
+    {"file":"interactives/teleports.json","_list":"passages","map":64227328,"element":458467,"toMap":56890883,"toCell":286},
+    {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4312,"kind":"enter","map":64227328},
+    {"file":"fights/npc_fights.json","_list":"fights","map":64227328,"arena":64227332,"element":458466},
+    {"file":"npcs/dialogues.json","npc":1381,"map":54532127,"line":10417,"reply":11411},
+    {"file":"npcs/dialogues.json","npc":1381,"map":54532127,"line":10422,"reply":11408,"quest":608},
+    {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4209,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4210,"kind":"reply"},
+    {"file":"quests/objectives.json","_list":"bindings","quest":608,"objective":4211,"kind":"reply"}
+  ],
   "612": [
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"opening":48626},
   {"file":"npcs/dialogues.json","npc":1236,"map":167380484,"line":48637,"reply":64753},

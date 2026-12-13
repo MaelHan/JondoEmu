@@ -5082,6 +5082,7 @@
     {"map": 108796187, "enter": true, "solo": false, "defeatFree": true, "criterion": "Qa=1320&Qo<7289&Qo>7288", "marks": -132001, "loseMarks": -132001, "monsters": [{"monster": 3404, "grade": 0}, {"monster": 3407, "grade": 0}]},
     {"npc": 2033, "map": 109316098, "reply": 17267, "solo": false, "criterion": "Qa=1320&Qo<7290&Qo>7289", "monsters": [{"monster": 3425, "grade": 0}, {"monster": 3426, "grade": 0}, {"monster": 3427, "grade": 0}]},
     {"npc": 2033, "map": 108794654, "reply": 17290, "solo": false, "defeatFree": true, "criterion": "Qa=1320&Qo<7297&Qo>7296", "monsters": [{"monster": 3404, "grade": 0}, {"monster": 3407, "grade": 0}, {"monster": 3408, "grade": 0}]},
-    {"npc": 2043, "map": 108007948, "reply": 17476, "solo": false, "criterion": "Qa=1322&Qo<7415&Qo>7414", "protectedAlly": 3433, "surviveUntilRound": 11, "invulnerableEnemies": true, "allies": [{"monster": 3433, "grade": 0}], "monsters": [{"monster": 3386, "grade": 0}, {"monster": 3387, "grade": 0}, {"monster": 3389, "grade": 0}, {"monster": 3390, "grade": 0}, {"monster": 3432, "grade": 0}]}
+    {"npc": 2043, "map": 108007948, "reply": 17476, "solo": false, "criterion": "Qa=1322&Qo<7415&Qo>7414", "protectedAlly": 3433, "surviveUntilRound": 11, "invulnerableEnemies": true, "allies": [{"monster": 3433, "grade": 0}], "monsters": [{"monster": 3386, "grade": 0}, {"monster": 3387, "grade": 0}, {"monster": 3389, "grade": 0}, {"monster": 3390, "grade": 0}, {"monster": 3432, "grade": 0}]},
+    {"map": 64227328, "arena": 64227332, "element": 458466, "type": -1, "solo": false, "criterion": "Qa=608&Qo<4208", "monsters": [{"monster": 2978, "grade": 0}], "why": "Starts the cave encounter on its existing interactive. Loot comes from the monster template."}
   ]
 }

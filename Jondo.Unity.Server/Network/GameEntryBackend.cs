@@ -180,7 +180,7 @@ internal sealed class GameEntryBackend : IGameEntryBackend
 
     public async Task SendMapInformationAsync(GameSession session, DbCharacter character)
     {
-        await MutationHandler.LeavePirateWreckAsync(session);
+        await MutationHandler.UpdateMapMutationAsync(session);
         await MapInformationService.Live.SendAsync(session, character);
     }
 

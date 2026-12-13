@@ -22,12 +22,17 @@ namespace Jondo.Unity.Server.Handlers
     /// </remarks>
     public static class MutationHandler
     {
-        /// <summary>The pirate transformation belongs to the two rooms of Lafairé's wreck.</summary>
-        internal static async Task LeavePirateWreckAsync(GameSession session)
+        /// <summary>Applies Inferno's cave mutation and removes quest mutations outside their maps.</summary>
+        internal static async Task UpdateMapMutationAsync(GameSession session)
         {
-            if (session.MapId is 59244544 or 59245568) return;
             using var context = SessionContext.Push(session);
-            if (Equipment.InSlot(Mutations.Slot)?.Template == 11404)
+            int current = Equipment.InSlot(Mutations.Slot)?.Template ?? 0;
+            bool inInferno = session.MapId == 64227328
+                && Quests.Log is { } log && (log.Active(608) || log.Finished(608));
+            if (inInferno && current != 11897)
+                await GiveAsync(session.Stream, 11897);
+            else if (!inInferno && (current == 11897
+                     || (current == 11404 && session.MapId is not (59244544 or 59245568))))
                 await EndAsync(session);
         }
 

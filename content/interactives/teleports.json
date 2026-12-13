@@ -3201,6 +3201,8 @@
     {"map": 54165815, "element": 1286001, "npc": 1300, "cell": 277, "gfx": 0, "type": -1, "skill": 0, "toMap": 55836672, "toCell": 478, "why": "Waldos uses the existing landing at the base of the frozen-lake crane."},
     {"map": 140773376, "element": 485631, "cell": 268, "gfx": 701957, "type": -1, "skill": 184, "toMap": 140774400, "toCell": 442, "why": "Ventre de la baleine: the annex after room two has a visible door and no ordinary border to room three. The client catalogue gives the door element and cell. The landing cell is inferred from the next room’s walkable entrance."},
     {"map": 54171475, "element": 480617, "cell": 211, "gfx": 702047, "type": -1, "skill": 114, "toMap": 64226304, "toCell": 463, "criterion": "Qa=595&Qo>4320"},
-    {"map": 54173996, "element": 480604, "cell": 182, "gfx": 22164, "type": -1, "skill": 114, "toMap": 111675392, "toCell": 459, "criterion": "Qa=1321&Qo>7357"}
+    {"map": 54173996, "element": 480604, "cell": 182, "gfx": 22164, "type": -1, "skill": 114, "toMap": 111675392, "toCell": 459, "criterion": "Qa=1321&Qo>7357"},
+    {"map": 56890883, "element": 458468, "cell": 273, "gfx": 22516, "toMap": 64227328, "toCell": 235, "criterion": "Qa=608|Qf=608", "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."},
+    {"map": 64227328, "element": 458467, "cell": 223, "gfx": 11036, "toMap": 56890883, "toCell": 286, "type": -1, "skill": 114, "why": "Reciprocal cave entrance and exit, with walkable landings beside the door."}
   ]
 }
