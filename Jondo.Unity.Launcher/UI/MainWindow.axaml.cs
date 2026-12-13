@@ -59,6 +59,10 @@ namespace Jondo.Unity.Launcher.UI
 
         private readonly List<TeamAccount> _cuentas = new();
         private readonly DispatcherTimer _reloj = new() { Interval = TimeSpan.FromSeconds(2) };
+        private readonly Func<bool> _consultarEstado;
+        // These guards belong to the UI thread, including the continuation after the probe.
+        private bool _mirandoEstado;
+        private bool _cerrada;
 
         /// <summary>The launcher's three screens.</summary>
         /// <remarks>
@@ -105,8 +109,11 @@ namespace Jondo.Unity.Launcher.UI
             Height = 256,
         };
 
-        public MainWindow()
+        public MainWindow() : this(() => LauncherService.GetStatus().Online) { }
+
+        internal MainWindow(Func<bool> consultarEstado)
         {
+            _consultarEstado = consultarEstado ?? throw new ArgumentNullException(nameof(consultarEstado));
             _idioma = LauncherPreferences.Language;
             _textos = LauncherTexts.Get(_idioma);
 
@@ -137,7 +144,7 @@ namespace Jondo.Unity.Launcher.UI
                 .ToList();
 
             Fondo.Source = LauncherSkin.LoadImage("bg.jpg");
-            _reloj.Tick += (_, _) => MirarElEstado();
+            _reloj.Tick += (_, _) => _ = MirarElEstadoAsync();
         }
 
         /// <summary>
@@ -305,7 +312,7 @@ namespace Jondo.Unity.Launcher.UI
             if (_musica.Available) _musica.Play();
             RefrescarBotonDeMusica();
 
-            MirarElEstado();
+            _ = MirarElEstadoAsync();
             _reloj.Start();
 
             AlFrente();
@@ -349,6 +356,7 @@ namespace Jondo.Unity.Launcher.UI
 
         protected override void OnClosed(EventArgs e)
         {
+            _cerrada = true;
             _reloj.Stop();
             _relojProgreso.Stop();
             // A pack download in flight stops here; its journal keeps what was done. An install or
@@ -790,8 +798,10 @@ namespace Jondo.Unity.Launcher.UI
         //  The pulse
         // ═══════════════════════════════════════════════════════════════════════
 
-        private void MirarElEstado()
+        internal async Task MirarElEstadoAsync()
         {
+            if (_cerrada || _mirandoEstado) return;
+
             // The setup has no server to ask about yet.
             if (Program.Mode == Program.LaunchMode.Setup || Program.UninstallRequested)
             {
@@ -799,29 +809,43 @@ namespace Jondo.Unity.Launcher.UI
                 return;
             }
 
-            bool enLinea;
+            _mirandoEstado = true;
             try
             {
-                enLinea = LauncherService.GetStatus().Online;
-            }
-            catch
-            {
-                enLinea = false;
-            }
+                bool enLinea;
+                try
+                {
+                    // GetStatus performs two synchronous HTTP probes. Neither may hold the
+                    // dispatcher while the server is slow or unreachable.
+                    enLinea = await Task.Run(_consultarEstado);
+                }
+                catch
+                {
+                    enLinea = false;
+                }
 
-            if (enLinea != _servidorEnLinea)
-            {
-                _servidorEnLinea = enLinea;
-                HabilitarCampos();
+                // Closing stops future ticks; an already-running probe must not repaint a
+                // closed window or touch the resources OnClosed has disposed.
+                if (_cerrada) return;
+
+                if (enLinea != _servidorEnLinea)
+                {
+                    _servidorEnLinea = enLinea;
+                    HabilitarCampos();
+                }
+
+                RefrescarEstado();
+                _musica?.KeepLooping();
+
+                if (_cuentas.Count > 0)
+                {
+                    RefrescarResumen();
+                    if (FirmaDeActivas() != _firmaDeActivas) RefrescarFilasDeCuentas();
+                }
             }
-
-            RefrescarEstado();
-            _musica?.KeepLooping();
-
-            if (_cuentas.Count > 0)
+            finally
             {
-                RefrescarResumen();
-                if (FirmaDeActivas() != _firmaDeActivas) RefrescarFilasDeCuentas();
+                _mirandoEstado = false;
             }
         }
 

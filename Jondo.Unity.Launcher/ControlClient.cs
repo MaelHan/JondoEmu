@@ -12,9 +12,9 @@ namespace Jondo.Unity.Launcher.Network
     /// two —«if it is local I call the method, and if not, over the wire»— because the path only
     /// used sometimes is the one that breaks without anyone noticing.
     ///
-    /// The calls are SYNCHRONOUS on purpose: the caller is the window, which already made them
-    /// synchronously when they were normal methods, and that way it does not have to be rewritten whole. That is why the
-    /// timeout is short: with the server down the window cannot be left stuck.
+    /// Calls are synchronous. UI callers, including the periodic status probe, must run them
+    /// on a worker so a slow server cannot block the window. Read-only probes have a short
+    /// timeout; account and launch operations keep their longer database timeout.
     /// </summary>
     public static class ControlClient
     {
@@ -59,7 +59,7 @@ namespace Jondo.Unity.Launcher.Network
 
         /// <summary>The verbs that only ask, and that is why they go with the short timeout.</summary>
         private static readonly System.Collections.Generic.HashSet<string> SóloPreguntan =
-            new(StringComparer.OrdinalIgnoreCase) { "estado", "recordar-token" };
+            new(StringComparer.OrdinalIgnoreCase) { "estado", "activos", "recordar-token" };
 
         /// <summary>
         /// The session one talks with, or an empty string if nobody has logged in yet.
