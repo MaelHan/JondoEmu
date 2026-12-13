@@ -11437,7 +11437,7 @@
       "orientation": 1,
       "why": "Arctalante (7699) in the room after the Coto del Venerable's boss (Dofus pour les noobs, «La proie des vérités» and «Devoir de réserve»): she comes between the player and the sleeping Venerable and, once the dungeon is won, offers the way out (79923). INFERRED cell, on the walkable cells."
     },
-    {"map": 57279745, "npc": 1377, "cell": 261, "orientation": 1, "criterion": "Qa=1318&Qo>7213&Qo<7222", "why": "Surlah Taite (Marta Angaha, 1377) in the Obsidiantre Hypogeum's first room, to the left of the entrance («tournez directement sur la gauche»), for 1318 (7214-7221). INFERRED cell."},
+    {"map": 57279745, "npc": 1377, "cell": 261, "orientation": 1, "criterion": "(Qa=596&(SH>19|SH<8))|(Qa=1318&Qo>7213&Qo<7222)", "why": "Surlah Taite (Marta Angaha, 1377) in the Obsidiantre Hypogeum's first room, to the left of the entrance («tournez directement sur la gauche»), for 1318 (7214-7221). INFERRED cell."},
     {"map": 57279745, "npc": 2029, "cell": 303, "orientation": 1, "criterion": "Qa=1318&Qo>7219&Qo<7221", "why": "The S.L.O.P. (2029) appears after the failed invocation (7219-7220). INFERRED cell."},
     {"map": 54790159, "npc": 2021, "cell": 318, "orientation": 1, "criterion": "Qa=1318&Qo>7216&Qo<7218", "why": "Estefan Dor, the smuggler of the Frigostian Paradise tavern [-77,-38], for 1318 (7217). INFERRED cell."},
     {"map": 60032000, "npc": 2022, "cell": 343, "orientation": 1, "criterion": "Qa=1318&Qo>7231&Qo<7250", "why": "Ed Othnas (Edmond Santo) outside the buried village for 1318 (7232-7249); the cell is the derived one. INFERRED cell."},
@@ -16024,6 +16024,15 @@
     {"npc": 2043, "map": 163082, "cell": 321, "orientation": 1, "criterion": "Qa=1322&Qo<7412&Qo>7411", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"npc": 2043, "map": 108007948, "cell": 331, "orientation": 1, "criterion": "Qa=1322&Qo>7412", "why": "Native quest actor on this map. Exact placement cell inferred."},
     {"map": 108922368, "npc": 2003, "cell": 370, "remove": true},
-    {"map": 108922368, "npc": 2003, "cell": 311, "orientation": 1, "why": "Clear the interaction hitbox at the castle entrance."}
+    {"map": 108922368, "npc": 2003, "cell": 311, "orientation": 1, "why": "Clear the interaction hitbox at the castle entrance."},
+    {"npc": 1390, "map": 60032516, "cell": 319, "orientation": 1, "criterion": "Qa=596", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1388, "map": 60032516, "cell": 335, "orientation": 1, "criterion": "Qa=596", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1379, "map": 59771912, "cell": 333, "orientation": 1, "criterion": "Qa=596&Qs=1258&SH>7&SH<20", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1379, "map": 57279745, "cell": 301, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1380, "map": 57279745, "cell": 300, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1378, "map": 57279745, "cell": 289, "orientation": 1, "criterion": "Qa=596&(SH>19|SH<8)", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 57, "map": 99096077, "cell": 301, "orientation": 1, "criterion": "Qa=678", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1389, "map": 60036099, "cell": 363, "orientation": 1, "criterion": "Qa=596&Qo>4201&Qo<4202", "why": "Native quest actor on this map. Exact placement cell inferred."},
+    {"npc": 1389, "map": 60036099, "cell": 348, "orientation": 1, "criterion": "Qa=596&Qo>4202&Qo<4203", "why": "Native quest actor on this map. Exact placement cell inferred."}
   ]
 }

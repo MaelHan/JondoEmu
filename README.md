@@ -623,7 +623,7 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `█████████░` **93%** | 212/228 |
+| Frigost Island | `█████████░` **94%** | 214/228 |
 | World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **50.2%** | **992/1976** |
+| **All quests** | **50.3%** | **994/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -672,6 +672,10 @@ played through.
 **Voleur en tout genre (610), 13 December 2026.** The isolated native client used a prepared key and entered through the floor of the Petrified Forest. The gate remained shut with seven eligible players and opened when the eighth stepped on a numbered plate. The player collected the box from the skeleton and gave it and 25 Ice Kamas to Mamie Rexpress for 2,437,385 XP and one item 27976. The dialogue paid only once. The test used a prepared prerequisite, travel shortcuts and seven QA support characters.
 
 **Le travail c’est la santé (611), 13 December 2026.** The isolated native client used a prepared key to enter the Crocs de verre cave. The grille stayed shut with seven level-200 artisans, and a quest holder opened it after an eighth took a numbered plate. The player collected the box from the chest and gave it and 25 Ice Kamas to Mamie Rexpress for 2,526,971 XP and one item 27978. Reopening the dialogue paid nothing. The replay used a prepared prerequisite, nine separately staged Ice Kamas, travel shortcuts and eight QA artisans.
+
+**Dépôt de ravitaillement (596), 13 December 2026.** The native replay resumed from recorded quest progress. Two remaining frozen loggers were thawed through separate interactions. The Adelaide and Grand-Pa dialogue was then replayed for 4,874,771 XP and 71,960 kamas. QA transferred the prior checkpoint and its potion, and shortened travel between areas.
+
+**Chaud du S.L.I.P. (678), 13 December 2026.** The native replay used the night refuge, the sulphur plants, the Royalmouth belt challenge and the tailor's delivery. The journal closed after the native final report. The reward was 4,874,771 XP, 71,960 kamas, 10 Ice Kamas and one item 14977. QA used a clock override for night-time steps and staged ordinary test gear.
 
 **Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 

@@ -150492,14 +150492,17 @@
   "map": 54171975,
   "opening": 8314,
   "lines": [
-    {"message": 8314, "choices": [{"reply": 8503, "quest": 677, "completes": 4278, "criterion": "Qa=677&Qo<4278", "params": [[30, 4278]], "next": 8465}, {"reply": 35163, "quest": 1912, "beforeObjective": 13123, "next": 29310}, {"reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0"}, {"reply": 8571, "next": 8522, "quest": 683, "criterion": "Qa=683&Qo<4465", "completes": 4465, "params": [[30, 4465]]}]},
+    {"message": 8314, "choices": [{"reply": 8423, "next": 8380, "criterion": "Qa=678&Qo>4179&Qo<4183&PO>11847,2"}, {"reply": 8431, "quest": 596, "completes": 4199, "params": [[30, 4199]], "criterion": "Qa=596&Qo<4199&Qo>4178", "holds": 11851, "next": 8405}, {"reply": 8432, "quest": 596, "completes": 4201, "params": [[30, 4201]], "criterion": "Qa=596&Qo<4201&Qo>4200", "takes": 11852, "next": 8406}, {"reply": 8503, "quest": 677, "completes": 4278, "criterion": "Qa=677&Qo<4278", "params": [[30, 4278]], "next": 8465}, {"reply": 35163, "quest": 1912, "beforeObjective": 13123, "next": 29310}, {"reply": 8401, "next": 8351, "criterion": "Qa=604&PO>11273,0"}, {"reply": 8571, "next": 8522, "quest": 683, "criterion": "Qa=683&Qo<4465", "completes": 4465, "params": [[30, 4465]]}]},
     {"message": 29310, "choices": [{"reply": 35162, "quest": 1912, "next": 29311}]},
     {"message": 29311, "choices": [{"reply": 35161, "quest": 1912, "next": 29312}]},
     {"message": 29312, "choices": [{"reply": 35160, "quest": 1912, "completes": 13123, "params": [[30, 13123]]}]},
     {"message": 8351, "choices": [{"reply": 8400, "next": 8352, "quest": 604}]},
     {"message": 8352, "choices": []},
     {"message": 8522, "choices": []},
-    {"message": 8465, "choices": []}
+    {"message": 8465, "choices": []},
+    {"message": 8405, "choices": []},
+    {"message": 8406, "choices": []},
+    {"message": 8380, "choices": []}
   ],
   "why": "'A Crystal-Clear Voice' (1912, 13123): Asselo at [-76,-71], 'Bring up her sister Kallishindri.' (Dofus pour les noobs, 'A Crystal-Clear Voice'): 35163 starts it, 29310-29312 are her sister's story and 35160 closes it. Reply order INFERRED from the message ids (the guide gives the story, not the replies). Her default line is 8314 (the sick-villager line 8219 needs a state the data does not give). 604 hand-over: 8401 -> 8351 -> 8400 -> 8352 (Dofus pour les noobs 'The Crystal Trance'). INFERRED order. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8571 -> 8522 ends the talk objective 4465 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
 },
@@ -151365,6 +151368,165 @@
   "openings": [
     {"criterion": "Qa=1322&Qo<7416&Qo>7415", "message": 14912},
     {"criterion": "Qa=1322&Qo<7415&Qo>7414", "message": 14908}
+  ]
+},
+    {
+  "npc": 1374,
+  "map": 54174025,
+  "opening": 8318,
+  "lines": [
+    {"message": 8318, "choices": [{"reply": 8414, "next": 8365, "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}, {"reply": 8416, "quest": 596, "completes": 4171, "params": [[30, 4171]], "criterion": "Qa=596&Qo<4171&Qo>4170", "takes": 11846}, {"reply": 8418, "quest": 596, "completes": 4173, "params": [[30, 4173]], "criterion": "Qa=596&Qo<4173&Qo>4172"}, {"reply": 8574, "next": 8525, "quest": 683, "criterion": "Qa=683&Qo<4468", "completes": 4468, "params": [[30, 4468]]}]},
+    {"message": 8525, "choices": []},
+    {"message": 8365, "choices": [{"reply": 8415, "startsQuest": 596, "params": [[34, 596]], "criterion": "PL>139&Qf=595&Qf=623&Sc=702&Qa!596&Qf!596"}]}
+  ],
+  "why": "Ambient line 8318 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8574 -> 8525 ends the talk objective 4468 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
+},
+    {
+  "npc": 1390,
+  "map": 60032516,
+  "opening": 8416,
+  "lines": [
+    {"message": 8416, "choices": [{"reply": 8417, "quest": 596, "completes": 4172, "params": [[30, 4172]], "criterion": "Qa=596&Qo<4172"}, {"reply": 8437, "quest": 596, "completes": 4206, "params": [[30, 4206]], "criterion": "Qa=596&Qo<4206&Qo>4205", "takes": 11851, "next": 8414}]},
+    {"message": 8414, "choices": []}
+  ]
+},
+    {
+  "npc": 1370,
+  "map": 54172489,
+  "opening": 8308,
+  "lines": [
+    {"message": 8308, "choices": [{"reply": 8419, "quest": 596, "completes": 4174, "params": [[30, 4174]], "criterion": "Qa=596&Qo<4174&Qo>4173"}, {"reply": 8569, "next": 8520, "quest": 683, "criterion": "Qa=683&Qo<4463", "completes": 4463, "params": [[30, 4463]]}]},
+    {"message": 8520, "choices": []}
+  ],
+  "why": "Ambient line 8308 of the NPC kept as its opening. Quest 683 «Gaby Yarnhoygan est fou» (Dofus pour les noobs («Mer il et foux !»)): the opinion reply 8569 -> 8520 ends the talk objective 4463 (the player asks about the Taridosmil doll). INFERRED: the wiring of reply to line (the client gives lines and replies unlinked)."
+},
+    {
+  "npc": 1379,
+  "map": 59771912,
+  "opening": 8371,
+  "lines": [
+    {"message": 8371, "choices": [{"reply": 8421, "quest": 596, "completes": 4176, "params": [[30, 4176]], "criterion": "Qa=596&Qo<4176&Qo>4175", "next": 8372}]},
+    {"message": 8372, "choices": []}
+  ]
+},
+    {
+  "npc": 1388,
+  "map": 60032516,
+  "opening": 8413,
+  "lines": [
+    {"message": 8413, "choices": [{"reply": 8434, "quest": 596, "completes": 4207, "params": [[30, 4207]], "criterion": "Qa=596&Qo<4207&Qo>4206", "next": 8415}]},
+    {"message": 8415, "choices": []}
+  ]
+},
+    {
+  "npc": 1377,
+  "map": 57279745,
+  "opening": 8311,
+  "openings": [
+    {"criterion": "Qa=678&Qo<4198&Qo>4197", "message": 8378},
+    {"criterion": "PL>99&Qa=596&Qo>4177&Sc=702&Qa!678&Qf!678&(SH>19|SH<8)", "message": 8373},
+    {"message": 14650, "criterion": "Qa=1318&Qo>7220&Qo<7221"},
+    {"message": 14649, "criterion": "Qa=1318&Qo>7219&Qo<7221"},
+    {"message": 14628, "criterion": "Qa=1318&Qo>7212&Qo<7221&POE11850,1"},
+    {"message": 14641, "criterion": "Qa=1318&Qo>7212&Qo<7221"}
+  ],
+  "lines": [
+    {"message": 8311, "choices": [{"reply": 8372, "quest": 670, "completes": 4053, "params": [[30, 4053]], "next": 8332, "holds": 11542}]},
+    {"message": 8332, "choices": []},
+    {"message": 14628, "choices": [{"reply": 17120, "next": 14629, "quest": 1318, "afterObjective": 7213, "beforeObjective": 7214}, {"reply": 17142, "next": 14642, "quest": 1318, "criterion": "Qa=1318&Qo>7214&Qo<7219", "completesAll": [7215, 7218], "params": [[30, 7218]]}, {"reply": 17119, "quest": 1318}]},
+    {"message": 14629, "choices": [{"reply": 17146, "next": 14630, "quest": 1318}]},
+    {"message": 14630, "choices": [{"reply": 17123, "next": 14631, "quest": 1318}]},
+    {"message": 14631, "choices": [{"reply": 17122, "next": 14632, "quest": 1318}]},
+    {"message": 14632, "choices": [{"reply": 17121, "quest": 1318}]},
+    {"message": 14641, "choices": [{"reply": 17140, "quest": 1318}]},
+    {"message": 14642, "choices": [{"reply": 17151, "next": 14643, "quest": 1318}]},
+    {"message": 14643, "choices": [{"reply": 17145, "next": 14644, "quest": 1318}]},
+    {"message": 14644, "choices": [{"reply": 17144, "next": 14645, "quest": 1318}]},
+    {"message": 14645, "choices": [{"reply": 17143, "quest": 1318}]},
+    {"message": 14649, "choices": []},
+    {"message": 14650, "choices": [{"reply": 17152, "quest": 1318}]},
+    {"message": 8373, "choices": [{"reply": 8422, "startsQuest": 678, "params": [[34, 678]], "next": 8377, "criterion": "PL>99&Qa=596&Qo>4177&Sc=702&Qa!678&Qf!678&(SH>19|SH<8)"}]},
+    {"message": 8377, "choices": []},
+    {"message": 8378, "choices": [{"reply": 8428, "quest": 678, "completes": 4198, "params": [[30, 4198]], "criterion": "Qa=678&Qo<4198&Qo>4197", "gives": 11851, "next": 8394}]},
+    {"message": 8394, "choices": []}
+  ],
+  "why": "«Envío» (670): the letter of Tyler 'el Rencoroso' (11542) is handed to this NPC with «Toma la carta.»-like reply 8372 (4053) and his thanks (8332) follow. Dofus pour les noobs «Premier postage» ... «Quatorzième postage» Surlah Taite for 1318: the cult greeting, the sacrifice and oil (14629-14632), the hand-over of the hearts 14023 and the oil 14024 (17142, 14642), the invocation (14643-14645, bound on 17151), the S.L.O.P. appears; after its defeat 14650. Without the Slip she does not recognise the character (14641). The night-only rule (20h-8h) is not enforced: the engine has no hour criterion for quests. Quest 1318 («Misión solución»), Dofus pour les noobs «Mission Solution»; line and reply pairing INFERRED from the client message order (lines 14626-14705, replies 17117-17224)."
+},
+    {
+  "npc": 1379,
+  "map": 57279745,
+  "opening": 8374,
+  "lines": [
+    {"message": 8374, "choices": [{"reply": 8424, "quest": 678, "completes": 4184, "params": [[30, 4184]], "criterion": "Qa=678&Qo<4184&Qo>4183", "takes": 11848, "next": 8382}]},
+    {"message": 8382, "choices": []}
+  ]
+},
+    {
+  "npc": 57,
+  "map": 99096077,
+  "opening": 29,
+  "lines": [
+    {"message": 29, "choices": [{"reply": 8425, "next": 8387, "criterion": "Qa=678&Qo>4188&Qo<4195&PO>11339,4&PO>11880,4&PO>11882,0&PO>11338,4&PO>11337,0&PO>11885,4&PO>11889,0"}, {"reply": 8426, "quest": 678, "completes": 4196, "params": [[30, 4196]], "criterion": "Qa=678", "afterObjectives": [4195], "beforeObjective": 4196, "next": 8388, "gives": 11849}, {"reply": 19969, "next": 16764, "criterion": "Qf=1463&(Pj>2,49|Pj>11,49|Pj>13,49|Pj>15,49|Pj>16,49|Pj>24,49|Pj>26,49|Pj>27,49|Pj>28,49|Pj>36,49|Pj>41,49|Pj>44,49|Pj>48,49|Pj>60,49|Pj>62,49|Pj>63,49|Pj>64,49|Pj>65,49|Pj>74,49|Pj>75,49|Pj>78,49|Pj>79,49)", "beforeQuest": 1464}, {"reply": 19969, "next": 16765, "criterion": "Qf=1463&Pj<2,50&Pj<11,50&Pj<13,50&Pj<15,50&Pj<16,50&Pj<24,50&Pj<26,50&Pj<27,50&Pj<28,50&Pj<36,50&Pj<41,50&Pj<44,50&Pj<48,50&Pj<60,50&Pj<62,50&Pj<63,50&Pj<64,50&Pj<65,50&Pj<74,50&Pj<75,50&Pj<78,50&Pj<79,50", "beforeQuest": 1464}, {"reply": 19971, "next": 16766, "quest": 1464, "beforeObjective": 8123, "criterion": "Qo=8124", "holds": 14960, "holdsCount": 10, "completes": 8123}, {"reply": 19974, "next": 16768, "quest": 1464, "afterObjective": 8124, "beforeObjective": 8123, "holds": 14960, "holdsCount": 10, "completes": 8123}, {"reply": 19973, "next": 16767, "quest": 1464, "afterObjective": 8124, "beforeObjective": 8123, "criterion": "PO<14960,10"}, {"reply": 19973, "next": 16768, "quest": 1464, "afterObjectives": [8123, 8124], "beforeObjective": 8125, "criterion": "PO!14980"}, {"reply": 19979, "next": 16769, "quest": 1464, "afterObjectives": [8123, 8124], "beforeObjective": 8125, "takes": 14980, "completes": 8125}, {"reply": 19964, "next": 16757, "quest": 1463, "afterObjective": 8121, "beforeObjective": 8122}, {"reply": 19686, "next": 16527, "quest": 1461, "afterObjective": 8084, "beforeObjective": 8085}, {"reply": 377, "next": 450}, {"reply": 81, "next": 85}, {"reply": 326, "next": 408}, {"reply": 82, "next": 86}]},
+    {"message": 85, "choices": [{"reply": 630, "next": 690}]},
+    {"message": 408, "choices": []},
+    {"message": 86, "choices": []},
+    {"message": 16527, "choices": [{"reply": 19685, "next": 16528}]},
+    {"message": 16528, "choices": [{"reply": 19684, "next": 16529}]},
+    {"message": 16529, "choices": [{"reply": 19683, "next": 16530}]},
+    {"message": 16530, "choices": [{"reply": 19682, "quest": 1461, "completes": 8085, "params": [[30, 8085]]}]},
+    {"message": 16757, "choices": [{"reply": 19963, "next": 16758}]},
+    {"message": 16758, "choices": [{"reply": 19962, "next": 16759, "quest": 1463, "completes": 8122}]},
+    {"message": 16759, "choices": [{"reply": 19961, "next": 16760}]},
+    {"message": 16760, "choices": [{"reply": 19960, "next": 16761}]},
+    {"message": 16761, "choices": [{"reply": 19959, "next": 16762}]},
+    {"message": 16762, "choices": [{"reply": 19966, "next": 16763, "criterion": "(Pj>2,49|Pj>11,49|Pj>13,49|Pj>15,49|Pj>16,49|Pj>24,49|Pj>26,49|Pj>27,49|Pj>28,49|Pj>36,49|Pj>41,49|Pj>44,49|Pj>48,49|Pj>60,49|Pj>62,49|Pj>63,49|Pj>64,49|Pj>65,49|Pj>74,49|Pj>75,49|Pj>78,49|Pj>79,49)", "beforeQuest": 1464}, {"reply": 19966, "next": 16765, "criterion": "Pj<2,50&Pj<11,50&Pj<13,50&Pj<15,50&Pj<16,50&Pj<24,50&Pj<26,50&Pj<27,50&Pj<28,50&Pj<36,50&Pj<41,50&Pj<44,50&Pj<48,50&Pj<60,50&Pj<62,50&Pj<63,50&Pj<64,50&Pj<65,50&Pj<74,50&Pj<75,50&Pj<78,50&Pj<79,50", "beforeQuest": 1464}, {"reply": 19958}]},
+    {"message": 16763, "choices": [{"reply": 19965, "startsQuest": 1464, "params": [[34, 1464]]}]},
+    {"message": 16764, "choices": [{"reply": 19967, "startsQuest": 1464, "params": [[34, 1464]]}]},
+    {"message": 16765, "choices": [{"reply": 19968}]},
+    {"message": 16766, "choices": [{"reply": 19970}]},
+    {"message": 16767, "choices": [{"reply": 19972}]},
+    {"message": 16768, "choices": [{"reply": 19975}]},
+    {"message": 16769, "choices": [{"reply": 19978, "next": 16770}]},
+    {"message": 16770, "choices": [{"reply": 19977, "next": 16771}]},
+    {"message": 16771, "choices": [{"reply": 19976, "quest": 1464, "afterObjective": 8125, "beforeObjective": 8126, "takesAll": [14978], "gives": 14981}, {"reply": 19976, "quest": 1464, "afterObjective": 8125, "beforeObjective": 8126, "criterion": "PO!14978&PO!14981", "gives": 14981}, {"reply": 19976, "criterion": "PO!14978&PO=14981"}]},
+    {"message": 450, "choices": [{"reply": 378, "next": 451}]},
+    {"message": 451, "choices": []},
+    {"message": 690, "choices": [{"reply": 636, "next": 693}]},
+    {"message": 693, "choices": []},
+    {"message": 8387, "choices": []},
+    {"message": 8388, "choices": []}
+  ],
+  "why": "Bowis, the cobbler of Amakna village. «Ejército de las sombras» (L'armée des ombres, Dofus pour les noobs): «Annoncez alors à Bowisse avec son super chapeau venir de la part du Captain Amakna». «Vengo de parte de Capitán Amakna.» (19686), once the Captain has sent the hero (8084), gets «eres uno de sus asistentes» (16527), «¿Qué puedes contarme sobre la leyenda de los multimen?» (19685) the old book in the castle (16528), «Seguir escuchando.» (19684) the six multimen, the dofus and Kontatrás' ice gallery (16529), «¿Quién es el sexto hermano?» (19683) Sombra and Reltux Richards' search in the Justiciers' base (16530), and «Voy a la base para hablar con Reltux Richards.» (19682) is 8085. His greeting (29) also tells of his order («Informarte sobre la Orden del Culo Pateado.» 81, 85), his craft («Informarte sobre el oficio de zapatero.» 326, 408) and that his workshop is no shop («Comprar unas botas.» 82, 86). For «Volver a ver a Dark Vlad, y seguir sin morirse» (Dofus pour les noobs, «Retourner voir le Dark Vlad, toujours sans mourir»): asked whether he saw Dark Vlad, then told about Meriana's compass, he owns up to the visit, and the quest ends on its reason, the dragon-leather boots the Order of the Kicked Butt once stole from him («La quête se termine en apprenant que le Dark Vlad est passé voir Bowisse dans l'intention de récupérer une paire de bottes»). For «¿Quién patea el culo de los Culo Pateado?» (Dofus pour les noobs, «Qui botte les fesses des Bottes Fesses ?»): he makes an honorary member of the Order only of a competent craftsman, a job at level 50 («Debes tener un mínimo de competencia. Progresa en el arte de un oficio»; «il faut avoir un métier niveau 50 pour accéder à la quête»), the mushrooms and the dark shoemaker's secret in either order (16766, 16767), then the soles made at his workshop; shown Dark Vlad's boots, Meriana's compass picks up their trace and points elsewhere (14978 becomes 14981)."
+},
+    {
+  "npc": 1378,
+  "map": 57279745,
+  "opening": 8429,
+  "openings": [
+    {"quest": 679, "message": 8431},
+    {"quest": 679, "objective": 4262, "message": 8432}
+  ],
+  "lines": [
+    {"message": 8429, "choices": [{"reply": 8427, "quest": 678, "completes": 4197, "params": [[30, 4197]], "criterion": "Qa=678&Qo<4197&Qo>4196", "takes": 11849, "next": 8393}, {"reply": 8624, "next": 8430}]},
+    {"message": 8430, "choices": [{"reply": 8452, "startsQuest": 679, "params": [[34, 679]], "next": 8574, "criterion": "PL>159&Qa!679&Qf!679"}]},
+    {"message": 8574, "choices": []},
+    {"message": 8431, "choices": [{"reply": 8453, "quest": 679, "completes": 4258, "params": [[30, 4258]], "next": 8434, "holds": 11304, "holdsCount": 1}, {"reply": 8454, "quest": 679, "completes": 4259, "params": [[30, 4259]], "next": 8435, "holds": 11305, "holdsCount": 1}, {"reply": 8455, "quest": 679, "completes": 4260, "params": [[30, 4260]], "next": 8436, "holds": 11901, "holdsCount": 1}, {"reply": 8456, "quest": 679, "completes": 4261, "params": [[30, 4261]], "next": 8437, "holds": 11902, "holdsCount": 1}]},
+    {"message": 8434, "choices": []},
+    {"message": 8435, "choices": []},
+    {"message": 8436, "choices": []},
+    {"message": 8437, "choices": []},
+    {"message": 8432, "choices": []},
+    {"message": 8393, "choices": []}
+  ],
+  "why": "Lzonciyo, the militia officer of the buried village's bounty board (679 «Los indeseables», Dofus pour les noobs «Les indésirables»/«Collecte sanglante»): the client's greeting is 8429, «Cuéntame más cosas.» (8624) leads to the offer (8430: bring the creatures with a price on them), «Preguntar qué monstruos todavía no han sido capturados y apresados.» (8452) starts it. He then receives the four captured souls: Fuji Gélifux 8453 (thanks 8434), Dremoan 8454 (8435), Tejash 8455 (8436), Huini Golosote 8456 (8437); the last objective is to speak to him again (8432, his gift). INFERRED: which line follows which reply; the hour criterion SH and Sc=702 are not modelled."
+},
+    {
+  "npc": 1389,
+  "map": 60036099,
+  "opening": 8407,
+  "lines": [
+    {"message": 8407, "choices": [{"reply": 8433, "next": 8408, "criterion": "Qa=596&Qo>4201&Qo<4202"}, {"reply": 8435, "next": 8408, "criterion": "Qa=596&Qo>4202&Qo<4203"}]},
+    {"message": 8408, "choices": []}
   ]
 }
   ]
