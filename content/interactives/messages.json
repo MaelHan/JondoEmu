@@ -1724,6 +1724,7 @@
     {"map": 110890503, "element": 480590, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
     {"map": 110892033, "element": 480588, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
     {"map": 110893569, "element": 480593, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
-    {"map": 110893572, "element": 480592, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]}
+    {"map": 110893572, "element": 480592, "message": 0, "criterion": "Qa=1326&Qo>7284&Qo<7285&PO<14035,6", "gives": [{"item": 14035, "count": 1, "upTo": 6}]},
+    {"map": 194774018, "element": 516413, "message": 0, "criterion": "Qa=2013&Qo>14329&Qo<14330&PO=19945&PO!19946", "takes": [{"item": 19945, "count": 1}], "gives": [{"item": 19946, "count": 1}]}
   ]
 }

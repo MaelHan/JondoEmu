@@ -5092,6 +5092,7 @@
     {"map": 111150348, "element": 480583, "criterion": "Qa=1326&Qo>7282&Qo<7283&PO!14034", "monsters": [{"monster": 3424, "grade": 0}]},
     {"npc": 2059, "map": 112592134, "reply": 17595, "criterion": "Qa=1333&Qo>7424&Qo<7425", "monsters": [{"monster": 3434, "grade": 0}]},
     {"npc": 2060, "map": 112461068, "reply": 17596, "criterion": "Qa=1333&Qo>7426&Qo<7427", "monsters": [{"monster": 3435, "grade": 0}]},
-    {"npc": 2061, "map": 112461062, "reply": 17598, "criterion": "Qa=1333&Qo>7428&Qo<7429", "monsters": [{"monster": 3436, "grade": 0}]}
+    {"npc": 2061, "map": 112461062, "reply": 17598, "criterion": "Qa=1333&Qo>7428&Qo<7429", "monsters": [{"monster": 3436, "grade": 0}]},
+    {"map": 194779138, "enter": true, "marks": -20134315, "solo": false, "criterion": "Qa=2013&(PO>19942,19|Qo>14318|Qo>14331)&Ue!-20134315", "monsters": [{"monster": 5358, "grade": 0}, {"monster": 5359, "grade": 0}, {"monster": 5360, "grade": 0}]}
   ]
 }

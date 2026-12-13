@@ -623,7 +623,7 @@ played through.
 
 | Area | Played | Quests |
 |---|:---|:---:|
-| Frigost Island | `██████████` **99%** | 226/228 |
+| Frigost Island | `██████████` **100%** | 228/228 |
 | World Quests | `█████░░░░░` **55%** | 80/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **50.9%** | **1006/1976** |
+| **All quests** | **51.0%** | **1008/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -701,6 +701,10 @@ The final native handover paid 6,299,999 XP, 105,552 kamas, ten Ice Kamas and tw
 Native run through both plate rooms with private QA characters, Grolloum, Frimar drops and three Anomalies. Nine repeat-farmed golden cogs supplied to the QA character. Verified final experience, kamas, five Ice Kamas and ten Cycloid Eyes.
 
 Native Bonta route with Jiva. Verified 787,499 XP and 13,194 kamas, then claimed achievement 922 through the game rewards panel and confirmed the Ice Dofus in inventory.
+
+Played the throne-room book, Plénie, Cantile and the banker, then handed the chest to the treasurer and the four prepared food stacks to Umo. Used the native Ystrion and Shea dialogues, crate and tool props, and delivered Ystrion to Deor. Looted all 20 Brikoléreux pieces in real Remparts à vent fights and won the brewery entrance ambush before collecting the quest rewards. Used a separate boosted QA character and travel shortcuts.
+
+Resumed the recorded native inquiry and first four brewery victories after restoring the isolated test checkpoint. Won the Dazak fight with genuine displacement and resistance changes on the boosted QA character, returned the repaired hammer, played La bible des rancunes, and collected the native rewards from Plénie.
 
 **Pandala Island (12 December 2026) reached 55/55 (100%).** Quest 2157 (Présence d’esprits) was completed in the isolated native client. Fourteen previously missing encounters now use original offerings, landmarks, and solo and companion fights, with clues available when opening Dikoyokai. All 22 prerequisites were completed in play on the same character. QA used travel shortcuts, ordinary offering materials supplied for the test, boosted combat equipment and a companion. Surivitna awarded 4,311,803 XP, 44,760 kamas and one item 23307. A second report paid nothing.
 
