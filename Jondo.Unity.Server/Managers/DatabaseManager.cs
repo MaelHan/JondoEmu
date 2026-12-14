@@ -1,4 +1,4 @@
-using Jondo.Unity.Launcher;
+﻿using Jondo.Unity.Launcher;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -1400,7 +1400,7 @@ namespace Jondo.Unity.Server
                         {
                             Id = reader.GetInt64(0),
                             Login = reader.GetString(1),
-                            Nickname = reader.GetString(2),
+                            Nickname = AccountPublicIdentity.NicknameOf(reader.GetInt64(0), reader.GetString(2)),
                             Role = reader.IsDBNull(3) ? Roles.PorDefecto : reader.GetInt32(3),
                         };
 
@@ -1542,6 +1542,13 @@ namespace Jondo.Unity.Server
 
             if (string.IsNullOrEmpty(nickname)) nickname = login;
 
+            lock (AccountPublicIdentity.Gate)
+            {
+            if (AccountPublicIdentity.ProtectedNickname(nickname))
+            {
+                errorMessage = "That public nickname is already used or reserved.";
+                return false;
+            }
             try
             {
                 using var connection = new SqliteConnection(AuthConnectionString);
@@ -1587,6 +1594,7 @@ namespace Jondo.Unity.Server
             {
                 errorMessage = $"Error registering the account: {ex.Message}";
                 return false;
+            }
             }
         }
 
@@ -1744,7 +1752,7 @@ namespace Jondo.Unity.Server
                     {
                         Id = reader.GetInt64(0),
                         Login = reader.GetString(1),
-                        Nickname = reader.GetString(2)
+                        Nickname = AccountPublicIdentity.NicknameOf(accountId, reader.GetString(2))
                     };
                 }
             }
@@ -2395,7 +2403,7 @@ namespace Jondo.Unity.Server
         /// is worse than one that is still there, and a transaction is what keeps the thirteen
         /// tables and the character itself on the same side of the outcome.
         /// </remarks>
-        public static string DeleteCharacter(long characterId, long accountId)
+        public static string DeleteCharacter(long characterId, long accountId, bool archiveForRestoration = false)
         {
             if (characterId <= 0 || accountId <= 0) return "";
 
@@ -2420,6 +2428,8 @@ namespace Jondo.Unity.Server
                 }
 
                 var owned = OwnedTables(connection, transaction);
+                if (archiveForRestoration)
+                    CharacterArchives.Capture(connection, transaction, characterId, accountId, owned, DateTimeOffset.UtcNow);
                 foreach (string table in owned)
                 {
                     var cleanup = connection.CreateCommand();
@@ -2662,10 +2672,20 @@ namespace Jondo.Unity.Server
             {
                 using var connection = new SqliteConnection(AuthConnectionString);
                 connection.Open();
-                var command = connection.CreateCommand();
-                command.CommandText = "SELECT Id FROM Accounts WHERE Nickname = $n COLLATE NOCASE LIMIT 1;";
-                command.Parameters.AddWithValue("$n", nickname.Trim());
-                return command.ExecuteScalar() is long accountId ? accountId : 0;
+                string sought = nickname.Trim();
+                long renamed = AccountPublicIdentity.Resolve(sought);
+                if (renamed > 0) return renamed;
+                using var command = connection.CreateCommand();
+                command.CommandText = "SELECT Id,Nickname FROM Accounts WHERE Nickname = $n COLLATE NOCASE;";
+                command.Parameters.AddWithValue("$n", sought);
+                using var reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    long accountId = reader.GetInt64(0);
+                    string effective = AccountPublicIdentity.NicknameOf(accountId, reader.GetString(1));
+                    if (AccountPublicIdentity.Normalize(effective) == AccountPublicIdentity.Normalize(sought)) return accountId;
+                }
+                return 0;
             }
             catch (Exception)
             {
@@ -3092,6 +3112,7 @@ namespace Jondo.Unity.Server
                 using var connection = new SqliteConnection(WorldConnectionString);
                 connection.Open();
 
+                CharacterSlotEntitlements.EnsureSchema(connection);
                 long id = NextCharacterId(connection);
 
                 // The cell: the one asked for, or next to the map's zaap, not on it.
@@ -3108,6 +3129,17 @@ namespace Jondo.Unity.Server
                 foreach (var _ in starterSet) starterUids.Add(NextItemUid());
 
                 using var transaction = connection.BeginTransaction();
+                // Creation and paid restoration enforce the same allowance under the world write transaction.
+                using (var count = connection.CreateCommand())
+                {
+                    count.Transaction = transaction;
+                    count.CommandText = "SELECT COUNT(*) FROM Characters WHERE AccountId=$account AND ServerId=$server;";
+                    count.Parameters.AddWithValue("$account", accountId);
+                    count.Parameters.AddWithValue("$server", serverId);
+                    int limit = CharacterSlotEntitlements.LimitFor(connection, transaction, accountId,
+                        CharacterSlotEntitlements.BaseSlots);
+                    if (Convert.ToInt64(count.ExecuteScalar()) >= limit) return 0;
+                }
 
                 // The scrolls go in THEIR columns and the base starts at zero: the base is the points
                 // the player spends, and a freshly made character has spent none. What it has to
@@ -5811,7 +5843,9 @@ namespace Jondo.Unity.Server
                 command.CommandText = "SELECT MAX(Uid) FROM CharacterItems " +
                                       "WHERE Uid > 0 AND Uid <= $max;";
                 command.Parameters.AddWithValue("$max", MaxClientItemUid);
-                return command.ExecuteScalar() is long max ? max : 0;
+                long inventory = command.ExecuteScalar() is long max ? max : 0;
+                // Deleted inventory keeps its UIDs reserved across restarts until it can be restored.
+                return Math.Max(inventory, CharacterArchives.MaximumReservedUid(connection));
             }
             catch (Exception ex)
             {

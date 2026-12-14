@@ -65,6 +65,17 @@ server {
         limit_except POST { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
     }
+    # Paid account services authenticate and bind their own account-scoped quote.
+    location ~ ^/api/account-services/(state|quote|purchase)$ {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    # Redemption is account-authenticated in ControlApi. Code issuance remains
+    # administrator-only and is NEVER exposed by the public gateway.
+    location = /api/shop/gift-code/redeem {
+        limit_except POST { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
     location ~ ^/api/headhunts/(status|board|take|abandon)$ {
         limit_except POST { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
@@ -95,6 +106,19 @@ server {
         limit_except GET { deny all; }
         include /etc/nginx/snippets/dofus-pts-proxy.conf;
     }
+    # Authenticated DOFUS Unity BaK: only the native read-only and checkout
+    # endpoints are exposed, with per-route method restrictions. The server
+    # validates the account and live character for every monetary operation.
+    location ~ ^/json/Dofus/v3/Bak/(isEligibleAccount|Server/GetCurrent|Rate/GetDirectionsRates|Rate/GetRateAverage|Rate/GetHistory|Bid/GetOffersKamas|Bid/GetOffersOgrines|Bid/GetOffersOgrinesFromServer|Bid/GetAccountBids|Sale/GetPurchasesByAccountIdFromServer|Sale/GetPurchasesDuringTimeFromServer|BufferKamasList)$ {
+        limit_except GET OPTIONS { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    location ~ ^/json/Dofus/v3/Bak/(Bid/CreateBidKamasToOgrines|Bid/CreateBidOgrinesToKamas|Bid/CancelBid|Sale/BuyOgrines|Sale/BuyKamas|PushKamasToBuffer|ConsumeBufferKamas)$ {
+        limit_except POST OPTIONS { deny all; }
+        include /etc/nginx/snippets/dofus-pts-proxy.conf;
+    }
+    # Never expose arbitrary BaK, control, test or administrator paths.
+    location ~ ^/json/Dofus/v3/Bak/ { return 404; }
     # Explicit regex deny comes after the allowed regex locations.
     location ~ ^/(api|json/(Ankama|Shop))/ { return 404; }
     location ~ /\. { deny all; }
