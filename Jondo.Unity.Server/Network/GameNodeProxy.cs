@@ -1254,6 +1254,9 @@ namespace Jondo.Unity.Server.Network
                 case Game.CharacterCreationRequest create:
                     if (session.IsAuthenticated) await CharacterCreationHandler.CreateAsync(session, create);
                     break;
+                case Game.BakApiTokenRequest:
+                    await ShopApiKeyHandler.ReplyAsync(session);
+                    break;
                 case Game.CharacterRenameRequest rename:
                     if (GameEntryDispatch.IsAllowed(session, rename)) await RemodelHandler.RenameAsync(session, rename, frame.Uid.Value);
                     break;
