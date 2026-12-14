@@ -7,6 +7,7 @@ namespace Jondo.Unity.Server.Managers;
 internal sealed record BakBidSnapshot(long Id, long Account, long Server, bool SellingOgrines,
     long OriginalOgrines, long RemainingOgrines, long Rate, string Status, long CreatedUtc, long UpdatedUtc);
 internal sealed record BakOfferSnapshot(long Ogrines, long Kamas, long Rate);
+internal sealed record BakDailyRate(string Date, long Ogrines, long Kamas, long Rate, long Trades);
 internal sealed record BakSaleSnapshot(long Id, BakBidSnapshot Bid, long BuyAmount, long PaidAmount, long CreatedUtc);
 internal sealed record BakBufferSnapshot(long Id, long Account, long Server, long Kamas);
 
@@ -74,6 +75,8 @@ internal sealed class BakExchangeStore
                     Ogrines INTEGER NOT NULL CHECK(Ogrines>0),
                     Kamas INTEGER NOT NULL CHECK(Kamas>0),
                     CreatedUtc INTEGER NOT NULL);
+                CREATE INDEX IF NOT EXISTS IX_BakSales_ServerTime
+                    ON BakSales(ServerId,CreatedUtc);
                 CREATE TABLE IF NOT EXISTS BakBuyReceipts(
                     AccountId INTEGER NOT NULL, ServerId INTEGER NOT NULL, Side INTEGER NOT NULL,
                     Ogrines INTEGER NOT NULL, Kamas INTEGER NOT NULL, Rate INTEGER NOT NULL,
@@ -175,6 +178,45 @@ internal sealed class BakExchangeStore
         return (ask, bid, average);
     }
 
+    /// <summary>
+    /// Authentic market history: daily volume-weighted rate from completed player trades.
+    /// No seeded price or fabricated candles. Empty days have rate zero.
+    /// </summary>
+    internal IReadOnlyList<BakDailyRate> History(long server, int days = 30)
+    {
+        if (server <= 0) throw new ShopException(400, "invalid_server");
+        if (days < 1 || days > 90) throw new ShopException(400, "invalid_days");
+        long today = _clock() / 86400;
+        long first = today - days + 1;
+        using var db = Ready();
+        var values = new Dictionary<long, (long Kamas, long Ogrines, long Trades)>();
+        using (var command = Cmd(db, null, """
+            SELECT CreatedUtc/86400 AS Day, COALESCE(SUM(Kamas),0),
+                   COALESCE(SUM(Ogrines),0), COUNT(*)
+            FROM BakSales
+            WHERE ServerId=$server AND CreatedUtc>=$start AND CreatedUtc<$end
+            GROUP BY CreatedUtc/86400 ORDER BY Day;
+            """, ("$server", server), ("$start", first * 86400),
+            ("$end", (today + 1) * 86400)))
+        using (var reader = command.ExecuteReader())
+        {
+            while (reader.Read())
+                values[reader.GetInt64(0)] =
+                    (reader.GetInt64(1), reader.GetInt64(2), reader.GetInt64(3));
+        }
+        var result = new List<BakDailyRate>(days);
+        for (long day = first; day <= today; day++)
+        {
+            values.TryGetValue(day, out var measure);
+            result.Add(new(DateTimeOffset.FromUnixTimeSeconds(day * 86400)
+                    .UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                measure.Ogrines, measure.Kamas,
+                measure.Ogrines > 0 ? measure.Kamas / measure.Ogrines : 0,
+                measure.Trades));
+        }
+        return result;
+    }
+
     internal IReadOnlyList<BakBidSnapshot> AccountBids(long account, string? status)
     {
         if (account <= 0) throw new ShopException(401, "authentication_required");
@@ -248,6 +290,40 @@ internal sealed class BakExchangeStore
         if (cmd.ExecuteNonQuery() != 1) throw new ShopException(402, "insufficient_kamas");
     }
 
+    /// <summary>
+    /// Native game packets can escrow directly from their authenticated, active
+    /// character. Callers must hold the character's session turn and have just
+    /// persisted the in-memory Kama balance before invoking these methods.
+    /// The debit and its market mutation share the SAME SQLite transaction.
+    /// </summary>
+    private static void DebitCharacterKamas(SqliteConnection db, SqliteTransaction tx,
+        long account, long server, long character, long amount)
+    {
+        if (character <= 0 || amount <= 0 || amount > MaximumKamas)
+            throw new ShopException(400, "invalid_kamas");
+        using var debit = Cmd(db, tx, """
+            UPDATE Characters SET Kamas=Kamas-$q
+            WHERE Id=$c AND AccountId=$a AND ServerId=$s AND Kamas>=$q;
+            """, ("$q", amount), ("$c", character),
+            ("$a", account), ("$s", server));
+        if (debit.ExecuteNonQuery() != 1)
+            throw new ShopException(402, "insufficient_kamas");
+    }
+
+    internal long CharacterKamas(long account, long server, long character)
+    {
+        Require(account, server);
+        if (character <= 0) throw new ShopException(400, "invalid_character");
+        using var db = Ready();
+        using var cmd = Cmd(db, null, """
+            SELECT Kamas FROM Characters
+            WHERE Id=$c AND AccountId=$a AND ServerId=$s;
+            """, ("$c", character), ("$a", account), ("$s", server));
+        if (cmd.ExecuteScalar() is not long value)
+            throw new ShopException(403, "character_not_owned");
+        return value;
+    }
+
     // User-facing game transfer wrappers synchronize the character session before and
     // after calling this method. Its database mutation may never be called without a
     // verified, locked game session or by a public HTTP account-id parameter alone.
@@ -284,7 +360,7 @@ internal sealed class BakExchangeStore
     }
 
     internal BakBidSnapshot CreateBid(long account, long server, bool sellOgrines,
-        long ogrines, long kamas, long rate)
+        long ogrines, long kamas, long rate, long payerCharacterId = 0)
     {
         Require(account, server);
         try { Amounts(ogrines, rate, kamas); }
@@ -296,7 +372,10 @@ internal sealed class BakExchangeStore
             AND SellOgrines=$side AND Status='ACTIVE';
             """, ("$a", account), ("$s", server), ("$side", sellOgrines ? 1 : 0)) > 0)
             throw new ShopException(409, "existing_active_offer");
-        if (sellOgrines) BakOgrineLedger.SpendTradeable(db, tx, account, ogrines, _clock());
+        if (sellOgrines)
+            BakOgrineLedger.SpendTradeable(db, tx, account, ogrines, _clock());
+        else if (payerCharacterId > 0)
+            DebitCharacterKamas(db, tx, account, server, payerCharacterId, kamas);
         else DebitKamas(db, tx, account, server, kamas);
         long now = _clock();
         using var insert = Cmd(db, tx, """
@@ -339,7 +418,7 @@ internal sealed class BakExchangeStore
     }
 
     internal IReadOnlyList<BakSaleSnapshot> Buy(long account, long server, bool buyOgrines,
-        long ogrines, long kamasLimit, long rateLimit)
+        long ogrines, long kamasLimit, long rateLimit, long payerCharacterId = 0)
     {
         Require(account, server);
         if (ogrines <= 0 || ogrines > MaximumOgrines || kamasLimit <= 0
@@ -390,7 +469,9 @@ internal sealed class BakExchangeStore
             throw new ShopException(409, "rate_changed");
         if (buyOgrines)
         {
-            DebitKamas(db, tx, account, server, totalKamas);
+            if (payerCharacterId > 0)
+                DebitCharacterKamas(db, tx, account, server, payerCharacterId, totalKamas);
+            else DebitKamas(db, tx, account, server, totalKamas);
             BakOgrineLedger.Credit(db, tx, account, ogrines, now, linked: true);
         }
         else

@@ -219,6 +219,95 @@ public sealed class BakExchangeTests : IDisposable
         Assert.Equal(2_925_000, Count("SELECT Kamas FROM Characters WHERE Id=501"));
     }
 
+    [Fact]
+    public async Task Course_history_is_computed_from_real_fills_and_never_invents_trades()
+    {
+        Assert.All(_store.History(World, 30),
+            day => Assert.Equal(0, day.Trades));
+        _store.TransferKamas(Buyer, World, BuyerChar, 500_000, true);
+        _store.CreateBid(Seller, World, true, 1_000, 500_000, 500);
+        _store.Buy(Buyer, World, true, 1_000, 500_000, 500);
+        var history = _store.History(World, 7);
+        Assert.Equal(7, history.Count);
+        Assert.Equal(500, history[^1].Rate);
+        Assert.Equal(1, history[^1].Trades);
+        Assert.Equal(1_000, history[^1].Ogrines);
+        Assert.Equal(500_000, history[^1].Kamas);
+        Assert.All(history.Take(6), day => Assert.Equal(0, day.Rate));
+        var api = await BakHttpApi.RespondAsync(BakHttpApi.Prefix + "Rate/GetHistory", "GET",
+            "", new NameValueCollection { ["serverId"] = World.ToString(), ["days"] = "7" },
+            Buyer, _store);
+        Assert.Equal(200, api.StatusCode);
+        using var document = JsonDocument.Parse(api.Json);
+        Assert.Equal(7, document.RootElement.GetProperty("days").GetArrayLength());
+        Assert.Equal(500, document.RootElement.GetProperty("average").GetInt64());
+        Assert.Equal(500, document.RootElement.GetProperty("days")[6].GetProperty("rate").GetInt64());
+        var invalid = await BakHttpApi.RespondAsync(BakHttpApi.Prefix + "Rate/GetHistory", "GET",
+            "", new NameValueCollection { ["serverId"] = World.ToString(), ["days"] = "91" },
+            Buyer, _store);
+        Assert.Equal(400, invalid.StatusCode);
+        _time += 86400;
+        Assert.Equal(0, _store.History(World, 7)[^1].Rate);
+    }
+
+    [Fact]
+    public void Native_kama_listing_escrows_directly_from_its_own_character_atomically()
+    {
+        Fails("insufficient_kamas", () =>
+            _store.CreateBid(Seller, World, false, 100, 50_000, 500,
+                payerCharacterId: BuyerChar)); // Another account's character.
+        Fails("insufficient_kamas", () =>
+            _store.CreateBid(Seller, World + 1, false, 100, 50_000, 500,
+                payerCharacterId: SellerChar)); // Wrong world.
+        Assert.Equal(3_000_000, _store.CharacterKamas(Seller, World, SellerChar));
+        Assert.Equal(0, _store.Buffer(Seller, World).Kamas);
+        Assert.Empty(_store.AccountBids(Seller, "ACTIVE"));
+
+        var bid = _store.CreateBid(Seller, World, false, 100, 50_000, 500,
+            payerCharacterId: SellerChar);
+        Assert.False(bid.SellingOgrines);
+        Assert.Equal(2_950_000, _store.CharacterKamas(Seller, World, SellerChar));
+        Assert.Equal(3_000_000, _store.CharacterKamas(Buyer, World, BuyerChar));
+        Assert.Equal(0, _store.Buffer(Seller, World).Kamas);
+        Fails("existing_active_offer", () =>
+            _store.CreateBid(Seller, World, false, 100, 50_000, 500,
+                payerCharacterId: SellerChar));
+        Assert.Equal(2_950_000, _store.CharacterKamas(Seller, World, SellerChar));
+        var cancel = _store.CancelBid(Seller, bid.Id);
+        Assert.Equal("CANCELED", cancel.Status);
+        Assert.Equal(50_000, _store.Buffer(Seller, World).Kamas);
+        _store.CancelBid(Seller, bid.Id);
+        Assert.Equal(50_000, _store.Buffer(Seller, World).Kamas);
+        Assert.Equal(2_950_000, _store.CharacterKamas(Seller, World, SellerChar));
+    }
+
+    [Fact]
+    public void Native_instant_buy_ogrines_uses_actual_character_price_not_rate_cap_and_replays_once()
+    {
+        _store.CreateBid(Seller, World, true, 100, 40_000, 400);
+        Assert.Equal(9_900, Count("SELECT Ogrines FROM AccountShopWallets WHERE AccountId=41"));
+        Fails("insufficient_kamas", () =>
+            _store.Buy(Intruder, World, true, 100, 50_000, 500,
+                payerCharacterId: BuyerChar)); // Foreign payer rejected.
+        Assert.Equal(0, Count("SELECT COUNT(*) FROM BakSales"));
+        Assert.Equal(3_000_000, _store.CharacterKamas(Buyer, World, BuyerChar));
+        var paid = Assert.Single(_store.Buy(Buyer, World, true, 100, 50_000, 500,
+            payerCharacterId: BuyerChar));
+        Assert.Equal(40_000, paid.PaidAmount); // Best available offer, not user's ceiling.
+        Assert.Equal(2_960_000, _store.CharacterKamas(Buyer, World, BuyerChar));
+        Assert.Equal(40_000, _store.Buffer(Seller, World).Kamas);
+        Assert.Equal(100, Count("SELECT Ogrines FROM AccountShopWallets WHERE AccountId=42"));
+        Assert.Equal(100, Count("SELECT Remaining FROM BakLinkedOgrineLots WHERE AccountId=42"));
+        var replay = Assert.Single(_store.Buy(Buyer, World, true, 100, 50_000, 500,
+            payerCharacterId: BuyerChar));
+        Assert.Equal(paid.Id, replay.Id);
+        Assert.Equal(2_960_000, _store.CharacterKamas(Buyer, World, BuyerChar));
+        Assert.Equal(1, Count("SELECT COUNT(*) FROM BakSales"));
+        Assert.Equal(40_000, _store.Buffer(Seller, World).Kamas);
+        Fails("insufficient_unlinked_ogrines", () =>
+            _store.CreateBid(Buyer, World, true, 100, 50_000, 500));
+    }
+
     public void Dispose()
     {
         SqliteConnection.ClearAllPools();

@@ -73,7 +73,8 @@ namespace Jondo.Unity.Server.Network
             {
                 try
                 {
-                    Console.WriteLine($"[+] Client connected to Game Node! ({client.Client.RemoteEndPoint})");
+                    await TrustedProxy.PrepareAsync(client, _cts?.Token ?? CancellationToken.None);
+                    Console.WriteLine($"[+] Client connected to Game Node! ({ConnectionGuard.AddressOf(client.Client)})");
                     var stream = client.GetStream();
 
                     // The session of THIS connection, bound to the thread before reading anything.
@@ -91,7 +92,7 @@ namespace Jondo.Unity.Server.Network
                     // Counted against its address until it presents a ticket, and given a time to
                     // do it: a place in the registry is the server's capacity (ConnectionGuard).
                     sesion.State.ClientIp = ConnectionGuard.AddressOf(client.Client);
-                    if (!ConnectionGuard.MayOpenSession(sesion.State.ClientIp))
+                    if (!ConnectionGuard.MayOpenSession(sesion.State.ClientIp, !TrustedProxy.IsForwarded(client.Client)))
                     {
                         Console.WriteLine($"[Game Node] Rejected {sesion.State.ClientIp}: too many sessions with no ticket.");
                         return;
@@ -341,9 +342,10 @@ namespace Jondo.Unity.Server.Network
                             // A monster group shared goes as its id alone: what it is goes with the
                             // line, for the clients that draw the link (ChatLinks).
                             byte[] linea = ConnectionProtocol.Push(Op.Kti,
-                                ConnectionProtocol.BuildChatLine(GameState.CharacterName,
+                                ConnectionProtocol.BuildChatLine(StaffIdentity.DisplayName(GameState.CharacterName, StaffIdentity.RankOf(sessionAccountId)),
                                     GameState.CharacterId, sessionAccountId, text, channel,
-                                    ChatLinks.Of(text, GameState.MapId)));
+                                    ChatLinks.Of(text, GameState.MapId),
+                                    StaffIdentity.PublicStaffMessage(StaffIdentity.RankOf(sessionAccountId), channel)));
                             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream, linea);
 
                             // And to the others, by the channel (ChatChannels). The line is the same
@@ -1158,6 +1160,8 @@ namespace Jondo.Unity.Server.Network
         internal static async Task<GameEntryResult> DispatchPacketAsync(GameSession session, byte[] payload,
             GameEntryService entryService, Func<Task> dispatchLegacy)
         {
+            if (await BakNativePacket.TryHandleAsync(session, payload))
+                return GameEntryResult.Handled;
             var frame = DecodeRequest(session, payload);
             var result = await DispatchTypedAsync(session, frame, entryService);
             if (result != GameEntryResult.Unhandled) return result;
@@ -1253,6 +1257,9 @@ namespace Jondo.Unity.Server.Network
                     return await entryService.HandleAsync(frame);
                 case Game.CharacterCreationRequest create:
                     if (session.IsAuthenticated) await CharacterCreationHandler.CreateAsync(session, create);
+                    break;
+                case Game.BakApiTokenRequest:
+                    await ShopApiKeyHandler.ReplyAsync(session);
                     break;
                 case Game.CharacterRenameRequest rename:
                     if (GameEntryDispatch.IsAllowed(session, rename)) await RemodelHandler.RenameAsync(session, rename, frame.Uid.Value);

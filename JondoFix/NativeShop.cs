@@ -127,6 +127,11 @@ namespace JondoFix
         private static string Token => Environment.GetEnvironmentVariable("JONDO_PLAYER_TOKEN")
             ?? Environment.GetEnvironmentVariable("JONDO_CONTROL_TOKEN");
 
+        // Re-use the account's existing local-only launcher credentials and Unity dispatch;
+        // the BaK course/bank portal must not create an alternate authentication system.
+        internal static string LocalToken => Token;
+        internal static void PostOnUnity(Action action) => ToUnity.Enqueue(action);
+
         private static void EnsureSession()
         {
             var token = Token;
@@ -536,6 +541,15 @@ namespace JondoFix
     internal static class ShopWalletAuthentication
     {
         private static void Postfix(Il2CppSystem.Net.Http.HttpRequestMessage __result) => NativeShop.Authenticate(__result);
+    }
+
+    [HarmonyPatch(typeof(Il2CppCom.Ankama.HaapiDofus.Client.ApiClient), "NewRequest")]
+    internal static class BakRequestAuthentication
+    {
+        // The private BaK uses a separate generated HAAPI client from Shopi.
+        // Authenticate only the strict local Bak/ prefix, never remote endpoints.
+        private static void Postfix(Il2CppSystem.Net.Http.HttpRequestMessage __result)
+            => NativeShop.Authenticate(__result);
     }
 
     [HarmonyPatch(typeof(ShopArticleData), nameof(ShopArticleData.GetCurrency))]
