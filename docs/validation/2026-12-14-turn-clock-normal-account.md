@@ -31,6 +31,13 @@ independently in the test auth database.
 | Horlogeur | **1 - normal player** | 30 | 6 / 3 | 1001, real 2-monster field group | jzc f2=400 | jyt, no carried time | **40.043 s** |
 | Thermion | **5 - administrator** | 30 | 6 / 3 | 1002, real 5-monster field group | jzc f2=400 | jyt, no carried time | **40.005 s** |
 
+A second **normal-player role 1** character, Centhor (level 100, base
+7 AP/3 MP), entered separate real field fight #1003. Its genuine game
+socket received jzc f2=450 and server expiration jyt followed after
+**45.011 seconds**, validating a level-dependent allowance
+(15+7+3+5+15=45 seconds) rather than the previous fixed 40-second
+timer. No administrator privileges were granted to this account.
+
 The normal player had the ordinary in-world game session, non-bot fighter, and
 two monsters. The administrator had the same level/base AP/MP and a separate
 real field fight. Both turns expired server-side after almost exactly 40 seconds.
@@ -61,6 +68,7 @@ tutorial exception and monster/summon durations.
   the Playerbots/Forgelance follow-up revision before this formula amendment.
 - Real role 1 and role 5 authenticated game-session clock expirations measured
   **40.043 s** and **40.005 s**, respectively.
+- A second real role 1 account character at level 100 expired after **45.011 s**.
 - The PTS itself still runs the earlier playerbot release unless separately deployed.
 - These results are for **actual game sockets, not a fully rendered Unity fight**.
   The graphical client was stopped by the protective RAM guard before combat.
