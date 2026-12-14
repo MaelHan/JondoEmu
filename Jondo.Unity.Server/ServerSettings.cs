@@ -69,7 +69,8 @@ namespace Jondo.Unity.Server
         public bool RandomLoot { get; set; }
 
         /// <summary>The chance, in percent, that a monster drops a random handful when random loot is on.</summary>
-        public double RandomLootChancePercent { get; set; } = 10;
+        // Optional community extra-loot system; capped independently of ordinary drop bonuses.
+        public double RandomLootChancePercent { get; set; } = 2;
 
         /// <summary>
         /// The haven bag's lottery machine (<see cref="Managers.Lottery"/>): on, it draws a piece of

@@ -20,30 +20,27 @@ namespace Jondo.Unity.Tests.Economy
         private const int Hat = 16, Potion = 12, Pet = 18, Dofus = 23, CosmeticHat = 246, Trophy = 151;
 
         [Theory]
-        [InlineData(0.0, Rarity.Perfect)]
-        [InlineData(0.049, Rarity.Perfect)]
-        [InlineData(0.05, Rarity.Legendary)]
-        [InlineData(0.549, Rarity.Legendary)]
-        [InlineData(0.55, Rarity.Dofus)]
-        [InlineData(5.549, Rarity.Dofus)]
-        [InlineData(5.55, Rarity.Creature)]
-        [InlineData(15.549, Rarity.Creature)]
-        [InlineData(15.55, Rarity.Cosmetic)]
-        [InlineData(30.549, Rarity.Cosmetic)]
-        [InlineData(30.55, Rarity.Equipment)]
-        [InlineData(55.549, Rarity.Equipment)]
-        [InlineData(55.55, Rarity.Consumable)]
+        [InlineData(0.0, Rarity.Creature)]
+        [InlineData(0.099, Rarity.Creature)]
+        [InlineData(0.1, Rarity.Cosmetic)]
+        [InlineData(1.099, Rarity.Cosmetic)]
+        [InlineData(1.1, Rarity.Equipment)]
+        [InlineData(9.099, Rarity.Equipment)]
+        [InlineData(9.1, Rarity.Consumable)]
         [InlineData(99.99, Rarity.Consumable)]
         public void Each_roll_lands_on_its_rarity(double roll, Rarity rarity)
             => Assert.Equal(rarity, RandomLoot.RarityFor(roll));
 
-        /// <summary>Something to wear more often than not: 55.55 % against 44.45 % of consumables.</summary>
+        /// <summary>Common consumables dominate the optional reward; rare guaranteed routes stay separate.</summary>
         [Fact]
-        public void Equipment_comes_before_consumables()
+        public void Bonus_loot_never_rolls_Dofus_legendary_or_perfect_AP_MP_equipment()
         {
             double worn = RandomLoot.Odds.Sum(o => o.Percent);
-            Assert.Equal(55.55, worn, 6);
-            Assert.True(worn > 100 - worn);
+            Assert.Equal(9.1, worn, 6);
+            Assert.Equal(0, RandomLoot.Odds.Single(x => x.Rarity == Rarity.Dofus).Percent);
+            Assert.Equal(0, RandomLoot.Odds.Single(x => x.Rarity == Rarity.Legendary).Percent);
+            Assert.Equal(0, RandomLoot.Odds.Single(x => x.Rarity == Rarity.Perfect).Percent);
+            Assert.True(worn < 100 - worn);
         }
 
         [Fact]
@@ -113,16 +110,22 @@ namespace Jondo.Unity.Tests.Economy
         }
 
         [Fact]
-        public void Nothing_drops_at_no_chance_and_two_to_five_at_certainty()
+        public void Optional_bonus_is_at_most_one_item_per_fight_and_two_percent_despite_boosts()
         {
             UseSmallWorld();
             var dice = new Random(7);
             Assert.Empty(RandomLoot.Roll(100, 0, dice));
-            for (int i = 0; i < 200; i++)
+            Assert.Equal(2, RandomLoot.CappedFightChance(10000));
+            Assert.Equal(0, RandomLoot.CappedFightChance(double.NaN));
+            int awarded = 0;
+            for (int i = 0; i < 10000; i++)
             {
                 var drops = RandomLoot.Roll(100, 100, dice);
-                Assert.InRange(drops.Count, RandomLoot.FewestItems, RandomLoot.MostItems);
+                Assert.InRange(drops.Count, 0, 1);
+                Assert.DoesNotContain(drops, drop => drop.Rarity is Rarity.Dofus or Rarity.Legendary or Rarity.Perfect);
+                awarded += drops.Count;
             }
+            Assert.InRange(awarded, 140, 260);
         }
 
         /// <summary>A rarity with nothing at the monster's level drops ordinary equipment, and that a consumable.</summary>
@@ -161,22 +164,19 @@ namespace Jondo.Unity.Tests.Economy
                 counts[drop.Rarity] = n + 1;
             }
             double Share(Rarity r) => 100.0 * counts.GetValueOrDefault(r) / picks;
-            Assert.InRange(Share(Rarity.Equipment), 24.5, 25.5);
-            Assert.InRange(Share(Rarity.Cosmetic), 14.5, 15.5);
-            Assert.InRange(Share(Rarity.Creature), 9.6, 10.4);
-            Assert.InRange(Share(Rarity.Dofus), 4.7, 5.3);
-            Assert.InRange(Share(Rarity.Legendary), 0.4, 0.6);
-            Assert.InRange(Share(Rarity.Perfect), 0.02, 0.09);
-            Assert.InRange(Share(Rarity.Consumable), 43.9, 45.0);
+            Assert.InRange(Share(Rarity.Equipment), 7.7, 8.3);
+            Assert.InRange(Share(Rarity.Cosmetic), 0.8, 1.2);
+            Assert.InRange(Share(Rarity.Creature), 0.04, 0.16);
+            Assert.Equal(0, Share(Rarity.Dofus));
+            Assert.Equal(0, Share(Rarity.Legendary));
+            Assert.Equal(0, Share(Rarity.Perfect));
+            Assert.InRange(Share(Rarity.Consumable), 90.5, 91.3);
             RandomLoot.Forget();
         }
 
-        /// <summary>
-        /// A perfect piece: every line at its best -- the top for a bonus, the bottom for a malus --
-        /// and the AP or MP its template does not roll, as its exo.
-        /// </summary>
+        /// <summary>Random monster rewards no longer mint perfect AP/MP exos.</summary>
         [Fact]
-        public void A_perfect_piece_has_every_line_at_its_best_and_an_exo()
+        public void Random_monster_bonus_cannot_create_a_perfect_exo()
         {
             Forgemagic.Declare(Strength, 1);
             Forgemagic.Declare(StrengthMalus, -1, bonusType: -1);
@@ -195,22 +195,14 @@ namespace Jondo.Unity.Tests.Economy
             Forgemagic.Declare(hat);
             RandomLoot.Use(new[] { new RandomLoot.Candidate(hat.Gid, 100, Rarity.Equipment) });
 
-            // The only roll a perfect piece can carry: MP, since the hat already rolls its AP.
             var dice = new Random(5);
-            RandomLoot.Drop? perfect = null;
-            for (int i = 0; i < 100_000 && perfect == null; i++)
+            for (int i = 0; i < 20_000; i++)
             {
                 var drop = RandomLoot.Pick(100, dice);
-                if (drop?.Rarity == Rarity.Perfect) perfect = drop;
+                Assert.NotNull(drop);
+                Assert.Equal(Rarity.Equipment, drop.Value.Rarity);
+                Assert.Equal(0, drop.Value.Exo);
             }
-            Assert.NotNull(perfect);
-            Assert.Equal(Forgemagic.MovementPoints, perfect.Value.Exo);
-
-            var effects = RandomLoot.EffectsOf(hat, perfect.Value.Exo, dice);
-            Assert.Equal(40, effects.Single(e => e.Effect == Strength).Value);
-            Assert.Equal(5, effects.Single(e => e.Effect == StrengthMalus).Value);
-            Assert.Equal(1, effects.Single(e => e.Effect == Forgemagic.ActionPoints).Value);
-            Assert.Equal(1, effects.Single(e => e.Effect == Forgemagic.MovementPoints).Value);
 
             // An ordinary piece rolls in its range, with no exo.
             for (int i = 0; i < 50; i++)

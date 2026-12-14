@@ -118,8 +118,18 @@ internal static class PlayerbotDungeonReserve
                 // Borrow any available character from the existing population when needed.
                 int count = PlayerbotPartyRules.RecruitCount(Matchmaking.GroupSize,
                     request.Members.Count, already, plan.Candidates.Length);
+                var existingBreeds = request.Members
+                    .Select(SessionRegistry.FindByCharacter)
+                    .Where(s => s != null)
+                    .Select(s => s!.State.Breed)
+                    .Concat(bots.Where(b => b.DungeonAssignment?.HumanLeaderId == request.LeaderId)
+                        .Select(b => b.PartyBreed));
+                // A bot-filled random group must include an actual healing class.
+                // Prefer a specialist Eniripsa; keep tank and damage classes varied.
+                var balanced = PlayerbotPartyComposition.Select(plan.Candidates, existingBreeds,
+                    count, b => b.PartyBreed);
                 int taken = 0;
-                foreach (var bot in plan.Candidates.Take(count))
+                foreach (var bot in balanced)
                 {
                     if (Matchmaking.SeekerOf(request.LeaderId) == null) break;
                     if (!bot.ReserveDungeon(new Assignment(request.LeaderId, plan.Dungeon.Id, now))) continue;

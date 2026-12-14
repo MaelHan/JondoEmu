@@ -66,6 +66,8 @@ class ReleaseBuilderTests(unittest.TestCase):
         for name in ("Heroes", "Headhunters"):
             for leaf in (name + ".Server.dll", name + ".dll", "manifest.json"):
                 write(f"package/JondoEmu/mods/{name.lower()}/{leaf}", b"synthetic module")
+        for leaf in ("Playerbots.Server.dll", "manifest.json"):
+            write(f"package/JondoEmu/mods/playerbots/{leaf}", b"synthetic playerbots package")
         builder.write_json(self.build / "build-results.json", [{"step": step, "exit_code": 0} for step in builder.STEPS])
 
     def test_export_uses_committed_lf_bytes_and_fresh_sqlite_fixture(self):
@@ -98,6 +100,12 @@ class ReleaseBuilderTests(unittest.TestCase):
         (self.build / "package/JondoEmu/config").mkdir()
         (self.build / "package/JondoEmu/config/private.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Mutable or reserved"):
+            builder.package(self.repo, self.sha, "pts-test", self.build)
+
+    def test_missing_playerbots_module_cannot_be_packaged(self):
+        self.make_outputs()
+        (self.build / "package/JondoEmu/mods/playerbots/Playerbots.Server.dll").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing required package file: mods/playerbots/Playerbots.Server.dll"):
             builder.package(self.repo, self.sha, "pts-test", self.build)
 
     def test_failed_test_gate_cannot_be_packaged(self):

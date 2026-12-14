@@ -56,6 +56,58 @@ namespace Jondo.Unity.Tests.World
         }
 
         [Fact]
+        public void Dungeon_costumes_vary_by_identity_and_keep_equipment_legal_and_effective()
+        {
+            Outfitter.Declare(118, 10);
+            Outfitter.Declare(125, 11);
+            var pieces = new[]
+            {
+                Piece(910001, 16, 50, (118, 50)), Piece(910002, 16, 50, (118, 48)),
+                Piece(910003, 16, 49, (118, 47)), Piece(910004, 16, 48, (118, 46)),
+                Piece(910005, 17, 50, (118, 42)), Piece(910006, 17, 49, (118, 40)),
+                Piece(910007, 17, 48, (118, 38)), Piece(910008, 17, 47, (118, 36)),
+                Piece(910009, 1, 50, (118, 30)), Piece(910010, 10, 50, (125, 20)),
+                Piece(910011, 11, 50, (125, 20))
+            };
+            var best = Outfitter.Best(50, Outfitter.Element.Strength, pieces);
+            var looks = Enumerable.Range(1, 24)
+                .Select(seed => Outfitter.Diverse(50, Outfitter.Element.Strength, pieces, seed)).ToArray();
+            Assert.True(looks.Select(p => p.Slots[Outfitter.Hat].Gid).Distinct().Count() >= 3);
+            Assert.True(looks.Select(p => p.Slots[Outfitter.Cloak].Gid).Distinct().Count() >= 3);
+            Assert.All(looks, plan =>
+            {
+                Assert.True(plan.Score >= best.Score * 0.78);
+                Assert.All(plan.Slots, slot =>
+                {
+                    Assert.True(slot.Value.Level <= 50);
+                    Assert.Contains(slot.Key, Outfitter.SlotsOf(slot.Value.Type));
+                });
+            });
+            Assert.True(SimulatedPlayer.ShouldRide(101, 100, 1)
+                || SimulatedPlayer.ShouldRide(102, 100, 1)
+                || SimulatedPlayer.ShouldRide(103, 100, 1)
+                || SimulatedPlayer.ShouldRide(104, 100, 1)
+                || SimulatedPlayer.ShouldRide(105, 100, 1));
+            Assert.False(SimulatedPlayer.ShouldRide(101, 20, 1));
+            Assert.Equal(-1, SimulatedPlayer.StyleIndex(101, 9, 0));
+            Assert.True(Enumerable.Range(1, 24)
+                .Select(number => SimulatedPlayer.StyleIndex(number, 10, 20))
+                .Distinct().Count() >= 10);
+        }
+
+        [Fact]
+        public void Real_client_cosmetic_and_mount_catalogues_supply_multiple_distinct_bot_looks()
+        {
+            World();
+            Cosmetics.Initialize();
+            Mounts.Initialize();
+            Assert.True(SimulatedPlayer.AvailableGarments(200) >= 20,
+                $"Measured cosmetic options: {SimulatedPlayer.AvailableGarments(200)}");
+            Assert.True(SimulatedPlayer.AvailableMounts(200) >= 15,
+                $"Real native mounts: {SimulatedPlayer.AvailableMounts(200)}");
+        }
+
+        [Fact]
         public void A_two_handed_weapon_leaves_no_shield()
         {
             Outfitter.Declare(118, 10);

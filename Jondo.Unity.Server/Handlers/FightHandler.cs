@@ -2157,6 +2157,27 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // A native client can arrive at the visible Puch before sending the five
+            // client-owned instruction confirmations (idw). Repair only those known
+            // free-text objectives, with normal quest packets, persistence and rewards.
+            // Do not skip the Puch's actual fight objective or later tutorial steps.
+            if (here == Managers.TutorialCombatGate.PuchMap
+                && group.Members.Any(m => m.Monster?.Id == Managers.TutorialCombatGate.PuchMonster))
+            {
+                if (Managers.Quests.Log?.Run(Managers.TutorialCombatGate.PuchQuest) == null)
+                    await Managers.Quests.StartAsync(session, Managers.TutorialCombatGate.PuchQuest);
+                for (int recovered = 0; recovered < 5; recovered++)
+                {
+                    int objective = Managers.TutorialCombatGate.PendingPuchArrivalObjective(
+                        here, group.Members.Select(m => m.Monster?.Id ?? 0),
+                        Managers.Quests.Log, Managers.Quests.Book,
+                        id => Jondo.Unity.World.Quests.QuestClaims.ClientMayClaim(
+                            Managers.Quests.Book?.Objective(id), Managers.Quests.Bindings.Of(id)));
+                    if (objective == 0) break;
+                    await Managers.Quests.TickAsync(session, Managers.TutorialCombatGate.PuchQuest, objective);
+                }
+            }
+
             // The guided tutorial shows its Puch and two Gobballs before their quest
             // objectives are necessarily committed. An eager double-click used to launch
             // placement while the client still displayed the preceding step. On reconnect
@@ -14324,6 +14345,9 @@ namespace Jondo.Unity.Server.Handlers
                                                      Dictionary<int, int> own = null)
         {
             var loot = new Dictionary<int, int>();
+            // Random bonus loot is a single optional fight-level roll, never a roll
+            // on each defeated monster. Normal monster/quest drops remain unchanged.
+            bool rolledRandomBonus = false;
             void Own(string criterion, int item)
             {
                 if (own == null || string.IsNullOrWhiteSpace(criterion)) return;
@@ -14458,13 +14482,15 @@ namespace Jondo.Unity.Server.Handlers
                     loot[drop.Item] = q + 1;
                 }
 
-                // And the server's random loot (its settings), which the challenges and the drop
-                // bonus make likelier like any other drop: a handful of items around its level.
-                if (ServerSettings.Current.RandomLoot)
+                // Optional extra loot: only once per fight and never boosted above the
+                // deliberately low cap. This does not affect the official drop tables.
+                if (!rolledRandomBonus && ServerSettings.Current.RandomLoot)
                 {
+                    rolledRandomBonus = true;
                     double chance = ServerSettings.Current.RandomLootChancePercent;
                     if (extra > 0) chance = Math.Min(100.0, chance * (100.0 + extra) / 100.0);
-                    chance = ServerSettings.ChanceWithBonus(WithAlmanax(chance), ServerSettings.Current.DropBonusPercent);
+                    chance = Managers.RandomLoot.CappedFightChance(
+                        ServerSettings.ChanceWithBonus(WithAlmanax(chance), ServerSettings.Current.DropBonusPercent));
                     foreach (var drop in Managers.RandomLoot.Roll(monster.Level, chance, Random.Shared))
                     {
                         loot.TryGetValue(drop.Gid, out int q);
