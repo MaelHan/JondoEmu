@@ -2157,6 +2157,20 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // The guided tutorial shows its Puch and two Gobballs before their quest
+            // objectives are necessarily committed. An eager double-click used to launch
+            // placement while the client still displayed the preceding step. On reconnect
+            // the stale hint, spellbar and movement rules were recovered one at a time.
+            // Reject *only* such premature tutorial fights, rather than entering a board
+            // the tutorial cannot yet complete. Later fights retain normal behaviour.
+            if (!Managers.TutorialCombatGate.CanAttack(here, group.Members.Select(m => m.Monster?.Id ?? 0), Managers.Quests.Log))
+            {
+                Program.LogDebug($"[Tutorial] Premature attack {groupId} on {here}: waiting for its quest step.");
+                await session.SendAsync(new Game.TextInformationEvent(Game.TextInformationType.TextInformationMessage,
+                    Managers.InfoMessages.FreeText, ["Finish the current tutorial instruction before starting this fight."]));
+                return;
+            }
+
             await InitiateFightFromMobCollision(session.Stream, group, here, groupId);
         }
 
