@@ -46,4 +46,20 @@ public sealed class PlayerbotIdentityTests
         for (int suffix = 0; suffix < 26; suffix++)
             Assert.True(Jondo.Unity.Server.Managers.CharacterNames.IsValid(PlayerbotIdentity.Alternative(1, suffix)));
     }
+
+    [Fact]
+    public void On_demand_dungeon_room_bots_have_unique_valid_character_names_beyond_ten_thousand()
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int number = 10_001; number <= 10_064; number++)
+        {
+            string name = PlayerbotIdentity.NameOf(number);
+            Assert.Equal(SimulatedPlayers.NameOf(number), name);
+            Assert.True(Jondo.Unity.Server.Managers.CharacterNames.IsValid(name), name);
+            Assert.True(Jondo.Unity.Server.Managers.CharacterNames.IsValid(PlayerbotIdentity.Alternative(number)));
+            Assert.True(names.Add(name), "Identity collision: " + name);
+        }
+        Assert.Equal(64, names.Count);
+        Assert.Throws<ArgumentOutOfRangeException>(() => PlayerbotIdentity.NameOf(10_065));
+    }
 }
