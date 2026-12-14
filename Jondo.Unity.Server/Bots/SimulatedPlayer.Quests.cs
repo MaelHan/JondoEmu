@@ -208,7 +208,7 @@ internal sealed partial class SimulatedPlayer
             objective.NpcId != 0 || objective.DiscoverMapId != 0 || objective.DiscoverAreaId != 0 || objective.MonsterId != 0
             || Quests.Bindings.Of(objective.Id)?.Kind is QuestBindingKind.Click or QuestBindingKind.Talk
                 or QuestBindingKind.Reply or QuestBindingKind.Enter or QuestBindingKind.Gather
-                or QuestBindingKind.Walk or QuestBindingKind.Use or QuestBindingKind.Read or QuestBindingKind.Emote) == true;
+                or QuestBindingKind.Walk or QuestBindingKind.Use or QuestBindingKind.Read) == true;
 
     private QuestPlan? PlanQuestObjective(GameSession session, int quest, QuestObjective objective)
     {
@@ -240,7 +240,6 @@ internal sealed partial class SimulatedPlayer
                 return null;
             }
             if (binding.Lost || binding.Unarmed || binding.Worn.Any(piece => Equipment.HowManyWorn(piece.Item) < piece.Count)
-                || binding.Wears.Any(item => Equipment.HowManyWorn(item) == 0)
                 || Quests.Bindings.TrailOf(objective.Id) != null)
             {
                 BlockQuest(quest, objective.Id, "requires a specialised fight, outfit or timed trail");
@@ -346,14 +345,6 @@ internal sealed partial class SimulatedPlayer
             return Basic(QuestAction.Use, binding.MapId > 0 ? new[] { binding.MapId } : Array.Empty<long>(), item: binding.ItemId);
         }
 
-        if (binding?.Kind == QuestBindingKind.Emote && binding.MapId > 0)
-        {
-            int emote = binding.Emotes.FirstOrDefault(emote => session.State.Emotes.Contains(emote)
-                && (session.State.MapEmotesMap != binding.MapId || !session.State.MapEmotes.Contains(emote)));
-            if (emote > 0) return Basic(QuestAction.Emote, new[] { binding.MapId }, item: emote,
-                cell: binding.Cells.Count > 0 ? binding.Cells[0] : -1);
-        }
-
         if (binding?.Kind == QuestBindingKind.Beat || objective.MonsterId > 0)
         {
             if (objective.UnderAlteration != 0 || binding?.Fight != null || binding?.AllMonsters == true)
@@ -369,7 +360,7 @@ internal sealed partial class SimulatedPlayer
             foreach (long fightMap in maps.Take(16))
             {
                 var challenge = NpcFights.OnMap(fightMap).FirstOrDefault(fight => fight.NpcId > 0
-                    && fight.Monsters.Concat(fight.MonsterPool).Any(member => member.Monster == monster));
+                    && fight.Monsters.Any(member => member.Monster == monster));
                 if (challenge != null) return Basic(QuestAction.Talk, new[] { fightMap }, npc: challenge.NpcId, monster: monster);
             }
             if (monster > 0) return Basic(QuestAction.Kill, maps, monster: monster,
@@ -654,7 +645,6 @@ internal sealed partial class SimulatedPlayer
         if (plan.Binding?.Kind == QuestBindingKind.Read)
             hash.Add(plan.Binding.Elements.Count(element => SessionContext.State.ElementsUsed.Contains(element.ElementId)));
         if (plan.Action == QuestAction.Gather || plan.Action == QuestAction.Use) hash.Add(Equipment.HowMany(plan.Item));
-        if (plan.Action == QuestAction.Emote) hash.Add(SessionContext.State.MapEmotes.Count);
         return hash.ToHashCode();
     }
 
@@ -740,7 +730,7 @@ internal sealed partial class SimulatedPlayer
         if (choice.Objectives().Contains(plan.Objective) || plan.Binding?.Replies.Contains((int)choice.Reply) == true)
             return true;
         if (plan.Monster > 0 && NpcFights.For(npc, map, choice.Reply) is { } fight)
-            return fight.Monsters.Concat(fight.MonsterPool).Any(member => member.Monster == plan.Monster);
+            return fight.Monsters.Any(member => member.Monster == plan.Monster);
         return false;
     }
 
@@ -822,7 +812,6 @@ internal sealed partial class SimulatedPlayer
                 if (binding == null) continue;
                 foreach (var item in binding.Requires) yield return (item.Item, item.Count, binding.SpendsRequired);
                 foreach (var item in binding.Worn) yield return (item.Item, item.Count, false);
-                foreach (int item in binding.Wears) yield return (item, 1, false);
                 foreach (int item in binding.ElementItems.Values.Distinct()) yield return (item, 1, false);
                 if (binding.ItemId > 0 && binding.Kind is QuestBindingKind.Read or QuestBindingKind.Use)
                     yield return (binding.ItemId, 1, false);
