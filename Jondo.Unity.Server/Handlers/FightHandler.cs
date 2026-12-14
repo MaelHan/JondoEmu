@@ -353,7 +353,7 @@ namespace Jondo.Unity.Server.Handlers
 
             // And now the rest of the world: his side and theirs before his board, the swords for
             // the map, the ilh for his party and the members who follow him in. See FightJoin.cs.
-            await AfterFightOpenedAsync(fight, mobGroup, casillaDeRol);
+            await OpenFightOnMapAsync(fight, mobGroup, casillaDeRol);
         }
 
         /// <summary>Starts a fight's placement deadline.</summary>
@@ -684,7 +684,7 @@ namespace Jondo.Unity.Server.Handlers
                     : 0;
                 using (SessionContext.Push(primero))
                 {
-                    await AfterFightOpenedAsync(fight, null, suCasilla);
+                    await OpenFightOnMapAsync(fight, null, suCasilla);
                 }
             }
 
