@@ -50,6 +50,25 @@ internal static class BakHttpApi
                     RequireMethod(method, "GET");
                     server = input.Positive("serverId", "server_id", "server");
                     return Json(200, store.Rates(server).Average);
+                case "Rate/GetHistory":
+                {
+                    RequireMethod(method, "GET");
+                    server = input.Positive("serverId", "server_id", "server");
+                    long requestedDays = input.OptionalPositive("days") ?? 30;
+                    if (requestedDays > 90) throw new ShopException(400, "invalid_days");
+                    var rates = store.Rates(server);
+                    var days = store.History(server, (int)requestedDays).Select(d => new
+                    {
+                        date = d.Date, ogrines = d.Ogrines, kamas = d.Kamas,
+                        rate = d.Rate, trades = d.Trades
+                    });
+                    return Json(200, new
+                    {
+                        server_id = server, ask = rates.OgrinesForKamas,
+                        bid = rates.KamasForOgrines, average = rates.Average,
+                        days
+                    });
+                }
                 case "Bid/GetOffersKamas":
                 case "Bid/GetOffersOgrines":
                 case "Bid/GetOffersOgrinesFromServer":
