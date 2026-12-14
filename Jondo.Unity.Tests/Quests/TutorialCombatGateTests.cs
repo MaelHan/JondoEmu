@@ -38,6 +38,35 @@ public sealed class TutorialCombatGateTests
     }
 
     [Fact]
+    public void Entered_puch_map_repairs_only_five_client_owned_instructions_before_combat()
+    {
+        var book = new QuestCatalogue();
+        var log = new QuestLog(book, () => 1, () => TutorialCombatGate.PuchMap);
+        Assert.NotNull(log.Start(TutorialCombatGate.PuchQuest));
+        var monsters = new[] { TutorialCombatGate.PuchMonster };
+        int count = 0;
+        while (true)
+        {
+            int id = TutorialCombatGate.PendingPuchArrivalObjective(
+                TutorialCombatGate.PuchMap, monsters, log, book,
+                objective => Jondo.Unity.World.Quests.QuestClaims.ClientMayClaim(book.Objective(objective), null));
+            if (id == 0) break;
+            Assert.Equal(19163 + count, id);
+            Assert.True(log.Tick(TutorialCombatGate.PuchQuest, id).StepFinished);
+            count++;
+            Assert.True(count <= 5);
+        }
+        Assert.Equal(5, count);
+        Assert.Equal(TutorialCombatGate.PuchStep, log.Run(TutorialCombatGate.PuchQuest)!.StepId);
+        Assert.True(TutorialCombatGate.CanAttack(TutorialCombatGate.PuchMap, monsters, log));
+        Assert.False(log.ObjectiveDone(19168)); // The Puch is not defeated by recovery.
+        Assert.Equal(0, TutorialCombatGate.PendingPuchArrivalObjective(
+            TutorialCombatGate.GobballMap, monsters, log, book, _ => true));
+        Assert.Equal(0, TutorialCombatGate.PendingPuchArrivalObjective(
+            TutorialCombatGate.PuchMap, new[] { 12345 }, log, book, _ => true));
+    }
+
+    [Fact]
     public void All_ordinary_world_fights_are_unaffected()
     {
         Assert.True(TutorialCombatGate.CanAttack(190001111, [2785], null));

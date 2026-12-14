@@ -169,7 +169,8 @@ try {
     # No SkipTests flag: the repository's four-suite publish gate is required.
     Invoke-DotnetStep 'server-linux-publish' (@('publish',(Join-Path $source 'Jondo.Unity.Server\Jondo.Unity.Server.csproj'),
         '-c','Release','-r','linux-x64','--artifacts-path',(Join-Path $source 'host-artifacts\server')) + $versionArgs + $common)
-    foreach ($module in 'Heroes','Headhunters') {
+    # Include Playerbots with every PTS release; the persistent PTS config enables it.
+    foreach ($module in 'Heroes','Headhunters','Playerbots') {
         $id = $module.ToLowerInvariant()
         $package = Join-Path $taskRoot ('package\JondoEmu\mods\' + $id)
         New-Item -ItemType Directory -Force -Path $package | Out-Null

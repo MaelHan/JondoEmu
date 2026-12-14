@@ -153,8 +153,36 @@ public static partial class SimulatedPlayers
     {
         // Reserved numbers never overlap the managed population's 1..10,000 accounts.
         // Reusing the same character after disconnection avoids unbounded database growth.
-        int number = Enumerable.Range(PlayerbotPopulationOptions.MaximumPopulation + 1, 64)
-            .FirstOrDefault(n => !_lobbyLeases.ContainsKey(n));
+        // A newly created room should never fill its last slot with four damage
+        // classes and no healer. Reuse an existing healer character first; when
+        // the next available reserved bot account has no character, create an Eni.
+        bool missingHealer = !room.Lobby.Members.Any(m =>
+            PlayerbotPartyComposition.IsHealer(m.Breed));
+        int number = 0;
+        int? bornAs = null;
+        var availableNumbers = Enumerable.Range(PlayerbotPopulationOptions.MaximumPopulation + 1, 64)
+            .Where(n => !_lobbyLeases.ContainsKey(n)).ToArray();
+        if (missingHealer)
+        {
+            foreach (int candidate in availableNumbers)
+            {
+                long accountCandidate = AccountOf(candidate);
+                if (accountCandidate <= 0) continue;
+                var characters = DatabaseManager.GetCharactersByAccountId(accountCandidate);
+                if (characters.Any(c => PlayerbotPartyComposition.IsHealer(c.Breed)))
+                {
+                    number = candidate;
+                    break;
+                }
+                if (characters.Count == 0 && bornAs == null)
+                {
+                    bornAs = 7; // Eniripsa, class with a dedicated healing spell book.
+                    number = candidate;
+                    // Continue looking for an already-existing healer before allocating.
+                }
+            }
+        }
+        else number = availableNumbers.FirstOrDefault();
         if (number == 0) return;
         int dungeonLevel = DungeonManager.Get(room.Lobby.ActivityId)?.MinLevel ?? 1;
         int level = LobbyBotPolicy.Level(room.Lobby.MinLevel, owner.State.CharacterLevel, dungeonLevel);
@@ -167,6 +195,7 @@ public static partial class SimulatedPlayers
             IsPlayerbotManaged = true,
             IsLobbyBot = true,
             LobbyStartingLevel = level,
+            LobbyStartingBreed = bornAs,
             LobbyStartingMap = owner.State.MapId,
             LobbyStartingCell = cell,
         };

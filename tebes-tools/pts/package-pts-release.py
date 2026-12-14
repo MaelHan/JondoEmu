@@ -25,6 +25,7 @@ STEPS = [
     "client-Heroes", "client-Headhunters", "server-linux-publish",
     "server-mod-heroes", "test-mod-heroes",
     "server-mod-headhunters", "test-mod-headhunters",
+    "server-mod-playerbots", "test-mod-playerbots",
 ]
 
 
@@ -143,6 +144,8 @@ def package(repo: Path, sha: str, version: str, root: Path) -> dict:
     for name in ("Heroes", "Headhunters"):
         required += [f"mods/{name.lower()}/{leaf}" for leaf in
                      (name + ".Server.dll", name + ".dll", "manifest.json")]
+    # Playerbots is server-only, but mandatory when the PTS config enables it.
+    required += ["mods/playerbots/Playerbots.Server.dll", "mods/playerbots/manifest.json"]
     for name in required:
         if not (stage / name).is_file():
             raise ValueError("Missing required package file: " + name)

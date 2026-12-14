@@ -46,6 +46,7 @@ internal sealed partial class SimulatedPlayer
     internal PlayerbotDungeonReserve.Assignment? DungeonAssignment => Volatile.Read(ref _dungeonAssignment);
     internal string PartyActivity { get; private set; } = "";
     internal int PartyLevel => Session?.State.CharacterLevel ?? 0;
+    internal int PartyBreed => Session?.State.Breed ?? 0;
     internal uint DungeonReserveOrder => unchecked((uint)_number * 2654435761u);
 
     internal bool IsReservedForParty => IsPlayerbotManaged

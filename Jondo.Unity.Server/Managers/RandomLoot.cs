@@ -9,23 +9,15 @@ using Microsoft.Data.Sqlite;
 namespace Jondo.Unity.Server.Managers
 {
     /// <summary>
-    /// Random loot, one of the server's settings (off by default): besides its own table, every
-    /// monster beaten has a chance of dropping a handful of two to five items picked at random
-    /// around its level, equipment before consumables, by rarity.
+    /// Optional extra loot (off by default): a winning fight can roll once for one
+    /// ordinary, level-appropriate item with at most a 2% chance. Official monster
+    /// tables, quest drops and rare reward routes are unchanged.
     /// </summary>
     /// <remarks>
-    /// Each item of the handful is one roll on the rarity table, rarest first:
-    ///
-    ///   0.05 %  a perfect piece of equipment, every line at its best, with an exo AP or MP
-    ///   0.5 %   legendary equipment (the client's IsLegendary flag: 25 pieces, all level 200)
-    ///   5 %     a dofus
-    ///   10 %    a mount or a pet
-    ///   15 %    a cosmetic
-    ///   25 %    ordinary equipment
-    ///   the rest, 44.45 %, a consumable
-    ///
-    /// so 55.55 % of what drops is something to wear. The levels: the item within ten levels of
-    /// the monster; a dofus within twenty, because they come in steps (100, 160, 180...). Mounts,
+    /// The optional roll's probabilities are 0.1% mount/pet, 1% cosmetic,
+    /// 8% standard equipment and 90.9% consumable. Dofus, legendary gear
+    /// and perfect/exotic items never come from the extra random loot.
+    /// Level-matched equipment stays within ten levels; mounts,
     /// pets and cosmetics do not grow with level (pets are 1 or 20, mounts 60, most cosmetics 1),
     /// so any of them up to ten levels above the monster. A rarity with nothing at that level drops
     /// ordinary equipment instead, and failing that, a consumable.
@@ -42,20 +34,28 @@ namespace Jondo.Unity.Server.Managers
         public enum Rarity { Consumable, Equipment, Cosmetic, Creature, Dofus, Legendary, Perfect }
 
         /// <summary>The chance of each rarity per item, in percent, rarest first; the rest is a consumable.</summary>
+        // This is an OPTIONAL bonus to official monster drop tables, not a way to
+        // obtain Dofus, legendary items or perfect AP/MP exos by killing common mobs.
+        // Those rewards must retain their dedicated quests and acquisition routes.
         public static readonly IReadOnlyList<(Rarity Rarity, double Percent)> Odds = new[]
         {
-            (Rarity.Perfect, 0.05),
-            (Rarity.Legendary, 0.5),
-            (Rarity.Dofus, 5.0),
-            (Rarity.Creature, 10.0),
-            (Rarity.Cosmetic, 15.0),
-            (Rarity.Equipment, 25.0),
+            (Rarity.Perfect, 0.0),
+            (Rarity.Legendary, 0.0),
+            (Rarity.Dofus, 0.0),
+            (Rarity.Creature, 0.1),
+            (Rarity.Cosmetic, 1.0),
+            (Rarity.Equipment, 8.0),
         };
 
-        public const int FewestItems = 2;
-        public const int MostItems = 5;
+        public const int FewestItems = 1;
+        public const int MostItems = 1;
         public const int LevelWindow = 10;
         public const int DofusLevelWindow = 20;
+        public const double MaximumFightChancePercent = 2.0;
+
+        /// <summary>Protect the optional bonus from boosted drops or invalid configuration.</summary>
+        public static double CappedFightChance(double chancePercent)
+            => double.IsFinite(chancePercent) ? Math.Clamp(chancePercent, 0.0, MaximumFightChancePercent) : 0.0;
 
         private static readonly HashSet<int> EquipmentFamilies = new() { 1, 2, 3, 4, 5, 7, 10, 11 };
         private const int ConsumableFamily = 6;
@@ -224,13 +224,13 @@ namespace Jondo.Unity.Server.Managers
         // ─── The roll ───────────────────────────────────────────────────────────────────────
 
         /// <summary>
-        /// What a beaten monster drops besides its table: nothing most of the time, and at the
-        /// chance given, two to five items around its level.
+        /// The optional extra roll: at most one ordinary item in a whole fight,
+        /// with probability never exceeding the configured two-percent ceiling.
         /// </summary>
         public static List<Drop> Roll(int monsterLevel, double chancePercent, Random dice)
         {
             var drops = new List<Drop>();
-            if (dice.NextDouble() * 100.0 >= chancePercent) return drops;
+            if (dice.NextDouble() * 100.0 >= CappedFightChance(chancePercent)) return drops;
 
             // Monsters past the last item level drop the last level's items.
             int level = Math.Min(monsterLevel, Math.Max(1, Highest()));

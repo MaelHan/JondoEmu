@@ -17,6 +17,7 @@ internal sealed partial class SimulatedPlayer
     internal bool IsPlayerbotManaged { get; init; }
     internal bool IsLobbyBot { get; init; }
     internal int? LobbyStartingLevel { get; init; }
+    internal int? LobbyStartingBreed { get; init; }
     internal long LobbyStartingMap { get; init; }
     internal int LobbyStartingCell { get; init; }
     private bool _lobbyOutfitted;
@@ -152,6 +153,8 @@ internal sealed partial class SimulatedPlayer
         try
         {
             await SpendCapitalAsync();
+            if (HasPartyCommitment && !_managedDungeonStyled && !session.State.IsInFight)
+                await OutfitManagedDungeonStyleAsync(session, stop);
             if (await TryPartyAsync(session, stop))
             {
                 _playerbotActivity = HasPartyCommitment ? "group" : "dungeon standby";
@@ -164,6 +167,9 @@ internal sealed partial class SimulatedPlayer
             if (!_starterKitComplete && !HasPartyCommitment && !session.State.IsInFight
                 && DateTime.UtcNow >= _nextStarterKitAttempt)
                 await EnsureStarterEquipmentAsync(session, stop);
+            if (!_mountOutfitted && !HasPartyCommitment && !session.State.IsInFight
+                && session.State.CharacterLevel >= 60)
+                await OutfitMountAsync(session, stop);
 
             if (_queuedSince is DateTime since && (!options.EnableKoliseum || DateTime.UtcNow - since > TimeSpan.FromMinutes(6)))
             {
