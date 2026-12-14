@@ -159,6 +159,9 @@ namespace JondoFix
             // Do not attach account credentials to images, arbitrary links or any remote host.
             if (!uri.IsAbsoluteUri || uri.Scheme != "http" || uri.Host != "127.0.0.1" || uri.Port != 8888) return;
             if (!uri.AbsolutePath.StartsWith("/json/Shop/v1/", StringComparison.Ordinal)
+                // The native BaK uses a separate generated HaapiDofus client. Its
+                // account-bound order book needs the same local-only credentials.
+                && !uri.AbsolutePath.StartsWith("/json/Dofus/v3/Bak/", StringComparison.Ordinal)
                 && uri.AbsolutePath != "/json/Ankama/v5/Money/OgrinsAccount"
                 && uri.AbsolutePath != "/json/Ankama/v5/Money/OgrinsAmount"
                 && uri.AbsolutePath != "/json/Ankama/v5/Account/GetAccessTokenFromAnkamaApiKey") return;

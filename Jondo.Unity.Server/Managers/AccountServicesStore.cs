@@ -78,6 +78,7 @@ internal sealed class AccountServicesStore
                     CreatedUtc INTEGER NOT NULL,Body TEXT NOT NULL);
                 """;
             command.ExecuteNonQuery();
+            BakOgrineLedger.EnsureSchema(connection);
             return connection;
         }
         catch { connection.Dispose(); throw; }
@@ -393,12 +394,8 @@ internal sealed class AccountServicesStore
         return name;
     }
     private static long Ogrines(SqliteConnection connection, SqliteTransaction? transaction, long account)
-    {
-        using var command = connection.CreateCommand(); command.Transaction = transaction;
-        command.CommandText = "SELECT Ogrines FROM AccountShopWallets WHERE AccountId=$account;";
-        command.Parameters.AddWithValue("$account", account);
-        return command.ExecuteScalar() is long amount ? amount : 0;
-    }
+        => BakOgrineLedger.EffectiveBalance(connection, transaction, account,
+            DateTimeOffset.UtcNow.ToUnixTimeSeconds());
     private static long Coins(SqliteConnection connection, SqliteTransaction? transaction, long character)
     {
         using var command = connection.CreateCommand(); command.Transaction = transaction;
@@ -414,10 +411,8 @@ internal sealed class AccountServicesStore
     {
         if (currency == ShopCurrency.Ogrines)
         {
-            using var command = connection.CreateCommand(); command.Transaction = transaction;
-            command.CommandText = "UPDATE AccountShopWallets SET Ogrines=Ogrines-$amount WHERE AccountId=$account AND Ogrines>=$amount;";
-            command.Parameters.AddWithValue("$amount", amount); command.Parameters.AddWithValue("$account", account);
-            if (command.ExecuteNonQuery() != 1) throw new ShopException(402, "insufficient_ogrines");
+            BakOgrineLedger.SpendForShop(connection, transaction, account, amount,
+                DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             return;
         }
         if (Coins(connection, transaction, character) < amount) throw new ShopException(402, "insufficient_jondo_coins");
