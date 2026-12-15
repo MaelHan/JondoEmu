@@ -5093,6 +5093,32 @@
     {"npc": 2059, "map": 112592134, "reply": 17595, "criterion": "Qa=1333&Qo>7424&Qo<7425", "monsters": [{"monster": 3434, "grade": 0}]},
     {"npc": 2060, "map": 112461068, "reply": 17596, "criterion": "Qa=1333&Qo>7426&Qo<7427", "monsters": [{"monster": 3435, "grade": 0}]},
     {"npc": 2061, "map": 112461062, "reply": 17598, "criterion": "Qa=1333&Qo>7428&Qo<7429", "monsters": [{"monster": 3436, "grade": 0}]},
-    {"map": 194779138, "enter": true, "marks": -20134315, "solo": false, "criterion": "Qa=2013&(PO>19942,19|Qo>14318|Qo>14331)&Ue!-20134315", "monsters": [{"monster": 5358, "grade": 0}, {"monster": 5359, "grade": 0}, {"monster": 5360, "grade": 0}]}
+    {"map": 194779138, "enter": true, "marks": -20134315, "solo": false, "criterion": "Qa=2013&(PO>19942,19|Qo>14318|Qo>14331)&Ue!-20134315", "monsters": [{"monster": 5358, "grade": 0}, {"monster": 5359, "grade": 0}, {"monster": 5360, "grade": 0}]},
+    {
+      "npc": 4897,
+      "map": 88080653,
+      "reply": 43490,
+      "criterion": "Qa=2073&Qo>14936&Qo<14937",
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 4806,
+          "grade": 4
+        },
+        {
+          "monster": 4805,
+          "grade": 4
+        },
+        {
+          "monster": 4808,
+          "grade": 4
+        },
+        {
+          "monster": 4807,
+          "grade": 4
+        }
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    }
   ]
 }

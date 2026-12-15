@@ -22288,27 +22288,27 @@
    "spawns": []
   },
   {
-   "map": 196215816,
-   "pos": [
-    3,
-    6
-   ],
-   "spawns": [
-    {
-     "npc": 4893,
-     "cell": 381,
-     "orientation": 1,
-     "name": "Gobdomestik"
-    },
-    {
-     "npc": 4896,
-     "cell": 357,
-     "orientation": 1,
-     "criterion": "(Qf=2073)|(Qf=2074)|Qa=2074|Qa=2075|Qf=2074|Qf=2075",
-     "name": "Niut",
-     "kept": "gives quest [2074, 2075] here; shown once it can be started (its start criterion), under way or done"
-    }
-   ]
+    "map": 196215816,
+    "pos": [
+      3,
+      6
+    ],
+    "spawns": [
+      {
+        "npc": 4893,
+        "cell": 381,
+        "orientation": 1,
+        "name": "Gobdomestik"
+      },
+      {
+        "npc": 4896,
+        "cell": 357,
+        "orientation": 1,
+        "criterion": "(Qf=2073)|(Qf=2074)|Qa=2074|Qa=2075|Qf=2074|Qf=2075|(Qa=2073&Qo>14938)",
+        "name": "Niut",
+        "kept": "gives quest [2074, 2075] here; shown once it can be started (its start criterion), under way or done"
+      }
+    ]
   },
   {
    "map": 204997377,
