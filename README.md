@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `█████░░░░░` **55%** | 80/145 |
+| World Quests | `██████░░░░` **59%** | 85/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **74.1%** | **1465/1976** |
+| **All quests** | **74.4%** | **1470/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -761,6 +761,8 @@ The three completions and all item grants persisted across a restart. The Pandal
 **Pandala Island (11 December 2026): 32/55 (58%).** Quest 2171 (Cent kamas pour un Kwapa) was accepted from the Akwadala notice in an isolated native client. Real combat victories credited all four sets of 25 monsters. The final reward was 3,971,945 XP and 20,000 kamas. The level 200 test character had boosted combat statistics, a prepared prerequisite, and test fast travel. The four counters were earned in combat.
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
+World Quests: [native runs and rewards](docs/world-quests-native-validation.md).
+
 <!-- quest-status:end -->
 
 <!-- almanax-native-evidence-20261213 -->
