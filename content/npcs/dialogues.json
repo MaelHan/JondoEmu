@@ -152808,6 +152808,82 @@
     {"message": 31789, "choices": [{"reply": 38624, "criterion": "Qa=2013&Qo>14318&Qo>14331&PO>19942,19&Ue=-20134315", "teleport": 195040256}]}
   ]
 },
-    {"npc": 1579, "map": 0, "opening": 11495, "lines": [{"message": 11495, "choices": [{"reply": 12787, "quest": 907, "completes": 19230, "afterObjectives": [5562, 5563, 5564], "params": [[30, 19230]], "next": 11496}]}, {"message": 11496, "choices": []}]}
+    {
+      "npc": 1579,
+      "map": 0,
+      "opening": 11495,
+      "lines": [
+        {
+          "message": 11495,
+          "choices": [
+            {
+              "reply": 12787,
+              "quest": 907,
+              "completes": 19230,
+              "afterObjectives": [
+                5562,
+                5563,
+                5564
+              ],
+              "params": [
+                [
+                  30,
+                  19230
+                ]
+              ],
+              "next": 11496
+            },
+            {
+              "reply": 12810,
+              "quest": 908,
+              "completes": 5567,
+              "afterObjectives": [
+                5565,
+                5566
+              ],
+              "params": [
+                [
+                  30,
+                  5567
+                ]
+              ],
+              "next": 11513
+            }
+          ]
+        },
+        {
+          "message": 11496,
+          "choices": []
+        },
+        {
+          "message": 11500,
+          "choices": [
+            {
+              "reply": 12792,
+              "startsQuest": 908,
+              "params": [
+                [
+                  34,
+                  908
+                ]
+              ]
+            },
+            {
+              "reply": 12793
+            }
+          ]
+        },
+        {
+          "message": 11513,
+          "choices": []
+        }
+      ],
+      "openings": [
+        {
+          "canStart": 908,
+          "message": 11500
+        }
+      ]
+    }
   ]
 }
