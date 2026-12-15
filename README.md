@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `██████░░░░` **63%** | 91/145 |
+| World Quests | `██████░░░░` **63%** | 92/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **74.7%** | **1476/1976** |
+| **All quests** | **74.7%** | **1477/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -778,7 +778,7 @@ The three completions and all item grants persisted across a restart. The Pandal
 - **906** granted 732,110 XP and 11,472 kamas.
 - **2506** granted 1,042,391 XP and 15,072 kamas, plus 1 of item 21271.
 
-The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quests 1482 and 153 also paid their rewards in this run. They are excluded from the increment because their baseline status is unconfirmed.
+The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quest 153 also paid 610,242 XP and 11,424 kamas after all eight objectives. The baseline content lock lists 80 World Quests and includes quest 1482, which was replayed, so only 153 adds to the count.
 
 
 <!-- almanax-native-evidence-20261213 -->
