@@ -154310,11 +154310,160 @@
           "choices": [
             {
               "reply": 3021
+            },
+            {
+              "reply": 3020,
+              "startsQuest": 155,
+              "gives": 7557,
+              "params": [
+                [
+                  34,
+                  155
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "message": 3390,
+          "choices": [
+            {
+              "reply": 3021
+            }
+          ]
+        },
+        {
+          "message": 3391,
+          "choices": [
+            {
+              "reply": 3020,
+              "quest": 155,
+              "step": 283,
+              "gives": 7511,
+              "beforeElement": -155282,
+              "marks": -155282
+            }
+          ]
+        },
+        {
+          "message": 3392,
+          "choices": [
+            {
+              "reply": 3020,
+              "quest": 155,
+              "step": 284,
+              "gives": 7908,
+              "beforeElement": -155283,
+              "marks": -155283
+            }
+          ]
+        },
+        {
+          "message": 3393,
+          "choices": [
+            {
+              "reply": 3020,
+              "quest": 155,
+              "step": 285,
+              "gives": 8156,
+              "beforeElement": -155284,
+              "marks": -155284
+            }
+          ]
+        },
+        {
+          "message": 3394,
+          "choices": [
+            {
+              "reply": 3020,
+              "quest": 155,
+              "step": 286,
+              "gives": 8439,
+              "beforeElement": -155285,
+              "marks": -155285
+            }
+          ]
+        },
+        {
+          "message": 3395,
+          "choices": [
+            {
+              "reply": 3020,
+              "quest": 155,
+              "step": 287,
+              "gives": 8438,
+              "beforeElement": -155286,
+              "marks": -155286
+            }
+          ]
+        },
+        {
+          "message": 3396,
+          "choices": [
+            {
+              "reply": 3021
             }
           ]
         }
       ],
-      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire.",
+      "openings": [
+        {
+          "canStart": 155,
+          "message": 3389
+        },
+        {
+          "quest": 155,
+          "step": 288,
+          "message": 3396
+        },
+        {
+          "quest": 155,
+          "step": 287,
+          "criterion": "Ue!-155286&PO!8438",
+          "message": 3395
+        },
+        {
+          "quest": 155,
+          "step": 286,
+          "criterion": "Ue!-155285&PO!8439",
+          "message": 3394
+        },
+        {
+          "quest": 155,
+          "step": 285,
+          "criterion": "Ue!-155284&PO!8156",
+          "message": 3393
+        },
+        {
+          "quest": 155,
+          "step": 284,
+          "criterion": "Ue!-155283&PO!7908",
+          "message": 3392
+        },
+        {
+          "quest": 155,
+          "step": 283,
+          "criterion": "Ue!-155282&PO!7511",
+          "message": 3391
+        },
+        {
+          "quest": 155,
+          "message": 3390
+        }
+      ]
+    },
+    {
+      "npc": 817,
+      "map": 172752904,
+      "opening": 3404,
+      "lines": [
+        {
+          "message": 3404,
+          "choices": []
+        }
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
     }
   ]
 }

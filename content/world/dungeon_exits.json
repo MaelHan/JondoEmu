@@ -815,6 +815,15 @@
       "npc": 0,
       "replies": [],
       "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "dungeon": 15,
+      "bossRoom": 155718656,
+      "room": 155719680,
+      "cell": 352,
+      "npc": 0,
+      "replies": [],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
     }
   ]
 }

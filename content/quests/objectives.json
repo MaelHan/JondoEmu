@@ -21067,6 +21067,66 @@
         5488
       ],
       "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "quest": 155,
+      "objective": 598,
+      "kind": "order",
+      "afterObjectives": [
+        597,
+        5489
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 600,
+      "kind": "order",
+      "afterObjectives": [
+        599,
+        5490
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 602,
+      "kind": "order",
+      "afterObjectives": [
+        601,
+        5491
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 604,
+      "kind": "order",
+      "afterObjectives": [
+        603,
+        5492
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 606,
+      "kind": "order",
+      "afterObjectives": [
+        605,
+        5493
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 608,
+      "kind": "order",
+      "afterObjectives": [
+        607,
+        5494
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
     }
   ]
 }
