@@ -154461,9 +154461,177 @@
         {
           "message": 3404,
           "choices": []
+        },
+        {
+          "message": 3398,
+          "choices": [
+            {
+              "reply": 3022,
+              "startsQuest": 156,
+              "gives": 7926,
+              "params": [
+                [
+                  34,
+                  156
+                ]
+              ]
+            },
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3399,
+          "choices": [
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3400,
+          "choices": [
+            {
+              "reply": 3022,
+              "quest": 156,
+              "step": 290,
+              "gives": 11174,
+              "beforeElement": -156289,
+              "marks": -156289
+            },
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3401,
+          "choices": [
+            {
+              "reply": 3022,
+              "quest": 156,
+              "step": 291,
+              "gives": 7924,
+              "beforeElement": -156290,
+              "marks": -156290
+            },
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3402,
+          "choices": [
+            {
+              "reply": 3022,
+              "quest": 156,
+              "step": 295,
+              "gives": 8142,
+              "beforeElement": -156291,
+              "marks": -156291
+            },
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3403,
+          "choices": [
+            {
+              "reply": 3022,
+              "quest": 156,
+              "step": 296,
+              "gives": 8342,
+              "beforeElement": -156295,
+              "marks": -156295
+            },
+            {
+              "reply": 3034
+            }
+          ]
+        },
+        {
+          "message": 3405,
+          "choices": [
+            {
+              "reply": 3034
+            }
+          ]
         }
       ],
-      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi.",
+      "openings": [
+        {
+          "canStart": 156,
+          "message": 3398
+        },
+        {
+          "quest": 156,
+          "step": 297,
+          "message": 3405
+        },
+        {
+          "quest": 156,
+          "step": 296,
+          "message": 3403,
+          "criterion": "Ue!-156295&PO!8342"
+        },
+        {
+          "quest": 156,
+          "step": 295,
+          "message": 3402,
+          "criterion": "Ue!-156291&PO!8142"
+        },
+        {
+          "quest": 156,
+          "step": 291,
+          "message": 3401,
+          "criterion": "Ue!-156290&PO!7924"
+        },
+        {
+          "quest": 156,
+          "step": 290,
+          "message": 3400,
+          "criterion": "Ue!-156289&PO!11174"
+        },
+        {
+          "quest": 156,
+          "message": 3399
+        }
+      ]
+    },
+    {
+      "npc": 813,
+      "map": 160697344,
+      "opening": 3379,
+      "lines": [
+        {
+          "message": 3379,
+          "choices": []
+        },
+        {
+          "message": 3406,
+          "choices": [
+            {
+              "reply": 3023
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        }
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report.",
+      "openings": [
+        {
+          "quest": 156,
+          "step": 297,
+          "message": 3406
+        }
+      ]
     }
   ]
 }

@@ -21127,6 +21127,56 @@
         5494
       ],
       "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 156,
+      "objective": 611,
+      "kind": "order",
+      "afterObjectives": [
+        610,
+        5495
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 613,
+      "kind": "order",
+      "afterObjectives": [
+        612,
+        5496
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 615,
+      "kind": "order",
+      "afterObjectives": [
+        614,
+        5497
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 617,
+      "kind": "order",
+      "afterObjectives": [
+        616,
+        5498
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 619,
+      "kind": "order",
+      "afterObjectives": [
+        618,
+        5499
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
     }
   ]
 }
