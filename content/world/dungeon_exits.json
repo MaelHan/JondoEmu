@@ -833,6 +833,24 @@
       "npc": 0,
       "replies": [],
       "why": "Royal Tofu House: after the Royal Tofu the winners stand in «Royal Tofu House - Exit» (96210950), the room objective 5498 of «Dungeons and Yet More Dungeons» (156) asks to find. Dofus pour les noobs («Des donjons, encore des donjons»). INFERRED cell: open floor in the middle of the room."
+    },
+    {
+      "dungeon": 46,
+      "bossRoom": 107485184,
+      "room": 107486208,
+      "cell": 327,
+      "npc": 0,
+      "replies": [],
+      "why": "Skeunk's Hideout: after Skeunk the winners stand in «Skeunk's Hideout - Exit» (107486208), the room objective 5500 of «The Warrior's Path» (157) asks to find. Dofus pour les noobs («La voie du guerrier»). INFERRED cell: open floor in the middle of the room."
+    },
+    {
+      "dungeon": 14,
+      "bossRoom": 104333827,
+      "room": 104334851,
+      "cell": 371,
+      "npc": 0,
+      "replies": [],
+      "why": "Bworker's Cave: after the Bworker the winners stand in «Bworker's Cave - Exit» (104334851), the room objective 5505 of «The Warrior's Path» (157) asks to find. Dofus pour les noobs («La voie du guerrier»). INFERRED cell: open floor in the middle of the room."
     }
   ]
 }

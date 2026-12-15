@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `████████░░` **78%** | 113/145 |
+| World Quests | `████████░░` **79%** | 115/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **75.8%** | **1498/1976** |
+| **All quests** | **75.9%** | **1500/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -799,6 +799,8 @@ The three completions and all item grants persisted across a restart. The Pandal
 - **154** granted 3,303,660 XP and 54,192 kamas and four awarded resources after the six dungeon handovers.
 - **155** granted 15,501,038 XP and 178,512 kamas and four awarded resources after the six dungeon handovers.
 - **156** granted 18,651,520 XP and 195,360 kamas and five awarded resources after the five dungeon handovers.
+- **157** granted 30,324,977 XP and 349,872 kamas and six awarded resources after the six dungeon handovers.
+- **893** granted the Power Stone after Metag Robill's invitation and the return to the Master of Keys.
 
 The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quest 153 also paid 610,242 XP and 11,424 kamas after all eight objectives. The baseline content lock lists 80 World Quests and already includes quests 1482 and 1483. Both were replayed, and Terra Carta received a restoration. Their replays are excluded from the count of newly covered quests.
 

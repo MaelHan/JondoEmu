@@ -21177,6 +21177,66 @@
         5499
       ],
       "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 157,
+      "objective": 622,
+      "kind": "order",
+      "afterObjectives": [
+        621,
+        5500
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 632,
+      "kind": "order",
+      "afterObjectives": [
+        631,
+        5501
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 634,
+      "kind": "order",
+      "afterObjectives": [
+        633,
+        5502
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 624,
+      "kind": "order",
+      "afterObjectives": [
+        623,
+        5503
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 626,
+      "kind": "order",
+      "afterObjectives": [
+        625,
+        5504
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 628,
+      "kind": "order",
+      "afterObjectives": [
+        627,
+        5505
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
     }
   ]
 }

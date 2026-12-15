@@ -67537,62 +67537,223 @@
       "why": "As the official server says it, with no quest under way."
     },
   {
-      "npc": 4370,
-      "map": 0,
-      "opening": 30437,
-      "_source": "official server packet captures, 2026-11-17 to 11-21",
-      "openings": [
-        { "quest": 2005, "objective": 13796, "message": 30443, "pending": 13797 }
-      ],
-      "lines": [
-        {
-          "message": 30437,
-          "choices": [
-            { "reply": 36701, "next": 30438 }
-          ]
-        },
-        {
-          "message": 30438,
-          "choices": [
-            { "reply": 36700, "next": 30439, "criterion": "Qf!2005&Qa!2005&PL>14" },
-            { "reply": 36697, "next": 30442 }
-          ]
-        },
-        {
-          "message": 30439,
-          "choices": [
-            { "reply": 36699, "next": 30440 }
-          ]
-        },
-        {
-          "message": 30440,
-          "choices": [
-            { "reply": 36698, "startsQuest": 2005, "params": [[34, 2005]], "next": 30441, "criterion": "Qf!2005&Qa!2005&PL>14" }
-          ]
-        },
-        {
-          "message": 30441,
-          "choices": [
-            { "reply": 36696 }
-          ]
-        },
-        {
-          "message": 30442,
-          "choices": []
-        },
-        {
-          "message": 30443,
-          "choices": [
-            { "reply": 36703, "quest": 2005, "completes": 13797, "params": [[30, 13797]], "next": 30444, "afterObjective": 13796 }
-          ]
-        },
-        {
-          "message": 30444,
-          "choices": []
-        }
-      ],
-      "why": "As the official server says it, with no quest under way. Mega Jug'Onh of the peasants' workshop and the Astrub inn (2005 «La vuelta al mundo»), from the NPC's own lines and replies. The order of the lines is INFERRED from them: «Sí, lo tienes delante» (36701) -> his relic (30438); «Aceptar el desafío» (36700) starts the quest and he asks how the character will prove it (30439, 36699, 30440, 36698); the step line (30441) sends the character to the Famished Sunflower and promises to wait in the inn; back in the inn «Enseñarle el trofeo conseguido tras vencer al Girasol Hambriento» (36703) hands in (30443 -> 30444). Dofus pour les noobs, «Le tour du monde»."
-    },
+    "npc": 4370,
+    "map": 0,
+    "opening": 30437,
+    "_source": "official server packet captures, 2026-11-17 to 11-21",
+    "openings": [
+      {
+        "quest": 2005,
+        "objective": 13796,
+        "message": 30443,
+        "pending": 13797
+      }
+    ],
+    "lines": [
+      {
+        "message": 30437,
+        "choices": [
+          {
+            "reply": 36701,
+            "next": 30438
+          },
+          {
+            "reply": 36707,
+            "next": 30444,
+            "criterion": "Qf=2005&Qf!2006&Qa!2006&PL>19"
+          },
+          {
+            "reply": 36709,
+            "quest": 2006,
+            "completes": 13800,
+            "params": [
+              [
+                30,
+                13800
+              ]
+            ],
+            "next": 30448,
+            "afterObjective": 13799
+          },
+          {
+            "reply": 36731,
+            "startsQuest": 153,
+            "params": [
+              [
+                34,
+                153
+              ]
+            ],
+            "next": 30463,
+            "criterion": "Qf=2006&Qf!153&Qa!153&PL>29"
+          },
+          {
+            "reply": 36737,
+            "criterion": "Qf=157&Qf!893&Qa!893",
+            "next": 30465
+          }
+        ]
+      },
+      {
+        "message": 30438,
+        "choices": [
+          {
+            "reply": 36700,
+            "next": 30439,
+            "criterion": "Qf!2005&Qa!2005&PL>14"
+          },
+          {
+            "reply": 36697,
+            "next": 30442
+          }
+        ]
+      },
+      {
+        "message": 30439,
+        "choices": [
+          {
+            "reply": 36699,
+            "next": 30440
+          }
+        ]
+      },
+      {
+        "message": 30440,
+        "choices": [
+          {
+            "reply": 36698,
+            "startsQuest": 2005,
+            "params": [
+              [
+                34,
+                2005
+              ]
+            ],
+            "next": 30441,
+            "criterion": "Qf!2005&Qa!2005&PL>14"
+          }
+        ]
+      },
+      {
+        "message": 30441,
+        "choices": [
+          {
+            "reply": 36696
+          }
+        ]
+      },
+      {
+        "message": 30442,
+        "choices": []
+      },
+      {
+        "message": 30443,
+        "choices": [
+          {
+            "reply": 36703,
+            "quest": 2005,
+            "completes": 13797,
+            "params": [
+              [
+                30,
+                13797
+              ]
+            ],
+            "next": 30444,
+            "afterObjective": 13796
+          }
+        ]
+      },
+      {
+        "message": 30444,
+        "choices": [
+          {
+            "reply": 36706,
+            "startsQuest": 2006,
+            "params": [
+              [
+                34,
+                2006
+              ]
+            ],
+            "next": 30445,
+            "criterion": "Qf=2005&Qf!2006&Qa!2006&PL>19"
+          }
+        ]
+      },
+      {
+        "message": 30445,
+        "choices": [
+          {
+            "reply": 36704,
+            "next": 30446
+          },
+          {
+            "reply": 36705,
+            "next": 30447
+          }
+        ]
+      },
+      {
+        "message": 30446,
+        "choices": []
+      },
+      {
+        "message": 30447,
+        "choices": []
+      },
+      {
+        "message": 30448,
+        "choices": [
+          {
+            "reply": 36708
+          },
+          {
+            "reply": 36731,
+            "startsQuest": 153,
+            "params": [
+              [
+                34,
+                153
+              ]
+            ],
+            "next": 30463,
+            "criterion": "Qf=2006&Qf!153&Qa!153&PL>29"
+          }
+        ]
+      },
+      {
+        "message": 30463,
+        "choices": [
+          {
+            "reply": 36729
+          },
+          {
+            "reply": 36730
+          }
+        ]
+      },
+      {
+        "message": 30465,
+        "choices": [
+          {
+            "reply": 36735,
+            "startsQuest": 893,
+            "params": [
+              [
+                34,
+                893
+              ]
+            ]
+          },
+          {
+            "reply": 36736
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way. Mega Jug'Onh of the peasants' workshop and the Astrub inn (2005 «La vuelta al mundo»), from the NPC's own lines and replies. The order of the lines is INFERRED from them: «Sí, lo tienes delante» (36701) -> his relic (30438); «Aceptar el desafío» (36700) starts the quest and he asks how the character will prove it (30439, 36699, 30440, 36698); the step line (30441) sends the character to the Famished Sunflower and promises to wait in the inn; back in the inn «Enseñarle el trofeo conseguido tras vencer al Girasol Hambriento» (36703) hands in (30443 -> 30444). Dofus pour les noobs, «Le tour du monde». The next two quests he gives in the inn, 2006 «Volvamos a nuestros jalatines» and 153 «El amo de las llaves», were missing: with a tree written, only a startsQuest reply hands a quest over, so nobody could take them. Their part is INFERRED from his lines and replies the same way, the step lines named by the catalogue (2006: 30445, 153: 30463) being where each is handed over. After 2005 «¡Muy bien! Estoy deseando ver tu reacción cuando te anuncie quién será tu próximo enemigo» (30444) and «Exigir que Mega Jug'Onh deje de andarse por las ramas» (36706) starts 2006: «¡Siempre tan directo! [...] vas a tener que enfrentarte al Jalató Real» (30445), answered with «Sugerirle preparar la barbacoa, porque habrá jalató para comer» (36704 -> 30446, Dofus pour les noobs, «Revenons à nos bouftons») or «Emitir tus reservas» (36705 -> «Ya sabes lo que espero de ti. Vuelve a verme cuando estés listo», 30447). Whoever left before, or was below level 20 then, comes back to «¿Acaso existe un verdadero guerrero en algún lugar?» (30437) with «Anunciar que estás fresco y disponible para la siguiente prueba» (36707 -> 30444). Back from the Royal Gobbly, «Afirmar que el Jalató Real no era tan impresionante como dicen» (36709) hands 2006 in (-> 30448, «Toma una silla y celebremos tu victoria»), where «Saborear el momento» (36708) ends and «Exijo una nueva prueba» (36731) starts 153 from level 30, on its step line «Oh, no tan rápido [...] ve a ver al amo de las llaves» (30463: «Ir a ver al amo de las llaves» 36729, «No tomar una decisión directamente» 36730); the same reply opens it from 30437 for whoever comes back once level 30. The relic and the end of the series (30464, 30465, 36733 to 36737), 30670 (37026, 37027) and «Seguiré tu consejo» (36702) are left out: they belong to later quests or to no state this tree can place yet."
+  },
   {
       "npc": 465,
       "map": 0,
@@ -154616,10 +154777,137 @@
           "message": 3406,
           "choices": [
             {
-              "reply": 3023
+              "reply": 3023,
+              "startsQuest": 157,
+              "gives": 8073,
+              "params": [
+                [
+                  34,
+                  157
+                ]
+              ]
             },
             {
               "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3373,
+          "choices": []
+        },
+        {
+          "message": 3428,
+          "choices": [
+            {
+              "reply": 36732,
+              "quest": 157,
+              "step": 306,
+              "gives": 7311,
+              "beforeElement": -157298,
+              "marks": -157298
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3429,
+          "choices": [
+            {
+              "reply": 36732,
+              "quest": 157,
+              "step": 307,
+              "gives": 7312,
+              "beforeElement": -157306,
+              "marks": -157306
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3409,
+          "choices": [
+            {
+              "reply": 36732,
+              "quest": 157,
+              "step": 299,
+              "gives": 8436,
+              "beforeElement": -157307,
+              "marks": -157307
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3410,
+          "choices": [
+            {
+              "reply": 36732,
+              "quest": 157,
+              "step": 300,
+              "gives": 8307,
+              "beforeElement": -157299,
+              "marks": -157299
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3411,
+          "choices": [
+            {
+              "reply": 36732,
+              "quest": 157,
+              "step": 301,
+              "gives": 6884,
+              "beforeElement": -157300,
+              "marks": -157300
+            },
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 3378,
+          "choices": [
+            {
+              "reply": 3024
+            }
+          ]
+        },
+        {
+          "message": 24882,
+          "choices": [
+            {
+              "reply": 12614,
+              "quest": 893,
+              "beforeObjective": 5509,
+              "next": 11407
+            }
+          ]
+        },
+        {
+          "message": 11407,
+          "choices": [
+            {
+              "reply": 12615,
+              "quest": 893,
+              "completes": 5509,
+              "params": [
+                [
+                  30,
+                  5509
+                ]
+              ]
             }
           ]
         }
@@ -154627,9 +154915,57 @@
       "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report.",
       "openings": [
         {
+          "quest": 893,
+          "pending": 5509,
+          "message": 24882
+        },
+        {
           "quest": 156,
           "step": 297,
           "message": 3406
+        },
+        {
+          "quest": 157,
+          "step": 302,
+          "message": 3378
+        },
+        {
+          "quest": 157,
+          "step": 301,
+          "message": 3411,
+          "criterion": "Ue!-157300&PO!6884"
+        },
+        {
+          "quest": 157,
+          "step": 300,
+          "message": 3410,
+          "criterion": "Ue!-157299&PO!8307"
+        },
+        {
+          "quest": 157,
+          "step": 299,
+          "message": 3409,
+          "criterion": "Ue!-157307&PO!8436"
+        },
+        {
+          "quest": 157,
+          "step": 307,
+          "message": 3429,
+          "criterion": "Ue!-157306&PO!7312"
+        },
+        {
+          "quest": 157,
+          "step": 306,
+          "message": 3428,
+          "criterion": "Ue!-157298&PO!7311"
+        },
+        {
+          "canStart": 157,
+          "message": 3406
+        },
+        {
+          "quest": 157,
+          "message": 3373
         }
       ]
     }
