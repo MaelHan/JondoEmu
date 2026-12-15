@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `███████░░░` **73%** | 106/145 |
+| World Quests | `███████░░░` **74%** | 107/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **75.5%** | **1491/1976** |
+| **All quests** | **75.5%** | **1492/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -791,6 +791,7 @@ The three completions and all item grants persisted across a restart. The Pandal
 - **912** granted 3,883,723 XP and 40,272 kamas, plus 1 of item 9391.
 - **1483** granted 656,249 XP and 10,995 kamas.
 - **913** granted 5,174,164 XP and 53,712 kamas, plus 1 of item 8916.
+- **914** granted 5,317,199 XP and 61,152 kamas, plus 1 of item 8487.
 
 The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quest 153 also paid 610,242 XP and 11,424 kamas after all eight objectives. The baseline content lock lists 80 World Quests and includes quest 1482, which was replayed, so only 153 adds to the count.
 
