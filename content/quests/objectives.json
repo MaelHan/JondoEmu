@@ -20997,6 +20997,76 @@
         14936
       ],
       "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "objective": 583,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        582,
+        5483
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 5484,
+      "quest": 154,
+      "kind": "enter",
+      "map": 88086786,
+      "afterObjectives": [
+        584
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 585,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        584,
+        5484
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 587,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        586,
+        5485
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 589,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        588,
+        5486
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 591,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        590,
+        5487
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 593,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        592,
+        5488
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
     }
   ]
 }

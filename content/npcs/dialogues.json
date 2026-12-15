@@ -68223,15 +68223,181 @@
       "why": "As the official server says it, with no quest under way. 1953: negotiating the arms (13709). Dofus pour les noobs («Battre le fer tant qu'il est chaud»)."
     },
   {
-      "npc": 814,
-      "map": 0,
-      "opening": 3388,
-      "lines": [
-        { "message": 3388, "choices": [] }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+    "npc": 814,
+    "map": 0,
+    "opening": 3388,
+    "lines": [
+      {
+        "message": 3388,
+        "choices": []
+      },
+      {
+        "message": 3380,
+        "choices": [
+          {
+            "reply": 3018,
+            "startsQuest": 154,
+            "gives": 8139,
+            "params": [
+              [
+                34,
+                154
+              ]
+            ]
+          },
+          {
+            "reply": 3019
+          }
+        ]
+      },
+      {
+        "message": 3381,
+        "choices": []
+      },
+      {
+        "message": 3382,
+        "choices": [
+          {
+            "reply": 3018,
+            "gives": 1569,
+            "beforeElement": -154583,
+            "marks": -154583,
+            "step": 274
+          }
+        ]
+      },
+      {
+        "message": 3383,
+        "choices": [
+          {
+            "reply": 3018,
+            "gives": 8135,
+            "beforeElement": -154585,
+            "marks": -154585,
+            "step": 275
+          }
+        ]
+      },
+      {
+        "message": 3384,
+        "choices": [
+          {
+            "reply": 3018,
+            "gives": 7425,
+            "beforeElement": -154587,
+            "marks": -154587,
+            "step": 276
+          }
+        ]
+      },
+      {
+        "message": 3385,
+        "choices": [
+          {
+            "reply": 3018,
+            "gives": 27374,
+            "beforeElement": -154589,
+            "marks": -154589,
+            "step": 277
+          }
+        ]
+      },
+      {
+        "message": 3387,
+        "choices": [
+          {
+            "reply": 3018,
+            "gives": 7927,
+            "beforeElement": -154591,
+            "marks": -154591,
+            "step": 278
+          }
+        ]
+      },
+      {
+        "message": 3386,
+        "choices": []
+      }
+    ],
+    "why": "As the official server says it, with no quest under way.",
+    "_source": "official server packet captures, 2026-11-17 to 11-21",
+    "openings": [
+      {
+        "canStart": 154,
+        "message": 3380
+      },
+      {
+        "quest": 154,
+        "step": 278,
+        "criterion": "Ue!-154591&PO!7927",
+        "message": 3387
+      },
+      {
+        "quest": 154,
+        "step": 277,
+        "criterion": "Ue!-154589&PO!27374",
+        "message": 3385
+      },
+      {
+        "quest": 154,
+        "step": 276,
+        "criterion": "Ue!-154587&PO!7425",
+        "message": 3384
+      },
+      {
+        "quest": 154,
+        "step": 275,
+        "criterion": "Ue!-154585&PO!8135",
+        "message": 3383
+      },
+      {
+        "quest": 154,
+        "step": 274,
+        "criterion": "Ue!-154583&PO!1569",
+        "message": 3382
+      },
+      {
+        "quest": 154,
+        "objective": 5488,
+        "pending": 593,
+        "message": 3386
+      },
+      {
+        "quest": 154,
+        "objective": 5487,
+        "pending": 591,
+        "message": 3387
+      },
+      {
+        "quest": 154,
+        "objective": 5486,
+        "pending": 589,
+        "message": 3385
+      },
+      {
+        "quest": 154,
+        "objective": 5485,
+        "pending": 587,
+        "message": 3384
+      },
+      {
+        "quest": 154,
+        "objective": 5484,
+        "pending": 585,
+        "message": 3383
+      },
+      {
+        "quest": 154,
+        "objective": 5483,
+        "pending": 583,
+        "message": 3382
+      },
+      {
+        "quest": 154,
+        "message": 3381
+      }
+    ]
+  },
   {
       "npc": 35,
       "map": 0,
@@ -76972,27 +77138,38 @@
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {
-      "npc": 772,
-      "map": 0,
-      "opening": 3162,
-      "lines": [
-        {
-          "message": 3162,
-          "choices": [
-            { "reply": 2780, "next": 3163 }
-          ]
-        },
-        {
-          "message": 3163,
-          "choices": [
-            { "reply": 6612 },
-            { "reply": 11163 }
-          ]
-        }
-      ],
-      "why": "As the official server says it, with no quest under way.",
-      "_source": "official server packet captures, 2026-11-17 to 11-21"
-    },
+    "npc": 772,
+    "map": 0,
+    "opening": 3162,
+    "lines": [
+      {
+        "message": 3162,
+        "choices": [
+          {
+            "reply": 2780,
+            "next": 3163
+          }
+        ]
+      },
+      {
+        "message": 3163,
+        "choices": [
+          {
+            "reply": 2781,
+            "holds": 7927
+          },
+          {
+            "reply": 6612
+          },
+          {
+            "reply": 11163
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way.",
+    "_source": "official server packet captures, 2026-11-17 to 11-21"
+  },
   {
       "npc": 4572,
       "map": 0,
@@ -154122,6 +154299,22 @@
       ],
       "openings": [],
       "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "npc": 815,
+      "map": 142086659,
+      "opening": 3389,
+      "lines": [
+        {
+          "message": 3389,
+          "choices": [
+            {
+              "reply": 3021
+            }
+          ]
+        }
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
     }
   ]
 }
