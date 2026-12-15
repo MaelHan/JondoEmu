@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `█████░░░░░` **55%** | 80/145 |
+| World Quests | `██████░░░░` **59%** | 85/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **74.1%** | **1465/1976** |
+| **All quests** | **74.4%** | **1470/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -762,6 +762,17 @@ The three completions and all item grants persisted across a restart. The Pandal
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
+
+**World Quests validation (15 December 2026)**
+
+- **2006** granted 172,311 XP and 3,552 kamas, plus 1 of item 880.
+- **2003** granted 305,121 XP and 5,712 kamas.
+- **897** granted 305,121 XP and 5,712 kamas, plus 1 of item 11814.
+- **2504** granted 305,121 XP and 5,712 kamas.
+- **898** granted 489,037 XP and 8,352 kamas, plus 1 of item 12015.
+
+The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quests 1482 and 153 also paid their rewards in this run. They are excluded from the increment because their baseline status is unconfirmed.
+
 
 <!-- almanax-native-evidence-20261213 -->
 **Almanax native validation (13 December 2026): 390/390 (100%), +386 distinct quests.** Restoration and validation submitted in [PR #354 — Almanax full restored and tested](https://github.com/Keka-Bron/JondoEmu/pull/354). [Native walkthrough and reward report](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-report.md) · [Per-quest evidence manifest](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-manifest.json). The evidence describes the isolated QA preparation and reconstruction limits.
