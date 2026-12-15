@@ -15,6 +15,60 @@
   ],
   "exits": [
     {
+      "dungeon": 22,
+      "bossRoom": 182192129,
+      "room": 182193153,
+      "cell": 314,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
+      "dungeon": 28,
+      "bossRoom": 21497858,
+      "room": 21498882,
+      "cell": 315,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
+      "dungeon": 44,
+      "bossRoom": 102760963,
+      "room": 102761987,
+      "cell": 315,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
+      "dungeon": 51,
+      "bossRoom": 89392130,
+      "room": 89393154,
+      "cell": 314,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
+      "dungeon": 41,
+      "bossRoom": 22809602,
+      "room": 22810626,
+      "cell": 315,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
+      "dungeon": 105,
+      "bossRoom": 181669888,
+      "room": 181670912,
+      "cell": 315,
+      "npc": 0,
+      "replies": [],
+      "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."
+    },
+    {
       "dungeon": 142,
       "bossRoom": 224137216,
       "room": 224137218,
@@ -722,6 +776,81 @@
     {"dungeon": 57, "bossRoom": 57155841, "room": 57157377, "cell": 286, "npc": 1358, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."},
     {"dungeon": 62, "bossRoom": 57938689, "room": 57939713, "cell": 297, "npc": 1363, "replies": [], "why": "The native quest catalogue names this exit map after the dungeon boss. The guard offers the destinations in his native dialogue."},
     {"dungeon": 84, "bossRoom": 140776448, "room": 140777472, "cell": 442, "npc": 2635, "replies": [22729], "why": "After Protozorreur the winners land in the Whale’s exit chamber, where Kidibom offers a route outside and receives quest visitors."},
-    {"dungeon": 110, "bossRoom": 195039232, "room": 195040256, "cell": 399, "npc": 4500, "replies": [38736]}
+    {"dungeon": 110, "bossRoom": 195039232, "room": 195040256, "cell": 399, "npc": 4500, "replies": [38736]},
+    {"dungeon": 1, "bossRoom": 121374211, "room": 121375235, "cell": 232, "npc": 173, "replies": [10533], "why": "Royal Gobball's Court: after the Royal Gobball the winners stand in the exit room (121375235), where Rotable the Shepherd (173) waits (message 9826) and «Leave the Royal Gobball's Court.» (10533) leaves. The win went straight to the entrance and the exit room (objective 13799 of quest 2006) was never seen. Cell next to the NPC's real cell 234. Dofus pour les noobs («Revenons à nos bouftons»)."},
+    {"dungeon": 116, "bossRoom": 199757824, "room": 199757826, "cell": 315, "npc": 4947, "replies": [47041], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
+    {"dungeon": 39, "bossRoom": 22284290, "room": 22285314, "cell": 315, "npc": 942, "replies": [3674], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
+    {
+      "dungeon": 45,
+      "bossRoom": 94115840,
+      "room": 94116864,
+      "cell": 374,
+      "npc": 0,
+      "replies": [],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "dungeon": 13,
+      "bossRoom": 104596995,
+      "room": 104598019,
+      "cell": 372,
+      "npc": 0,
+      "replies": [],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "dungeon": 33,
+      "bossRoom": 96998917,
+      "room": 96998919,
+      "cell": 372,
+      "npc": 0,
+      "replies": [],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "dungeon": 18,
+      "bossRoom": 106960896,
+      "room": 106961920,
+      "cell": 359,
+      "npc": 0,
+      "replies": [],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "dungeon": 15,
+      "bossRoom": 155718656,
+      "room": 155719680,
+      "cell": 352,
+      "npc": 0,
+      "replies": [],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "dungeon": 50,
+      "bossRoom": 96209926,
+      "room": 96210950,
+      "cell": 371,
+      "npc": 0,
+      "replies": [],
+      "why": "Royal Tofu House: after the Royal Tofu the winners stand in «Royal Tofu House - Exit» (96210950), the room objective 5498 of «Dungeons and Yet More Dungeons» (156) asks to find. Dofus pour les noobs («Des donjons, encore des donjons»). INFERRED cell: open floor in the middle of the room."
+    },
+    {
+      "dungeon": 46,
+      "bossRoom": 107485184,
+      "room": 107486208,
+      "cell": 327,
+      "npc": 0,
+      "replies": [],
+      "why": "Skeunk's Hideout: after Skeunk the winners stand in «Skeunk's Hideout - Exit» (107486208), the room objective 5500 of «The Warrior's Path» (157) asks to find. Dofus pour les noobs («La voie du guerrier»). INFERRED cell: open floor in the middle of the room."
+    },
+    {
+      "dungeon": 14,
+      "bossRoom": 104333827,
+      "room": 104334851,
+      "cell": 371,
+      "npc": 0,
+      "replies": [],
+      "why": "Bworker's Cave: after the Bworker the winners stand in «Bworker's Cave - Exit» (104334851), the room objective 5505 of «The Warrior's Path» (157) asks to find. Dofus pour les noobs («La voie du guerrier»). INFERRED cell: open floor in the middle of the room."
+    }
   ]
 }

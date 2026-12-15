@@ -36,6 +36,178 @@
     "whoever beat them until their marker wears off."
   ],
   "fights": [
+    {
+      "npc": 4909,
+      "map": 196216842,
+      "reply": 45287,
+      "criterion": "Qa=2074&Qo>14954&Qo<14957",
+      "winMap": 196215818,
+      "winCell": 300,
+      "monsters": [
+        {
+          "monster": 5773,
+          "grade": 0
+        },
+        {
+          "monster": 5774,
+          "grade": 0
+        },
+        {
+          "monster": 5775,
+          "grade": 0
+        },
+        {
+          "monster": 5776,
+          "grade": 0
+        },
+        {
+          "monster": 5777,
+          "grade": 0
+        },
+        {
+          "monster": 5778,
+          "grade": 0
+        },
+        {
+          "monster": 5779,
+          "grade": 0
+        },
+        {
+          "monster": 5780,
+          "grade": 0
+        }
+      ],
+      "why": "The eight native spirit templates, two per species, enter together. Victory reveals Oshima in the next room."
+    },
+    {
+      "npc": 4911,
+      "map": 196216842,
+      "reply": 46694,
+      "criterion": "Qa=2074&Qo>14954&Qo<14957",
+      "winMap": 196215818,
+      "winCell": 300,
+      "monsters": [
+        {
+          "monster": 5773,
+          "grade": 0
+        },
+        {
+          "monster": 5774,
+          "grade": 0
+        },
+        {
+          "monster": 5775,
+          "grade": 0
+        },
+        {
+          "monster": 5776,
+          "grade": 0
+        },
+        {
+          "monster": 5777,
+          "grade": 0
+        },
+        {
+          "monster": 5778,
+          "grade": 0
+        },
+        {
+          "monster": 5779,
+          "grade": 0
+        },
+        {
+          "monster": 5780,
+          "grade": 0
+        }
+      ],
+      "why": "The eight native spirit templates, two per species, enter together. Victory reveals Oshima in the next room."
+    },
+    {
+      "npc": 4912,
+      "map": 196216842,
+      "reply": 46700,
+      "criterion": "Qa=2074&Qo>14954&Qo<14957",
+      "winMap": 196215818,
+      "winCell": 300,
+      "monsters": [
+        {
+          "monster": 5773,
+          "grade": 0
+        },
+        {
+          "monster": 5774,
+          "grade": 0
+        },
+        {
+          "monster": 5775,
+          "grade": 0
+        },
+        {
+          "monster": 5776,
+          "grade": 0
+        },
+        {
+          "monster": 5777,
+          "grade": 0
+        },
+        {
+          "monster": 5778,
+          "grade": 0
+        },
+        {
+          "monster": 5779,
+          "grade": 0
+        },
+        {
+          "monster": 5780,
+          "grade": 0
+        }
+      ],
+      "why": "The eight native spirit templates, two per species, enter together. Victory reveals Oshima in the next room."
+    },
+    {
+      "npc": 4913,
+      "map": 196216842,
+      "reply": 46706,
+      "criterion": "Qa=2074&Qo>14954&Qo<14957",
+      "winMap": 196215818,
+      "winCell": 300,
+      "monsters": [
+        {
+          "monster": 5773,
+          "grade": 0
+        },
+        {
+          "monster": 5774,
+          "grade": 0
+        },
+        {
+          "monster": 5775,
+          "grade": 0
+        },
+        {
+          "monster": 5776,
+          "grade": 0
+        },
+        {
+          "monster": 5777,
+          "grade": 0
+        },
+        {
+          "monster": 5778,
+          "grade": 0
+        },
+        {
+          "monster": 5779,
+          "grade": 0
+        },
+        {
+          "monster": 5780,
+          "grade": 0
+        }
+      ],
+      "why": "The eight native spirit templates, two per species, enter together. Victory reveals Oshima in the next room."
+    },
     {"npc": 5739, "map": 205522436, "reply": 54937, "solo": true, "criterion": "Qa=2157&Qo>16630&Qo=16636&PO=23317&Qf=2164&HA=89&Ue!-21573601", "marks": -21573601, "monsters": [{"monster": 6332, "grade": 0}]},
     {"npc": 6266, "map": 206176773, "reply": 61428, "criterion": "Qa=2408&Qo>18071&Qo<18072&Ue=-2408711", "solo": true, "allies": [{"monster": 6667, "grade": 0, "controlled": true}], "monsters": [{"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}]},
     {"npc": 6266, "map": 206176773, "reply": 61427, "criterion": "Qa=2408&Qo>18071&Qo<18072&Ue=-2408711", "solo": true, "allies": [{"monster": 6667, "grade": 0, "controlled": true}], "monsters": [{"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}, {"monster": 6666, "grade": 0}]},
@@ -5093,6 +5265,32 @@
     {"npc": 2059, "map": 112592134, "reply": 17595, "criterion": "Qa=1333&Qo>7424&Qo<7425", "monsters": [{"monster": 3434, "grade": 0}]},
     {"npc": 2060, "map": 112461068, "reply": 17596, "criterion": "Qa=1333&Qo>7426&Qo<7427", "monsters": [{"monster": 3435, "grade": 0}]},
     {"npc": 2061, "map": 112461062, "reply": 17598, "criterion": "Qa=1333&Qo>7428&Qo<7429", "monsters": [{"monster": 3436, "grade": 0}]},
-    {"map": 194779138, "enter": true, "marks": -20134315, "solo": false, "criterion": "Qa=2013&(PO>19942,19|Qo>14318|Qo>14331)&Ue!-20134315", "monsters": [{"monster": 5358, "grade": 0}, {"monster": 5359, "grade": 0}, {"monster": 5360, "grade": 0}]}
+    {"map": 194779138, "enter": true, "marks": -20134315, "solo": false, "criterion": "Qa=2013&(PO>19942,19|Qo>14318|Qo>14331)&Ue!-20134315", "monsters": [{"monster": 5358, "grade": 0}, {"monster": 5359, "grade": 0}, {"monster": 5360, "grade": 0}]},
+    {
+      "npc": 4897,
+      "map": 88080653,
+      "reply": 43490,
+      "criterion": "Qa=2073&Qo>14936&Qo<14937",
+      "solo": false,
+      "monsters": [
+        {
+          "monster": 4806,
+          "grade": 4
+        },
+        {
+          "monster": 4805,
+          "grade": 4
+        },
+        {
+          "monster": 4808,
+          "grade": 4
+        },
+        {
+          "monster": 4807,
+          "grade": 4
+        }
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    }
   ]
 }

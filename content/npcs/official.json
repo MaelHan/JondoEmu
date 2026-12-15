@@ -5,6 +5,75 @@
   "A row with a criterion and a 'kept' note is a quest NPC the capturing character could not see there (Jondo's own quest data sends the player to it on this map); it is kept, gated by the quest."
  ],
  "maps": [
+    {
+      "map": 121637890,
+      "pos": [
+        3,
+        4
+      ],
+      "spawns": [
+        {
+          "npc": 4902,
+          "cell": 148,
+          "orientation": 1,
+          "criterion": "Qa=2074&Qo>14950&Qo<14953",
+          "name": "Atelier obscur"
+        }
+      ]
+    },
+    {
+      "map": 196216842,
+      "pos": [
+        -7,
+        -1
+      ],
+      "spawns": [
+        {
+          "npc": 4909,
+          "cell": 310,
+          "orientation": 3,
+          "criterion": "Qa=2074&Qo>14954&Qo<14957",
+          "name": "Esprit de familier"
+        },
+        {
+          "npc": 4911,
+          "cell": 318,
+          "orientation": 3,
+          "criterion": "Qa=2074&Qo>14954&Qo<14957",
+          "name": "Esprit de familier"
+        },
+        {
+          "npc": 4912,
+          "cell": 366,
+          "orientation": 3,
+          "criterion": "Qa=2074&Qo>14954&Qo<14957",
+          "name": "Esprit de familier"
+        },
+        {
+          "npc": 4913,
+          "cell": 374,
+          "orientation": 3,
+          "criterion": "Qa=2074&Qo>14954&Qo<14957",
+          "name": "Esprit de familier"
+        }
+      ]
+    },
+    {
+      "map": 196215818,
+      "pos": [
+        -7,
+        -1
+      ],
+      "spawns": [
+        {
+          "npc": 4903,
+          "cell": 357,
+          "orientation": 3,
+          "criterion": "Qa=2074&Qo>14957&Qo<14959",
+          "name": "Oshima"
+        }
+      ]
+    },
   {
    "map": 3333,
    "pos": [
@@ -22288,27 +22357,27 @@
    "spawns": []
   },
   {
-   "map": 196215816,
-   "pos": [
-    3,
-    6
-   ],
-   "spawns": [
-    {
-     "npc": 4893,
-     "cell": 381,
-     "orientation": 1,
-     "name": "Gobdomestik"
-    },
-    {
-     "npc": 4896,
-     "cell": 357,
-     "orientation": 1,
-     "criterion": "(Qf=2073)|(Qf=2074)|Qa=2074|Qa=2075|Qf=2074|Qf=2075",
-     "name": "Niut",
-     "kept": "gives quest [2074, 2075] here; shown once it can be started (its start criterion), under way or done"
-    }
-   ]
+    "map": 196215816,
+    "pos": [
+      3,
+      6
+    ],
+    "spawns": [
+      {
+        "npc": 4893,
+        "cell": 381,
+        "orientation": 1,
+        "name": "Gobdomestik"
+      },
+      {
+        "npc": 4896,
+        "cell": 357,
+        "orientation": 1,
+        "criterion": "(Qf=2073)|(Qf=2074)|Qa=2074|Qa=2075|Qf=2074|Qf=2075|(Qa=2073&Qo>14938)",
+        "name": "Niut",
+        "kept": "gives quest [2074, 2075] here; shown once it can be started (its start criterion), under way or done"
+      }
+    ]
   },
   {
    "map": 204997377,

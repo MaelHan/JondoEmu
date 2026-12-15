@@ -445,7 +445,9 @@ namespace Jondo.Unity.Server.Managers
             /// <summary>Whether one of its rows lays a trap: it is then aimed at the cells the enemy may walk.</summary>
             public bool LaysTraps => Rows.Any(r => r.EffectId == EffectEngine.ColocaUnaTrampa);
 
-            public bool Offensive => Damage > 0 || Removal > 0;
+            public bool KillsEnemy { get; init; }
+
+            public bool Offensive => Damage > 0 || Removal > 0 || KillsEnemy;
 
             /// <summary>
             /// Whether the spell lays a trap (effect 400) at its level, whether or not its rows are
@@ -2506,6 +2508,12 @@ namespace Jondo.Unity.Server.Managers
         internal static double ValueOfCast(Board board, Spell spell, Fighter monster, int from, int aim,
                                            List<Fighter> enemies, List<Fighter> allies, Fighter target)
         {
+            if (monster.MonsterId == 676)
+            {
+                // Digestion must take priority as soon as the doll has the eight AP to cast it.
+                if (spell.Id == 711) return ScriptedStep * spell.Cost;
+                if (spell.Id == 710 && !target.EsInvocado) return 0;
+            }
             if (spell.ShieldReleaseMark is { } mark && monster.Buffs.TieneEstado(56)
                 && ReachOf(board, mark, monster, from, aim).Any(who =>
                     who.TeamId != monster.TeamId && !board.Hidden(who)))

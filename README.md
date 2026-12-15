@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `█████░░░░░` **55%** | 80/145 |
+| World Quests | `████████░░` **81%** | 117/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **74.1%** | **1465/1976** |
+| **All quests** | **76.0%** | **1502/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -762,6 +762,52 @@ The three completions and all item grants persisted across a restart. The Pandal
 
 **Pandala Island (11 December 2026): 31/55 (56%).** Quest 2184 (Sankwa: Voie du bouclier) completed in a separate native test client. All 11 objectives, both duel victories and the final award of 19,480 kamas, 1,985,972 XP and item 23111 were verified. The test used a level 200 character with seeded prerequisites, fast travel, standard materials provided for the handover, and an isolated loot bonus. One newly credited quest. Global coverage **893/1976 (45.2%)**.
 <!-- quest-status:end -->
+
+**World Quests validation (15 December 2026)**
+
+- **2074 — Les animaux fantastiques.** Native client showed both essence drops, the glacial and volcanic trials, ten atelier deposits, the Mage Ax fragment after a tier II fight at Dream III, and the eight-spirit victory. The sanctuary's four-plate route was replayed in the native client with three isolated QA peer sessions. Final rewards were 5,249,999 XP and 87,960 kamas. External prerequisite quests were prepared on the QA character.
+- **2075 — Rencontres d'un soir.** Native start, all three suppliers and the final Nafd dialogue granted 656,249 XP and 10,995 kamas.
+
+
+- **2006** granted 172,311 XP and 3,552 kamas, plus 1 of item 880.
+- **2003** granted 305,121 XP and 5,712 kamas.
+- **897** granted 305,121 XP and 5,712 kamas, plus 1 of item 11814.
+- **2504** granted 305,121 XP and 5,712 kamas.
+- **898** granted 489,037 XP and 8,352 kamas, plus 1 of item 12015.
+- **899** granted 489,037 XP and 8,352 kamas, plus 1 of item 8731.
+
+- **2505** granted 732,110 XP and 11,472 kamas, plus reward items 9384–9387.
+- **904** granted 732,110 XP and 11,472 kamas, plus 1 of item 11696.
+- **905** granted 732,110 XP and 11,472 kamas, plus 1 of item 8398.
+- **906** granted 732,110 XP and 11,472 kamas.
+- **2506** granted 1,042,391 XP and 15,072 kamas, plus 1 of item 21271.
+- **907** granted 1,042,391 XP and 15,072 kamas, plus 1 of item 8995.
+- **908** granted 1,042,391 XP and 15,072 kamas, plus 1 of item 12075.
+- **909** granted 1,427,932 XP and 19,152 kamas, plus 1 of item 18385.
+- **1431** granted 1,427,932 XP and 19,152 kamas, plus 1 of item 14468.
+- **2507** granted 1,896,785 XP and 23,712 kamas, plus 1 of item 2623.
+- **2508** granted 1,896,785 XP and 23,712 kamas, plus 1 of item 1696.
+- **2509** granted 1,896,785 XP and 23,712 kamas, plus 1 of item 16181.
+- **2510** granted 2,456,999 XP and 28,752 kamas, plus 1 of item 21265.
+- **1432** granted 2,456,999 XP and 28,752 kamas, plus 1 of item 14517.
+- **910** granted 2,456,999 XP and 28,752 kamas, plus 1 of item 8384.
+- **911** granted 3,116,628 XP and 34,272 kamas, plus 1 of item 8798.
+- **912** granted 3,883,723 XP and 40,272 kamas, plus 1 of item 9391.
+- **1483** granted 656,249 XP and 10,995 kamas.
+- **913** granted 5,174,164 XP and 53,712 kamas, plus 1 of item 8916.
+- **914** granted 5,317,199 XP and 61,152 kamas, plus 1 of item 8487.
+- **915** granted 5,476,866 XP and 69,072 kamas, plus 1 of item 8789.
+- **916** granted 5,849,726 XP and 86,352 kamas, plus 1 of item 9281.
+- **917** granted 6,299,999 XP and 105,552 kamas, plus 1 of item 14865.
+- **2073** granted 1,312,499 XP and 21,990 kamas after rescuing Nafd.
+- **154** granted 3,303,660 XP and 54,192 kamas and four awarded resources after the six dungeon handovers.
+- **155** granted 15,501,038 XP and 178,512 kamas and four awarded resources after the six dungeon handovers.
+- **156** granted 18,651,520 XP and 195,360 kamas and five awarded resources after the five dungeon handovers.
+- **157** granted 30,324,977 XP and 349,872 kamas and six awarded resources after the six dungeon handovers.
+- **893** granted the Power Stone after Metag Robill's invitation and the return to the Master of Keys.
+
+The native client handled acceptance, dungeon battles, exits and final NPC replies. QA fast travel between hubs and dungeon entrances left objectives unchanged. Quest 153 also paid 610,242 XP and 11,424 kamas after all eight objectives. The baseline content lock lists 80 World Quests and already includes quests 1482 and 1483. Both were replayed, and Terra Carta received a restoration. Their replays are excluded from the count of newly covered quests.
+
 
 <!-- almanax-native-evidence-20261213 -->
 **Almanax native validation (13 December 2026): 390/390 (100%), +386 distinct quests.** Restoration and validation submitted in [PR #354 — Almanax full restored and tested](https://github.com/Keka-Bron/JondoEmu/pull/354). [Native walkthrough and reward report](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-report.md) · [Per-quest evidence manifest](https://github.com/MaelHan/JondoEmu/blob/101f8fbe48995c46c510c60fc8a22ed6b9fec8a2/docs/validation/almanax/2026-12-13/almanax-native-manifest.json). The evidence describes the isolated QA preparation and reconstruction limits.

@@ -21,6 +21,206 @@
   "for these elements: graphic 3518 shows up 32 times and carries -1 all 32."
  ],
  "bindings": [
+    {
+      "quest": 2074,
+      "objective": 14941,
+      "kind": "click",
+      "elements": [
+        {
+          "map": 168821776,
+          "element": 517149
+        },
+        {
+          "map": 169083920,
+          "element": 517150
+        },
+        {
+          "map": 168560652,
+          "element": 517151
+        }
+      ],
+      "onlyGives": true,
+      "givesEach": true,
+      "allElements": true,
+      "gives": [
+        {
+          "item": 21003,
+          "count": 2
+        }
+      ],
+      "why": "One of three Abyssal algae gives the two samples specified by the native objective. Handover is handled by Helene Meyer.",
+      "anyOrder": true,
+      "afterObjectives": [
+        14940
+      ],
+      "stayOnMap": true,
+      "eachCount": 2
+    },
+    {
+      "quest": 2074,
+      "objective": 14942,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2074,
+      "objective": 14943,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2074,
+      "objective": 14944,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2074,
+      "objective": 14945,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14944
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14946,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14945
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14947,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14946
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14948,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14947
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14949,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14948
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14951,
+      "kind": "click",
+      "anyOrder": true,
+      "afterObjectives": [
+        14950
+      ],
+      "elements": [
+        {
+          "map": 111674368,
+          "element": 517154
+        }
+      ],
+      "requires": [
+        {
+          "item": 21004,
+          "count": 1
+        }
+      ],
+      "spends": true,
+      "stayOnMap": true,
+      "why": "Waldos leads to the glacial trial cave; native element 517154 belongs to the same quest batch as the three abyssal algae."
+    },
+    {
+      "quest": 2074,
+      "objective": 14952,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14950
+      ]
+    },
+    {
+      "quest": 2074,
+      "objective": 14953,
+      "kind": "order",
+      "anyOrder": true,
+      "afterObjectives": [
+        14950
+      ]
+    },
+    {
+      "quest": 2075,
+      "objective": 14961,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2075,
+      "objective": 14962,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2075,
+      "objective": 14963,
+      "kind": "order",
+      "anyOrder": true
+    },
+    {
+      "quest": 2074,
+      "objective": 14957,
+      "kind": "beat",
+      "map": 196216842,
+      "monsters": [
+        5773,
+        5774,
+        5775,
+        5776,
+        5777,
+        5778,
+        5779,
+        5780
+      ],
+      "allMonsters": true,
+      "afterObjectives": [
+        14955,
+        14956
+      ],
+      "why": "Victory over the complete group of eight native sanctuary spirits."
+    },
+    {
+      "objective": 19247,
+      "quest": 912,
+      "kind": "order",
+      "afterObjectives": [
+        5578,
+        5579,
+        5580
+      ],
+      "why": "The new quest-giver handoff cannot precede the report to the previous guide."
+    },
+    {
+      "objective": 5579,
+      "quest": 912,
+      "kind": "objectives",
+      "afterObjectives": [
+        5578
+      ],
+      "why": "The client labels the exit on the boss map itself; after the successful Royal Rainbow Blop fight, dungeon returns directly to the exterior (guide Tour de table)."
+    },
     {"quest": 2408, "objective": 18079, "kind": "reply", "map": 211290112, "npc": 5986, "replies": [61387], "afterObjectives": [18062, 18066, 18070, 18074, 18078]},
     {"quest": 2408, "objective": 18066, "kind": "reply", "map": 205260289, "npc": 6266, "replies": [61404], "anyOrder": true, "afterObjectives": [18065]},
     {"quest": 2408, "objective": 18065, "kind": "reply", "map": 205260289, "npc": 5614, "replies": [61444], "anyOrder": true, "afterObjectives": [18064]},
@@ -20933,6 +21133,290 @@
     {"quest": 2013, "objective": 14315, "kind": "reply", "afterObjectives": [14331], "map": 195040256, "npc": 4500, "replies": [38739], "anyOrder": true, "requires": [{"item": 19942, "count": 20}], "spends": true, "criterion": "Qo>14319&Qo>14323"},
     {"quest": 2011, "objective": 14288, "kind": "objectives", "afterObjectives": [14287], "criterion": "Qf=2013"},
     {"quest": 2011, "objective": 14289, "kind": "reply", "afterObjectives": [14288], "map": 195040256, "npc": 4500, "replies": [38737]},
-    {"quest": 2011, "objective": 14290, "kind": "reply", "afterObjectives": [14289], "map": 194905088, "npc": 4496, "replies": [38743]}
+    {"quest": 2011, "objective": 14290, "kind": "reply", "afterObjectives": [14289], "map": 194905088, "npc": 4496, "replies": [38743]},
+    {
+      "objective": 19227,
+      "quest": 2505,
+      "kind": "beat",
+      "monsters": [
+        1184,
+        1185,
+        1186,
+        1187
+      ],
+      "fightMaps": [
+        166988802,
+        166985730,
+        166986754,
+        166987778
+      ],
+      "why": "Native objective text: one royal Blop in its own dungeon room. Four authored branch maps; reject arena fights."
+    },
+    {
+      "objective": 5560,
+      "quest": 906,
+      "kind": "enter",
+      "map": 98568705,
+      "afterObjectives": [
+        5556,
+        5557,
+        5558,
+        5559
+      ],
+      "why": "Native exit name resolves uniquely to the Gelax exit shared by all five boss branches."
+    },
+    {
+      "objective": 14937,
+      "quest": 2073,
+      "kind": "beat",
+      "map": 88080653,
+      "monsters": [
+        4806
+      ],
+      "afterObjectives": [
+        14936
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "objective": 583,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        582,
+        5483
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 5484,
+      "quest": 154,
+      "kind": "enter",
+      "map": 88086786,
+      "afterObjectives": [
+        584
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 585,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        584,
+        5484
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 587,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        586,
+        5485
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 589,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        588,
+        5486
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 591,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        590,
+        5487
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "objective": 593,
+      "quest": 154,
+      "kind": "order",
+      "afterObjectives": [
+        592,
+        5488
+      ],
+      "why": "Les sbires du maitre: Pat Akess's dialogue, the six dungeon handovers and the handoff to Chris de Naire."
+    },
+    {
+      "quest": 155,
+      "objective": 598,
+      "kind": "order",
+      "afterObjectives": [
+        597,
+        5489
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 600,
+      "kind": "order",
+      "afterObjectives": [
+        599,
+        5490
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 602,
+      "kind": "order",
+      "afterObjectives": [
+        601,
+        5491
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 604,
+      "kind": "order",
+      "afterObjectives": [
+        603,
+        5492
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 606,
+      "kind": "order",
+      "afterObjectives": [
+        605,
+        5493
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 155,
+      "objective": 608,
+      "kind": "order",
+      "afterObjectives": [
+        607,
+        5494
+      ],
+      "why": "Un juge hysterique: Chris de Naire's native acceptance and report replies, followed by Kal Vissi."
+    },
+    {
+      "quest": 156,
+      "objective": 611,
+      "kind": "order",
+      "afterObjectives": [
+        610,
+        5495
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 613,
+      "kind": "order",
+      "afterObjectives": [
+        612,
+        5496
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 615,
+      "kind": "order",
+      "afterObjectives": [
+        614,
+        5497
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 617,
+      "kind": "order",
+      "afterObjectives": [
+        616,
+        5498
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 156,
+      "objective": 619,
+      "kind": "order",
+      "afterObjectives": [
+        618,
+        5499
+      ],
+      "why": "Des donjons, encore des donjons: Kal Vissi's native handovers and the Key Master's final report."
+    },
+    {
+      "quest": 157,
+      "objective": 622,
+      "kind": "order",
+      "afterObjectives": [
+        621,
+        5500
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 632,
+      "kind": "order",
+      "afterObjectives": [
+        631,
+        5501
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 634,
+      "kind": "order",
+      "afterObjectives": [
+        633,
+        5502
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 624,
+      "kind": "order",
+      "afterObjectives": [
+        623,
+        5503
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 626,
+      "kind": "order",
+      "afterObjectives": [
+        625,
+        5504
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    },
+    {
+      "quest": 157,
+      "objective": 628,
+      "kind": "order",
+      "afterObjectives": [
+        627,
+        5505
+      ],
+      "why": "La voie du guerrier et Le tracas du guerrier: progression through the original NPC replies."
+    }
   ]
 }

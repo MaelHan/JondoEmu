@@ -12190,10 +12190,12 @@ namespace Jondo.Unity.Server.Handlers
                                                                      or Jondo.Unity.World.Combat.EffectSupport.RemoveState
                                                                      or Jondo.Unity.World.Combat.EffectSupport.DisableState);
 
+                bool killsEnemy = KillsEnemiesOnly(spell, grade);
                 spells.Add(new Managers.MonsterTactics.Spell
                 {
                     Id = spell,
                     Grade = grade,
+                    KillsEnemy = killsEnemy,
                     Strips = StrippingRows(spell, grade),
                     ShieldRelease = shieldRelease,
                     ShieldReleaseMark = shieldReleaseMark,
@@ -12235,7 +12237,7 @@ namespace Jondo.Unity.Server.Handlers
                     ThroughPortals = (limits.Flags & Managers.SpellLevelFlags.PortalProjectionForbidden) == 0
                                      && !Managers.SpellEffects.De(spell, grade).Any(e => e.EffectId == Managers.EffectEngine.DesactivaUnPortal),
                     Interval = limits.Intervalo,
-                    Utility = !KillsEnemiesOnly(spell, grade)
+                    Utility = !killsEnemy
                               && ((!damages && heal == 0 && removal == 0 && buff == 0 && escape == 0 && !summons && mechanics) || namedAllyStep)
                         ? 25 + monster.Level / 10.0 : 0,
                     NamedAllyStep = namedAllyStep,
@@ -12245,7 +12247,7 @@ namespace Jondo.Unity.Server.Handlers
                     // A class spell -- a JondoBot's -- is weighed row by row, as the engine reads it;
                     // and so is a monster's that only hides its own side (HidesItsSideOnly), kills
                     // (KillsEnemiesOnly) or trades places with one of its own (SwapsWithItsSide).
-                    Rows = Managers.PlayerSpells.Contains(spell) || HidesItsSideOnly(spell, grade) || KillsEnemiesOnly(spell, grade)
+                    Rows = Managers.PlayerSpells.Contains(spell) || HidesItsSideOnly(spell, grade) || killsEnemy
                            || SwapsWithItsSide(spell, grade) || RevivesOrOnlyPulls(spell, grade) || shieldRelease
                            || Managers.SpellEffects.De(spell, grade).Any(effect => !effect.ForClientOnly
                                && (effect.EffectId is Managers.MonsterTactics.KillsAndReplaces
@@ -12324,7 +12326,8 @@ namespace Jondo.Unity.Server.Handlers
                 .ToList();
             bool Kills(Managers.SpellEffect e) => e.EffectId == Jondo.Unity.World.Combat.EffectSupport.Kill
                                        && (HasMask(e.TargetMask ?? "", "A") && !HasMask(e.TargetMask ?? "", "a")
-                                           || NamesEnemiesOnly(e.TargetMask ?? ""))
+                                           || NamesEnemiesOnly(e.TargetMask ?? "")
+                                           || NamesSummonsOnly(e.TargetMask ?? ""))
                                        && string.Equals(e.Triggers ?? "I", Managers.EffectEngine.AlLanzar, StringComparison.OrdinalIgnoreCase);
             // What the caster gives himself beside the kill -- Zampavoro's Zampada (6077) heals him and
             // gives him a movement point -- is the kill's reward and does not make it a mechanic:
@@ -12376,6 +12379,15 @@ namespace Jondo.Unity.Server.Handlers
             return working.Count > 0
                    && working.All(e => e.EffectId == Jondo.Unity.World.Combat.EffectSupport.Visibility
                                        && NamesItsSideOnly(e.TargetMask ?? ""));
+        }
+
+        // A spell like Coupe-faim may eat summons of either side. The row scorer
+        // values the enemy summons it reaches and ignores ordinary fighters.
+        private static bool NamesSummonsOnly(string mask)
+        {
+            var targets = mask.Split(',').Select(target => target.Trim()).ToArray();
+            return targets.Any(target => target is "I" or "J" or "D")
+                   && targets.All(target => target is "I" or "J" or "D" or "i" or "j" or "d");
         }
 
         /// <summary>

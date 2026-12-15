@@ -175,6 +175,18 @@
     "client's dungeon data gives as the lair's entrance cell, which this client's map does not walk."
   ],
   "passages": [
+    {
+      "map": 97256989,
+      "element": 517224,
+      "cell": 218,
+      "gfx": 6172,
+      "type": 0,
+      "skill": 114,
+      "toMap": 196216842,
+      "toCell": 300,
+      "criterion": "Qa=2074&Qo>14954&Qo<14957",
+      "why": "Rock behind the four-player gate; the carts retain their normal exit."
+    },
     {"map": 206833667, "element": 520366, "cell": 400, "gfx": 301962, "type": 0, "skill": 114, "toMap": 209456136, "toCell": 428, "criterion": "Qa=2162&Qo>16859&PO=23606", "refusal": 1271},
     {"map": 209458182, "element": 520117, "cell": 311, "gfx": 38351, "type": -1, "skill": 114, "toMap": 207623172, "toCell": 145},
     {"map": 211291136, "element": 520857, "cell": 217, "gfx": 67534, "type": 0, "skill": 114, "toMap": 211290112, "toCell": 282},
@@ -3210,6 +3222,72 @@
     {"map": 54166339, "element": 458577, "cell": 122, "gfx": 23876, "toMap": 64230400, "toCell": 282, "criterion": "Qa=611|(Pj>2,199|Pj>11,199|Pj>13,199|Pj>15,199|Pj>16,199|Pj>24,199|Pj>26,199|Pj>27,199|Pj>28,199|Pj>36,199|Pj>41,199|Pj>44,199|Pj>48,199|Pj>60,199|Pj>62,199|Pj>63,199|Pj>64,199|Pj>65,199|Pj>74,199|Pj>75,199|Pj>78,199|Pj>79,199)", "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
     {"map": 64230400, "element": 504333, "cell": 196, "gfx": 3507, "toMap": 54166339, "toCell": 136, "type": -1, "skill": 114, "why": "Native cave entrance or return marker."},
     {"map": 56890883, "element": 504265, "cell": 405, "gfx": 3507, "type": -1, "skill": 114, "toMap": 57279745, "toCell": 282, "criterion": "Qa=596&(SH>19|SH<8)"},
-    {"map": 111284486, "element": 480582, "cell": 268, "gfx": 40912, "type": -1, "skill": 184, "toMap": 111286022, "toCell": 430, "criterion": "POE14030,1"}
+    {"map": 111284486, "element": 480582, "cell": 268, "gfx": 40912, "type": -1, "skill": 184, "toMap": 111286022, "toCell": 430, "criterion": "POE14030,1"},
+    {
+      "map": 72352768,
+      "element": 472890,
+      "cell": 306,
+      "gfx": 33544,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72353792,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, the visible door out of the second gas room into the first fight room."
+    },
+    {
+      "map": 72354816,
+      "element": 460371,
+      "cell": 403,
+      "gfx": 30483,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72355840,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, onward doorway in an empty room."
+    },
+    {
+      "map": 72356864,
+      "element": 504372,
+      "cell": 488,
+      "gfx": 3507,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72357888,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, onward doorway in an empty room."
+    },
+    {
+      "map": 72358146,
+      "element": 504371,
+      "cell": 474,
+      "gfx": 3507,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72358912,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, onward doorway in an empty room."
+    },
+    {
+      "map": 72359170,
+      "element": 504374,
+      "cell": 487,
+      "gfx": 3507,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72359936,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, onward doorway in an empty room."
+    },
+    {
+      "map": 72360960,
+      "element": 504373,
+      "cell": 501,
+      "gfx": 3507,
+      "type": -1,
+      "skill": 184,
+      "toMap": 72361984,
+      "toCell": 282,
+      "why": "Dragon Pig's Den, onward doorway in an empty room."
+    }
   ]
 }
