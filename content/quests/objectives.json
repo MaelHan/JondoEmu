@@ -20933,6 +20933,24 @@
     {"quest": 2013, "objective": 14315, "kind": "reply", "afterObjectives": [14331], "map": 195040256, "npc": 4500, "replies": [38739], "anyOrder": true, "requires": [{"item": 19942, "count": 20}], "spends": true, "criterion": "Qo>14319&Qo>14323"},
     {"quest": 2011, "objective": 14288, "kind": "objectives", "afterObjectives": [14287], "criterion": "Qf=2013"},
     {"quest": 2011, "objective": 14289, "kind": "reply", "afterObjectives": [14288], "map": 195040256, "npc": 4500, "replies": [38737]},
-    {"quest": 2011, "objective": 14290, "kind": "reply", "afterObjectives": [14289], "map": 194905088, "npc": 4496, "replies": [38743]}
+    {"quest": 2011, "objective": 14290, "kind": "reply", "afterObjectives": [14289], "map": 194905088, "npc": 4496, "replies": [38743]},
+    {
+      "objective": 19227,
+      "quest": 2505,
+      "kind": "beat",
+      "monsters": [
+        1184,
+        1185,
+        1186,
+        1187
+      ],
+      "fightMaps": [
+        166988802,
+        166985730,
+        166986754,
+        166987778
+      ],
+      "why": "Native objective text: one royal Blop in its own dungeon room. Four authored branch maps; reject arena fights."
+    }
   ]
 }
