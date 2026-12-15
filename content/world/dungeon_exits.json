@@ -724,6 +724,7 @@
     {"dungeon": 84, "bossRoom": 140776448, "room": 140777472, "cell": 442, "npc": 2635, "replies": [22729], "why": "After Protozorreur the winners land in the Whale’s exit chamber, where Kidibom offers a route outside and receives quest visitors."},
     {"dungeon": 110, "bossRoom": 195039232, "room": 195040256, "cell": 399, "npc": 4500, "replies": [38736]},
     {"dungeon": 1, "bossRoom": 121374211, "room": 121375235, "cell": 232, "npc": 173, "replies": [10533], "why": "Royal Gobball's Court: after the Royal Gobball the winners stand in the exit room (121375235), where Rotable the Shepherd (173) waits (message 9826) and «Leave the Royal Gobball's Court.» (10533) leaves. The win went straight to the entrance and the exit room (objective 13799 of quest 2006) was never seen. Cell next to the NPC's real cell 234. Dofus pour les noobs («Revenons à nos bouftons»)."},
-    {"dungeon": 116, "bossRoom": 199757824, "room": 199757826, "cell": 315, "npc": 4947, "replies": [47041], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."}
+    {"dungeon": 116, "bossRoom": 199757824, "room": 199757826, "cell": 315, "npc": 4947, "replies": [47041], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."},
+    {"dungeon": 39, "bossRoom": 22284290, "room": 22285314, "cell": 315, "npc": 942, "replies": [3674], "why": "Native dungeon quest exit map; return via native guardian reply when known, otherwise native dungeon panel. Landing cell inferred from walkable cells."}
   ]
 }

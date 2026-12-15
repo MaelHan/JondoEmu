@@ -67772,6 +67772,22 @@
               ]
             ],
             "next": 55951
+          },
+          {
+            "reply": 75494,
+            "quest": 907,
+            "completes": 5564,
+            "afterObjectives": [
+              5562,
+              5563
+            ],
+            "params": [
+              [
+                30,
+                5564
+              ]
+            ],
+            "next": 55962
           }
         ]
       },
@@ -67888,6 +67904,28 @@
       {
         "message": 55951,
         "choices": []
+      },
+      {
+        "message": 55952,
+        "choices": [
+          {
+            "reply": 75492,
+            "startsQuest": 907,
+            "params": [
+              [
+                34,
+                907
+              ]
+            ]
+          },
+          {
+            "reply": 75493
+          }
+        ]
+      },
+      {
+        "message": 55962,
+        "choices": []
       }
     ],
     "why": "As the official server says it, with no quest under way.",
@@ -67912,6 +67950,10 @@
       {
         "canStart": 2506,
         "message": 55959
+      },
+      {
+        "canStart": 907,
+        "message": 55952
       }
     ]
   },
@@ -152765,6 +152807,7 @@
   "lines": [
     {"message": 31789, "choices": [{"reply": 38624, "criterion": "Qa=2013&Qo>14318&Qo>14331&PO>19942,19&Ue=-20134315", "teleport": 195040256}]}
   ]
-}
+},
+    {"npc": 1579, "map": 0, "opening": 11495, "lines": [{"message": 11495, "choices": [{"reply": 12787, "quest": 907, "completes": 19230, "afterObjectives": [5562, 5563, 5564], "params": [[30, 19230]], "next": 11496}]}, {"message": 11496, "choices": []}]}
   ]
 }
