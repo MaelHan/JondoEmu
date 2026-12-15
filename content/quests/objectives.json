@@ -20984,6 +20984,19 @@
         5559
       ],
       "why": "Native exit name resolves uniquely to the Gelax exit shared by all five boss branches."
+    },
+    {
+      "objective": 14937,
+      "quest": 2073,
+      "kind": "beat",
+      "map": 88080653,
+      "monsters": [
+        4806
+      ],
+      "afterObjectives": [
+        14936
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
     }
   ]
 }

@@ -69917,46 +69917,108 @@
       "_source": "official server packet captures, 2026-11-17 to 11-21"
     },
   {
-      "npc": 297,
-      "map": 0,
-      "opening": 1150,
-      "_source": "official server packet captures, 2026-11-17 to 11-21",
-      "lines": [
-        {
-          "message": 1150,
-          "choices": [
-            { "reply": 818, "next": 1151 },
-            { "reply": 819, "next": 1152 },
-            { "reply": 7804, "next": 7786, "quest": 554, "completes": 3729, "params": [[30, 3729]], "criterion": "Qa=554&Qo=3729" }
-          ]
-        },
-        {
-          "message": 1151,
-          "choices": []
-        },
-        {
-          "message": 1152,
-          "choices": [
-            { "reply": 39104, "next": 32253 }
-          ]
-        },
-        {
-          "message": 32253,
-          "choices": [
-            { "reply": 39103, "next": 32254 }
-          ]
-        },
-        {
-          "message": 32254,
-          "choices": []
-        },
-        {
-          "message": 7786,
-          "choices": []
-        }
-      ],
-      "why": "As the official server says it, with no quest under way. Yokashi (297) in his animal refuge: «Explicarle el problema de las garrapatas de Frigost.» (7804) ticks 3729 and 7786 sends the character to Wogew Lewmitanyo (Dofus pour les noobs, «Gène et tique» (554, «Agarra la garrapata»); the guide's Oshimo/Oshima is the client's Yokashi, 7785)."
-    },
+    "npc": 297,
+    "map": 0,
+    "opening": 1150,
+    "_source": "official server packet captures, 2026-11-17 to 11-21",
+    "lines": [
+      {
+        "message": 1150,
+        "choices": [
+          {
+            "reply": 818,
+            "next": 1151
+          },
+          {
+            "reply": 819,
+            "next": 1152
+          },
+          {
+            "reply": 7804,
+            "next": 7786,
+            "quest": 554,
+            "completes": 3729,
+            "params": [
+              [
+                30,
+                3729
+              ]
+            ],
+            "criterion": "Qa=554&Qo=3729"
+          },
+          {
+            "reply": 43468,
+            "criterion": "PL>189&Qa!2073&Qf!2073&Pm=88084738",
+            "next": 34504
+          }
+        ]
+      },
+      {
+        "message": 1151,
+        "choices": []
+      },
+      {
+        "message": 1152,
+        "choices": [
+          {
+            "reply": 39104,
+            "next": 32253
+          }
+        ]
+      },
+      {
+        "message": 32253,
+        "choices": [
+          {
+            "reply": 39103,
+            "next": 32254
+          }
+        ]
+      },
+      {
+        "message": 32254,
+        "choices": []
+      },
+      {
+        "message": 7786,
+        "choices": []
+      },
+      {
+        "message": 34504,
+        "choices": [
+          {
+            "reply": 43467,
+            "next": 34505
+          }
+        ]
+      },
+      {
+        "message": 34505,
+        "choices": [
+          {
+            "reply": 43466,
+            "next": 34506
+          }
+        ]
+      },
+      {
+        "message": 34506,
+        "choices": [
+          {
+            "reply": 43465,
+            "startsQuest": 2073,
+            "params": [
+              [
+                34,
+                2073
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "why": "As the official server says it, with no quest under way. Yokashi (297) in his animal refuge: «Explicarle el problema de las garrapatas de Frigost.» (7804) ticks 3729 and 7786 sends the character to Wogew Lewmitanyo (Dofus pour les noobs, «Gène et tique» (554, «Agarra la garrapata»); the guide's Oshimo/Oshima is the client's Yokashi, 7785)."
+  },
   {
       "npc": 209,
       "map": 0,
@@ -153751,6 +153813,315 @@
           "message": 55970
         }
       ]
+    },
+    {
+      "npc": 4893,
+      "map": 196215816,
+      "opening": 34507,
+      "lines": [
+        {
+          "message": 34507,
+          "choices": [
+            {
+              "reply": 43472,
+              "quest": 2073,
+              "next": 34508,
+              "afterObjectives": [
+                14930
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34508,
+          "choices": [
+            {
+              "reply": 43471,
+              "quest": 2073,
+              "next": 34509
+            }
+          ]
+        },
+        {
+          "message": 34509,
+          "choices": [
+            {
+              "reply": 43470,
+              "quest": 2073,
+              "next": 34510
+            }
+          ]
+        },
+        {
+          "message": 34510,
+          "choices": [
+            {
+              "reply": 43469,
+              "quest": 2073,
+              "completes": 14931,
+              "params": [
+                [
+                  30,
+                  14931
+                ]
+              ],
+              "afterObjectives": [
+                14930
+              ]
+            }
+          ]
+        }
+      ],
+      "openings": [],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "npc": 4895,
+      "map": 99094025,
+      "opening": 34517,
+      "lines": [
+        {
+          "message": 34517,
+          "choices": [
+            {
+              "reply": 43479,
+              "next": 34518,
+              "quest": 2073,
+              "completes": 14933,
+              "params": [
+                [
+                  30,
+                  14933
+                ]
+              ],
+              "afterObjectives": [
+                14932
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34518,
+          "choices": [
+            {
+              "reply": 43478,
+              "quest": 2073,
+              "next": 34519
+            }
+          ]
+        },
+        {
+          "message": 34519,
+          "choices": [
+            {
+              "reply": 43489,
+              "takes": 351,
+              "takesCount": 10,
+              "next": 34524,
+              "quest": 2073,
+              "completes": 14934,
+              "params": [
+                [
+                  30,
+                  14934
+                ]
+              ],
+              "afterObjectives": [
+                14933
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34524,
+          "choices": [
+            {
+              "reply": 43488,
+              "quest": 2073,
+              "next": 34525
+            }
+          ]
+        },
+        {
+          "message": 34525,
+          "choices": [
+            {
+              "reply": 43487,
+              "quest": 2073,
+              "next": 34526
+            }
+          ]
+        },
+        {
+          "message": 34526,
+          "choices": [
+            {
+              "reply": 43486,
+              "quest": 2073,
+              "next": 34527
+            }
+          ]
+        },
+        {
+          "message": 34527,
+          "choices": [
+            {
+              "reply": 43485,
+              "quest": 2073,
+              "completes": 14935,
+              "params": [
+                [
+                  30,
+                  14935
+                ]
+              ],
+              "afterObjectives": [
+                14934
+              ]
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "quest": 2073,
+          "objective": 14933,
+          "pending": 14934,
+          "message": 34519
+        }
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "npc": 4897,
+      "map": 88080653,
+      "opening": 34529,
+      "lines": [
+        {
+          "message": 34529,
+          "choices": [
+            {
+              "reply": 43492,
+              "next": 34530,
+              "quest": 2073,
+              "completes": 14936,
+              "params": [
+                [
+                  30,
+                  14936
+                ]
+              ],
+              "afterObjectives": [
+                14935
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34530,
+          "choices": [
+            {
+              "reply": 43490,
+              "quest": 2073,
+              "criterion": "Qo>14936&Qo<14937"
+            },
+            {
+              "reply": 43491,
+              "quest": 2073,
+              "criterion": "Qo>14936&Qo<14937"
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "quest": 2073,
+          "objective": 14936,
+          "pending": 14937,
+          "message": 34530
+        }
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "npc": 4896,
+      "map": 88080653,
+      "opening": 34528,
+      "lines": [
+        {
+          "message": 34528,
+          "choices": [
+            {
+              "reply": 43506,
+              "next": 34543,
+              "quest": 2073,
+              "completes": 14938,
+              "params": [
+                [
+                  30,
+                  14938
+                ]
+              ],
+              "afterObjectives": [
+                14937
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34543,
+          "choices": [
+            {
+              "reply": 43505,
+              "quest": 2073,
+              "afterObjectives": [
+                14938
+              ]
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "quest": 2073,
+          "objective": 14938,
+          "message": 34543
+        }
+      ],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
+    },
+    {
+      "npc": 4896,
+      "map": 196215816,
+      "opening": 34544,
+      "lines": [
+        {
+          "message": 34544,
+          "choices": [
+            {
+              "reply": 43513,
+              "next": 34545,
+              "quest": 2073,
+              "completes": 14939,
+              "params": [
+                [
+                  30,
+                  14939
+                ]
+              ],
+              "afterObjectives": [
+                14938
+              ]
+            }
+          ]
+        },
+        {
+          "message": 34545,
+          "choices": []
+        }
+      ],
+      "openings": [],
+      "why": "Question d evolution: native quest catalogue IDs, with NPC reply order and the rescue encounter checked against the public quest guide."
     }
   ]
 }
