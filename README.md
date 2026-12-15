@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `████████░░` **79%** | 115/145 |
+| World Quests | `████████░░` **81%** | 117/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -663,7 +663,7 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **75.9%** | **1500/1976** |
+| **All quests** | **76.0%** | **1502/1976** |
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
@@ -764,6 +764,10 @@ The three completions and all item grants persisted across a restart. The Pandal
 <!-- quest-status:end -->
 
 **World Quests validation (15 December 2026)**
+
+- **2074 — Les animaux fantastiques.** Native client showed both essence drops, the glacial and volcanic trials, ten atelier deposits, the Mage Ax fragment after a tier II fight at Dream III, and the eight-spirit victory. The sanctuary's four-plate route was replayed in the native client with three isolated QA peer sessions. Final rewards were 5,249,999 XP and 87,960 kamas. External prerequisite quests were prepared on the QA character.
+- **2075 — Rencontres d'un soir.** Native start, all three suppliers and the final Nafd dialogue granted 656,249 XP and 10,995 kamas.
+
 
 - **2006** granted 172,311 XP and 3,552 kamas, plus 1 of item 880.
 - **2003** granted 305,121 XP and 5,712 kamas.
