@@ -651,7 +651,7 @@ played through.
 | Brakmar Alignment | `█░░░░░░░░░` **8%** | 10/120 |
 | Eliocalypse | `███░░░░░░░` **30%** | 9/30 |
 | Koalak Mountain | `██████████` **100%** | 7/7 |
-| Osavora | `████░░░░░░` **38%** | 8/21 |
+| Osavora | `█████░░░░░` **48%** | 10/21 |
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
@@ -663,9 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **78.6%** | **1554/1976** |
+| **All quests** | **78.7%** | **1556/1976** |
 
-**Osavora (17 December 2026).** The [client report](https://github.com/MaelHan/JondoEmu/blob/155f5da96f7dba6ec2185bee173bf7cf8c51baee/docs/osavora-quest-validation.md) covers two additional completions, 2529 and 2534. The replay of 2515 does not increase the count.
+**Osavora (17 December 2026).** The [client report](https://github.com/MaelHan/JondoEmu/blob/3d37abdc20ef6a53324525fe297895695f3a183b/docs/osavora-quest-validation.md) covers four additional completions (2526, 2527, 2529 and 2534) and six replays (2515, 2516 and 2520–2523). Each quest counts once.
 
 **17 December 2026.** The fork counts 65 more [World Quests](https://github.com/MaelHan/JondoEmu/blob/000010a2c333613c8225652b96b993b045a25bfc/docs/world-quests-native-validation.md) and 22 more [Ecaflipus quests](https://github.com/MaelHan/JondoEmu/blob/b90cbd7c20ffda6e651885e94032cdc807cf2ea0/docs/ecaflipus-quest-validation.md). The linked reports describe the native client runs and QA limitations. The changes are tracked in [#375](https://github.com/Keka-Bron/JondoEmu/pull/375) and [#382](https://github.com/Keka-Bron/JondoEmu/pull/382).
 
