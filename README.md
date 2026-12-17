@@ -624,7 +624,7 @@ played through.
 | Area | Played | Quests |
 |---|:---|:---:|
 | Frigost Island | `██████████` **100%** | 228/228 |
-| World Quests | `█████░░░░░` **55%** | 80/145 |
+| World Quests | `██████████` **100%** | 145/145 |
 | Sufokia | `██████████` **100%** | 57/57 |
 | Astrub | `██████████` **100%** | 51/51 |
 | Class Temple | `██████████` **100%** | 39/39 |
@@ -658,12 +658,14 @@ played through.
 | Fleaster Island | `███░░░░░░░` **31%** | 5/16 |
 | Evil Forest | `██████████` **100%** | 4/4 |
 | Almanax | `██████████` **100%** | 390/390 |
-| Ecaflipus | `█░░░░░░░░░` **8%** | 2/24 |
+| Ecaflipus | `██████████` **100%** | 24/24 |
 | Events | `█░░░░░░░░░` **8%** | 2/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **74.1%** | **1465/1976** |
+| **All quests** | **78.5%** | **1552/1976** |
+
+**17 December 2026.** The fork counts 65 more [World Quests](https://github.com/MaelHan/JondoEmu/blob/000010a2c333613c8225652b96b993b045a25bfc/docs/world-quests-native-validation.md) and 22 more [Ecaflipus quests](https://github.com/MaelHan/JondoEmu/blob/b90cbd7c20ffda6e651885e94032cdc807cf2ea0/docs/ecaflipus-quest-validation.md). The linked reports describe the native client runs and QA limitations. The changes are tracked in [#375](https://github.com/Keka-Bron/JondoEmu/pull/375) and [#382](https://github.com/Keka-Bron/JondoEmu/pull/382).
 
 **Inferno (608), 13 December 2026.** The isolated native client used a prepared secret key, entered the Obsidiantre cave, received and shed the Lava Residue transformation, won the fight with seven QA support characters, looted the box and returned it to Mamie Rexpress. The handover took one box and 25 Ice Kamas and awarded 2,282,027 XP and one item 27975. Opening the dialogue again paid nothing. The replay used travel shortcuts between areas.
 
