@@ -642,11 +642,11 @@ played through.
 | Ohwymi | `██████████` **100%** | 36/36 |
 | Krosmoz | `██████████` **100%** | 18/18 |
 | Towers of the Brotherhood of the Forgotten | `██████████` **100%** | 18/18 |
-| Archipelago of Vulkania | `██░░░░░░░░` **25%** | 15/60 |
+| Archipelago of Vulkania | `██████████` **100%** | 60/60 |
 | Otomai Island | `██████████` **100%** | 14/14 |
 | Bwork and Goblin Camps | `██████████` **100%** | 12/12 |
 | Bonta Alignment | `█░░░░░░░░░` **10%** | 11/115 |
-| Kwismas | `█░░░░░░░░░` **13%** | 10/79 |
+| Kwismas | `██████████` **100%** | 79/79 |
 | Moon Island | `██████████` **100%** | 10/10 |
 | Brakmar Alignment | `█░░░░░░░░░` **8%** | 10/120 |
 | Eliocalypse | `███░░░░░░░` **30%** | 9/30 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **79.3%** | **1567/1976** |
+| **All quests** | **85.1%** | **1681/1976** |
+
+**Vulkania and Kwismas (20 December 2026).** The fork now counts 45 additional [Vulkania runs](https://github.com/MaelHan/JondoEmu/blob/eee558f4f87f50e504e6b1f81d56672403d70e84/docs/vulkania-quest-validation.md) and 69 additional [Kwismas runs](https://github.com/MaelHan/JondoEmu/blob/b9a33f9abb7372b0dd4d3c425c20a5326763f218/docs/kwismas-quest-validation.md). The reports describe the client checks, rewards and QA assistance. See [#389](https://github.com/Keka-Bron/JondoEmu/pull/389) and [#393](https://github.com/Keka-Bron/JondoEmu/pull/393) for integration status.
 
 **Osavora (17 December 2026).** All 21 quests were played through payout. The total includes 15 new completions and six replays (2515, 2516 and 2520–2523). Each quest counts once. See [PR #385](https://github.com/Keka-Bron/JondoEmu/pull/385), the [client report](https://github.com/MaelHan/JondoEmu/blob/f61f8e776a1dc3ab030f7cbbfa448bf4bb546734/docs/osavora-quest-validation.md) and [reward checkpoints](https://github.com/MaelHan/JondoEmu/blob/f61f8e776a1dc3ab030f7cbbfa448bf4bb546734/docs/osavora-client-checkpoints.csv).
 
