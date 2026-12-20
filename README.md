@@ -655,7 +655,7 @@ played through.
 | Bonta | `██████████` **100%** | 5/5 |
 | Brakmar | `██████████` **100%** | 5/5 |
 | Guided Tutorial | `██████████` **100%** | 5/5 |
-| Fleaster Island | `███░░░░░░░` **31%** | 5/16 |
+| Fleaster Island | `██████████` **100%** | 16/16 |
 | Evil Forest | `██████████` **100%** | 4/4 |
 | Almanax | `██████████` **100%** | 390/390 |
 | Ecaflipus | `██████████` **100%** | 24/24 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **90.3%** | **1785/1976** |
+| **All quests** | **90.9%** | **1796/1976** |
+
+[Fleaster Island](https://github.com/Keka-Bron/JondoEmu/blob/1fb8d9dd2b00c75a6b7241c9e2f49b2d9a2bc4af/docs/qa/pwak-native-validation.md) includes the eleven client completions merged in [#319](https://github.com/Keka-Bron/JondoEmu/pull/319).
 
 [Bonta alignment](https://github.com/MaelHan/JondoEmu/blob/4afc9f89862cfd24c329b2c6eba744299455c3a2/docs/bonta-alignment-quest-validation.md) covers missions 8–9 and 27–100, the fifteen order quests, final rewards and the limits of assisted client testing. See [#396](https://github.com/Keka-Bron/JondoEmu/pull/396) for integration status.
 
