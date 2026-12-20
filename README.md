@@ -645,7 +645,7 @@ played through.
 | Archipelago of Vulkania | `██████████` **100%** | 60/60 |
 | Otomai Island | `██████████` **100%** | 14/14 |
 | Bwork and Goblin Camps | `██████████` **100%** | 12/12 |
-| Bonta Alignment | `█░░░░░░░░░` **10%** | 11/115 |
+| Bonta Alignment | `██████████` **100%** | 115/115 |
 | Kwismas | `██████████` **100%** | 79/79 |
 | Moon Island | `██████████` **100%** | 10/10 |
 | Brakmar Alignment | `█░░░░░░░░░` **8%** | 10/120 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **85.1%** | **1681/1976** |
+| **All quests** | **90.3%** | **1785/1976** |
+
+[Bonta alignment](https://github.com/MaelHan/JondoEmu/blob/4afc9f89862cfd24c329b2c6eba744299455c3a2/docs/bonta-alignment-quest-validation.md) covers missions 8–9 and 27–100, the fifteen order quests, final rewards and the limits of assisted client testing. See [#396](https://github.com/Keka-Bron/JondoEmu/pull/396) for integration status.
 
 **Vulkania and Kwismas (20 December 2026).** The fork now counts 45 additional [Vulkania runs](https://github.com/MaelHan/JondoEmu/blob/eee558f4f87f50e504e6b1f81d56672403d70e84/docs/vulkania-quest-validation.md) and 69 additional [Kwismas runs](https://github.com/MaelHan/JondoEmu/blob/b9a33f9abb7372b0dd4d3c425c20a5326763f218/docs/kwismas-quest-validation.md). The reports describe the client checks, rewards and QA assistance. See [#389](https://github.com/Keka-Bron/JondoEmu/pull/389) and [#393](https://github.com/Keka-Bron/JondoEmu/pull/393) for integration status.
 
