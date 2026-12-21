@@ -648,7 +648,7 @@ played through.
 | Bonta Alignment | `██████████` **100%** | 115/115 |
 | Kwismas | `██████████` **100%** | 79/79 |
 | Moon Island | `██████████` **100%** | 10/10 |
-| Brakmar Alignment | `█░░░░░░░░░` **8%** | 10/120 |
+| Brakmar Alignment | `██████████` **100%** | 120/120 |
 | Eliocalypse | `███░░░░░░░` **30%** | 9/30 |
 | Koalak Mountain | `██████████` **100%** | 7/7 |
 | Osavora | `██████████` **100%** | 21/21 |
@@ -663,7 +663,9 @@ played through.
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **90.9%** | **1796/1976** |
+| **All quests** | **96.5%** | **1906/1976** |
+
+[Brakmar alignment](https://github.com/MaelHan/JondoEmu/blob/9956d95a09364773b1f728d083c2b0fea9de5234/docs/brakmar-alignment-quest-validation.md) covers 120 client completions including the alternate branches and all three orders. The report lists final payments and explains the test assistance used. See [#397](https://github.com/Keka-Bron/JondoEmu/pull/397) for integration status.
 
 [Fleaster Island](https://github.com/Keka-Bron/JondoEmu/blob/1fb8d9dd2b00c75a6b7241c9e2f49b2d9a2bc4af/docs/qa/pwak-native-validation.md) includes the eleven client completions merged in [#319](https://github.com/Keka-Bron/JondoEmu/pull/319).
 
