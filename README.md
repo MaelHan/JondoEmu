@@ -649,7 +649,9 @@ played through.
 | Kwismas | `██████████` **100%** | 79/79 |
 | Moon Island | `██████████` **100%** | 10/10 |
 | Brakmar Alignment | `██████████` **100%** | 120/120 |
-| Eliocalypse | `███░░░░░░░` **30%** | 9/30 |
+| Eliocalypse | `██████████` **100%** | 30/30 |
+| Atoll of the Possessed | `██████████` **100%** | 8/8 |
+| Ravagers’ Nightmare | `██████████` **100%** | 8/8 |
 | Koalak Mountain | `██████████` **100%** | 7/7 |
 | Osavora | `██████████` **100%** | 21/21 |
 | Bonta | `██████████` **100%** | 5/5 |
@@ -659,11 +661,15 @@ played through.
 | Evil Forest | `██████████` **100%** | 4/4 |
 | Almanax | `██████████` **100%** | 390/390 |
 | Ecaflipus | `██████████` **100%** | 24/24 |
-| Events | `█░░░░░░░░░` **8%** | 2/25 |
+| Events | `██████████` **100%** | 25/25 |
 | Nimaltopia | `██████████` **100%** | 7/7 |
 | Archipelago of Scales | `██████████` **100%** | 6/6 |
 | Archipelago of Valonia | `██████████` **100%** | 16/16 validated |
-| **All quests** | **96.5%** | **1906/1976** |
+| **Classic quests** | **100%** | **1966/1966** |
+| Temporis | `░░░░░░░░░░` **0%** | 0/10 |
+| **All quests** | **99.5%** | **1966/1976** |
+
+[60 assisted client runs](https://github.com/MaelHan/JondoEmu/blob/b96b5c8362108033727815682dbff2793dd9d81d/docs/classic-quest-validation.md) complete the tracked classic quest list across Eliocalypse, the Atoll, the Nightmare and Events. The report lists payouts, test assistance and known differences from the official game. [PR #398](https://github.com/Keka-Bron/JondoEmu/pull/398) tracks integration. The ten Temporis quests are counted separately.
 
 [Brakmar alignment](https://github.com/MaelHan/JondoEmu/blob/9956d95a09364773b1f728d083c2b0fea9de5234/docs/brakmar-alignment-quest-validation.md) covers 120 client completions including the alternate branches and all three orders. The report lists final payments and explains the test assistance used. See [#397](https://github.com/Keka-Bron/JondoEmu/pull/397) for integration status.
 
