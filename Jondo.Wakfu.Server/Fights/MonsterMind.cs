@@ -48,34 +48,63 @@ public static class MonsterMind
             return null;
         (Cell, FightSpell)? best = null;
         double score = 0;
-        foreach (FightSpell known in self.Castable.Where(spell => spell.Hurts))
+        foreach (FightSpell known in self.Castable)
         {
+            if (known.Others.Count == 0 && (!Limited(known) || known.PerTarget == 0 && !self.HasLeft(known, self.Cell)))
+                continue;
+            // A group on the caster can strike its neighbours. Its centre stays on
+            // the caster even when the spell requires selecting an enemy in reach.
+            int burst = known.Hurts ? 0 : BurstPower(fight, self, known);
+            if (!known.Hurts && burst <= 0)
+                continue;
             // Only project direct, unconditional hits. For scripted attacks, keep the nearest legal target.
             SpellEffect[] blows = [.. known.Effects.Where(e => e.DamageElement is not null && e.Targets.HasFlag(EffectTargets.InArea)
                 && !e.Waits && e.Criterion.Length == 0 && e.IsAt(known.Level))];
             bool area = blows.Any(e => e.Area != AreaShape.Point);
-            foreach (Fighter enemy in area ? enemies.Append(self) : enemies.AsEnumerable())
+            bool ground = area && (known.OnFreeCellOnly || known.Criterion.Contains("IsTargetCellFree", StringComparison.OrdinalIgnoreCase))
+                && !known.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase)
+                && !known.Others.Any(other => other.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase));
+            IEnumerable<Cell> targets = (area || burst > 0 ? enemies.Append(self) : enemies.AsEnumerable()).Select(enemy => enemy.Cell);
+            if (ground)
+                targets = targets.Concat(fight.Arena.Nearest(self.Cell).Where(fight.IsFree));
+            foreach (Cell cell in targets)
             {
-                var spell = fight.ResolveCast(self, known, enemy.Cell);
-                if (!Limited(spell) || !fight.CanPay(self, spell, enemy.Cell))
+                var spell = fight.ResolveCast(self, known, cell);
+                if (!Limited(spell) || !fight.CanPay(self, spell, cell))
                     continue;
-                if (!fight.InReach(self, spell, self.Cell, enemy.Cell))
+                if (!fight.InReach(self, spell, self.Cell, cell))
                 {
-                    if (enemy != self && spell.MovementCost < self.MovementPoints)
-                        options.Add((enemy.Cell, spell));
+                    if (!ground && cell != self.Cell && spell.MovementCost < self.MovementPoints)
+                        options.Add((cell, spell));
                     continue;
                 }
-                if (!fight.MeetsCondition(self, spell, enemy.Cell))
+                int hits = area ? new SpellRun(fight, spell).NetTargets(self, cell, blows) : 1;
+                if (hits <= 0 || !fight.MeetsCondition(self, spell, cell))
                     continue;
-                int hits = area ? new SpellRun(fight, spell).NetTargets(self, enemy.Cell, blows) : 1;
-                double value = hits * (double)spell.Power / (spell.Cost + 1.0);
+                double value = hits * (double)(spell.Power + burst) / (spell.Cost + 1.0);
                 if (value > score)
-                    (best, score) = ((enemy.Cell, spell), value);
-                if (!area)
+                    (best, score) = ((cell, spell), value);
+                if (!area || ground && hits == enemies.Length && known.Others.Count == 0)
                     break;
             }
         }
         return best;
+    }
+
+    private static int BurstPower(Fight fight, Fighter self, FightSpell spell)
+    {
+        int power = 0;
+        foreach (var group in spell.Effects)
+        {
+            if (group.Action != EffectAction.Group || (group.Targets & ~EffectTargets.EvenHidden) != EffectTargets.Caster
+                || group.Waits || group.Criterion.Length != 0 || !group.IsAt(spell.Level))
+                continue;
+            foreach (var hit in spell.Inside(group))
+                if (hit.DamageElement is not null && hit.Area != AreaShape.Point && hit.Targets.HasFlag(EffectTargets.InArea)
+                    && !hit.Waits && hit.Criterion.Length == 0 && hit.IsAt(spell.Level))
+                    power += new SpellRun(fight, spell).NetTargets(self, self.Cell, [hit]) * FightSpells.PowerOf(hit, spell.Level, spell.Inside);
+        }
+        return power;
     }
 
     private static bool Limited(FightSpell spell) =>

@@ -14,6 +14,59 @@ public sealed class MonsterMindTests
     };
 
     [Fact]
+    public void Drawing_one_blow_does_not_count_every_blow_in_the_pool()
+    {
+        var draw = Does(EffectAction.GroupSomeByLot, Enemy, 1);
+        IEnumerable<SpellEffect> Pool(SpellEffect _) =>
+            [Does(EffectKind.FireDamage, EffectTargets.InArea, 4), Does(EffectKind.FireDamage, EffectTargets.InArea, 8)];
+        int power = FightSpells.PowerOf(draw, 10, Pool);
+        Assert.Equal(6, power);
+        Assert.Equal(0, FightSpells.PowerOf(draw, 10, _ => []));
+        Assert.Equal(12, FightSpells.PowerOf(Does(EffectAction.GroupSomeByLot, Enemy, 3), 10, Pool));
+        var (fight, me, near, _) = Met(Spell(draw) with { Inside = Pool, Cost = 6, Power = power }, (1, 0), (3, 0));
+        MonsterMind.Play(fight, me);
+        Assert.True(near.Health is 96 or 92);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_ground_attack_can_hit_two_enemies_from_an_empty_centre(bool byRule)
+    {
+        var hit = Does(EffectKind.FireDamage, Enemy, 5) with { Area = AreaShape.Circle, AreaSize = [1] };
+        var spell = Shot with { Effects = [hit], Cost = 6, OnFreeCellOnly = byRule, Criterion = byRule ? "" : "IsTargetCellFree()" };
+        var (fight, me, near, far) = Met(spell, (2, 0), (4, 0));
+        MonsterMind.Play(fight, me);
+        Assert.Equal((95, 95, 0), (near.Health, far.Health, me.ActionPoints));
+    }
+
+    [Fact]
+    public void An_illegal_landing_or_an_empty_blast_does_not_spend_points()
+    {
+        var hit = Does(EffectKind.FireDamage, Enemy, 5) with { Area = AreaShape.Circle, AreaSize = [1] };
+        var spell = Shot with { Effects = [hit], MaxRange = 2, OnFreeCellOnly = true, Criterion = "IsFreeCell(\"target\", 1, 0)" };
+        var (fight, me, near, _) = Met(spell, (3, 0), (7, 0));
+        me.MovementPoints = 0;
+        MonsterMind.Play(fight, me);
+        Assert.Equal((100, 6), (near.Health, me.ActionPoints));
+    }
+
+    [Fact]
+    public void A_group_on_the_caster_checks_its_own_neighbours_before_casting()
+    {
+        var group = Does(EffectAction.Group, EffectTargets.Caster);
+        var hit = Does(EffectKind.FireDamage, EffectTargets.InArea | EffectTargets.NotCaster, 5) with { Area = AreaShape.Cross, AreaSize = [1] };
+        var spell = Spell(group) with { MinRange = 1, Cost = 6, Inside = _ => [hit] };
+        var (fight, me, near, far) = Met(spell, (2, 0), (3, 0));
+        me.MovementPoints = 0;
+        MonsterMind.Play(fight, me);
+        Assert.Equal(6, me.ActionPoints);
+        near.Cell = new Cell(1, 0, 0);
+        MonsterMind.Play(fight, me);
+        Assert.Equal((100, 95, 100, 0), (me.Health, near.Health, far.Health, me.ActionPoints));
+    }
+
+    [Fact]
     public void A_free_target_cell_can_have_conditions_on_the_neighbouring_cells()
     {
         var spell = Shot with { OnFreeCellOnly = true, Criterion = "IsTargetCellFree() and IsFreeCell(\"target\", 1, 0)" };
