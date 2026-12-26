@@ -1,0 +1,962 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using Jondo.Wakfu.Protocol;
+using Jondo.Wakfu.Protocol.Messages;
+using Jondo.Wakfu.Protocol.Wire;
+using Jondo.Wakfu.Server;
+using Jondo.Wakfu.Server.Characters;
+using Jondo.Wakfu.Server.Data;
+using Jondo.Wakfu.Server.Fights;
+using Jondo.Wakfu.Server.Quests;
+using Jondo.Wakfu.Server.World;
+
+namespace Jondo.Wakfu.Tests;
+
+internal enum Outcome { Ok, Skipped, Failed }
+
+/// <summary>How a quest has gone.</summary>
+/// <param name="Skipped">The goals the player did not do itself, and why.</param>
+/// <param name="Notes">What it was given so as to go on, and what was taken for so.</param>
+internal sealed record Played(int Quest, Outcome How, IReadOnlyList<string> Skipped, IReadOnlyList<string> Notes, string Failure)
+{
+    public TimeSpan Took { get; init; }
+}
+
+/// <summary>A server for the player, whose accounts are all of the staff and which keeps what it says.</summary>
+internal sealed class StoryServer : IAsyncDisposable
+{
+    private sealed class Anybody : IWakfuAccounts
+    {
+        public LoginAnswer ByPassword(string login, string password, string remoteIp) =>
+            new(LoginCode.Accepted, new WakfuAccount(long.Parse(login), login, login) { Staff = true });
+        public LoginAnswer ByLauncherToken(string token, string remoteIp) => ByPassword(token, "", remoteIp);
+    }
+
+    public StoryServer(string client)
+    {
+        Server = new WakfuServer(new WakfuSettings { Port = 0 }, new Anybody(), Store.Storage, Said.Enqueue, Clock);
+        Server.UseClient(client);
+        Server.Start();
+    }
+
+    public CharacterStore Store { get; } = new();
+    public HandClock Clock { get; } = new();
+    public ConcurrentQueue<string> Said { get; } = new();
+    public WakfuServer Server { get; }
+    public int LastAccount { get; set; }
+
+    public async ValueTask DisposeAsync()
+    {
+        await Server.DisposeAsync();
+        Store.Dispose();
+    }
+}
+
+/// <summary>Plays quests from the first word to the reward, saying to the server what a client would.</summary>
+internal sealed partial class StoryPlayer : IDisposable
+{
+    private const byte Channel = 2, WorldChannel = 3;
+    private const int Archer = 9, Strong = 100_000, LeastLevel = 30, Unbeaten = 40;
+    private static readonly TimeSpan MostTime = TimeSpan.FromSeconds(25);
+    private static readonly ProtocolProfile Profile = ProtocolProfile.For("1.94.3");
+    private static readonly IReadOnlyDictionary<int, string> Names = Profile.ToClient.GroupBy(each => (int)each.Value).ToDictionary(same => same.Key, same => same.First().Key);
+
+    private readonly StoryBook _book;
+    private readonly StoryServer _server;
+    private readonly FakeClient _wire;
+    private readonly WakfuConnection _me;
+    private readonly Quest _quest;
+    private readonly Stopwatch _time = Stopwatch.StartNew();
+    private readonly List<string> _notes = [], _skipped = [], _tried = [];
+    private readonly HashSet<int> _forced = [], _trying = [];
+    private int _pings;
+
+    /// <summary>The dialog that is open; 0 is none.</summary>
+    private int _open;
+
+    private StoryPlayer(StoryBook book, StoryServer server, FakeClient wire, WakfuConnection me, Quest quest) =>
+        (_book, _server, _wire, _me, _quest) = (book, server, wire, me, quest);
+
+    private QuestHandler Quests => _server.Server.Parts.Quests;
+    private QuestLog Log => _me.Quests!;
+    private Place Here => _me.Character!.Place;
+    private bool Finished => Log.Finished.ContainsKey(_quest.Id);
+    private bool Started => Quests.QuestionsOf(_me)!.Has(_quest.Id);
+    private bool Holds(string when) => Quests.QuestionsOf(_me)!.Holds(when);
+
+    public void Dispose() => _wire.Dispose();
+
+    /// <summary>Plays one quest with a character of its own.</summary>
+    public static async Task<Played> PlayAsync(StoryBook book, StoryServer server, int quest)
+    {
+        server.Said.Clear();
+        try
+        {
+            using StoryPlayer player = await EnterAsync(book, server, book.Quests.Quests[quest]);
+            string failure = await player.PlayAsync();
+            await player.LeaveAsync();
+            if (server.Said.FirstOrDefault(line => line.Contains("failed:") || line.Contains("dropped:")) is { } fault)
+                failure = $"the server broke: {fault[..Math.Min(fault.Length, 700)]} {failure}";
+            return new Played(quest, failure.Length > 0 ? Outcome.Failed : player._skipped.Count > 0 ? Outcome.Skipped : Outcome.Ok, player._skipped, [.. player._notes.Distinct()], failure) { Took = player._time.Elapsed };
+        }
+        catch (Exception e)
+        {
+            string[] said = [.. server.Said.Where(line => line.Contains("failed:") || line.Contains("dropped:")).Take(1)];
+            return new Played(quest, Outcome.Failed, [], [], $"the player broke: {e.GetType().Name} {e.Message} {string.Join(' ', (e.StackTrace ?? "").Split('\n').Where(line => line.Contains("Story")).Take(3).Select(line => string.Concat(line.Split("StoryPlayer.").Last().TakeLast(90)).Trim()))} {string.Concat(said)}");
+        }
+    }
+
+    private static async Task<StoryPlayer> EnterAsync(StoryBook book, StoryServer server, Quest quest)
+    {
+        int account = ++server.LastAccount;
+        long id = server.Store.Add(new WakfuCharacter(0, account, $"Belnador{account}", Archer, [1, 2], book.Quiet) { IsNew = false, Nation = 30, Experience = Experience.Of(Math.Max(LeastLevel, quest.Level)) })!.Id;
+        (FakeClient wire, _) = await FakeClient.ArriveAsync(server.Server.Port, account.ToString());
+        await wire.SayAsync("CharacterSelectionRequest", Channel, new WireWriter().Long(id).LongText($"Belnador{account}").ToArray());
+        await wire.WaitForAsync("EnterWorld");
+        await wire.SayAsync("PlayerLanguage", WorldChannel, "en"u8.ToArray());
+        await wire.WaitForAsync("ActorSpawnPhase");
+        await wire.WaitForAsync("ActorSpawnPhase");
+        WakfuConnection me = server.Server.Parts.Population.Everybody().First(each => each.Character?.Id == id);
+        var player = new StoryPlayer(book, server, wire, me, quest);
+        await player.SettleAsync();
+        await player.CommandAsync($".strength {Strong}");
+        return player;
+    }
+
+    private async Task LeaveAsync()
+    {
+        await _wire.SayAsync("LeaveWorldRequest", Channel, []);
+        await PingAsync();
+    }
+
+    private async Task<string> PlayAsync()
+    {
+        if (!await StartAsync())
+            return $"cannot be begun: {Tried()}";
+        await SettleAsync();
+        foreach (int other in Log.Started.Keys.Where(each => each != _quest.Id && !Log.Finished.ContainsKey(each) && _arranged.Contains(each)).ToList())
+            Finish(other);                               // it was only there for this one to begin
+        for (int left = 3 * _quest.Goals.Count + 6; left > 0 && !Finished; left--)
+        {
+            bool moved = false;
+            foreach (QuestGoal goal in _quest.Goals.OrderBy(EndsOthers))
+            {
+                if (Finished || Log.Goals.Contains(goal.Id) || moved && EndsOthers(goal))
+                    continue;
+                if (_time.Elapsed > MostTime)
+                    return $"goal {goal.Id}: takes too long: {Tried()}";
+                _tried.Clear();
+                moved |= await ReachAsync(goal, 0) || Finished;
+            }
+
+            if (!moved && !Finished && !await LookAroundAsync())
+                break;
+        }
+
+        if (!Finished)
+        {
+            QuestGoal[] missing = [.. _quest.Goals.Where(goal => !Log.Goals.Contains(goal.Id))];
+            if (missing.Length == 0)
+                return "all its goals are done but it is not finished";
+            _tried.Clear();
+            await ReachAsync(missing.FirstOrDefault(goal => Holds(goal.When)) ?? missing[0], 0);
+            return Finished ? "" : $"goal {string.Join(',', missing.Select(goal => goal.Id))}: {Tried()}";
+        }
+
+        foreach (QuestReward reward in _quest.Rewards.Where(reward => reward is { Kind: QuestReward.Item, Values.Count: > 0 }))
+            if (_me.Belongings!.Count(reward.Values[0]) == 0)
+                return $"the reward {reward.Values[0]} did not arrive: {string.Join("; ", Heard().TakeLast(2))}";
+        return "";
+    }
+
+    /// <summary>Whether there are goals still to do that cannot be done after this one.</summary>
+    private bool EndsOthers(QuestGoal goal) => _quest.Goals.Any(other => other != goal && !Log.Goals.Contains(other.Id)
+        && System.Text.RegularExpressions.Regex.IsMatch(other.When, $@"(!|not)\s*\(?\s*IsAchievementObjectiveComplete\({goal.Id}\)", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+
+    private string Tried() => string.Join(" | ", _tried.Distinct().TakeLast(6)) + (Heard().TakeLast(3).ToArray() is { Length: > 0 } heard ? $" << {string.Join("; ", heard)}" : "");
+
+    /// <summary>What the server has said that may explain something.</summary>
+    private IEnumerable<string> Heard() => _server.Said.Where(line => !line.Contains("staff:") && !line.Contains("goes into world") && !line.Contains("has loaded") && !line.Contains("travels to")
+        && !line.Contains(" starts quest ") && !line.Contains(" does ") && !line.Contains("finishes quest") && !line.Contains("nobody answers") && !(line.Contains(" attacks ") && line.Contains(" level "))).Select(line => line[..Math.Min(line.Length, 200)]);
+
+    private void Try(string what) => _tried.Add(what);
+
+    // ---- the wire
+
+    private Task SayAsync(string name, WireWriter body) => _wire.SayAsync(name, WorldChannel, body.ToArray());
+
+    /// <summary>Hears all until the server has done everything it was asked for.</summary>
+    /// <returns>Whether something came that asks for an answer.</returns>
+    private async Task<bool> PingAsync()
+    {
+        await SayAsync("ServerPingRequest", new WireWriter().Byte(1).Int(++_pings).Long(0));
+        using var patience = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        bool asks = false;
+        while (await Frames.ReadFromServerAsync(_wire.Stream, patience.Token) is { } heard)
+        {
+            var body = new WireReader(heard.Body);
+            switch (Names.GetValueOrDefault(heard.Opcode))
+            {
+                case "PingResult":
+                    body.Byte();
+                    if (body.Int() == _pings)
+                        return asks;
+                    break;
+                case "EnterWorld":
+                    _open = 0;
+                    await SayAsync("PlayerLanguage", new WireWriter().Raw("en"u8));
+                    asks = true;
+                    break;
+                case "SceneMoment":
+                    body.Bool();
+                    await SayAsync("SceneMomentRequest", new WireWriter().Int(body.Int()));
+                    asks = true;
+                    break;
+                case "DialogOpen" or "DialogStep":
+                    _open = body.Int();
+                    break;
+            }
+        }
+
+        throw new EndOfStreamException("the server hung up");
+    }
+
+    /// <summary>Goes on with whatever has come, scenes and fights and other worlds, until nothing asks for anything.</summary>
+    private async Task SettleAsync()
+    {
+        for (int left = 40; left > 0; left--)
+        {
+            bool asks = await PingAsync();
+            if (_server.Server.Parts.Fights.Of(_me) is { } fight)
+                await FightAsync(fight);
+            else if (!asks)
+                return;
+        }
+    }
+
+    private async Task CommandAsync(string text)
+    {
+        await SayAsync("VicinityChatRequest", new WireWriter().Text(text));
+        await SettleAsync();
+    }
+
+    // ---- moving about
+
+    private Task GoAsync(long world, int x, int y) => Here.World == world && (Here.X, Here.Y) == (x, y) ? Task.CompletedTask : CommandAsync($".goto {world} {x} {y}");
+
+    /// <summary>Goes to a world, wherever in it.</summary>
+    private async Task GoAsync(long world)
+    {
+        if (Here.World == world)
+            await GoAsync(_book.Quiet.World, _book.Quiet.X, _book.Quiet.Y);
+        await CommandAsync($".goto {world}");
+        if (Here.World == _book.Quiet.World && _book.Elements.Of(world).Values.FirstOrDefault() is { } thing)
+            await GoAsync(world, thing.X, thing.Y);      // there is nothing in the middle of some
+    }
+
+    /// <summary>Goes beside a place and walks the last step to it.</summary>
+    private async Task StepAsync(long world, int x, int y, int reach)
+    {
+        Place? wanted = Enumerable.Range(-Math.Min(reach, 6), 2 * Math.Min(reach, 6) + 1).SelectMany(dx => Enumerable.Range(-Math.Min(reach, 6), 2 * Math.Min(reach, 6) + 1).Select(dy => (dx, dy)))
+            .OrderBy(each => Math.Abs(each.dx) + Math.Abs(each.dy)).Select(each => _book.Maps.Nearest(world, x + each.dx, y + each.dy, 0)).FirstOrDefault(each => each is { } cell && StepFrom(cell) is not null)
+            ?? _book.Maps.Nearest(world, x, y, Math.Max(reach, 1));
+        if (wanted is not { } place)
+        {
+            Try($"no ground at {world} {x} {y}");
+            return;
+        }
+
+        await GoAsync(world, place.X, place.Y);
+        if (Here.World != world)
+            return;                                      // something has happened on arriving
+        if (StepFrom(Here) is not { } step)
+        {
+            Try($"no step to take at {Here}");
+            return;
+        }
+
+        Place back = Here;
+        await WalkAsync(back, step);
+        if (Here.World != world || Holding || (Here.X, Here.Y) == (back.X, back.Y))
+            return;
+        await WalkAsync(Here, new Step((byte)((step.Direction + 4) % 8), (sbyte)-step.Rise));
+    }
+
+    /// <summary>Whether something is going on that walking would spoil.</summary>
+    private bool Holding => _open != 0;
+
+    private async Task WalkAsync(Place from, Step step)
+    {
+        var body = new WireWriter().Int(1);
+        new WalkPath(from.X, from.Y, from.Altitude, [step]).Write(body);
+        await SayAsync("WalkRequest", body);
+        await SettleAsync();
+    }
+
+    private Step? StepFrom(Place from)
+    {
+        for (byte way = 1; way < 8; way += 2)
+        {
+            (int dx, int dy) = new Step(way, 0).Way;
+            foreach (Ground ground in _book.Maps.At(from.World, from.X + dx, from.Y + dy))
+                if (ground.Walkable && Math.Abs(ground.Altitude - from.Altitude) <= 2)
+                    return new Step(way, (sbyte)(ground.Altitude - from.Altitude));
+        }
+
+        return null;
+    }
+
+    // ---- talking
+
+    private int IndexOf(Npc npc) => _book.People.Npcs.Index().First(each => ReferenceEquals(each.Item, npc)).Index;
+
+    private async Task<bool> AskAsync(Npc npc, long action)
+    {
+        await GoAsync(npc.World, npc.X, npc.Y);
+        if (Here.World != npc.World)
+        {
+            Try($"cannot stay with {npc.Kind} in {npc.World}: is in {Here.World}");
+            return false;
+        }
+
+        MonsterAction? offer = _book.Monsters.GetValueOrDefault(npc.Kind)?.Actions.Where(each => each.Id == action).Select(each => (MonsterAction?)each).FirstOrDefault();
+        if (offer is null)
+            _notes.Add($"the client offers no talk with {npc.Kind}");
+        else if (!Holds(offer.Value.When, npc) && !await ArrangeAsync(offer.Value.When, false, 2, npc))
+        {
+            Try($"the client offers {action} of {npc.Kind} at {npc.World} only when {offer.Value.When}");
+            return false;
+        }
+
+        _open = 0;
+        await SayAsync("NpcActionRequest", new WireWriter().Long(-1_000_001 - IndexOf(npc)).Long(action));
+        await SettleAsync();
+        Try($"{npc.Kind} at {npc.World} says {_open}");
+        return true;
+    }
+
+    /// <summary>Goes on with the conversation that is open until a reply is said.</summary>
+    private async Task<bool> SayAsync(int reply)
+    {
+        for (int left = 40; left > 0 && _open != 0; left--)
+        {
+            int at = _open;
+            if (WayTo(at, reply) is not { } next)
+            {
+                Try($"dialog {at} does not come to reply {reply}{WhyNot(at, reply)}");
+                return false;
+            }
+
+            _open = 0;
+            if (next == reply && _justBefore is { } ready)
+                ready();
+            await SayAsync("DialogReplyRequest", new WireWriter().Int(at).Int(next));
+            await SettleAsync();
+            if (next == reply)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>What is seen to just before the reply that matters is said.</summary>
+    private Action? _justBefore;
+
+    /// <summary>The reply that goes from a dialog towards another reply by what can be said now.</summary>
+    private int? WayTo(int dialog, int reply)
+    {
+        Dictionary<int, int> first = new() { [dialog] = 0 };
+        Queue<int> left = new([dialog]);
+        while (left.TryDequeue(out int at))
+            foreach (DialogReply each in _book.Dialogs.GetValueOrDefault(at)?.Replies ?? [])
+            {
+                if (!Holds(each.Criterion))
+                    continue;
+                int begins = first[at] == 0 ? each.Id : first[at];
+                if (each.Id == reply)
+                    return begins;
+                if (_book.People.Replies.TryGetValue(each.Id, out int next) && next != 0 && first.TryAdd(next, begins))
+                    left.Enqueue(next);
+            }
+
+        return null;
+    }
+
+    /// <summary>Whether something holds for whoever talks to somebody.</summary>
+    private bool Holds(string when, Npc? to)
+    {
+        PlayerQuestions now = Quests.QuestionsOf(_me)!;
+        return Criterion.Holds(when, (name, given) => Answer(now, to, name, given));
+    }
+
+    private static double Answer(PlayerQuestions now, Npc? to, string name, IReadOnlyList<CriterionValue> given) => to is null ? now.Answer(name, given) : (name, given) switch
+    {
+        ("getinstanceid", _) => to.World,
+        ("getx", [{ Text: "target" }]) => to.X,
+        ("gety", [{ Text: "target" }]) => to.Y,
+        _ => now.Answer(name, given),
+    };
+
+    /// <summary>What has to hold to come from a dialog to a reply, by the way with the fewest things that do not hold.</summary>
+    private IReadOnlyList<string> ConditionsTo(int dialog, int reply, Npc? npc)
+    {
+        Dictionary<int, (int From, DialogReply By)?> before = new() { [dialog] = null };
+        PriorityQueue<int, int> left = new([(dialog, 0)]);
+        int Cost(DialogReply each) => Holds(each.Criterion, npc) ? 0 : Solve(each.Criterion, true, npc) is null ? 100_000 : 1000;
+        while (left.TryDequeue(out int at, out int closed))
+            foreach (var (each, cost) in (_book.Dialogs.GetValueOrDefault(at)?.Replies ?? []).Select(each => (each, Cost(each))).OrderBy(each => each.Item2))
+            {
+                if (each.Id == reply)
+                {
+                    List<string> all = [each.Criterion];
+                    for (int back = at; before[back] is { } way; back = way.From)
+                        all.Add(way.By.Criterion);
+                    return [.. all.Where(condition => condition.Length > 0).Reverse()];
+                }
+
+                if (_book.People.Replies.TryGetValue(each.Id, out int next) && next != 0 && !before.ContainsKey(next))
+                {
+                    before[next] = (at, each);
+                    left.Enqueue(next, closed + 1 + cost);
+                }
+            }
+
+        return [];
+    }
+
+    /// <summary>What is in the way of a reply: a condition somewhere, or that nothing leads to the dialogs that have it.</summary>
+    private string WhyNot(int dialog, int reply)
+    {
+        Dictionary<int, (int From, DialogReply By)?> before = new() { [dialog] = null };
+        Queue<int> left = new([dialog]);
+        while (left.TryDequeue(out int at))
+            foreach (DialogReply each in _book.Dialogs.GetValueOrDefault(at)?.Replies ?? [])
+            {
+                if (each.Id == reply)
+                {
+                    string closed = Holds(each.Criterion) ? "" : each.Criterion;
+                    for (int back = at; before[back] is { } way; back = way.From)
+                        if (!Holds(way.By.Criterion))
+                            closed = $"{way.By.Id}: {way.By.Criterion}";
+                    return $" (closed by {closed})";
+                }
+
+                if (_book.People.Replies.TryGetValue(each.Id, out int next) && next != 0 && before.TryAdd(next, (at, each)))
+                    left.Enqueue(next);
+            }
+
+        return $" (only in {string.Join(',', _book.Holders[reply])})";
+    }
+
+    /// <summary>Finds somebody who comes to a reply and says it.</summary>
+    /// <param name="starting">Whether what others have done before may be arranged for it.</param>
+    private async Task<bool> ReplyAsync(int reply, bool starting, int depth, Func<bool> done)
+    {
+        int[] holders = [.. _book.Holders[reply]];
+        if (holders.Length == 0)
+        {
+            Try($"no dialog has reply {reply}");
+            return false;
+        }
+
+        var ways = _book.People.Npcs.SelectMany(npc => _book.OpeningsOf(npc).Where(each => holders.Any(_book.From(each.Dialog).Contains))
+            .Select(each => (Npc: npc, each.Action, each.Dialog, When: StoryBook.Both(each.When, string.Join(" and ", ConditionsTo(each.Dialog, reply, npc).Distinct().Select(condition => $"({condition})")))))).ToList();
+        foreach (var way in ways.OrderByDescending(way => Holds(way.When, way.Npc)).ThenByDescending(way => way.Npc.World == Here.World).Take(6))
+        {
+            string when = way.When;
+            if (!Holds(when, way.Npc))
+            {
+                await GoAsync(way.Npc.World, way.Npc.X, way.Npc.Y);
+                if (!await ArrangeAsync(when, starting, depth, way.Npc))
+                    Try($"{way.Npc.Kind} says {way.Dialog} only when {when}");
+            }
+
+            if (!await AskAsync(way.Npc, way.Action))
+                continue;
+            if (done())
+                return true;
+            if (_open == 0)
+                Try($"{way.Npc.Kind} at {way.Npc.World} says nothing");
+            else if (await SayAsync(reply) && done())
+                return true;
+        }
+
+        foreach (Route route in _book.Routes.Where(route => route.Leaf.Dialog != 0 && holders.Any(_book.From(route.Leaf.Dialog).Contains)))
+        {
+            string own = string.Join(" and ", ConditionsTo(route.Leaf.Dialog, reply, null).Distinct().Select(condition => $"({condition})"));
+            if (depth < 4 && !Holds(own))
+                await ArrangeAsync(own, starting, depth + 1);
+            if (depth < 4 && await SetOffAsync(route, starting, depth + 1, () => _open != 0 && holders.Any(_book.From(_open).Contains)) && await SayAsync(reply) && done())
+                return true;
+        }
+
+        if (ways.Count == 0)
+            Try($"nobody says what reply {reply} answers: {string.Join(',', holders)}");
+        return done();
+    }
+
+    // ---- things
+
+    private async Task UseAsync(long element)
+    {
+        if (!_book.Where.TryGetValue(element, out var where))
+        {
+            Try($"there is no element {element}");
+            return;
+        }
+
+        await GoAsync(where.World, where.Element.X, where.Element.Y);
+        if (Here.World != where.World)
+        {
+            Try($"cannot stay beside {element} in {where.World}: is in {Here.World}");
+            return;
+        }
+
+        int number = StoryBook.NumberOf(where.Element);
+        if (where.Element.Kind == ElementKind.Teleporter && _book.Teleporters.GetValueOrDefault(number) is { } door)
+        {
+            if (!door.Exits.Any(each => Holds(each.Criterion)) && door.Exits.Count > 0)
+                await ArrangeAsync(door.Exits[0].Criterion, false, 1);
+            TeleporterExit? exit = door.Exits.FirstOrDefault(each => Holds(each.Criterion));
+            if (exit is null)
+                Try($"no way through {element}: {door.Exits.FirstOrDefault()?.Criterion}");
+            else
+                await SayAsync("TeleporterUseRequest", new WireWriter().Long(element).Int(exit.Id).Bool(false).Int(0));
+            await SettleAsync();
+            return;
+        }
+
+        ActivableAction? action = where.Element.Kind == ElementKind.Activable && _book.Activables.GetValueOrDefault(number) is { } thing
+            ? thing.Actions.FirstOrDefault(each => each.Groups.Any(group => Holds(group.When) && (group.Steps.Count == 0 || group.Steps.Any(step => Holds(step.When))))) : null;
+        if (action is { Item: not 0 })
+            await ObtainAsync(action.Item, Math.Max(1, action.Quantity), 3);
+        if (action is { Kamas: > 0 })
+            await CommandAsync($".kamas {action.Kamas}");
+        await SayAsync("ElementActionRequest", new WireWriter().Long(element).Short(action?.Id ?? where.Element.Kind switch
+        {
+            ElementKind.Stool => 6, ElementKind.RiftEntrance => 11, ElementKind.LootChest => 22, ElementKind.PictureBoard => 28, _ => 0,
+        }));
+        await SettleAsync();
+    }
+
+    // ---- what our stories do
+
+    /// <summary>Sets a deed off, having made ready what it asks for.</summary>
+    private async Task<bool> SetOffAsync(Route route, bool starting, int depth, Func<bool> done)
+    {
+        if (!Holds(route.When) && !await ArrangeAsync(route.When, starting, depth))
+            Try($"{route} asks for {route.When}");
+        foreach (var (item, quantity) in route.Takes)
+            await ObtainAsync(item, quantity, depth);
+        if (route.Pays > 0)
+            await CommandAsync($".kamas {route.Pays}");
+        _loses = route.Loses;
+        try
+        {
+            switch (route.What)
+            {
+                case int reply:
+                    return await ReplyAsync(reply, starting, depth, done);
+                case Welcome welcome:
+                    await GoAsync(welcome.World);
+                    break;
+                case Snare { Emote: 0 } snare:
+                    await StepAsync(snare.World, snare.X, snare.Y, snare.Reach);
+                    break;
+                case Snare snare:
+                    await GoAsync(snare.World, snare.X, snare.Y);
+                    await EmoteAsync(snare.Emote);
+                    break;
+                case Touch touch:
+                    await UseAsync(touch.Element);
+                    break;
+                case (Npc npc, long action):
+                    await AskAsync(npc, action);
+                    break;
+                case Feat { What: "fight" } feat:
+                    await HuntAsync(feat.Monsters.Count > 0 ? feat.Monsters : null, feat.World != 0 ? feat.World : _book.Areas[0].World, "a feat");
+                    break;
+                case Feat feat:
+                    if (feat.World != 0)
+                        await CommandAsync($".goto {feat.World}");
+                    _skipped.Add($"generic: a challenge in {feat.World}");
+                    await _server.Server.Parts.Residents.DoneAsync(_me, feat.What);
+                    await SettleAsync();
+                    break;
+            }
+        }
+        finally
+        {
+            _loses = false;
+        }
+
+        if (!done())
+            Try($"{route} did not do it");
+        return done();
+    }
+
+    private async Task EmoteAsync(int emote)
+    {
+        if (!Holds($"HasEmote({emote})"))
+        {
+            await Quests.LearnEmoteAsync(_me, emote);
+            _notes.Add($"emote {emote} was learnt");
+        }
+
+        await SayAsync("EmoteRequest", new WireWriter().Int(emote).Long(0));
+        await SettleAsync();
+    }
+
+    /// <summary>Gets something on it: by what a story gives, or else from the staff.</summary>
+    private async Task ObtainAsync(int item, int quantity, int depth)
+    {
+        if (_me.Belongings!.Count(item) >= quantity)
+            return;
+        if (depth < 3)
+        {
+            foreach (Route route in _book.Routes.Where(route => route.Leaf.Gives.ContainsKey(item)).Where(route => route.When.Length > 0 && Holds(route.When)).Take(4).ToList())
+                if (await SetOffAsync(route, false, depth + 1, () => _me.Belongings!.Count(item) >= quantity))
+                    return;
+            foreach (var (element, _) in _book.ItemThings[item].Where(each => each.When.Contains("Achievement") && Holds(each.When)).Take(3).ToList())
+            {
+                await UseAsync(element.Id);
+                if (_me.Belongings!.Count(item) >= quantity)
+                    return;
+            }
+
+            if (_book.People.Finds.FirstOrDefault(find => find.Item == item && Holds(find.When)) is { } found)
+                for (int left = 4; left > 0; left--)
+                {
+                    if (!await HuntAsync(found.Monsters, 0, $"item {item}"))
+                        break;
+                    if (_me.Belongings!.Count(item) >= quantity)
+                        return;
+                }
+        }
+
+        _notes.Add(_book.Sources.Contains(item) ? $"item {item} from the staff" : $"item {item} HAS NO SOURCE");
+        await CommandAsync($".item {item} {quantity - _me.Belongings.Count(item)}");
+        if (_me.Belongings.Count(item) < quantity)
+            Try($"cannot have {quantity} of item {item}");
+    }
+
+    // ---- beginning
+
+    private async Task<bool> StartAsync()
+    {
+        if (Started)
+            return true;
+        QuestHandler quests = Quests;
+        ILookup<int, int> after = _book.Quests.After;
+        int before = after.Where(each => each.Contains(_quest.Id)).Select(each => each.Key).FirstOrDefault();
+        if (!Holds(_quest.When) && !await ArrangeAsync(_quest.When, true, 0))
+            Try($"it asks for {_quest.When}");
+        await SettleAsync();
+        if (Started)
+            return true;
+
+        foreach (Route route in _book.ToQuest[_quest.Id].OrderByDescending(route => Holds(route.When)).Take(6))
+            if (await SetOffAsync(route, true, 0, () => Started))
+                return true;
+        foreach (int reply in _book.Quests.Content.Starts.Where(each => each.Value == _quest.Id).Select(each => each.Key).Take(6))
+            if (await ReplyAsync(reply, true, 0, () => Started))
+                return true;
+        foreach (Route route in _book.Routes.Where(route => route.Leaf.OneOf == _quest.Category && _quest.Category != 0).Take(6))
+        {
+            _justBefore = () =>
+            {
+                foreach (Quest other in _book.Quests.Quests.Values.Where(each => each.Category == _quest.Category && each != _quest))
+                    (Log.Started[other.Id], Log.Finished[other.Id]) = (1, 1); // so that chance leaves only this one
+            };
+            bool given = await SetOffAsync(route, true, 0, () => Started);
+            _justBefore = null;
+            if (given)
+                return true;
+        }
+
+        foreach (var (element, when) in _book.QuestThings[_quest.Id].Take(4))
+        {
+            if (!Holds(when))
+                await ArrangeAsync(when, true, 0);
+            await UseAsync(element.Id);
+            if (Started)
+                return true;
+        }
+
+        foreach (var (element, when) in _book.Boards[_quest.Category].Take(3))
+        {
+            if (!Holds(when))
+                await ArrangeAsync(when, true, 0);
+            await GoAsync(_book.Where[element.Id].World, element.X, element.Y);
+            await SayAsync("QuestTakeRequest", new WireWriter().Int(_quest.Id).Long(_me.Character!.Id).Bool(true));
+            await SettleAsync();
+            if (Started)
+                return true;
+        }
+
+        const int givesQuest = 18;
+        foreach (Item item in _book.Items.Values.Where(each => each.Actions.Any(action => action.Kind == givesQuest && string.Join(' ', action.Values).Split('[', ']', '"', ' ', ',').Contains(_quest.Id.ToString()))).Take(2))
+        {
+            await ObtainAsync(item.Id, 1, 0);
+            if (_me.Belongings!.Bags.SelectMany(bag => _me.Belongings.In(bag.Uid)).FirstOrDefault(each => each.Kind == item.Id) is { } own)
+                await SayAsync("ItemUseRequest", new WireWriter().Int(item.Actions.First(action => action.Kind == givesQuest).Id).Long(own.Uid));
+            await SettleAsync();
+            if (Started)
+                return true;
+            Try($"item {item.Id} does not give it");
+        }
+
+        if (before != 0 && !_book.Quests.Quests.ContainsKey(before))
+            Try($"it comes after {before}, which the client no longer has");
+        else if (before != 0)
+        {
+            int[] had = [.. Log.Started.Keys];
+            Log.Finished.Remove(before);
+            Log.Started.TryAdd(before, 1);
+            await quests.FinishAsync(_me, _book.Quests.Quests[before]);
+            await SettleAsync();
+            if (Started)
+                return true;
+            Try($"it does not come after {before}{(Log.Started.Keys.Except(had).Where(each => _quest.When.Contains($"({each})")).ToArray() is { Length: > 0 } twins ? $": {string.Join(',', twins)} comes instead, only one of them can be had" : "")}");
+        }
+
+        if (_book.Quests.Around.SelectMany(each => each).Where(each => each.Quest == _quest).Select(each => each.Place).ToArray() is [var place, ..])
+        {
+            await StepAsync(place.World, place.X, place.Y, 10);
+            if (Started)
+                return true;
+            Try($"it does not begin at {place.World} {place.X} {place.Y}");
+        }
+
+        if (_tried.Count == 0)
+            Try("nobody gives it");
+        return false;
+    }
+
+    // ---- goals
+
+    private async Task<bool> ReachAsync(QuestGoal goal, int depth)
+    {
+        bool Done() => Log.Goals.Contains(goal.Id) || Finished;
+        if (Done())
+            return true;
+        if (depth > 3 || !_trying.Add(goal.Id))
+            return false;
+        try
+        {
+            if (!Holds(goal.When) && !await ArrangeAsync(goal.When, false, depth + 1))
+            {
+                Try($"goal {goal.Id} waits for {goal.When}");
+                return false;
+            }
+
+            return Done() || await ReachNowAsync(goal, depth, Done);
+        }
+        finally
+        {
+            _trying.Remove(goal.Id);
+        }
+    }
+
+    private async Task<bool> ReachNowAsync(QuestGoal goal, int depth, Func<bool> done)
+    {
+        GoalContent? how = _book.Quests.Content.Goals.GetValueOrDefault(goal.Id);
+        foreach (var (item, quantity) in how?.Items ?? new Dictionary<int, int>())
+            await ObtainAsync(item, quantity, depth);
+        if (done())
+            return true;
+        foreach (Route route in _book.ToGoal[goal.Id].OrderByDescending(route => Holds(route.When)).Take(8))
+            if (await SetOffAsync(route, false, depth, done))
+                return true;
+        foreach (int reply in _book.Quests.Content.Ends.Where(each => each.Value == goal.Id).Select(each => each.Key).Take(8))
+            if (await ReplyAsync(reply, false, depth, done))
+                return true;
+        foreach (var (element, when) in _book.ByScript[goal.Id].OrderByDescending(each => Holds(each.When)).Take(5))
+        {
+            if (!Holds(when) && !await ArrangeAsync(when, false, depth))
+                Try($"element {element.Id} asks for {when}");
+            await UseAsync(element.Id);
+            if (done())
+                return true;
+            Try($"using {element.Id} did not do it");
+        }
+
+        if (how is not null && await FulfilAsync(goal, how, depth, done))
+            return true;
+        if (goal.Names.Select(name => _book.Quests.Content.Counters.GetValueOrDefault(name)).OfType<CounterContent>().Any())
+            return await SkipAsync(goal, "counted");
+        if (how is null && !_book.ToGoal[goal.Id].Any() && !_book.ByScript[goal.Id].Any() && !_book.Quests.Content.Ends.Values.Contains(goal.Id))
+            Try($"nothing does goal {goal.Id}");
+        return done();
+    }
+
+    private async Task<bool> FulfilAsync(QuestGoal goal, GoalContent how, int depth, Func<bool> done)
+    {
+        foreach (int kind in how.Talk)
+        {
+            (int X, int Y, int Altitude, long World)[] places = [.. goal.Places];
+            Npc[] people = [.. _book.People.Npcs.Where(npc => npc.Kind == kind)];
+            if (people.Length == 0)
+                Try($"there is nobody of kind {kind}");
+            foreach (Npc npc in people.OrderBy(npc => places.Where(place => place.World == npc.World).Select(place => Math.Abs(place.X - npc.X) + Math.Abs(place.Y - npc.Y)).DefaultIfEmpty(100_000).Min()).Take(3))
+            {
+                (long action, string when) = _book.OffersOf(npc).OrderByDescending(offer => Holds(offer.When, npc)).First();
+                if (!Holds(when, npc))
+                {
+                    await GoAsync(npc.World, npc.X, npc.Y);
+                    if (!await ArrangeAsync(when, false, depth, npc))
+                    {
+                        Try($"the client offers nothing to do with {kind} at {npc.World} but when {when}");
+                        continue;
+                    }
+                }
+
+                await AskAsync(npc, action);
+                if (done())
+                    return true;
+                Try($"talking to {kind} at {npc.World} did not do it");
+            }
+        }
+
+        foreach (long element in how.Use.Take(5))
+        {
+            await UseAsync(element);
+            if (done())
+                return true;
+            int times = goal.Wanted is > 0 and var many ? many : how.Times;
+            if (times > 1 && Log.Progress.GetValueOrDefault(goal.Id) > 0)
+            {
+                _notes.Add($"goal {goal.Id}: {element} was used once and once more, the others of the {times} counted");
+                Log.Progress[goal.Id] = times - 1;
+                await UseAsync(element);
+                if (done())
+                    return true;
+            }
+
+            Try($"using {element} did not do it");
+        }
+
+        if (how.Reach > 0)
+            foreach (var place in goal.Places.Take(5))
+            {
+                await StepAsync(place.World, place.X, place.Y, how.Reach);
+                if (done())
+                    return true;
+                Try($"being at {place.World} {place.X} {place.Y} did not do it");
+            }
+
+        if (how.World != 0)
+        {
+            await GoAsync(how.World);
+            if (done())
+                return true;
+            Try($"coming to {how.World} did not do it");
+        }
+
+        if (how.Leave)
+        {
+            await GoAsync(_book.Quiet.World, _book.Quiet.X, _book.Quiet.Y);
+            if (done())
+                return true;
+            Try("leaving did not do it");
+        }
+
+        foreach (int emote in how.Emote.Take(1))
+        {
+            await EmoteAsync(emote);
+            if (done())
+                return true;
+            Try($"emote {emote} did not do it");
+        }
+
+        bool plain = how is { Stasis: 0, Competitive: false, Steles: 0, AtLevel: 0 };
+        if (how.Kill.Count > 0 && plain || how.Dungeon != 0 && plain)
+        {
+            int wanted = goal.Wanted is > 0 and var said ? said : how.Times;
+            for (int left = 4; left > 0 && !done(); left--)
+            {
+                int had = Log.Progress.GetValueOrDefault(goal.Id);
+                if (!await HuntAsync(how.Kill.Count > 0 ? how.Kill : null, goal.Places.FirstOrDefault().World, $"goal {goal.Id}", how.Kill.Count > 0 ? 0 : how.Dungeon) || done())
+                    break;
+                if (Log.Progress.GetValueOrDefault(goal.Id) <= had)
+                {
+                    Try($"beating {string.Join(',', how.Kill.Take(4))} does not count");
+                    break;
+                }
+
+                if (wanted > 6 && Log.Progress[goal.Id] < wanted - 1)
+                {
+                    _notes.Add($"goal {goal.Id}: some of the {wanted} beaten, the others counted");
+                    Log.Progress[goal.Id] = wanted - 1;
+                }
+            }
+
+            if (done())
+                return true;
+        }
+
+        if (how.Quest != 0 && _book.Quests.Quests.GetValueOrDefault(how.Quest) is { } other)
+        {
+            _notes.Add($"quest {other.Id} was taken for done");
+            await EndAsync(other);
+            if (done())
+                return true;
+            Try($"ending quest {other.Id} did not do it");
+        }
+
+        if (how.Collect.Count + how.Make.Count + how.Gather.Count + how.Plant.Count + how.Challenge.Count + how.Merge.Count > 0 || how.Level > 0 || !plain)
+            return await SkipAsync(goal, how.Level > 0 ? "level" : !plain ? "dungeon rules" : how.Challenge.Count > 0 ? "challenge" : "craft");
+        return false;
+    }
+
+    /// <summary>Another quest is taken for done.</summary>
+    private async Task EndAsync(Quest other)
+    {
+        Log.Started.TryAdd(other.Id, 1);
+        Log.Goals.UnionWith(other.Goals.Select(goal => goal.Id));
+        await Quests.FinishAsync(_me, other);
+        await SettleAsync();
+    }
+
+    /// <summary>Has the server count a goal of those that every quest has, which other tests are for.</summary>
+    private async Task<bool> SkipAsync(QuestGoal goal, string why)
+    {
+        if (!_forced.Add(goal.Id))
+            return false;
+        for (int left = Math.Max(goal.Wanted, _book.Quests.Content.Goals.GetValueOrDefault(goal.Id)?.Times ?? 1); left > 0 && !Log.Goals.Contains(goal.Id); left--)
+            await Quests.DoneAsync(_me, [goal.Id]);
+        await SettleAsync();
+        if (Log.Goals.Contains(goal.Id) || Finished)
+        {
+            _skipped.Add($"generic: {goal.Id} {why}");
+            return true;
+        }
+
+        Try($"goal {goal.Id} ({why}) cannot be counted");
+        return false;
+    }
+
+    /// <summary>Does whatever the stories have ready for the quest as it is now, once each.</summary>
+    private async Task<bool> LookAroundAsync()
+    {
+        string[] names = [$"({_quest.Id})", .. _quest.Goals.Select(goal => $"({goal.Id})")];
+        foreach (Route route in _book.Routes.Where(route => route.What is not int && route.When.Length > 0 && names.Any(route.When.Contains)).DistinctBy(route => route.What).ToList())
+        {
+            if (!Holds(route.When) || !_looked.Add(route.What))
+                continue;
+            string before = State();
+            await SetOffAsync(route, false, 1, () => State() != before);
+            if (State() != before)
+            {
+                _notes.Add($"found by looking around: {route}");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private readonly HashSet<object> _looked = [];
+
+    private string State() => $"{Log.Goals.Count} {Log.Finished.Count} {string.Join(',', Log.Variables.Select(each => $"{each.Key}={each.Value}"))}";
+}

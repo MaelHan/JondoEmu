@@ -66,6 +66,7 @@ public sealed class FightSpells(SpellBook book, IReadOnlyDictionary<int, Monster
         {
             CriticalEffects = [.. book.EffectsOf(spell, level, critical: true)],
             Power = effects.Sum(effect => PowerOf(effect, level, Deepest)),
+            Criterion = spell.Breed > 0 ? "" : spell.Criterion,
         };
         made = With(made);
         return Cast(made, spell.Cast) with { Others = [.. spell.OtherCasts.Select(other => (other.Criterion, Cast(made, other.Cast)))] };

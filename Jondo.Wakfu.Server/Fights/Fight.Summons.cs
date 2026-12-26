@@ -10,28 +10,34 @@ public sealed partial class Fight
     private const long SummonIds = 1L << 41;
 
     /// <summary>It plays after who called it, unless the effect says otherwise.</summary>
-    internal Fighter? Summon(Fighter caster, SpellEffect effect, Challenger who, Cell cell, int team, int? facing)
+    internal Fighter? Summon(Fighter caster, SpellEffect effect, Challenger who, Cell cell, int team, int? facing, int after = 1, (int Place, float Main, float Other)? captive = null)
     {
         if (!IsFree(cell))
             return null;
         int slot = _fighters.Count;
         var summon = new Fighter(who with { Id = -(SummonIds | (uint)NextNumber()), Place = who.Place with { X = cell.X, Y = cell.Y, Altitude = cell.Altitude } }, team, cell)
         {
-            Summoner = caster, Direction = facing ?? caster.Direction,
+            Summoner = caster, Direction = facing ?? caster.Direction, Captive = captive?.Place,
         };
         _fighters.Add(summon);
         if (!summon.Has(FightProperty.HasNoTurns))
         {
-            int after = _order.IndexOf(caster);
-            _order.Insert(after + 1, summon);
-            if (after < _turn)
+            int at = _order.IndexOf(caster) + 1;
+            for (int others = after - 1; others > 0 && at < _order.Count; at++)
+                if (_order[at].Alive)
+                    others--;
+            _order.Insert(at, summon);
+            if (at <= _turn)
                 _turn++;
         }
 
         Tell(Of(caster, summon, effect, who.Breed) with
         {
             At = cell,
-            Summon = new SummonSheet(summon.Id, who.Breed, who.Level, summon.MostHealth, summon.Direction, slot, team, caster.Id, who.Properties),
+            Summon = new SummonSheet(summon.Id, who.Breed, who.Level, summon.MostHealth, summon.Direction, slot, team, caster.Id, who.Properties)
+            {
+                Name = who.Name, TurnsAfter = after, Captive = captive,
+            },
         });
         Moved(summon, null);
         return summon;

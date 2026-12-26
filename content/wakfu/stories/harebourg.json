@@ -16,6 +16,7 @@
     {"element": 20088, "deed": {"travel": [602, 1, -1, 0]}, "when": ""}
   ],
   "snares": [
+    {"world": 603, "x": 0, "y": -15, "reach": 8, "when": "IsAchievementRunning(1424) and not IsAchievementObjectiveComplete(2616)", "deed": {"fight": 2646, "won": {"goals": [2616]}}},
     {"world": 602, "x": 6, "y": -75, "reach": 5, "when": "IsAchievementRunning(1492) and not IsAchievementObjectiveComplete(2792)", "deed": {"goals": [2792]}}
   ],
   "goals": {

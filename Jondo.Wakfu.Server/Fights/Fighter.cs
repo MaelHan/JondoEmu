@@ -25,6 +25,9 @@ public sealed record FightSpell(long Uid, int Id, int Level, int Cost, int MinRa
     /// <summary>What it is in place of this while something holds: another cost, another reach. The last one that holds counts.</summary>
     public IReadOnlyList<(string Criterion, FightSpell Cast)> Others { get; init; } = [];
 
+    /// <summary>What has to hold for it to be cast. Those of the breeds do not say it here: their client asks for it by itself.</summary>
+    public string Criterion { get; init; } = "";
+
     /// <summary>What its blow takes away when nothing special happens, for the server to choose by.</summary>
     public int Power { get; init; }
 
@@ -90,6 +93,9 @@ public sealed record Challenger(long Id, int Kind, int Breed, int Level, World.P
     /// <summary>What it can do in a fight, or cannot, whatever happens; by the client's numbers.</summary>
     public IReadOnlyList<int> Properties { get; init; } = [];
 
+    /// <summary>The creatures it can call, for an Osamodas.</summary>
+    public Gobgobs.Gobgob? Gobgob { get; init; }
+
     /// <summary>The player behind it; null when the server plays it.</summary>
     public WakfuConnection? Client { get; init; }
 
@@ -108,6 +114,8 @@ public static class FightProperty
 {
     public const int SkipsTurn = 1, Rooted = 3, KeepsMovement = 4, Stabilized = 11, CannotBeMoved = 56, UsesSummonerMastery = 81,
         DoesNotMove = 88, CannotCast = 95, CannotBeCarried = 70, CannotBeRaised = 66, CannotUseGates = 105;
+
+    public const int CanBeCaptured = 40, CannotBeCaptured = 28;
 
     /// <summary>For stopping those who go away, and for being seen.</summary>
     public const int Invisible = 5, Revealed = 6, CannotLock = 15, WellHidden = 18, SeenThrough = 54, CannotBeLocked = 69;
@@ -131,6 +139,15 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
 
     /// <summary>Who has called it to the fight; null for those who came by themselves.</summary>
     public Fighter? Summoner { get; init; }
+
+    /// <summary>Its place in the Gobgob it was called from; null for the others.</summary>
+    public int? Captive { get; init; }
+
+    /// <summary>The round in which each creature last came back to its Gobgob, by its place.</summary>
+    public Dictionary<int, int> CameBack { get; } = [];
+
+    /// <summary>Whether it has been told to act by itself, or not to; null when nothing says it.</summary>
+    public bool? ActsAlone => Lasting.FindLast(each => each.Effect.Action == EffectAction.PlaysItself) is { } told ? told.Value != 0 : null;
     public bool Ready { get; set; } = who.Client is null;
 
     /// <summary>Its player has gone away and the fight goes on without it.</summary>
@@ -151,7 +168,7 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     private int _mostHealth = who.Health;
 
     public int MostHealth => Math.Max(1, Blow.Round((_mostHealth + Boost(EffectAction.HealthBoost, EffectAction.HealthLower)) * (100 + Boost(EffectAction.HealthShare, 0)) / 100f));
-    public int MostWakfuPoints => Math.Max(0, Who.WakfuPoints + Boost(EffectAction.WakfuPointsBoost, EffectAction.WakfuPointsLower));
+    public int MostWakfuPoints => Math.Max(0, _ownWakfuPoints + Boost(EffectAction.WakfuPointsBoost, EffectAction.WakfuPointsLower));
     public int ActionPoints { get; set; } = who.ActionPoints;
     public int MovementPoints { get; set; } = who.MovementPoints;
     public int WakfuPoints { get; set; } = who.WakfuPoints;
@@ -161,7 +178,7 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     public List<Lasting> Lasting { get; } = [];
 
     /// <summary>What it has of a characteristic now, with all that lasts on it.</summary>
-    public int Stat(FighterStat stat) => Lasting.FindLast(each => EffectAction.Sets(each.Effect.Action) == stat)?.Value ?? Who.Stat(stat)
+    public int Stat(FighterStat stat) => Lasting.FindLast(each => EffectAction.Sets(each.Effect.Action) == stat)?.Value ?? Own(stat)
         + (stat == FighterStat.ElementalMastery && Summoner is { } by && Has(FightProperty.UsesSummonerMastery) ? by.Stat(stat) : 0) + Lasting.Sum(each =>
         each.Copy is { } copy ? copy.Of(stat) : StatChange.Of(each.Effect) is { } change && change.Stat == stat ? change.Sign * each.Value : 0);
 
@@ -171,7 +188,7 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     public int MostActionPoints => Math.Max(0, _ownActionPoints + ActionPointsBoost);
     public int MostMovementPoints => Math.Max(0, _ownMovementPoints + MovementPointsBoost);
 
-    private int _ownActionPoints = who.ActionPoints, _ownMovementPoints = who.MovementPoints;
+    private int _ownActionPoints = who.ActionPoints, _ownMovementPoints = who.MovementPoints, _ownWakfuPoints = who.WakfuPoints;
     private int ActionPointsBoost => Boost(EffectAction.ActionPointsBoost, EffectAction.ActionPointsLower);
     private int MovementPointsBoost => Boost(EffectAction.MovementPointsBoost, EffectAction.MovementPointsLower);
 
@@ -183,6 +200,22 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
         else
             (MovementPoints, _ownMovementPoints) = (amount, everyTurn ? amount - MovementPointsBoost : _ownMovementPoints);
     }
+
+    /// <summary>Leaves it with some wakfu points, and with no room for more when told so.</summary>
+    public void SetWakfuPoints(int amount, bool most)
+    {
+        if (most)
+            _ownWakfuPoints += amount - MostWakfuPoints;
+        WakfuPoints = Math.Clamp(amount, 0, MostWakfuPoints);
+    }
+
+    /// <summary>What it has of its own in place of what it came with.</summary>
+    private readonly Dictionary<FighterStat, int> _own = [];
+
+    private int Own(FighterStat stat) => _own.TryGetValue(stat, out int own) ? own : Who.Stat(stat);
+
+    /// <summary>Has so much of a characteristic from now on; what lasts on it goes on counting.</summary>
+    public void SetStat(FighterStat stat, int amount) => _own[stat] = Own(stat) + amount - Stat(stat);
 
     private int Boost(int more, int less) => Lasting.Sum(each => each.Effect.Action == more ? each.Value : each.Effect.Action == less ? -each.Value : 0);
 

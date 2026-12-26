@@ -7,12 +7,11 @@ internal sealed class HandClock : TimeProvider
     private long _now;
 
     public override long TimestampFrequency => TimeSpan.TicksPerSecond;
-    public override long GetTimestamp() => Interlocked.Read(ref _now);
+    public override long GetTimestamp() => _now;
 
-    // Keep scheduled Saturday battles out of tests that start their own battle.
-    private static readonly DateTimeOffset Start = new(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
-    public override DateTimeOffset GetUtcNow() => Start.AddTicks(GetTimestamp());
-    public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
+    /// <summary>How far its date is from today's.</summary>
+    public TimeSpan Ahead { get; set; }
+    public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + Ahead;
 
     public void Advance(TimeSpan time)
     {

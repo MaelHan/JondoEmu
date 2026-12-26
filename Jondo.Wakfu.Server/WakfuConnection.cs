@@ -45,6 +45,9 @@ public sealed class WakfuConnection(TcpClient client, ProtocolProfile profile)
     /// <summary>The states its character has outside of fights.</summary>
     public System.Collections.Concurrent.ConcurrentDictionary<int, World.WorldState> States { get; } = [];
 
+    /// <summary>Where the last one it has talked to is.</summary>
+    public World.Place TalksTo { get; set; }
+
     /// <summary>The emote it is doing; null when none.</summary>
     public int? Emote { get; set; }
 

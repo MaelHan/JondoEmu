@@ -15,7 +15,7 @@ public sealed class BattleTests : IAsyncLifetime
     private const long World = 504;
 
     private readonly CharacterStore _store = new();
-    private readonly HandClock _clock = new();
+    private readonly HandClock _clock = new() { Ahead = TimeSpan.FromHours(12) - DateTime.Now.TimeOfDay }; // far from the battles of each day, at 21:00
     private WakfuServer _server = null!;
 
     public Task InitializeAsync()

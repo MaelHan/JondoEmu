@@ -12,6 +12,9 @@ namespace Jondo.Wakfu.Server.Fights;
 public sealed class Challengers(
     SpellBook book, FightSpells spells, IReadOnlyDictionary<int, Breed> breeds, ItemEffects items, AbilityBook abilities, IReadOnlyDictionary<int, Monster> monsters)
 {
+    /// <summary>The Gobgob of a character, if its breed has one.</summary>
+    public Func<WakfuCharacter, Gobgobs.Gobgob?> GobgobOf { get; set; } = _ => null;
+
     /// <summary>The family of all the companions.</summary>
     private const int CompanionFamily = 594;
 
@@ -124,6 +127,7 @@ public sealed class Challengers(
             Spells = spells.Of(deck.Active, level),
             Passives = [.. breed.States.Select(each => spells.Being(each.State, each.Level)), .. spells.Of(deck.Passive, level), .. more.Passives.Select(spells.With), .. client?.States.Keys.Select(state => spells.Being(state, 1)) ?? []],
             Weapons = WeaponsOf(builds?.Worn.Select(each => each.Item) ?? []),
+            Gobgob = GobgobOf(character),
             Strength = client?.Strength ?? 100,
             Client = client,
         };

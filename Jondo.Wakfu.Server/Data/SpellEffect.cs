@@ -18,6 +18,9 @@ public enum EffectTargets : long
     OtherAllies = 1L << 7,
     NotCaster = 1L << 8,
     OwnSummon = 1L << 12,
+
+    /// <summary>Those that cannot be aimed at count too; it says nothing of who they are.</summary>
+    EvenHidden = 1L << 13,
     KnockedOut = 1L << 14,
     NotOwnSummon = 1L << 34,
     Monsters = 1L << 41,

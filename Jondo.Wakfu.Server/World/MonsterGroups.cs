@@ -62,6 +62,13 @@ public sealed class MonsterGroups : IAsyncDisposable
     /// <summary>And the territories, with the families that live in them.</summary>
     public Territories? Territories { get; init; }
 
+    /// <summary>Those that somebody at a place could meet, in its own copy of the world.</summary>
+    internal IReadOnlyList<MonsterGroup> With(Place place)
+    {
+        lock (_gate)
+            return [.. _groups.Where(group => !group.Fighting && group.Middle.IsWith(place))];
+    }
+
     /// <summary>The group of a monster somebody wants to attack; null when it is no monster of ours or it is taken.</summary>
     public MonsterGroup? OfActor(long actorId)
     {

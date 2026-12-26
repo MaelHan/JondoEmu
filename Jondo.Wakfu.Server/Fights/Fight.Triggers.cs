@@ -53,7 +53,7 @@ public sealed partial class Fight
     private static bool Meets(SpellEffect effect, int list, Happening what) =>
         effect.Triggers.ElementAtOrDefault(list) is { Count: > 0 } ids && ids.Any(what.Ids.Contains);
 
-    private static bool Concerns(Lasting waiting, Happening what) => waiting.Effect.Listens switch
+    private static bool Concerns(Lasting waiting, Happening what) => what.ToAll || waiting.Effect.Listens switch
     {
         TriggerListener.Caster => what.Caster == waiting.Holder,
         TriggerListener.Anybody => true,

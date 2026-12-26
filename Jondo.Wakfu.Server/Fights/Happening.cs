@@ -20,6 +20,9 @@ internal sealed class Happening(IReadOnlySet<int> ids, Fighter? caster, Fighter?
     public Fighter? Caster { get; } = caster;
     public Fighter? Target { get; set; } = target;
 
+    /// <summary>It happens to the whole fight and not to somebody: all those who wait for it hear of it, once each.</summary>
+    public bool ToAll { get; init; }
+
     /// <summary>Null for an event.</summary>
     public SpellEffect? Effect { get; init; }
     public FightSpell? Spell { get; init; }
@@ -55,6 +58,9 @@ public static class FightEvent
     public const int TurnStart = 1001, TurnEnd = 1002, TurnEnding = 1037;
 
     public const int RoundStart = 1003, AnyTurnStart = 1005, Death = 1010, BeforeCast = 1024, AfterCast = 1025;
+
+    /// <summary>The fight begins, before its first round; somebody has fallen, and somebody will not come back.</summary>
+    public const int FightStart = 1028, KnockedOut = 1013, OutOfPlay = 1012;
 
     private const int FromBehind = 29, Area = 2215, SingleTarget = 2216, Far = 2217, Close = 2218, Indirect = 2268;
 

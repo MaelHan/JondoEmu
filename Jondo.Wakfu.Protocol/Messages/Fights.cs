@@ -468,6 +468,12 @@ public sealed record EffectExecution(int FightId, int Number, int Kind, long Eff
     /// <summary>It stays until it is told to go: without this the client keeps for ever what is not a state.</summary>
     public bool Stays { get; init; }
 
+    /// <summary>How it has ended, for the few effects of which the client asks it.</summary>
+    public int? Outcome { get; init; }
+
+    /// <summary>The outcome of a capture that has gone well.</summary>
+    public const int Captured = 14;
+
     /// <summary>It has been carried out, and there is something to undo.</summary>
     public bool Done { get; init; }
 
@@ -521,7 +527,7 @@ public sealed record EffectExecution(int FightId, int Number, int Kind, long Eff
         else if (Ground is { } ground)                  // looking the way of its caster, and going when the effect does
             effect.Message(8, new ProtoWriter().Number(14, ground.Level).Number(16, -1).Flag(17, false).Number(21, ground.Uid));
         else if (Summon is { } summon)
-            effect.Message(8, new ProtoWriter().Bytes(1, summon.Pack())).Message(12, new ProtoWriter().Number(1, summon.Id));
+            effect.Message(8, new ProtoWriter().Bytes(1, summon.Pack())).Message(12, new ProtoWriter().Number(4, summon.Id));
         else if (Room is { } room)
             effect.Message(8, new ProtoWriter().Number(12, (int)Characteristic.Armor).Number(19, room).Number(25, Value));
         else if (Boost is { } boost)
@@ -535,8 +541,8 @@ public sealed record EffectExecution(int FightId, int Number, int Kind, long Eff
             effect.Message(8, Detailed(new ProtoWriter()));
         if (Origin is { } from)
             effect.Number(9, (int)from.Kind).Number(10, from.Id);
-        if (Stays)                                       // the client is given no date: it is told when it goes
-            effect.Message(11, new ProtoWriter().Flag(1, true).Number(2, -1).Message(3, new ProtoWriter().Number(1, 0).Number(2, -1).Flag(3, false))
+        if (Stays || Outcome is not null)                // the client is given no date: it is told when it goes
+            effect.Message(11, new ProtoWriter().Flag(1, Stays).Number(2, Outcome ?? -1).Message(3, new ProtoWriter().Number(1, 0).Number(2, -1).Flag(3, false))
                 .Number(4, -1).Flag(5, Done));
         return effect.ToArray();
     }
@@ -561,21 +567,38 @@ public sealed record SummonSheet(long Id, int Breed, int Level, int Health, int 
 {
     private const int NotOfItems = -1;
 
-    /// <summary>Its turn is counted from the one of who calls it, and is the next.</summary>
+    /// <summary>Its turn is counted from the one of who calls it.</summary>
     private const int AfterSummoner = 2;
+
+    /// <summary>How many turns after the one of who calls it comes its own.</summary>
+    public int TurnsAfter { get; init; } = 1;
+
+    /// <summary>For a creature of a Gobgob, its place in it and how much it has of what it would, in parts of one: health, masteries and resistances, and the rest.</summary>
+    public (int Place, float Main, float Other)? Captive { get; init; }
+
+    public string Name { get; init; } = "";
 
     public byte[] Pack()
     {
-        WireWriter writer = new WireWriter()
-            .Bool(false)                                     // the server plays it
-            .Short(Breed).Short(0).Int(Health).Long(Id).Short(Level).Byte(Slot) // with the name of its kind
-            .Bool(false).Bool(false)                         // a copy of nobody
-            .Int(Direction).Long(NotOfItems).Bool(false)
-            .Short(Properties.Count);
+        WireWriter writer = new();
+        if (Captive is { } captive)
+        {
+            Body(writer.Float(captive.Main).Float(captive.Other), SummonerId, true);
+            return writer.Byte(captive.Place).Byte(AfterSummoner).Long(SummonerId).Int(TurnsAfter).ToArray();
+        }
+
+        Body(writer.Bool(false), NotOfItems, false);         // who calls it answers for it
+        writer.Short(Properties.Count);
         foreach (int property in Properties)
             writer.Byte(property).Byte(1);               // how many times it has it
-        return writer.Byte(AfterSummoner).Long(SummonerId).Int(1).Byte(Team).ToArray();
+        return writer.Byte(AfterSummoner).Long(SummonerId).Int(TurnsAfter).Byte(Team).ToArray();
     }
+
+    /// <param name="keeper">Whose Gobgob it comes back to.</param>
+    private void Body(WireWriter writer, long keeper, bool fromGobgob) => writer
+        .Short(Breed).Text(Name).Int(Health).Long(Id).Short(Level).Byte(Slot) // without a name, that of its kind
+        .Bool(false).Bool(false)                             // a copy of nobody
+        .Int(Direction).Long(keeper).Bool(fromGobgob);
 }
 
 /// <summary>Something on the ground of a fight, by the number it is known by from then on.</summary>

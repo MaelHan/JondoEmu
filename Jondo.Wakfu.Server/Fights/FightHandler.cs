@@ -123,6 +123,8 @@ public sealed partial class FightHandler(
 
     public bool IsFighting(WakfuConnection client) => _fights.ContainsKey(client);
 
+    internal Fight? Of(WakfuConnection client) => _fights.GetValueOrDefault(client);
+
     /// <summary>Gives up, or is no longer connected.</summary>
     public async Task LeaveAsync(WakfuConnection client)
     {
@@ -160,6 +162,7 @@ public sealed partial class FightHandler(
             return;
         if (_gains.TryRemove(client, out ExperienceGain? gain))
             await client.SendAsync(gain);
+        await Rests(client);
         await HealAsync(client);
     }
 
@@ -259,6 +262,9 @@ public sealed partial class FightHandler(
 
     /// <summary>Some monsters have been beaten, which may have had something for a quest.</summary>
     public Func<WakfuConnection, IReadOnlyList<int>, Task> Found { get; set; } = (_, _) => Task.CompletedTask;
+
+    /// <summary>Somebody is out of a fight, and in the world again.</summary>
+    public Func<WakfuConnection, Task> Rests { get; set; } = _ => Task.CompletedTask;
 
     /// <summary>Somebody has fallen against monsters.</summary>
     public Func<WakfuConnection, Task> Fell { get; set; } = _ => Task.CompletedTask;

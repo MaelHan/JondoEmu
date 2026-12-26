@@ -53,6 +53,8 @@ public sealed class DeviceHandler(QuestHandler quests, ItemHandler items, Travel
             return;
         if (asked.Action is uses or opens or closes or reads && travels.AtHand(client, asked.ElementId) is { } looked && Browsed.TryGetValue(looked.Kind, out var browsed))
             await browsed(client, asked.Action != closes);
+        else if (asked.Action == reads && travels.AtHand(client, asked.ElementId) is { Kind: ElementKind.PictureBoard } board)
+            await quests.UsedAsync(client, board.Id);    // its client shows what is on it by itself
         else if (travels.AtHand(client, asked.ElementId) is { } machine && await Machines(client, machine, asked.Action))
             await quests.UsedAsync(client, machine.Id);
         else if (travels.AtHand(client, asked.ElementId) is { Kind: ElementKind.Activable } element && ActionsOf(element) is { } actions)

@@ -64,5 +64,8 @@ public enum FighterStat
     OuginakResource = 117,
     ArmorGiven = 120,
     ArmorReceived = 121,
+
+    /// <summary>Turns more, or less, that a creature of the Gobgob takes to be ready again.</summary>
+    GobgobRecharge = 122,
     StasisPoints = 123,
 }

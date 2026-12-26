@@ -20,7 +20,7 @@ public static class EffectAction
     public const int ArmorGain = 1010, ArmorLoss = 1011, ArmorGift = 1013;
 
     /// <summary>So much of it and no more, and with their second number the most there can be of it too.</summary>
-    public const int SetHealth = 16, SetActionPoints = 950, SetMovementPoints = 951;
+    public const int SetHealth = 16, SetActionPoints = 950, SetMovementPoints = 951, SetWakfuPoints = 952;
 
     /// <summary>Room for more, for as long as it lasts; it may bring as much with it.</summary>
     public const int HealthBoost = 20, HealthLower = 21, WakfuPointsBoost = 191, WakfuPointsLower = 192;
@@ -28,7 +28,7 @@ public static class EffectAction
     /// <summary>Its health stops there, whatever hits it.</summary>
     public const int LeastHealth = 877;
 
-    public const int SetAirMastery = 560, SetEarthMastery = 561, SetWaterMastery = 562, SetFireMastery = 563;
+    public const int SetAirMastery = 560, SetEarthMastery = 561, SetWaterMastery = 562, SetFireMastery = 563, SetElementalMastery = 566;
 
     public const int Kill = 28, Turn = 303, GoAway = 331, TeleportTarget = 340;
 
@@ -45,6 +45,12 @@ public static class EffectAction
     public const int ChangeValue = 430, ChangeBonus = 1093;
 
     public const int Summon = 307, SendAway = 332;
+
+    /// <summary>The Gobgob: takes in a beaten monster, calls the chosen one and has it back.</summary>
+    public const int Capture = 320, SummonCaptive = 324, BackToGobgob = 859;
+
+    /// <summary>The target has from then on as much of a characteristic as the caster has now, or a share of it.</summary>
+    public const int CopyOnce = 1001;
 
     /// <summary>Brings back somebody knocked out, with a share of its health or the least of it.</summary>
     public const int Raise = 196;
@@ -142,6 +148,7 @@ public static class EffectAction
         SetWaterMastery => FighterStat.FireMastery + 1,
         SetEarthMastery => FighterStat.FireMastery + 2,
         SetAirMastery => FighterStat.FireMastery + 3,
+        SetElementalMastery => FighterStat.ElementalMastery,
         _ => null,
     };
 
@@ -164,7 +171,7 @@ public static class EffectAction
     /// <summary>Whether it goes by cells, with somebody on them or not; a group says it in its third number.</summary>
     public static bool IsOnCells(SpellEffect effect) => effect.Action switch
     {
-        TeleportCaster or Approach or GoAway or GroupOnCells or NothingOnCell or LeaveOnGround or LeaveThing or Throw or Summon
+        TeleportCaster or Approach or GoAway or GroupOnCells or NothingOnCell or LeaveOnGround or LeaveThing or Throw or Summon or SummonCaptive
             or ClearKindOnGround or ClearCell or GroupInSymmetry => true,
         GroupSomeByLot => effect.Values.Count > 1 && effect.Values[1].Rounded(1) == 0,
         CastSpell => effect.Values.Count > 1 && effect.Values[1].Rounded(1) == 1,
