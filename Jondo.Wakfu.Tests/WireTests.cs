@@ -19,6 +19,18 @@ public sealed class WireTests
         await Assert.ThrowsAsync<EndOfStreamException>(() => Frames.ReadFromClientAsync(new MemoryStream(up[..^1])));
     }
 
+    /// <summary>The panel of the ecosystem has three places for what grows, and breaks with one more.</summary>
+    [Fact]
+    public void Of_what_grows_only_trees_crops_and_plants_are_told()
+    {
+        WireWriter writer = new();
+        new Ecosystem(9, new Dictionary<int, int> { [81] = 5 }, new Dictionary<int, int> { [10] = 4, [7] = 3, [1] = 2, [2] = 1 }).Write(writer);
+        WireReader told = new(writer.ToArray());
+        Assert.Equal((9, 12, 1, 81, 5), (told.Int(), told.Int(), told.Int(), told.Int(), told.Int()));
+        Assert.Equal((28, 3), (told.Int(), told.Int()));
+        Assert.Equal([1, 2, 2, 1, 10, 4], Enumerable.Range(0, 6).Select(_ => told.Int()));
+    }
+
     [Fact]
     public void Parts_come_back_as_they_went()
     {
