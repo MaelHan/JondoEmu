@@ -107,16 +107,17 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
 
     private IEnumerable<Fighter> TargetsOf(SpellEffect effect, Scene scene)
     {
-        if (effect.Targets == EffectTargets.Anybody && scene.Target is { } given)
+        EffectTargets who = effect.Targets & ~EffectTargets.EvenHidden;
+        if (who == EffectTargets.Anybody && scene.Target is { } given)
             return CanGo(effect, scene, given) ? [given] : [];
-        HashSet<(int, int)>? area = effect.Targets != EffectTargets.Anybody && !effect.Targets.HasFlag(EffectTargets.InArea)
+        HashSet<(int, int)>? area = who != EffectTargets.Anybody && !who.HasFlag(EffectTargets.InArea)
             ? null                                       // such as the caster: wherever it is
             : [.. AreaOf(effect, scene)];
         IEnumerable<Fighter> all = fight.Fighters.Concat(fight.Zones
             .Where(zone => zone.Row.IsTarget || (effect.Targets & (EffectTargets.AreasToo | EffectTargets.EffectArea)) != 0
                 || (zone.Body == scene.Target && effect.Targets == EffectTargets.InArea)) // a group within another that went to it
             .Select(zone => zone.Body));
-        bool asksForFallen = effect.Action == EffectAction.Raise || effect.Targets.HasFlag(EffectTargets.KnockedOut) || effect.Criterion.Contains("IsOffPlay", StringComparison.OrdinalIgnoreCase);
+        bool asksForFallen = effect.Action is EffectAction.Raise or EffectAction.Capture || effect.Targets.HasFlag(EffectTargets.KnockedOut) || effect.Criterion.Contains("IsOffPlay", StringComparison.OrdinalIgnoreCase);
         return all.Where(fighter => (fighter.Alive || asksForFallen) && fighter.CarriedBy is null && Fits(effect.Targets, fighter, scene)
             && (area is null || area.Contains((fighter.Cell.X, fighter.Cell.Y))) && CanGo(effect, scene, fighter));
     }
@@ -183,6 +184,8 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
                     cell => Children(effect, scene with { Cell = cell, Target = fight.StandingAt(cell) }, deep));
             case EffectAction.Summon:
                 return new Outcome(Summon(effect, scene));
+            case EffectAction.SummonCaptive:
+                return new Outcome(fight.SummonCaptive(scene.Caster, effect, spell.SummonOf, scene.Cell, ValueOf(effect, 0, scene.Level) ?? 100, ValueOf(effect, 1, scene.Level) ?? 100, ValueOf(effect, 3, scene.Level) ?? 1));
             case EffectAction.Throw:
                 fight.Throw(scene.Caster, scene.Cell, AreaOf(effect, scene).Select(at => fight.Arena.At(at.X, at.Y)).OfType<Cell>(), effect, ValueOf(effect, 0, scene.Level) == 1);
                 break;
@@ -264,7 +267,7 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
     /// </summary>
     private Outcome OnTarget(SpellEffect effect, Scene scene, Fighter target, int deep)
     {
-        if (!target.Alive && !EffectAction.Gathers(effect.Action) && effect.Action != EffectAction.Raise) // a group may have something to do because of a death
+        if (!target.Alive && !EffectAction.Gathers(effect.Action) && effect.Action is not (EffectAction.Raise or EffectAction.Capture)) // a group may have something to do because of a death
             return default;
         if (target.Who.Kind == ActorKind.Ground && !EffectAction.IsForAreas(effect.Action))
             return default;
@@ -325,6 +328,7 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
         EffectAction.SetHealth => FighterStat.Health,
         EffectAction.SetActionPoints => FighterStat.ActionPoints,
         EffectAction.SetMovementPoints => FighterStat.MovementPoints,
+        EffectAction.SetWakfuPoints => FighterStat.WakfuPoints,
         _ => EffectAction.Sets(action),
     };
 
@@ -447,6 +451,21 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
                 bool everyTurn = ValueOf(effect, 1, scene.Level) == 1;
                 target.SetPoints(effect.Action == EffectAction.SetActionPoints, Math.Max(0, amount), everyTurn);
                 return fight.ShowSet(caster, target, effect, amount, everyTurn);
+            case EffectAction.SetWakfuPoints:
+                bool room = ValueOf(effect, 1, scene.Level) == 1;
+                target.SetWakfuPoints(Math.Max(0, amount), room);
+                return fight.ShowSet(caster, target, effect, amount, room);
+            case EffectAction.CopyOnce:
+                return fight.CopyOnce(caster, target, effect, (FighterStat)amount, ValueOf(effect, 1, scene.Level) ?? 100);
+            case EffectAction.Capture:
+                fight.Capture(caster, target, effect);
+                return 0;
+            case EffectAction.BackToGobgob:
+                fight.GoBack(caster, target, effect);
+                return 0;
+            case var _ when turns == 0 && !effect.EndsWithTurn && EffectAction.Sets(effect.Action) is { } set:
+                target.SetStat(set, amount);
+                return fight.Show(caster, target, effect, amount);
             case EffectAction.ChangeBonus when scene.Cause is { } cause:
                 cause.Bonus += amount;
                 return 0;
@@ -635,7 +654,7 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
         bool gathers = EffectAction.Gathers(group.Action);
         (int most, bool onlyDone) = gathers ? (Says(0, 0), Says(1, 0) == 1) : (0, false);
         if (gathers && Says(5, 0) is 1 or 2 && scene.Target is { } turned)
-            scene = scene with { Caster = turned, Target = Says(5, 0) == 2 ? scene.Caster : turned };
+            scene = Says(5, 0) == 2 ? scene with { Caster = turned, Target = scene.Caster, Cell = scene.Caster.Cell } : scene with { Caster = turned };
         IEnumerable<SpellEffect> children = Within(group, scene.Level);
         bool byLot = gathers && Says(3, 0) == 1;
         if (byLot)

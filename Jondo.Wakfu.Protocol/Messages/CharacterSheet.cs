@@ -36,6 +36,9 @@ public sealed record CharacterSheet(long Id, long OwnerId, string Name, int Bree
     public PetSheet? Mount { get; init; }
     public bool Rides { get; init; }
 
+    /// <summary>The creatures of an Osamodas; null for the other breeds.</summary>
+    public GobgobSheet? Gobgob { get; init; }
+
     private const int BaseHealth = 50;
     private const int HealthPerLevel = 10;
 
@@ -91,7 +94,9 @@ public sealed record CharacterSheet(long Id, long OwnerId, string Name, int Bree
         foreach (BagSheet each in Bags)
             each.Write(writer);
         writer.Short(0);                                 // items about to be lost
-        writer.Bool(false).Bool(false);                  // what only two breeds have
+        writer.Bool(Gobgob is not null);
+        Gobgob?.Write(writer);
+        writer.Bool(false);                              // what only another breed has
         writer.Bool(false).Bool(false);                  // running effects, in a fight and out of it
         if (HavenBag is { } bag)
             bag.Write(writer);

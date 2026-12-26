@@ -27,6 +27,34 @@ public sealed partial class Fight
         return value;
     }
 
+    /// <summary>Leaves somebody with as much of something as another one has, or a share of it, and room for as much.</summary>
+    internal int CopyOnce(Fighter caster, Fighter target, SpellEffect effect, FighterStat stat, int share)
+    {
+        int Share(int amount) => Blow.Round(amount * share / 100f);
+        (int now, int most) = caster.Gauge(stat);
+        (now, most) = (Share(now), stat is FighterStat.Health or FighterStat.WakfuPoints ? Share(most) : int.MaxValue);
+        switch (stat)
+        {
+            case FighterStat.Health:
+                target.SetHealth(most, most: true);
+                target.SetHealth(now, most: false);
+                break;
+            case FighterStat.WakfuPoints:
+                target.SetWakfuPoints(most, most: true);
+                target.SetWakfuPoints(now, most: false);
+                break;
+            case FighterStat.ActionPoints or FighterStat.MovementPoints:
+                target.SetPoints(stat == FighterStat.ActionPoints, now, everyTurn: true);
+                break;
+            default:
+                target.SetStat(stat, now);
+                break;
+        }
+
+        Tell(Of(caster, target, effect, now) with { Detail = [(10, most), (12, (int)stat)] });
+        return now;
+    }
+
     /// <summary>Whether the last blow was blocked.</summary>
     internal bool Blocked { get; private set; }
 
@@ -56,6 +84,11 @@ public sealed partial class Fight
         _fallen.Add(dead);
         Tell(new FighterDeath(Id, NextNumber(), dead.Id) { CanBeRaised = CanBeRaised(dead) });
         Raise(FightEvent.Death, killer, dead);
+        Raise(FightEvent.KnockedOut, killer, dead);
+        if (!CanBeRaised(dead))
+            Raise(FightEvent.OutOfPlay, killer, dead);
+        if (dead is { Captive: { } place, Summoner: { } master })
+            master.CameBack[place] = _round;
         PutDown(dead);
         PutDown(dead.CarriedBy);
         foreach (Lasting aura in dead.Lasting.Where(each => each.Zone?.Carrier == dead).ToList())

@@ -318,8 +318,13 @@ public sealed partial class Fight
         if (Mine(client) is { } fighter
             && fighter.Castable.FirstOrDefault(spell => spell.Uid == spellUid) is { } spell
             && Arena.At(target.X, target.Y) is { } cell && Cast(fighter, spell, cell))
+        {
+            if (Current is { Alive: false })             // some give themselves up for others
+                EndTurn();
             return;
-        Log($"fight {Id}: spell {spellUid} at {target.X},{target.Y} is not cast");
+        }
+
+        Log($"fight {Id}: spell {spellUid} at {target.X},{target.Y} is not cast: {WhyNot(Mine(client), spellUid, target)}");
     });
 
     public Task UseItemAsync(WakfuConnection client, long uid, Cell target) => DoAsync(() =>
@@ -372,7 +377,7 @@ public sealed partial class Fight
             Tell(new FightEnd(Id, NextNumber(), [.. _fighters.Where(each => !all.Contains(each) && each.Alive && each.Summoner is null).Select(each => each.Id)], [.. all.Select(each => each.Id)]), only: client);
             if (_phase == FightPhase.Placement && _fighters.All(each => each.Ready))
                 Begin();
-            else if (Current is { } now && all.Contains(now))
+            else if (Current is { Alive: false })
                 EndTurn();
         });
         return gone;
@@ -418,7 +423,23 @@ public sealed partial class Fight
     public bool CanCast(Fighter fighter, FightSpell spell, Cell from, Cell target) =>
         (Reaches(fighter, spell, from, target) || ExitGate(fighter, spell, from, target) is not null) && (!spell.OnFreeCellOnly || IsFree(target)) && fighter.ActionPoints >= spell.Cost
             && fighter.MovementPoints >= spell.MovementCost && fighter.WakfuPoints >= spell.WakfuCost
-            && fighter.HasLeft(spell, target);
+            && fighter.HasLeft(spell, target)
+            && (spell.Criterion.Length == 0 || from != fighter.Cell || Holds(fighter, spell, target));
+
+    /// <summary>What a refused spell lacked, for the log.</summary>
+    private string WhyNot(Fighter? fighter, long spellUid, Cell target) =>
+        fighter is null ? "it is not its turn"
+        : fighter.Castable.FirstOrDefault(each => each.Uid == spellUid) is not { } spell ? "not one of its spells"
+        : !Reaches(fighter, spell, fighter.Cell, target) ? $"out of reach{(Sees(fighter.Cell, target) ? "" : " or of sight")}"
+        : spell.OnFreeCellOnly && !IsFree(target) ? "the cell is taken"
+        : !fighter.HasLeft(spell, target) ? "cast enough already"
+        : spell.Criterion.Length > 0 && !Holds(fighter, spell, target) ? "its condition does not hold"
+        : "not enough points";
+
+    /// <summary>Whether what a spell asks to be cast holds, for whoever is on the cell or for something left there.</summary>
+    private bool Holds(Fighter fighter, FightSpell spell, Cell target) =>
+        _zones.Where(zone => zone.Cell == target).Select(zone => zone.Body).Prepend(StandingAt(target))
+            .Any(each => Criterion.Holds(spell.Criterion, new FightQuestions(this, fighter, each, target, spell, spell.Level).Answer));
 
     private bool Reaches(Fighter fighter, FightSpell spell, Cell from, Cell target)
     {
@@ -479,7 +500,7 @@ public sealed partial class Fight
         return now;
     }
 
-    private Fighter? Mine(WakfuConnection client) => Current is { } fighter && fighter.Who.Client == client ? fighter : null;
+    private Fighter? Mine(WakfuConnection client) => Current is { } fighter && PlayerOf(fighter) == client ? fighter : null;
 
     private void Begin()
     {
@@ -495,6 +516,7 @@ public sealed partial class Fight
         if (_puzzle is { Mark: > 0 } && _fighters[0].Who.Passives is [.., var game] && game.AreaOf(_puzzle.Mark) is { } mark)
             foreach (IReadOnlyList<int> cell in _puzzle.Targets.Concat(_puzzle.Fetch))
                 Leave(new SpellRun(this, game), Puzzle.Marking, mark, _fighters[0], Puzzle.At(cell), 1, 0, null, null);
+        Raise(new Happening(new HashSet<int> { FightEvent.FightStart }, null, null) { ToAll = true }, Moment.Event);
         NewRound();
         NextTurn();
     }
@@ -568,13 +590,13 @@ public sealed partial class Fight
                 continue;
             }
 
-            if (fighter.Who.Client is not null)
+            if (PlayerOf(fighter) is not null)
             {
                 AfterAsync(OneTurn + Slack, EndTurn);
                 return;
             }
 
-            if (!fighter.Has(FightProperty.SkipsTurn) && fighter.Lasting.FindLast(each => each.Effect.Action == EffectAction.PlaysItself)?.Value != 0)
+            if (!fighter.Has(FightProperty.SkipsTurn) && fighter.ActsAlone != false)
                 MonsterMind.Play(this, fighter);
             if (_phase != FightPhase.Going)
                 return;

@@ -38,11 +38,16 @@ internal sealed class FightQuestions(
                 && (name != "hasstatefromlevel" || state.Level >= second)),
             "getstatelevel" => who?.InState((int)first)?.Level ?? 0,
             "getstatecountinrange" or "getownteamstatecountinrange" => Near(who, first).Count(each =>
-                each.InState((int)second) is not null && (name[3] != 'o' || each.Team == who!.Team)),
+                each.InState((int)second) is { } state && (given.Count(one => one.Text is not null) < 2 || state.Caster == caster) && (name[3] != 'o' || each.Team == who!.Team)),
             "haseffectwithspecificid" => Yes(who?.Lasting.Exists(each => each.Effect.Id == (int)first) == true),
             "haseffectwithactionid" => Yes(who?.Lasting.Exists(each => each.Effect.Action == (int)first) == true),
             "hasfightproperty" => Yes(who?.Has((int)first) == true),
-            "isspellindeck" => Yes(caster.Who.Spells.Concat(caster.Who.Passives).Any(each => each.Id == (int)first)),
+            "isspellindeck" => Yes(Deck(given).Who is var owner && owner.Spells.Concat(owner.Passives).Any(each => each.Id == (int)first)),
+            "getspaceinsymbiot" => caster.Who.Gobgob?.Room ?? -1,
+            "hasbreedinsymbiot" => Yes(caster.Who.Gobgob?.Has((int)first) == true),
+            "isselectedcreatureavailable" => Yes(caster.Who.Gobgob is { } gobgob && fight.IsReady(caster, gobgob.At(gobgob.Chosen))),
+            "hasavailablecreatureinsymbiot" => Yes(caster.Who.Gobgob?.Creatures.Any(each => fight.IsReady(caster, each)) == true),
+            "issummonedfromsymbiot" => Yes(who?.Captive is not null),
             "getactivespellid" => fight.Casting?.Id ?? 0,
             "isbreedid" => Yes(who?.Who.Breed == (int)first),
             "getfightcurrenttableturn" => fight.Round,
@@ -113,7 +118,8 @@ internal sealed class FightQuestions(
             "getfightmodel" => (int)fight.Kind,
             "isinfight" => 1,
             "ispvp" => Yes(fight.Kind != FightKind.Monsters),
-            "getmonstersinfight" => fight.Fighters.Count(each => each.Alive && each.Who.Kind == ActorKind.Monster && each.Summoner is null),
+            "getmonstersinfight" => fight.Fighters.Count(each => each.Alive && each.Who.Kind == ActorKind.Monster && (given.Count == 0 ? each.Summoner is null
+                : (first < 0 || fight.NumberOf(each.Team) == (int)first) && (given.Count == 1 || each.Who.Breed == (int)second))), // of one side, or of any below zero, and of one kind
             "getalliescount" => who is null ? 0 : fight.Fighters.Count(each => each.Alive && each.Team == who.Team), // itself too
             "getenemieshumancountinrange" => Near(who, first).Count(each => each.Team != who!.Team && each.Who.IsPlayer),
             "issex" => Yes((who ?? caster).Who is { Kind: ActorKind.Player } person && person.Female == given.Any(each => each.Text == "female")),
@@ -124,7 +130,7 @@ internal sealed class FightQuestions(
             "getspelllevel" => (who ?? caster).Who.Spells.Concat((who ?? caster).Who.Passives).FirstOrDefault(each => each.Id == (int)first)?.Level ?? 0,
             "nbareaswithbaseid" => fight.Zones.Count(each => each.Row.Id == (int)first),
             "nballareas" => fight.Zones.Count,
-            "iscontrolledbyai" => Yes(who is null || who.Who.Client is null || who.Lasting.Exists(each => each.Effect.Action == EffectAction.PlaysItself)),
+            "iscontrolledbyai" => Yes(who is null || (who.ActsAlone ?? who.Who.Client is null)),
             "getstatemaxlevelcountinrange" => Near(who, second < 0 ? -1 : second).Select(each => each.InState((int)Number(given, 2))?.Level ?? 0).DefaultIfEmpty(0).Max(),
             "getfightersmaxlevel" => Players().DefaultIfEmpty(0).Max(),
             "getfightersminlevel" => Players().DefaultIfEmpty(0).Min(),
@@ -156,6 +162,15 @@ internal sealed class FightQuestions(
 
         return target;
     }
+
+    /// <summary>Whose spells are asked for: those of who casts, of the target or of the player behind one of them.</summary>
+    private Fighter Deck(IReadOnlyList<CriterionValue> given) => given.Select(each => each.Text).FirstOrDefault(text => text is not null) switch
+    {
+        "castercontroller" => Player(caster),
+        "target" when target is not null => target,
+        "targetcontroller" when target is not null => Player(target),
+        _ => caster,
+    };
 
     /// <summary>The names the conditions give to the breeds.</summary>
     private static readonly IReadOnlyDictionary<string, int> Breeds = new Dictionary<string, int>
