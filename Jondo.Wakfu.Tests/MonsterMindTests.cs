@@ -14,6 +14,18 @@ public sealed class MonsterMindTests
     };
 
     [Fact]
+    public void A_free_target_cell_can_have_conditions_on_the_neighbouring_cells()
+    {
+        var spell = Shot with { OnFreeCellOnly = true, Criterion = "IsTargetCellFree() and IsFreeCell(\"target\", 1, 0)" };
+        var (fight, me, near, _) = Met(spell, (3, 0), (6, 0));
+        Assert.True(fight.CanCast(me, spell, me.Cell, new Cell(1, 0, 0)));
+        Assert.False(fight.CanCast(me, spell, me.Cell, new Cell(2, 0, 0)));
+        Assert.False(fight.CanCast(me, spell with { MaxRange = 10 }, me.Cell, new Cell(9, 0, 0)));
+        Assert.False(fight.CanCast(me, spell with { Criterion = "IsFreeCell(\"caster\", 3, 0)" }, me.Cell, new Cell(1, 0, 0)));
+        Assert.Equal(100, near.Health);
+    }
+
+    [Fact]
     public void The_upstream_limit_applies_to_the_whole_turn_including_retargeting()
     {
         var (fight, me, near, far) = Met(Shot with { Cost = 1 }, (1, 0), (3, 0));

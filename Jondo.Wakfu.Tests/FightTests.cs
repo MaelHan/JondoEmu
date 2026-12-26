@@ -35,6 +35,23 @@ public sealed class FightTests
         });
 
     [Fact]
+    public async Task A_passive_can_ask_for_the_current_turn_before_the_first_fighter()
+    {
+        var clock = new HandClock();
+        var opening = SpellRunTests.Does(EffectKind.FireDamage, EffectTargets.InArea | EffectTargets.Enemies, 2)
+            with { Criterion = "GetCurrentFighterId() = 0", Area = AreaShape.Circle, AreaSize = [6] };
+        var one = Beast(-1, 0, 100, Bite) with { Passives = [SpellRunTests.Spell(opening)] };
+        var ended = new TaskCompletionSource<FightResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var fight = Of(one, Beast(-2, 2, 12), clock, ended.SetResult);
+        await fight.StartAsync();
+        clock.Advance(Fight.PlacementTime);
+        var result = await ended.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Single(result.Winners);
+        Assert.Equal(1, result.Rounds);
+        Assert.Null(fight.Current);
+    }
+
+    [Fact]
     public async Task They_come_together_and_the_stronger_one_wins()
     {
         var clock = new HandClock();

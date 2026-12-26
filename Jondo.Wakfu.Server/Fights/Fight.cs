@@ -101,7 +101,8 @@ public sealed partial class Fight
     /// <summary>Where it broke out.</summary>
     public Place Middle { get; }
     public IReadOnlyList<Fighter> Fighters => _fighters;
-    public Fighter? Current => _phase == FightPhase.Going ? _order[_turn] : null;
+    // Opening passives run before the first turn and can ask who is playing.
+    public Fighter? Current => _phase == FightPhase.Going && _turn >= 0 && _turn < _order.Count ? _order[_turn] : null;
     public bool Over => _phase == FightPhase.Over;
     public int Round => _round;
 

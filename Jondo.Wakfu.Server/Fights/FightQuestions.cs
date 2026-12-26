@@ -125,7 +125,8 @@ internal sealed class FightQuestions(
             "issex" => Yes((who ?? caster).Who is { Kind: ActorKind.Player } person && person.Female == given.Any(each => each.Text == "female")),
             "isdead" => Yes(who?.Alive == false),
             "hasfreesurroundingcell" => Yes(who is not null && fight.Arena.Around(who.Cell).Any(fight.IsFree)),
-            "isfreecell" => Yes(who is not null && fight.Arena.At(who.Cell.X + (int)first, who.Cell.Y + (int)second) is { } near && fight.IsFree(near)),
+            "isfreecell" => Yes(Origin(who, given) is { } origin
+                && fight.Arena.At(origin.X + (int)first, origin.Y + (int)second) is { } near && fight.IsFree(near)),
             "isonbordercell" => Yes(who is not null && fight.Arena.Around(who.Cell).Count() < 4),
             "getspelllevel" => (who ?? caster).Who.Spells.Concat((who ?? caster).Who.Passives).FirstOrDefault(each => each.Id == (int)first)?.Level ?? 0,
             "nbareaswithbaseid" => fight.Zones.Count(each => each.Row.Id == (int)first),
@@ -147,6 +148,11 @@ internal sealed class FightQuestions(
     }
 
     private IEnumerable<int> Players() => fight.Fighters.Where(each => each.Who.IsPlayer).Select(each => each.Who.Level);
+
+    // A spell aimed at empty ground still has a target cell. Other missing actors
+    // (for instance the source of a trigger) do not have a position.
+    private Cell? Origin(Fighter? who, IReadOnlyList<CriterionValue> given) =>
+        who?.Cell ?? (given.Any(value => value.Text == "target") ? cell : null);
 
     /// <summary>Of whom something is asked; nobody said is the target.</summary>
     private Fighter? Who(IReadOnlyList<CriterionValue> given)
