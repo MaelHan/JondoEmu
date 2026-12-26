@@ -470,7 +470,7 @@ public sealed partial class Fight
     }
 
     /// <summary>A spell as it is cast now: some cost or reach something else while a condition holds.</summary>
-    private FightSpell Now(Fighter fighter, FightSpell spell, Cell target)
+    internal FightSpell Now(Fighter fighter, FightSpell spell, Cell target)
     {
         FightSpell now = spell;
         foreach (var (criterion, cast) in spell.Others)

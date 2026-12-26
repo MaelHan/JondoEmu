@@ -2,27 +2,58 @@ using Jondo.Wakfu.Protocol.Messages;
 
 namespace Jondo.Wakfu.Server.Fights;
 
-/// <summary>How the server plays a fighter: it goes to the nearest enemy and hits it with the hardest it has.</summary>
+/// <summary>Hits the nearest enemy it can reach, approaching one first if necessary.</summary>
 public static class MonsterMind
 {
     public static void Play(Fight fight, Fighter self)
     {
-        Fighter? enemy = Enemy(fight, self);
-        if (enemy is null)
-            return;
-        if (Best(fight, self, self.Cell, enemy.Cell) is null && !self.Has(FightProperty.DoesNotMove))
-            Approach(fight, self, enemy);
-        while (!fight.Over && enemy.Alive && Best(fight, self, self.Cell, enemy.Cell) is { } spell)
-            fight.Cast(self, spell, enemy.Cell);
+        bool mayApproach = true;
+        while (!fight.Over && self.Alive && !self.Gone)
+        {
+            // A blow can remove a target, move it or use up the casts allowed on it.
+            var (enemy, spell) = Choose(fight, self);
+            if (enemy is null)
+                return;
+            if (spell is not null)
+            {
+                var before = (self.ActionPoints, self.MovementPoints, self.WakfuPoints);
+                if (!fight.Cast(self, spell, enemy.Cell))
+                    return;
+                // Reactions can refund the entire cost. Never repeat an unbounded cast for free.
+                if (spell.PerTurn == 0 && spell.Cooldown == 0 && spell.PerTarget == 0
+                    && self.ActionPoints >= before.ActionPoints && self.MovementPoints >= before.MovementPoints && self.WakfuPoints >= before.WakfuPoints)
+                    return;
+            }
+            else if (mayApproach && self.MovementPoints > 0 && !self.Has(FightProperty.DoesNotMove))
+                Approach(fight, self, enemy);
+            else
+                return;
+            mayApproach = false;
+        }
     }
 
-    private static Fighter? Enemy(Fight fight, Fighter self) =>
-        fight.Fighters.Where(other => other.Alive && other.Team != self.Team)
-            .MinBy(other => Arena.Distance(self.Cell, other.Cell));
+    private static (Fighter? Enemy, FightSpell? Spell) Choose(Fight fight, Fighter self)
+    {
+        Fighter? nearest = null;
+        foreach (Fighter enemy in fight.Fighters.Where(other => other.Alive && !other.Gone && other.Team != self.Team)
+                     .OrderBy(other => Arena.Distance(self.Cell, other.Cell)))
+        {
+            nearest ??= enemy;
+            if (Best(fight, self, self.Cell, enemy.Cell) is { } spell)
+                return (enemy, spell);
+        }
+        return (nearest, null);
+    }
 
     private static FightSpell? Best(Fight fight, Fighter self, Cell from, Cell target) =>
-        self.Has(FightProperty.CannotCast) ? null : self.Who.Spells.Where(spell => spell.Hurts && (spell.Cost > 0 || spell.PerTurn > 0) && fight.CanCast(self, spell, from, target))
+        self.Has(FightProperty.CannotCast) ? null : self.Who.Spells
+            .Select(spell => fight.Now(self, spell, target))
+            .Where(spell => spell.Hurts && Limited(spell) && fight.CanCast(self, spell, from, target))
             .MaxBy(spell => spell.Power / (spell.Cost + 1.0));
+
+    // A conditional cast may cost movement or Wakfu instead of action points.
+    private static bool Limited(FightSpell spell) =>
+        spell.Cost > 0 || spell.MovementCost > 0 || spell.WakfuCost > 0 || spell.PerTurn > 0 || spell.Cooldown != 0;
 
     /// <summary>Walks towards the enemy only as far as it takes to reach it with something.</summary>
     private static void Approach(Fight fight, Fighter self, Fighter enemy)
