@@ -12,9 +12,12 @@ public static class MonsterMind
             return;
         if (Best(fight, self, self.Cell, enemy.Cell) is null && !self.Has(FightProperty.DoesNotMove))
             Approach(fight, self, enemy);
-        while (!fight.Over && enemy.Alive && Best(fight, self, self.Cell, enemy.Cell) is { } spell)
+        for (int left = MostCasts; left > 0 && !fight.Over && enemy.Alive && Best(fight, self, self.Cell, enemy.Cell) is { } spell; left--)
             fight.Cast(self, spell, enemy.Cell);
     }
+
+    /// <summary>How often a monster acts in a turn at the most: some of their spells give back what they cost, and would go on for ever.</summary>
+    private const int MostCasts = 20;
 
     private static Fighter? Enemy(Fight fight, Fighter self) =>
         fight.Fighters.Where(other => other.Alive && other.Team != self.Team)

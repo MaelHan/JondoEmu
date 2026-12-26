@@ -8,5 +8,8 @@
   "goals": {
     "2826": {"world": 458},
     "2830": {"world": 458}
-  }
+  },
+  "snares": [
+    {"world": 553, "x": 15, "y": -43, "reach": 6, "when": "IsAchievementRunning(1272) and not IsAchievementObjectiveComplete(2402)", "deed": {"fight": 2535, "won": {"goals": [2402]}}}
+  ]
 }

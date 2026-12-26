@@ -24,7 +24,6 @@ public sealed record MonsterArea(long World, int X, int Y, int Radius, int Group
     public int Level { get; init; }
 
     /// <summary>Who is always one of each group, when there is somebody; 0 is nobody.</summary>
-    [JsonIgnore]
     public int Leader { get; init; }
 
     /// <summary>Whether every group is one of each kind, as many times as the kind is there.</summary>

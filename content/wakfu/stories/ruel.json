@@ -7,6 +7,7 @@
     {"name": "Sadida of Ogrest's Cult, a suspect", "kind": 4694, "world": 1214, "x": 6, "y": -1, "altitude": 3, "direction": 3, "dialog": 4173, "acts": {"974": {"when": "IsAchievementRunning(3973) and GetItemQuantity(25019) >= 1", "goals": [8458]}, "978": {"when": "IsAchievementRunning(3973) and GetItemQuantity(25019) >= 1", "goals": [8458]}}}
   ],
   "replies": {
+    "10343": 4145,
     "10351": 0,
     "10443": 0,
     "10446": 0,
@@ -32,5 +33,9 @@
   "ends": {
     "10351": 8451,
     "10344": 8459
+  },
+  "starts": {
+    "10345": 0,
+    "10343": 3971
   }
 }

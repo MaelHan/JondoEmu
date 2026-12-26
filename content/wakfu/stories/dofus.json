@@ -4,6 +4,9 @@
     {"name": "Arlemia, at the workers' headquarters", "kind": 5787, "world": 1423, "x": 20, "y": 6, "altitude": -19, "direction": 3, "dialog": 0, "dialogs": [6871]}
   ],
   "replies": {
+    "12362": 5190,
+    "12351": 5187,
+    "12359": 5189,
     "13708": 0
   },
   "deeds": {

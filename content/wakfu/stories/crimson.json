@@ -1,10 +1,20 @@
 {
+  "npcs": [
+    {"name": "Guard, at the headquarters in Amakna", "kind": 3140, "world": 1134, "x": -42, "y": -52, "altitude": 36, "direction": 3, "dialog": 4613},
+    {"name": "Guard, by the prison of Amakna", "kind": 3135, "world": 1134, "x": -84, "y": -34, "altitude": 19, "direction": 3, "dialog": 4446}
+  ],
   "about": "Ours: the Crimson Spark. The Old Amnesiac's talk in Ereboria ends where he asks for a portrait.",
-  "replies": {},
+  "replies": {
+    "15483": 7270
+  },
   "deeds": {
+    "15659": {"takes": {"33126": 150, "24029": 1000, "27093": 5000}},
     "15493": {"goals": [11694]}
   },
   "goals": {
     "11694": {}
-  }
+  },
+  "touches": [
+    {"element": 36147, "when": "IsAchievementRunning(5718) and IsAchievementObjectiveComplete(11716) and not IsAchievementObjectiveComplete(11717)", "deed": {"goals": [11717]}}
+  ]
 }

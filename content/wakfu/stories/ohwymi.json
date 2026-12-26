@@ -5,7 +5,7 @@
     {"name": "Ahabar Bar'Habi, near the mountains", "kind": 2978, "world": 792, "x": -121, "y": -91, "altitude": -80, "direction": 3, "dialog": 2544, "dialogs": [2574, 2544]},
     {"name": "Castuc Chief, in the village", "kind": 2997, "world": 800, "x": -15, "y": -11, "altitude": 1, "direction": 3, "dialog": 2546, "dialogs": [2546, 2548]},
     {"name": "Castuc Chief, in the cemetery", "kind": 3037, "world": 801, "x": 3, "y": -3, "altitude": 0, "direction": 3, "dialog": 2582, "dialogs": [2582, 2583]},
-    {"name": "Fungi Master, in the Spore Room", "kind": 2979, "world": 796, "x": 5, "y": 26, "altitude": 0, "direction": 3, "dialog": 2559, "dialogs": [2559, 2587, 2590, 2596]},
+    {"name": "Fungi Master, in the Spore Room", "kind": 2979, "world": 796, "x": 5, "y": 26, "altitude": 0, "direction": 3, "dialog": 2559, "dialogs": [2559, 2587, 2590, 2596], "says": [{"dialog": 2596, "when": "IsAchievementRunning(1763) or IsAchievementRunning(1762) and IsAchievementObjectiveComplete(3828)"}]},
     {"name": "Spore, one", "kind": 3006, "world": 796, "x": -8, "y": 26, "altitude": 0, "direction": 3, "dialog": 0, "acts": {"526": {"when": "IsAchievementRunning(1762)", "goals": [3828]}}},
     {"name": "Spore, two", "kind": 3006, "world": 796, "x": 9, "y": 20, "altitude": 0, "direction": 3, "dialog": 0, "acts": {"526": {"when": "IsAchievementRunning(1762)", "goals": [3828]}}},
     {"name": "Frightened Blackspore", "kind": 3025, "world": 796, "x": 2, "y": 37, "altitude": 0, "direction": 3, "dialog": 0, "acts": {"529": {"when": "IsAchievementRunning(1766)", "goals": [3838]}}}
@@ -154,5 +154,8 @@
     "3839": {"world": 807},
     "3863": {},
     "3864": {}
-  }
+  },
+  "areas": [
+    {"name": "The Amybia, in its Sanctuary", "world": 807, "x": 0, "y": 0, "radius": 8, "groups": 1, "smallest": 1, "biggest": 1, "maxLevel": 200, "leader": 3022, "monsters": [3022]}
+  ]
 }

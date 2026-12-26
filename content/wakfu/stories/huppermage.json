@@ -33,5 +33,9 @@
     {"world": 1029, "x": 105, "y": 105, "reach": 2, "when": "IsAchievementRunning(2792) and not IsAchievementObjectiveComplete(5649) and GetAchievementVariable(\"occullege\") == 1", "deed": {"fight": 4768, "with": [4767, 4768], "won": {"notes": {"occullege": 2}, "travel": [1029, 55, 54, 0]}}},
     {"world": 1029, "x": 55, "y": 50, "reach": 2, "when": "IsAchievementRunning(2792) and not IsAchievementObjectiveComplete(5649) and GetAchievementVariable(\"occullege\") == 2", "deed": {"fight": 4769, "with": [4769, 4767], "won": {"notes": {"occullege": 3}, "travel": [1029, -53, -39, 0]}}},
     {"world": 1029, "x": -53, "y": -43, "reach": 2, "when": "IsAchievementRunning(2792) and not IsAchievementObjectiveComplete(5649) and GetAchievementVariable(\"occullege\") == 3", "deed": {"fight": 5016, "with": [4767, 4768, 4769], "won": {"goals": [5649], "scene": [2081, 16543]}}}
-  ]
+  ],
+  "ends": {
+    "8275": 5633,
+    "8271": 0
+  }
 }

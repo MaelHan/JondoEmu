@@ -123,6 +123,8 @@ public sealed partial class FightHandler(
 
     public bool IsFighting(WakfuConnection client) => _fights.ContainsKey(client);
 
+    internal Fight? Of(WakfuConnection client) => _fights.GetValueOrDefault(client);
+
     /// <summary>Gives up, or is no longer connected.</summary>
     public async Task LeaveAsync(WakfuConnection client)
     {

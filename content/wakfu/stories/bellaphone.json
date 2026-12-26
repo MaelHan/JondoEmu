@@ -1,6 +1,7 @@
 {
   "about": "Ours: Bellaphone Island. The prologue is played in its own world, the dragons' spirits wait in their monuments and each lineage's hidden teleporter is found; the tests themselves are left out.",
   "npcs": [
+    {"name": "Ignemikhal, by the Crimson Dofus", "kind": 5916, "world": 1488, "x": -26, "y": -133, "altitude": 0, "direction": 3, "dialog": 7399},
     {"name": "Aerafal, in the Emerald Monument", "kind": 5981, "world": 1472, "x": -20, "y": 4, "altitude": 0, "direction": 3, "dialog": 0, "dialogs": [7552]},
     {"name": "Aguabrial, in the Turquoise Monument", "kind": 5982, "world": 1473, "x": -20, "y": 4, "altitude": 0, "direction": 3, "dialog": 0, "dialogs": [7553]},
     {"name": "Ignemikhal, in the Crimson Monument", "kind": 5983, "world": 1474, "x": 1, "y": -19, "altitude": -1, "direction": 3, "dialog": 0, "dialogs": [7554]},

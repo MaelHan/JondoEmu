@@ -433,6 +433,7 @@ public sealed class Residents(NpcContent content, QuestHandler quests, Action<st
             return;
         }
 
+        client.TalksTo = new Place(npc.World, npc.X, npc.Y, npc.Altitude);
         if (npc.Acts.TryGetValue(action, out Deed? act))
         {
             await DoAsync(client, act);
@@ -448,9 +449,20 @@ public sealed class Residents(NpcContent content, QuestHandler quests, Action<st
     /// <summary>What somebody says first to a player: what goes with its quests, or else what it always says.</summary>
     private int Beginning(WakfuConnection client, Npc npc) =>
         quests.QuestionsOf(client) is { } questions
-            ? npc.Says.FirstOrDefault(each => questions.Holds(each.When))?.Dialog ?? npc.Dialogs.Select(dialog => _dialogs.GetValueOrDefault(dialog)).OfType<Dialog>().Concat(_bySpeaker[npc.Kind])
-                .FirstOrDefault(dialog => questions.Holds(dialog.When))?.Id ?? npc.Dialog
+            ? npc.Says.FirstOrDefault(each => questions.Holds(each.When))?.Dialog ?? npc.Dialogs.Append(npc.Dialog).Select(dialog => _dialogs.GetValueOrDefault(dialog)).OfType<Dialog>().Concat(_bySpeaker[npc.Kind])
+                .Where(dialog => dialog.Id == npc.Dialog || questions.Holds(dialog.When)).MinBy(dialog => FarFromQuests(dialog, questions))?.Id ?? 0
             : npc.Dialog;
+
+    /// <summary>What is said because of a quest goes first, then where the player has something to say of one, and last what is always said.</summary>
+    private static int FarFromQuests(Dialog dialog, PlayerQuestions questions) =>
+        !questions.Holds(dialog.When) ? 6                // all there is, when nothing else can be said
+        : questions.IsAbout(dialog.When) ? 0
+        : dialog.Replies.Any(reply => questions.IsAbout(reply.Criterion) && questions.Holds(reply.Criterion)) ? 1
+        : dialog.When.Contains(OfQuests, StringComparison.Ordinal) ? 2
+        : dialog.Replies.Any(reply => reply.Criterion.Contains(OfQuests, StringComparison.Ordinal) && questions.Holds(reply.Criterion)) ? 3
+        : dialog.When.Length > 0 ? 4 : 5;
+
+    private const string OfQuests = "IsAchievement";
 
     /// <summary>A reply nobody wrote what follows ends the conversation, so that no window stays open for ever.</summary>
     private async Task ReplyAsync(WakfuConnection client, WireReader body)

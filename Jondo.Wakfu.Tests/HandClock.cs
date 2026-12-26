@@ -9,6 +9,10 @@ internal sealed class HandClock : TimeProvider
     public override long TimestampFrequency => TimeSpan.TicksPerSecond;
     public override long GetTimestamp() => _now;
 
+    /// <summary>How far its date is from today's.</summary>
+    public TimeSpan Ahead { get; set; }
+    public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + Ahead;
+
     public void Advance(TimeSpan time)
     {
         Alarm[] due;

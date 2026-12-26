@@ -13,6 +13,9 @@ public sealed class PlayerQuestions(WakfuConnection client, QuestBook book, Ques
     public Func<bool> IsInRanch { get; init; } = () => false;
     public Func<int, bool> CanBridge { get; init; } = _ => false;
 
+    /// <summary>How the conditions of conversations call who is talked to.</summary>
+    private const string Target = "target";
+
     /// <summary>Ours: the hours of the day.</summary>
     private const int Dawn = 6, Dusk = 21;
 
@@ -20,6 +23,17 @@ public sealed class PlayerQuestions(WakfuConnection client, QuestBook book, Ques
 
     /// <summary>Whether somebody has a quest, finished or not.</summary>
     public bool Has(int quest) => log.Started.ContainsKey(quest) || log.Finished.ContainsKey(quest) || book.Quests.GetValueOrDefault(quest)?.StartsActive == true;
+
+    /// <summary>Whether a condition speaks of a quest that somebody has been given and has not finished.</summary>
+    public bool IsAbout(string criterion)
+    {
+        const string asked = "IsAchievement";
+        for (int at = criterion.IndexOf(asked, StringComparison.Ordinal); at >= 0; at = criterion.IndexOf(asked, at + 1, StringComparison.Ordinal))
+            if (criterion.IndexOf('(', at) is > 0 and var open && criterion.IndexOf(')', open) is > 0 and var close && int.TryParse(criterion.AsSpan(open + 1, close - open - 1), out int number)
+                && (criterion.AsSpan(at).StartsWith("IsAchievementObjectiveComplete") ? book.OfGoal.GetValueOrDefault(number)?.Id ?? 0 : number) is var quest && log.Started.ContainsKey(quest) && !log.Finished.ContainsKey(quest))
+                return true;
+        return false;
+    }
 
     public bool IsRunning(int quest) => Has(quest) && !log.Finished.ContainsKey(quest);
 
@@ -48,8 +62,8 @@ public sealed class PlayerQuestions(WakfuConnection client, QuestBook book, Ques
             "getpvpstate" => (int)client.Pact,
             "getreallevel" or "getlevel" => level,
             "getinstanceid" => character.Place.World,
-            "getx" => character.Place.X,
-            "gety" => character.Place.Y,
+            "getx" => text == Target ? client.TalksTo.X : character.Place.X,
+            "gety" => text == Target ? client.TalksTo.Y : character.Place.Y,
             "getnationid" => character.Nation,
             "isbreed" => Yes(given.Any(each => each.Text is { } breed && Breeds.GetValueOrDefault(breed) == character.Breed)),
             "isbreedid" => Yes(given.Any(each => each.Text is null && (int)each.Number == character.Breed)),
@@ -73,10 +87,18 @@ public sealed class PlayerQuestions(WakfuConnection client, QuestBook book, Ques
             "getmonth" => now.Month,
             "getinstancelevelmax" => client.Run?.Sheet.MaxLevel ?? 0,
             "getmonstercountinzone" => MonstersHere([.. given.Select(each => (int)each.Number)]),
+            "getbellaphonelineagelevel" => Enumerable.Range(FirstLineage + (first - 1) * LineageSteps, LineageSteps).Count(log.Finished.ContainsKey),
+            "canresetachievement" => Yes(!Has(first) || log.Finished.TryGetValue(first, out long done) && book.Quests.GetValueOrDefault(first)?.IsReadyAgain(
+                DateTimeOffset.FromUnixTimeMilliseconds(log.Started.GetValueOrDefault(first)), DateTimeOffset.FromUnixTimeMilliseconds(done), new DateTimeOffset(now, TimeSpan.Zero)) == true),
+            "issex" => Yes(text == (character.Sex == 1 ? "female" : "male")),
+            "hascraft" => Yes(CraftLevel(first) > 0),
             "isnewplayer" => 0,
             _ => 0,
         };
     }
+
+    /// <summary>The quests of the six lineages of the Bellaphones, three of each one after another: each one done is a level.</summary>
+    private const int FirstLineage = 5815, LineageSteps = 3;
 
     private IEnumerable<Quest> Of(int category) => book.Quests.Values.Where(quest => quest.Category == category);
 

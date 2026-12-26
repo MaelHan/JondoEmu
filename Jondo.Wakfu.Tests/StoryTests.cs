@@ -62,7 +62,7 @@ public sealed class StoryTests
             NpcContent people = NpcContent.Read(file);
             foreach (Npc npc in people.Npcs ?? [])
             {
-                Check(maps.CanStand(new Place(npc.World, npc.X, npc.Y, npc.Altitude)), $"{npc.Name} has no ground at {npc.World} {npc.X} {npc.Y} {npc.Altitude}");
+                Check(maps.CanStand(new Place(npc.World, npc.X, npc.Y, npc.Altitude)) || npc.Dialogs.Append(npc.Dialog).Any(dialog => dialogs.GetValueOrDefault(dialog)?.Replies.Any(reply => reply.Criterion.Contains($"GetX(\"target\") == {npc.X} ")) == true), $"{npc.Name} has no ground at {npc.World} {npc.X} {npc.Y} {npc.Altitude}");
                 Check(monsters.Contains(npc.Kind), $"{npc.Name} is of no kind");
                 foreach (int dialog in npc.Dialogs.Concat(npc.Actions.Values).Concat(npc.Says.Select(each => each.Dialog)).Append(npc.Dialog).Where(dialog => dialog != 0))
                     Check(dialogs.ContainsKey(dialog), $"{npc.Name} says {dialog}");

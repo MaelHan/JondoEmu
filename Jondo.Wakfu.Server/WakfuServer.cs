@@ -336,6 +336,9 @@ public sealed class WakfuServer : IAsyncDisposable
 
     public int Port { get; }
 
+    /// <summary>For whoever plays against it from the same program.</summary>
+    internal (QuestHandler Quests, Population Population, FightHandler Fights, Residents Residents) Parts => (_quests, _population, _fights, _residents);
+
     /// <summary>
     /// Takes the worlds from a client's folder: their ground, who and what there is in them and where it leads, and the
     /// spells to fight with. Before that every walk is believed, and there is nothing else.

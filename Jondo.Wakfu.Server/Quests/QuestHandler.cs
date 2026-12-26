@@ -345,7 +345,7 @@ public sealed partial class QuestHandler(
         return true;
     }
 
-    private async Task FinishAsync(WakfuConnection client, Quest quest)
+    internal async Task FinishAsync(WakfuConnection client, Quest quest)
     {
         if (client is not { Character: { } character, Quests: { } quests } || Book is not { } book)
             return;
