@@ -71,12 +71,14 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
     {
         SpellEffect effect = waiting.Effect;
         var scene = new Scene(caster, target.Cell, target, waiting.Level, null, waiting.Source, cause, waiting.From);
-        if (!Allows(effect, scene, target) || !fight.Luck(effect.Chance.At(waiting.Level)))
+        if ((!TestsEachCell(effect) && !Allows(effect, scene, target)) || !fight.Luck(effect.Chance.At(waiting.Level)))
             return false;
         if (EffectAction.IsOnCells(effect))
-            OnCell(effect, scene, Deepest);
-        else
-            OnTarget(effect, scene, target, Deepest);
+        {
+            Outcome result = OnCell(effect, scene, Deepest);
+            return !TestsEachCell(effect) || result.Done;
+        }
+        OnTarget(effect, scene, target, Deepest);
         return true;
     }
 
@@ -94,7 +96,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
         if (!certain && !fight.Luck(effect.Chance.At(scene.Level)))
             return default;
         if (EffectAction.IsOnCells(effect) && !effect.Waits)
-            return Allows(effect, scene, scene.Target ?? fight.StandingAt(scene.Cell)) ? OnCell(effect, scene, deep) : default;
+            return TestsEachCell(effect) || Allows(effect, scene, scene.Target ?? fight.StandingAt(scene.Cell)) ? OnCell(effect, scene, deep) : default;
 
         List<Fighter> targets = [.. TargetsOf(effect, scene)];
         if (effect.Action == EffectAction.GroupOnTargets && ValueOf(effect, 0, scene.Level) is > 0 and var most && targets.Count > most)
@@ -171,12 +173,19 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
 
     /// <summary>What waits for something, and asks who or what does it, stays there: that is only known when it comes.</summary>
     private bool CanGo(SpellEffect effect, Scene scene, Fighter target) =>
-        (effect.Waits && (effect.Criterion.Contains("trigger", StringComparison.OrdinalIgnoreCase) || effect.Criterion.Contains("IsActivatedBy", StringComparison.OrdinalIgnoreCase)))
+        (effect.Waits && (TestsEachCell(effect) || effect.Criterion.Contains("trigger", StringComparison.OrdinalIgnoreCase) || effect.Criterion.Contains("IsActivatedBy", StringComparison.OrdinalIgnoreCase)))
         || Allows(effect, scene, target);
 
     private bool Allows(SpellEffect effect, Scene scene, Fighter? target) =>
         effect.Criterion.Length == 0
         || Criterion.Holds(effect.Criterion, new FightQuestions(fight, scene.Caster, target, scene.Cell, spell, scene.Level, scene.Cause).Answer);
+
+    // A group can start on an occupied fighter and then draw free cells around it.
+    // Only defer cell predicates. A condition on the caster alone is checked once.
+    private static bool TestsEachCell(SpellEffect effect) => effect.Action == EffectAction.GroupOnCells
+        && (effect.Criterion.Contains("IsTargetCellFree", StringComparison.OrdinalIgnoreCase)
+            || effect.Criterion.Contains("IsFreeCell", StringComparison.OrdinalIgnoreCase)
+            || effect.Criterion.Contains("CellContainsSpecificEffectArea", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>What needs a place more than somebody on it.</summary>
     private Outcome OnCell(SpellEffect effect, Scene scene, int deep)
@@ -195,10 +204,16 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
             case EffectAction.GroupOnCells:
                 int most = ValueOf(effect, 0, scene.Level) ?? 0;
                 bool needsSomebody = ValueOf(effect, 1, scene.Level) != 0;
-                List<Cell> cells = [.. AreaOf(effect, scene).Select(at => fight.Arena.At(at.X, at.Y)).OfType<Cell>()
-                    .Where(cell => !needsSomebody || fight.StandingAt(cell) is not null).OrderBy(_ => fight.Next(int.MaxValue))];
-                return Together(cells.Take(most > 0 ? most : cells.Count),
-                    cell => Children(effect, scene with { Cell = cell, Target = fight.StandingAt(cell) }, deep));
+                bool check = TestsEachCell(effect);
+                bool zones = effect.Targets.HasFlag(EffectTargets.EffectArea);
+                IEnumerable<Cell> cells = effect.Area == AreaShape.Nothing && (zones || effect.Criterion.Contains("CellContainsSpecificEffectArea", StringComparison.OrdinalIgnoreCase))
+                    ? fight.Zones.Select(zone => zone.Cell).Distinct()
+                    : AreaOf(effect, scene).Select(at => fight.Arena.At(at.X, at.Y)).OfType<Cell>();
+                Fighter? At(Cell cell) => zones ? fight.Zones.FirstOrDefault(zone => zone.Cell == cell)?.Body : fight.StandingAt(cell);
+                var eligible = cells.Where(cell => (!(zones || needsSomebody) || At(cell) is not null)
+                    && (!check || Allows(effect, scene with { Cell = cell }, At(cell)))).OrderBy(_ => fight.Next(int.MaxValue));
+                return Together(most > 0 ? eligible.Take(most) : eligible,
+                    cell => Children(effect, scene with { Cell = cell, Target = At(cell) }, deep));
             case EffectAction.Summon:
                 return new Outcome(Summon(effect, scene));
             case EffectAction.SummonCaptive:
