@@ -79,6 +79,17 @@ public sealed class FightTests
         Assert.Equal(3, told.Count(each => each is FighterDeath));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(17)]
+    public void The_result_keeps_the_boss_of_the_room(int boss)
+    {
+        var area = new MonsterArea(1, 0, 0, 1, 1, [17]) { Dungeon = 3, Boss = boss };
+        var fight = new Fight(7, new Arena(new Place(1, 0, 0, 0), null), [Beast(-1, 0, 100)], [Beast(-2, 1, 10)],
+            new HandClock(), _ => Task.CompletedTask) { Against = new MonsterGroup(-3, area, []) };
+        Assert.Equal(boss, new FightResult(fight, [], []).DungeonBoss);
+    }
+
     [Fact]
     public async Task In_a_rift_others_come_as_soon_as_all_are_beaten_until_the_last_round()
     {
@@ -94,6 +105,7 @@ public sealed class FightTests
         FightResult result = await ended.Task.WaitAsync(TimeSpan.FromSeconds(20));
 
         Assert.Equal((4, 6, Fight.RiftRounds), (fight.Wave, result.Fallen.Count, result.Rounds));
+        Assert.Equal(0, result.DungeonBoss);
         Assert.Equal([-1L], result.Winners.Select(each => each.Id));
         Assert.Equal([2, 3, 4], told.OfType<MonsterWave>().Select(each => each.Wave));
         List<long> expected = [];                        // as above, with the new ones in between

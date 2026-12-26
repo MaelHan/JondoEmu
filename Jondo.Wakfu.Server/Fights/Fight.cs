@@ -14,6 +14,9 @@ public sealed record FightResult(Fight Fight, IReadOnlyList<Fighter> Winners, IR
 
     /// <summary>Those who died, one after another.</summary>
     public IReadOnlyList<Fighter> Fallen { get; init; } = [];
+
+    /// <summary>Zero outside a boss room. A rift can award loot without a group in the world.</summary>
+    internal int DungeonBoss => Fight.Against?.Area.Boss ?? 0;
 }
 
 /// <summary>
