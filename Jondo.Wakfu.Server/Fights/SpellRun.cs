@@ -8,7 +8,7 @@ namespace Jondo.Wakfu.Server.Fights;
 /// those that only gather others hand on to them the target they have found. What waits for something to happen is put
 /// on somebody, and carried out from here when it does.
 /// </summary>
-internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = false)
+internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool critical = false)
 {
     /// <summary>How deep effects are followed inside others; the client's own never go past a few.</summary>
     private const int Deepest = 8;
@@ -22,7 +22,7 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
     /// <param name="IsOwn">Whether it is a passive spell, of which the client knows by itself.</param>
     /// <param name="From">What on the ground does it, when it is that.</param>
     private readonly record struct Scene(
-        Fighter Caster, Cell Cell, Fighter? Target, int Level, int? Forced = null, Lasting? State = null, Happening? Cause = null, Zone? From = null, bool IsOwn = false)
+        Fighter Caster, Cell Cell, Fighter? Target, int Level, int? Forced = null, Lasting? State = null, Happening? Cause = null, Zone? From = null, bool IsOwn = false, int? Facing = null)
     {
         /// <summary>Whether it is not the spell itself that does it, but something it has left behind.</summary>
         public bool Indirect => State is not null || From is not null;
@@ -141,7 +141,7 @@ internal sealed class SpellRun(Fight fight, FightSpell spell, bool critical = fa
 
     private IEnumerable<(int X, int Y)> AreaOf(SpellEffect effect, Scene scene) => EffectArea.Cells(
         effect.Area, effect.AreaSize, scene.Cell,
-        scene.Cell == scene.Caster.Cell ? scene.Caster.Direction : Fight.Towards(fight.CastFrom ?? scene.Caster.Cell, scene.Cell));
+        scene.Cell == scene.Caster.Cell ? scene.Facing ?? scene.Caster.Direction : Fight.Towards(fight.CastFrom ?? scene.Caster.Cell, scene.Cell));
 
     private bool Fits(EffectTargets marks, Fighter fighter, Scene scene)
     {

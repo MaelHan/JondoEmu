@@ -88,6 +88,17 @@ public static class MonsterMind
                     break;
             }
         }
+        if (best is null && options.Count == 0 && self.Summoner is null && self.Who.Breed > 0 && fight.Against?.Area.Boss == self.Who.Breed)
+        {
+            foreach (FightSpell known in self.Castable.Where(spell => !spell.Hurts))
+                foreach (Fighter enemy in enemies)
+                {
+                    var spell = fight.ResolveCast(self, known, enemy.Cell);
+                    if (Limited(spell) && fight.CanPay(self, spell, enemy.Cell) && fight.InReach(self, spell, self.Cell, enemy.Cell)
+                        && new SpellRun(fight, spell).CanAffect(self, enemy) && fight.MeetsCondition(self, spell, enemy.Cell))
+                        return (enemy.Cell, spell);
+                }
+        }
         return best;
     }
 

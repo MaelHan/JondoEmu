@@ -34,6 +34,7 @@ internal sealed class FightQuestions(
             "isinplay" => Yes((who ?? target)?.Alive == true),
             "isoffplay" => Yes(who?.Alive == false),
             "hasstate" or "hasstatefromuser" or "hasstatefromlevel" => Yes(who?.InState((int)first) is { } state
+                && (name != "hasstate" || second <= 0 || state.Level == second)
                 && (name != "hasstatefromuser" || state.Caster == caster)
                 && (name != "hasstatefromlevel" || state.Level >= second)),
             "getstatelevel" => who?.InState((int)first)?.Level ?? 0,

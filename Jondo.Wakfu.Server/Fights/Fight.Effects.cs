@@ -209,10 +209,18 @@ public sealed partial class Fight
         Slide(who, who, effect, cells, at => (at.X + x, at.Y + y));
     }
 
+    internal bool CanShove(Fighter from, Fighter who, int cells)
+    {
+        if (cells == 0 || from.Cell == who.Cell || who.CarriedBy is not null || who.Has(FightProperty.Stabilized) || who.Has(FightProperty.Rooted) || who.Has(FightProperty.CannotBeMoved))
+            return false;
+        (int x, int y) = EffectArea.Step(cells > 0 ? Towards(from.Cell, who.Cell) : Towards(who.Cell, from.Cell));
+        return Arena.At(who.Cell.X + x, who.Cell.Y + y) is { } next && Arena.Around(who.Cell).Contains(next) && IsFree(next);
+    }
+
     /// <summary>Pushes somebody away from another, or pulls it closer with a number below zero, until something is in the way.</summary>
     internal void Shove(Fighter from, Fighter who, int cells, SpellEffect effect)
     {
-        if (from.Cell == who.Cell || who.CarriedBy is not null || who.Has(FightProperty.Stabilized) || who.Has(FightProperty.Rooted) || who.Has(FightProperty.CannotBeMoved))
+        if (!CanShove(from, who, cells))
             return;
         (int x, int y) = EffectArea.Step(cells > 0 ? Towards(from.Cell, who.Cell) : Towards(who.Cell, from.Cell));
         Slide(from, who, effect, Math.Abs(cells), at => (at.X + x, at.Y + y));
