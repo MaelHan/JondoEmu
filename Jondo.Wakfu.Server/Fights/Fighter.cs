@@ -255,24 +255,26 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     }
 
     private readonly Dictionary<long, int> _lastCast = [];
-    private readonly List<(long Spell, Cell Target)> _casts = [];
+    // A cast on a fighter follows it when it moves. Empty ground is still counted by cell.
+    private readonly List<(long Spell, Cell Cell, Fighter? Target)> _casts = [];
     private int _turns;
 
     /// <summary>Whether a spell has not gone as many times as it may.</summary>
-    public bool HasLeft(FightSpell spell, Cell target) =>
+    public bool HasLeft(FightSpell spell, Cell cell, Fighter? target = null) =>
         (spell.PerTurn == 0 || _casts.Count(cast => cast.Spell == spell.Uid) < spell.PerTurn)
-        && (spell.PerTarget == 0 || _casts.Count(cast => cast == (spell.Uid, target)) < spell.PerTarget)
+        && (spell.PerTarget == 0 || _casts.Count(cast => cast.Spell == spell.Uid && cast.Target == target
+            && (target is not null || cast.Cell == cell)) < spell.PerTarget)
         && (spell.Cooldown == 0 || !_lastCast.TryGetValue(spell.Uid, out int last)
             || (spell.Cooldown > 0 && _turns - last >= spell.Cooldown));
 
     /// <summary>Pays for a spell and remembers that it went.</summary>
-    public void Spend(FightSpell spell, Cell target)
+    public void Spend(FightSpell spell, Cell cell, Fighter? target = null)
     {
         ActionPoints -= spell.Cost;
         MovementPoints -= spell.MovementCost;
         WakfuPoints -= spell.WakfuCost;
         _lastCast[spell.Uid] = _turns;
-        _casts.Add((spell.Uid, target));
+        _casts.Add((spell.Uid, cell, target));
     }
 
     public void StartTurn()

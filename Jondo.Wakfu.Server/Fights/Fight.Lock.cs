@@ -36,7 +36,10 @@ public sealed partial class Fight
         return way == enemy.Direction ? 0 : way == (enemy.Direction + 4) % 8 ? 2 : 1;
     }
 
-    public bool Sees(Cell from, Cell target) => new Sight(Arena.FloorsOf, (x, y) => _fighters.Exists(each =>
-        each.Alive && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground
+    public bool Sees(Cell from, Cell target) => Sees(from, target, null);
+
+    // When planning a walk, the old position of the moving fighter will be empty.
+    private bool Sees(Cell from, Cell target, Fighter? leaving) => new Sight(Arena.FloorsOf, (x, y) => _fighters.Exists(each =>
+        each != leaving && each.Alive && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground
         && each.Visible && !each.Has(FightProperty.SeenThrough))).IsClear(from, target);
 }

@@ -424,10 +424,18 @@ public sealed partial class Fight
     }
 
     public bool CanCast(Fighter fighter, FightSpell spell, Cell from, Cell target) =>
-        (Reaches(fighter, spell, from, target) || ExitGate(fighter, spell, from, target) is not null) && (!spell.OnFreeCellOnly || IsFree(target)) && fighter.ActionPoints >= spell.Cost
-            && fighter.MovementPoints >= spell.MovementCost && fighter.WakfuPoints >= spell.WakfuCost
-            && fighter.HasLeft(spell, target)
-            && (spell.Criterion.Length == 0 || from != fighter.Cell || Holds(fighter, spell, target));
+        CanPay(fighter, spell, target) && InReach(fighter, spell, from, target)
+            && (from != fighter.Cell || MeetsCondition(fighter, spell, target));
+
+    internal bool CanPay(Fighter fighter, FightSpell spell, Cell target) =>
+        fighter.ActionPoints >= spell.Cost && fighter.MovementPoints >= spell.MovementCost && fighter.WakfuPoints >= spell.WakfuCost
+            && (!spell.OnFreeCellOnly || IsFree(target)) && fighter.HasLeft(spell, target, StandingAt(target));
+
+    internal bool InReach(Fighter fighter, FightSpell spell, Cell from, Cell target) =>
+        Reaches(fighter, spell, from, target, from != fighter.Cell ? fighter : null) || ExitGate(fighter, spell, from, target) is not null;
+
+    internal bool MeetsCondition(Fighter fighter, FightSpell spell, Cell target) =>
+        spell.Criterion.Length == 0 || Holds(fighter, spell, target);
 
     /// <summary>What a refused spell lacked, for the log.</summary>
     private string WhyNot(Fighter? fighter, long spellUid, Cell target) =>
@@ -435,7 +443,7 @@ public sealed partial class Fight
         : fighter.Castable.FirstOrDefault(each => each.Uid == spellUid) is not { } spell ? "not one of its spells"
         : !Reaches(fighter, spell, fighter.Cell, target) ? $"out of reach{(Sees(fighter.Cell, target) ? "" : " or of sight")}"
         : spell.OnFreeCellOnly && !IsFree(target) ? "the cell is taken"
-        : !fighter.HasLeft(spell, target) ? "cast enough already"
+        : !fighter.HasLeft(spell, target, StandingAt(target)) ? "cast enough already"
         : spell.Criterion.Length > 0 && !Holds(fighter, spell, target) ? "its condition does not hold"
         : "not enough points";
 
@@ -444,14 +452,14 @@ public sealed partial class Fight
         _zones.Where(zone => zone.Cell == target).Select(zone => zone.Body).Prepend(StandingAt(target))
             .Any(each => Criterion.Holds(spell.Criterion, new FightQuestions(this, fighter, each, target, spell, spell.Level).Answer));
 
-    private bool Reaches(Fighter fighter, FightSpell spell, Cell from, Cell target)
+    private bool Reaches(Fighter fighter, FightSpell spell, Cell from, Cell target, Fighter? leaving = null)
     {
         int far = Arena.Distance(from, target);
         int most = Math.Max(spell.MinRange, spell.MaxRange + (spell.RangeCanGrow ? fighter.Stat(FighterStat.Range) : 0));
         return (far == 0 ? spell.OnItself || spell.MinRange == 0 : far >= spell.MinRange && far <= most)
             && (!spell.InLineOnly || from.X == target.X || from.Y == target.Y)
             && (!spell.DiagonallyOnly || Math.Abs(from.X - target.X) == Math.Abs(from.Y - target.Y))
-            && (!spell.NeedsSight || Sees(from, target));
+            && (!spell.NeedsSight || Sees(from, target, leaving));
     }
 
     private Zone? GateAt(Cell cell) => _zones.Find(zone => zone.IsGate && zone.Cell == cell);
@@ -459,6 +467,8 @@ public sealed partial class Fight
     /// <summary>Where a spell comes out when it goes in by a portal of one's side within its reach: another one from which it reaches the cell.</summary>
     private Zone? ExitGate(Fighter fighter, FightSpell spell, Cell from, Cell target)
     {
+        if (_zones.Count == 0)
+            return null;
         List<Zone> gates = [.. _zones.Where(zone => zone.IsGate && zone.Caster.Team == fighter.Team && StandingAt(zone.Cell) is null)];
         return gates.Where(way => way.Cell != target && Reaches(fighter, spell, way.Cell, target)
             && gates.Exists(entry => entry != way && Reaches(fighter, spell, from, entry.Cell))).MinBy(way => Arena.Distance(way.Cell, target));
@@ -467,17 +477,21 @@ public sealed partial class Fight
     /// <summary>Where the spell being cast comes out of a portal, if it goes by one.</summary>
     internal Cell? CastFrom { get; private set; }
 
-    public bool Cast(Fighter fighter, FightSpell spell, Cell target) =>
-        CastResolved(fighter, ResolveCast(fighter, spell, target), target);
-
-    // A monster already evaluated the conditions to choose its spell. Do not roll them a second time.
-    internal bool CastResolved(Fighter fighter, FightSpell spell, Cell target)
+    public bool Cast(Fighter fighter, FightSpell spell, Cell target)
     {
+        spell = ResolveCast(fighter, spell, target);
         if (!CanCast(fighter, spell, fighter.Cell, target))
             return false;
+        CastChecked(fighter, spell, target);
+        return true;
+    }
+
+    // Execute the selected cast after checking cost, reach and condition. Do not roll it again.
+    internal void CastChecked(Fighter fighter, FightSpell spell, Cell target)
+    {
         Cell? cameFrom = CastFrom;
         CastFrom = Reaches(fighter, spell, fighter.Cell, target) ? null : ExitGate(fighter, spell, fighter.Cell, target)?.Cell;
-        fighter.Spend(spell, target);
+        fighter.Spend(spell, target, StandingAt(target));
         bool critical = spell.CriticalEffects.Count > 0 && Luck(fighter.Stat(FighterStat.CriticalHit));
         FightSpell? before = Casting;
         (Casting, _setOff) = (spell, 0);
@@ -493,7 +507,6 @@ public sealed partial class Fight
         (Casting, CastFrom) = (before, cameFrom);
         Tell(new FightActionsEnd(Id));
         Finish();
-        return true;
     }
 
     /// <summary>A spell as it is cast now: some cost or reach something else while a condition holds.</summary>

@@ -82,7 +82,7 @@ public sealed class Challengers(
             WakfuPoints = bare.WakfuPoints + more[FighterStat.WakfuPoints],
             Initiative = bare.Initiative + more[FighterStat.Initiative],
             Stat = stat => bare.Stat(stat) + more[stat],
-            Passives = [.. bare.Passives, .. more.Passives.Select(spells.With), .. client?.States.Keys.Select(state => spells.Being(state, 1)) ?? []],
+            Passives = [.. bare.Passives, .. more.Passives.Select(spells.With), .. client.States.Keys.Select(state => spells.Being(state, 1))],
             Weapons = WeaponsOf(worn),
             Strength = client.Strength,
             Client = client,

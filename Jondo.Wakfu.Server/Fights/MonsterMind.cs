@@ -1,4 +1,5 @@
 using Jondo.Wakfu.Protocol.Messages;
+using Jondo.Wakfu.Server.Data;
 
 namespace Jondo.Wakfu.Server.Fights;
 
@@ -24,8 +25,7 @@ public static class MonsterMind
             {
                 var (target, spell) = shot;
                 var before = (self.ActionPoints, self.MovementPoints, self.WakfuPoints);
-                if (!fight.CastResolved(self, spell, target))
-                    return;
+                fight.CastChecked(self, spell, target);
                 left--;
                 // Reactions can refund the entire cost. Never repeat an unbounded cast for free.
                 if (spell.PerTurn == 0 && spell.Cooldown == 0 && spell.PerTarget == 0
@@ -46,28 +46,36 @@ public static class MonsterMind
     {
         if (self.Has(FightProperty.CannotCast))
             return null;
-        FightSpell[] spells = [.. self.Castable.Where(spell => spell.Hurts)];
-        foreach (Fighter enemy in enemies)
+        (Cell, FightSpell)? best = null;
+        double score = 0;
+        foreach (FightSpell known in self.Castable.Where(spell => spell.Hurts))
         {
-            FightSpell? best = null;
-            foreach (FightSpell known in spells)
+            // Only project direct, unconditional hits. For scripted attacks, keep the nearest legal target.
+            SpellEffect[] blows = [.. known.Effects.Where(e => e.DamageElement is not null && e.Targets.HasFlag(EffectTargets.InArea)
+                && !e.Waits && e.Criterion.Length == 0 && e.IsAt(known.Level))];
+            bool area = blows.Any(e => e.Area != AreaShape.Point);
+            foreach (Fighter enemy in area ? enemies.Append(self) : enemies.AsEnumerable())
             {
                 var spell = fight.ResolveCast(self, known, enemy.Cell);
-                if (!Limited(spell) || spell.OnFreeCellOnly || spell.Cost > self.ActionPoints || spell.WakfuCost > self.WakfuPoints
-                    || spell.MovementCost > self.MovementPoints || !self.HasLeft(spell, enemy.Cell))
+                if (!Limited(spell) || !fight.CanPay(self, spell, enemy.Cell))
                     continue;
-                if (fight.CanCast(self, spell, self.Cell, enemy.Cell))
+                if (!fight.InReach(self, spell, self.Cell, enemy.Cell))
                 {
-                    if (best is null || spell.Power / (spell.Cost + 1.0) > best.Power / (best.Cost + 1.0))
-                        best = spell;
+                    if (enemy != self && spell.MovementCost < self.MovementPoints)
+                        options.Add((enemy.Cell, spell));
+                    continue;
                 }
-                else if (spell.MovementCost < self.MovementPoints)
-                    options.Add((enemy.Cell, spell));
+                if (!fight.MeetsCondition(self, spell, enemy.Cell))
+                    continue;
+                int hits = area ? new SpellRun(fight, spell).NetTargets(self, enemy.Cell, blows) : 1;
+                double value = hits * (double)spell.Power / (spell.Cost + 1.0);
+                if (value > score)
+                    (best, score) = ((enemy.Cell, spell), value);
+                if (!area)
+                    break;
             }
-            if (best is not null)
-                return (enemy.Cell, best);
         }
-        return null;
+        return best;
     }
 
     private static bool Limited(FightSpell spell) =>
@@ -90,7 +98,7 @@ public static class MonsterMind
                 continue;
             actionLeft[here.Cell] = here.Action;
             if (here.Previous is not null && options.Any(o => o.Spell.Cost <= here.Action && o.Spell.MovementCost <= here.Movement
-                && fight.CanCast(self, o.Spell, here.Cell, o.Target)))
+                && fight.InReach(self, o.Spell, here.Cell, o.Target)))
             {
                 List<Cell> path = [];
                 for (Step? step = here; step is not null; step = step.Previous)
