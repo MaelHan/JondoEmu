@@ -14,6 +14,99 @@ public sealed class MonsterMindTests
     };
 
     [Fact]
+    public void The_upstream_limit_applies_to_the_whole_turn_including_retargeting()
+    {
+        var (fight, me, near, far) = Met(Shot with { Cost = 1 }, (1, 0), (3, 0));
+        me.ActionPoints = 40;
+        MonsterMind.Play(fight, me);
+        Assert.False(near.Alive);
+        Assert.Equal((100, 20), (far.Health, me.ActionPoints));
+    }
+
+    [Fact]
+    public void A_boss_uses_the_spells_of_its_current_form_then_its_own_again()
+    {
+        var place = new Place(1, 0, 0, 0);
+        var boss = new Challenger(-1, ActorKind.Monster, 17, 10, place) { Health = 100, ActionPoints = 6, Spells = [Shot] };
+        var victim = boss with { Id = -2, Breed = 1, Place = new Place(1, 2, 0, 0) };
+        var area = new MonsterArea(1, 0, 0, 1, 1, [17]) { Boss = 17 };
+        var fight = new Fight(1, new Arena(place, null), [boss], [victim], new HandClock(), _ => Task.CompletedTask)
+            { Against = new MonsterGroup(-3, area, []) };
+        Fighter me = fight.Fighters[0], target = fight.Fighters[1];
+        me.Lasting.Add(new Lasting(1, Shot.Effects[0], me, me, 1) { Instead = [Shot with { Uid = 2, Cost = 6 }] });
+        MonsterMind.Play(fight, me);
+        Assert.Equal(95, target.Health);
+        me.Lasting.Clear();
+        me.Rest();
+        me.StartTurn();
+        MonsterMind.Play(fight, me);
+        Assert.Equal(85, target.Health);
+    }
+
+    [Fact]
+    public void A_borrowed_spell_can_reach_beyond_the_normal_deck()
+    {
+        var (fight, me, near, _) = Met(Shot with { MaxRange = 1 }, (3, 0), (5, 0));
+        me.MovementPoints = 0;
+        me.Lasting.Add(new Lasting(1, Shot.Effects[0], me, me, 1) { Lends = Shot with { Uid = 2 } });
+        MonsterMind.Play(fight, me);
+        Assert.Equal(90, near.Health);
+    }
+
+    [Theory]
+    [InlineData(FightProperty.Invisible, false)]
+    [InlineData(FightProperty.WellHidden, false)]
+    [InlineData(FightProperty.Invisible, true)]
+    public void Only_visible_opponents_are_aimed_at(int property, bool revealed)
+    {
+        var (fight, me, near, far) = Met(Shot, (1, 0), (3, 0));
+        void Give(int value) => near.Lasting.Add(new Lasting(value, Does(EffectAction.Property, Enemy), me, near, 1) { Value = value });
+        Give(property);
+        if (revealed)
+            Give(FightProperty.Revealed);
+        MonsterMind.Play(fight, me);
+        Assert.Equal(revealed ? (90, 100) : (100, 90), (near.Health, far.Health));
+    }
+
+    [Fact]
+    public void An_attack_limited_only_per_target_can_be_used_once_on_each()
+    {
+        var (fight, me, near, far) = Met(Shot with { Cost = 0, PerTarget = 1 }, (1, 0), (3, 0));
+        MonsterMind.Play(fight, me);
+        Assert.Equal((95, 95, 6), (near.Health, far.Health, me.ActionPoints));
+    }
+
+    [Fact]
+    public void A_ranged_monster_steps_back_to_meet_its_minimum_range()
+    {
+        var (fight, me, near, _) = Met(Shot with { MinRange = 3 }, (2, 0), (8, 0));
+        MonsterMind.Play(fight, me);
+        Assert.Equal(3, Arena.Distance(me.Cell, near.Cell));
+        Assert.Equal(2, me.MovementPoints);
+        Assert.True(near.Health < 100);
+    }
+
+    [Fact]
+    public void It_can_step_off_the_direct_path_to_line_up_a_diagonal_spell()
+    {
+        var (fight, me, near, _) = Met(Shot with { DiagonallyOnly = true }, (2, 0), (8, 0));
+        MonsterMind.Play(fight, me);
+        Assert.Equal(1, me.MovementPoints);
+        Assert.True(near.Health < 100);
+    }
+
+    [Fact]
+    public void An_immobile_monster_cannot_reposition_for_a_shot()
+    {
+        var (fight, me, near, _) = Met(Shot with { MinRange = 3 }, (2, 0), (8, 0));
+        me.Lasting.Add(new Lasting(1, Does(EffectAction.Property, Enemy), me, me, 1) { Value = FightProperty.DoesNotMove });
+        var start = me.Cell;
+        MonsterMind.Play(fight, me);
+        Assert.Equal(start, me.Cell);
+        Assert.Equal(100, near.Health);
+    }
+
+    [Fact]
     public void A_nearer_enemy_off_the_line_does_not_hide_a_clear_shot()
     {
         var (fight, me, near, far) = Met(Shot with { InLineOnly = true }, (1, 1), (3, 0));

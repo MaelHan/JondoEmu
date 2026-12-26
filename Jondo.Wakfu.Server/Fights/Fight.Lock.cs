@@ -37,6 +37,6 @@ public sealed partial class Fight
     }
 
     public bool Sees(Cell from, Cell target) => new Sight(Arena.FloorsOf, (x, y) => _fighters.Exists(each =>
-        each.Alive && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground && !each.Has(FightProperty.WellHidden) && !each.Has(FightProperty.SeenThrough)
-        && (!each.Has(FightProperty.Invisible) || each.Has(FightProperty.Revealed)))).IsClear(from, target);
+        each.Alive && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground
+        && each.Visible && !each.Has(FightProperty.SeenThrough))).IsClear(from, target);
 }
