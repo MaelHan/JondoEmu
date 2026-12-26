@@ -17,7 +17,7 @@ public static class MonsterMind
             if (spell is not null)
             {
                 var before = (self.ActionPoints, self.MovementPoints, self.WakfuPoints);
-                if (!fight.Cast(self, spell, enemy.Cell))
+                if (!fight.CastResolved(self, spell, enemy.Cell))
                     return;
                 // Reactions can refund the entire cost. Never repeat an unbounded cast for free.
                 if (spell.PerTurn == 0 && spell.Cooldown == 0 && spell.PerTarget == 0
@@ -47,7 +47,7 @@ public static class MonsterMind
 
     private static FightSpell? Best(Fight fight, Fighter self, Cell from, Cell target) =>
         self.Has(FightProperty.CannotCast) ? null : self.Who.Spells
-            .Select(spell => fight.Now(self, spell, target))
+            .Select(spell => fight.ResolveCast(self, spell, target))
             .Where(spell => spell.Hurts && Limited(spell) && fight.CanCast(self, spell, from, target))
             .MaxBy(spell => spell.Power / (spell.Cost + 1.0));
 

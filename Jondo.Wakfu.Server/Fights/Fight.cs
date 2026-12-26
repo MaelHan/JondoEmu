@@ -446,9 +446,12 @@ public sealed partial class Fight
     /// <summary>Where the spell being cast comes out of a portal, if it goes by one.</summary>
     internal Cell? CastFrom { get; private set; }
 
-    public bool Cast(Fighter fighter, FightSpell spell, Cell target)
+    public bool Cast(Fighter fighter, FightSpell spell, Cell target) =>
+        CastResolved(fighter, ResolveCast(fighter, spell, target), target);
+
+    // A monster already evaluated the conditions to choose its spell. Do not roll them a second time.
+    internal bool CastResolved(Fighter fighter, FightSpell spell, Cell target)
     {
-        spell = Now(fighter, spell, target);
         if (!CanCast(fighter, spell, fighter.Cell, target))
             return false;
         Cell? cameFrom = CastFrom;
@@ -473,7 +476,7 @@ public sealed partial class Fight
     }
 
     /// <summary>A spell as it is cast now: some cost or reach something else while a condition holds.</summary>
-    internal FightSpell Now(Fighter fighter, FightSpell spell, Cell target)
+    internal FightSpell ResolveCast(Fighter fighter, FightSpell spell, Cell target)
     {
         FightSpell now = spell;
         foreach (var (criterion, cast) in spell.Others)

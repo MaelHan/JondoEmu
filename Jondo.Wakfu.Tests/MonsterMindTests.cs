@@ -1,6 +1,7 @@
 using Jondo.Wakfu.Protocol.Messages;
 using Jondo.Wakfu.Server.Data;
 using Jondo.Wakfu.Server.Fights;
+using Jondo.Wakfu.Server.World;
 using static Jondo.Wakfu.Tests.SpellRunTests;
 
 namespace Jondo.Wakfu.Tests;
@@ -84,5 +85,24 @@ public sealed class MonsterMindTests
         var (fight, me, near, far) = Met(spell, (1, 0), (3, 0));
         MonsterMind.Play(fight, me);
         Assert.Equal((95, 100, 6), (near.Health, far.Health, me.ActionPoints));
+    }
+
+    private sealed class Rolls : Random
+    {
+        public int Count { get; private set; }
+        public override int Next(int maxValue) => maxValue == 17 ? Count++ % 17 : base.Next(maxValue);
+    }
+
+    [Fact]
+    public void A_cast_condition_is_not_rolled_again_after_the_spell_is_chosen()
+    {
+        var rolls = new Rolls();
+        var spell = Shot with { Others = [("GetRandomNumber(17) > 0", Shot with { Cost = 7 })] };
+        var caster = new Challenger(-1, ActorKind.Monster, 1, 10, new Place(1, 0, 0, 0)) { Health = 100, ActionPoints = 6, Spells = [spell] };
+        var target = caster with { Id = -2, Place = new Place(1, 1, 0, 0), Health = 1 };
+        var fight = new Fight(1, new Arena(caster.Place, null), [caster], [target], new HandClock(), _ => Task.CompletedTask) { Lots = rolls };
+        MonsterMind.Play(fight, fight.Fighters[0]);
+        Assert.False(fight.Fighters[1].Alive);
+        Assert.Equal(1, rolls.Count);
     }
 }
