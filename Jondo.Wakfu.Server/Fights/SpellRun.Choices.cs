@@ -4,6 +4,9 @@ namespace Jondo.Wakfu.Server.Fights;
 
 internal sealed partial class SpellRun
 {
+    internal bool CanSelect(Fighter caster, Fighter target, SpellEffect effect) =>
+        TargetsOf(effect, new Scene(caster, target.Cell, null, spell.Level)).Contains(target);
+
     // A boss may have no ordinary attack. Look for an immediate blow, a loss
     // of armour or a forced move on the chosen enemy. Never execute a spell
     // just to find out, or consume chance rolls while planning.

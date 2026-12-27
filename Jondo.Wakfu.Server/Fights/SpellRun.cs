@@ -253,19 +253,23 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
         return new Outcome(true);
     }
 
-    private bool Summon(SpellEffect effect, Scene scene)
+    internal Challenger? SummonedBy(Fighter caster, SpellEffect effect, int? at = null)
     {
         const int ofSpell = -1, ofCaster = -2;
-        int level = ValueOf(effect, 1, scene.Level) switch
+        int current = at ?? spell.Level;
+        int level = ValueOf(effect, 1, current) switch
         {
-            null or ofSpell => scene.Level,
-            ofCaster => scene.Caster.Who.Level,
+            null or ofSpell => current,
+            ofCaster => caster.Who.Level,
             { } given => Math.Max(0, given),
         };
-        return spell.SummonOf(ValueOf(effect, 0, scene.Level) ?? 0, level) is { } who
+        return spell.SummonOf(ValueOf(effect, 0, current) ?? 0, level);
+    }
+
+    private bool Summon(SpellEffect effect, Scene scene) =>
+        SummonedBy(scene.Caster, effect, scene.Level) is { } who
             && fight.Summon(scene.Caster, effect, who, scene.Cell, ValueOf(effect, 4, scene.Level) is >= 0 and <= 1 and var team ? team : scene.Caster.Team,
                 ValueOf(effect, 3, scene.Level) is >= 0 and var facing ? facing : null) is not null;
-    }
 
     /// <summary>The cell at the same distance on the other side of the caster, or of the cell itself; or a quarter of a turn away.</summary>
     private Cell? Faced(SpellEffect effect, Scene scene)

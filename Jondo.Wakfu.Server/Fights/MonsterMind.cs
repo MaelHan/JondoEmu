@@ -108,7 +108,70 @@ public static class MonsterMind
                         return (enemy.Cell, spell);
                 }
         }
-        return best;
+        return best ?? Assist(fight, self, enemies);
+    }
+
+    // Reserve fallback actions for explicit single effects. Composite spells may
+    // spend a state or consume a creature as part of a scripted sequence.
+    private static (Cell, FightSpell)? Assist(Fight fight, Fighter self, Fighter[] enemies)
+    {
+        foreach (var known in self.Castable)
+        {
+            if (known.Hurts || known.Effects is not [var effect] || effect.Waits || effect.Critical
+                || !effect.IsAt(known.Level) || effect.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase)
+                || effect.Values.Count == 0 || effect.Values[0].Rounded(known.Level) <= 0)
+                continue;
+            if (effect.Action == EffectAction.Summon)
+            {
+                if (self.Summoner is null && Reinforce(fight, self, enemies[0], known, effect) is { } call)
+                    return call;
+                continue;
+            }
+            if (effect.Area != AreaShape.Point || !effect.Targets.HasFlag(EffectTargets.InArea)
+                && !effect.Targets.HasFlag(EffectTargets.Caster) && effect.Targets != EffectTargets.Anybody)
+                continue;
+            bool drain = effect.Action is EffectAction.ActionPointsLoss or EffectAction.MovementPointsLoss or EffectAction.WakfuPointsLoss;
+            bool heal = EffectAction.HealElement(effect.Action) is not null;
+            if (!drain && !heal && effect.Action is not (EffectAction.ArmorGift or EffectAction.ArmorGain or EffectAction.WakfuPointsGain))
+                continue;
+            var targets = drain ? enemies.AsEnumerable() : fight.Fighters
+                .Where(ally => ally.Team == self.Team && ally.Alive && !ally.Gone && ally.CarriedBy is null)
+                .OrderBy(ally => (double)ally.Health / ally.MostHealth);
+            foreach (var target in targets)
+            {
+                bool needed = effect.Action switch
+                {
+                    EffectAction.ActionPointsLoss => target.ActionPoints > 0,
+                    EffectAction.MovementPointsLoss => target.MovementPoints > 0,
+                    EffectAction.WakfuPointsLoss => target.WakfuPoints > 0,
+                    EffectAction.WakfuPointsGain => target.WakfuPoints < target.MostWakfuPoints,
+                    EffectAction.ArmorGain or EffectAction.ArmorGift => target.Armor == 0 && target.RoomForArmor > 0,
+                    _ => target.Health < target.MostHealth,
+                };
+                if (!needed)
+                    continue;
+                var spell = fight.ResolveCast(self, known, target.Cell);
+                if (Limited(spell) && new SpellRun(fight, spell).CanSelect(self, target, effect)
+                    && fight.CanCast(self, spell, self.Cell, target.Cell))
+                    return (target.Cell, spell);
+            }
+        }
+        return null;
+    }
+
+    private static (Cell, FightSpell)? Reinforce(Fight fight, Fighter self, Fighter enemy, FightSpell known, SpellEffect effect)
+    {
+        int breed = effect.Values[0].Rounded(known.Level);
+        if (!known.OnFreeCellOnly || known.PerTurn == 0 && known.Cooldown == 0 || known.Others.Count != 0
+            || known.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase) || effect.Criterion.Length != 0
+            || effect.Values.Count > 4 && effect.Values[4].Rounded(known.Level) is >= 0 and <= 1 and var side && side != self.Team
+            || fight.Fighters.Any(other => other.Summoner == self && other.Who.Breed == breed && other.Alive)
+            || !self.HasLeft(known, self.Cell))
+            return null;
+        foreach (var cell in fight.Arena.Nearest(enemy.Cell))
+            if (fight.CanCast(self, known, self.Cell, cell))
+                return new SpellRun(fight, known).SummonedBy(self, effect) is not null ? (cell, known) : null;
+        return null;
     }
 
     private static int BurstPower(Fight fight, Fighter self, FightSpell spell)
