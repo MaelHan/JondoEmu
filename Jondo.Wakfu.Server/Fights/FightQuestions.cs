@@ -6,7 +6,7 @@ namespace Jondo.Wakfu.Server.Fights;
 /// <summary>Answers what the conditions of the effects ask about a fight.</summary>
 /// <param name="cause">What set the effect off, when something did.</param>
 internal sealed class FightQuestions(
-    Fight fight, Fighter caster, Fighter? target, Cell cell, FightSpell spell, int level, Happening? cause = null)
+    Fight fight, Fighter caster, Fighter? target, Cell cell, FightSpell spell, int level, Happening? cause = null, bool viaGate = false)
 {
     /// <summary>What a spell is among the things that hold effects.</summary>
     private const int SpellContainer = 11, StateContainer = 3;
@@ -27,7 +27,8 @@ internal sealed class FightQuestions(
             "ischaracter" => Yes(who?.Who.Kind == ActorKind.Player),
             "getdistancebetweencasterandtarget" => Arena.Distance(caster.Cell, target?.Cell ?? cell),
             "istargetcellfree" => Yes(fight.IsFree(cell)),
-            "usegateeffect" or "usegatetriggeringeffect" => Yes(fight.CastFrom is not null),
+            "usegateeffect" => Yes(viaGate || fight.CastFrom is not null),
+            "usegatetriggeringeffect" => Yes(fight.CastFrom is not null),
             "iscarrying" => Yes((given.Count > 0 ? who : caster)?.Carries is not null),
             "iscarried" => Yes(who?.CarriedBy is not null),
             "haslineofsight" => caster is null || target is null || fight.Sees(caster.Cell, target.Cell) ? 1 : 0,
@@ -92,7 +93,7 @@ internal sealed class FightQuestions(
             "isowndeposit" => Yes(ZoneOf(target)?.Caster == caster),
             "getdistancetoclosestspecificarea" => who is null ? -1 : fight.Zones.Where(each => each.Row.Id == (int)first && (second == 0 || each.Caster == caster))
                 .Select(each => Arena.Distance(each.Cell, who.Cell)).DefaultIfEmpty(-1).Min(),
-            "hasvalidgatefortp" => Yes(who is not null && fight.Zones.Any(each => each.IsGate && each.Caster.Team == who.Team && fight.IsFree(each.Cell)
+            "hasvalidgatefortp" => Yes(who is not null && !who.Has(FightProperty.CannotUseGates) && fight.Zones.Any(each => each.IsGate && each.Caster.Team == who.Team && fight.IsFree(each.Cell)
                 && Arena.Distance(each.Cell, who.Cell) is var far && far >= first && far <= second)),
             "getphysicalradius" => 0,                    // everybody takes one cell
             "getinstanceid" => fight.Arena.World,

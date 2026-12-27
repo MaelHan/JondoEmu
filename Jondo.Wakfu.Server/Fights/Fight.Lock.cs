@@ -16,7 +16,7 @@ public sealed partial class Fight
         if (who.CarriedBy is not null || who.Has(FightProperty.CannotBeLocked))
             return (0, 0);
         List<Fighter> enemies = [.. Fighters.Where(other => other.Alive && other.Team != who.Team && other.CarriedBy is null && Arena.Distance(other.Cell, cell) == 1
-                && other.Who.Kind != ActorKind.Ground && !other.Has(FightProperty.CannotLock) && !other.Has(FightProperty.Invisible) && !other.Has(FightProperty.WellHidden))
+                && !other.Gone && other.Who.Kind != ActorKind.Ground && !other.Has(FightProperty.CannotLock) && other.Visible)
             .OrderByDescending(other => other.Stat(FighterStat.Lock))];
         if (enemies.Count == 0)
             return (0, 0);
@@ -40,6 +40,6 @@ public sealed partial class Fight
 
     // When planning a walk, the old position of the moving fighter will be empty.
     private bool Sees(Cell from, Cell target, Fighter? leaving) => new Sight(Arena.FloorsOf, (x, y) => _fighters.Exists(each =>
-        each != leaving && each.Alive && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground
+        each != leaving && each.Alive && !each.Gone && each.CarriedBy is null && (each.Cell.X, each.Cell.Y) == (x, y) && each.Who.Kind != ActorKind.Ground
         && each.Visible && !each.Has(FightProperty.SeenThrough))).IsClear(from, target);
 }

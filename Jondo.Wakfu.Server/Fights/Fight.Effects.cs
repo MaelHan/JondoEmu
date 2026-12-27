@@ -137,7 +137,7 @@ public sealed partial class Fight
     internal void Carry(Fighter caster, Fighter target, SpellEffect effect)
     {
         if (caster == target || caster.Carries is not null || caster.CarriedBy is not null || target.CarriedBy is not null || target.Carries is not null
-            || target.Has(FightProperty.CannotBeCarried) || target.Has(FightProperty.Stabilized))
+            || target.Has(FightProperty.CannotBeCarried) || ResistsMovement(target))
             return;
         Cell before = target.Cell;
         (caster.Carries, target.CarriedBy, target.Cell) = (target, caster, caster.Cell);
@@ -220,9 +220,12 @@ public sealed partial class Fight
         Slide(who, who, effect, cells, at => (at.X + x, at.Y + y));
     }
 
+    private static bool ResistsMovement(Fighter who) => !who.Alive || who.Gone || who.Has(FightProperty.Stabilized)
+        || who.Has(FightProperty.Rooted) || who.Has(FightProperty.CannotBeMoved);
+
     internal bool CanShove(Fighter from, Fighter who, int cells)
     {
-        if (cells == 0 || from.Cell == who.Cell || who.CarriedBy is not null || who.Has(FightProperty.Stabilized) || who.Has(FightProperty.Rooted) || who.Has(FightProperty.CannotBeMoved))
+        if (cells == 0 || from.Cell == who.Cell || who.CarriedBy is not null || ResistsMovement(who))
             return false;
         (int x, int y) = EffectArea.Step(cells > 0 ? Towards(from.Cell, who.Cell) : Towards(who.Cell, from.Cell));
         return Arena.At(who.Cell.X + x, who.Cell.Y + y) is { } next && Arena.Around(who.Cell).Contains(next) && IsFree(next);
@@ -266,7 +269,7 @@ public sealed partial class Fight
 
     internal void Teleport(Fighter caster, Fighter who, Cell cell, SpellEffect effect)
     {
-        if (!IsFree(cell))
+        if (!IsFree(cell) || caster != who && ResistsMovement(who))
             return;
         PutDown(who.CarriedBy);
         Cell before = who.Cell;
@@ -277,7 +280,8 @@ public sealed partial class Fight
 
     internal void Swap(Fighter caster, Fighter other, SpellEffect effect)
     {
-        if (caster == other || caster.CarriedBy is not null || other.CarriedBy is not null)
+        if (caster == other || caster.CarriedBy is not null || other.CarriedBy is not null
+            || ResistsMovement(caster) || ResistsMovement(other))
             return;
         (caster.Cell, other.Cell) = (other.Cell, caster.Cell);
         Tell(Of(caster, other, effect, 0) with { Lands = caster.Cell, OtherLands = other.Cell });

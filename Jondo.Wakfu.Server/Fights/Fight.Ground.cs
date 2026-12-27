@@ -72,7 +72,7 @@ public sealed partial class Fight
     }
 
     /// <summary>Somebody is no longer where it was.</summary>
-    private void Moved(Fighter fighter, Cell? before)
+    private void Moved(Fighter fighter, Cell? before, bool stops = true)
     {
         if (fighter.Cell == before)
             return;
@@ -80,7 +80,7 @@ public sealed partial class Fight
         {
             Cell from = load.Cell;
             load.Cell = fighter.Cell;
-            Moved(load, from);
+            Moved(load, from, stops);
         }
 
         foreach (Zone zone in _zones.Where(each => each.Carrier == fighter).ToList())
@@ -92,21 +92,27 @@ public sealed partial class Fight
 
         foreach (Zone zone in _zones.ToList())
             if (zone.Carrier != fighter)
-                Reach(zone, fighter, before is { } left && zone.Covers(left), stays: false);
+                Reach(zone, fighter, before is { } left && zone.Covers(left), stays: false, stops);
     }
+
+    private bool CrossesGround(Cell from, Cell to) => _zones.Exists(zone =>
+        zone.Covers(to) ? zone.Row.SetOffBy.Contains(GroundEvent.ComesIn) && !zone.Covers(from)
+                        : zone.Row.UndoneBy.Contains(GroundEvent.GoesOut) && zone.Covers(from));
 
     /// <summary>One of the two has moved, and what was in is out, or the other way round.</summary>
     /// <param name="stays">Whether it is the ground that moves, and not who is on it.</param>
-    private void Reach(Zone zone, Fighter fighter, bool wasIn, bool stays)
+    private void Reach(Zone zone, Fighter fighter, bool wasIn, bool stays, bool stops = true)
     {
         if (!zone.Covers(fighter.Cell))
         {
             if (wasIn && zone.Row.UndoneBy.Contains(GroundEvent.GoesOut))
                 Undo(zone, fighter);
         }
+        else if (!wasIn && !stops)
+            Act(zone, fighter, GroundEvent.ComesIn);
         else if (!wasIn)
             Act(zone, fighter, GroundEvent.ComesIn, GroundEvent.StopsIn);
-        else if (!stays)
+        else if (!stays && stops)
             Act(zone, fighter, GroundEvent.StopsIn);
     }
 
