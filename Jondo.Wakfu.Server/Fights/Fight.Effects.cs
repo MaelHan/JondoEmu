@@ -341,6 +341,9 @@ public sealed partial class Fight
 
     private static bool Says(SpellEffect effect, int index) => effect.Values.Count > index && effect.Values[index].Rounded(1) != 0;
 
+    // Applying a state may cast a different spell, with its own SpellRun, in the same call chain.
+    internal HashSet<(Fighter Target, int State, int Level)> ApplyingStates { get; } = [];
+
     internal Lasting PutOn(Fighter caster, Fighter target, SpellEffect effect, SpellState state, int level, Zone? from) => Stay(
         new Lasting(NextNumber(), effect, caster, target, state.Turns.Rounded(level) is > 0 and var turns ? turns : -1)
         {

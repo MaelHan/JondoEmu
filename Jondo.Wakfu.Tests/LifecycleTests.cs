@@ -44,6 +44,38 @@ public sealed class LifecycleTests
         Assert.Equal((2, 90), (visits, enemy.Health));
     }
 
+    [Fact]
+    public void A_state_that_invokes_a_second_spell_cannot_replace_itself_through_that_spell()
+    {
+        int visits = 0;
+        var enter = Does(EffectAction.PutState, Enemy, 17, 1, -1);
+        var invoke = Does(EffectAction.CastSpell, Enemy, 7, 0, 0);
+        var state = new SpellState(17, 1) { Replaceable = true, Effects = [1, 2] };
+        FightSpell Next() => Spell(enter) with
+        {
+            StateOf = _ => state, EffectOf = id => id == 1 ? invoke : Hit,
+            SpellOf = (_, _) => ++visits < 12 ? Next() : null,
+        };
+        var (fight, me, _, enemy) = Party();
+        new SpellRun(fight, Next()).Go(me, enemy.Cell);
+        Assert.Equal((1, 95), (visits, enemy.Health));
+        new SpellRun(fight, Next()).Go(me, enemy.Cell);
+        Assert.Equal((2, 90), (visits, enemy.Health));
+    }
+
+    [Fact]
+    public void A_self_incrementing_state_has_a_finite_stack_even_with_a_high_level_cap()
+    {
+        var enter = Does(EffectAction.PutState, Enemy, 19, 1, -1);
+        var state = new SpellState(19, 20) { Cumulative = true, Effects = [1] };
+        var spell = Spell(enter) with { StateOf = _ => state, EffectOf = _ => enter };
+        var (fight, me, _, enemy) = Party();
+        new SpellRun(fight, spell).Go(me, enemy.Cell);
+        Assert.Equal(8, enemy.InState(19)!.Level);
+        new SpellRun(fight, spell).Go(me, enemy.Cell);
+        Assert.Equal(16, enemy.InState(19)!.Level);
+    }
+
     [Theory]
     [InlineData(true, 0)]
     [InlineData(false, 20)]

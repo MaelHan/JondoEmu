@@ -636,12 +636,11 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
     {
         if (target.InState(id) is not { State: { } state } before)
             return;
-        fight.TakeAway(before);
         if (levels > 0 && levels < before.Level)
-            Enter(state, before.Effect, before.Caster, target, before.Level - levels, before.From);
+            Enter(state, before.Effect, before.Caster, target, before.Level - levels, before.From, before);
+        else
+            fight.TakeAway(before);
     }
-
-    private HashSet<(Fighter Target, int State, int Level)>? _applying;
 
     /// <summary>A state is put on with its level; some add up, and some give way to one that is not lower.</summary>
     private int PutState(SpellEffect effect, Scene scene, Fighter target, int id)
@@ -650,36 +649,36 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
         if (level <= 0 || (chance >= 0 && !fight.Luck(chance)) || spell.StateOf(id) is not { } state
             || target.Lasting.Exists(each => each.State?.Immunities.Contains(id) == true))
             return 0;
-        if (target.InState(id) is { } before)
+        var before = target.InState(id);
+        if (before is not null)
         {
             if (state.Cumulative && before.Level < state.MaxLevel)
                 level += before.Level;
             else if (!state.Replaceable || level < before.Level)
                 return 0;
-            if (_applying?.Contains((target, id, Math.Min(level, Math.Max(1, state.MaxLevel)))) == true)
-                return 0;
-            fight.TakeAway(before);
         }
 
-        Enter(state, effect, scene.Caster, target, Math.Min(level, Math.Max(1, state.MaxLevel)), scene.From);
-        return level;
+        return Enter(state, effect, scene.Caster, target, Math.Min(level, Math.Max(1, state.MaxLevel)), scene.From, before) ? level : 0;
     }
 
-    private void Enter(SpellState state, SpellEffect effect, Fighter caster, Fighter target, int level, Zone? from)
+    private bool Enter(SpellState state, SpellEffect effect, Fighter caster, Fighter target, int level, Zone? from, Lasting? before)
     {
-        _applying ??= [];
-        if (!_applying.Add((target, state.Id, level)))
-            return;
+        var key = (target, state.Id, level);
+        if (fight.ApplyingStates.Count >= Deepest || !fight.ApplyingStates.Add(key))
+            return false;
         try
         {
+            if (before is not null)
+                fight.TakeAway(before);
             Lasting put = fight.PutOn(caster, target, effect, state, level, from);
             foreach (SpellEffect inner in state.Effects.Select(spell.EffectOf).OfType<SpellEffect>())
                 if (target.Lasting.Contains(put))
                     Run(inner, new Scene(caster, target.Cell, target, level, State: put), Deepest);
+            return true;
         }
         finally
         {
-            _applying.Remove((target, state.Id, level));
+            fight.ApplyingStates.Remove(key);
         }
     }
 
