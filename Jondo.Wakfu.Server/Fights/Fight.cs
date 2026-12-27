@@ -538,7 +538,8 @@ public sealed partial class Fight
                 Leave(new SpellRun(this, game), Puzzle.Marking, mark, _fighters[0], Puzzle.At(cell), 1, 0, null, null);
         Raise(new Happening(new HashSet<int> { FightEvent.FightStart }, null, null) { ToAll = true }, Moment.Event);
         NewRound();
-        NextTurn();
+        if (!Finish())
+            NextTurn();
     }
 
     private void NewRound()
@@ -577,6 +578,16 @@ public sealed partial class Fight
     {
         while (_phase == FightPhase.Going)
         {
+            // Some scenarios include objects that stay alive without turns.
+            // With no remaining participant to act, no timer can advance the fight.
+            if (!_order.Exists(each => each.Alive))
+            {
+                if (!Finish() && !_order.Exists(each => each.Alive))
+                    End(winner: -1);
+                if (!Over)
+                    continue;
+                return;
+            }
             if (++_turn >= _order.Count)
             {
                 if (NextWave is not null && _round >= RiftRounds)
@@ -587,6 +598,8 @@ public sealed partial class Fight
 
                 _turn = 0;
                 NewRound();
+                if (Finish())
+                    return;
             }
 
             Fighter fighter = _order[_turn];

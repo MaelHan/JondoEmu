@@ -34,7 +34,7 @@ public sealed class Lasting(long uid, SpellEffect effect, Fighter caster, Fighte
     public Lasting? Source { get; init; }
 
     /// <summary>The side somebody was of before.</summary>
-    public int Before { get; init; }
+    public int Before { get; internal set; }
 
     public FightSpell? Lends { get; init; }
 

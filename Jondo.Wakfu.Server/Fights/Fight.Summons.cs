@@ -8,11 +8,12 @@ public sealed partial class Fight
 {
     /// <summary>Below zero, as all that the server plays, and far from the numbers of the monsters of the world.</summary>
     private const long SummonIds = 1L << 41;
+    private readonly HashSet<int> _entering = [];
 
     /// <summary>It plays after who called it, unless the effect says otherwise.</summary>
     internal Fighter? Summon(Fighter caster, SpellEffect effect, Challenger who, Cell cell, int team, int? facing, int after = 1, (int Place, float Main, float Other)? captive = null)
     {
-        if (!IsFree(cell))
+        if (!IsFree(cell) || _entering.Contains(who.Breed))
             return null;
         int slot = _fighters.Count;
         var summon = new Fighter(who with { Id = -(SummonIds | (uint)NextNumber()), Place = who.Place with { X = cell.X, Y = cell.Y, Altitude = cell.Altitude } }, team, cell)
@@ -39,7 +40,21 @@ public sealed partial class Fight
                 Name = who.Name, TurnsAfter = after, Captive = captive,
             },
         });
-        Moved(summon, null);
+        // A newly called creature has the same passive deck as one placed
+        // before combat. Avoid a recursive chain of entry summons.
+        _entering.Add(who.Breed);
+        try
+        {
+            foreach (FightSpell passive in who.Passives)
+                if (summon.Alive)
+                    new SpellRun(this, passive).Stand(summon);
+            if (summon.Alive)
+                Moved(summon, null);
+        }
+        finally
+        {
+            _entering.Remove(who.Breed);
+        }
         return summon;
     }
 }

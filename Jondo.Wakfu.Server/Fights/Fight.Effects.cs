@@ -60,6 +60,8 @@ public sealed partial class Fight
 
     internal int Hurt(Fighter caster, Fighter target, SpellEffect effect, int amount)
     {
+        if (!target.Alive || amount <= 0)
+            return 0;
         Blocked = caster != target && !effect.Has(EffectMark.CannotBeBlocked) && target.Stat(FighterStat.Block) is > 0 and var block && Luck(block);
         if (Blocked)
             amount = Blow.AfterBlock(amount);
@@ -73,6 +75,8 @@ public sealed partial class Fight
 
     internal void Kill(Fighter caster, Fighter target, SpellEffect effect)
     {
+        if (!target.Alive)
+            return;
         target.Fall();
         Show(caster, target, effect, 0);
         Dies(caster, target);
@@ -93,8 +97,15 @@ public sealed partial class Fight
         PutDown(dead.CarriedBy);
         foreach (Lasting aura in dead.Lasting.Where(each => each.Zone?.Carrier == dead).ToList())
             TakeAway(aura);
-        foreach (Lasting side in dead.Lasting.Where(each => each.Effect.Action == EffectAction.ChangeSide))
-            dead.Team = side.Before;
+        if (dead.Lasting.Find(each => each.Effect.Action == EffectAction.ChangeSide) is { } first)
+            dead.Team = first.Before;
+        // Remove dependent effects even when a state has conferred them on
+        // somebody else. A dead caster no longer supplies a turn clock.
+        foreach (Lasting state in dead.Lasting.Where(each => each.State is not null).ToList())
+            TakeAway(state);
+        foreach (Lasting timed in _fighters.Where(each => each != dead).SelectMany(each => each.Lasting)
+            .Where(each => each.Clock == dead && each.Turns > 0).ToList())
+            TakeAway(timed);
         dead.Lasting.Clear();
         foreach (Fighter summon in _fighters.Where(each => each.Summoner == dead && each.Alive).ToList())
         {
@@ -336,10 +347,17 @@ public sealed partial class Fight
     {
         Fighter holder = what.Holder;
         int most = holder.MostHealth;
-        if (!holder.Lasting.Remove(what))
+        int index = holder.Lasting.IndexOf(what);
+        if (index < 0)
             return;
+        holder.Lasting.RemoveAt(index);
         if (what.Effect.Action == EffectAction.ChangeSide)
-            holder.Team = what.Before;
+        {
+            if (holder.Lasting.FindIndex(index, each => each.Effect.Action == EffectAction.ChangeSide) is >= 0 and var next)
+                holder.Lasting[next].Before = what.Before;
+            else
+                holder.Team = what.Before;
+        }
         foreach (Lasting child in _fighters.SelectMany(each => each.Lasting).Where(each => each.Source == what).ToList())
             TakeAway(child);
         if (holder.Alive && EffectAction.Boosts(what.Effect.Action) is { } less && Says(what.Effect, 2))
