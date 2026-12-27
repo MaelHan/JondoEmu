@@ -1,0 +1,96 @@
+using Jondo.Wakfu.Protocol.Messages;
+using Jondo.Wakfu.Server.Data;
+using Jondo.Wakfu.Server.Fights;
+using Jondo.Wakfu.Server.World;
+using static Jondo.Wakfu.Tests.SpellRunTests;
+using static Jondo.Wakfu.Tests.TacticsTests;
+
+namespace Jondo.Wakfu.Tests;
+
+public sealed class LifecycleTests
+{
+    private static readonly SpellEffect Hit = Does(EffectKind.FireDamage, Enemy, 5);
+
+    [Fact]
+    public void A_chain_of_triggered_spells_keeps_the_same_depth_budget()
+    {
+        int lookups = 0;
+        var invoke = Does(EffectAction.CastSpell, Enemy, 7, 0, 0);
+        FightSpell Next() => Spell(invoke) with
+        {
+            SpellOf = (_, _) => ++lookups < 40 ? Next() : null,
+        };
+        var (fight, me, _, enemy) = Party();
+        new SpellRun(fight, Next()).Go(me, enemy.Cell, deep: 3);
+        Assert.Equal(2, lookups);
+        Assert.Equal(6, me.ActionPoints);
+    }
+
+    [Fact]
+    public void A_replaceable_state_cannot_reenter_itself_while_applying_its_effects()
+    {
+        int visits = 0;
+        var enter = Does(EffectAction.PutState, Enemy, 17, 1, -1);
+        var state = new SpellState(17, 1) { Replaceable = true, Effects = [1, 2] };
+        var spell = Spell(enter) with
+        {
+            StateOf = _ => state, EffectOf = id => id == 2 ? Hit : ++visits < 20 ? enter : null,
+        };
+        var (fight, me, _, enemy) = Party(spell);
+        Assert.True(fight.Cast(me, spell, enemy.Cell));
+        Assert.Equal((1, 95), (visits, enemy.Health));
+        Assert.Equal(1, enemy.InState(17)!.Level);
+        Assert.True(fight.Cast(me, spell, enemy.Cell));
+        Assert.Equal((2, 90), (visits, enemy.Health));
+    }
+
+    [Theory]
+    [InlineData(true, 0)]
+    [InlineData(false, 20)]
+    public void The_resurrection_rule_reported_on_death_survives_effect_cleanup(bool forbidden, int health)
+    {
+        var (fight, me, _, player) = Party();
+        if (forbidden)
+            fight.Stay(new Lasting(1, Does(EffectAction.Property, Enemy), me, player, 2) { Value = FightProperty.CannotBeRaised });
+        fight.Kill(me, player, Hit);
+        Assert.Empty(player.Lasting);
+        Assert.Equal(health, fight.Rise(me, player, Does(EffectAction.Raise, Enemy), 20));
+        Assert.Equal(health, player.Health);
+    }
+
+    [Fact]
+    public void A_dead_owner_cannot_leave_an_unexpiring_timed_trap()
+    {
+        var (fight, me, _, enemy) = Party();
+        var glyph = new GroundArea(12, "TRAP") { Shape = AreaShape.Point };
+        var spell = Spell(Hit);
+        fight.Leave(new SpellRun(fight, spell), Hit, glyph, me, new Cell(1, 0, 0), 1, 2, null, null);
+        fight.Leave(new SpellRun(fight, spell), Hit, glyph, enemy, new Cell(2, 0, 0), 1, 2, null, null);
+        fight.Kill(enemy, me, Hit);
+        Assert.Same(enemy, Assert.Single(fight.Zones).Caster);
+    }
+
+    [Fact]
+    public void Armour_follows_the_health_cap_and_negative_damage_cannot_add_armour()
+    {
+        var (fight, me, _, player) = Party();
+        Assert.Equal(50, fight.Arm(me, player, Does(EffectAction.ArmorGain, Enemy, 80), 80));
+        Assert.Equal(0, player.Hurt(-5));
+        Assert.Equal(50, player.Armor);
+        player.SetHealth(40, true);
+        Assert.Equal((40, 20, 0), (player.Health, player.Armor, player.RoomForArmor));
+    }
+
+    [Fact]
+    public void A_departed_player_does_not_count_or_take_damage_in_an_area()
+    {
+        var (fight, me, _, player) = Party();
+        player.Gone = true;
+        var nova = Spell(Hit with { Area = AreaShape.Circle, AreaSize = [5] });
+        var questions = new FightQuestions(fight, me, player, player.Cell, nova, 1);
+        Assert.False(Criterion.Holds("IsInPlay(\"target\")", questions.Answer));
+        Assert.True(Criterion.Holds("GetEnnemyCountInRange(5, \"caster\") = 0", questions.Answer));
+        new SpellRun(fight, nova).Go(me, me.Cell);
+        Assert.Equal(100, player.Health);
+    }
+}

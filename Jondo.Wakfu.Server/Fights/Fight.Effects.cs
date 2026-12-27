@@ -60,6 +60,7 @@ public sealed partial class Fight
 
     internal int Hurt(Fighter caster, Fighter target, SpellEffect effect, int amount)
     {
+        Blocked = false;
         if (!target.Alive || amount <= 0)
             return 0;
         Blocked = caster != target && !effect.Has(EffectMark.CannotBeBlocked) && target.Stat(FighterStat.Block) is > 0 and var block && Luck(block);
@@ -86,17 +87,24 @@ public sealed partial class Fight
     private void Dies(Fighter killer, Fighter dead)
     {
         _fallen.Add(dead);
-        Tell(new FighterDeath(Id, NextNumber(), dead.Id) { CanBeRaised = CanBeRaised(dead) });
+        bool canRise = CanBeRaised(dead);
+        if (!canRise)
+            _outOfPlay.Add(dead);
+        Tell(new FighterDeath(Id, NextNumber(), dead.Id) { CanBeRaised = canRise });
         Raise(FightEvent.Death, killer, dead);
+        if (dead.Alive)
+            return;
         Raise(FightEvent.KnockedOut, killer, dead);
-        if (!CanBeRaised(dead))
+        if (dead.Alive)
+            return;
+        if (!canRise)
             Raise(FightEvent.OutOfPlay, killer, dead);
         if (dead is { Captive: { } place, Summoner: { } master })
             master.CameBack[place] = _round;
         PutDown(dead);
         PutDown(dead.CarriedBy);
-        foreach (Lasting aura in dead.Lasting.Where(each => each.Zone?.Carrier == dead).ToList())
-            TakeAway(aura);
+        foreach (Lasting ground in dead.Lasting.Where(each => each.Zone is not null).ToList())
+            TakeAway(ground);
         if (dead.Lasting.Find(each => each.Effect.Action == EffectAction.ChangeSide) is { } first)
             dead.Team = first.Before;
         // Remove dependent effects even when a state has conferred them on
@@ -115,8 +123,10 @@ public sealed partial class Fight
     }
 
     /// <summary>Only players can be brought back, and not for ever.</summary>
-    private static bool CanBeRaised(Fighter fighter) =>
-        fighter.Who.Kind == ActorKind.Player && fighter.Summoner is null && !fighter.Gone && !fighter.Has(FightProperty.CannotBeRaised);
+    private readonly HashSet<Fighter> _outOfPlay = [];
+    private bool CanBeRaised(Fighter fighter) =>
+        fighter.Who.Kind == ActorKind.Player && fighter.Summoner is null && !fighter.Gone
+        && !_outOfPlay.Contains(fighter) && !fighter.Has(FightProperty.CannotBeRaised);
 
     /// <summary>Somebody knocked out plays again, where it fell; the passive spells it had come with it.</summary>
     internal int Rise(Fighter caster, Fighter target, SpellEffect effect, int health)
@@ -186,6 +196,9 @@ public sealed partial class Fight
     internal int Arm(Fighter caster, Fighter target, SpellEffect effect, int amount)
     {
         int room = target.RoomForArmor;
+        amount = Math.Clamp(amount, 0, room);
+        if (amount == 0)
+            return 0;
         target.Armor += amount;
         Tell(Of(caster, target, effect, amount) with { Room = room });
         return amount;

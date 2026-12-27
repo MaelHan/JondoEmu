@@ -32,7 +32,7 @@ internal sealed class FightQuestions(
             "iscarrying" => Yes((given.Count > 0 ? who : caster)?.Carries is not null),
             "iscarried" => Yes(who?.CarriedBy is not null),
             "haslineofsight" => caster is null || target is null || fight.Sees(caster.Cell, target.Cell) ? 1 : 0,
-            "isinplay" => Yes((who ?? target)?.Alive == true),
+            "isinplay" => Yes((who ?? target) is { Alive: true, Gone: false }),
             "isoffplay" => Yes(who?.Alive == false),
             "hasstate" or "hasstatefromuser" or "hasstatefromlevel" => Yes(who?.InState((int)first) is { } state
                 && (name != "hasstate" || second <= 0 || state.Level == second)
@@ -209,7 +209,7 @@ internal sealed class FightQuestions(
 
     /// <summary>Those alive no farther than so many cells, itself included; below zero, all.</summary>
     private IEnumerable<Fighter> Near(Fighter? who, double far) => who is null ? []
-        : fight.Fighters.Where(each => each.Alive && (far < 0 || Arena.Distance(each.Cell, who.Cell) <= far));
+        : fight.Fighters.Where(each => each.Alive && !each.Gone && (far < 0 || Arena.Distance(each.Cell, who.Cell) <= far));
 
     /// <summary>The others alive from so many cells on and up to so many; with one number, up to it.</summary>
     private IEnumerable<Fighter> Around(Fighter? who, IReadOnlyList<CriterionValue> given)

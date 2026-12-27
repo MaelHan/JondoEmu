@@ -137,7 +137,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
                 || (zone.Body == scene.Target && effect.Targets == EffectTargets.InArea)) // a group within another that went to it
             .Select(zone => zone.Body));
         bool asksForFallen = effect.Action is EffectAction.Raise or EffectAction.Capture || effect.Targets.HasFlag(EffectTargets.KnockedOut) || effect.Criterion.Contains("IsOffPlay", StringComparison.OrdinalIgnoreCase);
-        return all.Where(fighter => (fighter.Alive || asksForFallen) && fighter.CarriedBy is null && Fits(effect.Targets, fighter, scene)
+        return all.Where(fighter => !fighter.Gone && (fighter.Alive || asksForFallen) && fighter.CarriedBy is null && Fits(effect.Targets, fighter, scene)
             && (area is null || area.Contains((fighter.Cell.X, fighter.Cell.Y))) && CanGo(effect, scene, fighter));
     }
 
@@ -284,7 +284,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
     /// <summary>Another spell of whoever casts, at the same level; it pays for it unless the effect says no.</summary>
     private bool CastOther(SpellEffect effect, Scene scene, Cell cell, int deep)
     {
-        if (deep <= 0 || spell.SpellOf(ValueOf(effect, 0, scene.Level) ?? 0, scene.Level) is not { } other)
+        if (deep <= 1 || spell.SpellOf(ValueOf(effect, 0, scene.Level) ?? 0, scene.Level) is not { } other)
             return false;
         if (ValueOf(effect, 2, scene.Level) != 0)
         {
@@ -320,7 +320,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
         Outcome outcome = EffectAction.Gathers(effect.Action) || effect.Action is EffectAction.GroupOnTargets or EffectAction.GroupByLot
                 or EffectAction.GroupByDistance or EffectAction.GroupSomeByLot or EffectAction.GroupTimes or EffectAction.OneAfterAnother
             ? Gather(effect, scene with { Cell = target.Cell }, target, deep)
-            : new Outcome(true, Do(effect, scene, target, what));
+            : new Outcome(true, Do(effect, scene, target, what, deep));
         (what.Value, what.Blocked) = (outcome.Value, effect.DamageElement is not null && fight.Blocked);
         fight.Raise(what, Moment.AfterDoing);
         return outcome;
@@ -391,7 +391,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
     }
 
     /// <summary>Does it, and says how much of it there really was.</summary>
-    private int Do(SpellEffect effect, Scene scene, Fighter target, Happening what)
+    private int Do(SpellEffect effect, Scene scene, Fighter target, Happening what, int deep)
     {
         Fighter caster = scene.Caster;
         int amount = what.Value, turns = effect.Turns.Rounded(scene.Level);
@@ -469,7 +469,7 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
                     fight.TakeAway(each);
                 return 0;
             case EffectAction.CastSpell:
-                CastOther(effect, scene, target.Cell, Deepest / 2);
+                CastOther(effect, scene, target.Cell, deep);
                 return 0;
             case EffectAction.Redirect when scene.Cause is { } cause:
                 Fighter instead = ValueOf(effect, 1, scene.Level) == 1 ? target : caster;
@@ -641,6 +641,8 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
             Enter(state, before.Effect, before.Caster, target, before.Level - levels, before.From);
     }
 
+    private HashSet<(Fighter Target, int State, int Level)>? _applying;
+
     /// <summary>A state is put on with its level; some add up, and some give way to one that is not lower.</summary>
     private int PutState(SpellEffect effect, Scene scene, Fighter target, int id)
     {
@@ -654,6 +656,8 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
                 level += before.Level;
             else if (!state.Replaceable || level < before.Level)
                 return 0;
+            if (_applying?.Contains((target, id, Math.Min(level, Math.Max(1, state.MaxLevel)))) == true)
+                return 0;
             fight.TakeAway(before);
         }
 
@@ -663,10 +667,20 @@ internal sealed partial class SpellRun(Fight fight, FightSpell spell, bool criti
 
     private void Enter(SpellState state, SpellEffect effect, Fighter caster, Fighter target, int level, Zone? from)
     {
-        Lasting put = fight.PutOn(caster, target, effect, state, level, from);
-        foreach (SpellEffect inner in state.Effects.Select(spell.EffectOf).OfType<SpellEffect>())
-            if (target.Lasting.Contains(put))            // one of them may take it away
-                Run(inner, new Scene(caster, target.Cell, target, level, State: put), Deepest);
+        _applying ??= [];
+        if (!_applying.Add((target, state.Id, level)))
+            return;
+        try
+        {
+            Lasting put = fight.PutOn(caster, target, effect, state, level, from);
+            foreach (SpellEffect inner in state.Effects.Select(spell.EffectOf).OfType<SpellEffect>())
+                if (target.Lasting.Contains(put))
+                    Run(inner, new Scene(caster, target.Cell, target, level, State: put), Deepest);
+        }
+        finally
+        {
+            _applying.Remove((target, state.Id, level));
+        }
     }
 
     /// <summary>The second one does as much as the first one did, or a share of it: a blow that heals who gives it.</summary>

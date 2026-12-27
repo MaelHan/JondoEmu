@@ -162,8 +162,10 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     private const int ArmorShare = 50;
 
     /// <summary>How much more armour it can have; only a player's has a limit.</summary>
-    public int RoomForArmor => Who.Kind != ActorKind.Player ? int.MaxValue
-        : Math.Max(0, Blow.Round(MostHealth * (ArmorShare + Stat(FighterStat.ArmorLimit)) / 100f) - Armor);
+    private int ArmorCapacity => Who.Kind != ActorKind.Player ? int.MaxValue
+        : Math.Max(0, Blow.Round(MostHealth * ((ArmorShare + Stat(FighterStat.ArmorLimit)) / 100f)));
+
+    public int RoomForArmor => Math.Max(0, ArmorCapacity - Armor);
 
     private int _mostHealth = who.Health;
 
@@ -290,12 +292,14 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
         MovementPoints = MostMovementPoints;
     }
 
-    /// <summary>Takes health away, once armour is gone, and gives back how much really went of both.</summary>
     /// <summary>All it has been hurt in the fight.</summary>
     public long Suffered { get; private set; }
 
+    /// <summary>Takes health away, once armour is gone, and gives back how much really went of both.</summary>
     public int Hurt(int amount, bool throughArmor = false)
     {
+        if (!Alive || amount <= 0)
+            return 0;
         int least = Lasting.Where(each => each.Effect.Action == EffectAction.LeastHealth).Select(each => each.Value).DefaultIfEmpty(0).Max();
         int stopped = throughArmor ? 0 : Math.Min(amount, Armor), taken = Math.Min(amount - stopped, Math.Max(0, Health - least));
         Armor -= stopped;
@@ -314,7 +318,10 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     public void SetHealth(int amount, bool most)
     {
         if (most)
+        {
             _mostHealth = amount;
+            Armor = Math.Min(Armor, ArmorCapacity);
+        }
         Health = Math.Clamp(amount, 1, MostHealth);
     }
 
@@ -342,6 +349,7 @@ public sealed class Fighter(Challenger who, int team, Cell cell)
     public void Fit()
     {
         Health = Math.Min(Health, MostHealth);
+        Armor = Math.Min(Armor, ArmorCapacity);
         ActionPoints = Math.Min(ActionPoints, MostActionPoints);
         MovementPoints = Math.Min(MovementPoints, MostMovementPoints);
         WakfuPoints = Math.Min(WakfuPoints, MostWakfuPoints);
