@@ -35,7 +35,7 @@ public static class MonsterMind
             else
             {
                 if (moved || self.MovementPoints <= 0 || self.Has(FightProperty.DoesNotMove)
-                    || !Reposition(fight, self, options, enemies[0], pursue: left == MostCasts))
+                    || !Reposition(fight, self, options, enemies, pursue: left == MostCasts))
                     return;
                 moved = true;
             }
@@ -61,20 +61,29 @@ public static class MonsterMind
             SpellEffect[] blows = [.. known.Effects.Where(e => e.DamageElement is not null && e.Targets.HasFlag(EffectTargets.InArea)
                 && !e.Waits && e.Criterion.Length == 0 && e.IsAt(known.Level))];
             bool area = blows.Any(e => e.Area != AreaShape.Point);
-            bool ground = area && (known.OnFreeCellOnly || known.Criterion.Contains("IsTargetCellFree", StringComparison.OrdinalIgnoreCase))
-                && !known.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase)
+            bool deterministic = !known.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase)
                 && !known.Others.Any(other => other.Criterion.Contains("GetRandomNumber", StringComparison.OrdinalIgnoreCase));
-            IEnumerable<Cell> targets = (area || burst > 0 ? enemies.Append(self) : enemies.AsEnumerable()).Select(enemy => enemy.Cell);
+            bool ground = area && deterministic && (known.OnFreeCellOnly || known.Criterion.Contains("IsTargetCellFree", StringComparison.OrdinalIgnoreCase));
+            bool point = !area && blows.Length > 0 && blows.Length == known.Effects.Count;
+            IEnumerable<Fighter> ordered = area || burst > 0 ? enemies.Append(self) : enemies;
+            if (point && deterministic)
+                ordered = enemies.OrderByDescending(other => (long)other.Health + other.Armor <= known.Power);
+            IEnumerable<Cell> targets = ordered.Select(enemy => enemy.Cell);
             if (ground)
                 targets = targets.Concat(fight.Arena.Nearest(self.Cell).Where(fight.IsFree));
+            else if (area && deterministic && enemies.Length > 1 && known.PerTarget == 0
+                && blows.All(hit => hit.Targets.HasFlag(EffectTargets.Enemies)))
+                targets = targets.Concat(enemies.SelectMany(enemy => fight.Arena.Around(enemy.Cell)).Distinct().Where(fight.IsFree));
             foreach (Cell cell in targets)
             {
                 var spell = fight.ResolveCast(self, known, cell);
                 if (!Limited(spell) || !fight.CanPay(self, spell, cell))
                     continue;
+                if (point && new SpellRun(fight, spell).NetTargets(self, cell, blows) <= 0)
+                    continue;
                 if (!fight.InReach(self, spell, self.Cell, cell))
                 {
-                    if (!ground && cell != self.Cell && spell.MovementCost < self.MovementPoints)
+                    if (!ground && cell != self.Cell && spell.MovementCost < self.MovementPoints && fight.StandingAt(cell) is not null)
                         options.Add((cell, spell));
                     continue;
                 }
@@ -84,11 +93,11 @@ public static class MonsterMind
                 double value = hits * (double)(spell.Power + burst) / (spell.Cost + 1.0);
                 if (value > score)
                     (best, score) = ((cell, spell), value);
-                if (!area || ground && hits == enemies.Length && known.Others.Count == 0)
+                if (!area || hits == enemies.Length && known.Others.Count == 0)
                     break;
             }
         }
-        if (best is null && options.Count == 0 && self.Summoner is null && self.Who.Breed > 0 && fight.Against?.Area.Boss == self.Who.Breed)
+        if (best is null && self.Summoner is null && self.Who.Breed > 0 && fight.Against?.Area.Boss == self.Who.Breed)
         {
             foreach (FightSpell known in self.Castable.Where(spell => !spell.Hurts))
                 foreach (Fighter enemy in enemies)
@@ -125,7 +134,7 @@ public static class MonsterMind
 
     // Visit positions in order of movement cost, including lock. Reuse the resolved
     // costs for planning. Reconsider them after the actual walk and its triggers.
-    private static bool Reposition(Fight fight, Fighter self, List<(Cell Target, FightSpell Spell)> options, Fighter nearest, bool pursue)
+    private static bool Reposition(Fight fight, Fighter self, List<(Cell Target, FightSpell Spell)> options, Fighter[] enemies, bool pursue)
     {
         Dictionary<Cell, int> actionLeft = [];
         PriorityQueue<Step, (int, int)> open = new();
@@ -157,7 +166,14 @@ public static class MonsterMind
                     open.Enqueue(new Step(next, ap, mp, here), (-mp, -ap));
         }
 
-        return pursue && fight.Arena.Way(self.Cell, nearest.Cell, cell => cell != nearest.Cell && !fight.IsFree(cell)) is { Count: > 2 } way
-            && fight.Walk(self, way.Take(way.Count - 1).ToList());
+        if (!pursue)
+            return false;
+        foreach (var enemy in enemies)
+        {
+            var way = fight.Arena.Way(self.Cell, enemy.Cell, cell => cell != enemy.Cell && !fight.IsFree(cell));
+            if (way is not null)
+                return way.Count > 2 && fight.Walk(self, way.Take(way.Count - 1).ToList());
+        }
+        return false;
     }
 }
