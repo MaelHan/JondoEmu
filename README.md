@@ -671,7 +671,7 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**127 of 1,465 quests completed (8.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**129 of 1,465 quests completed (8.8%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
@@ -698,8 +698,8 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 4 | `██████░░░░` **60%** | 3/5 |
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
-| Wild Estate | `██████░░░░` **62.5%** | 15/24 |
-| **All quests** | **8.7%** | **127/1465** |
+| Wild Estate | `███████░░░` **70.8%** | 17/24 |
+| **All quests** | **8.8%** | **129/1465** |
 
 <details>
 <summary>Show the 160 remaining areas and categories with no recorded completion</summary>
@@ -899,7 +899,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Nations - Chapter 4 | 2927, 2929, 5495 |
 | Nations - Chapter 5 | 2930, 3010, 3011, 3012, 3013, 3014 |
 | Otomai's Disciples | 1695, 1708 |
-| Wild Estate | 1616, 1617, 1618, 1620, 1621, 1622, 1623, 1631, 1632, 1637, 1646, 1677, 1678, 1679, 1686 |
+| Wild Estate | 1616, 1617, 1618, 1620, 1621, 1622, 1623, 1631, 1632, 1637, 1638, 1646, 1665, 1677, 1678, 1679, 1686 |
 
 </details>
 <!-- wakfu-quest-status:end -->
