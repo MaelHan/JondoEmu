@@ -671,7 +671,7 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**194 of 1,465 quests completed (13.2%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**195 of 1,465 quests completed (13.3%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
@@ -680,6 +680,8 @@ Each quest counts once when a test character finishes it in the [game client](ht
 **Bilbiza dance floor (30 December 2026).** The leader passed the dance challenge. All three journals recorded the win and the two conversations with Bilby King and Bring Comedead (1264, 1266, 1267). The client runs included a wrong move, a loss and a retry. [PR #542](https://github.com/Keka-Bron/JondoEmu/pull/542) follows the VIP entrance.
 
 **Pacgelax and the Gelax Show (30 December 2026).** Alizane cleared the Citron maze in 29 rounds. The trio returned to the King, repeated a colour to check the reset, solved the sequence and defeated the Bilbyboys and the Gelificator. The final fight took 11 rounds. All three journals recorded 1268–1272. The total excludes hidden Citron entry 1471. These runs used level 180 characters, saved checkpoints, staff travel between venues and automated client clicks. The Menthe route remains untested. [PR #550](https://github.com/Keka-Bron/JondoEmu/pull/550) covers Citron and the show.
+
+**Bilbiza by boat (31 December 2026).** Three level 245 characters took the boat from Bonta. Each received 17,307 XP and started the beach programme quest on arrival. The run used a saved checkpoint, staff travel to the Astrub port and automated clicks. Only invitation 1512 counts. Its alternative, 1510, remains unplayed. [PR #552](https://github.com/Keka-Bron/JondoEmu/pull/552) covers the invitation.
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -690,7 +692,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Astrub - Prologue | `██████░░░░` **60%** | 6/10 |
 | Astrub - Secondary Quests | `██████████` **100%** | 9/9 |
 | Astrub - Sewers | `██████████` **100%** | 5/5 |
-| Bilbiza - Main Quest | `█████████░` **85.7%** | 12/14 |
+| Bilbiza - Main Quest | `█████████░` **92.9%** | 13/14 |
 | Boss Hunt [006-020] | `████████░░` **75%** | 3/4 |
 | Boss Hunt [021-035] | `██████████` **100%** | 3/3 |
 | Celestial Island of Rii | `██████████` **100%** | 9/9 |
@@ -709,7 +711,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **13.2%** | **194/1465** |
+| **All quests** | **13.3%** | **195/1465** |
 
 **Wild Estate · Quest 1684 in progress.** All three test characters collected the four gems in the [Bwork temple](https://github.com/MaelHan/JondoEmu/blob/4a14b722/docs/qa/wakfu-bwork-temple-fr.md). The quest stays out of the completed total until the party finishes the escape. [PR #514](https://github.com/Keka-Bron/JondoEmu/pull/514)
 
@@ -893,7 +895,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Astrub - Prologue | 2165, 2166, 2170, 5491, 5568, 5569 |
 | Astrub - Secondary Quests | 1721, 1726, 2158, 2159, 2160, 2161, 2162, 2190, 2191 |
 | Astrub - Sewers | 2139, 2147, 2149, 2150, 2151 |
-| Bilbiza - Main Quest | 1260, 1261, 1262, 1263, 1264, 1266, 1267, 1268, 1269, 1270, 1271, 1272 |
+| Bilbiza - Main Quest | 1260, 1261, 1262, 1263, 1264, 1266, 1267, 1268, 1269, 1270, 1271, 1272, 1512 |
 | Boss Hunt [006-020] | 4140, 4141, 4142 |
 | Boss Hunt [021-035] | 4144, 4145, 4146 |
 | Celestial Island of Rii | 5143, 5144, 5145, 5146, 5155, 5156, 5160, 5161, 5163 |
