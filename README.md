@@ -671,11 +671,11 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**181 of 1,465 quests completed (12.4%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**186 of 1,465 quests completed (12.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**Mount Zinit, chapter 1 (30 December 2026).** Three level 180 characters with adjusted aptitude points cleared the first room of Schnek Cave in three turns. The [earlier attempt](https://github.com/Keka-Bron/JondoEmu/pull/529) confirmed that a second hero could damage the Queen after the kiss. [PR #535](https://github.com/Keka-Bron/JondoEmu/pull/535) checks the room objectives and eligibility for the egg. The quest is still open.
+**Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The DJ challenge and the amulet are still open.
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -686,6 +686,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Astrub - Prologue | `██████░░░░` **60%** | 6/10 |
 | Astrub - Secondary Quests | `██████████` **100%** | 9/9 |
 | Astrub - Sewers | `██████████` **100%** | 5/5 |
+| Bilbiza - Main Quest | `███░░░░░░░` **28.6%** | 4/14 |
 | Boss Hunt [006-020] | `████████░░` **75%** | 3/4 |
 | Boss Hunt [021-035] | `██████████` **100%** | 3/3 |
 | Celestial Island of Rii | `██████████` **100%** | 9/9 |
@@ -696,7 +697,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Level Group [021-035] | `█░░░░░░░░░` **14.3%** | 1/7 |
 | Mentorship | `██████████` **100%** | 1/1 |
 | Mineral Tower | `██████████` **100%** | 2/2 |
-| Mount Zinit - Chapter 1 | `████░░░░░░` **38.5%** | 10/26 |
+| Mount Zinit - Chapter 1 | `████░░░░░░` **42.3%** | 11/26 |
 | Nations - Chapter 1 | `██████████` **100%** | 9/9 |
 | Nations - Chapter 2 | `██████████` **100%** | 20/20 |
 | Nations - Chapter 3 | `█████████░` **90.5%** | 19/21 |
@@ -704,7 +705,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **12.4%** | **181/1465** |
+| **All quests** | **12.7%** | **186/1465** |
 
 **Wild Estate · Quest 1684 in progress.** All three test characters collected the four gems in the [Bwork temple](https://github.com/MaelHan/JondoEmu/blob/4a14b722/docs/qa/wakfu-bwork-temple-fr.md). The quest stays out of the completed total until the party finishes the escape. [PR #514](https://github.com/Keka-Bron/JondoEmu/pull/514)
 
@@ -733,7 +734,6 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Bellaphone Island | `░░░░░░░░░░` **0%** | 0/3 |
 | Bellaphone Lineages | `░░░░░░░░░░` **0%** | 0/18 |
 | Bestial | `░░░░░░░░░░` **0%** | 0/2 |
-| Bilbiza - Main Quest | `░░░░░░░░░░` **0%** | 0/14 |
 | Bilbiza - Secondary Quests | `░░░░░░░░░░` **0%** | 0/3 |
 | Bitter-Hammer Caverns | `░░░░░░░░░░` **0%** | 0/3 |
 | Bonta - Contracts Rank I (66-80) | `░░░░░░░░░░` **0%** | 0/1 |
