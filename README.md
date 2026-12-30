@@ -675,7 +675,7 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**Mount Zinit, chapter 1 (30 December 2026).** Three characters cleared the first room of Schnek Cave. The [Queen Schnek test](https://github.com/Keka-Bron/JondoEmu/pull/529) confirmed that another hero could damage the Queen after the transformation and kiss. The party lost the fight, so the quest remains open.
+**Mount Zinit, chapter 1 (30 December 2026).** Three level 180 characters with adjusted aptitude points cleared the first room of Schnek Cave in three turns. The [earlier attempt](https://github.com/Keka-Bron/JondoEmu/pull/529) confirmed that a second hero could damage the Queen after the kiss. [PR #535](https://github.com/Keka-Bron/JondoEmu/pull/535) checks the room objectives and eligibility for the egg. The quest is still open.
 
 | Area | Played | Quests |
 |---|:---|:---:|
