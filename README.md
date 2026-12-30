@@ -671,11 +671,13 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**186 of 1,465 quests completed (12.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**189 of 1,465 quests completed (12.9%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The DJ challenge and the amulet are still open.
+**Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The amulet is still open.
+
+**Bilbiza dance floor (30 December 2026).** The leader passed the dance challenge. All three journals recorded the win and the two conversations with Bilby King and Bring Comedead (1264, 1266, 1267). The client runs included a wrong move, a loss and a retry. The Citron and Menthe trials remain open. [PR #542](https://github.com/Keka-Bron/JondoEmu/pull/542) follows the VIP entrance.
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -686,7 +688,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Astrub - Prologue | `██████░░░░` **60%** | 6/10 |
 | Astrub - Secondary Quests | `██████████` **100%** | 9/9 |
 | Astrub - Sewers | `██████████` **100%** | 5/5 |
-| Bilbiza - Main Quest | `███░░░░░░░` **28.6%** | 4/14 |
+| Bilbiza - Main Quest | `█████░░░░░` **50%** | 7/14 |
 | Boss Hunt [006-020] | `████████░░` **75%** | 3/4 |
 | Boss Hunt [021-035] | `██████████` **100%** | 3/3 |
 | Celestial Island of Rii | `██████████` **100%** | 9/9 |
@@ -705,12 +707,12 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **12.7%** | **186/1465** |
+| **All quests** | **12.9%** | **189/1465** |
 
 **Wild Estate · Quest 1684 in progress.** All three test characters collected the four gems in the [Bwork temple](https://github.com/MaelHan/JondoEmu/blob/4a14b722/docs/qa/wakfu-bwork-temple-fr.md). The quest stays out of the completed total until the party finishes the escape. [PR #514](https://github.com/Keka-Bron/JondoEmu/pull/514)
 
 <details>
-<summary>Show the 157 remaining areas and categories with no recorded completion</summary>
+<summary>Show the 156 remaining areas and categories with no recorded completion</summary>
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -889,6 +891,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Astrub - Prologue | 2165, 2166, 2170, 5491, 5568, 5569 |
 | Astrub - Secondary Quests | 1721, 1726, 2158, 2159, 2160, 2161, 2162, 2190, 2191 |
 | Astrub - Sewers | 2139, 2147, 2149, 2150, 2151 |
+| Bilbiza - Main Quest | 1260, 1261, 1262, 1263, 1264, 1266, 1267 |
 | Boss Hunt [006-020] | 4140, 4141, 4142 |
 | Boss Hunt [021-035] | 4144, 4145, 4146 |
 | Celestial Island of Rii | 5143, 5144, 5145, 5146, 5155, 5156, 5160, 5161, 5163 |
@@ -899,7 +902,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Level Group [021-035] | 3765 |
 | Mentorship | 2966 |
 | Mineral Tower | 3907, 3908 |
-| Mount Zinit - Chapter 1 | 3091, 3092, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3277 |
+| Mount Zinit - Chapter 1 | 3091, 3092, 3093, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3277 |
 | Nations - Chapter 1 | 2675, 2676, 2684, 2687, 2688, 2689, 2690, 2691, 5492 |
 | Nations - Chapter 2 | 2692, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708, 2709, 2710, 2711, 2712, 2713, 2714, 2720, 5493 |
 | Nations - Chapter 3 | 2715, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2770, 2799, 5494 |
