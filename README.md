@@ -671,17 +671,19 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**195 of 1,465 quests completed (13.3%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**196 of 1,465 quests completed (13.4%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The amulet is still open.
+**Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The trio returned for the amulet on 31 December.
 
 **Bilbiza dance floor (30 December 2026).** The leader passed the dance challenge. All three journals recorded the win and the two conversations with Bilby King and Bring Comedead (1264, 1266, 1267). The client runs included a wrong move, a loss and a retry. [PR #542](https://github.com/Keka-Bron/JondoEmu/pull/542) follows the VIP entrance.
 
 **Pacgelax and the Gelax Show (30 December 2026).** Alizane cleared the Citron maze in 29 rounds. The trio returned to the King, repeated a colour to check the reset, solved the sequence and defeated the Bilbyboys and the Gelificator. The final fight took 11 rounds. All three journals recorded 1268–1272. The total excludes hidden Citron entry 1471. These runs used level 180 characters, saved checkpoints, staff travel between venues and automated client clicks. The Menthe route remains untested. [PR #550](https://github.com/Keka-Bron/JondoEmu/pull/550) covers Citron and the show.
 
 **Bilbiza by boat (31 December 2026).** Three level 245 characters took the boat from Bonta. Each received 17,307 XP and started the beach programme quest on arrival. The run used a saved checkpoint, staff travel to the Astrub port and automated clicks. Only invitation 1512 counts. Its alternative, 1510, remains unplayed. [PR #552](https://github.com/Keka-Bron/JondoEmu/pull/552) covers the invitation.
+
+**Luminescent Amulet (31 December 2026).** Three level 180 heroes replayed the Gelificator fight in ten rounds. The waterproof chest granted one shared amulet. After the final dialogue, each hero earned 11,538 XP and started quest 3094. Only quest 3229 counts. The run used a saved checkpoint, increased strength, automated clicks and staff travel to the cave. [PR #553](https://github.com/Keka-Bron/JondoEmu/pull/553) covers the chest and handover.
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -703,7 +705,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Level Group [021-035] | `█░░░░░░░░░` **14.3%** | 1/7 |
 | Mentorship | `██████████` **100%** | 1/1 |
 | Mineral Tower | `██████████` **100%** | 2/2 |
-| Mount Zinit - Chapter 1 | `████░░░░░░` **42.3%** | 11/26 |
+| Mount Zinit - Chapter 1 | `█████░░░░░` **46.2%** | 12/26 |
 | Nations - Chapter 1 | `██████████` **100%** | 9/9 |
 | Nations - Chapter 2 | `██████████` **100%** | 20/20 |
 | Nations - Chapter 3 | `█████████░` **90.5%** | 19/21 |
@@ -711,9 +713,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **13.3%** | **195/1465** |
-
-**Wild Estate · Quest 1684 in progress.** All three test characters collected the four gems in the [Bwork temple](https://github.com/MaelHan/JondoEmu/blob/4a14b722/docs/qa/wakfu-bwork-temple-fr.md). The quest stays out of the completed total until the party finishes the escape. [PR #514](https://github.com/Keka-Bron/JondoEmu/pull/514)
+| **All quests** | **13.4%** | **196/1465** |
 
 <details>
 <summary>Show the 156 remaining areas and categories with no recorded completion</summary>
@@ -906,7 +906,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Level Group [021-035] | 3765 |
 | Mentorship | 2966 |
 | Mineral Tower | 3907, 3908 |
-| Mount Zinit - Chapter 1 | 3091, 3092, 3093, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3277 |
+| Mount Zinit - Chapter 1 | 3091, 3092, 3093, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3229, 3277 |
 | Nations - Chapter 1 | 2675, 2676, 2684, 2687, 2688, 2689, 2690, 2691, 5492 |
 | Nations - Chapter 2 | 2692, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708, 2709, 2710, 2711, 2712, 2713, 2714, 2720, 5493 |
 | Nations - Chapter 3 | 2715, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2770, 2799, 5494 |
