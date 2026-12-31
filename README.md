@@ -671,7 +671,7 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**196 of 1,465 quests completed (13.4%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**201 of 1,465 quests completed (13.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
@@ -682,6 +682,8 @@ Each quest counts once when a test character finishes it in the [game client](ht
 **Pacgelax and the Gelax Show (30 December 2026).** Alizane cleared the Citron maze in 29 rounds. The trio returned to the King, repeated a colour to check the reset, solved the sequence and defeated the Bilbyboys and the Gelificator. The final fight took 11 rounds. All three journals recorded 1268–1272. The total excludes hidden Citron entry 1471. These runs used level 180 characters, saved checkpoints, staff travel between venues and automated client clicks. The Menthe route remains untested. [PR #550](https://github.com/Keka-Bron/JondoEmu/pull/550) covers Citron and the show.
 
 **Bilbiza by boat (31 December 2026).** Three level 245 characters took the boat from Bonta. Each received 17,307 XP and started the beach programme quest on arrival. The run used a saved checkpoint, staff travel to the Astrub port and automated clicks. Only invitation 1512 counts. Its alternative, 1510, remains unplayed. [PR #552](https://github.com/Keka-Bron/JondoEmu/pull/552) covers the invitation.
+
+**Lower Slope and Ohwymi (31 December 2026).** Three level 180 heroes swam through the cave, defeated the Nostalgic Gravedigger, handed over four tears each and watched Ullu at the rocks (3094, 3095, 3231). They then sailed from Astrub via Sufokia and knocked on two doors and a trapdoor (1845, 1744). These runs used saved checkpoints, automated clicks and staff travel between locations. [PR #554](https://github.com/Keka-Bron/JondoEmu/pull/554) covers the Lower Slope fixes.
 
 **Luminescent Amulet (31 December 2026).** Three level 180 heroes replayed the Gelificator fight in ten rounds. The waterproof chest granted one shared amulet. After the final dialogue, each hero earned 11,538 XP and started quest 3094. Only quest 3229 counts. The run used a saved checkpoint, increased strength, automated clicks and staff travel to the cave. [PR #553](https://github.com/Keka-Bron/JondoEmu/pull/553) covers the chest and handover.
 
@@ -705,18 +707,19 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Level Group [021-035] | `█░░░░░░░░░` **14.3%** | 1/7 |
 | Mentorship | `██████████` **100%** | 1/1 |
 | Mineral Tower | `██████████` **100%** | 2/2 |
-| Mount Zinit - Chapter 1 | `█████░░░░░` **46.2%** | 12/26 |
+| Mount Zinit - Chapter 1 | `██████░░░░` **57.7%** | 15/26 |
 | Nations - Chapter 1 | `██████████` **100%** | 9/9 |
 | Nations - Chapter 2 | `██████████` **100%** | 20/20 |
 | Nations - Chapter 3 | `█████████░` **90.5%** | 19/21 |
 | Nations - Chapter 4 | `██████░░░░` **60%** | 3/5 |
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
+| Ohwymi | `█░░░░░░░░░` **6.3%** | 2/32 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **13.4%** | **196/1465** |
+| **All quests** | **13.7%** | **201/1465** |
 
 <details>
-<summary>Show the 156 remaining areas and categories with no recorded completion</summary>
+<summary>Show the 155 remaining areas and categories with no recorded completion</summary>
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -831,7 +834,6 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | New Sufokian Mine | `░░░░░░░░░░` **0%** | 0/3 |
 | Nogord Wungleezared | `░░░░░░░░░░` **0%** | 0/6 |
 | Ocean Prison | `░░░░░░░░░░` **0%** | 0/3 |
-| Ohwymi | `░░░░░░░░░░` **0%** | 0/32 |
 | Ouginak Story Arc | `░░░░░░░░░░` **0%** | 0/5 |
 | Pandalucia | `░░░░░░░░░░` **0%** | 0/1 |
 | Pandissident Village | `░░░░░░░░░░` **0%** | 0/3 |
@@ -906,12 +908,13 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Level Group [021-035] | 3765 |
 | Mentorship | 2966 |
 | Mineral Tower | 3907, 3908 |
-| Mount Zinit - Chapter 1 | 3091, 3092, 3093, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3229, 3277 |
+| Mount Zinit - Chapter 1 | 3091, 3092, 3093, 3094, 3095, 3220, 3222, 3223, 3224, 3226, 3227, 3228, 3229, 3231, 3277 |
 | Nations - Chapter 1 | 2675, 2676, 2684, 2687, 2688, 2689, 2690, 2691, 5492 |
 | Nations - Chapter 2 | 2692, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708, 2709, 2710, 2711, 2712, 2713, 2714, 2720, 5493 |
 | Nations - Chapter 3 | 2715, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2770, 2799, 5494 |
 | Nations - Chapter 4 | 2927, 2929, 5495 |
 | Nations - Chapter 5 | 2930, 3010, 3011, 3012, 3013, 3014 |
+| Ohwymi | 1744, 1845 |
 | Otomai's Disciples | 1695, 1708 |
 | Wild Estate | 1616, 1617, 1618, 1620, 1621, 1622, 1623, 1631, 1632, 1637, 1638, 1639, 1640, 1641, 1646, 1665, 1666, 1677, 1678, 1679, 1684, 1686, 1688 |
 
