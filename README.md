@@ -671,7 +671,7 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**212 of 1,465 quests completed (14.5%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**215 of 1,465 quests completed (14.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
@@ -683,7 +683,9 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Bilbiza by boat (31 December 2026).** Three level 245 characters took the boat from Bonta. Each received 17,307 XP and started the beach programme quest on arrival. The run used a saved checkpoint, staff travel to the Astrub port and automated clicks. Only invitation 1512 counts. Its alternative, 1510, remains unplayed. [PR #552](https://github.com/Keka-Bron/JondoEmu/pull/552) covers the invitation.
 
-**Ohwymi (31 December 2026).** Three level 180 heroes finished 11 more quests (1745–1753 and 1846–1847). They fought six Castucs in the inn, crossed the mountain pass, defeated the spring sentry, collected ten sap each and spoke to the village chief. The runs used saved checkpoints, automated clicks and staff travel between locations. The next language challenge remains uncounted because entering its first room advanced an objective without the puzzle. [PR #555](https://github.com/Keka-Bron/JondoEmu/pull/555) covers the inn, spring and disguise.
+**Castuc village and cemetery (31 December 2026).** The lead character won the three language lessons and the chief's trial. All three heroes completed quests 1754, 1755 and 1756. The cemetery entrance was replayed after fixing an immediate return to the desert. Tests used checkpoints, automated input and staff travel to the entrances. The crossing itself remains uncounted. [PR #556](https://github.com/Keka-Bron/JondoEmu/pull/556)
+
+**Ohwymi (31 December 2026).** Three level 180 heroes finished 11 more quests (1745–1753 and 1846–1847). They fought six Castucs in the inn, crossed the mountain pass, defeated the spring sentry, collected ten sap each and spoke to the village chief. The runs used saved checkpoints, automated clicks and staff travel between locations. [PR #555](https://github.com/Keka-Bron/JondoEmu/pull/555) covers the inn, spring and disguise.
 
 **Lower Slope and Ohwymi (31 December 2026).** Three level 180 heroes swam through the cave, defeated the Nostalgic Gravedigger, handed over four tears each and watched Ullu at the rocks (3094, 3095, 3231). They then sailed from Astrub via Sufokia and knocked on two doors and a trapdoor (1845, 1744). These runs used saved checkpoints, automated clicks and staff travel between locations. [PR #554](https://github.com/Keka-Bron/JondoEmu/pull/554) covers the Lower Slope fixes.
 
@@ -715,10 +717,10 @@ Each quest counts once when a test character finishes it in the [game client](ht
 | Nations - Chapter 3 | `█████████░` **90.5%** | 19/21 |
 | Nations - Chapter 4 | `██████░░░░` **60%** | 3/5 |
 | Nations - Chapter 5 | `█████████░` **85.7%** | 6/7 |
-| Ohwymi | `████░░░░░░` **40.6%** | 13/32 |
+| Ohwymi | `█████░░░░░` **50%** | 16/32 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **14.5%** | **212/1465** |
+| **All quests** | **14.7%** | **215/1465** |
 
 <details>
 <summary>Show the 155 remaining areas and categories with no recorded completion</summary>
@@ -916,7 +918,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Nations - Chapter 3 | 2715, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2770, 2799, 5494 |
 | Nations - Chapter 4 | 2927, 2929, 5495 |
 | Nations - Chapter 5 | 2930, 3010, 3011, 3012, 3013, 3014 |
-| Ohwymi | 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1751, 1752, 1753, 1845, 1846, 1847 |
+| Ohwymi | 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1751, 1752, 1753, 1754, 1755, 1756, 1845, 1846, 1847 |
 | Otomai's Disciples | 1695, 1708 |
 | Wild Estate | 1616, 1617, 1618, 1620, 1621, 1622, 1623, 1631, 1632, 1637, 1638, 1639, 1640, 1641, 1646, 1665, 1666, 1677, 1678, 1679, 1684, 1686, 1688 |
 
