@@ -675,7 +675,9 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**221 distinct quests across client and protocol checks** · 220 completed in the client and 5 through ordinary player messages. Quests 2675, 3971, 3973 and 5259 appear in both sets. Quest 4249 was completed only in the automated test. The area table below counts client playthroughs.
+**221 distinct quests across client and protocol checks** · 220 completed in the client and 7 through ordinary player messages. Quests 2159, 2675, 3971, 3973, 3974 and 5259 appear in both sets. Quest 4249 was completed only in the automated test. The area table below counts client playthroughs.
+
+**Astrub turn-ins (1 January 2027).** Local tests started beside Wikan Dewitt and Ruel with the relevant quest active for zero, two or three party members. Seed of Chaos (2159) paid 250 kamas, 577 XP and item 32788 per eligible character. First Bounty (3974) paid 3,000 kamas and 8,077 XP each and unlocked title 518 and emote 20230 for the account. The tests checked the rewards after reconnecting and rejected duplicate claims. Both quests already counted in the client total.
 
 **Ullu in Astrub (1 January 2027).** Heroes who joined after the leader arrived missed the offer from Pappy Pal. In four local tests, only characters at level 21 or above who had finished quest 2170 qualified. Starting beside Pappy Pal, the party completed five dialogue replies. After reconnecting, each eligible character had one item 18768 and 2,308 extra XP. This includes a party where two of the three characters qualified. Quest 2675 already counted in the client total.
 
@@ -683,20 +685,20 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...a3d4c9d962e1a51fdf14ec305ad129d26ee2d0c3) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/a3d4c9d962e1a51fdf14ec305ad129d26ee2d0c3/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...2ba16569bbdc344661b8917c350150b2a245fe83) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/2ba16569bbdc344661b8917c350150b2a245fe83/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 913 |
-| Skipped at least one step | 186 |
+| Reached the end with assistance | 911 |
+| Skipped at least one step | 188 |
 | Blocked or unavailable | 366 |
 | **Visible quests surveyed** | **1,465** |
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 913 successful assisted replays. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 911 successful assisted replays. In two consecutive runs, 904 quest IDs had a completion receipt in both. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 54 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 52 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
