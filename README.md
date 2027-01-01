@@ -697,12 +697,14 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **[Enurado vault golem](https://github.com/MaelHan/JondoEmu/commit/3cd16ab915b9ec98bd99c46ac1b4fc23b85c850e)** · Defeating the exposed glob now destroys its shell. If the glob survives three turns, it can rebuild the shell. All 113 targeted combat tests passed on both branches. The quest total stays unchanged until the full route is verified.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48/Jondo.Wakfu.Tests/Survey.md)
+**[Enurado vault key](https://github.com/MaelHan/JondoEmu/commit/c701b8b38864878746d3506e152a8478545c913b)** · Each eligible hero now receives one key when the party opens the chest. Tests covered zero, two and three eligible characters, repeated openings and reconnection. These checks start at the chest and do not count as a full quest completion.
+
+**Automated survey · 1 January 2027** · 284 tests passed · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...c701b8b38864878746d3506e152a8478545c913b) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/c701b8b38864878746d3506e152a8478545c913b/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 931 |
-| Skipped at least one step | 169 |
+| Reached the end with assistance | 930 |
+| Skipped at least one step | 170 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
@@ -714,9 +716,9 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-Of the 931 successful assisted runs, 57 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 69 distinct runs. The logs also show 18 runs with adjusted kill counts and five with a level increase after defeat. These groups can overlap.
+Of the 930 successful assisted runs, 58 credited a subquest directly and 17 credited an objective in another quest. Five did both, for 70 distinct runs. The logs also show 18 runs with adjusted kill counts and six with a level increase after defeat. These groups can overlap.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 931 successful assisted replays. The last two successful surveys shared 917 completed quest IDs. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 930 successful assisted replays. The last two successful surveys shared 920 completed quest IDs. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
