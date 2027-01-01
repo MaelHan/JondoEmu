@@ -675,6 +675,8 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
+**Tofu dungeon (1 January 2027).** Three level 245 characters cleared Stasis 3 in 4, 4 and 5 rounds. The level 26 Royal Tofu started on the nest with 1,083 HP. The trio used staff travel to reach the entrance, then automated clicks in the client to play through all three rooms and leave through the exit. This replay adds no quests to the total. [PR #559](https://github.com/Keka-Bron/JondoEmu/pull/559) checks the groups, combat stats and starting cells.
+
 **Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The trio returned for the amulet on 31 December.
 
 **Bilbiza dance floor (30 December 2026).** The leader passed the dance challenge. All three journals recorded the win and the two conversations with Bilby King and Bring Comedead (1264, 1266, 1267). The client runs included a wrong move, a loss and a retry. [PR #542](https://github.com/Keka-Bron/JondoEmu/pull/542) follows the VIP entrance.
