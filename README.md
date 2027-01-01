@@ -675,9 +675,11 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**238 distinct quests across client and protocol checks** · 220 completed in the client and 35 through ordinary player messages, with 17 in common. The protocol-only IDs are 1112, 1125, 1224, 1418, 1568, 1761, 1764, 1859, 1860, 1949, 1955, 1976, 1986, 2963, 3233, 3238, 3243 and 4249. The table counts client playthroughs.
+**241 distinct quests across client and protocol checks** · 220 completed in the client and 38 through ordinary player messages, with 17 in common. The protocol-only IDs are 1112, 1125, 1224, 1418, 1568, 1761, 1764, 1859, 1860, 1949, 1955, 1976, 1978, 1986, 1995, 2448, 2963, 3233, 3238, 3243 and 4249. The table counts client playthroughs.
 
 **Pandora (1 January 2027).** In [The Mission](https://methodwakfu.com/quetes/principales/la-voyageuse-prelude/), the portal used to land on an isolated tile. The new test follows the dialogue from Astrub to Chillberg, checks that the landing tile has an exit and verifies the position and 5,000 kamas per eligible character after reconnecting. A separate test checks that Pandora at home cannot complete 1955. Only her machine-room encounter counts.
+
+**The Voyager.** Three more quests passed the server checks. In Srambad, the party spoke to Chad after the militia encounter (1978). The [Enurado banker](https://methodwakfu.com/quetes/principales/enutrosor/) now pays only after the third reply (1995). The [Xelorium house](https://methodwakfu.com/quetes/principales/xelorium-passe/) now lets the party enter after the conversation (2448). Each test starts beside the speaker with earlier quests prepared, checks zero, two and three eligible characters and verifies rewards after reconnecting.
 
 **Three-character reports.** The Amakna tests now cover the exchanges in 2712–2714, including both items at the Bibliotemple. Two Ohwymi reports (1859–1860) check the village chief and the clan member. On Mount Zinit, all three characters have the report active but only those with the required artifact history earn credit for 3233, 3238 or 3243. These tests begin beside the speaker.
 
@@ -693,12 +695,12 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...cbea299eb2f9c425353c2ca2f033bda48457db6d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/cbea299eb2f9c425353c2ca2f033bda48457db6d/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 926 |
-| Skipped at least one step | 174 |
+| Reached the end with assistance | 931 |
+| Skipped at least one step | 169 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
@@ -710,11 +712,13 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-Of the 926 successful assisted runs, 56 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 68 distinct runs. The logs also show 18 runs with adjusted kill counts and four with a level increase after defeat. These groups can overlap.
+Of the 931 successful assisted runs, 57 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 69 distinct runs. The logs also show 18 runs with adjusted kill counts and five with a level increase after defeat. These groups can overlap.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 926 successful assisted replays. The last two successful surveys shared 918 completed quest IDs. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 931 successful assisted replays. The last two successful surveys shared 917 completed quest IDs. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
+
+**Royal Piwi.** Across Stasis 1–10 the ally four cells away gained 50 Block and 25 Critical Hit. The ally five cells away, the boss and the players received neither bonus. Both bonuses expired at the start of the boss's next turn.
 
 **Abraknelle.** At Stasis 1–10 the ring hit the first two cells and spared the third. Two marked characters more than doubled the damage compared with a single mark. The test applies the spells directly.
 
@@ -722,7 +726,7 @@ The simulator can supply items, move characters and change its clock. A blocked 
 
 **Wild Gobball.** At Stasis 1–10, a scout used the spirit glyph and broke the boss’s shield so a second attacker could deal damage. The shield returned on the next turn. This test used a synthetic arena and extra movement points.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 53 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 52 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
