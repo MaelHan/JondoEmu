@@ -699,12 +699,16 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **[Enurado vault key](https://github.com/MaelHan/JondoEmu/commit/c701b8b38864878746d3506e152a8478545c913b)** · Each eligible hero now receives one key when the party opens the chest. Tests covered zero, two and three eligible characters, repeated openings and reconnection. These checks start at the chest and do not count as a full quest completion.
 
-**Automated survey · 1 January 2027** · 284 tests passed · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...c701b8b38864878746d3506e152a8478545c913b) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/c701b8b38864878746d3506e152a8478545c913b/Jondo.Wakfu.Tests/Survey.md)
+**[Grandmeow’s House](https://github.com/MaelHan/JondoEmu/commit/1faf2319ad03b9fc75f4fc8d2990160c4759b33d)** · The three rooms now have separate combat areas. A test drew starting cells 100 times per room and kept both teams off the flea border. In the client, three heroes and Percedal won the second room and the boss fight in three rounds each. The leader skipped both ending scenes, returned to Astrub and finished quest 5568 with Goultard. This replay started after room one and adds no new quest to the count.
+
+**[Flexington](https://github.com/MaelHan/JondoEmu/commit/5c5df4225)** · Combat tests checked the opening cannon in four directions across Stasis 1–10. Deployment starts on turn four and repeats every other turn. A distant summon can draw the boss away, provided there is room for him to land.
+
+**Automated survey · 1 January 2027** · 301 tests passed · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...1faf2319ad03b9fc75f4fc8d2990160c4759b33d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/1faf2319ad03b9fc75f4fc8d2990160c4759b33d/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 930 |
-| Skipped at least one step | 170 |
+| Reached the end with assistance | 936 |
+| Skipped at least one step | 164 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
@@ -716,9 +720,9 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-Of the 930 successful assisted runs, 58 credited a subquest directly and 17 credited an objective in another quest. Five did both, for 70 distinct runs. The logs also show 18 runs with adjusted kill counts and six with a level increase after defeat. These groups can overlap.
+Of the 936 successful assisted runs, 58 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 70 distinct runs. The logs also show 18 runs with adjusted kill counts and six with a level increase after defeat. These groups can overlap.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 930 successful assisted replays. The last two successful surveys shared 920 completed quest IDs. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 936 successful assisted replays. The last two successful surveys shared 925 completed quest IDs. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
