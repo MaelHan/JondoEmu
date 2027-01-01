@@ -681,20 +681,20 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Hatching and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...31359ae83005fbd3417774c52b4cc98e3e354462) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/31359ae83005fbd3417774c52b4cc98e3e354462/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Hatching and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...51cfafd2adff3d9352b2a9f66845781a0fc0595e) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/51cfafd2adff3d9352b2a9f66845781a0fc0595e/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
 | Reached the end with assistance | 911 |
-| Skipped at least one step | 182 |
-| Blocked or unavailable | 372 |
+| Skipped at least one step | 189 |
+| Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 911 successful assisted replays. Across two consecutive runs, 900 IDs reached the end both times. Another 26 changed between a finish and a skipped step. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 911 successful assisted replays. Across two consecutive runs, 901 IDs reached the end both times. Another 24 changed between a finish and a skipped step, and five previously blocked routes reached a partial result. The simulator now checks level limits again after a loss. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 61 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. Isolated tests also covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. These combat tests do not establish dungeon clears.
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 53 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. These combat tests do not establish dungeon clears.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
