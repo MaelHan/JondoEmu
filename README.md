@@ -695,6 +695,8 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
+**[Enurado vault golem](https://github.com/MaelHan/JondoEmu/commit/3cd16ab915b9ec98bd99c46ac1b4fc23b85c850e)** · Defeating the exposed glob now destroys its shell. If the glob survives three turns, it can rebuild the shell. All 113 targeted combat tests passed on both branches. The quest total stays unchanged until the full route is verified.
+
 **Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/67e17d923ec3cbcd0370abeaa5ad8adbeee4bf48/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
