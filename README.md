@@ -675,7 +675,9 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**241 distinct quests across client and protocol checks** · 220 completed in the client and 38 through ordinary player messages, with 17 in common. The protocol-only IDs are 1112, 1125, 1224, 1418, 1568, 1761, 1764, 1859, 1860, 1949, 1955, 1976, 1978, 1986, 1995, 2448, 2963, 3233, 3238, 3243 and 4249. The table counts client playthroughs.
+**241 distinct quests across client and protocol checks** · 220 completed in the client and 39 through ordinary player messages, with 18 in common. The protocol-only IDs are 1112, 1125, 1224, 1418, 1568, 1761, 1764, 1859, 1860, 1949, 1955, 1976, 1978, 1986, 1995, 2448, 2963, 3233, 3238, 3243 and 4249. The table counts client playthroughs.
+
+**[Tour of Astrub and Melmac](https://github.com/MaelHan/JondoEmu/commit/2002f5a91)** · Heroes who join near a quest giver now receive local offers according to their own progress. At [Melmac’s enclosure](https://methodwakfu.com/quetes/principales/astrub/), one shared permit let three level 35 characters collect one mount each. A level 34 follower received none. The test verified receipts and inventory after reconnecting. Quest 5594 was already in the client count. The Tour tests start with earlier quests prepared and add no completions.
 
 **Pandora (1 January 2027).** In [The Mission](https://methodwakfu.com/quetes/principales/la-voyageuse-prelude/), the portal used to land on an isolated tile. The new test follows the dialogue from Astrub to Chillberg, checks that the landing tile has an exit and verifies the position and 5,000 kamas per eligible character after reconnecting. A separate test checks that Pandora at home cannot complete 1955. Only her machine-room encounter counts.
 
@@ -703,12 +705,12 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **[Flexington](https://github.com/MaelHan/JondoEmu/commit/5c5df4225)** · Combat tests checked the opening cannon in four directions across Stasis 1–10. Deployment starts on turn four and repeats every other turn. A distant summon can draw the boss away, provided there is room for him to land.
 
-**Automated survey · 1 January 2027** · 301 tests passed · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...1faf2319ad03b9fc75f4fc8d2990160c4759b33d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/1faf2319ad03b9fc75f4fc8d2990160c4759b33d/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · 310 tests passed · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...54d615ac9b2755d2bd1971f1d2edb73ef8f4b331) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/54d615ac9b2755d2bd1971f1d2edb73ef8f4b331/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 936 |
-| Skipped at least one step | 164 |
+| Reached the end with assistance | 930 |
+| Skipped at least one step | 170 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
@@ -720,9 +722,9 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-Of the 936 successful assisted runs, 58 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 70 distinct runs. The logs also show 18 runs with adjusted kill counts and six with a level increase after defeat. These groups can overlap.
+Of the 930 successful assisted runs, 58 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 70 distinct runs. The logs also show 18 runs with adjusted kill counts and two with a level increase after defeat. These groups can overlap.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 936 successful assisted replays. The last two successful surveys shared 925 completed quest IDs. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 930 successful assisted replays. The last two successful surveys shared 922 completed quest IDs. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
@@ -734,7 +736,7 @@ The simulator can supply items, move characters and change its clock. A blocked 
 
 **Wild Gobball.** At Stasis 1–10, a scout used the spirit glyph and broke the boss’s shield so a second attacker could deal damage. The shield returned on the next turn. This test used a synthetic arena and extra movement points.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 52 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 51 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
