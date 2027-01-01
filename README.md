@@ -675,6 +675,19 @@ reward checked against the guides and the client's own data. The total includes 
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
+**Automated survey · 1 January 2027** · [PR #561](https://github.com/Keka-Bron/JondoEmu/pull/561) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/559c81a7616f4a9766a94942e7eadd3e0d930ca1/Jondo.Wakfu.Tests/Survey.md)
+
+| Assisted quest replays | Count |
+| --- | ---: |
+| Reached the end with assistance | 797 |
+| Skipped at least one step | 160 |
+| Blocked or unavailable | 508 |
+| **Visible quests surveyed** | **1,465** |
+
+These results are separate from the in-game total above. The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Daily boss hunts went from 101 blocked entries to 14 out of 113. Ordinary player messages from test checkpoints verified the shared hunt across parties, Tristepin's dialogue and one Almanax reward per hero after reconnecting.
+
+**Dungeon placements** · 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded. These checks cover starting positions and scaling only. The visual record remains at 12 distinct clears including the story encounter at Grandmeow's House.
+
 **Tofu dungeon (1 January 2027).** Three level 245 characters cleared Stasis 3 in 4, 4 and 5 rounds. The level 26 Royal Tofu started on the nest with 1,083 HP. The trio used staff travel to reach the entrance, then automated clicks in the client to play through all three rooms and leave through the exit. This replay adds no quests to the total. [PR #559](https://github.com/Keka-Bron/JondoEmu/pull/559) checks the groups, combat stats and starting cells.
 
 **Mount Zinit and Bilbiza (30 December 2026).** Three level 180 test characters with adjusted aptitude points defeated the Queen in seven rounds, handed over one egg each and examined the water (3093). On Bilbiza they collected the programme, took the boat, defeated five dancers in two fights, spoke to Bilby King and entered the dance venue with their VIP passes (1260-1263). The runs used saved checkpoints and staff travel between locations. [PR #536](https://github.com/Keka-Bron/JondoEmu/pull/536) covers these five quests. The trio returned for the amulet on 31 December.
