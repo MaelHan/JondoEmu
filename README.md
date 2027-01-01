@@ -693,7 +693,7 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...5bfddf590e7e137f4532a174eadb634f74c2ea01) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/5bfddf590e7e137f4532a174eadb634f74c2ea01/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...cbea299eb2f9c425353c2ca2f033bda48457db6d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/cbea299eb2f9c425353c2ca2f033bda48457db6d/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
@@ -709,6 +709,8 @@ Each quest counts once when a test character finishes it in the [game client](ht
 **Rii training.** The assisted run for 5143 completed all seven training fights without skipping an objective. The server sent moments 22540–22546 of scene 2543. The test used spell and movement requests for the positioning exercise, including pushing and pulling the dummy onto a glyph.
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
+
+Of the 926 successful assisted runs, 56 credited a subquest directly and 16 credited an objective in another quest. Four did both, for 68 distinct runs. The logs also show 18 runs with adjusted kill counts and four with a level increase after defeat. These groups can overlap.
 
 The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 926 successful assisted replays. The last two successful surveys shared 918 completed quest IDs. These observations cannot establish what appeared on screen.
 
