@@ -687,24 +687,28 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...4634dfeea27ebab44eee4afba898fb55ff01d14d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/4634dfeea27ebab44eee4afba898fb55ff01d14d/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...22d552fe482cf7327f317db0d292f6de6372f568) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/22d552fe482cf7327f317db0d292f6de6372f568/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 919 |
-| Skipped at least one step | 181 |
+| Reached the end with assistance | 922 |
+| Skipped at least one step | 178 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
+
+**Assisted combat.** The sanctuary replays allow the scripted defeat in 5146 and 5161. In Astrub, the simulator closes to melee range in the crypt (2161) and uses the barrel and traps in the nest (2162).
 
 **Rii training.** The assisted run for 5143 completed all seven training fights without skipping an objective. The server sent moments 22540–22546 of scene 2543. The test used spell and movement requests for the positioning exercise, including pushing and pulling the dummy onto a glyph.
 
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 919 successful assisted replays. In two consecutive runs, 911 quest IDs had a completion receipt in both. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 922 successful assisted replays. In two consecutive runs, 914 quest IDs had a completion receipt in both. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 57 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
+**Wild Gobball.** At Stasis 1–10, a scout used the spirit glyph and broke the boss’s shield so a second attacker could deal damage. The shield returned on the next turn. This test used a synthetic arena and extra movement points.
+
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 50 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. At Stasis 1–10, isolated Royal Tofu tests checked the opening cry and the 80% health threshold for Tearing. Other tests covered Shin Larva movement, cocoon hatching and Royal Gobball charge and shield cooldowns. At Stasis 1–10, Scarador summoned four different Scarafons. The tests checked the resistance changes, healing and second wave on turn four. Chuchoku now calls three reinforcements at the end of turn three instead of opening with them. These combat tests do not establish dungeon clears.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
