@@ -687,18 +687,20 @@ Each quest counts once when a test character finishes it in the [game client](ht
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
-**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...88eb90af8ab50fd61154d5e9b8ce0b6c265658f1) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/88eb90af8ab50fd61154d5e9b8ce0b6c265658f1/Jondo.Wakfu.Tests/Survey.md)
+**Automated survey · 1 January 2027** · [Dungeon and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...4634dfeea27ebab44eee4afba898fb55ff01d14d) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/4634dfeea27ebab44eee4afba898fb55ff01d14d/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 925 |
-| Skipped at least one step | 175 |
+| Reached the end with assistance | 919 |
+| Skipped at least one step | 181 |
 | Blocked or unavailable | 365 |
 | **Visible quests surveyed** | **1,465** |
 
+**Rii training.** The assisted run for 5143 completed all seven training fights without skipping an objective. The server sent moments 22540–22546 of scene 2543. The test used spell and movement requests for the positioning exercise, including pushing and pulling the dummy onto a glyph.
+
 **Rii ecosystem.** Two assisted replays (5145 and 5155) gathered seeds from live Wodents and celestial flowers, then planted them from inventory. Both received completion messages without skipping an objective. They used staff travel and boosted combat strength.
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 925 successful assisted replays. In two consecutive runs, 907 quest IDs had a completion receipt in both. These observations cannot establish what appeared on screen.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in all 919 successful assisted replays. In two consecutive runs, 911 quest IDs had a completion receipt in both. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · All 3,164 terrain checks passed after excluding isolated starts in room 6 of dungeon 149. Tests at Stasis 1–10 checked the Bilby Queen’s distance rule and alternating attack sectors at 35% health. 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
