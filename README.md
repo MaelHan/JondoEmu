@@ -671,24 +671,28 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**215 of 1,465 quests completed (14.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**216 of 1,465 quests completed in the client (14.7%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**Automated survey · 1 January 2027** · [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) builds on [PR #561](https://github.com/Keka-Bron/JondoEmu/pull/561) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/9884c40ceea62e92da65e319aa026236698c758c/Jondo.Wakfu.Tests/Survey.md)
+**217 distinct quests across client and protocol checks** · 216 completed in the client and 2 through ordinary player messages. Daily prayer 5259 appears in both sets. Quest 4249 was completed only in the automated test. The area table below counts client playthroughs.
+
+**Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
+
+**Automated survey · 1 January 2027** · [Hatching and journey tests](https://github.com/MaelHan/JondoEmu/compare/9884c40ce...401e4962cd28446e1085341f686e8ff4cc70e83e) build on [PR #562](https://github.com/Keka-Bron/JondoEmu/pull/562) · [How to reproduce](https://github.com/MaelHan/JondoEmu/blob/401e4962cd28446e1085341f686e8ff4cc70e83e/Jondo.Wakfu.Tests/Survey.md)
 
 | Assisted quest replays | Count |
 | --- | ---: |
-| Reached the end with assistance | 911 |
-| Skipped at least one step | 182 |
-| Blocked or unavailable | 372 |
+| Reached the end with assistance | 903 |
+| Skipped at least one step | 191 |
+| Blocked or unavailable | 371 |
 | **Visible quests surveyed** | **1,465** |
 
-The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. Of 113 daily boss hunts, 79 reached the end, 31 skipped steps and 3 were blocked. These results are tracked separately from the in-game total.
+The simulator can supply items, move characters and change its clock. A blocked replay can reflect an inactive event or a missing test route. Results vary with sampled fights. 811 routes received dialog messages and 92 received scene messages. The server sent the requested completion ID in 902 of the 903 successful assisted replays. These observations cannot establish what appeared on screen.
 
 **Dungeon checks** · 3,154 of 3,164 deployment checks passed across 136 dungeon IDs and 320 groups. All ten remaining alerts concern the Steamers boss room, with six documented monster starts for eight enemies. Seventeen nonstandard records were excluded.
 
-The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 58 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it.
+The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. No actor tested ended outside the arena. In 49 cases the actor stayed put with no net AP cost or player damage. Some bosses act through passives. A separate test at each Stasis level checked that breaking seven Giant Moon fragments removed the pack's protection and that recharging restored it. Another test at Stasis 1–10 checked that Minibulia replaces the Ancient Egg and that walking to a shell removes its protection. Neither test clears a dungeon.
 
 **Client checks** · Three test characters accepted the same five daily assignments from Mod’Ule at the haven bag entrance. In the first room of the Tofu dungeon at Stasis 10, the level 18 Tofurby showed 1,562 HP, 9 AP and 6 MP. These checks add no completions. The visual record remains at 12 distinct dungeon clears including the story encounter at Grandmeow's House.
 
@@ -712,6 +716,7 @@ The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. 
 
 | Area | Played | Quests |
 |---|:---|:---:|
+| Almanax | `██████████` **100%** | 1/1 |
 | Astrub | `█████░░░░░` **50%** | 1/2 |
 | Astrub - City | `██████████` **100%** | 5/5 |
 | Astrub - Dragoturkey Quest | `██████████` **100%** | 12/12 |
@@ -739,10 +744,10 @@ The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. 
 | Ohwymi | `█████░░░░░` **50%** | 16/32 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **14.7%** | **215/1465** |
+| **All quests** | **14.7%** | **216/1465** |
 
 <details>
-<summary>Show the 155 remaining areas and categories with no recorded completion</summary>
+<summary>Show the 154 remaining areas and categories with no recorded completion</summary>
 
 | Area | Played | Quests |
 |---|:---|:---:|
@@ -754,7 +759,6 @@ The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. 
 | Adjustable Level - Bosses 141 to 185 | `░░░░░░░░░░` **0%** | 0/21 |
 | Adjustable Level - Bosses 186 to 230 | `░░░░░░░░░░` **0%** | 0/24 |
 | Al Howin | `░░░░░░░░░░` **0%** | 0/7 |
-| Almanax | `░░░░░░░░░░` **0%** | 0/1 |
 | Amakna - Contract Rank III (156-170) | `░░░░░░░░░░` **0%** | 0/1 |
 | Amakna - Contracts Rank I (036-050) | `░░░░░░░░░░` **0%** | 0/3 |
 | Amakna - Contracts Rank II (096-110) | `░░░░░░░░░░` **0%** | 0/1 |
@@ -913,6 +917,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 
 | Area | Completed IDs |
 |---|---|
+| Almanax | 5259 |
 | Astrub | 1676 |
 | Astrub - City | 2135, 2137, 2140, 2141, 2142 |
 | Astrub - Dragoturkey Quest | 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2025, 2026, 2027, 2048, 5594 |
