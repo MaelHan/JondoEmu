@@ -671,13 +671,13 @@ reward checked against the guides and the client's own data. The total includes 
 <!-- wakfu-quest-status:start -->
 ### Wakfu quests
 
-**217 of 1,465 quests completed in the client (14.8%)** across 182 areas and journal categories in Wakfu 1.94.3.
+**218 of 1,465 quests completed in the client (14.9%)** across 182 areas and journal categories in Wakfu 1.94.3.
 
 Each quest counts once when a test character finishes it in the [game client](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc29983044c25389b097bcc7f/docs/qa/wakfu-astrub-pts-fr.md). Replays and additional heroes do not increase the count. Some runs use saved checkpoints or adjusted levels.
 
-**218 distinct quests across client and protocol checks** · 217 completed in the client and 3 through ordinary player messages. Quests 3971 and 5259 appear in both sets. Quest 4249 was completed only in the automated test. The area table below counts client playthroughs.
+**219 distinct quests across client and protocol checks** · 218 completed in the client and 3 through ordinary player messages. Quests 3971 and 5259 appear in both sets. Quest 4249 was completed only in the automated test. The area table below counts client playthroughs.
 
-**Ruel in Astrub (1 January 2027).** After staff travel to the courthouse, all three characters spoke to Ruel twice. The client showed three completions of 3971 and started 3972. A separate local test checked refusal at level 14, acceptance at level 15 and the saved completion after reconnecting.
+**Ruel in Astrub (1 January 2027).** After staff travel to the courthouse, all three characters spoke to Ruel twice. The client showed three completions of 3971 and started 3972. With staff travel between stops, the party inspected four trails of dropped kamas, entered the hideout through the mine and completed 3972. A separate local test checked refusal at level 14, acceptance at level 15 and the saved completion after reconnecting.
 
 **Almanax (1 January 2027).** Three level 245 characters used staff travel to the Bibliotemple, clicked the altar and each received one Almaton and 11,538 XP. The launcher now displays the localized Almanax label. A separate local test began beside the altar at level 10 and advanced the clock between prayers. It checked the reward on day 50, rejected duplicate payments and checked all three inventories after reconnecting.
 
@@ -724,7 +724,7 @@ The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. 
 | Astrub - Dragoturkey Quest | `██████████` **100%** | 12/12 |
 | Astrub - Plains | `██████████` **100%** | 5/5 |
 | Astrub - Prologue | `██████░░░░` **60%** | 6/10 |
-| Astrub - Ruel the Bounty Hunter | `███░░░░░░░` **25%** | 1/4 |
+| Astrub - Ruel the Bounty Hunter | `█████░░░░░` **50%** | 2/4 |
 | Astrub - Secondary Quests | `██████████` **100%** | 9/9 |
 | Astrub - Sewers | `██████████` **100%** | 5/5 |
 | Bilbiza - Main Quest | `█████████░` **92.9%** | 13/14 |
@@ -747,7 +747,7 @@ The survey also ran 3,164 opening AI decisions, including 1,324 boss decisions. 
 | Ohwymi | `█████░░░░░` **50%** | 16/32 |
 | Otomai's Disciples | `██░░░░░░░░` **20%** | 2/10 |
 | Wild Estate | `██████████` **95.8%** | 23/24 |
-| **All quests** | **14.8%** | **217/1465** |
+| **All quests** | **14.9%** | **218/1465** |
 
 <details>
 <summary>Show the 153 remaining areas and categories with no recorded completion</summary>
@@ -925,7 +925,7 @@ Group [Quest.All](https://github.com/MaelHan/JondoEmu/blob/18728e84e6915d2cc2998
 | Astrub - Dragoturkey Quest | 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2025, 2026, 2027, 2048, 5594 |
 | Astrub - Plains | 2138, 2143, 2144, 2145, 2146 |
 | Astrub - Prologue | 2165, 2166, 2170, 5491, 5568, 5569 |
-| Astrub - Ruel the Bounty Hunter | 3971 |
+| Astrub - Ruel the Bounty Hunter | 3971, 3972 |
 | Astrub - Secondary Quests | 1721, 1726, 2158, 2159, 2160, 2161, 2162, 2190, 2191 |
 | Astrub - Sewers | 2139, 2147, 2149, 2150, 2151 |
 | Bilbiza - Main Quest | 1260, 1261, 1262, 1263, 1264, 1266, 1267, 1268, 1269, 1270, 1271, 1272, 1512 |
